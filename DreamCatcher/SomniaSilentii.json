@@ -18,6 +18,7 @@
       "type": "Reaction",
       "trigger": "EnemyPass",
       "textDisplayOnly": true,
+      "can_skip": false,
       "run": [
         {
           "action": "draw",
@@ -33,15 +34,16 @@
         {
           "action": "move_zone",
           "target": "searched_cards",
-          "to_zone": "DECK"
+          "to_zone": "DECK",
+          "deck_position": "shuffle"
         }
       ],
       "text": "When the enemy declares PASS, draw a card, then shuffle a card from your hand into your Deck."
     },
     {
-      "id": "somnia_silentii_reaction_2",
-      "type": "Reaction",
-      "trigger": "EnemyPass",
+      "id": "somnia_silentii_passive_3",
+      "type": "Passive",
+      "trigger": "SimultaneousReactions",
       "textDisplayOnly": true,
       "run": [
         {
@@ -50,39 +52,40 @@
           "value": 1
         }
       ],
-      "text": "When at least 3 (Reaction) effects are active at the same time, draw a card."
-    },
-    {
-      "id": "somnia_silentii_passive_3",
-      "type": "Passive",
-      "text": "When at least 3 (Reaction) effects are active at the same time, draw a card."
+      "text": "When at least 3 (Reaction) effects are active at the same time, draw a card.",
+      "triggerMinCount": 3
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "gqg03a:762",
+    "abilitiesHash": "dwihw6:591",
     "nodes": [
       {
-        "id": "event_mxgsof9q_40795",
+        "id": "event_my01acet_3024",
         "kind": "event",
         "x": 32,
-        "y": 96,
+        "y": 64,
         "data": {
           "abilityId": "somnia_silentii_reaction_1",
           "category": "Reaction",
           "trigger": "EnemyPass",
-          "text": "(Reaction) When the enemy declares PASS, draw a card, then shuffle a card from your hand into your Deck."
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "When the enemy declares PASS, draw a card, then shuffle a card from your hand into your Deck."
         }
       },
       {
-        "id": "action_mxgsof9q_40796",
+        "id": "action_my01acet_3025",
         "kind": "action",
-        "x": 416,
-        "y": 80,
+        "x": 384,
+        "y": 64,
         "data": {
           "actionType": "draw",
           "value": 1,
           "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -90,98 +93,104 @@
         }
       },
       {
-        "id": "action_mxgsof9q_40798",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
+        "id": "event_my01acet_3035",
+        "kind": "event",
+        "x": 48,
+        "y": 816,
         "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "HAND",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "abilityId": "somnia_silentii_passive_3",
+          "category": "Passive",
+          "trigger": "SimultaneousReactions",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "When at least 3 (Reaction) effects are active at the same time, draw a card."
         }
       },
       {
-        "id": "action_mxgsof9q_40800",
+        "id": "action_somnia_silentii_draw_3",
         "kind": "action",
-        "x": 1184,
-        "y": 80,
+        "x": 384,
+        "y": 816,
+        "data": {
+          "actionType": "draw",
+          "value": 1
+        }
+      },
+      {
+        "id": "ui_modal_my01c8k7_3036",
+        "kind": "ui_modal",
+        "x": 704,
+        "y": 64,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "",
+              "mode": "search",
+              "title": "",
+              "prompt": "",
+              "fromOwner": "self",
+              "fromZone": "HAND",
+              "fromZones": [
+                "HAND"
+              ],
+              "amountExpr": "1",
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_my01ctei_3038",
+        "kind": "action",
+        "x": 1088,
+        "y": 64,
         "data": {
           "actionType": "move_zone",
-          "target": "searched_cards",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
           "toZone": "DECK"
-        }
-      },
-      {
-        "id": "event_mxgsof9r_40803",
-        "kind": "event",
-        "x": 32,
-        "y": 464,
-        "data": {
-          "abilityId": "somnia_silentii_reaction_2",
-          "category": "Reaction",
-          "trigger": "EnemyPass",
-          "text": "(Passive) When at least 3 (Reaction) effects are active at the same time, draw a card."
-        }
-      },
-      {
-        "id": "action_mxgsof9r_40804",
-        "kind": "action",
-        "x": 416,
-        "y": 448,
-        "data": {
-          "actionType": "draw",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsof9q_40795",
+        "from": "event_my01acet_3024",
         "fp": "execOut",
-        "to": "action_mxgsof9q_40796",
+        "to": "action_my01acet_3025",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsof9q_40796",
+        "from": "action_my01acet_3025",
         "fp": "execOut",
-        "to": "action_mxgsof9q_40798",
+        "to": "ui_modal_my01c8k7_3036",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsof9q_40798",
+        "from": "ui_modal_my01c8k7_3036",
         "fp": "execOut",
-        "to": "action_mxgsof9q_40800",
+        "to": "action_my01ctei_3038",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsof9q_40798",
+        "from": "ui_modal_my01c8k7_3036",
         "fp": "targetOut",
-        "to": "action_mxgsof9q_40800",
+        "to": "action_my01ctei_3038",
         "tp": "targetIn"
       },
       {
-        "from": "event_mxgsof9r_40803",
+        "from": "event_my01acet_3035",
         "fp": "execOut",
-        "to": "action_mxgsof9r_40804",
+        "to": "action_somnia_silentii_draw_3",
         "tp": "execIn",
         "exec": 1
       }

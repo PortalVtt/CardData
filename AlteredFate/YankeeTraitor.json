@@ -19,49 +19,11 @@
       "textDisplayOnly": true,
       "run": [
         {
-          "if": "zone_extract('self', 'BATTLEFIELD', 'count', 'pool=__POOL_URL:%7B%22type%22%3A%22unit%22%2C%22exclude_self%22%3Atrue%7D') >= 1",
+          "if": "board.ally.units >= 1",
           "then": [
             {
-              "action": "open_ui_modal",
-              "modalId": "ui_modal_my4b3m2g_27",
-              "uiSteps": [
-                {
-                  "id": "sec_my4b671z_0_ae1",
-                  "mode": "target",
-                  "exactCount": true,
-                  "targetSelector": {
-                    "select": "any_ally",
-                    "where": "target.type == 'UNIT' and target.instanceId != source.instanceId",
-                    "pick_policy": "player",
-                    "target_spec": {
-                      "scope": {
-                        "side": "ally",
-                        "kinds": [
-                          "unit"
-                        ],
-                        "zones": [
-                          "board"
-                        ]
-                      },
-                      "lane": {
-                        "kind": "any"
-                      },
-                      "filter": {},
-                      "pick": {
-                        "policy": "player",
-                        "count": 1
-                      },
-                      "order": {}
-                    },
-                    "type": "unit"
-                  }
-                }
-              ],
-              "midChain": true
-            },
-            {
               "action": "move_zone",
-              "target": "target",
+              "target": "any_ally",
               "to_zone": "HAND",
               "to_side": "self"
             }
@@ -104,61 +66,83 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "17rxlk2:1365",
+    "abilitiesHash": "hqi4od:825",
     "nodes": [
       {
-        "id": "event_my4axwhs_184",
+        "id": "event_mxgsg95a_14813",
         "kind": "event",
         "x": 32,
         "y": 32,
         "data": {
           "category": "Arrival",
-          "text": "You must add an allied unit from the battlefield to your hand. Otherwise void this card.",
-          "abilityId": "yankee_traitor_arrival_1",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
+          "text": "(Arrival) You must add an allied unit from the battlefield to your hand. Otherwise void this card.",
+          "abilityId": "yankee_traitor_arrival_1"
         }
       },
       {
-        "id": "control_if_my4axwht_185",
+        "id": "control_if_mxgsg95a_14814",
         "kind": "control_if",
-        "x": 1536,
-        "y": 320,
+        "x": 800,
+        "y": 144,
         "data": {
           "condition": "board.ally.units >= 1"
         }
       },
       {
-        "id": "action_my4axwhu_191",
+        "id": "cond_compare_mxgsg95a_14816",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgsg95a_14818",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "board.ally.units"
+        }
+      },
+      {
+        "id": "action_mxgsg95a_14820",
         "kind": "action",
-        "x": 1968,
-        "y": 192,
+        "x": 1184,
+        "y": 96,
         "data": {
           "actionType": "move_zone",
           "fromZone": "SCRAPYARD",
           "target": "any_ally",
-          "toZone": "HAND",
           "toSide": "self",
           "costDelta": 0,
           "value": 1,
           "stealMode": "hand_random",
-          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
         }
       },
       {
-        "id": "action_my4axwhu_193",
+        "id": "action_mxgsg95a_14822",
         "kind": "action",
-        "x": 1968,
+        "x": 1184,
         "y": 480,
         "data": {
           "actionType": "move_zone",
@@ -168,7 +152,6 @@
           "costDelta": 0,
           "value": 1,
           "stealMode": "hand_random",
-          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -176,32 +159,24 @@
         }
       },
       {
-        "id": "event_my4axwhu_195",
+        "id": "event_mxgsg95a_14824",
         "kind": "event",
-        "x": 64,
-        "y": 912,
+        "x": 32,
+        "y": 928,
         "data": {
           "category": "Reaction",
           "trigger": "CardRecalled",
           "fromZone": "Hand",
           "toZone": "Scrapyard",
-          "text": "If this card added to your hand not from the Deck, Hand(Scrapyard): Send an allied card (except field) to SY then destroy an enemy card.",
-          "abilityId": "yankee_traitor_reaction_2",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
+          "text": "(Reaction) If this card added to your hand not from the Deck, Hand(Scrapyard): Send an allied card (except field) to SY then destroy an enemy card.",
+          "abilityId": "yankee_traitor_reaction_2"
         }
       },
       {
-        "id": "action_my4axwhu_196",
+        "id": "action_mxgsg95a_14825",
         "kind": "action",
-        "x": 384,
-        "y": 912,
+        "x": 416,
+        "y": 880,
         "data": {
           "actionType": "move_zone",
           "fromZone": "SCRAPYARD",
@@ -211,188 +186,101 @@
           "costDelta": 0,
           "value": 1,
           "stealMode": "hand_random",
-          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
         }
       },
       {
-        "id": "action_my4axwhv_198",
+        "id": "action_mxgsg95a_14827",
         "kind": "action",
-        "x": 720,
+        "x": 800,
         "y": 912,
         "data": {
           "actionType": "destroy",
           "target": "any_enemy",
           "stealMode": "hand_random",
-          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "cond_compare_my4b0hx9_298",
-        "kind": "cond_compare",
-        "x": 1184,
-        "y": 352,
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "zone_read_my4b0ncm_300",
-        "kind": "zone_read",
-        "x": 800,
-        "y": 304,
-        "data": {
-          "zone": "BATTLEFIELD",
-          "zones": [
-            "BATTLEFIELD"
-          ]
-        }
-      },
-      {
-        "id": "filter_my4b0ukk_302",
-        "kind": "filter",
-        "x": 704,
-        "y": -240,
-        "data": {
-          "filterOp": "type"
-        }
-      },
-      {
-        "id": "ui_modal_my4b3m2g_27",
-        "kind": "ui_modal",
-        "x": 1568,
-        "y": -432,
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "id": "sec_my4b671z_0_ae1",
-              "mode": "target",
-              "title": "",
-              "target": "any_ally",
-              "minCount": 1,
-              "maxCount": 1,
-              "exactCount": true,
-              "targetSpec": {
-                "scope": {
-                  "side": "ally",
-                  "kinds": [
-                    "unit"
-                  ],
-                  "zones": [
-                    "board"
-                  ]
-                },
-                "lane": {
-                  "kind": "any"
-                },
-                "filter": {},
-                "pick": {
-                  "policy": "player",
-                  "count": 1
-                },
-                "order": {}
-              }
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
             }
-          ]
-        }
-      },
-      {
-        "id": "filter_my4b98aa_177",
-        "kind": "filter",
-        "x": 1040,
-        "y": -240,
-        "data": {
-          "filterOp": "exclude"
+          }
         }
       }
     ],
     "edges": [
       {
-        "from": "event_my4axwhs_184",
+        "from": "event_mxgsg95a_14813",
         "fp": "execOut",
-        "to": "control_if_my4axwht_185",
+        "to": "control_if_mxgsg95a_14814",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "control_if_my4axwht_185",
-        "fp": "elseOut",
-        "to": "action_my4axwhu_193",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_my4axwhu_195",
-        "fp": "execOut",
-        "to": "action_my4axwhu_196",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my4axwhu_196",
-        "fp": "execOut",
-        "to": "action_my4axwhv_198",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_my4b0hx9_298",
+        "from": "cond_compare_mxgsg95a_14816",
         "fp": "boolOut",
-        "to": "control_if_my4axwht_185",
+        "to": "control_if_mxgsg95a_14814",
         "tp": "condIn"
       },
       {
-        "from": "zone_read_my4b0ncm_300",
+        "from": "board_data_mxgsg95a_14818",
         "fp": "varOut",
-        "to": "cond_compare_my4b0hx9_298",
+        "to": "cond_compare_mxgsg95a_14816",
         "tp": "leftIn"
       },
       {
-        "from": "control_if_my4axwht_185",
+        "from": "control_if_mxgsg95a_14814",
         "fp": "thenOut",
-        "to": "ui_modal_my4b3m2g_27",
+        "to": "action_mxgsg95a_14820",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ui_modal_my4b3m2g_27",
+        "from": "control_if_mxgsg95a_14814",
+        "fp": "elseOut",
+        "to": "action_mxgsg95a_14822",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsg95a_14824",
         "fp": "execOut",
-        "to": "action_my4axwhu_191",
+        "to": "action_mxgsg95a_14825",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ui_modal_my4b3m2g_27",
-        "fp": "targetOut",
-        "to": "action_my4axwhu_191",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_my4b98aa_177",
-        "fp": "filterOut",
-        "to": "filter_my4b0ukk_302",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my4b0ukk_302",
-        "fp": "filterOut",
-        "to": "zone_read_my4b0ncm_300",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my4b0ukk_302",
-        "fp": "filterOut",
-        "to": "ui_modal_my4b3m2g_27",
-        "tp": "filterIn"
+        "from": "action_mxgsg95a_14825",
+        "fp": "execOut",
+        "to": "action_mxgsg95a_14827",
+        "tp": "execIn",
+        "exec": 1
       }
     ]
   },

@@ -16,25 +16,41 @@
       "run": [
         {
           "action": "destroy",
-          "target": "any_field"
-        },
-        {
-          "action": "search",
-          "from_zone": "HAND",
-          "from_zones": [
-            "HAND",
-            "DECK",
-            "SCRAPYARD"
-          ],
-          "to_zone": "NONE",
-          "value": 1,
-          "search_pool": {
-            "name": "Dense Ocean"
+          "target": {
+            "select": "any_field",
+            "pick_policy": "player",
+            "target_spec": {
+              "scope": {
+                "side": "any",
+                "kinds": [
+                  "field"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1,
+                "upTo": true
+              },
+              "order": {}
+            }
           }
         },
         {
+          "action": "create_token",
+          "card_id": "dense-ocean",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
           "action": "deploy",
-          "target": "searched_cards",
+          "target": "created_cards",
           "to_zone": "BATTLEFIELD",
           "soft_deploy": false
         },
@@ -49,34 +65,39 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "16vg1bk:519",
+    "abilitiesHash": "1nhy754:654",
     "nodes": [
       {
-        "id": "event_mxgsgud3_22818",
+        "id": "event_my1gg8t8_623",
         "kind": "event",
         "x": 32,
-        "y": 96,
+        "y": 64,
         "data": {
-          "abilityId": "high_tidal_wave_play_1",
           "category": "Play",
-          "text": "Activate these following effects in sequence. - You can destroy a field. - Deploy a Dense Ocean. - Draw a card."
+          "text": "Activate these following effects in sequence. - You can destroy a field. - Deploy a Dense Ocean. - Draw a card.",
+          "abilityId": "high_tidal_wave_play_1",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_mxgsgud3_22819",
+        "id": "action_my1gg8t8_624",
         "kind": "action",
         "x": 416,
-        "y": 64,
+        "y": 144,
         "data": {
           "actionType": "destroy",
           "target": "any_field",
           "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
           "recoverMode": "recover_used",
-          "optional": true,
-          "optionalSelect": true,
           "targetSpec": {
             "scope": {
               "side": "any",
@@ -86,36 +107,23 @@
             },
             "pick": {
               "policy": "player",
-              "count": 1
+              "count": 1,
+              "upTo": true
             }
           }
         }
       },
       {
-        "id": "action_mxgsgud3_22821",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolNameContains": "Dense Ocean",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsgud3_22823",
+        "id": "action_my1gg8t9_628",
         "kind": "action",
         "x": 1184,
-        "y": 64,
+        "y": 32,
         "data": {
           "actionType": "deploy",
+          "toZone": "BATTLEFIELD",
           "target": "searched_cards",
           "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -123,55 +131,66 @@
         }
       },
       {
-        "id": "action_mxgsgud3_22826",
+        "id": "action_my1gg8t9_631",
         "kind": "action",
         "x": 1568,
-        "y": 80,
+        "y": 144,
         "data": {
           "actionType": "draw",
           "value": 1,
           "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
           "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_my1giliy_633",
+        "kind": "action",
+        "x": 800,
+        "y": 80,
+        "data": {
+          "actionType": "create_token",
+          "cardId": "dense-ocean"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsgud3_22818",
+        "from": "event_my1gg8t8_623",
         "fp": "execOut",
-        "to": "action_mxgsgud3_22819",
+        "to": "action_my1gg8t8_624",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsgud3_22819",
+        "from": "action_my1gg8t9_628",
         "fp": "execOut",
-        "to": "action_mxgsgud3_22821",
+        "to": "action_my1gg8t9_631",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsgud3_22821",
+        "from": "action_my1gg8t8_624",
         "fp": "execOut",
-        "to": "action_mxgsgud3_22823",
+        "to": "action_my1giliy_633",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsgud3_22821",
+        "from": "action_my1giliy_633",
+        "fp": "execOut",
+        "to": "action_my1gg8t9_628",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my1giliy_633",
         "fp": "targetOut",
-        "to": "action_mxgsgud3_22823",
+        "to": "action_my1gg8t9_628",
         "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgsgud3_22823",
-        "fp": "execOut",
-        "to": "action_mxgsgud3_22826",
-        "tp": "execIn",
-        "exec": 1
       }
     ]
   },

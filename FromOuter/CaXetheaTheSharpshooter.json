@@ -21,12 +21,26 @@
         "from": "Void",
         "to": "Scrapyard"
       },
+      "ui_steps": [
+        {
+          "id": "ui_modal_my05asrh_5728_sec_0",
+          "mode": "search",
+          "amountExpr": 1,
+          "fromZone": "SCRAPYARD",
+          "searchPool": {
+            "excludeSelf": true
+          }
+        }
+      ],
       "run": [
         {
           "action": "search",
           "from_zone": "SCRAPYARD",
           "to_zone": "NONE",
-          "value": 1
+          "value": 1,
+          "search_pool": {
+            "exclude_self": true
+          }
         },
         {
           "action": "move_zone",
@@ -34,8 +48,20 @@
           "to_zone": "VOID"
         },
         {
+          "action": "open_ui_modal",
+          "modalId": "ui_modal_my05c8nh_5893",
+          "uiSteps": [
+            {
+              "id": "ui_modal_my05c8nh_5893_sec_0",
+              "mode": "target",
+              "targetSelector": "any_enemy"
+            }
+          ],
+          "midChain": true
+        },
+        {
           "action": "damage",
-          "target": "any_enemy",
+          "target": "target",
           "value": 2
         }
       ],
@@ -44,92 +70,165 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "gb8dmr:449",
+    "abilitiesHash": "1nfbggb:785",
     "nodes": [
       {
-        "id": "event_mxgsv0pm_53526",
+        "id": "event_my04nh67_3917",
         "kind": "event",
-        "x": 32,
-        "y": 96,
+        "x": -64,
+        "y": 48,
         "data": {
           "abilityId": "ca_xethea_action_1",
           "category": "Action",
           "fromZone": "Void",
           "toZone": "Scrapyard",
-          "text": "(Action) Void(Scrapyard): Void a card that isn't \"C'xethea The Sharpshooter \" from your SY, then deal 2 damage to an enemy card."
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Void(Scrapyard): Void a card that isn't \"C'xethea The Sharpshooter \" from your SY, then deal 2 damage to an enemy card."
         }
       },
       {
-        "id": "action_mxgsv0pm_53527",
+        "id": "action_my04vvdo_4947",
         "kind": "action",
-        "x": 416,
+        "x": 1136,
         "y": 32,
         "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsv0pm_53529",
-        "kind": "action",
-        "x": 800,
-        "y": 48,
-        "data": {
           "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
           "toZone": "VOID"
         }
       },
       {
-        "id": "action_mxgsv0pm_53532",
+        "id": "filter_my04werz_5080",
+        "kind": "filter",
+        "x": 208,
+        "y": 272,
+        "data": {
+          "filterOp": "exclude",
+          "nameMode": "name_not_contains",
+          "nameText": "Ca'xethea The Sharpshooter"
+        }
+      },
+      {
+        "id": "action_my04x0nu_5083",
         "kind": "action",
-        "x": 1184,
-        "y": 64,
+        "x": 1616,
+        "y": 336,
         "data": {
           "actionType": "damage",
           "target": "any_enemy",
-          "value": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "value": "2",
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "ui_modal_my05asrh_5728",
+        "kind": "ui_modal",
+        "x": 512,
+        "y": 64,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "",
+              "mode": "search",
+              "title": "",
+              "prompt": "",
+              "fromOwner": "self",
+              "fromZone": "SCRAPYARD",
+              "fromZones": [
+                "SCRAPYARD"
+              ],
+              "amountExpr": "",
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "ui_modal_my05c8nh_5893",
+        "kind": "ui_modal",
+        "x": 1472,
+        "y": 32,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "",
+              "mode": "target",
+              "title": "",
+              "prompt": "",
+              "target": "any_enemy",
+              "cardType": "",
+              "group": ""
+            }
+          ]
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsv0pm_53526",
+        "from": "event_my04nh67_3917",
         "fp": "execOut",
-        "to": "action_mxgsv0pm_53527",
+        "to": "ui_modal_my05asrh_5728",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsv0pm_53527",
+        "from": "filter_my04werz_5080",
+        "fp": "filterOut",
+        "to": "ui_modal_my05asrh_5728",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my05asrh_5728",
         "fp": "execOut",
-        "to": "action_mxgsv0pm_53529",
+        "to": "action_my04vvdo_4947",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsv0pm_53527",
+        "from": "ui_modal_my05asrh_5728",
         "fp": "targetOut",
-        "to": "action_mxgsv0pm_53529",
+        "to": "action_my04vvdo_4947",
         "tp": "targetIn"
       },
       {
-        "from": "action_mxgsv0pm_53529",
+        "from": "action_my04vvdo_4947",
         "fp": "execOut",
-        "to": "action_mxgsv0pm_53532",
+        "to": "ui_modal_my05c8nh_5893",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "ui_modal_my05c8nh_5893",
+        "fp": "execOut",
+        "to": "action_my04x0nu_5083",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my05c8nh_5893",
+        "fp": "targetOut",
+        "to": "action_my04x0nu_5083",
+        "tp": "targetIn"
       }
     ]
   },

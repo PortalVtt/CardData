@@ -12,8 +12,135 @@
     {
       "id": "flexing_play_1",
       "type": "Play",
-      "text": "Target an allied unit. It gains +2/+0 until the end of the turn."
+      "require": "target_count('json:{\"select\":\"any_ally\",\"where\":\"target.type == __sq__UNIT__sq__\",\"pick_policy\":\"player\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"player\",\"count\":1},\"order\":{}}}') >= 1",
+      "run": [
+        {
+          "action": "buff",
+          "target": {
+            "select": "any_ally",
+            "where": "target.type == 'UNIT'",
+            "pick_policy": "player",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            }
+          },
+          "atk": 2,
+          "hp": 0,
+          "duration": "turn"
+        }
+      ],
+      "text": "Target an allied unit. It gains +2/+0 until the end of the turn.",
+      "textDisplayOnly": true
     }
   ],
-  "effect": "Target an allied unit. It gains +2/+0 until the end of the turn."
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1vidzct:766",
+    "nodes": [
+      {
+        "id": "event_my4d8u03_1805",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "flexing_play_1",
+          "category": "Play",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Target an allied unit. It gains +2/+0 until the end of the turn."
+        }
+      },
+      {
+        "id": "action_my4d944l_1806",
+        "kind": "action",
+        "x": 496,
+        "y": 16,
+        "data": {
+          "actionType": "buff",
+          "atk": "2",
+          "duration": "turn"
+        }
+      },
+      {
+        "id": "target_select_my4d9gq7_1808",
+        "kind": "target_select",
+        "x": -464,
+        "y": 432,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "target_read_my4d9m8g_1810",
+        "kind": "target_read",
+        "x": 32,
+        "y": 240,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_my4d8u03_1805",
+        "fp": "execOut",
+        "to": "action_my4d944l_1806",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_my4d9gq7_1808",
+        "fp": "targetOut",
+        "to": "action_my4d944l_1806",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_select_my4d9gq7_1808",
+        "fp": "targetOut",
+        "to": "target_read_my4d9m8g_1810",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_my4d9m8g_1810",
+        "fp": "boolOut",
+        "to": "event_my4d8u03_1805",
+        "tp": "condIn"
+      }
+    ]
+  }
 }

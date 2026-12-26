@@ -20,7 +20,34 @@
       "run": [
         {
           "action": "buff",
-          "target": "all_allies",
+          "target": {
+            "select": "all_allies",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "lane_filter": [
+              {
+                "kind": "has_field_named",
+                "value": "Dense Ocean"
+              }
+            ]
+          },
           "atk": 1,
           "hp": 1,
           "permanent": true
@@ -36,7 +63,7 @@
         {
           "action": "damage",
           "target": "enemy_in_lane",
-          "value": "board.count_name('Dense Ocean')"
+          "value": "lane_count('__LANE_URL:%5B%7B%22kind%22%3A%22has_field_named%22%2C%22value%22%3A%22Dense%20Ocean%22%7D%5D')"
         }
       ],
       "text": "Deal X damage to an enemy card in this lane. X is equal to the number of Dense Oceans on the battlefield."
@@ -59,34 +86,112 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "md96tz:790",
+    "abilitiesHash": "8zxcrz:1171",
     "nodes": [
       {
-        "id": "event_mxgsgsye_22134",
+        "id": "event_my0tl0tb_603",
         "kind": "event",
         "x": 32,
-        "y": 128,
+        "y": 32,
         "data": {
-          "abilityId": "waveblaster_vexa_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) All allied units in the same lane as Dense Ocean gain +1/+1"
+          "text": "All allied units in the same lane as Dense Ocean gain +1/+1 (Action) Deal X damage to an enemy card in this lane. X is equal to the number of Dense Oceans on the battlefield.",
+          "abilityId": "waveblaster_vexa_arrival_1",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_mxgsgsye_22135",
+        "id": "action_my0tl0tb_604",
         "kind": "action",
-        "x": 416,
-        "y": 32,
+        "x": 880,
+        "y": 128,
         "data": {
           "actionType": "buff",
           "target": "all_allies",
           "atk": 1,
           "hp": 1,
           "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_my0tl0tb_606",
+        "kind": "event",
+        "x": -144,
+        "y": 816,
+        "data": {
+          "category": "Action",
+          "text": "Deal X damage to an enemy card in this lane. X is equal to the number of Dense Oceans on the battlefield.",
+          "abilityId": "waveblaster_vexa_action_2",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my0tl0tb_607",
+        "kind": "action",
+        "x": 592,
+        "y": 848,
+        "data": {
+          "actionType": "damage",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_my0tl0tb_611",
+        "kind": "event",
+        "x": 32,
+        "y": 1600,
+        "data": {
+          "category": "Passive",
+          "text": "Unaffected by the effect of a Dense Ocean",
+          "abilityId": "waveblaster_vexa_passive_3",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "aura_my0tl0tb_612",
+        "kind": "aura",
+        "x": 416,
+        "y": 1616,
+        "data": {
+          "subMode": "restriction_immunity",
+          "restrictionRule": "immuneToCardName",
+          "restrictions": {
+            "immuneToCardName": "Dense Ocean"
+          },
+          "immuneToCardName": "Dense Ocean"
+        }
+      },
+      {
+        "id": "target_select_my0tlh0p_614",
+        "kind": "target_select",
+        "x": 432,
+        "y": 192,
+        "data": {
           "targetSpec": {
             "scope": {
               "side": "ally",
@@ -101,98 +206,63 @@
         }
       },
       {
-        "id": "event_mxgsgsye_22137",
-        "kind": "event",
-        "x": 32,
-        "y": 512,
+        "id": "lane_filter_my0trvjp_705",
+        "kind": "lane_filter",
+        "x": -192,
+        "y": 400,
         "data": {
-          "abilityId": "waveblaster_vexa_action_2",
-          "category": "Action",
-          "text": "(Action) Deal X damage to an enemy card in this lane.  X is equal to the number of Dense Oceans on the battlefield."
-        }
-      },
-      {
-        "id": "action_mxgsgsye_22138",
-        "kind": "action",
-        "x": 416,
-        "y": 608,
-        "data": {
-          "actionType": "damage",
-          "value": "board.count_name('Dense Ocean')",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "let_var_mxgsgsyf_22140",
-        "kind": "let_var",
-        "x": 32,
-        "y": 768,
-        "data": {
-          "builderMode": "raw",
-          "leftOperand": "source.atk",
-          "mathOp": "none",
-          "rightOperand": "1",
-          "scaleOperand": "2",
-          "formula": "board.count_name('Dense Ocean')"
-        }
-      },
-      {
-        "id": "event_mxgsgsyf_22142",
-        "kind": "event",
-        "x": 32,
-        "y": 1088,
-        "data": {
-          "abilityId": "waveblaster_vexa_passive_3",
-          "category": "Passive",
-          "text": "(Passive) Unaffected by the effect of a Dense Ocean"
-        }
-      },
-      {
-        "id": "aura_mxgsgsyf_22143",
-        "kind": "aura",
-        "x": 416,
-        "y": 1056,
-        "data": {
-          "subMode": "restriction_immunity",
-          "restrictionRule": "immuneToCardName",
-          "immuneToCardName": "Dense Ocean",
-          "restrictions": {
-            "immuneToCardName": "Dense Ocean"
-          }
+          "laneUiMode": "rule",
+          "relativeSlots": {
+            "left": false,
+            "center": false,
+            "right": false
+          },
+          "laneFilterKind": "has_field_named",
+          "fieldName": "Dense Ocean",
+          "value": "Dense Ocean",
+          "showStatPins": true
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsgsye_22134",
+        "from": "event_my0tl0tb_606",
         "fp": "execOut",
-        "to": "action_mxgsgsye_22135",
+        "to": "action_my0tl0tb_607",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgsgsye_22137",
+        "from": "event_my0tl0tb_611",
         "fp": "execOut",
-        "to": "action_mxgsgsye_22138",
+        "to": "aura_my0tl0tb_612",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "let_var_mxgsgsyf_22140",
-        "fp": "varOut",
-        "to": "action_mxgsgsye_22138",
+        "from": "event_my0tl0tb_603",
+        "fp": "execOut",
+        "to": "action_my0tl0tb_604",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "lane_filter_my0trvjp_705",
+        "fp": "laneOut",
+        "to": "target_select_my0tlh0p_614",
+        "tp": "laneIn"
+      },
+      {
+        "from": "target_select_my0tlh0p_614",
+        "fp": "targetOut",
+        "to": "action_my0tl0tb_604",
+        "tp": "targetIn"
+      },
+      {
+        "from": "lane_filter_my0trvjp_705",
+        "fp": "countOut",
+        "to": "action_my0tl0tb_607",
         "tp": "valIn"
-      },
-      {
-        "from": "event_mxgsgsyf_22142",
-        "fp": "execOut",
-        "to": "aura_mxgsgsyf_22143",
-        "tp": "execIn",
-        "exec": 1
       }
     ]
   },

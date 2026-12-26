@@ -13,23 +13,71 @@
       "id": "shifting_of_the_outer_play_1",
       "type": "Play",
       "textDisplayOnly": true,
-      "run": [
+      "pay": {
+        "cost": "X"
+      },
+      "ui_steps": [
         {
-          "action": "choice",
-          "prompt": "Choose an ability effect:",
-          "pick_count": 1,
-          "optionLabels": [
-            "Cost(X): Send X cards from Void to SY",
-            "Cost(X): Send X cards from SY to Void"
-          ],
-          "options": [
+          "id": "ui_modal_my0bv6vi_12746",
+          "mode": "composite",
+          "title": "Choose an ability effect:",
+          "sections": [
             {
-              "label": "Cost(X): Send X cards from Void to SY",
-              "effects": []
+              "id": "ui_modal_my0bv6vi_12746_sec_0",
+              "mode": "choice",
+              "options": [
+                {
+                  "index": 0,
+                  "label": "Cost(X): Send X cards from Void to SY"
+                },
+                {
+                  "index": 1,
+                  "label": "Cost(X): Send X cards from SY to Void"
+                }
+              ],
+              "pickCount": 0
             },
             {
-              "label": "Cost(X): Send X cards from SY to Void",
-              "effects": []
+              "id": "sec_my0bwhn2_1_usq",
+              "mode": "pay",
+              "costType": "X",
+              "amountExpr": "X"
+            }
+          ]
+        }
+      ],
+      "run": [
+        {
+          "if": "context.choice_index == 0",
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "VOID",
+              "to_zone": "NONE",
+              "value": "X"
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "SCRAPYARD"
+            }
+          ],
+          "else": [
+            {
+              "if": "context.choice_index == 1",
+              "then": [
+                {
+                  "action": "search",
+                  "from_zone": "SCRAPYARD",
+                  "to_zone": "NONE",
+                  "value": "X"
+                },
+                {
+                  "action": "move_zone",
+                  "target": "searched_cards",
+                  "to_zone": "VOID"
+                }
+              ]
             }
           ]
         }
@@ -39,41 +87,159 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "ywda3k:533",
+    "abilitiesHash": "1lruvvf:1008",
     "nodes": [
       {
-        "id": "event_mxgsv39j_53970",
+        "id": "event_my0buxsd_12743",
         "kind": "event",
         "x": 32,
-        "y": 64,
+        "y": 32,
         "data": {
           "abilityId": "shifting_of_the_outer_play_1",
           "category": "Play",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
           "text": "Activate 1 of the following effects. - Cost(X): Send X cards from your Void to SY. - Cost(X): Send X cards from your SY to the void."
         }
       },
       {
-        "id": "control_choice_mxgsv39j_53971",
-        "kind": "control_choice",
-        "x": 416,
-        "y": 32,
+        "id": "ui_modal_my0bv6vi_12746",
+        "kind": "ui_modal",
+        "x": 400,
+        "y": 176,
         "data": {
-          "pickCount": 1,
-          "prompt": "Choose an ability effect:",
-          "optionLabels": [
-            "Cost(X): Send X cards from Void to SY",
-            "Cost(X): Send X cards from SY to Void"
+          "modalAction": "open",
+          "title": "Choose an ability effect:",
+          "sections": [
+            {
+              "id": "",
+              "mode": "choice",
+              "title": "",
+              "prompt": "",
+              "pickCount": "",
+              "optionLabels": [
+                "Cost(X): Send X cards from Void to SY",
+                "Cost(X): Send X cards from SY to Void"
+              ]
+            },
+            {
+              "id": "sec_my0bwhn2_1_usq",
+              "mode": "pay",
+              "title": "",
+              "costType": "X",
+              "amountExpr": "X"
+            }
           ]
+        }
+      },
+      {
+        "id": "action_my0bwqvi_12748",
+        "kind": "action",
+        "x": 816,
+        "y": 176,
+        "data": {
+          "actionType": "search",
+          "fromZone": "VOID",
+          "fromZones": [
+            "VOID"
+          ]
+        }
+      },
+      {
+        "id": "action_my0bxntv_12751",
+        "kind": "action",
+        "x": 1184,
+        "y": 176,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "action_my0bxvbx_12754",
+        "kind": "action",
+        "x": 816,
+        "y": 592,
+        "data": {
+          "actionType": "search",
+          "fromZone": "SCRAPYARD",
+          "fromZones": [
+            "SCRAPYARD"
+          ]
+        }
+      },
+      {
+        "id": "action_my0bxvbx_12755",
+        "kind": "action",
+        "x": 1168,
+        "y": 592,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "VOID"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsv39j_53970",
+        "from": "event_my0buxsd_12743",
         "fp": "execOut",
-        "to": "control_choice_mxgsv39j_53971",
+        "to": "ui_modal_my0bv6vi_12746",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "ui_modal_my0bv6vi_12746",
+        "fp": "optOut1",
+        "to": "action_my0bwqvi_12748",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my0bv6vi_12746",
+        "fp": "secRes_1_varOut",
+        "to": "action_my0bwqvi_12748",
+        "tp": "valIn"
+      },
+      {
+        "from": "action_my0bwqvi_12748",
+        "fp": "execOut",
+        "to": "action_my0bxntv_12751",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my0bwqvi_12748",
+        "fp": "targetOut",
+        "to": "action_my0bxntv_12751",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_my0bxvbx_12754",
+        "fp": "execOut",
+        "to": "action_my0bxvbx_12755",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my0bxvbx_12754",
+        "fp": "targetOut",
+        "to": "action_my0bxvbx_12755",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ui_modal_my0bv6vi_12746",
+        "fp": "optOut2",
+        "to": "action_my0bxvbx_12754",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my0bv6vi_12746",
+        "fp": "secRes_1_varOut",
+        "to": "action_my0bxvbx_12754",
+        "tp": "valIn"
       }
     ]
   },

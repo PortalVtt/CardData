@@ -13,21 +13,52 @@
       "id": "sprint_play_1",
       "type": "Play",
       "textDisplayOnly": true,
+      "require": "target_count('json:{\"select\":\"all_allies\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1",
       "ui_steps": [
         {
-          "id": "ui_modal_mxims9lk_23220_sec_0",
+          "id": "sec_my2v3q8b_0_jm8",
           "mode": "target",
-          "targetSelector": "any_ally"
-        },
-        {
-          "id": "ui_modal_mximr8e3_22442_sec_0",
-          "mode": "lane"
+          "exactCount": true,
+          "targetSelector": {
+            "select": "all_allies",
+            "where": "target.type == 'UNIT'",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          }
         }
       ],
       "run": [
         {
+          "action": "open_ui_modal",
+          "modalId": "ui_modal_my2v4fbi_878",
+          "uiSteps": [
+            {
+              "id": "sec_my2v4hn4_0_z4q",
+              "mode": "lane"
+            }
+          ],
+          "midChain": true
+        },
+        {
           "action": "move_lane",
-          "target": "any_ally",
+          "target": "target",
           "move_mode": "move",
           "destination": "target_lane",
           "lane_filter": [
@@ -43,68 +74,107 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "sqnauw:451",
+    "abilitiesHash": "8w9c0x:1011",
     "nodes": [
       {
-        "id": "event_mxgsk5z0_31172",
+        "id": "event_my2uzizf_525",
         "kind": "event",
-        "x": -160,
-        "y": 48,
+        "x": 32,
+        "y": 32,
         "data": {
           "category": "Play",
           "text": "Move an allied unit on the battlefield to another lane.",
-          "abilityId": "sprint_play_1"
+          "abilityId": "sprint_play_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_mxgsk5z0_31173",
+        "id": "action_my2uzizg_530",
         "kind": "action",
-        "x": 416,
-        "y": 32,
+        "x": 2080,
+        "y": 352,
         "data": {
           "actionType": "move_lane",
           "target": "any_ally",
           "destination": "target_lane",
           "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "ui_modal_mximr8e3_22442",
-        "kind": "ui_modal",
-        "x": 128,
-        "y": 240,
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "id": "",
-              "mode": "lane",
-              "title": "",
-              "prompt": ""
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
             }
-          ]
+          }
         }
       },
       {
-        "id": "ui_modal_mxims9lk_23220",
+        "id": "math_expr_my2uzizg_533",
+        "kind": "math_expr",
+        "x": 1696,
+        "y": 416,
+        "data": {
+          "mathOp": "sub",
+          "valA": "0",
+          "valB": "1"
+        }
+      },
+      {
+        "id": "ui_modal_my2v3mnm_875",
         "kind": "ui_modal",
-        "x": 32,
-        "y": 576,
+        "x": 864,
+        "y": 320,
         "data": {
           "modalAction": "open",
           "sections": [
             {
-              "id": "",
-              "mode": "target",
+              "responder": "self",
               "title": "",
               "prompt": "",
-              "target": "any_ally",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "X",
               "cardType": "",
               "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "target",
+              "id": "sec_my2v3q8b_0_jm8",
+              "mode": "target",
+              "target": "any_ally",
+              "minCount": 1,
+              "maxCount": 1,
+              "exactCount": true,
               "targetSpec": {
                 "scope": {
                   "side": "ally",
@@ -126,41 +196,135 @@
                 "order": {}
               }
             }
+          ],
+          "useDynamicInputs": true
+        }
+      },
+      {
+        "id": "ui_modal_my2v4fbi_878",
+        "kind": "ui_modal",
+        "x": 1280,
+        "y": 368,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "X",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "lane",
+              "id": "sec_my2v4hn4_0_z4q",
+              "mode": "lane"
+            }
           ]
+        }
+      },
+      {
+        "id": "target_select_my2v5egs_898",
+        "kind": "target_select",
+        "x": 32,
+        "y": 400,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "target_read_my2v5x1r_920",
+        "kind": "target_read",
+        "x": 480,
+        "y": 592,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
         }
       }
     ],
     "edges": [
       {
-        "from": "ui_modal_mximr8e3_22442",
-        "fp": "laneOut",
-        "to": "action_mxgsk5z0_31173",
-        "tp": "laneIn"
-      },
-      {
-        "from": "ui_modal_mximr8e3_22442",
+        "from": "ui_modal_my2v3mnm_875",
         "fp": "execOut",
-        "to": "action_mxgsk5z0_31173",
+        "to": "ui_modal_my2v4fbi_878",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ui_modal_mxims9lk_23220",
+        "from": "ui_modal_my2v4fbi_878",
+        "fp": "varOut",
+        "to": "math_expr_my2uzizg_533",
+        "tp": "valIn1"
+      },
+      {
+        "from": "math_expr_my2uzizg_533",
+        "fp": "varOut",
+        "to": "action_my2uzizg_530",
+        "tp": "laneIndexIn"
+      },
+      {
+        "from": "ui_modal_my2v4fbi_878",
+        "fp": "execOut",
+        "to": "action_my2uzizg_530",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my2v3mnm_875",
         "fp": "targetOut",
-        "to": "action_mxgsk5z0_31173",
+        "to": "action_my2uzizg_530",
         "tp": "targetIn"
       },
       {
-        "from": "event_mxgsk5z0_31172",
-        "fp": "execOut",
-        "to": "ui_modal_mxims9lk_23220",
-        "tp": "execIn",
-        "exec": 1
+        "from": "target_select_my2v5egs_898",
+        "fp": "targetOut",
+        "to": "ui_modal_my2v3mnm_875",
+        "tp": "targetIn"
       },
       {
-        "from": "ui_modal_mxims9lk_23220",
+        "from": "target_select_my2v5egs_898",
+        "fp": "targetOut",
+        "to": "target_read_my2v5x1r_920",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_my2v5x1r_920",
+        "fp": "boolOut",
+        "to": "event_my2uzizf_525",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_my2uzizf_525",
         "fp": "execOut",
-        "to": "ui_modal_mximr8e3_22442",
+        "to": "ui_modal_my2v3mnm_875",
         "tp": "execIn",
         "exec": 1
       }

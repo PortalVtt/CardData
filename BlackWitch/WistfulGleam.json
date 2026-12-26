@@ -19,20 +19,21 @@
       "textDisplayOnly": true,
       "run": [
         {
-          "action": "create_token",
-          "create_pool": {
-            "token_mode": "tokens_only",
-            "random": true,
-            "group": "Black Witch"
-          },
-          "to_zone": "NONE",
-          "value": 1
+          "action": "manifest",
+          "group": "Black Witch",
+          "token_mode": "tokens_only",
+          "random_pick": true,
+          "select_count": 1,
+          "pool_size": "all",
+          "to_zone": "HAND",
+          "to_side": "self",
+          "soft": false
         },
         {
           "action": "move_zone",
           "target": "created_cards",
           "to_zone": "HAND",
-          "to_side": "enemy"
+          "to_side": "self"
         }
       ],
       "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand."
@@ -42,15 +43,6 @@
       "type": "Passive",
       "textDisplayOnly": true,
       "require": "enemy_commander.hand_count > commander.hand_count",
-      "run": [
-        {
-          "action": "buff",
-          "target": "self",
-          "atk": 1,
-          "hp": 0,
-          "duration": "turn"
-        }
-      ],
       "aura": {
         "target": "self",
         "atk": 1,
@@ -62,62 +54,68 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1954hor:781",
+    "abilitiesHash": "16ky7sl:725",
     "nodes": [
       {
-        "id": "event_mxgsmadn_35635",
+        "id": "event_my1hqb1n_1335",
         "kind": "event",
         "x": 32,
-        "y": 96,
+        "y": 48,
         "data": {
           "abilityId": "wistful_gleam_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Create a random Black Witch \"Sigil\" card, add it to the enemy hand."
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand."
         }
       },
       {
-        "id": "action_mxgsmadn_35636",
+        "id": "action_my1hqb1n_1338",
         "kind": "action",
-        "x": 416,
-        "y": 48,
+        "x": 800,
+        "y": 80,
         "data": {
-          "actionType": "create_token",
+          "actionType": "move_zone",
+          "target": "created_cards",
           "value": 1,
-          "createMode": "pool",
+          "fromZone": "SCRAPYARD",
           "stealMode": "hand_random",
+          "toZone": "HAND",
+          "toSide": "self",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "recoverMode": "recover_used",
+          "costDelta": 0
         }
       },
       {
-        "id": "action_mxgsmadn_35638",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "toSide": "enemy",
-          "deckPosition": "bottom"
-        }
-      },
-      {
-        "id": "event_mxgsmadn_35641",
+        "id": "event_my1hqb1n_1341",
         "kind": "event",
         "x": 32,
         "y": 448,
         "data": {
           "abilityId": "wistful_gleam_passive_2",
           "category": "Passive",
-          "text": "(Passive) Whenever the cards in the enemy hand more than you, gain +1/+0"
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Whenever the cards in the enemy hand more than you, gain +1/+0"
         }
       },
       {
-        "id": "aura_mxgsmadn_35642",
+        "id": "aura_my1hqb1n_1350",
         "kind": "aura",
-        "x": 800,
-        "y": 576,
+        "x": 1184,
+        "y": 832,
         "data": {
           "subMode": "stat_keyword",
           "target": "self",
@@ -126,10 +124,10 @@
         }
       },
       {
-        "id": "cond_compare_mxgsmadn_35644",
+        "id": "cond_compare_my1hqb1n_1352",
         "kind": "cond_compare",
-        "x": 416,
-        "y": 816,
+        "x": 800,
+        "y": 1184,
         "data": {
           "left": "0",
           "op": ">",
@@ -137,91 +135,80 @@
         }
       },
       {
-        "id": "board_data_mxgsmadn_35646",
+        "id": "board_data_my1hqb1n_1354",
         "kind": "board_data",
-        "x": 32,
-        "y": 704,
+        "x": 416,
+        "y": 1120,
         "data": {
           "field": "enemy_commander.hand_count"
         }
       },
       {
-        "id": "board_data_mxgsmadn_35648",
+        "id": "board_data_my1hqb1n_1356",
         "kind": "board_data",
-        "x": 32,
-        "y": 944,
+        "x": 416,
+        "y": 1312,
         "data": {
           "field": "commander.hand_count"
         }
       },
       {
-        "id": "action_mxgsmadn_35650",
+        "id": "action_my1hqnth_1360",
         "kind": "action",
-        "x": 1184,
-        "y": 544,
+        "x": 384,
+        "y": 32,
         "data": {
-          "actionType": "buff",
-          "atk": 1,
-          "hp": 0,
-          "duration": "turn",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "actionType": "manifest",
+          "filterGroup": "Black Witch",
+          "poolSize": "all",
+          "toZone": "HAND",
+          "randomPick": true
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsmadn_35635",
-        "fp": "execOut",
-        "to": "action_mxgsmadn_35636",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsmadn_35636",
-        "fp": "execOut",
-        "to": "action_mxgsmadn_35638",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsmadn_35636",
-        "fp": "targetOut",
-        "to": "action_mxgsmadn_35638",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgsmadn_35641",
-        "fp": "execOut",
-        "to": "aura_mxgsmadn_35642",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgsmadn_35644",
+        "from": "cond_compare_my1hqb1n_1352",
         "fp": "boolOut",
-        "to": "aura_mxgsmadn_35642",
+        "to": "aura_my1hqb1n_1350",
         "tp": "condIn"
       },
       {
-        "from": "board_data_mxgsmadn_35646",
+        "from": "board_data_my1hqb1n_1354",
         "fp": "varOut",
-        "to": "cond_compare_mxgsmadn_35644",
+        "to": "cond_compare_my1hqb1n_1352",
         "tp": "leftIn"
       },
       {
-        "from": "board_data_mxgsmadn_35648",
+        "from": "board_data_my1hqb1n_1356",
         "fp": "varOut",
-        "to": "cond_compare_mxgsmadn_35644",
+        "to": "cond_compare_my1hqb1n_1352",
         "tp": "rightIn"
       },
       {
-        "from": "aura_mxgsmadn_35642",
+        "from": "event_my1hqb1n_1335",
         "fp": "execOut",
-        "to": "action_mxgsmadn_35650",
+        "to": "action_my1hqnth_1360",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my1hqnth_1360",
+        "fp": "execOut",
+        "to": "action_my1hqb1n_1338",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my1hqnth_1360",
+        "fp": "targetOut",
+        "to": "action_my1hqb1n_1338",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_my1hqb1n_1341",
+        "fp": "execOut",
+        "to": "aura_my1hqb1n_1350",
         "tp": "execIn",
         "exec": 1
       }

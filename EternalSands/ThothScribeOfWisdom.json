@@ -25,7 +25,15 @@
           "value": 1,
           "search_pool": {
             "type": "unit",
-            "min_cost": 4
+            "min_cost": 4,
+            "rules": [
+              {
+                "kind": "stat",
+                "field": "cost",
+                "op": "even",
+                "value": 0
+              }
+            ]
           }
         },
         {
@@ -44,15 +52,28 @@
         "from": "Hand"
       },
       "pay": {
-        "cost": 1,
-        "forced": true
+        "cost": 1
       },
+      "ui_steps": [
+        {
+          "id": "ui_modal_my0e2rtn_2160_sec_0",
+          "mode": "pay",
+          "costType": "X",
+          "amountExpr": 1
+        }
+      ],
       "run": [
         {
           "action": "transform",
           "target": "self",
-          "into_card_id": "Statue of Thoth",
-          "deploy": true
+          "into_card_id": "statue-of-thoth"
+        },
+        {
+          "action": "deploy",
+          "card_id": "Knight",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
         }
       ],
       "text": "Hand,Cost(1): Transform this card to Statue of Thoth, then deploy it."
@@ -60,28 +81,35 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "bxa74r:656",
+    "abilitiesHash": "1wx91kb:873",
     "nodes": [
       {
-        "id": "event_mxgsp7c1_46169",
+        "id": "event_my0e18fn_2144",
         "kind": "event",
         "x": 32,
         "y": 32,
         "data": {
           "abilityId": "thoth_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Add a unit that costs at least 4 and is an even number from your deck to your hand."
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Add a unit that costs at least 4 and is an even number from your deck to your hand."
         }
       },
       {
-        "id": "action_mxgsp7c1_46170",
+        "id": "action_my0e18fn_2145",
         "kind": "action",
-        "x": 416,
-        "y": 112,
+        "x": 544,
+        "y": 32,
         "data": {
           "actionType": "search",
           "value": 1,
           "stealMode": "deck_top",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -90,10 +118,10 @@
         }
       },
       {
-        "id": "filter_mxgsp7c1_46172",
+        "id": "filter_my0e18fn_2147",
         "kind": "filter",
-        "x": 32,
-        "y": 288,
+        "x": -80,
+        "y": 336,
         "data": {
           "filterOp": "cost",
           "costMode": "min",
@@ -101,94 +129,160 @@
         }
       },
       {
-        "id": "action_mxgsp7c1_46174",
+        "id": "action_my0e18fo_2149",
         "kind": "action",
-        "x": 800,
-        "y": 112,
+        "x": 928,
+        "y": 144,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "DECK"
+          "target": "searched_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "HAND",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
         }
       },
       {
-        "id": "event_mxgsp7c1_46177",
+        "id": "event_my0e18fo_2152",
         "kind": "event",
         "x": 32,
-        "y": 688,
+        "y": 640,
         "data": {
           "abilityId": "thoth_action_2",
           "category": "Action",
           "fromZone": "Hand",
-          "text": "(Action) Hand,Cost(1): Transform this card to Statue of Thoth, then deploy it."
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Hand,Cost(1): Transform this card to Statue of Thoth, then deploy it."
         }
       },
       {
-        "id": "pay_mxgsp7c1_46178",
-        "kind": "pay",
-        "x": 416,
-        "y": 640,
-        "data": {
-          "costType": "cost",
-          "amount": 1
-        }
-      },
-      {
-        "id": "action_mxgsp7c1_46180",
+        "id": "action_my0e18fo_2155",
         "kind": "action",
-        "x": 800,
-        "y": 656,
+        "x": 816,
+        "y": 640,
         "data": {
           "actionType": "transform",
           "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoCardId": "Statue of Thoth",
+          "intoCardId": "statue-of-thoth",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "deployOnTransform": true
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "filter_my0e1v13_2157",
+        "kind": "filter",
+        "x": 240,
+        "y": 352,
+        "data": {
+          "filterOp": "stat",
+          "statField": "cost",
+          "statOp": "even"
+        }
+      },
+      {
+        "id": "ui_modal_my0e2rtn_2160",
+        "kind": "ui_modal",
+        "x": 416,
+        "y": 656,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "",
+              "mode": "pay",
+              "title": "",
+              "prompt": "",
+              "costType": "X",
+              "amountExpr": "1",
+              "optional": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_my0ebo9o_2297",
+        "kind": "action",
+        "x": 1200,
+        "y": 640,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "BATTLEFIELD"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsp7c1_46169",
+        "from": "event_my0e18fn_2144",
         "fp": "execOut",
-        "to": "action_mxgsp7c1_46170",
+        "to": "action_my0e18fn_2145",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "filter_mxgsp7c1_46172",
-        "fp": "filterOut",
-        "to": "action_mxgsp7c1_46170",
-        "tp": "filterIn"
-      },
-      {
-        "from": "action_mxgsp7c1_46170",
+        "from": "action_my0e18fn_2145",
         "fp": "execOut",
-        "to": "action_mxgsp7c1_46174",
+        "to": "action_my0e18fo_2149",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsp7c1_46170",
+        "from": "action_my0e18fn_2145",
         "fp": "targetOut",
-        "to": "action_mxgsp7c1_46174",
+        "to": "action_my0e18fo_2149",
         "tp": "targetIn"
       },
       {
-        "from": "event_mxgsp7c1_46177",
+        "from": "filter_my0e18fn_2147",
+        "fp": "filterOut",
+        "to": "filter_my0e1v13_2157",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my0e1v13_2157",
+        "fp": "filterOut",
+        "to": "action_my0e18fn_2145",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_my0e18fo_2152",
         "fp": "execOut",
-        "to": "pay_mxgsp7c1_46178",
+        "to": "ui_modal_my0e2rtn_2160",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "pay_mxgsp7c1_46178",
+        "from": "ui_modal_my0e2rtn_2160",
         "fp": "execOut",
-        "to": "action_mxgsp7c1_46180",
+        "to": "action_my0e18fo_2155",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "action_my0e18fo_2155",
+        "fp": "execOut",
+        "to": "action_my0ebo9o_2297",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my0e18fo_2155",
+        "fp": "targetOut",
+        "to": "action_my0ebo9o_2297",
+        "tp": "targetIn"
       }
     ]
   },

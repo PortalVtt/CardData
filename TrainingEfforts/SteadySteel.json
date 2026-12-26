@@ -16,13 +16,426 @@
     {
       "id": "steady_steel_arrival_1",
       "type": "Arrival",
-      "text": "Choose 1 of the following effects, up to the number of other allied units with ATK higher than their base ATK - 1: Draw a card. - 2: Add a Training Efforts card that isn't Steady Steel from your Deck to your hand - 3: Add a Training Efforts card that isn't Steady Steel from your Deck to your hand and draw a card."
+      "ui_steps": [
+        {
+          "id": "ss_ch",
+          "mode": "choice",
+          "options": [
+            {
+              "index": 0,
+              "label": "Draw a card"
+            },
+            {
+              "index": 1,
+              "label": "Add a Training Efforts (not Steady Steel) from Deck to Hand"
+            },
+            {
+              "index": 2,
+              "label": "Add a Training Efforts (not Steady Steel) from Deck to Hand & draw 1"
+            }
+          ],
+          "unlockUpToExpr": "target_count('json:{\"select\":\"all_allies\",\"where\":\"target.type == __sq__UNIT__sq__ and target.instanceId != source.instanceId\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"stat\",\"field\":\"atk\",\"op\":\">\",\"rhsField\":\"base_atk\"}]}')"
+        }
+      ],
+      "run": [
+        {
+          "if": "context.choice_index == 0",
+          "then": [
+            {
+              "action": "draw",
+              "player": "self",
+              "value": 1
+            }
+          ],
+          "else": [
+            {
+              "if": "context.choice_index == 1",
+              "then": [
+                {
+                  "action": "search",
+                  "step_id": "ss_pk2",
+                  "from_zone": "DECK",
+                  "to_zone": "NONE",
+                  "value": 1,
+                  "search_pool": {
+                    "group": "Training Efforts"
+                  },
+                  "filter": "!contains(target.name, 'Steady Steel')"
+                },
+                {
+                  "action": "move_zone",
+                  "target": "search_step:ss_pk2",
+                  "to_zone": "HAND"
+                }
+              ],
+              "else": [
+                {
+                  "if": "context.choice_index == 2",
+                  "then": [
+                    {
+                      "action": "search",
+                      "step_id": "ss_pk3",
+                      "from_zone": "DECK",
+                      "to_zone": "NONE",
+                      "value": 1,
+                      "search_pool": {
+                        "group": "Training Efforts"
+                      },
+                      "filter": "!contains(target.name, 'Steady Steel')"
+                    },
+                    {
+                      "action": "move_zone",
+                      "target": "search_step:ss_pk3",
+                      "to_zone": "HAND"
+                    },
+                    {
+                      "action": "draw",
+                      "player": "self",
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Choose 1 of the following effects, up to the number of other allied units with ATK higher than their base ATK - 1: Draw a card. - 2: Add a Training Efforts card that isn't Steady Steel from your Deck to your hand - 3: Add a Training Efforts card that isn't Steady Steel from your Deck to your hand and draw a card.",
+      "textDisplayOnly": true
     },
     {
       "id": "steady_steel_reaction_2",
       "type": "Reaction",
-      "text": "After an allied unit is deployed, gain +1/+0"
+      "trigger": "Deploy",
+      "triggerFilterType": "unit",
+      "triggerFilterSide": "ally",
+      "triggerExcludeSelf": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 1,
+          "hp": 0
+        }
+      ],
+      "text": "After an allied unit is deployed, gain +1/+0.",
+      "textDisplayOnly": true
     }
   ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "i13b5y:2109",
+    "nodes": [
+      {
+        "id": "ss_allies",
+        "kind": "target_select",
+        "x": 40,
+        "y": 40,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "ss_exself",
+        "kind": "filter",
+        "x": 320,
+        "y": 40,
+        "data": {
+          "filterOp": "exclude"
+        }
+      },
+      {
+        "id": "ss_buffed",
+        "kind": "filter",
+        "x": 600,
+        "y": 40,
+        "data": {
+          "filterOp": "stat",
+          "statOp": ">",
+          "statCompareMode": "stat",
+          "statRhsField": "base_atk"
+        }
+      },
+      {
+        "id": "ss_cnt",
+        "kind": "target_read",
+        "x": 900,
+        "y": 40,
+        "data": {
+          "readVariant": "value"
+        }
+      },
+      {
+        "id": "ss_arr",
+        "kind": "event",
+        "x": 40,
+        "y": 280,
+        "data": {
+          "abilityId": "steady_steel_arrival_1",
+          "category": "Arrival",
+          "text": "Choose 1 of the following effects, up to the number of other allied units with ATK higher than their base ATK - 1: Draw a card. - 2: Add a Training Efforts card that isn't Steady Steel from your Deck to your hand - 3: Add a Training Efforts card that isn't Steady Steel from your Deck to your hand and draw a card."
+        }
+      },
+      {
+        "id": "ss_ch",
+        "kind": "ui_prompt",
+        "x": 380,
+        "y": 280,
+        "data": {
+          "promptMode": "choice",
+          "optionLabels": [
+            "Draw a card",
+            "Add a Training Efforts (not Steady Steel) from Deck to Hand",
+            "Add a Training Efforts (not Steady Steel) from Deck to Hand & draw 1"
+          ],
+          "pickCount": 1,
+          "minPick": 1,
+          "maxPick": 1,
+          "exactCount": true
+        }
+      },
+      {
+        "id": "ss_d1",
+        "kind": "action",
+        "x": 780,
+        "y": 180,
+        "data": {
+          "actionType": "draw",
+          "value": 1
+        }
+      },
+      {
+        "id": "ss_fte",
+        "kind": "filter",
+        "x": 780,
+        "y": 520,
+        "data": {
+          "filterOp": "group",
+          "group": "Training Efforts"
+        }
+      },
+      {
+        "id": "ss_notss",
+        "kind": "filter",
+        "x": 1060,
+        "y": 520,
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_not_contains",
+          "nameText": "Steady Steel"
+        }
+      },
+      {
+        "id": "ss_pk2",
+        "kind": "ui_prompt",
+        "x": 780,
+        "y": 340,
+        "data": {
+          "promptMode": "search",
+          "fromZones": [
+            "DECK"
+          ],
+          "amountExpr": "1",
+          "countMode": "exact",
+          "exactCount": true,
+          "title": "Add a Training Efforts card (not Steady Steel)"
+        }
+      },
+      {
+        "id": "ss_mv2",
+        "kind": "action",
+        "x": 1140,
+        "y": 340,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "HAND"
+        }
+      },
+      {
+        "id": "ss_pk3",
+        "kind": "ui_prompt",
+        "x": 780,
+        "y": 680,
+        "data": {
+          "promptMode": "search",
+          "fromZones": [
+            "DECK"
+          ],
+          "amountExpr": "1",
+          "countMode": "exact",
+          "exactCount": true,
+          "title": "Add a Training Efforts card (not Steady Steel)"
+        }
+      },
+      {
+        "id": "ss_mv3",
+        "kind": "action",
+        "x": 1140,
+        "y": 680,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "HAND"
+        }
+      },
+      {
+        "id": "ss_d3",
+        "kind": "action",
+        "x": 1480,
+        "y": 680,
+        "data": {
+          "actionType": "draw",
+          "value": 1
+        }
+      },
+      {
+        "id": "ss_re",
+        "kind": "event",
+        "x": 40,
+        "y": 920,
+        "data": {
+          "abilityId": "steady_steel_reaction_2",
+          "category": "Reaction",
+          "trigger": "Deploy",
+          "triggerFilterSide": "ally",
+          "triggerFilterType": "unit",
+          "triggerExcludeSelf": true,
+          "text": "After an allied unit is deployed, gain +1/+0."
+        }
+      },
+      {
+        "id": "ss_b2",
+        "kind": "action",
+        "x": 420,
+        "y": 920,
+        "data": {
+          "actionType": "buff",
+          "atk": 1,
+          "hp": 0
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "ss_allies",
+        "fp": "targetOut",
+        "to": "ss_exself",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ss_exself",
+        "fp": "targetOut",
+        "to": "ss_buffed",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ss_buffed",
+        "fp": "targetOut",
+        "to": "ss_cnt",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ss_arr",
+        "fp": "execOut",
+        "to": "ss_ch",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ss_cnt",
+        "fp": "varOut",
+        "to": "ss_ch",
+        "tp": "unlockUpToIn"
+      },
+      {
+        "from": "ss_ch",
+        "fp": "optOut1",
+        "to": "ss_d1",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ss_fte",
+        "fp": "filterOut",
+        "to": "ss_notss",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ss_ch",
+        "fp": "optOut2",
+        "to": "ss_pk2",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ss_notss",
+        "fp": "filterOut",
+        "to": "ss_pk2",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ss_pk2",
+        "fp": "execOut",
+        "to": "ss_mv2",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ss_pk2",
+        "fp": "targetOut",
+        "to": "ss_mv2",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ss_ch",
+        "fp": "optOut3",
+        "to": "ss_pk3",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ss_notss",
+        "fp": "filterOut",
+        "to": "ss_pk3",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ss_pk3",
+        "fp": "execOut",
+        "to": "ss_mv3",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ss_pk3",
+        "fp": "targetOut",
+        "to": "ss_mv3",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ss_mv3",
+        "fp": "execOut",
+        "to": "ss_d3",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ss_re",
+        "fp": "execOut",
+        "to": "ss_b2",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
   "effect": "Choose 1 of the following effects, up to the number of other allied units with ATK higher than their base ATK - 1: Draw a card. - 2: Add a Training Efforts card that isn't Steady Steel from your Deck to your hand - 3: Add a Training Efforts card that isn't Steady Steel from your Deck to your hand and draw a card. After an allied unit is deployed, gain +1/+0"
 }

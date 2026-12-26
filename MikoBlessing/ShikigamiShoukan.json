@@ -25,7 +25,9 @@
           "target": "created_cards",
           "to_zone": "BATTLEFIELD",
           "to_side": "enemy",
-          "soft_deploy": false
+          "soft_deploy": false,
+          "on_full": "void",
+          "batch_arrival": "after_all"
         }
       ],
       "text": "Create up to 3 Shikigami, then the enemy must deploy them. Otherwise void them."
@@ -33,66 +35,80 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1im240p:351",
+    "abilitiesHash": "1ut7g8i:396",
     "nodes": [
       {
-        "id": "event_mxgt1z5y_72253",
+        "id": "event_my035p2c_1544",
         "kind": "event",
         "x": 32,
         "y": 80,
         "data": {
-          "abilityId": "shikigami_shoukan_play_1",
           "category": "Play",
-          "text": "Create up to 3 Shikigami, then the enemy must deploy them. Otherwise void them."
+          "text": "Create up to 3 Shikigami, then the enemy must deploy them. Otherwise void them.",
+          "abilityId": "shikigami_shoukan_play_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_mxgt1z5y_72254",
+        "id": "action_my035p2c_1545",
         "kind": "action",
         "x": 416,
-        "y": 32,
+        "y": 96,
         "data": {
           "actionType": "create_token",
-          "value": 3,
           "cardId": "Shikigami",
+          "value": 3,
           "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "recoverMode": "recover_used",
+          "count": 3
         }
       },
       {
-        "id": "action_mxgt1z5y_72256",
+        "id": "action_my035p2c_1547",
         "kind": "action",
         "x": 800,
-        "y": 48,
+        "y": 32,
         "data": {
           "actionType": "deploy",
-          "toSide": "enemy"
+          "toZone": "BATTLEFIELD",
+          "toSide": "enemy",
+          "onFull": "void",
+          "target": "created_cards",
+          "stealMode": "hand_random",
+          "batchArrival": "after_all",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgt1z5y_72253",
+        "from": "action_my035p2c_1545",
         "fp": "execOut",
-        "to": "action_mxgt1z5y_72254",
+        "to": "action_my035p2c_1547",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1z5y_72254",
-        "fp": "execOut",
-        "to": "action_mxgt1z5y_72256",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt1z5y_72254",
+        "from": "action_my035p2c_1545",
         "fp": "targetOut",
-        "to": "action_mxgt1z5y_72256",
+        "to": "action_my035p2c_1547",
         "tp": "targetIn"
+      },
+      {
+        "from": "event_my035p2c_1544",
+        "fp": "execOut",
+        "to": "action_my035p2c_1545",
+        "tp": "execIn",
+        "exec": 1
       }
     ]
   },

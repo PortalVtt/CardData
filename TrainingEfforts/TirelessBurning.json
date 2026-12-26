@@ -16,18 +16,276 @@
     {
       "id": "tireless_burning_arrival_1",
       "type": "Arrival",
-      "text": "Gain +1/+0 (Passive) Can't be destroyed or voided by other card effects."
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 1,
+          "hp": 0
+        }
+      ],
+      "text": "Gain +1/+0.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "tireless_burning_passive_imm",
+      "type": "Passive",
+      "aura": [
+        {
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
+          "subMode": "restriction_immunity",
+          "restrictions": {
+            "cannotBeDestroyed": true,
+            "cannotBeDestroyedScope": "other_effects"
+          }
+        },
+        {
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
+          "subMode": "restriction_immunity",
+          "restrictions": {
+            "cannotBeVoided": true,
+            "cannotBeVoidedScope": "other_effects"
+          }
+        }
+      ],
+      "text": "Can't be destroyed or voided by other card effects.",
+      "textDisplayOnly": true
     },
     {
       "id": "tireless_burning_passive_2",
       "type": "Passive",
-      "text": "When this card receives damage, gain -X/-0 instead. X is equal to the amount of damage received."
+      "trigger": "BeforeDamage",
+      "run": [
+        {
+          "action": "reduce_pending_damage",
+          "mode": "all",
+          "amount": "all"
+        },
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": "neg(context.damage_amount)",
+          "hp": 0
+        }
+      ],
+      "text": "When this card receives damage, gain -X/-0 instead. X is equal to the amount of damage received.",
+      "textDisplayOnly": true
     },
     {
       "id": "tireless_burning_unique_3",
       "type": "Unique",
-      "text": "When this card's ATK becomes 0, destroy this card."
+      "trigger": "StatChanged",
+      "triggerStatScope": "self",
+      "triggerStatKind": "atk",
+      "triggerStatDirection": "became_zero",
+      "triggerStatSource": "any",
+      "run": [
+        {
+          "action": "destroy",
+          "target": "self"
+        }
+      ],
+      "text": "When this card's ATK becomes 0, destroy this card.",
+      "textDisplayOnly": true
     }
   ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "7rupp8:1265",
+    "nodes": [
+      {
+        "id": "tb_arr",
+        "kind": "event",
+        "x": 40,
+        "y": 40,
+        "data": {
+          "abilityId": "tireless_burning_arrival_1",
+          "category": "Arrival",
+          "text": "Gain +1/+0."
+        }
+      },
+      {
+        "id": "tb_b1",
+        "kind": "action",
+        "x": 360,
+        "y": 40,
+        "data": {
+          "actionType": "buff",
+          "atk": 1,
+          "hp": 0
+        }
+      },
+      {
+        "id": "tb_pas",
+        "kind": "event",
+        "x": 40,
+        "y": 260,
+        "data": {
+          "abilityId": "tireless_burning_passive_imm",
+          "category": "Passive",
+          "text": "Can't be destroyed or voided by other card effects."
+        }
+      },
+      {
+        "id": "tb_immd",
+        "kind": "aura",
+        "x": 360,
+        "y": 220,
+        "data": {
+          "subMode": "restriction_immunity",
+          "restrictionRule": "cannotBeDestroyed",
+          "cannotBeDestroyedScope": "other_effects",
+          "restrictions": {
+            "cannotBeDestroyed": true,
+            "cannotBeDestroyedScope": "other_effects"
+          }
+        }
+      },
+      {
+        "id": "tb_immv",
+        "kind": "aura",
+        "x": 720,
+        "y": 220,
+        "data": {
+          "subMode": "restriction_immunity",
+          "restrictionRule": "cannotBeVoided",
+          "cannotBeVoidedScope": "other_effects",
+          "restrictions": {
+            "cannotBeVoided": true,
+            "cannotBeVoidedScope": "other_effects"
+          }
+        }
+      },
+      {
+        "id": "tb_bd",
+        "kind": "event",
+        "x": 40,
+        "y": 520,
+        "data": {
+          "abilityId": "tireless_burning_passive_2",
+          "category": "Passive",
+          "trigger": "BeforeDamage",
+          "text": "When this card receives damage, gain -X/-0 instead. X is equal to the amount of damage received."
+        }
+      },
+      {
+        "id": "tb_red",
+        "kind": "action",
+        "x": 380,
+        "y": 520,
+        "data": {
+          "actionType": "reduce_pending_damage",
+          "reduceMode": "all",
+          "amount": "all"
+        }
+      },
+      {
+        "id": "tb_neg",
+        "kind": "math_expr",
+        "x": 380,
+        "y": 720,
+        "data": {
+          "mathOp": "negate"
+        }
+      },
+      {
+        "id": "tb_deb",
+        "kind": "action",
+        "x": 740,
+        "y": 520,
+        "data": {
+          "actionType": "buff",
+          "atk": 0,
+          "hp": 0
+        }
+      },
+      {
+        "id": "tb_uniq",
+        "kind": "event",
+        "x": 40,
+        "y": 920,
+        "data": {
+          "abilityId": "tireless_burning_unique_3",
+          "category": "Unique",
+          "trigger": "StatChanged",
+          "triggerStatScope": "self",
+          "triggerStatKind": "atk",
+          "triggerStatDirection": "became_zero",
+          "triggerStatSource": "any",
+          "text": "When this card's ATK becomes 0, destroy this card."
+        }
+      },
+      {
+        "id": "tb_dself",
+        "kind": "action",
+        "x": 420,
+        "y": 920,
+        "data": {
+          "actionType": "destroy",
+          "target": "self"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "tb_arr",
+        "fp": "execOut",
+        "to": "tb_b1",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "tb_pas",
+        "fp": "execOut",
+        "to": "tb_immd",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "tb_immd",
+        "fp": "execOut",
+        "to": "tb_immv",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "tb_bd",
+        "fp": "execOut",
+        "to": "tb_red",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "tb_red",
+        "fp": "execOut",
+        "to": "tb_deb",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "tb_bd",
+        "fp": "varOut",
+        "to": "tb_neg",
+        "tp": "valIn1"
+      },
+      {
+        "from": "tb_neg",
+        "fp": "varOut",
+        "to": "tb_deb",
+        "tp": "atkIn"
+      },
+      {
+        "from": "tb_uniq",
+        "fp": "execOut",
+        "to": "tb_dself",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
   "effect": "Gain +1/+0 (Passive) Can't be destroyed or voided by other card effects. When this card receives damage, gain -X/-0 instead. X is equal to the amount of damage received. When this card's ATK becomes 0, destroy this card."
 }

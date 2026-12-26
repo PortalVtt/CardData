@@ -17,116 +17,77 @@
       "id": "ecliptic_ophiuchus_arrival_1",
       "type": "Arrival",
       "textDisplayOnly": true,
+      "require": "board.other_units >= 3",
       "run": [
         {
-          "if": "zone_extract('both', 'BATTLEFIELD', 'count', 'type=unit') >= 3",
-          "then": [
-            {
-              "action": "draw",
-              "player": "self",
-              "value": 1
-            }
-          ]
-        },
-        {
-          "if": "zone_extract('both', 'BATTLEFIELD', 'count', 'type=building') >= 3",
-          "then": [
-            {
-              "action": "damage",
-              "target": {
-                "select": "all_enemies",
-                "lane_filter": [
-                  {
-                    "kind": "same_lane"
-                  }
-                ],
-                "target_spec": {
-                  "scope": {
-                    "side": "enemy",
-                    "kinds": [
-                      "unit",
-                      "building"
-                    ],
-                    "zones": [
-                      "board"
-                    ]
-                  },
-                  "lane": {
-                    "kind": "relative_slots",
-                    "slots": {
-                      "center": true
-                    }
-                  },
-                  "filter": {},
-                  "pick": {
-                    "policy": "all"
-                  },
-                  "order": {}
-                }
-              },
-              "value": 3
-            }
-          ]
-        },
-        {
-          "if": "target_count('json:{\"select\":\"any_field\",\"pick_policy\":\"player\",\"target_spec\":{\"scope\":{\"side\":\"any\",\"kinds\":[\"field\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"player\",\"count\":1},\"order\":{}}}') >= 3",
-          "then": [
-            {
-              "action": "buff",
-              "target": "self",
-              "atk": 1,
-              "hp": 1,
-              "permanent": true
-            }
-          ]
+          "action": "draw",
+          "player": "self",
+          "value": 1
         }
       ],
       "text": "If there are at least 3 units on the battlefield (except this card), draw a card."
     },
     {
-      "id": "ecliptic_ophiuchus_arrival_1",
+      "id": "ecliptic_ophiuchus_arrival_2",
       "type": "Arrival",
       "textDisplayOnly": true,
-      "require": "1 == 0",
+      "require": "board.buildings >= 3",
+      "run": [
+        {
+          "action": "damage",
+          "target": "any_enemy",
+          "value": 3
+        }
+      ],
       "text": "If there are at least 3 buildings on the battlefield, deal 3 damage to an enemy card in this lane."
     },
     {
-      "id": "ecliptic_ophiuchus_arrival_1",
+      "id": "ecliptic_ophiuchus_arrival_3",
       "type": "Arrival",
       "textDisplayOnly": true,
-      "require": "1 == 0",
+      "require": "board.fields >= 3",
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 1,
+          "hp": 1,
+          "permanent": true
+        }
+      ],
       "text": "If there are at least 3 fields on the battlefield, gain +1/+1."
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "195j34u:1409",
+    "abilitiesHash": "8keomw:806",
     "nodes": [
       {
-        "id": "event_my4bhe79_42",
+        "id": "event_mxgsg9h8_14990",
         "kind": "event",
         "x": 32,
         "y": 32,
         "data": {
-          "category": "Arrival",
-          "text": "If there are at least 3 units on the battlefield (except this card), draw a card.",
           "abilityId": "ecliptic_ophiuchus_arrival_1",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "useRequirePin": true
+          "category": "Arrival",
+          "text": "(Arrival) If there are at least 3 units on the battlefield (except this card), draw a card."
         }
       },
       {
-        "id": "cond_compare_my4bhe7b_43",
-        "kind": "cond_compare",
+        "id": "control_if_mxgsg9h8_14991",
+        "kind": "control_if",
         "x": 800,
-        "y": 368,
+        "y": 144,
+        "data": {
+          "condition": "board.other_units >= 3",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsg9h8_14993",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
         "data": {
           "left": "0",
           "op": ">=",
@@ -134,15 +95,23 @@
         }
       },
       {
-        "id": "action_my4bhe7c_47",
+        "id": "board_data_mxgsg9h8_14995",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "board.other_units"
+        }
+      },
+      {
+        "id": "action_mxgsg9h8_14997",
         "kind": "action",
-        "x": 1648,
-        "y": 256,
+        "x": 1184,
+        "y": 144,
         "data": {
           "actionType": "draw",
           "value": 1,
           "stealMode": "hand_random",
-          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -150,10 +119,31 @@
         }
       },
       {
-        "id": "cond_compare_my4bhe7c_50",
+        "id": "event_mxgsg9h8_14999",
+        "kind": "event",
+        "x": 32,
+        "y": 576,
+        "data": {
+          "abilityId": "ecliptic_ophiuchus_arrival_2",
+          "category": "Arrival",
+          "text": "(Arrival) If there are at least 3 buildings on the battlefield, deal 3 damage to an enemy card."
+        }
+      },
+      {
+        "id": "control_if_mxgsg9h8_15000",
+        "kind": "control_if",
+        "x": 800,
+        "y": 688,
+        "data": {
+          "condition": "board.buildings >= 3",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsg9h8_15002",
         "kind": "cond_compare",
-        "x": 1248,
-        "y": 672,
+        "x": 416,
+        "y": 816,
         "data": {
           "left": "0",
           "op": ">=",
@@ -161,143 +151,34 @@
         }
       },
       {
-        "id": "action_my4bhe7c_54",
+        "id": "board_data_mxgsg9h9_15004",
+        "kind": "board_data",
+        "x": 32,
+        "y": 832,
+        "data": {
+          "field": "board.buildings"
+        }
+      },
+      {
+        "id": "action_mxgsg9h9_15006",
         "kind": "action",
-        "x": 2048,
-        "y": 432,
+        "x": 1184,
+        "y": 672,
         "data": {
           "actionType": "damage",
-          "target": "all_enemies",
+          "target": "any_enemy",
           "value": 3,
           "stealMode": "hand_random",
-          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
           "recoverMode": "recover_used",
-          "count": 3,
           "targetSpec": {
             "scope": {
               "side": "enemy",
               "kinds": [
                 "unit",
                 "building"
-              ]
-            },
-            "lane": {
-              "kind": "relative_slots",
-              "slots": {
-                "center": true
-              }
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "cond_compare_my4bhe7c_57",
-        "kind": "cond_compare",
-        "x": 1648,
-        "y": 1072,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "3"
-        }
-      },
-      {
-        "id": "action_my4bhe7c_61",
-        "kind": "action",
-        "x": 2432,
-        "y": 688,
-        "data": {
-          "actionType": "buff",
-          "atk": 1,
-          "hp": 1,
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "zone_read_my4bhnnh_63",
-        "kind": "zone_read",
-        "x": 416,
-        "y": 304,
-        "data": {
-          "side": "both",
-          "zone": "BATTLEFIELD",
-          "zones": [
-            "BATTLEFIELD"
-          ]
-        }
-      },
-      {
-        "id": "zone_read_my4bi0ho_483",
-        "kind": "zone_read",
-        "x": 800,
-        "y": 624,
-        "data": {
-          "side": "both",
-          "zone": "BATTLEFIELD",
-          "zones": [
-            "BATTLEFIELD"
-          ]
-        }
-      },
-      {
-        "id": "control_if_my4co5m7_221",
-        "kind": "control_if",
-        "x": 1248,
-        "y": 240
-      },
-      {
-        "id": "control_if_my4coqsb_971",
-        "kind": "control_if",
-        "x": 1648,
-        "y": 464
-      },
-      {
-        "id": "control_if_my4cp5zl_502",
-        "kind": "control_if",
-        "x": 2048,
-        "y": 784
-      },
-      {
-        "id": "filter_my4csc1w_602",
-        "kind": "filter",
-        "x": 32,
-        "y": 400,
-        "data": {
-          "filterOp": "type"
-        }
-      },
-      {
-        "id": "filter_my4cseqr_75",
-        "kind": "filter",
-        "x": 416,
-        "y": 672,
-        "data": {
-          "filterOp": "type",
-          "cardType": "building"
-        }
-      },
-      {
-        "id": "target_select_my4ctxuw_651",
-        "kind": "target_select",
-        "x": 800,
-        "y": 992,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "any",
-              "kinds": [
-                "field"
               ]
             },
             "pick": {
@@ -308,174 +189,141 @@
         }
       },
       {
-        "id": "target_read_my4cubr9_653",
-        "kind": "target_read",
-        "x": 1248,
-        "y": 1088,
-        "data": {
-          "readVariant": "value"
-        }
-      },
-      {
-        "id": "event_my4eo7tp_177",
+        "id": "event_mxgsg9h9_15008",
         "kind": "event",
-        "x": 16,
-        "y": 656,
+        "x": 32,
+        "y": 1120,
         "data": {
+          "abilityId": "ecliptic_ophiuchus_arrival_3",
           "category": "Arrival",
-          "text": "If there are at least 3 buildings on the battlefield, deal 3 damage to an enemy card in this lane. ",
-          "abilityId": "ecliptic_ophiuchus_arrival_1",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "useRequirePin": true
+          "text": "(Arrival) If there are at least 3 fields on the battlefield, gain +1/+1."
         }
       },
       {
-        "id": "event_my4eql2u_400",
-        "kind": "event",
-        "x": 16,
-        "y": 1024,
+        "id": "control_if_mxgsg9h9_15009",
+        "kind": "control_if",
+        "x": 800,
+        "y": 1232,
         "data": {
-          "category": "Arrival",
-          "text": "If there are at least 3 fields on the battlefield, gain +1/+1.",
-          "abilityId": "ecliptic_ophiuchus_arrival_1",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "useRequirePin": true
+          "condition": "board.fields >= 3",
+          "isRequireGate": true
         }
       },
       {
-        "id": "cond_compare_my4eqqie_1893",
+        "id": "cond_compare_mxgsg9h9_15011",
         "kind": "cond_compare",
-        "x": -336,
-        "y": 896,
+        "x": 416,
+        "y": 1360,
         "data": {
-          "left": "1",
-          "op": "==",
-          "right": "0"
+          "left": "0",
+          "op": ">=",
+          "right": "3"
+        }
+      },
+      {
+        "id": "board_data_mxgsg9h9_15013",
+        "kind": "board_data",
+        "x": 32,
+        "y": 1376,
+        "data": {
+          "field": "board.fields"
+        }
+      },
+      {
+        "id": "action_mxgsg9h9_15015",
+        "kind": "action",
+        "x": 1184,
+        "y": 1152,
+        "data": {
+          "actionType": "buff",
+          "atk": 1,
+          "hp": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
         }
       }
     ],
     "edges": [
       {
-        "from": "zone_read_my4bhnnh_63",
-        "fp": "varOut",
-        "to": "cond_compare_my4bhe7b_43",
-        "tp": "leftIn"
-      },
-      {
-        "from": "zone_read_my4bi0ho_483",
-        "fp": "varOut",
-        "to": "cond_compare_my4bhe7c_50",
-        "tp": "leftIn"
-      },
-      {
-        "from": "cond_compare_my4bhe7b_43",
-        "fp": "boolOut",
-        "to": "control_if_my4co5m7_221",
-        "tp": "condIn"
-      },
-      {
-        "from": "control_if_my4co5m7_221",
-        "fp": "thenOut",
-        "to": "action_my4bhe7c_47",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "control_if_my4co5m7_221",
-        "fp": "nextOut",
-        "to": "control_if_my4coqsb_971",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "control_if_my4coqsb_971",
-        "fp": "thenOut",
-        "to": "action_my4bhe7c_54",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "control_if_my4coqsb_971",
-        "fp": "nextOut",
-        "to": "control_if_my4cp5zl_502",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "control_if_my4cp5zl_502",
-        "fp": "thenOut",
-        "to": "action_my4bhe7c_61",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_my4bhe7c_50",
-        "fp": "boolOut",
-        "to": "control_if_my4coqsb_971",
-        "tp": "condIn"
-      },
-      {
-        "from": "cond_compare_my4bhe7c_57",
-        "fp": "boolOut",
-        "to": "control_if_my4cp5zl_502",
-        "tp": "condIn"
-      },
-      {
-        "from": "filter_my4csc1w_602",
-        "fp": "filterOut",
-        "to": "zone_read_my4bhnnh_63",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my4cseqr_75",
-        "fp": "filterOut",
-        "to": "zone_read_my4bi0ho_483",
-        "tp": "filterIn"
-      },
-      {
-        "from": "target_select_my4ctxuw_651",
-        "fp": "targetOut",
-        "to": "target_read_my4cubr9_653",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_my4bhe79_42",
+        "from": "event_mxgsg9h8_14990",
         "fp": "execOut",
-        "to": "control_if_my4co5m7_221",
+        "to": "control_if_mxgsg9h8_14991",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "target_read_my4cubr9_653",
+        "from": "cond_compare_mxgsg9h8_14993",
+        "fp": "boolOut",
+        "to": "control_if_mxgsg9h8_14991",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsg9h8_14995",
         "fp": "varOut",
-        "to": "cond_compare_my4bhe7c_57",
+        "to": "cond_compare_mxgsg9h8_14993",
         "tp": "leftIn"
       },
       {
-        "from": "cond_compare_my4eqqie_1893",
+        "from": "control_if_mxgsg9h8_14991",
+        "fp": "thenOut",
+        "to": "action_mxgsg9h8_14997",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsg9h8_14999",
+        "fp": "execOut",
+        "to": "control_if_mxgsg9h8_15000",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsg9h8_15002",
         "fp": "boolOut",
-        "to": "event_my4eo7tp_177",
+        "to": "control_if_mxgsg9h8_15000",
         "tp": "condIn"
       },
       {
-        "from": "cond_compare_my4eqqie_1893",
+        "from": "board_data_mxgsg9h9_15004",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsg9h8_15002",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsg9h8_15000",
+        "fp": "thenOut",
+        "to": "action_mxgsg9h9_15006",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsg9h9_15008",
+        "fp": "execOut",
+        "to": "control_if_mxgsg9h9_15009",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsg9h9_15011",
         "fp": "boolOut",
-        "to": "event_my4eql2u_400",
+        "to": "control_if_mxgsg9h9_15009",
         "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsg9h9_15013",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsg9h9_15011",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsg9h9_15009",
+        "fp": "thenOut",
+        "to": "action_mxgsg9h9_15015",
+        "tp": "execIn",
+        "exec": 1
       }
     ]
   },

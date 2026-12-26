@@ -19,9 +19,22 @@
       "trigger": "CardDestroyed",
       "textDisplayOnly": true,
       "pay": {
-        "cost": 2,
-        "optional": true
+        "cost": 2
       },
+      "require": {
+        "all": [
+          "commander.unused_dice_count >= 2",
+          "target_count('searched_cards') >= 1"
+        ]
+      },
+      "ui_steps": [
+        {
+          "id": "ui_modal_my1hb2y7_1016_sec_0",
+          "mode": "pay",
+          "costType": "X",
+          "amountExpr": 2
+        }
+      ],
       "run": [
         {
           "action": "move_zone",
@@ -40,7 +53,15 @@
           "value": 1,
           "search_pool": {
             "group": "Kouken",
-            "type": "unit"
+            "type": "unit",
+            "rules": [
+              {
+                "kind": "stat",
+                "field": "cost",
+                "op": "==",
+                "value": 3
+              }
+            ]
           }
         },
         {
@@ -51,7 +72,8 @@
         }
       ],
       "text": "If an enemy unit is destroyed, Cost(2): Void this card, then deploy a Kouken unit that costs 3 from your Hand or Deck.",
-      "triggerDestroyScope": "self",
+      "triggerFilterSide": "enemy",
+      "triggerDestroyScope": "any",
       "triggerDestroyCause": "any"
     },
     {
@@ -59,9 +81,18 @@
       "type": "Demise",
       "textDisplayOnly": true,
       "pay": {
-        "cost": 1,
-        "optional": true
+        "cost": 1
       },
+      "require": "commander.unused_dice_count >= 1",
+      "ui_steps": [
+        {
+          "id": "ui_modal_my1hhew2_1235_sec_0",
+          "mode": "pay",
+          "canSkip": true,
+          "costType": "X",
+          "amountExpr": 1
+        }
+      ],
       "run": [
         {
           "action": "move_zone",
@@ -75,165 +106,350 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "fkjw4:922",
+    "abilitiesHash": "108rsai:1299",
     "nodes": [
       {
-        "id": "event_mxgsvnss_57453",
+        "id": "event_my1h89v3_995",
         "kind": "event",
         "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "soul_crimson_sword_reaction_1",
-          "category": "Reaction",
-          "trigger": "CardDestroyed",
-          "triggerDestroyScope": "self",
-          "text": "(Reaction) If an enemy unit is destroyed, Cost(2): Void this card, then deploy a Kouken unit that costs 3 from your Hand or Deck."
-        }
-      },
-      {
-        "id": "pay_mxgsvnss_57454",
-        "kind": "pay",
-        "x": 416,
-        "y": 48,
-        "data": {
-          "costType": "cost",
-          "amount": 2,
-          "optional": true
-        }
-      },
-      {
-        "id": "action_mxgsvnss_57456",
-        "kind": "action",
-        "x": 800,
-        "y": 48,
-        "data": {
-          "actionType": "move_zone",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "VOID",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "action_mxgsvnss_57458",
-        "kind": "action",
-        "x": 1184,
         "y": 32,
         "data": {
-          "actionType": "search",
+          "category": "Reaction",
+          "trigger": "CardDestroyed",
+          "triggerFilterSide": "enemy",
+          "text": "If an enemy unit is destroyed, Cost(2): Void this card, then deploy a Kouken unit that costs 3 from your Hand or Deck.",
+          "abilityId": "soul_crimson_sword_reaction_1",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "action_my1h89v4_998",
+        "kind": "action",
+        "x": 832,
+        "y": 272,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "toZone": "VOID",
+          "toSide": "self",
+          "costDelta": 0,
           "value": 1,
-          "fromZone": "HAND",
           "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "poolGroup": "Kouken",
-          "poolType": "unit",
           "recoverMode": "recover_used"
         }
       },
       {
-        "id": "action_mxgsvnss_57460",
+        "id": "action_my1h89v4_1000",
         "kind": "action",
-        "x": 1568,
-        "y": 64,
+        "x": 1216,
+        "y": 240,
         "data": {
-          "actionType": "deploy"
-        }
-      },
-      {
-        "id": "event_mxgsvnss_57463",
-        "kind": "event",
-        "x": 32,
-        "y": 512,
-        "data": {
-          "abilityId": "soul_crimson_sword_demise_2",
-          "category": "Demise",
-          "text": "(Demise) Cost(1): Add this card to your hand instead of sending it to SY."
-        }
-      },
-      {
-        "id": "pay_mxgsvnss_57464",
-        "kind": "pay",
-        "x": 416,
-        "y": 464,
-        "data": {
-          "costType": "cost",
-          "amount": 1,
-          "optional": true
-        }
-      },
-      {
-        "id": "action_mxgsvnss_57466",
-        "kind": "action",
-        "x": 800,
-        "y": 448,
-        "data": {
-          "actionType": "move_zone",
+          "actionType": "search",
+          "fromZone": "HAND",
           "value": 1,
-          "fromZone": "SCRAPYARD",
+          "poolGroup": "Kouken",
+          "poolType": "unit",
           "stealMode": "hand_random",
-          "toSide": "self",
+          "fromZones": [
+            "HAND",
+            "DECK"
+          ],
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_my1h89v4_1002",
+        "kind": "action",
+        "x": 1600,
+        "y": 288,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "BATTLEFIELD",
+          "target": "searched_cards",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_my1h89v4_1005",
+        "kind": "event",
+        "x": 800,
+        "y": 1200,
+        "data": {
+          "category": "Demise",
+          "text": "Cost(1): Add this card to your hand instead of sending it to SY.",
+          "abilityId": "soul_crimson_sword_demise_2",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "action_my1h89v4_1008",
+        "kind": "action",
+        "x": 1600,
+        "y": 1232,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "toZone": "HAND",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "cond_compare_my1ha5bd_1010",
+        "kind": "cond_compare",
+        "x": 1600,
+        "y": 944,
+        "data": {
+          "op": ">=",
+          "right": "2"
+        }
+      },
+      {
+        "id": "board_data_my1hanck_1013",
+        "kind": "board_data",
+        "x": 1216,
+        "y": 752,
+        "data": {
+          "field": "commander.unused_dice_count"
+        }
+      },
+      {
+        "id": "ui_modal_my1hb2y7_1016",
+        "kind": "ui_modal",
+        "x": 416,
+        "y": 224,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "2",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "pay",
+              "id": "",
+              "mode": "pay"
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_my1hbxrf_1019",
+        "kind": "filter",
+        "x": 832,
+        "y": 496,
+        "data": {
+          "filterOp": "stat",
+          "statField": "cost",
+          "statOp": "==",
+          "statValue": "3"
+        }
+      },
+      {
+        "id": "cond_logic_my1he8c8_1170",
+        "kind": "cond_logic",
+        "x": 1984,
+        "y": 832,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "target_read_my1heftt_1172",
+        "kind": "target_read",
+        "x": 1600,
+        "y": 720,
+        "data": {
+          "readVariant": "bool"
+        }
+      },
+      {
+        "id": "cond_compare_my1hh0s7_1231",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 1280,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_my1hh7go_1233",
+        "kind": "board_data",
+        "x": 32,
+        "y": 1280,
+        "data": {
+          "field": "commander.unused_dice_count"
+        }
+      },
+      {
+        "id": "ui_modal_my1hhew2_1235",
+        "kind": "ui_modal",
+        "x": 1184,
+        "y": 1216,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "",
+              "mode": "pay",
+              "title": "",
+              "prompt": "",
+              "costType": "X",
+              "amountExpr": "1",
+              "optional": false
+            }
+          ],
+          "canSkip": true
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsvnss_57453",
+        "from": "action_my1h89v4_998",
         "fp": "execOut",
-        "to": "pay_mxgsvnss_57454",
+        "to": "action_my1h89v4_1000",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "pay_mxgsvnss_57454",
+        "from": "action_my1h89v4_1000",
         "fp": "execOut",
-        "to": "action_mxgsvnss_57456",
+        "to": "action_my1h89v4_1002",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsvnss_57456",
-        "fp": "execOut",
-        "to": "action_mxgsvnss_57458",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsvnss_57458",
-        "fp": "execOut",
-        "to": "action_mxgsvnss_57460",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsvnss_57458",
+        "from": "action_my1h89v4_1000",
         "fp": "targetOut",
-        "to": "action_mxgsvnss_57460",
+        "to": "action_my1h89v4_1002",
         "tp": "targetIn"
       },
       {
-        "from": "event_mxgsvnss_57463",
+        "from": "board_data_my1hanck_1013",
+        "fp": "varOut",
+        "to": "cond_compare_my1ha5bd_1010",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_my1h89v3_995",
         "fp": "execOut",
-        "to": "pay_mxgsvnss_57464",
+        "to": "ui_modal_my1hb2y7_1016",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "pay_mxgsvnss_57464",
+        "from": "ui_modal_my1hb2y7_1016",
         "fp": "execOut",
-        "to": "action_mxgsvnss_57466",
+        "to": "action_my1h89v4_998",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my1hbxrf_1019",
+        "fp": "filterOut",
+        "to": "action_my1h89v4_1000",
+        "tp": "filterIn"
+      },
+      {
+        "from": "cond_compare_my1ha5bd_1010",
+        "fp": "boolOut",
+        "to": "cond_logic_my1he8c8_1170",
+        "tp": "condIn1"
+      },
+      {
+        "from": "action_my1h89v4_1000",
+        "fp": "targetOut",
+        "to": "target_read_my1heftt_1172",
+        "tp": "targetIn"
+      },
+      {
+        "from": "cond_logic_my1he8c8_1170",
+        "fp": "boolOut",
+        "to": "event_my1h89v3_995",
+        "tp": "condIn"
+      },
+      {
+        "from": "target_read_my1heftt_1172",
+        "fp": "boolOut",
+        "to": "cond_logic_my1he8c8_1170",
+        "tp": "condIn2"
+      },
+      {
+        "from": "cond_compare_my1hh0s7_1231",
+        "fp": "boolOut",
+        "to": "event_my1h89v4_1005",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_my1hh7go_1233",
+        "fp": "varOut",
+        "to": "cond_compare_my1hh0s7_1231",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_my1h89v4_1005",
+        "fp": "execOut",
+        "to": "ui_modal_my1hhew2_1235",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my1hhew2_1235",
+        "fp": "execOut",
+        "to": "action_my1h89v4_1008",
         "tp": "execIn",
         "exec": 1
       }

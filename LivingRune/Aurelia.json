@@ -16,18 +16,634 @@
     {
       "id": "aurelia_arrival_1",
       "type": "Arrival",
-      "text": "You can place 1 Living Rune unit from your hand, 1 from your SY and 1 from your Deck, to your reserve, then draw a card."
+      "ui_steps": [
+        {
+          "id": "arr_h_pick",
+          "mode": "search",
+          "canSkip": true,
+          "optional": true,
+          "title": "Place up to 1 Living Rune unit(s) into Reserve",
+          "amountExpr": 1,
+          "minCount": 0,
+          "countMode": "up_to",
+          "upTo": true,
+          "fromZone": "HAND",
+          "searchPool": {
+            "type": "unit",
+            "group": "Living Rune"
+          }
+        }
+      ],
+      "run": [
+        {
+          "action": "search",
+          "step_id": "arr_h_pick",
+          "from_zone": "HAND",
+          "to_zone": "NONE",
+          "value": 1,
+          "count_mode": "up_to",
+          "up_to": true,
+          "search_pool": {
+            "type": "unit",
+            "group": "Living Rune"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "search_step:arr_h_pick",
+          "to_zone": "RESERVE"
+        },
+        {
+          "action": "search",
+          "step_id": "arr_s_pick",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 1,
+          "count_mode": "up_to",
+          "up_to": true,
+          "search_pool": {
+            "type": "unit",
+            "group": "Living Rune"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "search_step:arr_s_pick",
+          "to_zone": "RESERVE"
+        },
+        {
+          "action": "search",
+          "step_id": "arr_d_pick",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "count_mode": "up_to",
+          "up_to": true,
+          "search_pool": {
+            "type": "unit",
+            "group": "Living Rune"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "search_step:arr_d_pick",
+          "to_zone": "RESERVE"
+        },
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        }
+      ],
+      "text": "You can place 1 Living Rune unit from your hand, 1 from your SY and 1 from your Deck, to your reserve, then draw a card.",
+      "textDisplayOnly": true
     },
     {
       "id": "aurelia_passive_2",
       "type": "Passive",
-      "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve,Cost(1): that unit gains the following effects until this card leaves the reserve. - (Reaction) Innate,Strike(Clash): Deal X damage to an enemy commander. X is equal to this card's ATK."
+      "trigger": "ZoneTransfer",
+      "triggerZoneScope": "self",
+      "triggerFromZone": "ANY",
+      "triggerToZone": "RESERVE",
+      "triggerBatchMode": "per_batch",
+      "triggerCausedByMode": "group",
+      "triggerCausedByGroup": "Living Rune",
+      "triggerCausedByType": "unit",
+      "pay": {
+        "cost": 1,
+        "optional": true
+      },
+      "run": [
+        {
+          "action": "grant_ability",
+          "target": "action_source",
+          "duration": "until_source_leaves_zone",
+          "granted_category": "Reaction",
+          "granted_trigger": "Strike(Clash)",
+          "granted_ability": {
+            "id": "granted_res-grant_reaction_1",
+            "type": "Reaction",
+            "trigger": "Strike(Clash)",
+            "flags": [
+              "Innate"
+            ],
+            "run": [
+              {
+                "action": "damage",
+                "target": "enemy_commander",
+                "value": "source.atk"
+              }
+            ],
+            "text": "Deal X damage to an enemy commander. X is equal to this card's ATK.",
+            "textDisplayOnly": true
+          },
+          "granted_text": "Deal X damage to an enemy commander. X is equal to this card's ATK.",
+          "run": [
+            {
+              "action": "damage",
+              "target": "enemy_commander",
+              "value": "source.atk"
+            }
+          ]
+        }
+      ],
+      "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve,Cost(1): that unit gains the following effects until this card leaves the reserve. - (Reaction) Innate,Strike(Clash): Deal X damage to an enemy commander. X is equal to this card's ATK.",
+      "textDisplayOnly": true
     },
     {
       "id": "aurelia_unique_3",
       "type": "Unique",
-      "text": "When this card leaves the battlefield, you must shuffle a Living Rune unit from your reserve that was placed by this card's effect into your Deck."
+      "trigger": "ZoneTransfer",
+      "triggerZoneScope": "self",
+      "triggerFromZone": "BATTLEFIELD",
+      "triggerToZone": "ANY",
+      "triggerBatchMode": "per_batch",
+      "ui_steps": [
+        {
+          "id": "uniq_pick",
+          "mode": "search",
+          "title": "Shuffle 1 Living Rune into Deck",
+          "amountExpr": 1,
+          "exactCount": true,
+          "targetSelector": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "RESERVE"
+            ],
+            "search_pool": {
+              "type": "unit",
+              "group": "Living Rune",
+              "rules": [
+                {
+                  "kind": "provenance",
+                  "field": "placed_by",
+                  "mode": "this_card"
+                }
+              ]
+            }
+          },
+          "fromZone": "WIRED"
+        }
+      ],
+      "run": [
+        {
+          "action": "search",
+          "step_id": "uniq_pick",
+          "from_zone": "WIRED",
+          "target": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "RESERVE"
+            ],
+            "search_pool": {
+              "type": "unit",
+              "group": "Living Rune",
+              "rules": [
+                {
+                  "kind": "provenance",
+                  "field": "placed_by",
+                  "mode": "this_card"
+                }
+              ]
+            }
+          },
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "move_zone",
+          "target": "search_step:uniq_pick",
+          "to_zone": "DECK",
+          "deck_position": "shuffle"
+        }
+      ],
+      "text": "When this card leaves the battlefield, you must shuffle a Living Rune unit from your reserve that was placed by this card's effect into your Deck.",
+      "textDisplayOnly": true
     }
   ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "vc1lfh:3600",
+    "nodes": [
+      {
+        "id": "arr_ev",
+        "kind": "event",
+        "x": 40,
+        "y": 40,
+        "data": {
+          "abilityId": "aurelia_arrival_1",
+          "category": "Arrival",
+          "text": "You can place 1 Living Rune unit from your hand, 1 from your SY and 1 from your Deck, to your reserve, then draw a card."
+        }
+      },
+      {
+        "id": "arr_h_pick",
+        "kind": "ui_prompt",
+        "x": 380,
+        "y": 40,
+        "data": {
+          "promptMode": "search",
+          "fromZone": "HAND",
+          "fromZones": [
+            "HAND"
+          ],
+          "filterType": "unit",
+          "filterGroup": "Living Rune",
+          "amountExpr": "1",
+          "countMode": "up_to",
+          "upTo": true,
+          "canSkip": true,
+          "title": "Place up to 1 Living Rune unit(s) into Reserve"
+        }
+      },
+      {
+        "id": "arr_h_mv",
+        "kind": "action",
+        "x": 740,
+        "y": 40,
+        "data": {
+          "actionType": "move_zone",
+          "target": "searched_cards",
+          "toZone": "RESERVE"
+        }
+      },
+      {
+        "id": "arr_s_pick",
+        "kind": "ui_prompt",
+        "x": 1060,
+        "y": 40,
+        "data": {
+          "promptMode": "search",
+          "fromZone": "SCRAPYARD",
+          "fromZones": [
+            "SCRAPYARD"
+          ],
+          "filterType": "unit",
+          "filterGroup": "Living Rune",
+          "amountExpr": "1",
+          "countMode": "up_to",
+          "upTo": true,
+          "canSkip": true,
+          "title": "Place up to 1 Living Rune unit(s) into Reserve"
+        }
+      },
+      {
+        "id": "arr_s_mv",
+        "kind": "action",
+        "x": 1420,
+        "y": 40,
+        "data": {
+          "actionType": "move_zone",
+          "target": "searched_cards",
+          "toZone": "RESERVE"
+        }
+      },
+      {
+        "id": "arr_d_pick",
+        "kind": "ui_prompt",
+        "x": 1740,
+        "y": 40,
+        "data": {
+          "promptMode": "search",
+          "fromZones": [
+            "DECK"
+          ],
+          "filterType": "unit",
+          "filterGroup": "Living Rune",
+          "amountExpr": "1",
+          "countMode": "up_to",
+          "upTo": true,
+          "canSkip": true,
+          "title": "Place up to 1 Living Rune unit(s) into Reserve"
+        }
+      },
+      {
+        "id": "arr_d_mv",
+        "kind": "action",
+        "x": 2100,
+        "y": 40,
+        "data": {
+          "actionType": "move_zone",
+          "target": "searched_cards",
+          "toZone": "RESERVE"
+        }
+      },
+      {
+        "id": "arr_draw",
+        "kind": "action",
+        "x": 2420,
+        "y": 40,
+        "data": {
+          "actionType": "draw",
+          "value": 1
+        }
+      },
+      {
+        "id": "res_ev",
+        "kind": "event",
+        "x": 40,
+        "y": 420,
+        "data": {
+          "abilityId": "aurelia_passive_2",
+          "category": "Passive",
+          "trigger": "ZoneTransfer",
+          "triggerToZone": "RESERVE",
+          "triggerCausedByGroup": "Living Rune",
+          "triggerCausedByType": "unit",
+          "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve,Cost(1): that unit gains the following effects until this card leaves the reserve. - (Reaction) Innate,Strike(Clash): Deal X damage to an enemy commander. X is equal to this card's ATK."
+        }
+      },
+      {
+        "id": "res_pay",
+        "kind": "pay",
+        "x": 340,
+        "y": 420,
+        "data": {
+          "costType": "cost",
+          "amount": "1",
+          "optional": true
+        }
+      },
+      {
+        "id": "res_grant",
+        "kind": "action",
+        "x": 660,
+        "y": 420,
+        "data": {
+          "actionType": "grant_ability",
+          "grantMode": "grant",
+          "duration": "until_source_leaves_zone",
+          "grantedCategory": "Reaction",
+          "grantedTrigger": "Strike(Clash)"
+        }
+      },
+      {
+        "id": "res_gev",
+        "kind": "event",
+        "x": 1020,
+        "y": 420,
+        "data": {
+          "category": "Reaction",
+          "trigger": "Strike(Clash)",
+          "flags": [
+            "Innate"
+          ],
+          "text": "Deal X damage to an enemy commander. X is equal to this card's ATK."
+        }
+      },
+      {
+        "id": "res_atk",
+        "kind": "board_data",
+        "x": 1020,
+        "y": 620,
+        "data": {
+          "field": "source.atk"
+        }
+      },
+      {
+        "id": "res_dmg",
+        "kind": "action",
+        "x": 1360,
+        "y": 420,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_commander"
+        }
+      },
+      {
+        "id": "uniq_ev",
+        "kind": "event",
+        "x": 40,
+        "y": 800,
+        "data": {
+          "abilityId": "aurelia_unique_3",
+          "category": "Unique",
+          "trigger": "ZoneTransfer",
+          "triggerFromZone": "BATTLEFIELD",
+          "triggerToZone": "ANY",
+          "text": "When this card leaves the battlefield, you must shuffle a Living Rune unit from your reserve that was placed by this card's effect into your Deck."
+        }
+      },
+      {
+        "id": "uniq_prov",
+        "kind": "filter",
+        "x": 40,
+        "y": 1000,
+        "data": {
+          "filterOp": "provenance"
+        }
+      },
+      {
+        "id": "uniq_grp",
+        "kind": "filter",
+        "x": 320,
+        "y": 1000,
+        "data": {
+          "filterOp": "group",
+          "group": "Living Rune"
+        }
+      },
+      {
+        "id": "uniq_typ",
+        "kind": "filter",
+        "x": 600,
+        "y": 1000,
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "uniq_pool",
+        "kind": "search_pool",
+        "x": 1160,
+        "y": 1000,
+        "data": {
+          "fromZone": "RESERVE",
+          "fromZones": [
+            "RESERVE"
+          ]
+        }
+      },
+      {
+        "id": "uniq_pick",
+        "kind": "ui_prompt",
+        "x": 440,
+        "y": 800,
+        "data": {
+          "promptMode": "search",
+          "fromZone": "WIRED",
+          "amountExpr": "1",
+          "countMode": "exact",
+          "exactCount": true,
+          "title": "Shuffle 1 Living Rune into Deck"
+        }
+      },
+      {
+        "id": "uniq_act1",
+        "kind": "action",
+        "x": 860,
+        "y": 800,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "DECK"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "arr_ev",
+        "fp": "execOut",
+        "to": "arr_h_pick",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "arr_h_pick",
+        "fp": "execOut",
+        "to": "arr_h_mv",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "arr_h_pick",
+        "fp": "targetOut",
+        "to": "arr_h_mv",
+        "tp": "targetIn"
+      },
+      {
+        "from": "arr_h_mv",
+        "fp": "execOut",
+        "to": "arr_s_pick",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "arr_s_pick",
+        "fp": "execOut",
+        "to": "arr_s_mv",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "arr_s_pick",
+        "fp": "targetOut",
+        "to": "arr_s_mv",
+        "tp": "targetIn"
+      },
+      {
+        "from": "arr_s_mv",
+        "fp": "execOut",
+        "to": "arr_d_pick",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "arr_d_pick",
+        "fp": "execOut",
+        "to": "arr_d_mv",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "arr_d_pick",
+        "fp": "targetOut",
+        "to": "arr_d_mv",
+        "tp": "targetIn"
+      },
+      {
+        "from": "arr_d_mv",
+        "fp": "execOut",
+        "to": "arr_draw",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "res_ev",
+        "fp": "execOut",
+        "to": "res_pay",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "res_pay",
+        "fp": "execOut",
+        "to": "res_grant",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "res_ev",
+        "fp": "sourceOut",
+        "to": "res_grant",
+        "tp": "targetIn"
+      },
+      {
+        "from": "res_grant",
+        "fp": "grantOut",
+        "to": "res_gev",
+        "tp": "grantIn",
+        "exec": 1
+      },
+      {
+        "from": "res_gev",
+        "fp": "execOut",
+        "to": "res_dmg",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "res_atk",
+        "fp": "varOut",
+        "to": "res_dmg",
+        "tp": "valIn"
+      },
+      {
+        "from": "uniq_prov",
+        "fp": "filterOut",
+        "to": "uniq_grp",
+        "tp": "filterIn"
+      },
+      {
+        "from": "uniq_grp",
+        "fp": "filterOut",
+        "to": "uniq_typ",
+        "tp": "filterIn"
+      },
+      {
+        "from": "uniq_typ",
+        "fp": "filterOut",
+        "to": "uniq_pool",
+        "tp": "filterIn"
+      },
+      {
+        "from": "uniq_ev",
+        "fp": "execOut",
+        "to": "uniq_pick",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "uniq_pool",
+        "fp": "targetOut",
+        "to": "uniq_pick",
+        "tp": "targetIn"
+      },
+      {
+        "from": "uniq_pick",
+        "fp": "execOut",
+        "to": "uniq_act1",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "uniq_pick",
+        "fp": "targetOut",
+        "to": "uniq_act1",
+        "tp": "targetIn"
+      }
+    ]
+  },
   "effect": "You can place 1 Living Rune unit from your hand, 1 from your SY and 1 from your Deck, to your reserve, then draw a card. When this card is placed in your reserve by a Living Rune unit effect, Reserve,Cost(1): that unit gains the following effects until this card leaves the reserve. - (Reaction) Innate,Strike(Clash): Deal X damage to an enemy commander. X is equal to this card's ATK. When this card leaves the battlefield, you must shuffle a Living Rune unit from your reserve that was placed by this card's effect into your Deck."
 }

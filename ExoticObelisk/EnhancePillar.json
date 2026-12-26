@@ -17,7 +17,39 @@
       "type": "Passive",
       "textDisplayOnly": true,
       "aura": {
-        "target": "ally_adjacent_lane",
+        "target": {
+          "select": "all_allies",
+          "lane_filter": [
+            {
+              "kind": "adjacent"
+            }
+          ],
+          "where": "target.type == 'BUILDING'",
+          "target_spec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "building"
+              ],
+              "zones": [
+                "board"
+              ]
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "left": true,
+                "right": true
+              }
+            },
+            "filter": {},
+            "pick": {
+              "policy": "all"
+            },
+            "order": {}
+          },
+          "group": "Exotic Obelisk"
+        },
         "atk": 0,
         "hp": 0,
         "subMode": "ignite_continuous"
@@ -27,35 +59,82 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1ndiud4:330",
+    "abilitiesHash": "1cawirj:13",
     "nodes": [
       {
-        "id": "event_mxgsstd3_47725",
+        "id": "ev_p1",
         "kind": "event",
         "x": 32,
         "y": 80,
         "data": {
           "abilityId": "enhance_pillar_passive_1",
           "category": "Passive",
-          "text": "(Passive) Continuously activates the (Unique) effect on all allied Exotic Obelisk buildings in the lane adjacent to this card. (The activation can't be stacked.)"
+          "text": "Continuously activates the (Unique) effect on all allied Exotic Obelisk buildings in the lane adjacent to this card. (The activation can't be stacked.)"
         }
       },
       {
-        "id": "aura_mxgsstd3_47726",
-        "kind": "aura",
-        "x": 416,
-        "y": 32,
+        "id": "f_grp",
+        "kind": "filter",
+        "x": 32,
+        "y": 260,
         "data": {
-          "subMode": "ignite_continuous",
-          "target": "ally_adjacent_lane"
+          "filterOp": "group",
+          "group": "Exotic Obelisk"
+        }
+      },
+      {
+        "id": "t_adj",
+        "kind": "target_select",
+        "x": 340,
+        "y": 220,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "building"
+              ]
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "left": true,
+                "right": true
+              }
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "a_ign",
+        "kind": "aura",
+        "x": 680,
+        "y": 80,
+        "data": {
+          "subMode": "ignite_continuous"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsstd3_47725",
+        "from": "f_grp",
+        "fp": "filterOut",
+        "to": "t_adj",
+        "tp": "filterIn"
+      },
+      {
+        "from": "t_adj",
+        "fp": "targetOut",
+        "to": "a_ign",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ev_p1",
         "fp": "execOut",
-        "to": "aura_mxgsstd3_47726",
+        "to": "a_ign",
         "tp": "execIn",
         "exec": 1
       }

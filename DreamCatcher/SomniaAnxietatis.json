@@ -32,19 +32,20 @@
     },
     {
       "id": "somnia_anxietatis_reaction_2",
-      "type": "Reaction",
-      "trigger": "EnemyPass",
+      "type": "Passive",
+      "trigger": "SimultaneousReactions",
       "textDisplayOnly": true,
       "run": [
         {
           "action": "buff",
           "target": "self",
-          "atk": 2,
+          "atk": "context.active_reactions_count",
           "hp": 0,
           "duration": "turn"
         }
       ],
-      "text": "When at least 2 (Reaction) effects are active at the same time, gains +X/+0 until the end of this turn. X is equal to the number of activated (Reaction) effects."
+      "text": "When at least 2 (Reaction) effects are active at the same time, gains +X/+0 until the end of this turn. X is equal to the number of activated (Reaction) effects.",
+      "triggerMinCount": 2
     }
   ],
   "builderGraph": {
@@ -87,8 +88,10 @@
         "y": 608,
         "data": {
           "abilityId": "somnia_anxietatis_reaction_2",
-          "category": "Reaction",
-          "trigger": "EnemyPass",
+          "category": "Passive",
+          "trigger": "SimultaneousReactions",
+          "triggerMinCount": 2,
+          "triggerOwnerScope": "any",
           "text": "(Passive) When at least 2 (Reaction) effects are active at the same time, gains +X/+0 until the end of this turn. X is equal to the number of activated (Reaction) effects."
         }
       },
@@ -124,6 +127,12 @@
         "to": "action_mxgsogsk_41222",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "event_mxgsogsk_41221",
+        "fp": "valOut",
+        "to": "action_mxgsogsk_41222",
+        "tp": "atkIn"
       }
     ]
   },

@@ -3,7 +3,6 @@
   "sequenceId": 14,
   "name": "Millionaire",
   "type": "Unit",
-  "color": "Silver",
   "group": "Basic",
   "cost": {
     "regular": 2
@@ -12,6 +11,7 @@
     "atk": 2,
     "hp": 2
   },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11184823733541927017/BAB8CE19A8B5D07EF72655F774E8282DE668B784/",
   "abilities": [
     {
       "id": "millionaire_arrival_1",
@@ -24,12 +24,14 @@
           "convertMode": "ally_reg_to_gold"
         }
       ],
-      "text": "Change a die with a regular cost to a gold cost."
+      "text": "Change a die with a regular cost to a gold cost.",
+      "textDisplayOnly": true
     },
     {
-      "id": "millionaire_action_2",
-      "type": "Action",
-      "require": "source.deployed_this_turn == false",
+      "id": "millionaire_reaction_3",
+      "type": "Reaction",
+      "trigger": "StartOfTurn",
+      "require": "commander.unused_regular_count >= 1",
       "run": [
         {
           "action": "convert_die_gold",
@@ -38,14 +40,133 @@
           "convertMode": "ally_reg_to_gold"
         }
       ],
-      "text": "If this card is not deployed this turn, change a dice with a regular cost to a gold cost."
-    },
-    {
-      "id": "millionaire_reaction_3",
-      "type": "Reaction",
-      "text": "At the start of the turn, you can change a die with a regular cost to a gold cost."
+      "text": "At the start of the turn, you can change a die with a regular cost to a gold cost.",
+      "textDisplayOnly": true
     }
   ],
-  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11184823733541927017/BAB8CE19A8B5D07EF72655F774E8282DE668B784/",
-  "effect": "Change a die with a regular cost to a gold cost. At the start of the turn, you can change a die with a regular cost to a gold cost."
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "u9d24b:597",
+    "nodes": [
+      {
+        "id": "event_my4gq9ym_2879",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "millionaire_arrival_1",
+          "category": "Arrival",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Change a die with a regular cost to a gold cost."
+        }
+      },
+      {
+        "id": "action_my4gq9ym_2880",
+        "kind": "action",
+        "x": 416,
+        "y": 64,
+        "data": {
+          "actionType": "convert_die_gold",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_my4gq9ym_2885",
+        "kind": "action",
+        "x": 416,
+        "y": 928,
+        "data": {
+          "actionType": "convert_die_gold",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_my4gq9ym_2887",
+        "kind": "event",
+        "x": 48,
+        "y": 864,
+        "data": {
+          "abilityId": "millionaire_reaction_3",
+          "category": "Reaction",
+          "trigger": "StartOfTurn",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "At the start of the turn, you can change a die with a regular cost to a gold cost.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_compare_my4grd7f_2889",
+        "kind": "cond_compare",
+        "x": -304,
+        "y": 928,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_my4grhlg_2890",
+        "kind": "board_data",
+        "x": -384,
+        "y": 1184,
+        "data": {
+          "field": "commander.unused_regular_count"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_my4gq9ym_2879",
+        "fp": "execOut",
+        "to": "action_my4gq9ym_2880",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my4gq9ym_2887",
+        "fp": "execOut",
+        "to": "action_my4gq9ym_2885",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_my4grhlg_2890",
+        "fp": "varOut",
+        "to": "cond_compare_my4grd7f_2889",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my4grd7f_2889",
+        "fp": "boolOut",
+        "to": "event_my4gq9ym_2887",
+        "tp": "condIn"
+      }
+    ]
+  }
 }

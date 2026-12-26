@@ -24,7 +24,8 @@
           "value": 7,
           "search_pool": {
             "type": "unit",
-            "max_cost": 2
+            "max_cost": 2,
+            "distinct_by": "name"
           }
         },
         {
@@ -41,7 +42,7 @@
               "id": "sec_my042hyf_0_z25",
               "mode": "target",
               "minCount": 2,
-              "maxCount": 2,
+              "maxCount": "target_count('searched_cards')",
               "targetSelector": "all_allies"
             }
           ],
@@ -49,7 +50,7 @@
         },
         {
           "action": "move_zone",
-          "target": "selected_targets",
+          "target": "target_step:sec_my042hyf_0_z25",
           "to_zone": "HAND"
         }
       ],
@@ -60,7 +61,6 @@
       "type": "Reaction",
       "trigger": "CardRecalled",
       "textDisplayOnly": true,
-      "can_skip": false,
       "run": [
         {
           "action": "recover_die",
@@ -89,32 +89,35 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "x82qov:1394",
+    "abilitiesHash": "2r9qse:1443",
     "nodes": [
       {
         "id": "event_my038vz7_4494",
         "kind": "event",
-        "x": -176,
-        "y": -32,
+        "x": 32,
+        "y": 128,
         "data": {
-          "abilityId": "midway_arrival_1",
           "category": "Arrival",
+          "text": "Soft deploy any unit with cost 2 or less and different names from your hand, then add allied units from the battlefield to your hand equal to the number of soft-deployed.",
+          "abilityId": "midway_arrival_1",
           "triggerDestroyLaneScope": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Soft deploy any unit with cost 2 or less and different names from your hand, then add allied units from the battlefield to your hand equal to the number of soft-deployed."
+          "triggerMoveSource": "any"
         }
       },
       {
         "id": "action_my038vz7_4495",
         "kind": "action",
-        "x": 288,
-        "y": -32,
+        "x": 416,
+        "y": 32,
         "data": {
           "actionType": "search",
-          "value": "7",
           "fromZone": "HAND",
+          "costFilterMode": "max",
+          "value": "7",
+          "poolType": "unit",
+          "poolMaxCost": "2",
           "stealMode": "hand_random",
           "fromZones": [
             "HAND"
@@ -123,9 +126,6 @@
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "poolType": "unit",
-          "costFilterMode": "max",
-          "poolMaxCost": "2",
           "recoverMode": "recover_used",
           "count": 7
         }
@@ -133,54 +133,54 @@
       {
         "id": "event_my038vz7_4502",
         "kind": "event",
-        "x": 64,
-        "y": 624,
+        "x": 32,
+        "y": 752,
         "data": {
-          "abilityId": "midway_reaction_2",
           "category": "Reaction",
           "trigger": "CardRecalled",
+          "text": "Whenever unit(s) are added from the battlefield to your hand, recover 1 die.",
+          "abilityId": "midway_reaction_2",
           "triggerDestroyLaneScope": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Whenever unit(s) are added from the battlefield to your hand, recover 1 die."
+          "triggerMoveSource": "any"
         }
       },
       {
         "id": "action_my038vz7_4503",
         "kind": "action",
-        "x": 400,
-        "y": 624,
+        "x": 416,
+        "y": 816,
         "data": {
           "actionType": "recover_die",
+          "recoverMode": "recover_used",
           "stealMode": "hand_random",
           "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "grantMode": "grant"
         }
       },
       {
         "id": "event_my038vz7_4505",
         "kind": "event",
         "x": 32,
-        "y": 1056,
+        "y": 1216,
         "data": {
-          "abilityId": "sky_carrier_midway_unique_3",
           "category": "Unique",
+          "text": "This card can't be deployed if you have an allied Sky Carrier Midway.",
+          "abilityId": "sky_carrier_midway_unique_3",
           "triggerDestroyLaneScope": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "This card can't be deployed if you have an allied Sky Carrier Midway."
+          "triggerMoveSource": "any"
         }
       },
       {
         "id": "aura_my0393an_4506",
         "kind": "aura",
-        "x": 688,
-        "y": 1056,
+        "x": 800,
+        "y": 1424,
         "data": {
           "subMode": "restriction_immunity",
           "restrictionRule": "cannotDeploy",
@@ -192,8 +192,8 @@
       {
         "id": "zone_read_my03ah96_4511",
         "kind": "zone_read",
-        "x": 80,
-        "y": 1504,
+        "x": 32,
+        "y": 1584,
         "data": {
           "zone": "BATTLEFIELD",
           "zones": [
@@ -205,8 +205,8 @@
       {
         "id": "cond_compare_my03avkp_4512",
         "kind": "cond_compare",
-        "x": 464,
-        "y": 1504,
+        "x": 416,
+        "y": 1632,
         "data": {
           "op": ">=",
           "right": "1"
@@ -215,7 +215,7 @@
       {
         "id": "action_my03pywp_5184",
         "kind": "action",
-        "x": 960,
+        "x": 912,
         "y": -32,
         "data": {
           "actionType": "deploy",
@@ -226,8 +226,8 @@
       {
         "id": "target_read_my03xkbk_5689",
         "kind": "target_read",
-        "x": 1216,
-        "y": 304,
+        "x": 1136,
+        "y": 480,
         "data": {
           "readVariant": "value"
         }
@@ -235,15 +235,39 @@
       {
         "id": "ui_modal_my042ey9_5699",
         "kind": "ui_modal",
-        "x": 1520,
-        "y": -32,
+        "x": 1216,
+        "y": 0,
         "data": {
           "modalAction": "open",
           "sections": [
             {
-              "id": "sec_my042hyf_0_z25",
-              "mode": "target",
+              "responder": "self",
               "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "X",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "multi_target",
+              "id": "sec_my042hyf_0_z25",
+              "mode": "multi_target",
               "target": "all_allies",
               "minCount": 2,
               "maxCount": 2,
@@ -267,17 +291,27 @@
                 "order": {}
               }
             }
-          ]
+          ],
+          "useDynamicInputs": true
         }
       },
       {
         "id": "action_my04307u_5701",
         "kind": "action",
-        "x": 1888,
-        "y": -32,
+        "x": 1600,
+        "y": 144,
         "data": {
           "actionType": "move_zone",
           "toZone": "HAND"
+        }
+      },
+      {
+        "id": "filter_my0dgrdh_910",
+        "kind": "filter",
+        "x": 48,
+        "y": 400,
+        "data": {
+          "filterOp": "distinct"
         }
       }
     ],
@@ -349,10 +383,22 @@
         "tp": "targetIn"
       },
       {
-        "from": "action_my03pywp_5184",
+        "from": "target_read_my03xkbk_5689",
+        "fp": "varOut",
+        "to": "ui_modal_my042ey9_5699",
+        "tp": "maxCountIn"
+      },
+      {
+        "from": "action_my038vz7_4495",
         "fp": "targetOut",
         "to": "target_read_my03xkbk_5689",
         "tp": "targetIn"
+      },
+      {
+        "from": "filter_my0dgrdh_910",
+        "fp": "filterOut",
+        "to": "action_my038vz7_4495",
+        "tp": "filterIn"
       }
     ]
   },

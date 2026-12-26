@@ -15,47 +15,20 @@
       "type": "Play",
       "textDisplayOnly": true,
       "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit') >= 2",
-      "run": [
+      "ui_steps": [
         {
-          "action": "move_zone",
-          "target": {
+          "id": "sec_my0988at_0_b7h",
+          "mode": "target",
+          "minCount": 2,
+          "maxCount": 2,
+          "targetSelector": {
             "select": "any_ally",
             "pick_policy": "player",
-            "pick_count": 2,
             "target_spec": {
               "scope": {
                 "side": "ally",
                 "kinds": [
                   "unit"
-                ],
-                "zones": [
-                  "board"
-                ]
-              },
-              "lane": {
-                "kind": "any"
-              },
-              "filter": {},
-              "pick": {
-                "policy": "player",
-                "count": 2
-              },
-              "order": {}
-            }
-          },
-          "to_zone": "HAND",
-          "to_side": "self"
-        },
-        {
-          "action": "destroy",
-          "target": {
-            "select": "any_card",
-            "pick_policy": "player",
-            "target_spec": {
-              "scope": {
-                "side": "any",
-                "kinds": [
-                  "card"
                 ],
                 "zones": [
                   "board"
@@ -74,93 +47,80 @@
           }
         }
       ],
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "target_step:sec_my0988at_0_b7h",
+          "to_zone": "HAND"
+        },
+        {
+          "action": "open_ui_modal",
+          "modalId": "ui_modal_duo_destroy_2",
+          "uiSteps": [
+            {
+              "id": "sec_my0d6ul4_1_r78",
+              "mode": "target",
+              "exactCount": true,
+              "targetSelector": {
+                "select": "any_card",
+                "pick_policy": "player",
+                "target_spec": {
+                  "scope": {
+                    "side": "any",
+                    "kinds": [
+                      "card"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "any"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "player",
+                    "count": 1
+                  },
+                  "order": {}
+                }
+              }
+            }
+          ],
+          "midChain": true
+        },
+        {
+          "action": "destroy",
+          "target": "target_step:sec_my0d6ul4_1_r78"
+        }
+      ],
       "text": "Add 2 allied units from the battlefield to your hand, then destroy a card on the battlefield."
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "e4nvpj:763",
+    "abilitiesHash": "svzqr0:1066",
     "nodes": [
       {
         "id": "event_my05bqnj_7696",
         "kind": "event",
-        "x": 32,
-        "y": 32,
+        "x": 800,
+        "y": 48,
         "data": {
-          "abilityId": "duo_dive_play_1",
           "category": "Play",
+          "text": "Add 2 allied units from the battlefield to your hand, then destroy a card on the battlefield.",
+          "abilityId": "duo_dive_play_1",
           "triggerDestroyLaneScope": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Add 2 allied units from the battlefield to your hand, then destroy a card on the battlefield."
-        }
-      },
-      {
-        "id": "action_my05bqnj_7697",
-        "kind": "action",
-        "x": 432,
-        "y": 80,
-        "data": {
-          "actionType": "move_zone",
-          "target": "any_ally",
-          "value": 1,
-          "stealMode": "hand_random",
-          "toZone": "HAND",
-          "toSide": "self",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0,
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "player",
-              "count": 2
-            }
-          }
-        }
-      },
-      {
-        "id": "action_my05bqnk_7701",
-        "kind": "action",
-        "x": 800,
-        "y": 80,
-        "data": {
-          "actionType": "destroy",
-          "target": "any_card",
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "targetSpec": {
-            "scope": {
-              "side": "any",
-              "kinds": [
-                "card"
-              ]
-            },
-            "pick": {
-              "policy": "player",
-              "count": 1
-            }
-          }
+          "triggerMoveSource": "any"
         }
       },
       {
         "id": "cond_compare_my05cdst_7703",
         "kind": "cond_compare",
-        "x": -272,
-        "y": 256,
+        "x": 416,
+        "y": 96,
         "data": {
           "op": ">=",
           "right": "2"
@@ -169,8 +129,8 @@
       {
         "id": "zone_read_my05cx4f_7708",
         "kind": "zone_read",
-        "x": -608,
-        "y": 256,
+        "x": 32,
+        "y": 48,
         "data": {
           "zone": "BATTLEFIELD",
           "zones": [
@@ -178,15 +138,155 @@
           ],
           "filterType": "unit"
         }
+      },
+      {
+        "id": "ui_modal_my0986d8_10857",
+        "kind": "ui_modal",
+        "x": 1120,
+        "y": 32,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "X",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "multi_target",
+              "id": "sec_my0988at_0_b7h",
+              "mode": "multi_target",
+              "target": "any_ally",
+              "minCount": 2,
+              "maxCount": 2,
+              "targetSpec": {
+                "scope": {
+                  "side": "ally",
+                  "kinds": [
+                    "unit"
+                  ],
+                  "zones": [
+                    "board"
+                  ]
+                },
+                "lane": {
+                  "kind": "any"
+                },
+                "filter": {},
+                "pick": {
+                  "policy": "player",
+                  "count": 1
+                },
+                "order": {}
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_my09920x_10859",
+        "kind": "action",
+        "x": 1480,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "HAND"
+        }
+      },
+      {
+        "id": "ui_modal_duo_destroy_2",
+        "kind": "ui_modal",
+        "x": 1840,
+        "y": 32,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "X",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "target",
+              "id": "sec_my0d6ul4_1_r78",
+              "mode": "target",
+              "target": "any_card",
+              "minCount": 1,
+              "maxCount": 1,
+              "exactCount": true,
+              "targetSpec": {
+                "scope": {
+                  "side": "any",
+                  "kinds": [
+                    "card"
+                  ],
+                  "zones": [
+                    "board"
+                  ]
+                },
+                "lane": {
+                  "kind": "any"
+                },
+                "filter": {},
+                "pick": {
+                  "policy": "player",
+                  "count": 1
+                },
+                "order": {}
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_my0d5vje_245",
+        "kind": "action",
+        "x": 2200,
+        "y": 32,
+        "data": {
+          "actionType": "destroy"
+        }
       }
     ],
     "edges": [
-      {
-        "from": "cond_compare_my05cdst_7703",
-        "fp": "boolOut",
-        "to": "event_my05bqnj_7696",
-        "tp": "condIn"
-      },
       {
         "from": "zone_read_my05cx4f_7708",
         "fp": "varOut",
@@ -194,18 +294,50 @@
         "tp": "leftIn"
       },
       {
+        "from": "cond_compare_my05cdst_7703",
+        "fp": "boolOut",
+        "to": "event_my05bqnj_7696",
+        "tp": "condIn"
+      },
+      {
         "from": "event_my05bqnj_7696",
         "fp": "execOut",
-        "to": "action_my05bqnj_7697",
+        "to": "ui_modal_my0986d8_10857",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_my05bqnj_7697",
+        "from": "ui_modal_my0986d8_10857",
         "fp": "execOut",
-        "to": "action_my05bqnk_7701",
+        "to": "action_my09920x_10859",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "ui_modal_my0986d8_10857",
+        "fp": "secRes_0_targetOut",
+        "to": "action_my09920x_10859",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_my09920x_10859",
+        "fp": "execOut",
+        "to": "ui_modal_duo_destroy_2",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_duo_destroy_2",
+        "fp": "execOut",
+        "to": "action_my0d5vje_245",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_duo_destroy_2",
+        "fp": "secRes_0_targetOut",
+        "to": "action_my0d5vje_245",
+        "tp": "targetIn"
       }
     ]
   },

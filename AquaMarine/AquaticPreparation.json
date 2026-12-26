@@ -38,9 +38,22 @@
         "to": "Void"
       },
       "pay": {
-        "cost": 1,
-        "forced": true
+        "cost": 1
       },
+      "require": {
+        "all": [
+          "zone_extract('self', 'SCRAPYARD', 'count', 'name_exact=Dense Ocean') >= 1",
+          "commander.unused_dice_count >= 1"
+        ]
+      },
+      "ui_steps": [
+        {
+          "id": "ui_modal_my1h356b_958_sec_0",
+          "mode": "pay",
+          "costType": "X",
+          "amountExpr": 1
+        }
+      ],
       "run": [
         {
           "action": "search",
@@ -63,29 +76,36 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "ulz2u5:724",
+    "abilitiesHash": "udr6qk:925",
     "nodes": [
       {
-        "id": "event_mxgsgtts_22648",
+        "id": "event_my1h1jw2_940",
         "kind": "event",
         "x": 32,
-        "y": 80,
+        "y": 64,
         "data": {
           "abilityId": "aquatic_preparation_play_1",
           "category": "Play",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
           "text": "Create a Dense Ocean. Deploy it."
         }
       },
       {
-        "id": "action_mxgsgtts_22649",
+        "id": "action_my1h1jw2_941",
         "kind": "action",
         "x": 416,
-        "y": 32,
+        "y": 80,
         "data": {
           "actionType": "create_token",
           "value": 1,
           "cardId": "dense-ocean",
           "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -93,47 +113,55 @@
         }
       },
       {
-        "id": "action_mxgsgtts_22651",
+        "id": "action_my1h1jw2_943",
         "kind": "action",
         "x": 800,
-        "y": 48,
+        "y": 32,
         "data": {
-          "actionType": "deploy"
+          "actionType": "deploy",
+          "target": "created_cards",
+          "stealMode": "hand_random",
+          "toZone": "BATTLEFIELD",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
         }
       },
       {
-        "id": "event_mxgsgttt_22654",
+        "id": "event_my1h1jw2_946",
         "kind": "event",
-        "x": 32,
-        "y": 480,
+        "x": 1184,
+        "y": 512,
         "data": {
           "abilityId": "aquatic_preparation_action_2",
           "category": "Action",
           "fromZone": "Scrapyard",
           "toZone": "Void",
-          "text": "(Action) Scrapyard(Void),Cost: Deploy a Dense Ocean from your SY."
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Scrapyard(Void),Cost: Deploy a Dense Ocean from your SY."
         }
       },
       {
-        "id": "pay_mxgsgttt_22655",
-        "kind": "pay",
-        "x": 416,
-        "y": 432,
-        "data": {
-          "costType": "cost",
-          "amount": 1
-        }
-      },
-      {
-        "id": "action_mxgsgttt_22657",
+        "id": "action_my1h1jw2_949",
         "kind": "action",
-        "x": 800,
-        "y": 416,
+        "x": 1984,
+        "y": 544,
         "data": {
           "actionType": "search",
           "value": 1,
           "fromZone": "SCRAPYARD",
           "stealMode": "hand_random",
+          "fromZones": [
+            "SCRAPYARD"
+          ],
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -142,68 +170,168 @@
         }
       },
       {
-        "id": "action_mxgsgttt_22659",
+        "id": "action_my1h1jw2_951",
         "kind": "action",
-        "x": 1184,
-        "y": 448,
+        "x": 2368,
+        "y": 560,
         "data": {
           "actionType": "deploy",
           "target": "searched_cards",
           "stealMode": "hand_random",
+          "toZone": "BATTLEFIELD",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
           "recoverMode": "recover_used"
         }
+      },
+      {
+        "id": "ui_modal_my1h356b_958",
+        "kind": "ui_modal",
+        "x": 1568,
+        "y": 608,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "",
+              "mode": "pay",
+              "title": "",
+              "prompt": "",
+              "costType": "X",
+              "amountExpr": "1",
+              "optional": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "cond_logic_my1h3e04_961",
+        "kind": "cond_logic",
+        "x": 800,
+        "y": 672,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "cond_compare_my1h3n72_963",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 784,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_my1h3v9r_965",
+        "kind": "board_data",
+        "x": 32,
+        "y": 816,
+        "data": {
+          "field": "commander.unused_dice_count"
+        }
+      },
+      {
+        "id": "zone_read_my1h4lvh_967",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 496,
+        "data": {
+          "filterName": "Dense Ocean",
+          "filterNameMode": "name_exact"
+        }
+      },
+      {
+        "id": "cond_compare_my1h4vs4_968",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 544,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsgtts_22648",
+        "from": "event_my1h1jw2_940",
         "fp": "execOut",
-        "to": "action_mxgsgtts_22649",
+        "to": "action_my1h1jw2_941",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsgtts_22649",
+        "from": "action_my1h1jw2_941",
         "fp": "execOut",
-        "to": "action_mxgsgtts_22651",
+        "to": "action_my1h1jw2_943",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsgtts_22649",
+        "from": "action_my1h1jw2_941",
         "fp": "targetOut",
-        "to": "action_mxgsgtts_22651",
+        "to": "action_my1h1jw2_943",
         "tp": "targetIn"
       },
       {
-        "from": "event_mxgsgttt_22654",
+        "from": "action_my1h1jw2_949",
         "fp": "execOut",
-        "to": "pay_mxgsgttt_22655",
+        "to": "action_my1h1jw2_951",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "pay_mxgsgttt_22655",
-        "fp": "execOut",
-        "to": "action_mxgsgttt_22657",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsgttt_22657",
-        "fp": "execOut",
-        "to": "action_mxgsgttt_22659",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsgttt_22657",
+        "from": "action_my1h1jw2_949",
         "fp": "targetOut",
-        "to": "action_mxgsgttt_22659",
+        "to": "action_my1h1jw2_951",
         "tp": "targetIn"
+      },
+      {
+        "from": "event_my1h1jw2_946",
+        "fp": "execOut",
+        "to": "ui_modal_my1h356b_958",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my1h356b_958",
+        "fp": "execOut",
+        "to": "action_my1h1jw2_949",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_logic_my1h3e04_961",
+        "fp": "boolOut",
+        "to": "event_my1h1jw2_946",
+        "tp": "condIn"
+      },
+      {
+        "from": "cond_compare_my1h3n72_963",
+        "fp": "boolOut",
+        "to": "cond_logic_my1h3e04_961",
+        "tp": "condIn2"
+      },
+      {
+        "from": "board_data_my1h3v9r_965",
+        "fp": "varOut",
+        "to": "cond_compare_my1h3n72_963",
+        "tp": "leftIn"
+      },
+      {
+        "from": "zone_read_my1h4lvh_967",
+        "fp": "varOut",
+        "to": "cond_compare_my1h4vs4_968",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my1h4vs4_968",
+        "fp": "boolOut",
+        "to": "cond_logic_my1h3e04_961",
+        "tp": "condIn1"
       }
     ]
   },

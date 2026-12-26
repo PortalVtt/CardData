@@ -37,17 +37,17 @@
           "value": 1
         },
         {
-          "action": "move_zone",
+          "action": "damage",
           "target": "searched_cards",
-          "to_zone": "DECK"
+          "value": 1
         }
       ],
       "text": "When the enemy declares PASS, add a card with an effect related to \"Declare PASS\" that isn't Captor Somniorum from your Deck to your hand, then shuffle a card from your hand into your Deck."
     },
     {
       "id": "captor_somniorum_reaction_2",
-      "type": "Reaction",
-      "trigger": "EnemyPass",
+      "type": "Passive",
+      "trigger": "SimultaneousReactions",
       "textDisplayOnly": true,
       "run": [
         {
@@ -65,7 +65,8 @@
           "to_zone": "HAND"
         }
       ],
-      "text": "When at least 3 (Reaction) effects are active at the same time, add a Dream Catcher card that isn't Captor Somniorum from your SY to your hand."
+      "text": "When at least 3 (Reaction) effects are active at the same time, add a Dream Catcher card that isn't Captor Somniorum from your SY to your hand.",
+      "triggerMinCount": 3
     },
     {
       "id": "captor_somniorum_passive_3",
@@ -75,7 +76,7 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1rn1s0m:1218",
+    "abilitiesHash": "9ycogv:1023",
     "nodes": [
       {
         "id": "event_mxgsofls_40895",
@@ -136,15 +137,14 @@
         "x": 1568,
         "y": 80,
         "data": {
-          "actionType": "move_zone",
+          "actionType": "move_to_deck",
           "target": "searched_cards",
           "value": 1,
           "stealMode": "hand_random",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "toZone": "DECK"
+          "recoverMode": "recover_used"
         }
       },
       {
@@ -154,8 +154,10 @@
         "y": 512,
         "data": {
           "abilityId": "captor_somniorum_reaction_2",
-          "category": "Reaction",
-          "trigger": "EnemyPass",
+          "category": "Passive",
+          "trigger": "SimultaneousReactions",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
           "text": "(Passive) When at least 3 (Reaction) effects are active at the same time, add a Dream Catcher card that isn't Captor Somniorum from your SY to your hand."
         }
       },

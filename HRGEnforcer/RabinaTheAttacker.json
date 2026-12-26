@@ -19,7 +19,7 @@
       "textDisplayOnly": true,
       "run": [
         {
-          "if": "commander.scrapyard_count >= 1",
+          "if": "zone_extract('self', 'SCRAPYARD', 'count', 'name_exact=Mecha Enigma') >= 1",
           "then": [
             {
               "action": "search",
@@ -39,7 +39,7 @@
           "else": [
             {
               "action": "create_token",
-              "card_id": "Mecha Enigma",
+              "card_id": "mecha-enigma",
               "to_zone": "NONE",
               "value": 1
             },
@@ -61,7 +61,36 @@
       "run": [
         {
           "action": "damage",
-          "target": "enemy_in_lane",
+          "target": {
+            "select": "any_enemy",
+            "lane_filter": [
+              {
+                "kind": "same_lane"
+              }
+            ],
+            "pick_policy": "player",
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit",
+                  "building"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "same"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            }
+          },
           "value": 1
         }
       ],
@@ -75,9 +104,17 @@
         "from": "Reserve"
       },
       "pay": {
-        "cost": 3,
-        "forced": true
+        "cost": 3
       },
+      "require": "commander.unused_dice_count >= 3",
+      "ui_steps": [
+        {
+          "id": "ui_modal_my1i270d_1654_sec_0",
+          "mode": "pay",
+          "costType": "X",
+          "amountExpr": 3
+        }
+      ],
       "run": [
         {
           "action": "deploy",
@@ -92,13 +129,23 @@
       "id": "rabina_demise_4",
       "type": "Demise",
       "textDisplayOnly": true,
-      "require": "board.ally.count_name('Rabina the Attacker') == 0",
+      "require": "zone_extract('self', 'RESERVE', 'count', 'name_exact=Rabina the Attacker') < 1",
       "run": [
         {
-          "action": "discard",
-          "player": "self",
+          "action": "search",
+          "from_zone": "HAND",
+          "to_zone": "NONE",
           "value": 1,
-          "to_zone": "SCRAPYARD"
+          "search_pool": {
+            "type": "unit",
+            "name": "Mecha Enigma"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "SCRAPYARD",
+          "to_side": "self"
         },
         {
           "action": "move_zone",
@@ -112,33 +159,39 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "11zjdmr:1462",
+    "abilitiesHash": "f77yyx:1997",
     "nodes": [
       {
-        "id": "event_mxgsv5r9_54228",
+        "id": "event_my1hz52s_1614",
         "kind": "event",
         "x": 32,
         "y": 32,
         "data": {
-          "abilityId": "rabina_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Add a Mecha Enigma from your SY to your hand. Otherwise, Create a Mecha Enigma. Add it to your hand."
+          "text": "Add a Mecha Enigma from your SY to your hand. Otherwise, Create a Mecha Enigma. Add it to your hand.",
+          "abilityId": "rabina_arrival_1",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "control_if_mxgsv5r9_54229",
+        "id": "control_if_my1hz52s_1615",
         "kind": "control_if",
         "x": 800,
-        "y": 144,
+        "y": 256,
         "data": {
           "condition": "commander.scrapyard_count >= 1"
         }
       },
       {
-        "id": "cond_compare_mxgsv5r9_54231",
+        "id": "cond_compare_my1hz52s_1617",
         "kind": "cond_compare",
         "x": 416,
-        "y": 272,
+        "y": 416,
         "data": {
           "left": "0",
           "op": ">=",
@@ -146,51 +199,57 @@
         }
       },
       {
-        "id": "board_data_mxgsv5r9_54233",
-        "kind": "board_data",
-        "x": 32,
-        "y": 288,
-        "data": {
-          "field": "commander.scrapyard_count"
-        }
-      },
-      {
-        "id": "action_mxgsv5r9_54235",
+        "id": "action_my1hz52s_1621",
         "kind": "action",
         "x": 1184,
-        "y": 96,
+        "y": 128,
         "data": {
           "actionType": "search",
-          "value": 1,
           "fromZone": "SCRAPYARD",
+          "value": 1,
+          "poolNameContains": "Mecha Enigma",
           "stealMode": "hand_random",
+          "fromZones": [
+            "SCRAPYARD"
+          ],
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "poolNameContains": "Mecha Enigma",
           "recoverMode": "recover_used"
         }
       },
       {
-        "id": "action_mxgsv5r9_54237",
+        "id": "action_my1hz52s_1623",
         "kind": "action",
         "x": 1568,
-        "y": 96,
+        "y": 208,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "SCRAPYARD"
+          "fromZone": "SCRAPYARD",
+          "target": "searched_cards",
+          "toZone": "HAND",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
         }
       },
       {
-        "id": "action_mxgsv5ra_54240",
+        "id": "action_my1hz52s_1626",
         "kind": "action",
         "x": 1184,
-        "y": 480,
+        "y": 592,
         "data": {
           "actionType": "create_token",
+          "cardId": "mecha-enigma",
           "value": 1,
-          "cardId": "Mecha Enigma",
           "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -198,36 +257,20 @@
         }
       },
       {
-        "id": "action_mxgsv5ra_54242",
+        "id": "action_my1hz52s_1628",
         "kind": "action",
         "x": 1568,
-        "y": 480,
+        "y": 608,
         "data": {
           "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "created_cards",
+          "toZone": "HAND",
           "toSide": "self",
-          "deckPosition": "bottom"
-        }
-      },
-      {
-        "id": "event_mxgsv5ra_54245",
-        "kind": "event",
-        "x": 32,
-        "y": 928,
-        "data": {
-          "abilityId": "rabina_action_2",
-          "category": "Action",
-          "text": "(Action) Deal 1 damage to an enemy unit in this lane."
-        }
-      },
-      {
-        "id": "action_mxgsv5ra_54246",
-        "kind": "action",
-        "x": 416,
-        "y": 896,
-        "data": {
-          "actionType": "damage",
+          "costDelta": 0,
           "value": 1,
           "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -235,36 +278,84 @@
         }
       },
       {
-        "id": "event_mxgsv5ra_54248",
+        "id": "event_my1hz52s_1631",
         "kind": "event",
         "x": 32,
-        "y": 1312,
+        "y": 976,
         "data": {
-          "abilityId": "rabina_action_3",
+          "category": "Action",
+          "text": "Deal 1 damage to an enemy unit in this lane.",
+          "abilityId": "rabina_action_2",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my1hz52s_1632",
+        "kind": "action",
+        "x": 416,
+        "y": 1072,
+        "data": {
+          "actionType": "damage",
+          "target": "any_enemy",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "lane": {
+              "kind": "same"
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "event_my1hz52s_1634",
+        "kind": "event",
+        "x": 800,
+        "y": 1488,
+        "data": {
           "category": "Action",
           "fromZone": "Reserve",
-          "text": "(Action) Reserve,Cost(3): Deploy this card."
+          "text": "Reserve,Cost(3): Deploy this card.",
+          "abilityId": "rabina_action_3",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "pay_mxgsv5ra_54249",
-        "kind": "pay",
-        "x": 416,
-        "y": 1264,
-        "data": {
-          "costType": "cost",
-          "amount": 3
-        }
-      },
-      {
-        "id": "action_mxgsv5ra_54251",
+        "id": "action_my1hz52s_1637",
         "kind": "action",
-        "x": 800,
-        "y": 1280,
+        "x": 1600,
+        "y": 1536,
         "data": {
           "actionType": "deploy",
           "deploySource": "self",
+          "toZone": "BATTLEFIELD",
           "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -272,59 +363,57 @@
         }
       },
       {
-        "id": "event_mxgsv5ra_54253",
+        "id": "event_my1hz52s_1639",
         "kind": "event",
         "x": 32,
-        "y": 1648,
+        "y": 2000,
         "data": {
-          "abilityId": "rabina_demise_4",
           "category": "Demise",
-          "text": "(Demise) If you have no Rabina the Attacker in your Reserve, discard Mecha Enigma, then send this card to Reserve instead of SY."
+          "text": "If you have no Rabina the Attacker in your Reserve, discard Mecha Enigma, then send this card to Reserve instead of SY.",
+          "abilityId": "rabina_demise_4",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "control_if_mxgsv5ra_54254",
+        "id": "control_if_my1hz52s_1640",
         "kind": "control_if",
         "x": 800,
-        "y": 1760,
+        "y": 2224,
         "data": {
           "condition": "board.ally.count_name('Rabina the Attacker') == 0",
           "isRequireGate": true
         }
       },
       {
-        "id": "cond_compare_mxgsv5ra_54256",
+        "id": "cond_compare_my1hz52s_1642",
         "kind": "cond_compare",
         "x": 416,
-        "y": 1888,
+        "y": 2384,
         "data": {
           "left": "0",
-          "op": "==",
-          "right": "0"
+          "op": "<",
+          "right": "1"
         }
       },
       {
-        "id": "let_var_mxgsv5ra_54258",
-        "kind": "let_var",
-        "x": 32,
-        "y": 1904,
-        "data": {
-          "builderMode": "raw",
-          "leftOperand": "source.atk",
-          "mathOp": "none",
-          "rightOperand": "1",
-          "scaleOperand": "2",
-          "formula": "board.ally.count_name('Rabina the Attacker')"
-        }
-      },
-      {
-        "id": "action_mxgsv5ra_54260",
+        "id": "action_my1hz52s_1648",
         "kind": "action",
-        "x": 1184,
-        "y": 1760,
+        "x": 1568,
+        "y": 2208,
         "data": {
-          "actionType": "discard",
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "toZone": "SCRAPYARD",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
           "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -332,136 +421,261 @@
         }
       },
       {
-        "id": "action_mxgsv5ra_54262",
+        "id": "zone_read_my1hzs5k_1650",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 384,
+        "data": {
+          "filterName": "Mecha Enigma",
+          "filterNameMode": "name_exact"
+        }
+      },
+      {
+        "id": "ui_modal_my1i270d_1654",
+        "kind": "ui_modal",
+        "x": 1184,
+        "y": 1568,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "3",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "pay",
+              "id": "",
+              "mode": "pay"
+            }
+          ]
+        }
+      },
+      {
+        "id": "cond_compare_my1i2ndr_1657",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 1616,
+        "data": {
+          "op": ">=",
+          "right": "3"
+        }
+      },
+      {
+        "id": "board_data_my1i2ve0_1659",
+        "kind": "board_data",
+        "x": 32,
+        "y": 1632,
+        "data": {
+          "field": "commander.unused_dice_count"
+        }
+      },
+      {
+        "id": "zone_read_my1i3dkz_632",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 2352,
+        "data": {
+          "zone": "RESERVE",
+          "filterName": "Rabina the Attacker",
+          "filterNameMode": "name_exact",
+          "zones": [
+            "RESERVE"
+          ]
+        }
+      },
+      {
+        "id": "action_my1i7w5w_1714",
         "kind": "action",
-        "x": 1568,
-        "y": 1728,
+        "x": 1184,
+        "y": 2208,
+        "data": {
+          "actionType": "search",
+          "fromZone": "HAND",
+          "value": "1",
+          "poolType": "unit",
+          "poolNameContains": "Mecha Enigma",
+          "fromZones": [
+            "HAND"
+          ]
+        }
+      },
+      {
+        "id": "action_my1i8yiq_116",
+        "kind": "action",
+        "x": 1888,
+        "y": 2192,
         "data": {
           "actionType": "move_zone",
-          "value": 1,
           "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
           "toZone": "RESERVE",
           "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
+          "recoverMode": "recover_used"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsv5r9_54228",
+        "from": "event_my1hz52s_1614",
         "fp": "execOut",
-        "to": "control_if_mxgsv5r9_54229",
+        "to": "control_if_my1hz52s_1615",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "cond_compare_mxgsv5r9_54231",
+        "from": "cond_compare_my1hz52s_1617",
         "fp": "boolOut",
-        "to": "control_if_mxgsv5r9_54229",
+        "to": "control_if_my1hz52s_1615",
         "tp": "condIn"
       },
       {
-        "from": "board_data_mxgsv5r9_54233",
-        "fp": "varOut",
-        "to": "cond_compare_mxgsv5r9_54231",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_mxgsv5r9_54229",
+        "from": "control_if_my1hz52s_1615",
         "fp": "thenOut",
-        "to": "action_mxgsv5r9_54235",
+        "to": "action_my1hz52s_1621",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsv5r9_54235",
+        "from": "action_my1hz52s_1621",
         "fp": "execOut",
-        "to": "action_mxgsv5r9_54237",
+        "to": "action_my1hz52s_1623",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsv5r9_54235",
+        "from": "action_my1hz52s_1621",
         "fp": "targetOut",
-        "to": "action_mxgsv5r9_54237",
+        "to": "action_my1hz52s_1623",
         "tp": "targetIn"
       },
       {
-        "from": "control_if_mxgsv5r9_54229",
+        "from": "control_if_my1hz52s_1615",
         "fp": "elseOut",
-        "to": "action_mxgsv5ra_54240",
+        "to": "action_my1hz52s_1626",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsv5ra_54240",
+        "from": "action_my1hz52s_1626",
         "fp": "execOut",
-        "to": "action_mxgsv5ra_54242",
+        "to": "action_my1hz52s_1628",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsv5ra_54240",
+        "from": "action_my1hz52s_1626",
         "fp": "targetOut",
-        "to": "action_mxgsv5ra_54242",
+        "to": "action_my1hz52s_1628",
         "tp": "targetIn"
       },
       {
-        "from": "event_mxgsv5ra_54245",
+        "from": "event_my1hz52s_1631",
         "fp": "execOut",
-        "to": "action_mxgsv5ra_54246",
+        "to": "action_my1hz52s_1632",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgsv5ra_54248",
+        "from": "event_my1hz52s_1639",
         "fp": "execOut",
-        "to": "pay_mxgsv5ra_54249",
+        "to": "control_if_my1hz52s_1640",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "pay_mxgsv5ra_54249",
-        "fp": "execOut",
-        "to": "action_mxgsv5ra_54251",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgsv5ra_54253",
-        "fp": "execOut",
-        "to": "control_if_mxgsv5ra_54254",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgsv5ra_54256",
+        "from": "cond_compare_my1hz52s_1642",
         "fp": "boolOut",
-        "to": "control_if_mxgsv5ra_54254",
+        "to": "control_if_my1hz52s_1640",
         "tp": "condIn"
       },
       {
-        "from": "let_var_mxgsv5ra_54258",
+        "from": "zone_read_my1hzs5k_1650",
         "fp": "varOut",
-        "to": "cond_compare_mxgsv5ra_54256",
+        "to": "cond_compare_my1hz52s_1617",
         "tp": "leftIn"
       },
       {
-        "from": "control_if_mxgsv5ra_54254",
-        "fp": "thenOut",
-        "to": "action_mxgsv5ra_54260",
+        "from": "event_my1hz52s_1634",
+        "fp": "execOut",
+        "to": "ui_modal_my1i270d_1654",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsv5ra_54260",
+        "from": "ui_modal_my1i270d_1654",
         "fp": "execOut",
-        "to": "action_mxgsv5ra_54262",
+        "to": "action_my1hz52s_1637",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my1i2ndr_1657",
+        "fp": "boolOut",
+        "to": "event_my1hz52s_1634",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_my1i2ve0_1659",
+        "fp": "varOut",
+        "to": "cond_compare_my1i2ndr_1657",
+        "tp": "leftIn"
+      },
+      {
+        "from": "zone_read_my1i3dkz_632",
+        "fp": "varOut",
+        "to": "cond_compare_my1hz52s_1642",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_my1hz52s_1640",
+        "fp": "thenOut",
+        "to": "action_my1i7w5w_1714",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my1i7w5w_1714",
+        "fp": "targetOut",
+        "to": "action_my1hz52s_1648",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_my1i7w5w_1714",
+        "fp": "execOut",
+        "to": "action_my1hz52s_1648",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my1hz52s_1648",
+        "fp": "execOut",
+        "to": "action_my1i8yiq_116",
         "tp": "execIn",
         "exec": 1
       }

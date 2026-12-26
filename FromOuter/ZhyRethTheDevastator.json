@@ -22,12 +22,12 @@
         {
           "action": "damage",
           "target": "enemy_in_lane_and_adjacent",
-          "value": "commander.void_count"
+          "value": "zone_extract('self', 'VOID', 'count', 'group=From Outer')"
         },
         {
           "action": "damage",
           "target": "enemy_commander",
-          "value": "ceil(commander.void_count / 2)"
+          "value": "ceil((zone_extract('self', 'VOID', 'count', 'group=From Outer')) / 2)"
         }
       ],
       "text": "Deal X damage to all enemy cards in this land and the adjacent lane, then deal Y damage to an enemy commander. X is equal to From Outer cards in your Void. Y is equal to half From Outer cards in your Void. (rounded up) (Reaction) If this card is sent to the Void. Void: Add this card to your hand."
@@ -35,7 +35,7 @@
     {
       "id": "zhy_reth_reaction_2",
       "type": "Reaction",
-      "trigger": "ReserveToScrapyard",
+      "trigger": "SentToVoid",
       "textDisplayOnly": true,
       "zone_move": {
         "from": "Void"
@@ -53,151 +53,159 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1t8m8rz:787",
+    "abilitiesHash": "1loicir:914",
     "nodes": [
       {
-        "id": "event_mxgst092_48593",
+        "id": "event_my08taic_10130",
         "kind": "event",
         "x": 32,
         "y": 32,
         "data": {
+          "abilityId": "zhy_reth_action_1",
           "category": "Action",
-          "text": "(Action) Deal X damage to all enemy cards in this land and the adjacent lane, then deal Y damage to an enemy commander. X is equal to From Outer cards in your Void. Y is equal to half From Outer cards in your Void. (rounded up)",
-          "abilityId": "zhy_reth_action_1"
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Deal X damage to all enemy cards in this land and the adjacent lane, then deal Y damage to an enemy commander. X is equal to From Outer cards in your Void. Y is equal to half From Outer cards in your Void. (rounded up) (Reaction) If this card is sent to the Void. Void: Add this card to your hand."
         }
       },
       {
-        "id": "action_mxgst092_48594",
+        "id": "action_my08taic_10131",
         "kind": "action",
-        "x": 416,
-        "y": 128,
+        "x": 480,
+        "y": 192,
         "data": {
           "actionType": "damage",
           "target": "enemy_in_lane_and_adjacent",
           "value": "commander.void_count",
           "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "recoverMode": "recover_used",
+          "count": null
         }
       },
       {
-        "id": "board_data_mxgst092_48596",
-        "kind": "board_data",
-        "x": 32,
-        "y": 288,
-        "data": {
-          "field": "commander.void_count"
-        }
-      },
-      {
-        "id": "action_mxgst092_48598",
+        "id": "action_my08taic_10135",
         "kind": "action",
-        "x": 800,
-        "y": 304,
+        "x": 848,
+        "y": 384,
         "data": {
           "actionType": "damage",
           "target": "enemy_commander",
           "value": "ceil(commander.void_count / 2)",
           "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "recoverMode": "recover_used",
+          "count": null
         }
       },
       {
-        "id": "math_expr_mxgst092_48600",
-        "kind": "math_expr",
-        "x": 416,
-        "y": 512,
-        "data": {
-          "mathOp": "ceil_div",
-          "valA": "0",
-          "valB": "2"
-        }
-      },
-      {
-        "id": "board_data_mxgst092_48602",
-        "kind": "board_data",
-        "x": 32,
-        "y": 528,
-        "data": {
-          "field": "commander.void_count"
-        }
-      },
-      {
-        "id": "event_mxgst092_48604",
+        "id": "event_my08taic_10141",
         "kind": "event",
-        "x": 32,
-        "y": 880,
+        "x": 48,
+        "y": 1072,
         "data": {
+          "abilityId": "zhy_reth_reaction_2",
           "category": "Reaction",
-          "trigger": "ReserveToScrapyard",
+          "trigger": "SentToVoid",
           "fromZone": "Void",
-          "text": "(Reaction) If this card is sent to the Void. Void: Add this card to your hand.",
-          "abilityId": "zhy_reth_reaction_2"
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "If this card is sent to the Void. Void: Add this card to your hand."
         }
       },
       {
-        "id": "action_mxgst092_48605",
+        "id": "action_my08taic_10142",
         "kind": "action",
         "x": 416,
-        "y": 816,
+        "y": 1104,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
-          "toSide": "self",
-          "costDelta": 0,
           "value": 1,
+          "fromZone": "SCRAPYARD",
           "stealMode": "hand_random",
+          "toZone": "HAND",
+          "toSide": "self",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "zone_read_my08uah8_10144",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 576,
+        "data": {
+          "zone": "VOID",
+          "zones": [
+            "VOID"
+          ],
+          "filterGroup": "From Outer"
+        }
+      },
+      {
+        "id": "math_expr_my08vbu7_10146",
+        "kind": "math_expr",
+        "x": 816,
+        "y": 736,
+        "data": {
+          "mathOp": "ceil_div",
+          "valB": "2"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgst092_48593",
+        "from": "event_my08taic_10130",
         "fp": "execOut",
-        "to": "action_mxgst092_48594",
+        "to": "action_my08taic_10131",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "board_data_mxgst092_48596",
-        "fp": "varOut",
-        "to": "action_mxgst092_48594",
-        "tp": "valIn"
-      },
-      {
-        "from": "action_mxgst092_48594",
+        "from": "action_my08taic_10131",
         "fp": "execOut",
-        "to": "action_mxgst092_48598",
+        "to": "action_my08taic_10135",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "math_expr_mxgst092_48600",
+        "from": "event_my08taic_10141",
+        "fp": "execOut",
+        "to": "action_my08taic_10142",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "zone_read_my08uah8_10144",
         "fp": "varOut",
-        "to": "action_mxgst092_48598",
+        "to": "action_my08taic_10131",
         "tp": "valIn"
       },
       {
-        "from": "board_data_mxgst092_48602",
+        "from": "zone_read_my08uah8_10144",
         "fp": "varOut",
-        "to": "math_expr_mxgst092_48600",
+        "to": "math_expr_my08vbu7_10146",
         "tp": "valIn1"
       },
       {
-        "from": "event_mxgst092_48604",
-        "fp": "execOut",
-        "to": "action_mxgst092_48605",
-        "tp": "execIn",
-        "exec": 1
+        "from": "math_expr_my08vbu7_10146",
+        "fp": "varOut",
+        "to": "action_my08taic_10135",
+        "tp": "valIn"
       }
     ]
   },
