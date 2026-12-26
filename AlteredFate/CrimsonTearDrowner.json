@@ -17,7 +17,6 @@
     {
       "id": "crimson-tear-drowner_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "buff",
@@ -27,18 +26,24 @@
           "permanent": true
         },
         {
-          "action": "search",
-          "step_id": "sec_my4d0488_0_1q9",
-          "from_zone": "RESERVE",
-          "from_zones": [
-            "RESERVE",
-            "HAND"
+          "action": "open_ui_modal",
+          "modalId": "modal_upg_my4sn7um_ez9",
+          "uiSteps": [
+            {
+              "id": "sec_my4sn7um_0_ecc",
+              "mode": "search",
+              "title": "Pick Card",
+              "amountExpr": 3,
+              "maxCount": 3,
+              "countMode": "range",
+              "fromZone": "RESERVE",
+              "fromZones": [
+                "RESERVE",
+                "HAND"
+              ]
+            }
           ],
-          "to_zone": "NONE",
-          "value": 3,
-          "count_mode": "range",
-          "min_count": 1,
-          "max_count": 3
+          "midChain": true
         },
         {
           "action": "snapshot_data",
@@ -54,7 +59,6 @@
         },
         {
           "action": "search",
-          "step_id": "sec_0_my4d7vpo_908",
           "from_zone": "SCRAPYARD",
           "to_zone": "NONE",
           "value": "snapshot.snap_1"
@@ -72,12 +76,12 @@
           "to_zone": "RESERVE"
         }
       ],
-      "text": "Gain +1/+2, and you can send up to 3 cards from your hand or reserve to SY, then shuffle X cards from your SY into your deck, then place X cards from the top of your Deck to your reserve. X is equal to the number of cards sent to SY."
+      "text": "Gain +1/+2, and you can send up to 3 cards from your hand or reserve to SY, then shuffle X cards from your SY into your deck, then place X cards from the top of your Deck to your reserve. X is equal to the number of cards sent to SY.",
+      "textDisplayOnly": true
     },
     {
       "id": "crimson-tear-drowner_action_2",
       "type": "Action",
-      "textDisplayOnly": true,
       "require": "zone_extract('self', 'RESERVE', 'count') >= 1",
       "ui_steps": [
         {
@@ -90,11 +94,19 @@
       ],
       "run": [
         {
-          "action": "search",
-          "step_id": "sec_0_my4dfifs_971",
-          "from_zone": "RESERVE",
-          "to_zone": "NONE",
-          "value": 1
+          "action": "open_ui_modal",
+          "modalId": "modal_upg_my4sn95m_pkr",
+          "uiSteps": [
+            {
+              "id": "sec_my4sn95m_0_h3x",
+              "mode": "search",
+              "title": "Pick Card",
+              "amountExpr": 1,
+              "exactCount": true,
+              "fromZone": "RESERVE"
+            }
+          ],
+          "midChain": true
         },
         {
           "action": "move_zone",
@@ -109,17 +121,18 @@
           "permanent": true
         }
       ],
-      "text": "Add a card from your Reserve to your hand, then gain +1/+0 (Action) Reserve,Cost(2): Place a card from your hand to your reserve, then soft deploy this card."
+      "text": "Add a card from your Reserve to your hand, then gain +1/+0 (Action) Reserve,Cost(2): Place a card from your hand to your reserve, then soft deploy this card.",
+      "textDisplayOnly": true
     },
     {
       "id": "crimson-tear-drowner_action_3",
       "type": "Action",
-      "textDisplayOnly": true,
       "zone_move": {
         "from": "Reserve"
       },
       "pay": {
-        "cost": 2
+        "cost": 2,
+        "forced": true
       },
       "require": "zone_extract('self', 'HAND', 'count') >= 1",
       "ui_steps": [
@@ -132,11 +145,19 @@
       ],
       "run": [
         {
-          "action": "search",
-          "step_id": "sec_0_my4dpzrb_1361",
-          "from_zone": "HAND",
-          "to_zone": "NONE",
-          "value": 1
+          "action": "open_ui_modal",
+          "modalId": "modal_upg_my4snahs_1t6",
+          "uiSteps": [
+            {
+              "id": "sec_my4snahs_0_6h9",
+              "mode": "search",
+              "title": "Pick Card",
+              "amountExpr": 1,
+              "exactCount": true,
+              "fromZone": "HAND"
+            }
+          ],
+          "midChain": true
         },
         {
           "action": "move_zone",
@@ -151,12 +172,12 @@
           "soft_deploy": true
         }
       ],
-      "text": "Reserve,Cost(2): Place a card from your hand to your reserve, then soft deploy this card."
+      "text": "Reserve,Cost(2): Place a card from your hand to your reserve, then soft deploy this card.",
+      "textDisplayOnly": true
     },
     {
       "id": "crimson-tear-drowner_demise_4",
       "type": "Demise",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "move_zone",
@@ -165,41 +186,22 @@
           "reserve_slot_mode": "ask"
         }
       ],
-      "text": "Place this card to your reserve instead of sending to SY."
-    },
-    {
-      "id": "dark_wyrm_xuanlong_reaction_5",
-      "type": "Reaction",
-      "text": "Whenever an allied unit is placed on the battlefield, deal 1 damage to it."
-    },
-    {
-      "id": "dark_wyrm_xuanlong_reaction_6",
-      "type": "Reaction",
-      "text": "Whenever each allied unit takes damage (except this card), gain +0/+1 for each taken unit."
-    },
-    {
-      "id": "dark_wyrm_xuanlong_passive_7",
-      "type": "Passive",
-      "text": "Whenever an allied unit is placed on the battlefield, deal 1 damage to it."
-    },
-    {
-      "id": "dark_wyrm_xuanlong_passive_8",
-      "type": "Passive",
-      "text": "Whenever each allied unit takes damage (except this card), gain +0/+1 for each taken unit."
+      "text": "Place this card to your reserve instead of sending to SY.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "20q4h4:2599",
+    "abilitiesHash": "11c7gta:2969",
     "nodes": [
       {
-        "id": "event_my4cwx6w_853",
+        "id": "event_my4sm6gr_7",
         "kind": "event",
         "x": 32,
-        "y": 160,
+        "y": 176,
         "data": {
+          "abilityId": "crimson-tear-drowner_arrival_1",
           "category": "Arrival",
-          "text": "Gain +1/+2, and you can send up to 3 cards from your hand or reserve to SY, then shuffle X cards from your SY into your deck, then place X cards from the top of your Deck to your reserve. X is equal to the number of cards sent to SY.",
           "triggerIgniteMode": "while_ignited",
           "triggerIgniteScope": "any",
           "triggerMinCount": 3,
@@ -207,159 +209,165 @@
           "triggerDestroyLaneScope": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
+          "triggerMoveSource": "any",
+          "text": "Gain +1/+2, and you can send up to 3 cards from your hand or reserve to SY, then shuffle X cards from your SY into your deck, then place X cards from the top of your Deck to your reserve. X is equal to the number of cards sent to SY."
         }
       },
       {
-        "id": "action_my4czfgs_879",
+        "id": "action_my4sm6gv_8",
         "kind": "action",
         "x": 416,
-        "y": 144,
+        "y": 160,
         "data": {
           "actionType": "buff",
-          "atk": "1",
-          "hp": "2"
+          "atk": 1,
+          "hp": 2,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
         }
       },
       {
-        "id": "ui_modal_my4czzr8_881",
-        "kind": "ui_modal",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "responder": "self",
-              "title": "",
-              "prompt": "",
-              "optional": false,
-              "costType": "X",
-              "amountExpr": "3",
-              "cardType": "",
-              "group": "",
-              "fromOwner": "self",
-              "fromZone": "RESERVE",
-              "fromZones": [
-                "RESERVE",
-                "HAND"
-              ],
-              "filterType": "",
-              "filterGroup": "",
-              "filterName": "",
-              "maxCost": "",
-              "exactCost": "",
-              "optionLabels": [
-                "Mode A",
-                "Mode B"
-              ],
-              "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "search",
-              "id": "sec_my4d0488_0_1q9",
-              "mode": "search",
-              "countMode": "range",
-              "upTo": false,
-              "exactCount": false,
-              "maxCount": "3",
-              "minCount": 1
-            }
-          ]
-        }
-      },
-      {
-        "id": "action_my4d1psj_885",
-        "kind": "action",
-        "x": 1984,
-        "y": 224,
-        "data": {
-          "actionType": "move_zone",
-          "toZone": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "snapshot_data_my4d564k_904",
+        "id": "snapshot_data_my4sm6gw_12",
         "kind": "snapshot_data",
-        "x": 1600,
-        "y": 208,
+        "x": 1264,
+        "y": 432,
         "data": {
           "snapshotMode": "value",
-          "metric": "value"
+          "metric": "value",
+          "value": "target_count('search_step:sec_my4d0488_0_1q9')"
         }
       },
       {
-        "id": "ui_modal_my4d7vpo_310",
-        "kind": "ui_modal",
-        "x": 2368,
-        "y": 48,
+        "id": "target_select_my4sm6gx_14",
+        "kind": "target_select",
+        "x": 416,
+        "y": 544,
         "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "responder": "self",
-              "title": "",
-              "prompt": "",
-              "optional": false,
-              "costType": "X",
-              "amountExpr": "3",
-              "cardType": "",
-              "group": "",
-              "fromOwner": "self",
-              "fromZone": "SCRAPYARD",
-              "fromZones": [
-                "SCRAPYARD"
-              ],
-              "filterType": "",
-              "filterGroup": "",
-              "filterName": "",
-              "maxCost": "",
-              "exactCost": "",
-              "optionLabels": [
-                "Mode A",
-                "Mode B"
-              ],
-              "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "search",
-              "id": "sec_0_my4d7vpo_908",
-              "mode": "search",
-              "countMode": "exact",
-              "upTo": false,
-              "exactCount": true,
-              "maxCount": "3"
-            }
-          ]
+          "select": "search_step:sec_my4d0488_0_1q9"
         }
       },
       {
-        "id": "action_my4d9jk6_827",
+        "id": "target_read_my4sm6gx_15",
+        "kind": "target_read",
+        "x": 864,
+        "y": 656,
+        "data": {
+          "readVariant": "value",
+          "sourceMode": "wired"
+        }
+      },
+      {
+        "id": "action_my4sm6gx_18",
         "kind": "action",
-        "x": 2784,
-        "y": 192,
+        "x": 1648,
+        "y": 448,
         "data": {
           "actionType": "move_zone",
-          "toZone": "DECK"
+          "target": "search_step:sec_my4d0488_0_1q9",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "SCRAPYARD",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
         }
       },
       {
-        "id": "action_my4dbfs9_828",
+        "id": "action_my4sm6gx_20",
         "kind": "action",
-        "x": 3168,
-        "y": 192,
+        "x": 2032,
+        "y": 368,
+        "data": {
+          "actionType": "search",
+          "value": "snapshot.snap_1",
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "fromZones": [
+            "SCRAPYARD"
+          ],
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "countMode": "exact",
+          "recoverMode": "recover_used",
+          "count": null
+        }
+      },
+      {
+        "id": "board_data_my4sm6gx_22",
+        "kind": "board_data",
+        "x": 1648,
+        "y": 672,
+        "data": {
+          "field": "snapshot.snap_1"
+        }
+      },
+      {
+        "id": "action_my4sm6gy_24",
+        "kind": "action",
+        "x": 2432,
+        "y": 528,
         "data": {
           "actionType": "move_zone",
+          "target": "search_step:sec_0_my4d7vpo_908",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "DECK",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_my4sm6gy_26",
+        "kind": "action",
+        "x": 2816,
+        "y": 640,
+        "data": {
+          "actionType": "move_zone",
+          "value": "snapshot.snap_1",
           "fromZone": "DECK",
-          "toZone": "RESERVE"
+          "stealMode": "deck_top",
+          "toZone": "RESERVE",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0,
+          "count": null
         }
       },
       {
-        "id": "event_my4dfeyc_872",
+        "id": "board_data_my4sm6gy_28",
+        "kind": "board_data",
+        "x": 2432,
+        "y": 800,
+        "data": {
+          "field": "snapshot.snap_1"
+        }
+      },
+      {
+        "id": "event_my4sm6gy_30",
         "kind": "event",
         "x": 816,
-        "y": 720,
+        "y": 1120,
         "data": {
+          "abilityId": "crimson-tear-drowner_action_2",
           "category": "Action",
-          "text": "Add a card from your Reserve to your hand, then gain +1/+0",
           "triggerIgniteMode": "while_ignited",
           "triggerIgniteScope": "any",
           "triggerMinCount": 3,
@@ -367,24 +375,30 @@
           "triggerDestroyLaneScope": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
+          "triggerMoveSource": "any",
+          "text": "Add a card from your Reserve to your hand, then gain +1/+0 (Action) Reserve,Cost(2): Place a card from your hand to your reserve, then soft deploy this card.",
+          "useRequirePin": true
         }
       },
       {
-        "id": "ui_modal_my4dfifs_564",
+        "id": "ui_modal_my4sm6gy_31",
         "kind": "ui_modal",
         "x": 1200,
-        "y": 672,
+        "y": 1072,
         "data": {
           "modalAction": "open",
           "sections": [
             {
+              "id": "sec_0_my4dfifs_971",
+              "mode": "search",
+              "promptMode": "search",
               "responder": "self",
               "title": "",
               "prompt": "",
               "optional": false,
               "costType": "X",
-              "amountExpr": "1",
+              "amountExpr": 1,
+              "target": "any_enemy",
               "cardType": "",
               "group": "",
               "fromOwner": "self",
@@ -394,7 +408,12 @@
               ],
               "filterType": "",
               "filterGroup": "",
+              "filterToken": "",
               "filterName": "",
+              "poolCardNames": "",
+              "poolDistinctBy": "",
+              "poolExcludeSelf": false,
+              "costFilterMode": "none",
               "maxCost": "",
               "exactCost": "",
               "optionLabels": [
@@ -402,56 +421,81 @@
                 "Mode B"
               ],
               "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "search",
-              "id": "sec_0_my4dfifs_971",
-              "mode": "search",
-              "countMode": "exact",
-              "upTo": false,
               "exactCount": true,
-              "maxCount": "1"
+              "predictProperty": "type",
+              "minCount": 1,
+              "maxCount": 1,
+              "countMode": "exact"
             }
           ]
         }
       },
       {
-        "id": "action_my4dgmya_546",
+        "id": "cond_compare_my4sm6h0_33",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 1232,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_my4sm6h0_35",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 1200,
+        "data": {
+          "zone": "RESERVE"
+        }
+      },
+      {
+        "id": "action_my4sm6h0_39",
         "kind": "action",
-        "x": 1616,
-        "y": 800,
+        "x": 2016,
+        "y": 1200,
         "data": {
           "actionType": "move_zone",
-          "toZone": "HAND"
+          "target": "search_step:sec_0_my4dfifs_971",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "HAND",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
         }
       },
       {
-        "id": "action_my4dj2bm_1004",
+        "id": "action_my4sm6h0_41",
         "kind": "action",
-        "x": 2000,
-        "y": 768,
+        "x": 2400,
+        "y": 1152,
         "data": {
           "actionType": "buff",
-          "atk": "1"
+          "atk": 1,
+          "hp": 0,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
         }
       },
       {
-        "id": "target_read_my4dlhs3_1144",
-        "kind": "target_read",
-        "x": 1216,
-        "y": 224,
-        "data": {
-          "readVariant": "value"
-        }
-      },
-      {
-        "id": "event_my4dmqo5_552",
+        "id": "event_my4sm6h0_43",
         "kind": "event",
         "x": 816,
-        "y": 1328,
+        "y": 1760,
         "data": {
+          "abilityId": "crimson-tear-drowner_action_3",
           "category": "Action",
           "fromZone": "Reserve",
-          "text": "Reserve,Cost(2): Place a card from your hand to your reserve, then soft deploy this card.",
           "triggerIgniteMode": "while_ignited",
           "triggerIgniteScope": "any",
           "triggerMinCount": 3,
@@ -459,90 +503,30 @@
           "triggerDestroyLaneScope": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
+          "triggerMoveSource": "any",
+          "text": "Reserve,Cost(2): Place a card from your hand to your reserve, then soft deploy this card.",
+          "useRequirePin": true
         }
       },
       {
-        "id": "cond_compare_my4dnlgx_1204",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 832,
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "zone_read_my4dns7g_1206",
-        "kind": "zone_read",
-        "x": 32,
-        "y": 800,
-        "data": {
-          "zone": "RESERVE",
-          "zones": [
-            "RESERVE"
-          ]
-        }
-      },
-      {
-        "id": "ui_modal_my4dpzra_246",
-        "kind": "ui_modal",
-        "x": 1616,
-        "y": 1280,
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "responder": "self",
-              "title": "",
-              "prompt": "",
-              "optional": false,
-              "costType": "X",
-              "amountExpr": "1",
-              "cardType": "",
-              "group": "",
-              "fromOwner": "self",
-              "fromZone": "HAND",
-              "fromZones": [
-                "HAND"
-              ],
-              "filterType": "",
-              "filterGroup": "",
-              "filterName": "",
-              "maxCost": "",
-              "exactCost": "",
-              "optionLabels": [
-                "Mode A",
-                "Mode B"
-              ],
-              "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "search",
-              "id": "sec_0_my4dpzrb_1361",
-              "mode": "search",
-              "countMode": "exact",
-              "upTo": false,
-              "exactCount": true,
-              "maxCount": "1"
-            }
-          ]
-        }
-      },
-      {
-        "id": "ui_modal_my4dr11v_1363",
+        "id": "ui_modal_my4sm6h0_44",
         "kind": "ui_modal",
         "x": 1200,
-        "y": 1392,
+        "y": 1824,
         "data": {
           "modalAction": "open",
           "sections": [
             {
+              "id": "sec_my4dr3cs_0_jh4",
+              "mode": "pay",
+              "promptMode": "pay",
               "responder": "self",
               "title": "",
               "prompt": "",
               "optional": false,
               "costType": "X",
-              "amountExpr": "2",
+              "amountExpr": 2,
+              "target": "any_enemy",
               "cardType": "",
               "group": "",
               "fromOwner": "self",
@@ -552,7 +536,12 @@
               ],
               "filterType": "",
               "filterGroup": "",
+              "filterToken": "",
               "filterName": "",
+              "poolCardNames": "",
+              "poolDistinctBy": "",
+              "poolExcludeSelf": false,
+              "costFilterMode": "none",
               "maxCost": "",
               "exactCost": "",
               "optionLabels": [
@@ -560,55 +549,79 @@
                 "Mode B"
               ],
               "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "pay",
-              "id": "sec_my4dr3cs_0_jh4",
-              "mode": "pay"
+              "predictProperty": "type"
             }
           ]
         }
       },
       {
-        "id": "cond_compare_my4drj2q_1366",
+        "id": "cond_compare_my4sm6h0_46",
         "kind": "cond_compare",
         "x": 416,
-        "y": 1440,
+        "y": 1872,
         "data": {
+          "left": "0",
           "op": ">=",
           "right": "1"
         }
       },
       {
-        "id": "zone_read_my4drj2q_1367",
+        "id": "zone_read_my4sm6h0_48",
         "kind": "zone_read",
         "x": 32,
-        "y": 1408,
+        "y": 1840,
         "data": {
-          "zone": "HAND",
-          "zones": [
-            "HAND"
-          ]
+          "zone": "HAND"
         }
       },
       {
-        "id": "action_my4ds2iw_1370",
+        "id": "action_my4sm6h1_52",
         "kind": "action",
-        "x": 2032,
-        "y": 1440,
+        "x": 2016,
+        "y": 1872,
         "data": {
           "actionType": "move_zone",
+          "target": "search_step:sec_0_my4dpzrb_1361",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
           "toZone": "RESERVE",
-          "reserveSlotMode": "ask"
+          "reserveSlotMode": "ask",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
         }
       },
       {
-        "id": "event_my4dsd0y_557",
+        "id": "action_my4sm6h1_54",
+        "kind": "action",
+        "x": 2400,
+        "y": 1824,
+        "data": {
+          "actionType": "deploy",
+          "deploySource": "self",
+          "stealMode": "hand_random",
+          "toZone": "BATTLEFIELD",
+          "softDeploy": true,
+          "soft": true,
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_my4sm6h2_56",
         "kind": "event",
         "x": 32,
-        "y": 1888,
+        "y": 2336,
         "data": {
+          "abilityId": "crimson-tear-drowner_demise_4",
           "category": "Demise",
-          "text": "Place this card to your reserve instead of sending to SY.",
           "triggerIgniteMode": "while_ignited",
           "triggerIgniteScope": "any",
           "triggerMinCount": 3,
@@ -616,212 +629,300 @@
           "triggerDestroyLaneScope": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
+          "triggerMoveSource": "any",
+          "text": "Place this card to your reserve instead of sending to SY."
         }
       },
       {
-        "id": "action_my4dsnl9_1373",
+        "id": "action_my4sm6h2_57",
         "kind": "action",
         "x": 416,
-        "y": 1936,
+        "y": 2384,
         "data": {
           "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
           "toZone": "RESERVE",
-          "reserveSlotMode": "ask"
+          "reserveSlotMode": "ask",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
         }
       },
       {
-        "id": "action_my4dtvdn_1501",
-        "kind": "action",
-        "x": 2416,
-        "y": 1392,
+        "id": "modal_upg_my4sn7um_ez9",
+        "kind": "ui_modal",
+        "x": 864,
+        "y": 32,
         "data": {
-          "actionType": "deploy",
-          "deploySource": "self",
-          "toZone": "BATTLEFIELD",
-          "softDeploy": true
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_my4sn7um_0_ecc",
+              "mode": "search",
+              "title": "",
+              "fromOwner": "self",
+              "fromZone": "RESERVE",
+              "fromZones": [
+                "RESERVE",
+                "HAND"
+              ],
+              "amountExpr": 3,
+              "countMode": "range",
+              "exactCount": false,
+              "minCount": 1,
+              "maxCount": 3,
+              "filterType": "",
+              "filterGroup": "",
+              "filterToken": "",
+              "filterName": "",
+              "poolCardNames": "",
+              "poolDistinctBy": "",
+              "poolExcludeSelf": false,
+              "costFilterMode": "none",
+              "maxCost": "",
+              "exactCost": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "modal_upg_my4sn95m_pkr",
+        "kind": "ui_modal",
+        "x": 1616,
+        "y": 1056,
+        "data": {
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_my4sn95m_0_h3x",
+              "mode": "search",
+              "title": "",
+              "fromOwner": "self",
+              "fromZone": "RESERVE",
+              "fromZones": [
+                "RESERVE"
+              ],
+              "amountExpr": 1,
+              "countMode": "exact",
+              "exactCount": true,
+              "filterType": "",
+              "filterGroup": "",
+              "filterToken": "",
+              "filterName": "",
+              "poolCardNames": "",
+              "poolDistinctBy": "",
+              "poolExcludeSelf": false,
+              "costFilterMode": "none",
+              "maxCost": "",
+              "exactCost": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "modal_upg_my4snahs_1t6",
+        "kind": "ui_modal",
+        "x": 1616,
+        "y": 1696,
+        "data": {
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_my4snahs_0_6h9",
+              "mode": "search",
+              "title": "",
+              "fromOwner": "self",
+              "fromZone": "HAND",
+              "fromZones": [
+                "HAND"
+              ],
+              "amountExpr": 1,
+              "countMode": "exact",
+              "exactCount": true,
+              "filterType": "",
+              "filterGroup": "",
+              "filterToken": "",
+              "filterName": "",
+              "poolCardNames": "",
+              "poolDistinctBy": "",
+              "poolExcludeSelf": false,
+              "costFilterMode": "none",
+              "maxCost": "",
+              "exactCost": ""
+            }
+          ]
         }
       }
     ],
     "edges": [
       {
-        "from": "event_my4cwx6w_853",
+        "from": "event_my4sm6gr_7",
         "fp": "execOut",
-        "to": "action_my4czfgs_879",
+        "to": "action_my4sm6gv_8",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_my4czfgs_879",
+        "from": "action_my4sm6gv_8",
         "fp": "execOut",
-        "to": "ui_modal_my4czzr8_881",
+        "to": "modal_upg_my4sn7um_ez9",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ui_modal_my4czzr8_881",
+        "from": "modal_upg_my4sn7um_ez9",
+        "fp": "execOut",
+        "to": "snapshot_data_my4sm6gw_12",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_my4sm6gx_14",
         "fp": "targetOut",
-        "to": "action_my4d1psj_885",
+        "to": "target_read_my4sm6gx_15",
         "tp": "targetIn"
       },
       {
-        "from": "ui_modal_my4czzr8_881",
-        "fp": "execOut",
-        "to": "snapshot_data_my4d564k_904",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my4d1psj_885",
-        "fp": "execOut",
-        "to": "ui_modal_my4d7vpo_310",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "snapshot_data_my4d564k_904",
-        "fp": "valOut",
-        "to": "ui_modal_my4d7vpo_310",
-        "tp": "countIn"
-      },
-      {
-        "from": "ui_modal_my4d7vpo_310",
-        "fp": "execOut",
-        "to": "action_my4d9jk6_827",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my4d7vpo_310",
-        "fp": "targetOut",
-        "to": "action_my4d9jk6_827",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_my4d9jk6_827",
-        "fp": "execOut",
-        "to": "action_my4dbfs9_828",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "snapshot_data_my4d564k_904",
-        "fp": "valOut",
-        "to": "action_my4dbfs9_828",
+        "from": "target_read_my4sm6gx_15",
+        "fp": "varOut",
+        "to": "snapshot_data_my4sm6gw_12",
         "tp": "valIn"
       },
       {
-        "from": "event_my4dfeyc_872",
+        "from": "snapshot_data_my4sm6gw_12",
         "fp": "execOut",
-        "to": "ui_modal_my4dfifs_564",
+        "to": "action_my4sm6gx_18",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ui_modal_my4dfifs_564",
+        "from": "action_my4sm6gx_18",
         "fp": "execOut",
-        "to": "action_my4dgmya_546",
+        "to": "action_my4sm6gx_20",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ui_modal_my4dfifs_564",
-        "fp": "targetOut",
-        "to": "action_my4dgmya_546",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_my4dgmya_546",
-        "fp": "execOut",
-        "to": "action_my4dj2bm_1004",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my4czzr8_881",
-        "fp": "targetOut",
-        "to": "target_read_my4dlhs3_1144",
-        "tp": "targetIn"
-      },
-      {
-        "from": "target_read_my4dlhs3_1144",
+        "from": "board_data_my4sm6gx_22",
         "fp": "varOut",
-        "to": "snapshot_data_my4d564k_904",
+        "to": "action_my4sm6gx_20",
         "tp": "valIn"
       },
       {
-        "from": "snapshot_data_my4d564k_904",
+        "from": "action_my4sm6gx_20",
         "fp": "execOut",
-        "to": "action_my4d1psj_885",
+        "to": "action_my4sm6gy_24",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "cond_compare_my4dnlgx_1204",
+        "from": "action_my4sm6gy_24",
+        "fp": "execOut",
+        "to": "action_my4sm6gy_26",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_my4sm6gy_28",
+        "fp": "varOut",
+        "to": "action_my4sm6gy_26",
+        "tp": "valIn"
+      },
+      {
+        "from": "event_my4sm6gy_30",
+        "fp": "execOut",
+        "to": "ui_modal_my4sm6gy_31",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my4sm6h0_33",
         "fp": "boolOut",
-        "to": "event_my4dfeyc_872",
+        "to": "event_my4sm6gy_30",
         "tp": "condIn"
       },
       {
-        "from": "zone_read_my4dns7g_1206",
+        "from": "zone_read_my4sm6h0_35",
         "fp": "varOut",
-        "to": "cond_compare_my4dnlgx_1204",
+        "to": "cond_compare_my4sm6h0_33",
         "tp": "leftIn"
       },
       {
-        "from": "event_my4dmqo5_552",
+        "from": "ui_modal_my4sm6gy_31",
         "fp": "execOut",
-        "to": "ui_modal_my4dr11v_1363",
+        "to": "modal_upg_my4sn95m_pkr",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ui_modal_my4dr11v_1363",
+        "from": "modal_upg_my4sn95m_pkr",
         "fp": "execOut",
-        "to": "ui_modal_my4dpzra_246",
+        "to": "action_my4sm6h0_39",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "zone_read_my4drj2q_1367",
-        "fp": "varOut",
-        "to": "cond_compare_my4drj2q_1366",
-        "tp": "leftIn"
+        "from": "action_my4sm6h0_39",
+        "fp": "execOut",
+        "to": "action_my4sm6h0_41",
+        "tp": "execIn",
+        "exec": 1
       },
       {
-        "from": "cond_compare_my4drj2q_1366",
+        "from": "event_my4sm6h0_43",
+        "fp": "execOut",
+        "to": "ui_modal_my4sm6h0_44",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my4sm6h0_46",
         "fp": "boolOut",
-        "to": "event_my4dmqo5_552",
+        "to": "event_my4sm6h0_43",
         "tp": "condIn"
       },
       {
-        "from": "ui_modal_my4dpzra_246",
+        "from": "zone_read_my4sm6h0_48",
+        "fp": "varOut",
+        "to": "cond_compare_my4sm6h0_46",
+        "tp": "leftIn"
+      },
+      {
+        "from": "ui_modal_my4sm6h0_44",
         "fp": "execOut",
-        "to": "action_my4ds2iw_1370",
+        "to": "modal_upg_my4snahs_1t6",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ui_modal_my4dpzra_246",
-        "fp": "targetOut",
-        "to": "action_my4ds2iw_1370",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_my4dsd0y_557",
+        "from": "modal_upg_my4snahs_1t6",
         "fp": "execOut",
-        "to": "action_my4dsnl9_1373",
+        "to": "action_my4sm6h1_52",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_my4ds2iw_1370",
+        "from": "action_my4sm6h1_52",
         "fp": "execOut",
-        "to": "action_my4dtvdn_1501",
+        "to": "action_my4sm6h1_54",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my4sm6h2_56",
+        "fp": "execOut",
+        "to": "action_my4sm6h2_57",
         "tp": "execIn",
         "exec": 1
       }
     ]
-  },
-  "effect": "Gain +1/+2, and you can send up to 3 cards from your hand or reserve to SY, then shuffle X cards from your SY into your deck, then place X cards from the top of your Deck to your reserve. X is equal to the number of cards sent to SY. Add a card from your Reserve to your hand, then gain +1/+0 (Action) Reserve,Cost(2): Place a card from your hand to your reserve, then soft deploy this card. Place this card to your reserve instead of sending to SY."
+  }
 }

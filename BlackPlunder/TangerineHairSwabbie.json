@@ -16,7 +16,6 @@
     {
       "id": "tangerine_hair_swabbie_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "convert_die_gold",
@@ -29,13 +28,15 @@
           "then": [
             {
               "action": "search",
+              "step_id": "sec_my4p1cdf_0_174",
               "from_zone": "DECK",
               "to_zone": "NONE",
               "value": 1,
               "search_pool": {
-                "group": "Black Plunder",
-                "exclude_self": true
-              }
+                "exclude_self": true,
+                "group": "Black Plunder"
+              },
+              "filter": "!contains(target.name, 'Tangerine-Hair Swabbie')"
             },
             {
               "action": "move_zone",
@@ -46,13 +47,13 @@
           ]
         }
       ],
-      "text": "Change 1 of your dice from a regular cost to a gold cost. If you have at least 2 dice with a gold cost, add a Black Plunder card that isn't Tangerine-Hair Swabbie from your Deck to your hand."
+      "text": "Change 1 of your dice from a regular cost to a gold cost. If you have at least 2 dice with a gold cost, add a Black Plunder card that isn't Tangerine-Hair Swabbie from your Deck to your hand.",
+      "textDisplayOnly": true
     },
     {
       "id": "tangerine_hair_swabbie_reaction_2",
       "type": "Reaction",
-      "trigger": "Strike(Before)",
-      "textDisplayOnly": true,
+      "trigger": "GoldDieUnused",
       "run": [
         {
           "action": "draw",
@@ -60,33 +61,43 @@
           "value": 1
         }
       ],
-      "text": "If your dice with a gold cost become unused dice, draw a card."
+      "text": "If your dice with a gold cost become unused dice, draw a card.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1aczr1l:943",
+    "abilitiesHash": "ovq1h5:1012",
     "nodes": [
       {
-        "id": "event_mxgue7gj_1393",
+        "id": "event_my4p0c85_24",
         "kind": "event",
         "x": 32,
-        "y": 48,
+        "y": 32,
         "data": {
           "abilityId": "tangerine_hair_swabbie_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Change 1 of your dice from a regular cost to a gold cost. If you have at least 2 dice with a gold cost, add a Black Plunder card that isn't Tangerine-Hair Swabbie from your Deck to your hand."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Change 1 of your dice from a regular cost to a gold cost. If you have at least 2 dice with a gold cost, add a Black Plunder card that isn't Tangerine-Hair Swabbie from your Deck to your hand."
         }
       },
       {
-        "id": "action_mxgue7gj_1394",
+        "id": "action_my4p0c88_25",
         "kind": "action",
         "x": 416,
-        "y": 32,
+        "y": 64,
         "data": {
           "actionType": "convert_die_gold",
           "value": 1,
           "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -94,19 +105,19 @@
         }
       },
       {
-        "id": "control_if_mxgue7gj_1396",
+        "id": "control_if_my4p0c89_27",
         "kind": "control_if",
-        "x": 1184,
-        "y": 224,
+        "x": 1200,
+        "y": 272,
         "data": {
-          "condition": "(commander.unused_gold_count + commander.used_gold_count) >= 2"
+          "condition": "commander.unused_gold_count + commander.used_gold_count >= 2"
         }
       },
       {
-        "id": "cond_compare_mxgue7gj_1398",
+        "id": "cond_compare_my4p0c8b_29",
         "kind": "cond_compare",
         "x": 800,
-        "y": 416,
+        "y": 432,
         "data": {
           "left": "0",
           "op": ">=",
@@ -114,7 +125,7 @@
         }
       },
       {
-        "id": "math_expr_mxgue7gj_1400",
+        "id": "math_expr_my4p0c8c_31",
         "kind": "math_expr",
         "x": 416,
         "y": 416,
@@ -124,52 +135,37 @@
         }
       },
       {
-        "id": "board_data_mxgue7gj_1402",
+        "id": "board_data_my4p0c8c_33",
         "kind": "board_data",
         "x": 32,
-        "y": 304,
+        "y": 384,
         "data": {
           "field": "commander.unused_gold_count"
         }
       },
       {
-        "id": "board_data_mxgue7gj_1404",
+        "id": "board_data_my4p0c8c_35",
         "kind": "board_data",
         "x": 32,
-        "y": 544,
+        "y": 576,
         "data": {
           "field": "commander.used_gold_count"
         }
       },
       {
-        "id": "action_mxgue7gj_1406",
+        "id": "action_my4p0c8c_39",
         "kind": "action",
-        "x": 1568,
-        "y": 176,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Black Plunder",
-          "poolExcludeSelf": true,
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgue7gj_1408",
-        "kind": "action",
-        "x": 1952,
-        "y": 176,
+        "x": 2000,
+        "y": 80,
         "data": {
           "actionType": "move_zone",
           "target": "searched_cards",
           "value": 1,
           "fromZone": "SCRAPYARD",
           "stealMode": "hand_random",
+          "toZone": "HAND",
           "toSide": "self",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -178,100 +174,176 @@
         }
       },
       {
-        "id": "event_mxgue7gj_1411",
+        "id": "event_my4p0c8c_42",
         "kind": "event",
         "x": 32,
-        "y": 848,
+        "y": 816,
         "data": {
           "abilityId": "tangerine_hair_swabbie_reaction_2",
           "category": "Reaction",
-          "trigger": "Strike(Before)",
-          "text": "(Reaction) If your dice with a gold cost become unused dice, draw a card."
+          "trigger": "GoldDieUnused",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "If your dice with a gold cost become unused dice, draw a card."
         }
       },
       {
-        "id": "action_mxgue7gj_1412",
+        "id": "action_my4p0c8c_43",
         "kind": "action",
-        "x": 416,
-        "y": 832,
+        "x": 384,
+        "y": 816,
         "data": {
           "actionType": "draw",
           "value": 1,
           "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
           "recoverMode": "recover_used"
         }
+      },
+      {
+        "id": "modal_upg_my4p1cdf_5dg",
+        "kind": "ui_modal",
+        "x": 1584,
+        "y": 80,
+        "data": {
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_my4p1cdf_0_174",
+              "mode": "search",
+              "title": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "amountExpr": 1,
+              "countMode": "exact",
+              "exactCount": true,
+              "filterType": "",
+              "filterGroup": "",
+              "filterToken": "",
+              "filterName": "",
+              "poolCardNames": "",
+              "poolDistinctBy": "",
+              "poolExcludeSelf": true,
+              "costFilterMode": "none",
+              "maxCost": "",
+              "exactCost": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_my4p1n1d_45",
+        "kind": "filter",
+        "x": 1264,
+        "y": 592,
+        "data": {
+          "filterOp": "group",
+          "group": "Black Plunder"
+        }
+      },
+      {
+        "id": "filter_my4p3etc_259",
+        "kind": "filter",
+        "x": 1264,
+        "y": 752,
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_not_contains",
+          "nameText": "Tangerine-Hair Swabbie"
+        }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgue7gj_1393",
+        "from": "event_my4p0c85_24",
         "fp": "execOut",
-        "to": "action_mxgue7gj_1394",
+        "to": "action_my4p0c88_25",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgue7gj_1394",
+        "from": "action_my4p0c88_25",
         "fp": "execOut",
-        "to": "control_if_mxgue7gj_1396",
+        "to": "control_if_my4p0c89_27",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "cond_compare_mxgue7gj_1398",
+        "from": "cond_compare_my4p0c8b_29",
         "fp": "boolOut",
-        "to": "control_if_mxgue7gj_1396",
+        "to": "control_if_my4p0c89_27",
         "tp": "condIn"
       },
       {
-        "from": "math_expr_mxgue7gj_1400",
+        "from": "math_expr_my4p0c8c_31",
         "fp": "varOut",
-        "to": "cond_compare_mxgue7gj_1398",
+        "to": "cond_compare_my4p0c8b_29",
         "tp": "leftIn"
       },
       {
-        "from": "board_data_mxgue7gj_1402",
+        "from": "board_data_my4p0c8c_33",
         "fp": "varOut",
-        "to": "math_expr_mxgue7gj_1400",
+        "to": "math_expr_my4p0c8c_31",
         "tp": "valIn1"
       },
       {
-        "from": "board_data_mxgue7gj_1404",
+        "from": "board_data_my4p0c8c_35",
         "fp": "varOut",
-        "to": "math_expr_mxgue7gj_1400",
+        "to": "math_expr_my4p0c8c_31",
         "tp": "valIn2"
       },
       {
-        "from": "control_if_mxgue7gj_1396",
+        "from": "control_if_my4p0c89_27",
         "fp": "thenOut",
-        "to": "action_mxgue7gj_1406",
+        "to": "modal_upg_my4p1cdf_5dg",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgue7gj_1406",
+        "from": "modal_upg_my4p1cdf_5dg",
         "fp": "execOut",
-        "to": "action_mxgue7gj_1408",
+        "to": "action_my4p0c8c_39",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgue7gj_1406",
+        "from": "modal_upg_my4p1cdf_5dg",
         "fp": "targetOut",
-        "to": "action_mxgue7gj_1408",
+        "to": "action_my4p0c8c_39",
         "tp": "targetIn"
       },
       {
-        "from": "event_mxgue7gj_1411",
+        "from": "event_my4p0c8c_42",
         "fp": "execOut",
-        "to": "action_mxgue7gj_1412",
+        "to": "action_my4p0c8c_43",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "filter_my4p1n1d_45",
+        "fp": "filterOut",
+        "to": "modal_upg_my4p1cdf_5dg",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my4p3etc_259",
+        "fp": "filterOut",
+        "to": "filter_my4p1n1d_45",
+        "tp": "filterIn"
       }
     ]
-  },
-  "effect": "Change 1 of your dice from a regular cost to a gold cost. If you have at least 2 dice with a gold cost, add a Black Plunder card that isn't Tangerine-Hair Swabbie from your Deck to your hand. If your dice with a gold cost become unused dice, draw a card."
+  }
 }
