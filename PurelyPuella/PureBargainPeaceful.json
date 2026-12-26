@@ -16,7 +16,6 @@
     {
       "id": "pbp_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "draw",
@@ -24,24 +23,36 @@
           "value": 3
         },
         {
-          "action": "search",
-          "from_zone": "HAND",
-          "to_zone": "NONE",
-          "value": 3
-        },
-        {
-          "action": "move_zone",
-          "target": "searched_cards",
-          "to_zone": "DECK"
+          "if": "3 - context.holding_overgold >= 1",
+          "then": [
+            {
+              "action": "search",
+              "step_id": "sec_my4tvlcb_0_jlb",
+              "from_zone": "HAND",
+              "to_zone": "NONE",
+              "value": "3 - context.holding_overgold"
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "DECK",
+              "deck_position": "shuffle"
+            }
+          ]
         }
       ],
-      "text": "Draw 3 cards, then shuffle 3 cards from your hand into your Deck. Overgold(X): Shuffle fewer X cards."
+      "text": "(Arrival) Draw 3 cards, then shuffle 3 cards from your hand into your Deck. Overgold(X): Shuffle fewer X cards. (Reaction) When a card(s) is added to the enemy's hand from the deck that was not drawn at the start of the turn, draw a card. (Passive) At the start of the turn, draw a card. (Demise) Add a Merchant from your Void to your hand.",
+      "textDisplayOnly": true
     },
     {
       "id": "pbp_reaction_2",
       "type": "Reaction",
-      "trigger": "StartOfTurn",
-      "textDisplayOnly": true,
+      "trigger": "ZoneTransfer",
+      "triggerFilterSide": "enemy",
+      "triggerZoneScope": "any",
+      "triggerFromZone": "DECK",
+      "triggerToZone": "HAND",
+      "triggerBatchMode": "per_batch",
       "run": [
         {
           "action": "draw",
@@ -49,75 +60,68 @@
           "value": 1
         }
       ],
-      "text": "When a card(s) is added to the enemy's hand from the deck that was not drawn at the start of the turn, draw a card."
+      "text": "When a card(s) is added to the enemy's hand from the deck that was not drawn at the start of the turn, draw a card.",
+      "textDisplayOnly": true
     },
     {
-      "id": "pbp_demise_3",
-      "type": "Demise",
-      "textDisplayOnly": true,
+      "id": "pbp_reaction_2",
+      "type": "Passive",
+      "trigger": "StartOfTurn",
       "run": [
         {
-          "action": "search",
-          "from_zone": "VOID",
-          "to_zone": "NONE",
-          "value": 1,
-          "search_pool": {
-            "name": "Merchant"
-          }
-        },
-        {
-          "action": "move_zone",
-          "target": "searched_cards",
-          "to_zone": "HAND"
+          "action": "draw",
+          "player": "self",
+          "value": 1
         }
       ],
-      "text": "Add a Merchant from your Void to your hand."
+      "text": "(Passive) At the start of the turn, draw a card.",
+      "textDisplayOnly": true
     },
     {
-      "id": "pure_bargain_peaceful_passive_4",
-      "type": "Passive",
-      "text": "At the start of the turn, draw a card."
+      "id": "pbg_demise_4",
+      "type": "Demise",
+      "require": "zone_extract('self', 'VOID', 'count', 'name_exact=Merchant') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_my4q4bgp_0_in5",
+          "mode": "search",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "VOID",
+          "searchPool": {
+            "cardNames": [
+              "Merchant"
+            ]
+          }
+        }
+      ],
+      "text": "Add a Merchant from your Void to your hand.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1dc8gjg:1019",
+    "abilitiesHash": "13wcspl:1673",
     "nodes": [
       {
         "id": "event_mxgte9eu_1574",
         "kind": "event",
         "x": 32,
-        "y": 96,
+        "y": 32,
         "data": {
-          "abilityId": "pbp_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Draw 3 cards, then shuffle 3 cards from your hand into your Deck. Overgold(X): Shuffle fewer X cards. (Reaction) When a card(s) is added to the enemy's hand from the deck that was not drawn at the start of the turn, draw a card. (Passive) At the start of the turn, draw a card. (Demise) Add a Merchant from your Void to your hand."
+          "text": "(Arrival) Draw 3 cards, then shuffle 3 cards from your hand into your Deck. Overgold(X): Shuffle fewer X cards. (Reaction) When a card(s) is added to the enemy's hand from the deck that was not drawn at the start of the turn, draw a card. (Passive) At the start of the turn, draw a card. (Demise) Add a Merchant from your Void to your hand.",
+          "abilityId": "pbp_arrival_1"
         }
       },
       {
         "id": "action_mxgte9ev_1575",
         "kind": "action",
-        "x": 416,
-        "y": 80,
+        "x": 432,
+        "y": 112,
         "data": {
           "actionType": "draw",
           "value": 3,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgte9ev_1577",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 3,
-          "fromZone": "HAND",
           "stealMode": "hand_random",
           "batchArrival": "per_card",
           "intoMode": "card",
@@ -128,37 +132,37 @@
       {
         "id": "action_mxgte9ev_1579",
         "kind": "action",
-        "x": 1184,
-        "y": 80,
+        "x": 2016,
+        "y": 272,
         "data": {
           "actionType": "move_zone",
           "target": "searched_cards",
+          "toZone": "DECK",
           "value": 1,
           "stealMode": "hand_random",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "toZone": "DECK"
+          "recoverMode": "recover_used"
         }
       },
       {
         "id": "event_mxgte9ev_1582",
         "kind": "event",
         "x": 32,
-        "y": 464,
+        "y": 1424,
         "data": {
-          "abilityId": "pbp_reaction_2",
-          "category": "Reaction",
+          "category": "Passive",
           "trigger": "StartOfTurn",
-          "text": "(Passive) At the start of the turn, draw a card."
+          "text": "(Passive) At the start of the turn, draw a card.",
+          "abilityId": "pbp_reaction_2"
         }
       },
       {
         "id": "action_mxgte9ev_1583",
         "kind": "action",
         "x": 416,
-        "y": 448,
+        "y": 1504,
         "data": {
           "actionType": "draw",
           "value": 1,
@@ -170,41 +174,202 @@
         }
       },
       {
-        "id": "event_mxgte9ev_1585",
+        "id": "modal_upg_my4tvlcb_w5f",
+        "kind": "ui_modal",
+        "x": 1600,
+        "y": 128,
+        "data": {
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": 3,
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "HAND",
+              "fromZones": [
+                "HAND"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "search",
+              "id": "sec_my4tvlcb_0_jlb",
+              "mode": "search",
+              "countMode": "exact",
+              "exactCount": true,
+              "filterToken": "",
+              "poolCardNames": "",
+              "poolDistinctBy": "",
+              "poolExcludeSelf": false,
+              "costFilterMode": "none"
+            }
+          ]
+        }
+      },
+      {
+        "id": "event_my4tweoc_518",
+        "kind": "event",
+        "x": 1200,
+        "y": 1952,
+        "data": {
+          "category": "Demise",
+          "text": "Add a Merchant from your Void to your hand.",
+          "abilityId": "pbg_demise_4",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_compare_my4tweoc_519",
+        "kind": "cond_compare",
+        "x": 800,
+        "y": 2016,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_my4tweoc_520",
+        "kind": "zone_read",
+        "x": 416,
+        "y": 1968,
+        "data": {
+          "zone": "VOID",
+          "zones": [
+            "VOID"
+          ]
+        }
+      },
+      {
+        "id": "filter_my4tweoc_521",
+        "kind": "filter",
+        "x": 32,
+        "y": 2000,
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact",
+          "nameText": "Merchant"
+        }
+      },
+      {
+        "id": "ui_modal_my4tweoc_522",
+        "kind": "ui_modal",
+        "x": 1584,
+        "y": 1840,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": 1,
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "VOID",
+              "fromZones": [
+                "VOID"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "search",
+              "id": "sec_my4q4bgp_0_in5",
+              "mode": "search"
+            }
+          ]
+        }
+      },
+      {
+        "id": "overgold_hold_check_my4tyr5h_600",
+        "kind": "overgold_hold_check",
+        "x": 32,
+        "y": 384
+      },
+      {
+        "id": "math_expr_my4tz9hd_601",
+        "kind": "math_expr",
+        "x": 432,
+        "y": 352,
+        "data": {
+          "mathOp": "sub",
+          "valA": "3"
+        }
+      },
+      {
+        "id": "cond_compare_my4tzk2z_604",
+        "kind": "cond_compare",
+        "x": 816,
+        "y": 352,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "control_if_my4tzydf_607",
+        "kind": "control_if",
+        "x": 1216,
+        "y": 240
+      },
+      {
+        "id": "event_my4u1eq3_277",
         "kind": "event",
         "x": 32,
-        "y": 848,
+        "y": 736,
         "data": {
-          "abilityId": "pbp_demise_3",
-          "category": "Demise",
-          "text": "(Demise) Add a Merchant from your Void to your hand."
+          "category": "Reaction",
+          "trigger": "ZoneTransfer",
+          "triggerZoneScope": "any",
+          "triggerFromZone": "DECK",
+          "triggerToZone": "HAND",
+          "triggerFilterSide": "enemy",
+          "text": "When a card(s) is added to the enemy's hand from the deck that was not drawn at the start of the turn, draw a card.",
+          "abilityId": "pbp_reaction_2"
         }
       },
       {
-        "id": "action_mxgte9ev_1586",
+        "id": "action_my4u3o7w_841",
         "kind": "action",
         "x": 416,
-        "y": 784,
+        "y": 960,
         "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "VOID",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolNameContains": "Merchant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgte9ev_1588",
-        "kind": "action",
-        "x": 800,
-        "y": 784,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "VOID"
+          "actionType": "draw",
+          "value": "1"
         }
       }
     ],
@@ -217,21 +382,14 @@
         "exec": 1
       },
       {
-        "from": "action_mxgte9ev_1575",
-        "fp": "execOut",
-        "to": "action_mxgte9ev_1577",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgte9ev_1577",
+        "from": "modal_upg_my4tvlcb_w5f",
         "fp": "execOut",
         "to": "action_mxgte9ev_1579",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgte9ev_1577",
+        "from": "modal_upg_my4tvlcb_w5f",
         "fp": "targetOut",
         "to": "action_mxgte9ev_1579",
         "tp": "targetIn"
@@ -244,26 +402,81 @@
         "exec": 1
       },
       {
-        "from": "event_mxgte9ev_1585",
+        "from": "cond_compare_my4tweoc_519",
+        "fp": "boolOut",
+        "to": "event_my4tweoc_518",
+        "tp": "condIn"
+      },
+      {
+        "from": "zone_read_my4tweoc_520",
+        "fp": "varOut",
+        "to": "cond_compare_my4tweoc_519",
+        "tp": "leftIn"
+      },
+      {
+        "from": "filter_my4tweoc_521",
+        "fp": "filterOut",
+        "to": "zone_read_my4tweoc_520",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_my4tweoc_518",
         "fp": "execOut",
-        "to": "action_mxgte9ev_1586",
+        "to": "ui_modal_my4tweoc_522",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgte9ev_1586",
+        "from": "filter_my4tweoc_521",
+        "fp": "filterOut",
+        "to": "ui_modal_my4tweoc_522",
+        "tp": "filterIn"
+      },
+      {
+        "from": "overgold_hold_check_my4tyr5h_600",
+        "fp": "varOut",
+        "to": "math_expr_my4tz9hd_601",
+        "tp": "valIn2"
+      },
+      {
+        "from": "math_expr_my4tz9hd_601",
+        "fp": "varOut",
+        "to": "cond_compare_my4tzk2z_604",
+        "tp": "leftIn"
+      },
+      {
+        "from": "math_expr_my4tz9hd_601",
+        "fp": "varOut",
+        "to": "modal_upg_my4tvlcb_w5f",
+        "tp": "countIn"
+      },
+      {
+        "from": "cond_compare_my4tzk2z_604",
+        "fp": "boolOut",
+        "to": "control_if_my4tzydf_607",
+        "tp": "condIn"
+      },
+      {
+        "from": "action_mxgte9ev_1575",
         "fp": "execOut",
-        "to": "action_mxgte9ev_1588",
+        "to": "control_if_my4tzydf_607",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgte9ev_1586",
-        "fp": "targetOut",
-        "to": "action_mxgte9ev_1588",
-        "tp": "targetIn"
+        "from": "control_if_my4tzydf_607",
+        "fp": "thenOut",
+        "to": "modal_upg_my4tvlcb_w5f",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my4u1eq3_277",
+        "fp": "execOut",
+        "to": "action_my4u3o7w_841",
+        "tp": "execIn",
+        "exec": 1
       }
     ]
-  },
-  "effect": "Draw 3 cards, then shuffle 3 cards from your hand into your Deck. Overgold(X): Shuffle fewer X cards. When a card(s) is added to the enemy's hand from the deck that was not drawn at the start of the turn, draw a card. At the start of the turn, draw a card. Add a Merchant from your Void to your hand."
+  }
 }
