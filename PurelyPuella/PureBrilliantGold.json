@@ -1,0 +1,509 @@
+{
+  "id": "pure-brilliant-gold",
+  "sequenceId": 485,
+  "name": "Pure Brilliant Gold",
+  "type": "Unit",
+  "group": "Purely Puella",
+  "cost": {
+    "regular": 5
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 5
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11075384906412403421/20C5342190072814C79E4267F5E540953DC10C1B/",
+  "abilities": [
+    {
+      "id": "pbg_arrival_1",
+      "type": "Arrival",
+      "ui_steps": [
+        {
+          "id": "sec_my4puwyv_0_ab3",
+          "mode": "coin_pick",
+          "canSkip": true,
+          "amountExpr": 1,
+          "coinAction": "void"
+        }
+      ],
+      "run": [
+        {
+          "if": "context.holding_overgold >= 1",
+          "then": [
+            {
+              "action": "gain_die",
+              "tier": 3,
+              "value": 1,
+              "zone": "used",
+              "temporary": false
+            }
+          ],
+          "else": [
+            {
+              "action": "gain_die",
+              "tier": 2,
+              "value": 1,
+              "zone": "used",
+              "temporary": false
+            }
+          ]
+        }
+      ],
+      "text": "Dice(1): Gain a used T2 dice. Overgold(1): Gain a used T3 dice instead.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "pbg_action_2",
+      "type": "Action",
+      "flags": [
+        "Instant"
+      ],
+      "run": [
+        {
+          "action": "convert_die_gold",
+          "value": 2,
+          "convert_mode": "ally_reg_to_gold",
+          "convertMode": "ally_reg_to_gold"
+        }
+      ],
+      "text": "Instant: Change up to 2 dice with a regular cost to a gold cost.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "pbg_passive_3",
+      "type": "Passive",
+      "aura": {
+        "target": "self",
+        "atk": "commander.unused_gold_count + commander.used_gold_count",
+        "hp": 0
+      },
+      "text": "Gain +X/+0 X is equal to all your dice with gold cost.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "pbg_demise_4",
+      "type": "Demise",
+      "require": "zone_extract('self', 'VOID', 'count', 'name_exact=Millionaire') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_my4q4bgp_0_in5",
+          "mode": "search",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "VOID",
+          "searchPool": {
+            "cardNames": [
+              "Millionaire"
+            ]
+          }
+        }
+      ],
+      "text": "Add a Millionaire from your Void to your hand.",
+      "textDisplayOnly": true
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1ka0d4n:1308",
+    "nodes": [
+      {
+        "id": "event_my4ptg8v_730",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "category": "Arrival",
+          "text": "Dice(1): Gain a used T2 dice. Overgold(1): Gain a used T3 dice instead.",
+          "abilityId": "pbg_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "control_if_my4ptg8w_733",
+        "kind": "control_if",
+        "x": 832,
+        "y": 240,
+        "data": {
+          "condition": "context.holding_overgold >= 1"
+        }
+      },
+      {
+        "id": "overgold_hold_check_my4ptg8w_735",
+        "kind": "overgold_hold_check",
+        "x": 416,
+        "y": 384
+      },
+      {
+        "id": "action_my4ptg8w_737",
+        "kind": "action",
+        "x": 1216,
+        "y": 224,
+        "data": {
+          "actionType": "gain_die",
+          "tier": 3,
+          "value": 1,
+          "dieZone": "used",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_my4ptg8w_739",
+        "kind": "action",
+        "x": 1216,
+        "y": 464,
+        "data": {
+          "actionType": "gain_die",
+          "tier": 2,
+          "value": 1,
+          "dieZone": "used",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_my4ptg8w_741",
+        "kind": "event",
+        "x": 32,
+        "y": 752,
+        "data": {
+          "category": "Action",
+          "flags": [
+            "Instant"
+          ],
+          "text": "Instant: Change up to 2 dice with a regular cost to a gold cost.",
+          "abilityId": "pbg_action_2",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my4ptg8w_742",
+        "kind": "action",
+        "x": 416,
+        "y": 848,
+        "data": {
+          "actionType": "convert_die_gold",
+          "value": 2,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 2
+        }
+      },
+      {
+        "id": "event_my4ptg8w_744",
+        "kind": "event",
+        "x": 32,
+        "y": 1264,
+        "data": {
+          "category": "Passive",
+          "text": "Gain +X/+0 X is equal to all your dice with gold cost.",
+          "abilityId": "pbg_passive_3",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "aura_my4ptg8w_745",
+        "kind": "aura",
+        "x": 800,
+        "y": 1376,
+        "data": {
+          "subMode": "stat_keyword",
+          "target": "self",
+          "hp": 0
+        }
+      },
+      {
+        "id": "board_data_my4ptg8w_747",
+        "kind": "board_data",
+        "x": 32,
+        "y": 1632,
+        "data": {
+          "field": "commander.unused_gold_count"
+        }
+      },
+      {
+        "id": "event_my4ptg8w_753",
+        "kind": "event",
+        "x": 1136,
+        "y": 2224,
+        "data": {
+          "category": "Demise",
+          "text": "Add a Millionaire from your Void to your hand.",
+          "abilityId": "pbg_demise_4",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "ui_modal_my4putot_759",
+        "kind": "ui_modal",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": 1,
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "coin_pick",
+              "id": "sec_my4puwyv_0_ab3",
+              "mode": "coin_pick",
+              "coinAction": "void",
+              "diceZone": "any",
+              "diceFilter": "any"
+            }
+          ],
+          "canSkip": true
+        }
+      },
+      {
+        "id": "board_data_my4pzqgk_381",
+        "kind": "board_data",
+        "x": 32,
+        "y": 1824,
+        "data": {
+          "field": "commander.used_gold_count"
+        }
+      },
+      {
+        "id": "math_expr_my4pzwgw_852",
+        "kind": "math_expr",
+        "x": 416,
+        "y": 1680
+      },
+      {
+        "id": "cond_compare_my4q2oi5_912",
+        "kind": "cond_compare",
+        "x": 800,
+        "y": 2240,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_my4q35th_914",
+        "kind": "zone_read",
+        "x": 496,
+        "y": 2240,
+        "data": {
+          "zone": "VOID",
+          "zones": [
+            "VOID"
+          ]
+        }
+      },
+      {
+        "id": "filter_my4q3d3v_916",
+        "kind": "filter",
+        "x": 800,
+        "y": 1968,
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact",
+          "nameText": "Millionaire"
+        }
+      },
+      {
+        "id": "ui_modal_my4q46yn_918",
+        "kind": "ui_modal",
+        "x": 1472,
+        "y": 2224,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": 1,
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "VOID",
+              "fromZones": [
+                "VOID"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "search",
+              "id": "sec_my4q4bgp_0_in5",
+              "mode": "search"
+            }
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "control_if_my4ptg8w_733",
+        "fp": "thenOut",
+        "to": "action_my4ptg8w_737",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my4ptg8w_733",
+        "fp": "elseOut",
+        "to": "action_my4ptg8w_739",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my4ptg8w_741",
+        "fp": "execOut",
+        "to": "action_my4ptg8w_742",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my4ptg8w_744",
+        "fp": "execOut",
+        "to": "aura_my4ptg8w_745",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my4ptg8v_730",
+        "fp": "execOut",
+        "to": "ui_modal_my4putot_759",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my4putot_759",
+        "fp": "execOut",
+        "to": "control_if_my4ptg8w_733",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_my4ptg8w_735",
+        "fp": "boolOut",
+        "to": "control_if_my4ptg8w_733",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_my4ptg8w_747",
+        "fp": "varOut",
+        "to": "math_expr_my4pzwgw_852",
+        "tp": "valIn1"
+      },
+      {
+        "from": "board_data_my4pzqgk_381",
+        "fp": "varOut",
+        "to": "math_expr_my4pzwgw_852",
+        "tp": "valIn2"
+      },
+      {
+        "from": "math_expr_my4pzwgw_852",
+        "fp": "varOut",
+        "to": "aura_my4ptg8w_745",
+        "tp": "atkIn"
+      },
+      {
+        "from": "cond_compare_my4q2oi5_912",
+        "fp": "boolOut",
+        "to": "event_my4ptg8w_753",
+        "tp": "condIn"
+      },
+      {
+        "from": "zone_read_my4q35th_914",
+        "fp": "varOut",
+        "to": "cond_compare_my4q2oi5_912",
+        "tp": "leftIn"
+      },
+      {
+        "from": "filter_my4q3d3v_916",
+        "fp": "filterOut",
+        "to": "zone_read_my4q35th_914",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_my4ptg8w_753",
+        "fp": "execOut",
+        "to": "ui_modal_my4q46yn_918",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my4q3d3v_916",
+        "fp": "filterOut",
+        "to": "ui_modal_my4q46yn_918",
+        "tp": "filterIn"
+      }
+    ]
+  }
+}
