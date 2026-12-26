@@ -19,21 +19,21 @@
       "textDisplayOnly": true,
       "run": [
         {
-          "action": "ignite",
-          "target": "self"
-        },
-        {
-          "action": "debug_log",
-          "label": "Debug",
-          "value": "source.atk"
+          "if": "board.ally.other_units >= 1",
+          "then": [
+            {
+              "action": "ignite",
+              "target": "self"
+            }
+          ]
         }
       ],
       "text": "If you have at least 1 allied units on the battlefield (except this card), activate the (Unique) effect of this card."
     },
     {
-      "id": "celestial_libra_unique_3",
-      "type": "Unique",
-      "trigger": "Ignite",
+      "id": "celestial_libra_ignite_2",
+      "type": "Reaction",
+      "trigger": "Strike(Before)",
       "textDisplayOnly": true,
       "run": [
         {
@@ -42,48 +42,66 @@
           "value": 1
         }
       ],
+      "text": "If you have at least 1 allied units on the battlefield (except this card), activate the (Unique) effect of this card. Ignite: Draw a card."
+    },
+    {
+      "id": "celestial_libra_unique_3",
+      "type": "Unique",
       "text": "Ignite: Draw a card."
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "7azz1a:481",
+    "abilitiesHash": "adk4df:654",
     "nodes": [
       {
-        "id": "event_my1o4wrr_7",
+        "id": "event_mxgtfl2m_7848",
         "kind": "event",
         "x": 32,
         "y": 32,
         "data": {
           "abilityId": "celestial_libra_arrival_1",
           "category": "Arrival",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "If you have at least 1 allied units on the battlefield (except this card), activate the (Unique) effect of this card."
+          "text": "(Arrival) If you have at least 1 allied units on the battlefield (except this card), activate the (Unique) effect of this card. (Unique) Ignite: Draw a card."
         }
       },
       {
-        "id": "control_if_my1o4wrs_8",
+        "id": "control_if_mxgtfl2m_7849",
         "kind": "control_if",
-        "x": 816,
-        "y": 224,
+        "x": 800,
+        "y": 144,
         "data": {
           "condition": "board.ally.other_units >= 1"
         }
       },
       {
-        "id": "action_my1o4wrv_14",
-        "kind": "action",
-        "x": 1200,
+        "id": "cond_compare_mxgtfl2m_7851",
+        "kind": "cond_compare",
+        "x": 416,
         "y": 272,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgtfl2m_7853",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "board.ally.other_units"
+        }
+      },
+      {
+        "id": "action_mxgtfl2m_7855",
+        "kind": "action",
+        "x": 1184,
+        "y": 160,
         "data": {
           "actionType": "ignite",
           "stealMode": "hand_random",
-          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -91,101 +109,66 @@
         }
       },
       {
-        "id": "action_my1o4wrv_17",
+        "id": "event_mxgtfl2m_7857",
+        "kind": "event",
+        "x": 32,
+        "y": 592,
+        "data": {
+          "abilityId": "celestial_libra_ignite_2",
+          "category": "Reaction",
+          "trigger": "Strike(Before)",
+          "text": "(Arrival) If you have at least 1 allied units on the battlefield (except this card), activate the (Unique) effect of this card. (Unique) Ignite: Draw a card."
+        }
+      },
+      {
+        "id": "action_mxgtfl2m_7858",
         "kind": "action",
-        "x": 448,
-        "y": 768,
+        "x": 416,
+        "y": 576,
         "data": {
           "actionType": "draw",
           "value": 1,
           "stealMode": "hand_random",
-          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
           "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_my1o4wrv_19",
-        "kind": "event",
-        "x": 32,
-        "y": 768,
-        "data": {
-          "abilityId": "celestial_libra_unique_3",
-          "category": "Unique",
-          "trigger": "Ignite",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Ignite: Draw a card."
-        }
-      },
-      {
-        "id": "action_my1o6yq9_215",
-        "kind": "action",
-        "x": 448,
-        "y": 256,
-        "data": {
-          "actionType": "ignite"
-        }
-      },
-      {
-        "id": "action_my1o7cl7_239",
-        "kind": "action",
-        "x": 720,
-        "y": 256,
-        "data": {
-          "actionType": "debug_log"
-        }
-      },
-      {
-        "id": "board_data_my1o7ldh_241",
-        "kind": "board_data",
-        "x": 320,
-        "y": 352,
-        "data": {
-          "field": "source.atk"
         }
       }
     ],
     "edges": [
       {
-        "from": "control_if_my1o4wrs_8",
-        "fp": "thenOut",
-        "to": "action_my1o4wrv_14",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_my1o4wrv_19",
+        "from": "event_mxgtfl2m_7848",
         "fp": "execOut",
-        "to": "action_my1o4wrv_17",
+        "to": "control_if_mxgtfl2m_7849",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_my1o4wrr_7",
-        "fp": "execOut",
-        "to": "action_my1o6yq9_215",
-        "tp": "execIn",
-        "exec": 1
+        "from": "cond_compare_mxgtfl2m_7851",
+        "fp": "boolOut",
+        "to": "control_if_mxgtfl2m_7849",
+        "tp": "condIn"
       },
       {
-        "from": "action_my1o6yq9_215",
-        "fp": "execOut",
-        "to": "action_my1o7cl7_239",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_my1o7ldh_241",
+        "from": "board_data_mxgtfl2m_7853",
         "fp": "varOut",
-        "to": "action_my1o7cl7_239",
-        "tp": "valIn"
+        "to": "cond_compare_mxgtfl2m_7851",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgtfl2m_7849",
+        "fp": "thenOut",
+        "to": "action_mxgtfl2m_7855",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgtfl2m_7857",
+        "fp": "execOut",
+        "to": "action_mxgtfl2m_7858",
+        "tp": "execIn",
+        "exec": 1
       }
     ]
   },

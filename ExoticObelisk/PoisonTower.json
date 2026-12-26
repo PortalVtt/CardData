@@ -13,36 +13,14 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16906336456308907264/541E431BF0624C71FA6908B8F066F45E19CA2D5B/",
   "abilities": [
     {
-      "id": "poison_tower_passive_1",
-      "type": "Passive",
+      "id": "poison_tower_reaction_1",
+      "type": "Reaction",
       "trigger": "EndOfTurn",
       "textDisplayOnly": true,
       "run": [
         {
           "action": "damage",
-          "target": {
-            "select": "all_enemies",
-            "where": "target.type == 'UNIT'",
-            "target_spec": {
-              "scope": {
-                "side": "enemy",
-                "kinds": [
-                  "unit"
-                ],
-                "zones": [
-                  "board"
-                ]
-              },
-              "lane": {
-                "kind": "any"
-              },
-              "filter": {},
-              "pick": {
-                "policy": "all"
-              },
-              "order": {}
-            }
-          },
+          "target": "all_enemies",
           "value": 1
         },
         {
@@ -54,132 +32,128 @@
       "text": "At the end of the turn deal 1 damage to all enemy units and commander."
     },
     {
-      "id": "poison_tower_unique_2",
-      "type": "Unique",
-      "trigger": "Ignite",
+      "id": "poison_tower_reaction_2",
+      "type": "Reaction",
+      "trigger": "Strike(Before)",
       "textDisplayOnly": true,
-      "aura": {
-        "target": "self",
-        "atk": 0,
-        "hp": 0,
-        "subMode": "context_modifier",
-        "contextEffectFilter": "damage",
-        "contextAbilityCategory": "Passive",
-        "contextModOp": "set",
-        "contextModValue": 2
-      },
+      "run": [
+        {
+          "action": "modify_card_context",
+          "target": "self",
+          "effect_filter": "all",
+          "context_op": "add",
+          "value": 2
+        }
+      ],
+      "text": "Ignite:The (Passive) effect of this card deals 2 damage instead."
+    },
+    {
+      "id": "poison_tower_passive_3",
+      "type": "Passive",
+      "text": "At the end of the turn deal 1 damage to all enemy units and commander."
+    },
+    {
+      "id": "poison_tower_unique_4",
+      "type": "Unique",
       "text": "Ignite:The (Passive) effect of this card deals 2 damage instead."
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "14s6phy:12",
+    "abilitiesHash": "iud419:597",
     "nodes": [
       {
-        "id": "ev_p1",
+        "id": "event_mxgssv05_47898",
         "kind": "event",
         "x": 32,
-        "y": 60,
+        "y": 64,
         "data": {
-          "abilityId": "poison_tower_passive_1",
-          "category": "Passive",
+          "abilityId": "poison_tower_reaction_1",
+          "category": "Reaction",
           "trigger": "EndOfTurn",
-          "text": "At the end of the turn deal 1 damage to all enemy units and commander."
+          "text": "(Passive) At the end of the turn deal 1 damage to all enemy units and commander."
         }
       },
       {
-        "id": "t_u",
-        "kind": "target_select",
-        "x": 32,
-        "y": 240,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "enemy",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "act_du",
+        "id": "action_mxgssv05_47899",
         "kind": "action",
-        "x": 420,
-        "y": 60,
+        "x": 416,
+        "y": 32,
         "data": {
           "actionType": "damage",
-          "value": 1
+          "target": "all_enemies",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
         }
       },
       {
-        "id": "act_dc",
+        "id": "action_mxgssv05_47901",
         "kind": "action",
-        "x": 760,
-        "y": 60,
+        "x": 800,
+        "y": 32,
         "data": {
           "actionType": "damage",
           "target": "enemy_commander",
-          "value": 1
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
         }
       },
       {
-        "id": "ev_u2",
+        "id": "event_mxgssv05_47903",
         "kind": "event",
         "x": 32,
-        "y": 420,
+        "y": 416,
         "data": {
-          "abilityId": "poison_tower_unique_2",
-          "category": "Unique",
-          "trigger": "Ignite",
-          "triggerIgniteMode": "while_ignited",
-          "text": "Ignite:The (Passive) effect of this card deals 2 damage instead."
+          "abilityId": "poison_tower_reaction_2",
+          "category": "Reaction",
+          "trigger": "Strike(Before)",
+          "text": "(Unique) Ignite:The (Passive) effect of this card deals 2 damage instead."
         }
       },
       {
-        "id": "a_ctx",
-        "kind": "aura",
-        "x": 420,
-        "y": 420,
+        "id": "action_mxgssv05_47904",
+        "kind": "action",
+        "x": 416,
+        "y": 400,
         "data": {
-          "subMode": "context_modifier",
+          "actionType": "modify_card_context",
           "target": "self",
-          "contextEffectFilter": "damage",
-          "contextAbilityCategory": "Passive",
-          "contextModOp": "set",
-          "contextModValue": 2
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
         }
       }
     ],
     "edges": [
       {
-        "from": "t_u",
-        "fp": "targetOut",
-        "to": "act_du",
-        "tp": "targetIn"
-      },
-      {
-        "from": "ev_p1",
+        "from": "event_mxgssv05_47898",
         "fp": "execOut",
-        "to": "act_du",
+        "to": "action_mxgssv05_47899",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "act_du",
+        "from": "action_mxgssv05_47899",
         "fp": "execOut",
-        "to": "act_dc",
+        "to": "action_mxgssv05_47901",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ev_u2",
+        "from": "event_mxgssv05_47903",
         "fp": "execOut",
-        "to": "a_ctx",
+        "to": "action_mxgssv05_47904",
         "tp": "execIn",
         "exec": 1
       }

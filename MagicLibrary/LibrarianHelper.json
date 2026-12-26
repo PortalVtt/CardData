@@ -16,93 +16,217 @@
     {
       "id": "librarian_helper_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
-          "action": "create_token",
-          "create_pool": {
-            "token_mode": "tokens_only",
-            "random": true,
-            "group": "Magic Library"
-          },
-          "to_zone": "NONE",
-          "value": 1
-        },
-        {
-          "action": "move_zone",
-          "target": "created_cards",
-          "to_zone": "HAND",
-          "to_side": "self"
+          "if": "context.holding_overgold >= 1",
+          "then": [
+            {
+              "action": "manifest",
+              "token_mode": "tokens_only",
+              "select_count": 1,
+              "pool_size": 3,
+              "to_zone": "HAND",
+              "to_side": "self",
+              "soft": false
+            }
+          ],
+          "else": [
+            {
+              "action": "create_token",
+              "create_pool": {
+                "token_mode": "tokens_only",
+                "random": true,
+                "group": "Magic Library",
+                "type": "support",
+                "name": "Book"
+              },
+              "pool_filter": {
+                "type": "support",
+                "group": "Magic Library",
+                "name": "Book"
+              },
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "move_zone",
+              "target": "created_cards",
+              "to_zone": "HAND",
+              "to_side": "self"
+            }
+          ]
         }
       ],
-      "text": "Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead."
+      "text": "Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "h2o35m:424",
+    "abilitiesHash": "1d3pdjs:700",
     "nodes": [
       {
-        "id": "event_mxgt1rvt_70348",
+        "id": "event_my4o1pqc_479",
         "kind": "event",
-        "x": 32,
-        "y": 96,
+        "x": 0,
+        "y": 32,
         "data": {
           "abilityId": "librarian_helper_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead."
         }
       },
       {
-        "id": "action_mxgt1rvt_70349",
+        "id": "action_my4o1pqc_482",
         "kind": "action",
-        "x": 416,
-        "y": 48,
+        "x": 960,
+        "y": 0,
         "data": {
-          "actionType": "create_token",
+          "actionType": "move_zone",
+          "target": "created_cards",
           "value": 1,
-          "createMode": "pool",
+          "fromZone": "SCRAPYARD",
           "stealMode": "hand_random",
+          "toZone": "HAND",
+          "toSide": "self",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "recoverMode": "recover_used",
+          "costDelta": 0
         }
       },
       {
-        "id": "action_mxgt1rvt_70351",
+        "id": "control_if_my4o2hoi_485",
+        "kind": "control_if",
+        "x": 336,
+        "y": -176
+      },
+      {
+        "id": "overgold_hold_check_my4o2ktq_487",
+        "kind": "overgold_hold_check",
+        "x": 0,
+        "y": 352
+      },
+      {
+        "id": "action_my4o3b9d_532",
         "kind": "action",
-        "x": 800,
-        "y": 32,
+        "x": 624,
+        "y": 0,
         "data": {
-          "actionType": "move_zone",
-          "toSide": "self",
-          "deckPosition": "bottom"
+          "actionType": "create_token",
+          "createMode": "pool"
+        }
+      },
+      {
+        "id": "filter_my4o3hwn_534",
+        "kind": "filter",
+        "x": 624,
+        "y": 336,
+        "data": {
+          "filterOp": "type",
+          "cardType": "support"
+        }
+      },
+      {
+        "id": "filter_my4o3nz9_536",
+        "kind": "filter",
+        "x": 624,
+        "y": 496,
+        "data": {
+          "filterOp": "group",
+          "group": "Magic Library"
+        }
+      },
+      {
+        "id": "filter_my4o40e0_538",
+        "kind": "filter",
+        "x": 624,
+        "y": 656,
+        "data": {
+          "filterOp": "name",
+          "nameText": "Book"
+        }
+      },
+      {
+        "id": "action_my4o4x7a_542",
+        "kind": "action",
+        "x": 624,
+        "y": -400,
+        "data": {
+          "actionType": "manifest",
+          "toZone": "HAND"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgt1rvt_70348",
+        "from": "event_my4o1pqc_479",
         "fp": "execOut",
-        "to": "action_mxgt1rvt_70349",
+        "to": "control_if_my4o2hoi_485",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1rvt_70349",
-        "fp": "execOut",
-        "to": "action_mxgt1rvt_70351",
+        "from": "overgold_hold_check_my4o2ktq_487",
+        "fp": "boolOut",
+        "to": "control_if_my4o2hoi_485",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_my4o2hoi_485",
+        "fp": "elseOut",
+        "to": "action_my4o3b9d_532",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1rvt_70349",
+        "from": "filter_my4o3hwn_534",
+        "fp": "filterOut",
+        "to": "action_my4o3b9d_532",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my4o3nz9_536",
+        "fp": "filterOut",
+        "to": "filter_my4o3hwn_534",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my4o40e0_538",
+        "fp": "filterOut",
+        "to": "filter_my4o3nz9_536",
+        "tp": "filterIn"
+      },
+      {
+        "from": "action_my4o3b9d_532",
+        "fp": "execOut",
+        "to": "action_my4o1pqc_482",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my4o3b9d_532",
         "fp": "targetOut",
-        "to": "action_mxgt1rvt_70351",
+        "to": "action_my4o1pqc_482",
         "tp": "targetIn"
+      },
+      {
+        "from": "control_if_my4o2hoi_485",
+        "fp": "thenOut",
+        "to": "action_my4o4x7a_542",
+        "tp": "execIn",
+        "exec": 1
       }
     ]
-  },
-  "effect": "Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead."
+  }
 }

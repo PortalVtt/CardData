@@ -17,58 +17,22 @@
       "id": "obelisk_cultist_arrival_1",
       "type": "Arrival",
       "textDisplayOnly": true,
+      "require": "board.ally.count_group('Exotic Obelisk') >= 1",
       "run": [
         {
-          "if": "zone_extract('self', 'BATTLEFIELD', 'count', 'group=Exotic Obelisk;type=building') >= 1",
-          "then": [
-            {
-              "action": "search",
-              "step_id": "sec_my279zpr_0_j0k",
-              "from_zone": "DECK",
-              "to_zone": "NONE",
-              "value": 1,
-              "search_pool": {
-                "type": "building",
-                "group": "Exotic Obelisk",
-                "distinct_by": "name",
-                "rules": [
-                  {
-                    "kind": "compare_target",
-                    "field": "name",
-                    "op": "not_in",
-                    "target": {
-                      "select": "all_allies",
-                      "where": "target.type == 'BUILDING'",
-                      "target_spec": {
-                        "scope": {
-                          "side": "ally",
-                          "kinds": [
-                            "building"
-                          ],
-                          "zones": [
-                            "board"
-                          ]
-                        },
-                        "lane": {
-                          "kind": "any"
-                        },
-                        "filter": {},
-                        "pick": {
-                          "policy": "all"
-                        },
-                        "order": {}
-                      }
-                    }
-                  }
-                ]
-              }
-            },
-            {
-              "action": "move_zone",
-              "target": "searched_cards",
-              "to_zone": "HAND"
-            }
-          ]
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Exotic Obelisk",
+            "type": "building"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
         }
       ],
       "text": "If you have least 1 allied Exotic Obelisk building, you can add an Exotic Obelisk building from your deck to your hand with a different name of all allied Exotic Obelisk buildings."
@@ -83,7 +47,6 @@
           "target": {
             "select": "any_ally",
             "where": "target.type == 'BUILDING'",
-            "pick_policy": "player",
             "target_spec": {
               "scope": {
                 "side": "ally",
@@ -103,12 +66,10 @@
                 "count": 1
               },
               "order": {}
-            },
-            "type": "building",
-            "group": "Exotic Obelisk"
+            }
           },
           "move_mode": "move",
-          "destination": "target_lane"
+          "destination": "open_adjacent"
         }
       ],
       "text": "Move an Exotic Obelisk building to another lane."
@@ -116,39 +77,34 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1264k00:1408",
+    "abilitiesHash": "nlvroy:981",
     "nodes": [
       {
-        "id": "event_my1nqxui_467",
+        "id": "event_mxgssqzn_47461",
         "kind": "event",
         "x": 32,
         "y": 32,
         "data": {
-          "category": "Arrival",
-          "text": "If you have least 1 allied Exotic Obelisk building, you can add an Exotic Obelisk building from your deck to your hand with a different name of all allied Exotic Obelisk buildings.",
           "abilityId": "obelisk_cultist_arrival_1",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
+          "category": "Arrival",
+          "text": "(Arrival) If you have least 1 allied Exotic Obelisk building, you can add an Exotic Obelisk building from your deck to your hand with a different name of all allied Exotic Obelisk buildings."
         }
       },
       {
-        "id": "control_if_my1nqxui_468",
+        "id": "control_if_mxgssqzn_47462",
         "kind": "control_if",
-        "x": 1696,
-        "y": 656,
+        "x": 800,
+        "y": 144,
         "data": {
-          "condition": "board.ally.count_group('Exotic Obelisk') >= 1"
+          "condition": "board.ally.count_group('Exotic Obelisk') >= 1",
+          "isRequireGate": true
         }
       },
       {
-        "id": "cond_compare_my1nqxuj_470",
+        "id": "cond_compare_mxgssqzn_47464",
         "kind": "cond_compare",
-        "x": 1248,
-        "y": 1216,
+        "x": 416,
+        "y": 272,
         "data": {
           "left": "0",
           "op": ">=",
@@ -156,19 +112,66 @@
         }
       },
       {
-        "id": "action_my1nqxuj_476",
+        "id": "let_var_mxgssqzn_47466",
+        "kind": "let_var",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_group('Exotic Obelisk')"
+        }
+      },
+      {
+        "id": "action_mxgssqzn_47468",
         "kind": "action",
-        "x": 2496,
-        "y": 1104,
+        "x": 1184,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "stealMode": "deck_top",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Exotic Obelisk",
+          "poolType": "building",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgssqzn_47470",
+        "kind": "action",
+        "x": 1568,
+        "y": 96,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
-          "target": "searched_cards",
-          "toZone": "HAND",
-          "costDelta": 0,
-          "value": 1,
+          "fromZone": "DECK"
+        }
+      },
+      {
+        "id": "event_mxgssqzn_47473",
+        "kind": "event",
+        "x": 32,
+        "y": 576,
+        "data": {
+          "abilityId": "obelisk_cultist_action_2",
+          "category": "Action",
+          "text": "(Action) Move an Exotic Obelisk building to another lane."
+        }
+      },
+      {
+        "id": "action_mxgssqzn_47474",
+        "kind": "action",
+        "x": 448,
+        "y": 688,
+        "data": {
+          "actionType": "move_lane",
+          "target": "any_ally",
           "stealMode": "hand_random",
-          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -176,127 +179,11 @@
         }
       },
       {
-        "id": "event_my1nqxuj_479",
-        "kind": "event",
+        "id": "target_select_mxgssqzn_47476",
+        "kind": "target_select",
         "x": 32,
-        "y": 384,
-        "data": {
-          "category": "Action",
-          "text": "Move an Exotic Obelisk building to another lane.",
-          "abilityId": "obelisk_cultist_action_2",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "action_my1nqxuj_480",
-        "kind": "action",
-        "x": 1248,
-        "y": 592,
-        "data": {
-          "actionType": "move_lane",
-          "target": "any_ally",
-          "destination": "target_lane",
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "building"
-              ]
-            },
-            "pick": {
-              "policy": "player",
-              "count": 1
-            }
-          }
-        }
-      },
-      {
-        "id": "zone_read_my1nrfvx_482",
-        "kind": "zone_read",
-        "x": 800,
-        "y": 1184,
-        "data": {
-          "zone": "BATTLEFIELD",
-          "zones": [
-            "BATTLEFIELD"
-          ]
-        }
-      },
-      {
-        "id": "filter_my1nrx87_484",
-        "kind": "filter",
-        "x": 416,
         "y": 832,
         "data": {
-          "filterOp": "type",
-          "cardType": "building"
-        }
-      },
-      {
-        "id": "filter_my1ns6gh_486",
-        "kind": "filter",
-        "x": 32,
-        "y": 864,
-        "data": {
-          "filterOp": "group",
-          "group": "Exotic Obelisk"
-        }
-      },
-      {
-        "id": "filter_my1ntgb4_488",
-        "kind": "filter",
-        "x": 1248,
-        "y": 1472,
-        "data": {
-          "filterOp": "distinct"
-        }
-      },
-      {
-        "id": "filter_my1nu8o4_492",
-        "kind": "filter",
-        "x": 1696,
-        "y": 1616,
-        "data": {
-          "filterOp": "compare_target",
-          "nameMode": "name_not_contains"
-        }
-      },
-      {
-        "id": "target_select_my1nv9yi_494",
-        "kind": "target_select",
-        "x": 1248,
-        "y": 1696,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "building"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "target_select_my1o0iem_640",
-        "kind": "target_select",
-        "x": 800,
-        "y": 704,
-        "data": {
           "targetSpec": {
             "scope": {
               "side": "ally",
@@ -309,157 +196,61 @@
               "count": 1
             }
           }
-        }
-      },
-      {
-        "id": "modal_upg_my279zpr_lbt",
-        "kind": "ui_modal",
-        "x": 2080,
-        "y": 960,
-        "data": {
-          "modalAction": "open",
-          "title": "Pick Card",
-          "sections": [
-            {
-              "responder": "self",
-              "title": "",
-              "prompt": "",
-              "optional": false,
-              "costType": "X",
-              "amountExpr": 1,
-              "cardType": "",
-              "group": "",
-              "fromOwner": "self",
-              "fromZone": "DECK",
-              "fromZones": [
-                "DECK"
-              ],
-              "filterType": "building",
-              "filterGroup": "Exotic Obelisk",
-              "filterName": "",
-              "maxCost": "",
-              "exactCost": "",
-              "optionLabels": [
-                "Mode A",
-                "Mode B"
-              ],
-              "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "search",
-              "id": "sec_my279zpr_0_j0k",
-              "mode": "search",
-              "countMode": "exact",
-              "exactCount": true,
-              "filterToken": "",
-              "poolCardNames": "",
-              "poolDistinctBy": "",
-              "poolExcludeSelf": false,
-              "costFilterMode": "none"
-            }
-          ]
         }
       }
     ],
     "edges": [
       {
-        "from": "event_my1nqxui_467",
+        "from": "event_mxgssqzn_47461",
         "fp": "execOut",
-        "to": "control_if_my1nqxui_468",
+        "to": "control_if_mxgssqzn_47462",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "cond_compare_my1nqxuj_470",
+        "from": "cond_compare_mxgssqzn_47464",
         "fp": "boolOut",
-        "to": "control_if_my1nqxui_468",
+        "to": "control_if_mxgssqzn_47462",
         "tp": "condIn"
       },
       {
-        "from": "control_if_my1nqxui_468",
-        "fp": "thenOut",
-        "to": "modal_upg_my279zpr_lbt",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "modal_upg_my279zpr_lbt",
-        "fp": "execOut",
-        "to": "action_my1nqxuj_476",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "modal_upg_my279zpr_lbt",
-        "fp": "targetOut",
-        "to": "action_my1nqxuj_476",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_my1nqxuj_479",
-        "fp": "execOut",
-        "to": "action_my1nqxuj_480",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "zone_read_my1nrfvx_482",
+        "from": "let_var_mxgssqzn_47466",
         "fp": "varOut",
-        "to": "cond_compare_my1nqxuj_470",
+        "to": "cond_compare_mxgssqzn_47464",
         "tp": "leftIn"
       },
       {
-        "from": "filter_my1nrx87_484",
-        "fp": "filterOut",
-        "to": "zone_read_my1nrfvx_482",
-        "tp": "filterIn"
+        "from": "control_if_mxgssqzn_47462",
+        "fp": "thenOut",
+        "to": "action_mxgssqzn_47468",
+        "tp": "execIn",
+        "exec": 1
       },
       {
-        "from": "filter_my1ns6gh_486",
-        "fp": "filterOut",
-        "to": "filter_my1nrx87_484",
-        "tp": "filterIn"
+        "from": "action_mxgssqzn_47468",
+        "fp": "execOut",
+        "to": "action_mxgssqzn_47470",
+        "tp": "execIn",
+        "exec": 1
       },
       {
-        "from": "filter_my1nrx87_484",
-        "fp": "filterOut",
-        "to": "filter_my1ntgb4_488",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my1ntgb4_488",
-        "fp": "filterOut",
-        "to": "filter_my1nu8o4_492",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my1nrx87_484",
-        "fp": "filterOut",
-        "to": "target_select_my1nv9yi_494",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my1nu8o4_492",
-        "fp": "filterOut",
-        "to": "modal_upg_my279zpr_lbt",
-        "tp": "filterIn"
-      },
-      {
-        "from": "target_select_my1nv9yi_494",
+        "from": "action_mxgssqzn_47468",
         "fp": "targetOut",
-        "to": "filter_my1nu8o4_492",
-        "tp": "refTargetIn"
-      },
-      {
-        "from": "target_select_my1o0iem_640",
-        "fp": "targetOut",
-        "to": "action_my1nqxuj_480",
+        "to": "action_mxgssqzn_47470",
         "tp": "targetIn"
       },
       {
-        "from": "filter_my1nrx87_484",
-        "fp": "filterOut",
-        "to": "target_select_my1o0iem_640",
-        "tp": "filterIn"
+        "from": "event_mxgssqzn_47473",
+        "fp": "execOut",
+        "to": "action_mxgssqzn_47474",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_mxgssqzn_47476",
+        "fp": "targetOut",
+        "to": "action_mxgssqzn_47474",
+        "tp": "targetIn"
       }
     ]
   },

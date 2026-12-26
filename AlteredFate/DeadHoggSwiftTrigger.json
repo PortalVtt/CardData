@@ -17,53 +17,35 @@
       "id": "dead_hogg_swift_trigger_action_1",
       "type": "Action",
       "textDisplayOnly": true,
+      "require": "zone_extract('self', 'RESERVE', 'count') >= 1",
       "run": [
         {
           "action": "snapshot_data",
           "snapshot_key": "before_void",
-          "snapshot_mode": "board_data",
-          "metric": "reserve_count"
+          "snapshot_mode": "value",
+          "metric": "value",
+          "value": "zone_extract('self', 'RESERVE', 'count')"
         },
         {
-          "action": "move_zone",
-          "target": {
-            "select": "ally_reserve",
-            "pick_count": 10,
-            "up_to": true,
-            "target_spec": {
-              "scope": {
-                "side": "ally",
-                "kinds": [
-                  "unit",
-                  "building",
-                  "support",
-                  "field"
-                ],
-                "zones": [
-                  "reserve"
-                ]
-              },
-              "lane": {
-                "kind": "any"
-              },
-              "filter": {},
-              "pick": {
-                "policy": "player",
-                "count": 10,
-                "upTo": true
-              },
-              "order": {}
-            }
-          },
-          "to_zone": "VOID",
-          "to_side": "self"
+          "action": "search",
+          "step_id": "sec_my4g3skk_0_cl5",
+          "from_zone": "RESERVE",
+          "to_zone": "NONE",
+          "value": "snapshot.before_void",
+          "count_mode": "up_to",
+          "up_to": true
         },
         {
           "action": "buff",
           "target": "self",
-          "atk": "snapshot.before_void - board.ally.reserve_count",
+          "atk": "target_count('searched_cards')",
           "hp": 0,
           "permanent": true
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "VOID"
         }
       ],
       "text": "Void any cards in your reserve, then gain +X/+0 X is equal to the number of voided cards."
@@ -71,87 +53,47 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1kfzvab:735",
+    "abilitiesHash": "1tvg1kl:713",
     "nodes": [
       {
-        "id": "event_mxgsgahv_15666",
+        "id": "event_my4g203a_830",
         "kind": "event",
         "x": 32,
-        "y": 48,
+        "y": 32,
         "data": {
           "abilityId": "dead_hogg_swift_trigger_action_1",
           "category": "Action",
-          "text": "(Action) Void any cards in your reserve, then gain +X/+0 X is equal to the number of voided cards."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Void any cards in your reserve, then gain +X/+0 X is equal to the number of voided cards."
         }
       },
       {
-        "id": "snapshot_data_mxgsgahv_15667",
+        "id": "snapshot_data_my4g203a_831",
         "kind": "snapshot_data",
-        "x": 416,
+        "x": 368,
         "y": 32,
         "data": {
           "snapshotKey": "before_void",
-          "snapshotMode": "board_data",
-          "metric": "reserve_count"
+          "snapshotMode": "value",
+          "metric": "value"
         }
       },
       {
-        "id": "action_mxgsgahv_15669",
+        "id": "action_my4g203b_837",
         "kind": "action",
-        "x": 832,
-        "y": 144,
-        "data": {
-          "actionType": "move_zone",
-          "target": "ally_reserve",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "VOID",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "target_select_mxgsgahv_15671",
-        "kind": "target_select",
-        "x": 416,
-        "y": 336,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit",
-                "building",
-                "support",
-                "field"
-              ],
-              "zones": [
-                "reserve"
-              ]
-            },
-            "pick": {
-              "policy": "player",
-              "count": 10,
-              "upTo": true
-            }
-          }
-        }
-      },
-      {
-        "id": "action_mxgsgahv_15673",
-        "kind": "action",
-        "x": 1216,
-        "y": 352,
+        "x": 1104,
+        "y": 32,
         "data": {
           "actionType": "buff",
-          "atk": "snapshot.before_void - board.ally.reserve_count",
-          "hp": 0,
           "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -159,80 +101,142 @@
         }
       },
       {
-        "id": "math_expr_mxgsgahv_15675",
-        "kind": "math_expr",
-        "x": 832,
-        "y": 704,
+        "id": "cond_compare_my4g2bp8_845",
+        "kind": "cond_compare",
+        "x": -288,
+        "y": 96,
         "data": {
-          "mathOp": "sub",
-          "valA": "0",
-          "valB": "0"
+          "op": ">=",
+          "right": "1"
         }
       },
       {
-        "id": "board_data_mxgsgahv_15677",
-        "kind": "board_data",
-        "x": 416,
-        "y": 608,
+        "id": "zone_read_my4g2gum_847",
+        "kind": "zone_read",
+        "x": -272,
+        "y": 352,
         "data": {
-          "field": "snapshot.before_void"
+          "zone": "RESERVE",
+          "zones": [
+            "RESERVE"
+          ]
         }
       },
       {
-        "id": "board_data_mxgsgahv_15679",
-        "kind": "board_data",
-        "x": 416,
-        "y": 848,
+        "id": "ui_modal_my4g3p2e_850",
+        "kind": "ui_modal",
+        "x": 688,
+        "y": 32,
         "data": {
-          "field": "board.ally.reserve_count"
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my4g3skk_0_cl5",
+              "mode": "search",
+              "title": "",
+              "fromOwner": "self",
+              "fromZone": "RESERVE",
+              "fromZones": [
+                "RESERVE"
+              ],
+              "amountExpr": 1,
+              "countMode": "up_to",
+              "upTo": true,
+              "exactCount": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "target_read_my4g4hrw_854",
+        "kind": "target_read",
+        "x": 1072,
+        "y": 576,
+        "data": {
+          "readVariant": "value"
+        }
+      },
+      {
+        "id": "action_my4g68nb_942",
+        "kind": "action",
+        "x": 1392,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "VOID"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsgahv_15666",
+        "from": "event_my4g203a_830",
         "fp": "execOut",
-        "to": "snapshot_data_mxgsgahv_15667",
+        "to": "snapshot_data_my4g203a_831",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "snapshot_data_mxgsgahv_15667",
+        "from": "cond_compare_my4g2bp8_845",
+        "fp": "boolOut",
+        "to": "event_my4g203a_830",
+        "tp": "condIn"
+      },
+      {
+        "from": "zone_read_my4g2gum_847",
+        "fp": "varOut",
+        "to": "cond_compare_my4g2bp8_845",
+        "tp": "leftIn"
+      },
+      {
+        "from": "zone_read_my4g2gum_847",
+        "fp": "varOut",
+        "to": "snapshot_data_my4g203a_831",
+        "tp": "valIn"
+      },
+      {
+        "from": "snapshot_data_my4g203a_831",
         "fp": "execOut",
-        "to": "action_mxgsgahv_15669",
+        "to": "ui_modal_my4g3p2e_850",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "target_select_mxgsgahv_15671",
+        "from": "snapshot_data_my4g203a_831",
+        "fp": "valOut",
+        "to": "ui_modal_my4g3p2e_850",
+        "tp": "countIn"
+      },
+      {
+        "from": "ui_modal_my4g3p2e_850",
         "fp": "targetOut",
-        "to": "action_mxgsgahv_15669",
+        "to": "target_read_my4g4hrw_854",
         "tp": "targetIn"
       },
       {
-        "from": "action_mxgsgahv_15669",
+        "from": "target_read_my4g4hrw_854",
+        "fp": "varOut",
+        "to": "action_my4g203b_837",
+        "tp": "atkIn"
+      },
+      {
+        "from": "ui_modal_my4g3p2e_850",
         "fp": "execOut",
-        "to": "action_mxgsgahv_15673",
+        "to": "action_my4g203b_837",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "math_expr_mxgsgahv_15675",
-        "fp": "varOut",
-        "to": "action_mxgsgahv_15673",
-        "tp": "atkIn"
+        "from": "action_my4g203b_837",
+        "fp": "execOut",
+        "to": "action_my4g68nb_942",
+        "tp": "execIn",
+        "exec": 1
       },
       {
-        "from": "board_data_mxgsgahv_15677",
-        "fp": "varOut",
-        "to": "math_expr_mxgsgahv_15675",
-        "tp": "valIn1"
-      },
-      {
-        "from": "board_data_mxgsgahv_15679",
-        "fp": "varOut",
-        "to": "math_expr_mxgsgahv_15675",
-        "tp": "valIn2"
+        "from": "ui_modal_my4g3p2e_850",
+        "fp": "targetOut",
+        "to": "action_my4g68nb_942",
+        "tp": "targetIn"
       }
     ]
   },

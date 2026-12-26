@@ -17,22 +17,21 @@
       "id": "natsumi_passive_1",
       "type": "Passive",
       "textDisplayOnly": true,
-      "require": {
-        "all": [
-          "target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"where\":\"target.instanceId != source.instanceId\"}') >= 1",
-          "target_count('json:{\"select\":\"ally_cards\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\",\"building\",\"field\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"property\",\"prop\":\"ability_category\",\"op\":\"eq\",\"value\":\"Arrival\"}]}') == 0"
-        ]
-      },
+      "require": "board.ally.other_units >= 1",
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 1,
+          "hp": 0,
+          "duration": "turn"
+        }
+      ],
       "aura": {
         "target": "self",
         "atk": 1,
         "hp": 0,
-        "activeIf": {
-          "all": [
-            "target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"where\":\"target.instanceId != source.instanceId\"}') >= 1",
-            "target_count('json:{\"select\":\"ally_cards\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\",\"building\",\"field\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"property\",\"prop\":\"ability_category\",\"op\":\"eq\",\"value\":\"Arrival\"}]}') == 0"
-          ]
-        }
+        "activeIf": "board.ally.other_units >= 1"
       },
       "text": "While you have at least 1 other unit and all allied cards that have no (Arrival) effect, this card gains +1/+0 (Demise) You can Create a Shikigami, then the enemy must deploy it. Otherwise void it instead."
     },
@@ -43,7 +42,7 @@
       "run": [
         {
           "action": "create_token",
-          "card_id": "shikigami",
+          "card_id": "Shikigami",
           "to_zone": "NONE",
           "value": 1
         },
@@ -60,28 +59,24 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1o32pf2:1998",
+    "abilitiesHash": "1ar7m0b:753",
     "nodes": [
       {
-        "id": "event_my0262d6_400",
+        "id": "event_mxgt1wp9_71414",
         "kind": "event",
         "x": 32,
         "y": 32,
         "data": {
           "abilityId": "natsumi_passive_1",
           "category": "Passive",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "While you have at least 1 other unit and all allied cards that have no (Arrival) effect, this card gains +1/+0 (Demise) You can Create a Shikigami, then the enemy must deploy it. Otherwise void it instead."
+          "text": "(Passive) While you have at least 1 other unit and all allied cards that have no (Arrival) effect, this card gains +1/+0"
         }
       },
       {
-        "id": "aura_my0262d6_407",
+        "id": "aura_mxgt1wp9_71415",
         "kind": "aura",
-        "x": 2016,
-        "y": 288,
+        "x": 800,
+        "y": 96,
         "data": {
           "subMode": "stat_keyword",
           "target": "self",
@@ -90,31 +85,36 @@
         }
       },
       {
-        "id": "event_my0262d7_415",
-        "kind": "event",
-        "x": 32,
-        "y": 1408,
+        "id": "cond_compare_mxgt1wp9_71417",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
         "data": {
-          "abilityId": "natsumi_demise_2",
-          "category": "Demise",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "You can Create a Shikigami, then the enemy must deploy it. Otherwise void it instead."
+          "left": "0",
+          "op": ">=",
+          "right": "1"
         }
       },
       {
-        "id": "action_my0262d7_416",
-        "kind": "action",
-        "x": 416,
-        "y": 1392,
+        "id": "board_data_mxgt1wp9_71419",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
         "data": {
-          "actionType": "create_token",
-          "value": 1,
-          "cardId": "shikigami",
+          "field": "board.ally.other_units"
+        }
+      },
+      {
+        "id": "action_mxgt1wpa_71421",
+        "kind": "action",
+        "x": 1184,
+        "y": 64,
+        "data": {
+          "actionType": "buff",
+          "atk": 1,
+          "hp": 0,
+          "duration": "turn",
           "stealMode": "hand_random",
-          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -122,203 +122,88 @@
         }
       },
       {
-        "id": "cond_logic_my0272g7_422",
-        "kind": "cond_logic",
-        "x": 1632,
-        "y": 736,
-        "data": {
-          "logicOp": "all"
-        }
-      },
-      {
-        "id": "target_select_my027axu_424",
-        "kind": "target_select",
+        "id": "event_mxgt1wpa_71423",
+        "kind": "event",
         "x": 32,
-        "y": 832,
+        "y": 624,
         "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit",
-                "building",
-                "field"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
+          "abilityId": "natsumi_demise_2",
+          "category": "Demise",
+          "text": "(Demise) You can Create a Shikigami, then the enemy must deploy it. Otherwise void it instead."
         }
       },
       {
-        "id": "target_read_my0296eb_425",
-        "kind": "target_read",
-        "x": 864,
-        "y": 944,
-        "data": {
-          "readVariant": "value"
-        }
-      },
-      {
-        "id": "target_select_my02ayz9_334",
-        "kind": "target_select",
-        "x": 32,
-        "y": 368,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "filter_my02bqyh_435",
-        "kind": "filter",
-        "x": 480,
-        "y": 496,
-        "data": {
-          "filterOp": "exclude"
-        }
-      },
-      {
-        "id": "target_read_my02bzze_437",
-        "kind": "target_read",
-        "x": 864,
-        "y": 480,
-        "data": {
-          "readVariant": "value"
-        }
-      },
-      {
-        "id": "cond_compare_my02eng0_493",
-        "kind": "cond_compare",
-        "x": 1248,
-        "y": 496,
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "filter_my02faro_498",
-        "kind": "filter",
-        "x": 480,
-        "y": 944,
-        "data": {
-          "filterOp": "keyword",
-          "propKind": "ability_category"
-        }
-      },
-      {
-        "id": "cond_compare_my02gceq_908",
-        "kind": "cond_compare",
-        "x": 1248,
-        "y": 944,
-        "data": {
-          "op": "==",
-          "right": "0"
-        }
-      },
-      {
-        "id": "action_my02i7as_691",
+        "id": "action_mxgt1wpa_71424",
         "kind": "action",
-        "x": 816,
-        "y": 1376,
+        "x": 416,
+        "y": 576,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "Shikigami",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt1wpa_71426",
+        "kind": "action",
+        "x": 800,
+        "y": 592,
         "data": {
           "actionType": "deploy",
-          "toZone": "BATTLEFIELD",
           "toSide": "enemy"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_my0262d7_415",
+        "from": "event_mxgt1wp9_71414",
         "fp": "execOut",
-        "to": "action_my0262d7_416",
+        "to": "aura_mxgt1wp9_71415",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_my0262d6_400",
-        "fp": "execOut",
-        "to": "aura_my0262d6_407",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_logic_my0272g7_422",
+        "from": "cond_compare_mxgt1wp9_71417",
         "fp": "boolOut",
-        "to": "aura_my0262d6_407",
+        "to": "aura_mxgt1wp9_71415",
         "tp": "condIn"
       },
       {
-        "from": "target_select_my02ayz9_334",
-        "fp": "targetOut",
-        "to": "filter_my02bqyh_435",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_my02bqyh_435",
-        "fp": "targetOut",
-        "to": "target_read_my02bzze_437",
-        "tp": "targetIn"
-      },
-      {
-        "from": "target_read_my02bzze_437",
+        "from": "board_data_mxgt1wp9_71419",
         "fp": "varOut",
-        "to": "cond_compare_my02eng0_493",
+        "to": "cond_compare_mxgt1wp9_71417",
         "tp": "leftIn"
       },
       {
-        "from": "cond_compare_my02eng0_493",
-        "fp": "boolOut",
-        "to": "cond_logic_my0272g7_422",
-        "tp": "condIn1"
-      },
-      {
-        "from": "target_select_my027axu_424",
-        "fp": "targetOut",
-        "to": "filter_my02faro_498",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_my02faro_498",
-        "fp": "targetOut",
-        "to": "target_read_my0296eb_425",
-        "tp": "targetIn"
-      },
-      {
-        "from": "target_read_my0296eb_425",
-        "fp": "varOut",
-        "to": "cond_compare_my02gceq_908",
-        "tp": "leftIn"
-      },
-      {
-        "from": "cond_compare_my02gceq_908",
-        "fp": "boolOut",
-        "to": "cond_logic_my0272g7_422",
-        "tp": "condIn2"
-      },
-      {
-        "from": "action_my0262d7_416",
+        "from": "aura_mxgt1wp9_71415",
         "fp": "execOut",
-        "to": "action_my02i7as_691",
+        "to": "action_mxgt1wpa_71421",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_my0262d7_416",
+        "from": "event_mxgt1wpa_71423",
+        "fp": "execOut",
+        "to": "action_mxgt1wpa_71424",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1wpa_71424",
+        "fp": "execOut",
+        "to": "action_mxgt1wpa_71426",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1wpa_71424",
         "fp": "targetOut",
-        "to": "action_my02i7as_691",
+        "to": "action_mxgt1wpa_71426",
         "tp": "targetIn"
       }
     ]

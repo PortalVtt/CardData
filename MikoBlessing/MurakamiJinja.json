@@ -15,98 +15,66 @@
   "abilities": [
     {
       "id": "murakami_jinja_reaction_1",
-      "type": "Passive",
+      "type": "Reaction",
       "trigger": "Deploy",
       "textDisplayOnly": true,
       "run": [
         {
           "action": "buff",
-          "target": "action_source",
+          "target": "deployed_card",
           "atk": 0,
           "hp": 1,
           "permanent": true
         }
       ],
-      "text": "Whenever an allied unit that has no (Arrival) effect is deployed, it gains +0/+1 (Passive) Your commander takes X less damage. X is equal to allied units that have no (Arrival) effect on the battlefield.",
+      "text": "Whenever an allied unit that has no (Arrival) effect is deployed, it gains +0/+1",
       "triggerFilterType": "unit",
-      "triggerFilterSide": "ally",
-      "triggerFilterArrival": "no_arrival"
+      "triggerFilterSide": "ally"
     },
     {
       "id": "murakami_jinja_passive_2",
       "type": "Passive",
       "textDisplayOnly": true,
       "aura": {
-        "target": {
-          "select": "commander",
-          "target_spec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "commander"
-              ],
-              "zones": [
-                "board"
-              ]
-            },
-            "lane": {
-              "kind": "any"
-            },
-            "filter": {},
-            "pick": {
-              "policy": "all"
-            },
-            "order": {}
-          }
-        },
+        "target": "self_commander",
         "atk": 0,
         "hp": 0,
         "subMode": "damage_mod",
         "damageModKind": "reduce_all",
-        "damageModValue": "target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"property\",\"prop\":\"ability_category\",\"op\":\"neq\",\"value\":\"Arrival\"}]}')"
+        "damageModValue": "board.ally.units"
       },
       "text": "Whenever an allied unit that has no (Arrival) effect is deployed, it gains +0/+1 (Passive) Your commander takes X less damage. X is equal to allied units that have no (Arrival) effect on the battlefield."
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "cn1l24:1249",
+    "abilitiesHash": "710ngi:677",
     "nodes": [
       {
-        "id": "event_my29pbfm_28",
+        "id": "event_mxgt1yo0_72172",
         "kind": "event",
-        "x": -144,
-        "y": 16,
+        "x": 32,
+        "y": 64,
         "data": {
           "abilityId": "murakami_jinja_reaction_1",
-          "category": "Passive",
+          "category": "Reaction",
           "trigger": "Deploy",
           "triggerFilterType": "unit",
           "triggerFilterSide": "ally",
-          "triggerFilterArrival": "no_arrival",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Whenever an allied unit that has no (Arrival) effect is deployed, it gains +0/+1"
+          "text": "(Passive) Whenever an allied unit that has no (Arrival) effect is deployed, it gains +0/+1"
         }
       },
       {
-        "id": "action_my29pbfm_29",
+        "id": "action_mxgt1yo1_72173",
         "kind": "action",
-        "x": 496,
-        "y": 0,
+        "x": 416,
+        "y": 32,
         "data": {
           "actionType": "buff",
           "target": "deployed_card",
           "atk": 0,
           "hp": 1,
           "stealMode": "hand_random",
-          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -114,29 +82,21 @@
         }
       },
       {
-        "id": "event_my29pbfm_32",
+        "id": "event_mxgt1yo1_72176",
         "kind": "event",
         "x": 32,
-        "y": 784,
+        "y": 512,
         "data": {
           "abilityId": "murakami_jinja_passive_2",
           "category": "Passive",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Whenever an allied unit that has no (Arrival) effect is deployed, it gains +0/+1 (Passive) Your commander takes X less damage. X is equal to allied units that have no (Arrival) effect on the battlefield."
+          "text": "(Passive) Your commander takes X less damage. X is equal to allied units that have no (Arrival) effect on the battlefield."
         }
       },
       {
-        "id": "aura_my29pbfm_33",
+        "id": "aura_mxgt1yo1_72177",
         "kind": "aura",
         "x": 416,
-        "y": 928,
+        "y": 576,
         "data": {
           "subMode": "damage_mod",
           "target": "self_commander",
@@ -144,108 +104,41 @@
         }
       },
       {
-        "id": "target_select_my29qle9_37",
-        "kind": "target_select",
-        "x": 64,
-        "y": 1360,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "commander"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "target_select_my29rh72_39",
-        "kind": "target_select",
-        "x": -720,
-        "y": 1120,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "filter_my29rrzb_40",
-        "kind": "filter",
-        "x": -304,
-        "y": 1168,
-        "data": {
-          "filterOp": "keyword",
-          "propKind": "ability_category",
-          "abilityOp": "neq"
-        }
-      },
-      {
-        "id": "target_read_my29s3d5_42",
-        "kind": "target_read",
+        "id": "board_data_mxgt1yo1_72179",
+        "kind": "board_data",
         "x": 32,
-        "y": 1152,
+        "y": 768,
         "data": {
-          "readVariant": "value"
+          "field": "board.ally.units"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_my29pbfm_28",
+        "from": "event_mxgt1yo0_72172",
         "fp": "execOut",
-        "to": "action_my29pbfm_29",
+        "to": "action_mxgt1yo1_72173",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_my29pbfm_32",
+        "from": "event_mxgt1yo0_72172",
+        "fp": "targetOut",
+        "to": "action_mxgt1yo1_72173",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgt1yo1_72176",
         "fp": "execOut",
-        "to": "aura_my29pbfm_33",
+        "to": "aura_mxgt1yo1_72177",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "target_select_my29qle9_37",
-        "fp": "targetOut",
-        "to": "aura_my29pbfm_33",
-        "tp": "targetIn"
-      },
-      {
-        "from": "target_select_my29rh72_39",
-        "fp": "targetOut",
-        "to": "filter_my29rrzb_40",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_my29rrzb_40",
-        "fp": "targetOut",
-        "to": "target_read_my29s3d5_42",
-        "tp": "targetIn"
-      },
-      {
-        "from": "target_read_my29s3d5_42",
+        "from": "board_data_mxgt1yo1_72179",
         "fp": "varOut",
-        "to": "aura_my29pbfm_33",
+        "to": "aura_mxgt1yo1_72177",
         "tp": "valIn"
-      },
-      {
-        "from": "event_my29pbfm_28",
-        "fp": "sourceOut",
-        "to": "action_my29pbfm_29",
-        "tp": "targetIn"
       }
     ]
   },

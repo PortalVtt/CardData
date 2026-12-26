@@ -23,43 +23,18 @@
       "textDisplayOnly": true,
       "run": [
         {
-          "if": "target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"exclude_co_deployed\":true}') >= 1",
+          "if": "board.ally.other_units >= 1",
           "then": [
             {
               "action": "damage",
-              "target": {
-                "select": "any_ally",
-                "pick_policy": "player",
-                "target_spec": {
-                  "scope": {
-                    "side": "ally",
-                    "kinds": [
-                      "unit",
-                      "building"
-                    ],
-                    "zones": [
-                      "board"
-                    ]
-                  },
-                  "lane": {
-                    "kind": "any"
-                  },
-                  "filter": {},
-                  "pick": {
-                    "policy": "player",
-                    "count": 1
-                  },
-                  "order": {}
-                },
-                "exclude_co_deployed": true
-              },
+              "target": "any_ally",
               "value": 1
             }
           ],
           "else": [
             {
               "action": "damage",
-              "target": "commander",
+              "target": "self_commander",
               "value": 1
             }
           ]
@@ -70,49 +45,63 @@
     {
       "id": "shikigami_unique_2",
       "type": "Unique",
-      "textDisplayOnly": true,
-      "aura": {
-        "target": "self",
-        "atk": 0,
-        "hp": 0,
-        "subMode": "restriction_immunity",
-        "restrictions": {
-          "cannotBeNegated": true
-        }
-      },
       "text": "The (Arrival) effect of this card can't be negated."
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1q205td:1069",
+    "abilitiesHash": "kbkgak:370",
     "nodes": [
       {
-        "id": "event_my02jn37_880",
+        "id": "event_mxgt1zxc_72370",
         "kind": "event",
         "x": 32,
         "y": 32,
         "data": {
           "category": "Arrival",
-          "text": "Deal 1 damage to another allied card. If you have no other allied cards, deal damage to your commander instead.",
-          "abilityId": "shikigami_arrival_1",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
+          "text": "(Arrival) Deal 1 damage to another allied card. If you have no other allied cards, deal damage to your commander instead.",
+          "abilityId": "shikigami_arrival_1"
         }
       },
       {
-        "id": "action_my02jn38_887",
+        "id": "control_if_mxgt1zxd_72371",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "board.ally.other_units >= 1"
+        }
+      },
+      {
+        "id": "cond_compare_mxgt1zxd_72373",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgt1zxd_72375",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "board.ally.other_units"
+        }
+      },
+      {
+        "id": "action_mxgt1zxd_72377",
         "kind": "action",
-        "x": 2096,
-        "y": 496,
+        "x": 1184,
+        "y": 128,
         "data": {
           "actionType": "damage",
           "target": "any_ally",
           "value": 1,
           "stealMode": "hand_random",
-          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -120,202 +109,55 @@
         }
       },
       {
-        "id": "action_my02jn38_889",
+        "id": "action_mxgt1zxd_72379",
         "kind": "action",
-        "x": 2096,
-        "y": 192,
+        "x": 1184,
+        "y": 464,
         "data": {
           "actionType": "damage",
-          "target": "commander",
+          "target": "self_commander",
           "value": 1,
           "stealMode": "hand_random",
-          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "commander"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "event_my02jn38_891",
-        "kind": "event",
-        "x": 32,
-        "y": 976,
-        "data": {
-          "category": "Unique",
-          "text": "The (Arrival) effect of this card can't be negated.",
-          "abilityId": "shikigami_unique_2",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "aura_my02klbd_892",
-        "kind": "aura",
-        "x": 416,
-        "y": 1024,
-        "data": {
-          "subMode": "restriction_immunity",
-          "restrictionRule": "cannotBeNegated",
-          "restrictions": {
-            "cannotBeNegated": true
-          }
-        }
-      },
-      {
-        "id": "target_select_my02mil7_894",
-        "kind": "target_select",
-        "x": 416,
-        "y": 256,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit",
-                "building"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "filter_my02mxsl_896",
-        "kind": "filter",
-        "x": 32,
-        "y": 384,
-        "data": {
-          "filterOp": "exclude",
-          "excludeTarget": "co_deployed"
-        }
-      },
-      {
-        "id": "target_read_my02o20r_898",
-        "kind": "target_read",
-        "x": 864,
-        "y": 384,
-        "data": {
-          "readVariant": "value"
-        }
-      },
-      {
-        "id": "cond_compare_my02o91g_900",
-        "kind": "cond_compare",
-        "x": 1248,
-        "y": 368,
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "control_if_my02orav_905",
-        "kind": "control_if",
-        "x": 1648,
-        "y": 224
-      },
-      {
-        "id": "target_select_my02pmfw_910",
-        "kind": "target_select",
-        "x": 1648,
-        "y": 464,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit",
-                "building"
-              ]
-            },
-            "pick": {
-              "policy": "player",
-              "count": 1
-            }
-          }
+          "recoverMode": "recover_used"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_my02jn38_891",
+        "from": "event_mxgt1zxc_72370",
         "fp": "execOut",
-        "to": "aura_my02klbd_892",
+        "to": "control_if_mxgt1zxd_72371",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "target_read_my02o20r_898",
-        "fp": "varOut",
-        "to": "cond_compare_my02o91g_900",
-        "tp": "leftIn"
-      },
-      {
-        "from": "event_my02jn37_880",
-        "fp": "execOut",
-        "to": "control_if_my02orav_905",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_my02o91g_900",
+        "from": "cond_compare_mxgt1zxd_72373",
         "fp": "boolOut",
-        "to": "control_if_my02orav_905",
+        "to": "control_if_mxgt1zxd_72371",
         "tp": "condIn"
       },
       {
-        "from": "target_select_my02mil7_894",
-        "fp": "targetOut",
-        "to": "target_read_my02o20r_898",
-        "tp": "targetIn"
+        "from": "board_data_mxgt1zxd_72375",
+        "fp": "varOut",
+        "to": "cond_compare_mxgt1zxd_72373",
+        "tp": "leftIn"
       },
       {
-        "from": "target_select_my02pmfw_910",
-        "fp": "targetOut",
-        "to": "action_my02jn38_887",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_my02mxsl_896",
-        "fp": "filterOut",
-        "to": "target_select_my02pmfw_910",
-        "tp": "filterIn"
-      },
-      {
-        "from": "control_if_my02orav_905",
+        "from": "control_if_mxgt1zxd_72371",
         "fp": "thenOut",
-        "to": "action_my02jn38_887",
+        "to": "action_mxgt1zxd_72377",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "control_if_my02orav_905",
+        "from": "control_if_mxgt1zxd_72371",
         "fp": "elseOut",
-        "to": "action_my02jn38_889",
+        "to": "action_mxgt1zxd_72379",
         "tp": "execIn",
         "exec": 1
-      },
-      {
-        "from": "filter_my02mxsl_896",
-        "fp": "filterOut",
-        "to": "target_select_my02mil7_894",
-        "tp": "filterIn"
       }
     ]
   },

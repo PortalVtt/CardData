@@ -17,29 +17,15 @@
       "id": "obelisk_protector_arrival_1",
       "type": "Arrival",
       "textDisplayOnly": true,
-      "ui_steps": [
-        {
-          "id": "sec_my27dz7h_0_66m",
-          "mode": "search",
-          "amountExpr": 1,
-          "exactCount": true,
-          "fromZone": "HAND",
-          "searchPool": {
-            "type": "building",
-            "group": "Exotic Obelisk"
-          }
-        }
-      ],
       "run": [
         {
           "action": "search",
-          "step_id": "sec_my27dz7h_0_66m",
-          "from_zone": "HAND",
+          "from_zone": "SCRAPYARD",
           "to_zone": "NONE",
           "value": 1,
           "search_pool": {
-            "type": "building",
-            "group": "Exotic Obelisk"
+            "group": "Exotic Obelisk",
+            "type": "building"
           }
         },
         {
@@ -54,14 +40,12 @@
       "id": "obelisk_protector_action_2",
       "type": "Action",
       "textDisplayOnly": true,
-      "require": "target_stat('json:{\"select\":\"all_allies\",\"where\":\"target.type == __sq__BUILDING__sq__\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"group\":\"Exotic Obelisk\"}', 'damage_taken', 'min') >= 1",
       "run": [
         {
           "action": "heal",
           "target": {
             "select": "any_ally",
             "where": "target.type == 'BUILDING'",
-            "pick_policy": "player",
             "target_spec": {
               "scope": {
                 "side": "ally",
@@ -81,8 +65,7 @@
                 "count": 1
               },
               "order": {}
-            },
-            "group": "Exotic Obelisk"
+            }
           },
           "value": 2
         }
@@ -92,41 +75,68 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1rz7jeh:1331",
+    "abilitiesHash": "nf28i3:763",
     "nodes": [
       {
-        "id": "event_my27d9kw_782",
+        "id": "event_mxgssrkr_47558",
         "kind": "event",
         "x": 32,
-        "y": 144,
+        "y": 96,
         "data": {
-          "category": "Arrival",
-          "text": "Add a Exotic Obelisk building from your SY to your hand.",
           "abilityId": "obelisk_protector_arrival_1",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
+          "category": "Arrival",
+          "text": "(Arrival) Add a Exotic Obelisk building from your SY to your hand."
         }
       },
       {
-        "id": "action_my27d9kw_785",
+        "id": "action_mxgssrks_47559",
         "kind": "action",
-        "x": 832,
-        "y": 160,
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Exotic Obelisk",
+          "poolType": "building",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgssrks_47561",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
-          "target": "searched_cards",
-          "toZone": "HAND",
-          "costDelta": 0,
-          "value": 1,
+          "fromZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "event_mxgssrks_47564",
+        "kind": "event",
+        "x": 32,
+        "y": 448,
+        "data": {
+          "abilityId": "obelisk_protector_action_2",
+          "category": "Action",
+          "text": "(Action) Heal 2 HP to an allied Exotic Obelisk building."
+        }
+      },
+      {
+        "id": "action_mxgssrks_47565",
+        "kind": "action",
+        "x": 448,
+        "y": 560,
+        "data": {
+          "actionType": "heal",
+          "target": "any_ally",
+          "value": 2,
           "stealMode": "hand_random",
-          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -134,227 +144,58 @@
         }
       },
       {
-        "id": "event_my27d9kw_788",
-        "kind": "event",
-        "x": 1648,
-        "y": 640,
-        "data": {
-          "category": "Action",
-          "text": "Heal 2 HP to an allied Exotic Obelisk building.",
-          "abilityId": "obelisk_protector_action_2",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "action_my27d9kw_789",
-        "kind": "action",
-        "x": 2096,
-        "y": 960,
-        "data": {
-          "actionType": "heal",
-          "target": "any_ally",
-          "value": 2,
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "count": 2,
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "building"
-              ]
-            },
-            "pick": {
-              "policy": "player",
-              "count": 1
-            }
-          }
-        }
-      },
-      {
-        "id": "ui_modal_my27drtf_791",
-        "kind": "ui_modal",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "responder": "self",
-              "title": "",
-              "prompt": "",
-              "optional": false,
-              "costType": "X",
-              "amountExpr": 1,
-              "cardType": "",
-              "group": "",
-              "fromOwner": "self",
-              "fromZone": "HAND",
-              "fromZones": [
-                "HAND"
-              ],
-              "filterType": "building",
-              "filterGroup": "Exotic Obelisk",
-              "filterName": "",
-              "maxCost": "",
-              "exactCost": "",
-              "optionLabels": [
-                "Mode A",
-                "Mode B"
-              ],
-              "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "search",
-              "id": "sec_my27dz7h_0_66m",
-              "mode": "search"
-            }
-          ]
-        }
-      },
-      {
-        "id": "cond_compare_my27ferg_795",
-        "kind": "cond_compare",
-        "x": 1248,
-        "y": 752,
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "target_read_my27fn8e_797",
-        "kind": "target_read",
-        "x": 864,
-        "y": 752,
-        "data": {
-          "readVariant": "value",
-          "prop": "damage_taken",
-          "agg": "min"
-        }
-      },
-      {
-        "id": "target_select_my27g3c8_321",
+        "id": "target_select_mxgssrks_47567",
         "kind": "target_select",
-        "x": 416,
-        "y": 640,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "building"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "target_select_my27gjej_932",
-        "kind": "target_select",
-        "x": 1648,
-        "y": 1120,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "building"
-              ]
-            },
-            "pick": {
-              "policy": "player",
-              "count": 1
-            }
-          }
-        }
-      },
-      {
-        "id": "filter_my27gs44_802",
-        "kind": "filter",
         "x": 32,
-        "y": 768,
+        "y": 704,
         "data": {
-          "filterOp": "group",
-          "group": "Exotic Obelisk"
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
         }
       }
     ],
     "edges": [
       {
-        "from": "event_my27d9kw_788",
+        "from": "event_mxgssrkr_47558",
         "fp": "execOut",
-        "to": "action_my27d9kw_789",
+        "to": "action_mxgssrks_47559",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_my27d9kw_782",
+        "from": "action_mxgssrks_47559",
         "fp": "execOut",
-        "to": "ui_modal_my27drtf_791",
+        "to": "action_mxgssrks_47561",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ui_modal_my27drtf_791",
-        "fp": "execOut",
-        "to": "action_my27d9kw_785",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my27drtf_791",
+        "from": "action_mxgssrks_47559",
         "fp": "targetOut",
-        "to": "action_my27d9kw_785",
+        "to": "action_mxgssrks_47561",
         "tp": "targetIn"
       },
       {
-        "from": "cond_compare_my27ferg_795",
-        "fp": "boolOut",
-        "to": "event_my27d9kw_788",
-        "tp": "condIn"
+        "from": "event_mxgssrks_47564",
+        "fp": "execOut",
+        "to": "action_mxgssrks_47565",
+        "tp": "execIn",
+        "exec": 1
       },
       {
-        "from": "target_read_my27fn8e_797",
-        "fp": "varOut",
-        "to": "cond_compare_my27ferg_795",
-        "tp": "leftIn"
-      },
-      {
-        "from": "target_select_my27gjej_932",
+        "from": "target_select_mxgssrks_47567",
         "fp": "targetOut",
-        "to": "action_my27d9kw_789",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_my27gs44_802",
-        "fp": "filterOut",
-        "to": "target_select_my27gjej_932",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my27gs44_802",
-        "fp": "filterOut",
-        "to": "target_select_my27g3c8_321",
-        "tp": "filterIn"
-      },
-      {
-        "from": "target_select_my27g3c8_321",
-        "fp": "targetOut",
-        "to": "target_read_my27fn8e_797",
+        "to": "action_mxgssrks_47565",
         "tp": "targetIn"
       }
     ]

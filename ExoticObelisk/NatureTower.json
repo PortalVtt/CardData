@@ -18,58 +18,16 @@
       "textDisplayOnly": true,
       "run": [
         {
-          "if": "target_count('json:{\"select\":\"all_enemies\",\"lane_filter\":[{\"kind\":\"same_lane\"}],\"target_spec\":{\"scope\":{\"side\":\"enemy\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"relative_slots\",\"slots\":{\"center\":true}},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1",
-          "then": [
-            {
-              "action": "damage",
-              "target": {
-                "select": "all_enemies",
-                "lane_filter": [
-                  {
-                    "kind": "same_lane"
-                  }
-                ],
-                "target_spec": {
-                  "scope": {
-                    "side": "enemy",
-                    "kinds": [
-                      "unit",
-                      "building"
-                    ],
-                    "zones": [
-                      "board"
-                    ]
-                  },
-                  "lane": {
-                    "kind": "relative_slots",
-                    "slots": {
-                      "center": true
-                    }
-                  },
-                  "filter": {},
-                  "pick": {
-                    "policy": "all"
-                  },
-                  "order": {}
-                }
-              },
-              "value": 2
-            }
-          ],
-          "else": [
-            {
-              "action": "damage",
-              "target": "enemy_commander",
-              "value": 2
-            }
-          ]
+          "action": "damage",
+          "target": "enemy_in_lane",
+          "value": 2
         }
       ],
       "text": "Deal 2 damage to an enemy card in this lane. If there is no enemy card, deal damage to the enemy commander instead."
     },
     {
-      "id": "nature_tower_passive_2",
-      "type": "Passive",
+      "id": "nature_tower_reaction_2",
+      "type": "Reaction",
       "trigger": "EndOfTurn",
       "textDisplayOnly": true,
       "run": [
@@ -79,206 +37,141 @@
           "value": 1
         }
       ],
+      "text": "At the end of the turn, heal 1 HP to this card."
+    },
+    {
+      "id": "nature_tower_reaction_3",
+      "type": "Reaction",
+      "trigger": "Strike(Before)",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "modify_card_context",
+          "target": "self",
+          "effect_filter": "all",
+          "context_op": "add",
+          "value": 2
+        }
+      ],
+      "text": "Ignite:The (Passive) effect of this card heal 2 instead."
+    },
+    {
+      "id": "nature_tower_passive_4",
+      "type": "Passive",
       "text": "At the end of the turn, heal 2 HP to this card."
     },
     {
-      "id": "nature_tower_unique_3",
+      "id": "nature_tower_unique_5",
       "type": "Unique",
-      "trigger": "Ignite",
-      "textDisplayOnly": true,
-      "aura": {
-        "target": "self",
-        "atk": 0,
-        "hp": 0,
-        "subMode": "context_modifier",
-        "contextEffectFilter": "heal",
-        "contextAbilityCategory": "Passive",
-        "contextModOp": "set",
-        "contextModValue": 2
-      },
       "text": "Ignite: The (Passive) effect of this card is to heal all allied cards instead."
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1x9ds6i:13",
+    "abilitiesHash": "1t7o9q8:772",
     "nodes": [
       {
-        "id": "ev_a1",
+        "id": "event_mxgssuf6_47828",
         "kind": "event",
         "x": 32,
-        "y": 60,
+        "y": 64,
         "data": {
           "abilityId": "nature_tower_action_1",
           "category": "Action",
-          "text": "Deal 2 damage to an enemy card in this lane. If there is no enemy card to deal damage, deals to enemy commander instead."
+          "text": "(Action) Deal 2 damage to an enemy card in this lane. If there is no enemy card to deal damage, deals to enemy commander instead."
         }
       },
       {
-        "id": "t_e",
-        "kind": "target_select",
-        "x": 32,
-        "y": 240,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "enemy",
-              "kinds": [
-                "unit",
-                "building"
-              ]
-            },
-            "lane": {
-              "kind": "relative_slots",
-              "slots": {
-                "center": true
-              }
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "tr_e",
-        "kind": "target_read",
-        "x": 320,
-        "y": 240,
-        "data": {
-          "readVariant": "bool",
-          "boolMode": "exists"
-        }
-      },
-      {
-        "id": "if_e",
-        "kind": "control_if",
-        "x": 600,
-        "y": 60
-      },
-      {
-        "id": "act_d_e",
+        "id": "action_mxgssuf6_47829",
         "kind": "action",
-        "x": 900,
-        "y": 20,
+        "x": 416,
+        "y": 32,
         "data": {
           "actionType": "damage",
-          "value": 2
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
         }
       },
       {
-        "id": "act_d_c",
-        "kind": "action",
-        "x": 900,
-        "y": 200,
-        "data": {
-          "actionType": "damage",
-          "target": "enemy_commander",
-          "value": 2
-        }
-      },
-      {
-        "id": "ev_p2",
+        "id": "event_mxgssuf6_47831",
         "kind": "event",
         "x": 32,
-        "y": 420,
+        "y": 432,
         "data": {
-          "abilityId": "nature_tower_passive_2",
-          "category": "Passive",
+          "abilityId": "nature_tower_reaction_2",
+          "category": "Reaction",
           "trigger": "EndOfTurn",
-          "text": "At the end of the turn, heal 1 HP to this card."
+          "text": "(Passive) At the end of the turn, heal 1 HP to this card."
         }
       },
       {
-        "id": "act_h",
+        "id": "action_mxgssuf6_47832",
         "kind": "action",
-        "x": 420,
-        "y": 420,
+        "x": 416,
+        "y": 400,
         "data": {
           "actionType": "heal",
           "target": "self",
-          "value": 1
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
         }
       },
       {
-        "id": "ev_u3",
+        "id": "event_mxgssuf6_47834",
         "kind": "event",
         "x": 32,
-        "y": 620,
+        "y": 784,
         "data": {
-          "abilityId": "nature_tower_unique_3",
-          "category": "Unique",
-          "trigger": "Ignite",
-          "triggerIgniteMode": "while_ignited",
-          "text": "Ignite:The (Passive) effect of this card heal 2 instead."
+          "abilityId": "nature_tower_reaction_3",
+          "category": "Reaction",
+          "trigger": "Strike(Before)",
+          "text": "(Unique) Ignite:The (Passive) effect of this card heal 2 instead."
         }
       },
       {
-        "id": "a_ctx",
-        "kind": "aura",
-        "x": 420,
-        "y": 620,
+        "id": "action_mxgssuf6_47835",
+        "kind": "action",
+        "x": 416,
+        "y": 768,
         "data": {
-          "subMode": "context_modifier",
+          "actionType": "modify_card_context",
           "target": "self",
-          "contextEffectFilter": "heal",
-          "contextAbilityCategory": "Passive",
-          "contextModOp": "set",
-          "contextModValue": 2
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
         }
       }
     ],
     "edges": [
       {
-        "from": "t_e",
-        "fp": "targetOut",
-        "to": "tr_e",
-        "tp": "targetIn"
-      },
-      {
-        "from": "t_e",
-        "fp": "targetOut",
-        "to": "act_d_e",
-        "tp": "targetIn"
-      },
-      {
-        "from": "tr_e",
-        "fp": "boolOut",
-        "to": "if_e",
-        "tp": "condIn"
-      },
-      {
-        "from": "ev_a1",
+        "from": "event_mxgssuf6_47828",
         "fp": "execOut",
-        "to": "if_e",
+        "to": "action_mxgssuf6_47829",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "if_e",
-        "fp": "thenOut",
-        "to": "act_d_e",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "if_e",
-        "fp": "elseOut",
-        "to": "act_d_c",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ev_p2",
+        "from": "event_mxgssuf6_47831",
         "fp": "execOut",
-        "to": "act_h",
+        "to": "action_mxgssuf6_47832",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ev_u3",
+        "from": "event_mxgssuf6_47834",
         "fp": "execOut",
-        "to": "a_ctx",
+        "to": "action_mxgssuf6_47835",
         "tp": "execIn",
         "exec": 1
       }

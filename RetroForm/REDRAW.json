@@ -14,25 +14,35 @@
       "type": "Play",
       "textDisplayOnly": true,
       "pay": {
-        "cost": 1,
+        "cost": "X",
+        "min_cost": 1,
         "forced": true
       },
       "run": [
         {
+          "action": "snapshot_data",
+          "snapshot_key": "snap_1",
+          "snapshot_mode": "value",
+          "metric": "value",
+          "value": "X"
+        },
+        {
           "action": "draw",
           "player": "self",
-          "value": "board.total_paid"
+          "value": "snapshot.snap_1"
         },
         {
           "action": "search",
+          "step_id": "sec_my3i3r0d_0_dec",
           "from_zone": "HAND",
           "to_zone": "NONE",
-          "value": "floor(board.total_paid / 2)"
+          "value": "floor_div(snapshot.snap_1, 2)"
         },
         {
-          "action": "damage",
+          "action": "move_zone",
           "target": "searched_cards",
-          "value": 1
+          "to_zone": "DECK",
+          "deck_position": "shuffle"
         }
       ],
       "text": "Cost(X): Draw X cards, then shuffle Y cards from your hand to the Deck. Y is equal to half of X. (rounded down)"
@@ -40,158 +50,183 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "904g2t:433",
+    "abilitiesHash": "1nx7vlz:620",
     "nodes": [
       {
-        "id": "event_mxgteio3_3327",
+        "id": "event_my3i1ik0_3039",
         "kind": "event",
         "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "re_draw_play_1",
-          "category": "Play",
-          "text": "Cost(X): Draw X cards, then shuffle Y cards from your hand to the Deck. Y is equal to half of X. (rounded down)"
-        }
-      },
-      {
-        "id": "pay_mxgteio3_3328",
-        "kind": "pay",
-        "x": 416,
         "y": 32,
         "data": {
-          "costType": "cost",
-          "amount": 1
+          "category": "Play",
+          "text": "Cost(X): Draw X cards, then shuffle Y cards from your hand to the Deck. Y is equal to half of X. (rounded down)",
+          "abilityId": "re_draw_play_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_mxgteio3_3330",
-        "kind": "action",
-        "x": 800,
-        "y": 208,
-        "data": {
-          "actionType": "draw",
-          "value": "board.total_paid",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "board_data_mxgteio3_3332",
-        "kind": "board_data",
-        "x": 416,
-        "y": 368,
-        "data": {
-          "field": "board.total_paid"
-        }
-      },
-      {
-        "id": "action_mxgteio3_3334",
+        "id": "action_my3i2rfl_3057",
         "kind": "action",
         "x": 1184,
-        "y": 352,
+        "y": 112,
         "data": {
-          "actionType": "search",
-          "value": "floor(board.total_paid / 2)",
-          "fromZone": "HAND",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "actionType": "draw"
         }
       },
       {
-        "id": "math_expr_mxgteio3_3336",
-        "kind": "math_expr",
+        "id": "snapshot_data_my3i34ch_3060",
+        "kind": "snapshot_data",
         "x": 800,
-        "y": 592,
+        "y": 96,
+        "data": {
+          "snapshotMode": "value",
+          "metric": "value"
+        }
+      },
+      {
+        "id": "ui_modal_my3i3nff_3065",
+        "kind": "ui_modal",
+        "x": 1568,
+        "y": 48,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": 1,
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "HAND",
+              "fromZones": [
+                "HAND"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "search",
+              "id": "sec_my3i3r0d_0_dec",
+              "mode": "search"
+            }
+          ]
+        }
+      },
+      {
+        "id": "math_expr_my3i4g48_3067",
+        "kind": "math_expr",
+        "x": 1184,
+        "y": 304,
         "data": {
           "mathOp": "floor_div",
-          "valA": "0",
           "valB": "2"
         }
       },
       {
-        "id": "board_data_mxgteio3_3338",
-        "kind": "board_data",
-        "x": 416,
-        "y": 608,
+        "id": "action_my3i546s_3071",
+        "kind": "action",
+        "x": 1984,
+        "y": 192,
         "data": {
-          "field": "board.total_paid"
+          "actionType": "move_zone",
+          "toZone": "DECK"
         }
       },
       {
-        "id": "action_mxgteio3_3340",
-        "kind": "action",
-        "x": 1568,
-        "y": 400,
+        "id": "pay_my3ibq5a_204",
+        "kind": "pay",
+        "x": 400,
+        "y": 48,
         "data": {
-          "actionType": "move_to_deck",
-          "target": "searched_cards",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "costType": "cost",
+          "amount": "X",
+          "minAmount": 1
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgteio3_3327",
+        "from": "snapshot_data_my3i34ch_3060",
         "fp": "execOut",
-        "to": "pay_mxgteio3_3328",
+        "to": "action_my3i2rfl_3057",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "pay_mxgteio3_3328",
-        "fp": "execOut",
-        "to": "action_mxgteio3_3330",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_mxgteio3_3332",
-        "fp": "varOut",
-        "to": "action_mxgteio3_3330",
+        "from": "snapshot_data_my3i34ch_3060",
+        "fp": "valOut",
+        "to": "action_my3i2rfl_3057",
         "tp": "valIn"
       },
       {
-        "from": "action_mxgteio3_3330",
+        "from": "action_my3i2rfl_3057",
         "fp": "execOut",
-        "to": "action_mxgteio3_3334",
+        "to": "ui_modal_my3i3nff_3065",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "math_expr_mxgteio3_3336",
-        "fp": "varOut",
-        "to": "action_mxgteio3_3334",
-        "tp": "valIn"
-      },
-      {
-        "from": "board_data_mxgteio3_3338",
-        "fp": "varOut",
-        "to": "math_expr_mxgteio3_3336",
+        "from": "snapshot_data_my3i34ch_3060",
+        "fp": "valOut",
+        "to": "math_expr_my3i4g48_3067",
         "tp": "valIn1"
       },
       {
-        "from": "action_mxgteio3_3334",
+        "from": "math_expr_my3i4g48_3067",
+        "fp": "varOut",
+        "to": "ui_modal_my3i3nff_3065",
+        "tp": "countIn"
+      },
+      {
+        "from": "ui_modal_my3i3nff_3065",
         "fp": "execOut",
-        "to": "action_mxgteio3_3340",
+        "to": "action_my3i546s_3071",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgteio3_3334",
+        "from": "ui_modal_my3i3nff_3065",
         "fp": "targetOut",
-        "to": "action_mxgteio3_3340",
+        "to": "action_my3i546s_3071",
         "tp": "targetIn"
+      },
+      {
+        "from": "event_my3i1ik0_3039",
+        "fp": "execOut",
+        "to": "pay_my3ibq5a_204",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_my3ibq5a_204",
+        "fp": "execOut",
+        "to": "snapshot_data_my3i34ch_3060",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_my3ibq5a_204",
+        "fp": "varOut",
+        "to": "snapshot_data_my3i34ch_3060",
+        "tp": "valIn"
       }
     ]
   },

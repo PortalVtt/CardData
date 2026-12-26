@@ -16,6 +16,7 @@
     {
       "id": "attentive_puppeteer_arrival_1",
       "type": "Arrival",
+      "textDisplayOnly": true,
       "run": [
         {
           "action": "create_token",
@@ -39,28 +40,35 @@
           "deck_position": "shuffle"
         }
       ],
-      "text": "Create 2 random Pocket Pup \"Doll\". Shuffle them into your Deck.",
-      "textDisplayOnly": true
+      "text": "Create 2 random Pocket Pup \"Doll\". Shuffle them into your Deck."
     },
     {
       "id": "lazy_p_action_2",
       "type": "Action",
+      "textDisplayOnly": true,
       "pay": {
-        "discard": 1
+        "discard": 1,
+        "forced": true
       },
-      "require": "zone_extract('self', 'DECK', 'count', 'group=Pocket Pup;type=unit;name_contains=Doll') >= 1",
+      "require": "zone_extract('self', 'DECK', 'count', 'group=Pocket Pup;type=unit;name=Doll') >= 1",
       "ui_steps": [
         {
-          "id": "sec_my4cwiup_0_p0j",
-          "mode": "pay",
-          "costType": "discard",
-          "amountExpr": 1
+          "id": "sec_my3df28i_0_60t",
+          "mode": "search",
+          "title": "Pick Card",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "DECK",
+          "searchPool": {
+            "group": "Pocket Pup",
+            "name": "Doll"
+          }
         }
       ],
       "run": [
         {
           "action": "search",
-          "step_id": "sec_my4cwv22_0_sl6",
+          "step_id": "sec_my3df28i_0_60t",
           "from_zone": "DECK",
           "to_zone": "NONE",
           "value": 1,
@@ -76,22 +84,22 @@
           "to_side": "self"
         }
       ],
-      "text": "Card(1): Add a Pocket Pup \"Doll\" from your Deck to your hand.",
-      "textDisplayOnly": true
+      "text": "Card(1): Add a Pocket Pup \"Doll\" from your Deck to your hand."
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1s60cm:1040",
+    "abilitiesHash": "q1g0u0:1280",
     "nodes": [
       {
-        "id": "event_my4cw4py_42",
+        "id": "event_my3de7i5_537",
         "kind": "event",
-        "x": 32,
-        "y": 32,
+        "x": 1232,
+        "y": 496,
         "data": {
-          "abilityId": "attentive_puppeteer_arrival_1",
-          "category": "Arrival",
+          "category": "Action",
+          "text": "Card(1): Add a Pocket Pup \"Doll\" from your Deck to your hand.",
+          "abilityId": "lazy_p_action_2",
           "triggerIgniteMode": "while_ignited",
           "triggerIgniteScope": "any",
           "triggerMinCount": 3,
@@ -99,19 +107,155 @@
           "triggerDestroyLaneScope": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Create 2 random Pocket Pup \"Doll\". Shuffle them into your Deck."
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_my4cw4py_43",
+        "id": "action_my3de7i6_542",
         "kind": "action",
-        "x": 800,
-        "y": 144,
+        "x": 2416,
+        "y": 576,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "searched_cards",
+          "toZone": "HAND",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "modal_upg_my3df28i_1ob",
+        "kind": "ui_modal",
+        "x": 2000,
+        "y": 448,
+        "data": {
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": 1,
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "Pocket Pup",
+              "filterName": "Doll",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "search",
+              "id": "sec_my3df28i_0_60t",
+              "mode": "search",
+              "countMode": "exact",
+              "exactCount": true,
+              "filterToken": "",
+              "poolCardNames": "",
+              "poolDistinctBy": "",
+              "poolExcludeSelf": false,
+              "costFilterMode": "none"
+            }
+          ]
+        }
+      },
+      {
+        "id": "zone_read_my3dgxqg_552",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 576,
+        "data": {
+          "zone": "DECK",
+          "zones": [
+            "DECK"
+          ],
+          "filterType": "unit",
+          "filterName": "Doll",
+          "filterGroup": "Pocket Pup"
+        }
+      },
+      {
+        "id": "guard_config_my3dhx8t_553",
+        "kind": "guard_config",
+        "x": 816,
+        "y": 624,
+        "data": {
+          "rules": [
+            {
+              "text": "Not have unit in Deck."
+            }
+          ]
+        }
+      },
+      {
+        "id": "cond_compare_my3dig06_555",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 608,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "pay_my3dk6cm_598",
+        "kind": "pay",
+        "x": 1616,
+        "y": 576,
+        "data": {
+          "costType": "discard",
+          "amount": "1"
+        }
+      },
+      {
+        "id": "event_my3ec5fh_1040",
+        "kind": "event",
+        "x": 32,
+        "y": 208,
+        "data": {
+          "category": "Arrival",
+          "text": "Create 2 random Pocket Pup \"Doll\". Shuffle them into your Deck.",
+          "abilityId": "attentive_puppeteer_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my3ec5fh_1041",
+        "kind": "action",
+        "x": 336,
+        "y": 208,
         "data": {
           "actionType": "create_token",
-          "value": 2,
           "createMode": "pool",
+          "cardId": "Doll",
+          "value": 2,
           "stealMode": "hand_random",
           "destinationLane": "same_lane",
           "batchArrival": "per_card",
@@ -122,267 +266,115 @@
         }
       },
       {
-        "id": "filter_my4cw4pz_45",
+        "id": "action_my3ec5fh_1042",
+        "kind": "action",
+        "x": 640,
+        "y": 208,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "DECK"
+        }
+      },
+      {
+        "id": "filter_my3ec5fh_1043",
         "kind": "filter",
-        "x": 32,
-        "y": 384,
+        "x": 336,
+        "y": -160,
         "data": {
           "filterOp": "group",
           "group": "Pocket Pup"
         }
       },
       {
-        "id": "filter_my4cw4pz_46",
+        "id": "filter_my3ec5fh_1044",
         "kind": "filter",
-        "x": 416,
-        "y": 352,
+        "x": 336,
+        "y": 0,
         "data": {
           "filterOp": "name",
           "nameText": "Doll"
-        }
-      },
-      {
-        "id": "action_my4cw4pz_49",
-        "kind": "action",
-        "x": 1184,
-        "y": 192,
-        "data": {
-          "actionType": "move_zone",
-          "target": "created_cards",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "DECK",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_my4cw4pz_52",
-        "kind": "event",
-        "x": 816,
-        "y": 640,
-        "data": {
-          "abilityId": "lazy_p_action_2",
-          "category": "Action",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Card(1): Add a Pocket Pup \"Doll\" from your Deck to your hand.",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "filter_my4cw4pz_54",
-        "kind": "filter",
-        "x": 416,
-        "y": 1008,
-        "data": {
-          "filterOp": "group",
-          "group": "Pocket Pup"
-        }
-      },
-      {
-        "id": "filter_my4cw4pz_55",
-        "kind": "filter",
-        "x": 816,
-        "y": 1120,
-        "data": {
-          "filterOp": "name",
-          "nameText": "Doll"
-        }
-      },
-      {
-        "id": "cond_compare_my4cw4q0_61",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 752,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "zone_read_my4cw4q0_63",
-        "kind": "zone_read",
-        "x": 32,
-        "y": 720,
-        "data": {
-          "zone": "DECK",
-          "filterGroup": "Pocket Pup",
-          "filterType": "unit",
-          "filterNameMode": "name_contains",
-          "filterName": "Doll"
-        }
-      },
-      {
-        "id": "action_my4cw4q0_67",
-        "kind": "action",
-        "x": 2400,
-        "y": 896,
-        "data": {
-          "actionType": "move_zone",
-          "target": "searched_cards",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "HAND",
-          "toSide": "self",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "ui_modal_my4cwfoo_70",
-        "kind": "ui_modal",
-        "x": 1584,
-        "y": 784,
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "id": "sec_my4cwiup_0_p0j",
-              "mode": "pay",
-              "title": "",
-              "costType": "discard",
-              "amountExpr": "1"
-            }
-          ]
-        }
-      },
-      {
-        "id": "modal_upg_my4cwv22_5c2",
-        "kind": "ui_modal",
-        "x": 2000,
-        "y": 752,
-        "data": {
-          "modalAction": "open",
-          "title": "Pick Card",
-          "sections": [
-            {
-              "id": "sec_my4cwv22_0_sl6",
-              "mode": "search",
-              "title": "",
-              "fromOwner": "self",
-              "fromZone": "DECK",
-              "fromZones": [
-                "DECK"
-              ],
-              "amountExpr": 1,
-              "countMode": "exact",
-              "exactCount": true,
-              "filterType": "",
-              "filterGroup": "Pocket Pup",
-              "filterToken": "",
-              "filterName": "Doll",
-              "poolCardNames": "",
-              "poolDistinctBy": "",
-              "poolExcludeSelf": false,
-              "costFilterMode": "none",
-              "maxCost": "",
-              "exactCost": ""
-            }
-          ]
         }
       }
     ],
     "edges": [
       {
-        "from": "event_my4cw4py_42",
+        "from": "modal_upg_my3df28i_1ob",
         "fp": "execOut",
-        "to": "action_my4cw4py_43",
+        "to": "action_my3de7i6_542",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "filter_my4cw4pz_45",
-        "fp": "filterOut",
-        "to": "filter_my4cw4pz_46",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my4cw4pz_46",
-        "fp": "filterOut",
-        "to": "action_my4cw4py_43",
-        "tp": "filterIn"
-      },
-      {
-        "from": "action_my4cw4py_43",
-        "fp": "execOut",
-        "to": "action_my4cw4pz_49",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my4cw4py_43",
+        "from": "modal_upg_my3df28i_1ob",
         "fp": "targetOut",
-        "to": "action_my4cw4pz_49",
+        "to": "action_my3de7i6_542",
         "tp": "targetIn"
       },
       {
-        "from": "filter_my4cw4pz_54",
-        "fp": "filterOut",
-        "to": "filter_my4cw4pz_55",
-        "tp": "filterIn"
-      },
-      {
-        "from": "cond_compare_my4cw4q0_61",
+        "from": "guard_config_my3dhx8t_553",
         "fp": "boolOut",
-        "to": "event_my4cw4pz_52",
+        "to": "event_my3de7i5_537",
         "tp": "condIn"
       },
       {
-        "from": "zone_read_my4cw4q0_63",
+        "from": "zone_read_my3dgxqg_552",
         "fp": "varOut",
-        "to": "cond_compare_my4cw4q0_61",
+        "to": "cond_compare_my3dig06_555",
         "tp": "leftIn"
       },
       {
-        "from": "modal_upg_my4cwv22_5c2",
+        "from": "cond_compare_my3dig06_555",
+        "fp": "boolOut",
+        "to": "guard_config_my3dhx8t_553",
+        "tp": "condIn1"
+      },
+      {
+        "from": "event_my3de7i5_537",
         "fp": "execOut",
-        "to": "action_my4cw4q0_67",
+        "to": "pay_my3dk6cm_598",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "modal_upg_my4cwv22_5c2",
+        "from": "pay_my3dk6cm_598",
+        "fp": "execOut",
+        "to": "modal_upg_my3df28i_1ob",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my3ec5fh_1040",
+        "fp": "execOut",
+        "to": "action_my3ec5fh_1041",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my3ec5fh_1041",
+        "fp": "execOut",
+        "to": "action_my3ec5fh_1042",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my3ec5fh_1041",
         "fp": "targetOut",
-        "to": "action_my4cw4q0_67",
+        "to": "action_my3ec5fh_1042",
         "tp": "targetIn"
       },
       {
-        "from": "ui_modal_my4cwfoo_70",
-        "fp": "execOut",
-        "to": "modal_upg_my4cwv22_5c2",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_my4cw4pz_52",
-        "fp": "execOut",
-        "to": "ui_modal_my4cwfoo_70",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_my4cw4pz_55",
+        "from": "filter_my3ec5fh_1043",
         "fp": "filterOut",
-        "to": "modal_upg_my4cwv22_5c2",
+        "to": "filter_my3ec5fh_1044",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my3ec5fh_1044",
+        "fp": "filterOut",
+        "to": "action_my3ec5fh_1041",
         "tp": "filterIn"
       }
     ]
-  }
+  },
+  "effect": "Create 2 random Pocket Pup \"Doll\". Shuffle them into your Deck. Card(1): Add a Pocket Pup \"Doll\" from your Deck to your hand."
 }

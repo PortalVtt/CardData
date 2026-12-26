@@ -16,18 +16,10 @@
       "id": "deadly_obelisk_arrival_1",
       "type": "Arrival",
       "textDisplayOnly": true,
-      "ui_steps": [
-        {
-          "id": "sec_do_arr",
-          "mode": "target",
-          "title": "Select Enemy Unit to Destroy",
-          "targetSelector": "any_enemy"
-        }
-      ],
       "run": [
         {
           "action": "destroy",
-          "target": "target_step:sec_do_arr"
+          "target": "any_enemy"
         }
       ],
       "text": "Cost(1),Gold(1): Destroy an enemy unit."
@@ -36,26 +28,18 @@
       "id": "deadly_obelisk_action_2",
       "type": "Action",
       "textDisplayOnly": true,
-      "ui_steps": [
-        {
-          "id": "sec_do_act",
-          "mode": "target",
-          "title": "Select Enemy Card to Damage",
-          "targetSelector": "any_enemy"
-        }
-      ],
       "run": [
         {
           "action": "damage",
-          "target": "target_step:sec_do_act",
+          "target": "enemy_in_lane_and_adjacent",
           "value": 2
         }
       ],
       "text": "Deal 2 damage to an enemy card in same or adjacent lane of this card."
     },
     {
-      "id": "deadly_obelisk_passive_3",
-      "type": "Passive",
+      "id": "deadly_obelisk_reaction_3",
+      "type": "Reaction",
       "trigger": "CardDestroyed",
       "textDisplayOnly": true,
       "run": [
@@ -66,272 +50,177 @@
         }
       ],
       "text": "Whenever an enemy unit(s) is destroyed, deal 2 damage to an enemy commander for each destroyed unit.",
-      "triggerFilterSide": "enemy",
-      "triggerDestroyScope": "any",
+      "triggerDestroyScope": "self",
       "triggerDestroyCause": "any"
     },
     {
-      "id": "deadly_obelisk_unique_4",
-      "type": "Unique",
-      "trigger": "Ignite",
+      "id": "deadly_obelisk_reaction_4",
+      "type": "Reaction",
+      "trigger": "Strike(Before)",
       "textDisplayOnly": true,
-      "aura": {
-        "target": "self",
-        "atk": 0,
-        "hp": 0,
-        "subMode": "context_modifier",
-        "contextEffectFilter": "damage",
-        "contextAbilityCategory": "Passive",
-        "contextModOp": "set",
-        "contextModValue": 4
-      },
+      "run": [
+        {
+          "action": "modify_card_context",
+          "target": "self",
+          "effect_filter": "all",
+          "context_op": "add",
+          "value": 4
+        }
+      ],
+      "text": "Ignite:The (Passive) effect of this card deals 4 damage instead."
+    },
+    {
+      "id": "deadly_obelisk_passive_5",
+      "type": "Passive",
+      "text": "Whenever an enemy unit(s) is destroyed, deal 2 damage to an enemy commander for each destroyed unit."
+    },
+    {
+      "id": "deadly_obelisk_unique_6",
+      "type": "Unique",
       "text": "Ignite:The (Passive) effect of this card deals 4 damage instead."
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "19ch660:14",
+    "abilitiesHash": "lzjp0p:1041",
     "nodes": [
       {
-        "id": "ev_arr1",
+        "id": "event_mxgssw89_48105",
         "kind": "event",
         "x": 32,
-        "y": 60,
+        "y": 48,
         "data": {
-          "abilityId": "deadly_obelisk_arrival_1",
           "category": "Arrival",
-          "text": "Destroy an enemy unit."
+          "text": "(Arrival) Destroy an enemy unit.",
+          "abilityId": "deadly_obelisk_arrival_1"
         }
       },
       {
-        "id": "t_arr_u",
-        "kind": "target_select",
-        "x": 32,
-        "y": 220,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "enemy",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "ui_arr",
-        "kind": "ui_modal",
-        "x": 380,
-        "y": 60,
-        "data": {
-          "modalAction": "open",
-          "title": "Destroy Enemy Unit",
-          "sections": [
-            {
-              "id": "sec_do_arr",
-              "mode": "target",
-              "promptMode": "target",
-              "title": "Select Enemy Unit to Destroy"
-            }
-          ]
-        }
-      },
-      {
-        "id": "act_dest",
+        "id": "action_mxgssw89_48106",
         "kind": "action",
-        "x": 720,
-        "y": 60,
+        "x": 416,
+        "y": 32,
         "data": {
-          "actionType": "destroy"
+          "actionType": "destroy",
+          "target": "any_enemy",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
         }
       },
       {
-        "id": "ev_act2",
+        "id": "event_mxgssw89_48108",
         "kind": "event",
         "x": 32,
-        "y": 420,
+        "y": 416,
         "data": {
-          "abilityId": "deadly_obelisk_action_2",
           "category": "Action",
-          "text": "Deal 2 damage to an enemy card in same or adjacent lane of this card."
+          "text": "(Action) Deal 2 damage to an enemy card in same or adjacent lane of this card.",
+          "abilityId": "deadly_obelisk_action_2"
         }
       },
       {
-        "id": "t_act_e",
-        "kind": "target_select",
-        "x": 32,
-        "y": 580,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "enemy",
-              "kinds": [
-                "unit",
-                "building"
-              ]
-            },
-            "lane": {
-              "kind": "relative_slots",
-              "slots": {
-                "left": true,
-                "center": true,
-                "right": true
-              }
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "ui_act",
-        "kind": "ui_modal",
-        "x": 380,
-        "y": 420,
-        "data": {
-          "modalAction": "open",
-          "title": "Select Enemy Target",
-          "sections": [
-            {
-              "id": "sec_do_act",
-              "mode": "target",
-              "promptMode": "target",
-              "title": "Select Enemy Card to Damage"
-            }
-          ]
-        }
-      },
-      {
-        "id": "act_dmg2",
+        "id": "action_mxgssw89_48109",
         "kind": "action",
-        "x": 720,
-        "y": 420,
+        "x": 416,
+        "y": 384,
         "data": {
           "actionType": "damage",
-          "value": 2
+          "target": "enemy_in_lane_and_adjacent",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
         }
       },
       {
-        "id": "ev_p3",
+        "id": "event_mxgssw89_48111",
         "kind": "event",
         "x": 32,
-        "y": 780,
+        "y": 768,
         "data": {
-          "abilityId": "deadly_obelisk_passive_3",
-          "category": "Passive",
+          "category": "Reaction",
           "trigger": "CardDestroyed",
-          "triggerFilterSide": "enemy",
-          "text": "Whenever an enemy unit(s) is destroyed, deal 2 damage to an enemy commander for each destroyed unit."
+          "triggerDestroyScope": "self",
+          "text": "(Passive) Whenever an enemy unit(s) is destroyed, deal 2 damage to an enemy commander for each destroyed unit.",
+          "abilityId": "deadly_obelisk_reaction_3"
         }
       },
       {
-        "id": "act_dc",
+        "id": "action_mxgssw89_48112",
         "kind": "action",
-        "x": 420,
-        "y": 780,
+        "x": 416,
+        "y": 752,
         "data": {
           "actionType": "damage",
           "target": "enemy_commander",
-          "value": 2
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
         }
       },
       {
-        "id": "ev_u4",
+        "id": "event_mxgssw89_48114",
         "kind": "event",
         "x": 32,
-        "y": 980,
+        "y": 1136,
         "data": {
-          "abilityId": "deadly_obelisk_unique_4",
-          "category": "Unique",
-          "trigger": "Ignite",
-          "triggerIgniteMode": "while_ignited",
-          "text": "Ignite:The (Passive) effect of this card deals 4 damage instead."
+          "category": "Reaction",
+          "trigger": "Strike(Before)",
+          "text": "(Unique) Ignite:The (Passive) effect of this card deals 4 damage instead.",
+          "abilityId": "deadly_obelisk_reaction_4"
         }
       },
       {
-        "id": "a_ctx",
-        "kind": "aura",
-        "x": 420,
-        "y": 980,
+        "id": "action_mxgssw89_48115",
+        "kind": "action",
+        "x": 416,
+        "y": 1120,
         "data": {
-          "subMode": "context_modifier",
+          "actionType": "modify_card_context",
           "target": "self",
-          "contextEffectFilter": "damage",
-          "contextAbilityCategory": "Passive",
-          "contextModOp": "set",
-          "contextModValue": 4
+          "value": 4,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
         }
       }
     ],
     "edges": [
       {
-        "from": "t_arr_u",
-        "fp": "targetOut",
-        "to": "ui_arr",
-        "tp": "secTgtIn_0"
-      },
-      {
-        "from": "ui_arr",
-        "fp": "secRes_0_targetOut",
-        "to": "act_dest",
-        "tp": "targetIn"
-      },
-      {
-        "from": "ev_arr1",
+        "from": "event_mxgssw89_48105",
         "fp": "execOut",
-        "to": "ui_arr",
+        "to": "action_mxgssw89_48106",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ui_arr",
+        "from": "event_mxgssw89_48108",
         "fp": "execOut",
-        "to": "act_dest",
+        "to": "action_mxgssw89_48109",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "t_act_e",
-        "fp": "targetOut",
-        "to": "ui_act",
-        "tp": "secTgtIn_0"
-      },
-      {
-        "from": "ui_act",
-        "fp": "secRes_0_targetOut",
-        "to": "act_dmg2",
-        "tp": "targetIn"
-      },
-      {
-        "from": "ev_act2",
+        "from": "event_mxgssw89_48111",
         "fp": "execOut",
-        "to": "ui_act",
+        "to": "action_mxgssw89_48112",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ui_act",
+        "from": "event_mxgssw89_48114",
         "fp": "execOut",
-        "to": "act_dmg2",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ev_p3",
-        "fp": "execOut",
-        "to": "act_dc",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ev_u4",
-        "fp": "execOut",
-        "to": "a_ctx",
+        "to": "action_mxgssw89_48115",
         "tp": "execIn",
         "exec": 1
       }
