@@ -17,31 +17,31 @@
     {
       "id": "indigo_hair_rigger_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
-          "action": "convert_die_gold",
-          "value": 1,
-          "convert_mode": "ally_reg_to_gold",
-          "convertMode": "ally_reg_to_gold"
+          "if": "enemy_commander.unused_gold_count + enemy_commander.used_gold_count >= 1",
+          "then": [
+            {
+              "action": "convert_die_gold",
+              "value": 1,
+              "convert_mode": "steal_gold_parity",
+              "convertMode": "steal_gold_parity"
+            }
+          ]
         },
         {
-          "action": "convert_die_gold",
-          "value": 1,
-          "convert_mode": "ally_reg_to_gold",
-          "convertMode": "ally_reg_to_gold"
-        },
-        {
-          "if": "commander.gold_dice_count >= 2",
+          "if": "commander.used_gold_count + commander.unused_gold_count >= 2",
           "then": [
             {
               "action": "search",
+              "step_id": "sec_my4p9152_0_ml1",
               "from_zone": "SCRAPYARD",
               "to_zone": "NONE",
               "value": 1,
               "search_pool": {
                 "group": "Black Plunder"
-              }
+              },
+              "filter": "!contains(target.name, 'Indigo-Hair Rigger')"
             },
             {
               "action": "move_zone",
@@ -51,77 +51,67 @@
           ]
         }
       ],
-      "text": "Change up to 1 of the enemy dice from gold cost to regular cost. Then, change the same number of your dice from regular cost to gold cost. If you have at least 2 dice with a gold cost, add a Black Plunder card that isn't Indigo-Hair Rigger from your SY to your hand."
+      "text": "Change up to 1 of the enemy dice from gold cost to regular cost. Then, change the same number of your dice from regular cost to gold cost. If you have at least 2 dice with a gold cost, add a Black Plunder card that isn't Indigo-Hair Rigger from your SY to your hand.",
+      "textDisplayOnly": true
     },
     {
       "id": "indigo_hair_rigger_action_2",
       "type": "Action",
-      "textDisplayOnly": true,
-      "run": [
-        {
-          "action": "recover_die",
-          "value": 1
-        }
-      ],
-      "text": "Swap 1 of your used dice with your unused dice."
+      "text": "Swap 1 of your used dice with your unused dice.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "rqpnq:998",
+    "abilitiesHash": "9x4l1e:1039",
     "nodes": [
       {
-        "id": "event_mxgsm6zo_34399",
+        "id": "event_my4p6gax_446",
         "kind": "event",
         "x": 32,
-        "y": 48,
+        "y": 32,
         "data": {
           "abilityId": "indigo_hair_rigger_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Change up to 1 of the enemy dice from gold cost to regular cost. Then, change the same number of your dice from regular cost to gold cost. If you have at least 2 dice with a gold cost, add a Black Plunder card that isn't Indigo-Hair Rigger from your SY to your hand."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Change up to 1 of the enemy dice from gold cost to regular cost. Then, change the same number of your dice from regular cost to gold cost. If you have at least 2 dice with a gold cost, add a Black Plunder card that isn't Indigo-Hair Rigger from your SY to your hand."
         }
       },
       {
-        "id": "action_mxgsm6zo_34400",
+        "id": "action_my4p6gay_447",
         "kind": "action",
-        "x": 416,
+        "x": 592,
         "y": 32,
         "data": {
           "actionType": "convert_die_gold",
           "value": 1,
           "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "recoverMode": "recover_used",
+          "convertMode": "steal_gold_parity"
         }
       },
       {
-        "id": "action_mxgsm6zo_34402",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "convert_die_gold",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "control_if_mxgsm6zo_34404",
+        "id": "control_if_my4p6gay_451",
         "kind": "control_if",
-        "x": 1184,
-        "y": 176,
+        "x": 1200,
+        "y": 224,
         "data": {
           "condition": "commander.gold_dice_count >= 2"
         }
       },
       {
-        "id": "cond_compare_mxgsm6zo_34406",
+        "id": "cond_compare_my4p6gay_453",
         "kind": "cond_compare",
         "x": 800,
         "y": 336,
@@ -132,129 +122,267 @@
         }
       },
       {
-        "id": "board_data_mxgsm6zo_34408",
+        "id": "board_data_my4p6gay_455",
         "kind": "board_data",
         "x": 416,
         "y": 336,
         "data": {
-          "field": "commander.gold_dice_count"
+          "field": "commander.used_gold_count"
         }
       },
       {
-        "id": "action_mxgsm6zo_34410",
+        "id": "action_my4p6gay_459",
         "kind": "action",
-        "x": 1568,
-        "y": 128,
+        "x": 1968,
+        "y": 32,
         "data": {
-          "actionType": "search",
+          "actionType": "move_zone",
+          "target": "searched_cards",
           "value": 1,
           "fromZone": "SCRAPYARD",
           "stealMode": "hand_random",
+          "toZone": "HAND",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "poolGroup": "Black Plunder",
-          "recoverMode": "recover_used"
+          "recoverMode": "recover_used",
+          "costDelta": 0
         }
       },
       {
-        "id": "action_mxgsm6zo_34412",
-        "kind": "action",
-        "x": 1952,
-        "y": 128,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "event_mxgsm6zo_34415",
+        "id": "event_my4p6gay_462",
         "kind": "event",
         "x": 32,
-        "y": 656,
+        "y": 672,
         "data": {
           "abilityId": "indigo_hair_rigger_action_2",
           "category": "Action",
-          "text": "(Action) Swap 1 of your used dice with your unused dice."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Swap 1 of your used dice with your unused dice."
         }
       },
       {
-        "id": "action_mxgsm6zo_34416",
-        "kind": "action",
+        "id": "board_data_my4p8q4w_85",
+        "kind": "board_data",
         "x": 416,
-        "y": 640,
+        "y": 496,
         "data": {
-          "actionType": "recover_die",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "field": "commander.unused_gold_count"
         }
+      },
+      {
+        "id": "math_expr_my4p8vda_494",
+        "kind": "math_expr",
+        "x": 736,
+        "y": 560
+      },
+      {
+        "id": "modal_upg_my4p9152_kfc",
+        "kind": "ui_modal",
+        "x": 1584,
+        "y": 32,
+        "data": {
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_my4p9152_0_ml1",
+              "mode": "search",
+              "title": "",
+              "fromOwner": "self",
+              "fromZone": "SCRAPYARD",
+              "fromZones": [
+                "SCRAPYARD"
+              ],
+              "amountExpr": 1,
+              "countMode": "exact",
+              "exactCount": true,
+              "filterType": "",
+              "filterGroup": "",
+              "filterToken": "",
+              "filterName": "",
+              "poolCardNames": "",
+              "poolDistinctBy": "",
+              "poolExcludeSelf": false,
+              "costFilterMode": "none",
+              "maxCost": "",
+              "exactCost": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_my4p9wzv_498",
+        "kind": "filter",
+        "x": 1232,
+        "y": 560,
+        "data": {
+          "filterOp": "group",
+          "group": "Black Plunder"
+        }
+      },
+      {
+        "id": "filter_my4padwx_500",
+        "kind": "filter",
+        "x": 1232,
+        "y": 720,
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_not_contains",
+          "nameText": "Indigo-Hair Rigger"
+        }
+      },
+      {
+        "id": "control_if_my4pe5id_581",
+        "kind": "control_if",
+        "x": 576,
+        "y": -368
+      },
+      {
+        "id": "cond_compare_my4pemsz_585",
+        "kind": "cond_compare",
+        "x": 144,
+        "y": -272,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_my4pew7f_593",
+        "kind": "board_data",
+        "x": -352,
+        "y": -160,
+        "data": {
+          "field": "enemy_commander.used_gold_count"
+        }
+      },
+      {
+        "id": "board_data_my4pf4h7_467",
+        "kind": "board_data",
+        "x": -352,
+        "y": -320,
+        "data": {
+          "field": "enemy_commander.unused_gold_count"
+        }
+      },
+      {
+        "id": "math_expr_my4pf98h_589",
+        "kind": "math_expr",
+        "x": -192,
+        "y": -352
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsm6zo_34399",
-        "fp": "execOut",
-        "to": "action_mxgsm6zo_34400",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsm6zo_34400",
-        "fp": "execOut",
-        "to": "action_mxgsm6zo_34402",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsm6zo_34402",
-        "fp": "execOut",
-        "to": "control_if_mxgsm6zo_34404",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgsm6zo_34406",
+        "from": "cond_compare_my4p6gay_453",
         "fp": "boolOut",
-        "to": "control_if_mxgsm6zo_34404",
+        "to": "control_if_my4p6gay_451",
         "tp": "condIn"
       },
       {
-        "from": "board_data_mxgsm6zo_34408",
-        "fp": "varOut",
-        "to": "cond_compare_mxgsm6zo_34406",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_mxgsm6zo_34404",
+        "from": "control_if_my4p6gay_451",
         "fp": "thenOut",
-        "to": "action_mxgsm6zo_34410",
+        "to": "modal_upg_my4p9152_kfc",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsm6zo_34410",
+        "from": "modal_upg_my4p9152_kfc",
         "fp": "execOut",
-        "to": "action_mxgsm6zo_34412",
+        "to": "action_my4p6gay_459",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsm6zo_34410",
+        "from": "modal_upg_my4p9152_kfc",
         "fp": "targetOut",
-        "to": "action_mxgsm6zo_34412",
+        "to": "action_my4p6gay_459",
         "tp": "targetIn"
       },
       {
-        "from": "event_mxgsm6zo_34415",
+        "from": "board_data_my4p6gay_455",
+        "fp": "varOut",
+        "to": "math_expr_my4p8vda_494",
+        "tp": "valIn1"
+      },
+      {
+        "from": "board_data_my4p8q4w_85",
+        "fp": "varOut",
+        "to": "math_expr_my4p8vda_494",
+        "tp": "valIn2"
+      },
+      {
+        "from": "math_expr_my4p8vda_494",
+        "fp": "varOut",
+        "to": "cond_compare_my4p6gay_453",
+        "tp": "leftIn"
+      },
+      {
+        "from": "filter_my4p9wzv_498",
+        "fp": "filterOut",
+        "to": "modal_upg_my4p9152_kfc",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my4padwx_500",
+        "fp": "filterOut",
+        "to": "filter_my4p9wzv_498",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_my4p6gax_446",
         "fp": "execOut",
-        "to": "action_mxgsm6zo_34416",
+        "to": "control_if_my4pe5id_581",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "control_if_my4pe5id_581",
+        "fp": "thenOut",
+        "to": "action_my4p6gay_447",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my4pe5id_581",
+        "fp": "nextOut",
+        "to": "control_if_my4p6gay_451",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my4pemsz_585",
+        "fp": "boolOut",
+        "to": "control_if_my4pe5id_581",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_my4pf4h7_467",
+        "fp": "varOut",
+        "to": "math_expr_my4pf98h_589",
+        "tp": "valIn1"
+      },
+      {
+        "from": "board_data_my4pew7f_593",
+        "fp": "varOut",
+        "to": "math_expr_my4pf98h_589",
+        "tp": "valIn2"
+      },
+      {
+        "from": "math_expr_my4pf98h_589",
+        "fp": "varOut",
+        "to": "cond_compare_my4pemsz_585",
+        "tp": "leftIn"
       }
     ]
-  },
-  "effect": "Change up to 1 of the enemy dice from gold cost to regular cost. Then, change the same number of your dice from regular cost to gold cost. If you have at least 2 dice with a gold cost, add a Black Plunder card that isn't Indigo-Hair Rigger from your SY to your hand. Swap 1 of your used dice with your unused dice."
+  }
 }

@@ -16,22 +16,25 @@
     {
       "id": "cute_cuppy_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
-      "require": "context.holding_overgold >= 1",
       "run": [
         {
-          "action": "heal",
-          "target": "self_commander",
-          "value": 2
+          "if": "context.holding_overgold >= 1",
+          "then": [
+            {
+              "action": "heal",
+              "target": "self_commander",
+              "value": 2
+            }
+          ]
         }
       ],
-      "text": "Overgold(1): Heal 2 HP to your commander."
+      "text": "Overgold(1): Heal 2 HP to your commander.",
+      "textDisplayOnly": true
     },
     {
       "id": "cute_cuppy_reaction_2",
       "type": "Reaction",
       "trigger": "CommanderDamage",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "heal",
@@ -39,114 +42,130 @@
           "value": 1
         }
       ],
-      "text": "It your commander takes damage from an effect, Heal X HP to your commander. X is equal to half of the damage taken (rounded up)"
+      "text": "It your commander takes damage from an effect, Heal X HP to your commander. X is equal to half of the damage taken (rounded up)",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1utbdte:598",
+    "abilitiesHash": "7424e7:531",
     "nodes": [
       {
-        "id": "event_mxgtggfo_12606",
+        "id": "event_my4ove0h_12",
         "kind": "event",
-        "x": 32,
+        "x": 432,
         "y": 32,
         "data": {
           "abilityId": "cute_cuppy_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Overgold(1): Heal 2 HP to your commander."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Overgold(1): Heal 2 HP to your commander.",
+          "useRequirePin": true
         }
       },
       {
-        "id": "control_if_mxgtggfo_12607",
-        "kind": "control_if",
-        "x": 416,
-        "y": 144,
-        "data": {
-          "condition": "context.holding_overgold >= 1",
-          "isRequireGate": true
-        }
-      },
-      {
-        "id": "overgold_hold_check_mxgtggfo_12609",
+        "id": "overgold_hold_check_my4ove0i_13",
         "kind": "overgold_hold_check",
-        "x": 32,
-        "y": 288
+        "x": 816,
+        "y": 224
       },
       {
-        "id": "action_mxgtggfo_12611",
+        "id": "action_my4ove0l_15",
         "kind": "action",
-        "x": 800,
-        "y": 128,
+        "x": 1184,
+        "y": 32,
         "data": {
           "actionType": "heal",
           "target": "self_commander",
           "value": 2,
           "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "recoverMode": "recover_used",
+          "count": 2
         }
       },
       {
-        "id": "event_mxgtggfo_12613",
+        "id": "event_my4ove0m_17",
         "kind": "event",
-        "x": 32,
-        "y": 624,
+        "x": 448,
+        "y": 464,
         "data": {
           "abilityId": "cute_cuppy_reaction_2",
           "category": "Reaction",
           "trigger": "CommanderDamage",
-          "text": "(Arrival) Overgold(1): Heal 2 HP to your commander. (Reaction) It your commander takes damage from an effect, Heal X HP to your commander. X is equal to half of the damage taken (rounded up)"
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "It your commander takes damage from an effect, Heal X HP to your commander. X is equal to half of the damage taken (rounded up)"
         }
       },
       {
-        "id": "action_mxgtggfo_12614",
+        "id": "action_my4ove0m_18",
         "kind": "action",
-        "x": 416,
-        "y": 592,
+        "x": 816,
+        "y": 464,
         "data": {
           "actionType": "heal",
           "target": "self_commander",
           "value": 1,
           "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
           "recoverMode": "recover_used"
         }
+      },
+      {
+        "id": "control_if_my4ovppf_20",
+        "kind": "control_if",
+        "x": 832,
+        "y": 32
       }
     ],
     "edges": [
       {
-        "from": "event_mxgtggfo_12606",
+        "from": "event_my4ove0m_17",
         "fp": "execOut",
-        "to": "control_if_mxgtggfo_12607",
+        "to": "action_my4ove0m_18",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "overgold_hold_check_mxgtggfo_12609",
+        "from": "event_my4ove0h_12",
+        "fp": "execOut",
+        "to": "control_if_my4ovppf_20",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_my4ove0i_13",
         "fp": "boolOut",
-        "to": "control_if_mxgtggfo_12607",
+        "to": "control_if_my4ovppf_20",
         "tp": "condIn"
       },
       {
-        "from": "control_if_mxgtggfo_12607",
+        "from": "control_if_my4ovppf_20",
         "fp": "thenOut",
-        "to": "action_mxgtggfo_12611",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgtggfo_12613",
-        "fp": "execOut",
-        "to": "action_mxgtggfo_12614",
+        "to": "action_my4ove0l_15",
         "tp": "execIn",
         "exec": 1
       }
     ]
-  },
-  "effect": "Overgold(1): Heal 2 HP to your commander. It your commander takes damage from an effect, Heal X HP to your commander. X is equal to half of the damage taken (rounded up)"
+  }
 }
