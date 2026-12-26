@@ -1,0 +1,391 @@
+{
+  "id": "talia-abyss-hunter",
+  "sequenceId": 202,
+  "name": "Talia Abyss Hunter",
+  "type": "Unit",
+  "group": "Abyssguard",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/9965368516897976870/16ED25978F48B11C895012F8F61BB158D3B33CC6/",
+  "imageSources": [
+    "1RdblN1k1w7-cIT97sHtKjIdvj3EgVrtl",
+    "https://lh3.googleusercontent.com/d/1RdblN1k1w7-cIT97sHtKjIdvj3EgVrtl=w480"
+  ],
+  "abilities": [
+    {
+      "id": "talia_abyss_hunter_reaction_1",
+      "type": "Reaction",
+      "trigger": "Strike(After)",
+      "textDisplayOnly": true,
+      "require": "zone_extract('self', 'RESERVE', 'count', 'type=unit') >= 1",
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "RESERVE",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "unit"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "SCRAPYARD",
+          "to_side": "self"
+        },
+        {
+          "action": "open_ui_modal",
+          "modalId": "ui_modal_my00fuzi_64",
+          "uiSteps": [
+            {
+              "id": "ui_modal_my00fuzi_64_sec_0",
+              "mode": "lane",
+              "lane_filter": [
+                {
+                  "kind": "not_same_lane"
+                },
+                {
+                  "kind": "no_ally"
+                },
+                {
+                  "kind": "has_enemy"
+                }
+              ]
+            }
+          ],
+          "midChain": true
+        },
+        {
+          "action": "move_lane",
+          "target": "self",
+          "move_mode": "move",
+          "destination": "target_lane",
+          "lane_filter": [
+            {
+              "kind": "not_same_lane"
+            },
+            {
+              "kind": "no_ally"
+            },
+            {
+              "kind": "has_enemy"
+            },
+            {
+              "kind": "lane_index",
+              "laneIndex": "context.selected_lane - 1"
+            }
+          ]
+        },
+        {
+          "action": "config_strike",
+          "target": "self",
+          "strike_op": "immediate_strike",
+          "consume_attack": false
+        }
+      ],
+      "text": "Strike(After): Send a unit from your reserve to SY, then move this card to another lane with enemy cards (except field) if possible, and then gain 1 attack."
+    },
+    {
+      "id": "talia_abyss_hunter_reaction_2",
+      "type": "Reaction",
+      "trigger": "ZoneTransfer",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Scrapyard"
+      },
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "HAND",
+          "to_side": "self"
+        }
+      ],
+      "text": "When this card is sent to SY from reserve, Scrapyard: add this card to your hand.",
+      "triggerZoneScope": "self",
+      "triggerFromZone": "RESERVE",
+      "triggerToZone": "SCRAPYARD"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1j0p0bi:1476",
+    "nodes": [
+      {
+        "id": "event_mxvkflke_182",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "category": "Reaction",
+          "trigger": "Strike(After)",
+          "text": "Strike(After): Send a unit from your reserve to SY, then move this card to another lane with enemy cards (except field) if possible, and then gain 1 attack.",
+          "abilityId": "talia_abyss_hunter_reaction_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "control_if_mxvkflke_183",
+        "kind": "control_if",
+        "x": 800,
+        "y": 304,
+        "data": {
+          "condition": "zone_extract('self', 'RESERVE', 'count', 'type=unit') >= 1",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxvkflke_185",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 496,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_mxvkflke_187",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 448,
+        "data": {
+          "zone": "RESERVE",
+          "filterType": "unit"
+        }
+      },
+      {
+        "id": "action_mxvkflke_189",
+        "kind": "action",
+        "x": 1184,
+        "y": 192,
+        "data": {
+          "actionType": "search",
+          "fromZone": "RESERVE",
+          "value": 1,
+          "poolType": "unit",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxvkflke_191",
+        "kind": "action",
+        "x": 1568,
+        "y": 304,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "searched_cards",
+          "toZone": "SCRAPYARD",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxvkflke_194",
+        "kind": "action",
+        "x": 1968,
+        "y": 384,
+        "data": {
+          "actionType": "move_lane",
+          "destination": "target_lane",
+          "stealMode": "hand_random",
+          "destinationLane": "player_pick",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "lane_filter_mxvkflke_196",
+        "kind": "lane_filter",
+        "x": 1216,
+        "y": 656,
+        "data": {
+          "laneUiMode": "any",
+          "laneRules": [
+            {
+              "kind": "not_same_lane"
+            },
+            {
+              "kind": "no_ally"
+            },
+            {
+              "kind": "has_enemy"
+            }
+          ]
+        }
+      },
+      {
+        "id": "event_mxvkflke_200",
+        "kind": "event",
+        "x": 32,
+        "y": 944,
+        "data": {
+          "category": "Reaction",
+          "trigger": "ZoneTransfer",
+          "triggerFromZone": "RESERVE",
+          "fromZone": "Scrapyard",
+          "text": "When this card is sent to SY from reserve, Scrapyard: add this card to your hand.",
+          "abilityId": "talia_abyss_hunter_reaction_2",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_mxvkflke_201",
+        "kind": "action",
+        "x": 416,
+        "y": 1056,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "toZone": "HAND",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_my00f7ml_62",
+        "kind": "action",
+        "x": 2320,
+        "y": 384,
+        "data": {
+          "actionType": "config_strike",
+          "strikeOp": "immediate_strike"
+        }
+      },
+      {
+        "id": "ui_modal_my00fuzi_64",
+        "kind": "ui_modal",
+        "x": 1600,
+        "y": 640,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "",
+              "mode": "lane",
+              "title": "",
+              "prompt": ""
+            }
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxvkflke_182",
+        "fp": "execOut",
+        "to": "control_if_mxvkflke_183",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxvkflke_185",
+        "fp": "boolOut",
+        "to": "control_if_mxvkflke_183",
+        "tp": "condIn"
+      },
+      {
+        "from": "zone_read_mxvkflke_187",
+        "fp": "varOut",
+        "to": "cond_compare_mxvkflke_185",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxvkflke_183",
+        "fp": "thenOut",
+        "to": "action_mxvkflke_189",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvkflke_189",
+        "fp": "execOut",
+        "to": "action_mxvkflke_191",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvkflke_189",
+        "fp": "targetOut",
+        "to": "action_mxvkflke_191",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxvkflke_200",
+        "fp": "execOut",
+        "to": "action_mxvkflke_201",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvkflke_194",
+        "fp": "execOut",
+        "to": "action_my00f7ml_62",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "lane_filter_mxvkflke_196",
+        "fp": "laneOut",
+        "to": "ui_modal_my00fuzi_64",
+        "tp": "laneIn"
+      },
+      {
+        "from": "action_mxvkflke_191",
+        "fp": "execOut",
+        "to": "ui_modal_my00fuzi_64",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my00fuzi_64",
+        "fp": "execOut",
+        "to": "action_mxvkflke_194",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my00fuzi_64",
+        "fp": "laneOut",
+        "to": "action_mxvkflke_194",
+        "tp": "laneIn"
+      }
+    ]
+  },
+  "effect": "Strike(After): Send a unit from your reserve to SY, then move this card to another lane with enemy cards (except field) if possible, and then gain 1 attack. When this card is sent to SY from reserve, Scrapyard: add this card to your hand."
+}

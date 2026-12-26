@@ -1,0 +1,182 @@
+{
+  "id": "doctors-assistant",
+  "sequenceId": 240,
+  "name": "Doctors Assistant",
+  "type": "Unit",
+  "group": "Necro Biologic",
+  "cost": {
+    "regular": 1
+  },
+  "stats": {
+    "atk": 1,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11690960296279625760/A9154493F1EC4F4DFF15713FEAA1C10A318B8D2A/",
+  "abilities": [
+    {
+      "id": "doctors_assistant_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "pay": {
+        "cost": 1,
+        "optional": true
+      },
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Necro Biologic"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
+        }
+      ],
+      "text": "Cost(1): Add a Necro Biologic card that isn't Doctor's Assistant from your Deck to your hand."
+    },
+    {
+      "id": "doctors_assistant_reaction_2",
+      "type": "Reaction",
+      "trigger": "EndOfMainPhase",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Hand",
+        "to": "Scrapyard"
+      },
+      "run": [
+        {
+          "action": "negate",
+          "target": "any_ally",
+          "duration": "turn"
+        }
+      ],
+      "text": "At the end of the main phase, Hand(Scrapyard): Negate the (Reaction) effect of an allied Necro Biologic \"Subject\" on the battlefield until the end of the turn."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "zstpip:804",
+    "nodes": [
+      {
+        "id": "event_mxgt6kl0_76009",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "abilityId": "doctors_assistant_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Cost(1): Add a Necro Biologic card that isn't Doctor's Assistant from your Deck to your hand."
+        }
+      },
+      {
+        "id": "pay_mxgt6kl0_76010",
+        "kind": "pay",
+        "x": 416,
+        "y": 48,
+        "data": {
+          "costType": "cost",
+          "amount": 1,
+          "optional": true
+        }
+      },
+      {
+        "id": "action_mxgt6kl0_76012",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "stealMode": "deck_top",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Necro Biologic",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt6kl0_76014",
+        "kind": "action",
+        "x": 1184,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK"
+        }
+      },
+      {
+        "id": "event_mxgt6kl0_76017",
+        "kind": "event",
+        "x": 32,
+        "y": 464,
+        "data": {
+          "abilityId": "doctors_assistant_reaction_2",
+          "category": "Reaction",
+          "trigger": "EndOfMainPhase",
+          "fromZone": "Hand",
+          "toZone": "Scrapyard",
+          "text": "(Reaction) At the end of the main phase, Hand(Scrapyard): Negate the (Reaction) effect of an allied Necro Biologic \"Subject\" on the battlefield until the end of the turn."
+        }
+      },
+      {
+        "id": "action_mxgt6kl0_76018",
+        "kind": "action",
+        "x": 416,
+        "y": 448,
+        "data": {
+          "actionType": "negate",
+          "target": "any_ally",
+          "duration": "turn",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt6kl0_76009",
+        "fp": "execOut",
+        "to": "pay_mxgt6kl0_76010",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxgt6kl0_76010",
+        "fp": "execOut",
+        "to": "action_mxgt6kl0_76012",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt6kl0_76012",
+        "fp": "execOut",
+        "to": "action_mxgt6kl0_76014",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt6kl0_76012",
+        "fp": "targetOut",
+        "to": "action_mxgt6kl0_76014",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgt6kl0_76017",
+        "fp": "execOut",
+        "to": "action_mxgt6kl0_76018",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Cost(1): Add a Necro Biologic card that isn't Doctor's Assistant from your Deck to your hand. At the end of the main phase, Hand(Scrapyard): Negate the (Reaction) effect of an allied Necro Biologic \"Subject\" on the battlefield until the end of the turn."
+}

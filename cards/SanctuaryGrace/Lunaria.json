@@ -1,0 +1,153 @@
+{
+  "id": "lunaria",
+  "sequenceId": 483,
+  "name": "Lunaria",
+  "type": "Unit",
+  "group": "Sanctuary Grace",
+  "cost": {
+    "regular": 4
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 5
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11168690334814302592/49018FA9AD8D7C16770BF4B345A0D111DE6E3274/",
+  "abilities": [
+    {
+      "id": "lunaria_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "heal",
+          "target": "any_ally",
+          "value": 3
+        }
+      ],
+      "text": "Heal 3 to another allied card."
+    },
+    {
+      "id": "lunaria_reaction_2",
+      "type": "Reaction",
+      "trigger": "Overhealed",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "draw",
+          "player": "self",
+          "value": "min(3, board.overheal_amount)"
+        }
+      ],
+      "text": "If this card is overhealed, Draw X card. X is equal to the amount of excess healing. (Max 3)"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1pudb1i:461",
+    "nodes": [
+      {
+        "id": "event_mxgteugz_4763",
+        "kind": "event",
+        "x": 32,
+        "y": 64,
+        "data": {
+          "abilityId": "lunaria_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Heal 3 to another allied card."
+        }
+      },
+      {
+        "id": "action_mxgteugz_4764",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "heal",
+          "target": "any_ally",
+          "value": 3,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgteugz_4766",
+        "kind": "event",
+        "x": 32,
+        "y": 400,
+        "data": {
+          "abilityId": "lunaria_reaction_2",
+          "category": "Reaction",
+          "trigger": "Overhealed",
+          "text": "(Reaction) If this card is overhealed, Draw X card. X is equal to the amount of excess healing. (Max 3)"
+        }
+      },
+      {
+        "id": "action_mxgteuh0_4767",
+        "kind": "action",
+        "x": 800,
+        "y": 512,
+        "data": {
+          "actionType": "draw",
+          "value": "min(3, board.overheal_amount)",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgteuh0_4769",
+        "kind": "math_expr",
+        "x": 416,
+        "y": 640,
+        "data": {
+          "mathOp": "min",
+          "valA": "3",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "board_data_mxgteuh0_4771",
+        "kind": "board_data",
+        "x": 32,
+        "y": 656,
+        "data": {
+          "field": "board.overheal_amount"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgteugz_4763",
+        "fp": "execOut",
+        "to": "action_mxgteugz_4764",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgteugz_4766",
+        "fp": "execOut",
+        "to": "action_mxgteuh0_4767",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgteuh0_4769",
+        "fp": "varOut",
+        "to": "action_mxgteuh0_4767",
+        "tp": "valIn"
+      },
+      {
+        "from": "board_data_mxgteuh0_4771",
+        "fp": "varOut",
+        "to": "math_expr_mxgteuh0_4769",
+        "tp": "valIn2"
+      }
+    ]
+  },
+  "effect": "Heal 3 to another allied card. If this card is overhealed, Draw X card. X is equal to the amount of excess healing. (Max 3)"
+}

@@ -1,0 +1,400 @@
+{
+  "id": "tigrilla",
+  "sequenceId": 133,
+  "name": "Tigrilla",
+  "type": "Unit",
+  "group": "Anitopia",
+  "cost": {
+    "regular": 4
+  },
+  "stats": {
+    "atk": 4,
+    "hp": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17768825730536734276/CB2FE07D42952063D941131F8C7F5BA34DF14016/",
+  "abilities": [
+    {
+      "id": "tigrilla_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "grand-nature",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": true
+        }
+      ],
+      "text": "Create a Grand Nature. Soft deploy it."
+    },
+    {
+      "id": "tigrilla_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "require": "target_count('json:{\"select\":\"any_ally_field\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"field\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"player\",\"count\":1},\"order\":{}},\"name\":\"Grand Nature\",\"name_mode\":\"name_exact\"}') >= 1",
+      "run": [
+        {
+          "action": "destroy",
+          "target": {
+            "select": "any_ally_field",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "field"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            },
+            "name": "Grand Nature",
+            "name_mode": "name_exact"
+          }
+        },
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 1,
+          "hp": 1,
+          "permanent": true
+        }
+      ],
+      "text": "Destroy an allied Grand Nature, Gain +1/+1."
+    },
+    {
+      "id": "tigrilla_demise_3",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "name": "Grand Nature"
+          }
+        },
+        {
+          "action": "deploy",
+          "target": "searched_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "Deploy a Grand Nature from your SY."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "lqfzok:1775",
+    "nodes": [
+      {
+        "id": "event_mxvdm7c1_255",
+        "kind": "event",
+        "x": 32,
+        "y": 64,
+        "data": {
+          "category": "Arrival",
+          "text": "Create a Grand Nature. Deploy it.",
+          "abilityId": "tigrilla_arrival_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_mxvdm7c1_256",
+        "kind": "action",
+        "x": 416,
+        "y": 48,
+        "data": {
+          "actionType": "create_token",
+          "cardId": "grand-nature",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxvdm7c1_258",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "BATTLEFIELD",
+          "softDeploy": true,
+          "target": "created_cards",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxvdm7c1_261",
+        "kind": "event",
+        "x": 1664,
+        "y": 480,
+        "data": {
+          "category": "Action",
+          "text": "Destroy an allied Grand Nature, Gain +1/+1.",
+          "abilityId": "tigrilla_action_2",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "guard_config_mxvdm7c1_262",
+        "kind": "guard_config",
+        "x": 1248,
+        "y": 592,
+        "data": {
+          "rules": [
+            {
+              "text": "Requires an allied Grand Nature on the battlefield."
+            }
+          ]
+        }
+      },
+      {
+        "id": "target_read_mxvdm7c1_264",
+        "kind": "target_read",
+        "x": 864,
+        "y": 592,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "action_mxvdm7c1_268",
+        "kind": "action",
+        "x": 2048,
+        "y": 592,
+        "data": {
+          "actionType": "destroy",
+          "target": "any_ally_field",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "target_select_mxvdm7c1_270",
+        "kind": "target_select",
+        "x": 32,
+        "y": 464,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "field"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_mxvdm7c1_271",
+        "kind": "filter",
+        "x": 480,
+        "y": 576,
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact",
+          "nameText": "Grand Nature"
+        }
+      },
+      {
+        "id": "action_mxvdm7c1_274",
+        "kind": "action",
+        "x": 2432,
+        "y": 512,
+        "data": {
+          "actionType": "buff",
+          "atk": 1,
+          "hp": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxvdm7c1_276",
+        "kind": "event",
+        "x": 32,
+        "y": 1040,
+        "data": {
+          "category": "Demise",
+          "text": "Deploy a Grand Nature from your SY.",
+          "abilityId": "tigrilla_demise_3",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_mxvdm7c2_277",
+        "kind": "action",
+        "x": 416,
+        "y": 976,
+        "data": {
+          "actionType": "search",
+          "fromZone": "SCRAPYARD",
+          "value": 1,
+          "poolNameContains": "Grand Nature",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxvdm7c2_279",
+        "kind": "action",
+        "x": 800,
+        "y": 1008,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "BATTLEFIELD",
+          "target": "searched_cards",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxvdm7c1_255",
+        "fp": "execOut",
+        "to": "action_mxvdm7c1_256",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvdm7c1_256",
+        "fp": "execOut",
+        "to": "action_mxvdm7c1_258",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvdm7c1_256",
+        "fp": "targetOut",
+        "to": "action_mxvdm7c1_258",
+        "tp": "targetIn"
+      },
+      {
+        "from": "guard_config_mxvdm7c1_262",
+        "fp": "boolOut",
+        "to": "event_mxvdm7c1_261",
+        "tp": "condIn"
+      },
+      {
+        "from": "target_read_mxvdm7c1_264",
+        "fp": "boolOut",
+        "to": "guard_config_mxvdm7c1_262",
+        "tp": "condIn1"
+      },
+      {
+        "from": "event_mxvdm7c1_261",
+        "fp": "execOut",
+        "to": "action_mxvdm7c1_268",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_mxvdm7c1_270",
+        "fp": "targetOut",
+        "to": "filter_mxvdm7c1_271",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxvdm7c1_271",
+        "fp": "targetOut",
+        "to": "action_mxvdm7c1_268",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxvdm7c1_268",
+        "fp": "execOut",
+        "to": "action_mxvdm7c1_274",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxvdm7c1_276",
+        "fp": "execOut",
+        "to": "action_mxvdm7c2_277",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvdm7c2_277",
+        "fp": "execOut",
+        "to": "action_mxvdm7c2_279",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvdm7c2_277",
+        "fp": "targetOut",
+        "to": "action_mxvdm7c2_279",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxvdm7c1_271",
+        "fp": "targetOut",
+        "to": "target_read_mxvdm7c1_264",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Create a Grand Nature. Soft deploy it. Destroy an allied Grand Nature, Gain +1/+1. Deploy a Grand Nature from your SY."
+}

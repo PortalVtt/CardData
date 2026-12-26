@@ -1,0 +1,351 @@
+{
+  "id": "tallularia-abyss-lord",
+  "sequenceId": 204,
+  "name": "Tallularia Abyss Lord",
+  "type": "Unit",
+  "group": "Abyssguard",
+  "cost": {
+    "regular": 4,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 5,
+    "hp": 5
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12256193218866116353/A102B12A00008CC79C707CE91F5B507251CAB39C/",
+  "imageSources": [
+    "1cdV25LdN_bMVnUuMa4caOmUMFXM9SSpw",
+    "https://lh3.googleusercontent.com/d/1cdV25LdN_bMVnUuMa4caOmUMFXM9SSpw=w480"
+  ],
+  "abilities": [
+    {
+      "id": "tallularia_abyss_lord_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 2,
+          "search_pool": {
+            "group": "Abyssguard",
+            "type": "unit",
+            "distinct_by": "name"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "RESERVE",
+          "reserve_slot_mode": "ask"
+        }
+      ],
+      "text": "Place up to 2 Abyssguard units with different names from your SY to your reserve."
+    },
+    {
+      "id": "tallularia_abyss_lord_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "require": "zone_extract('self', 'RESERVE', 'count', 'type=unit') >= 1",
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "RESERVE",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "unit"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "SCRAPYARD",
+          "to_side": "self"
+        },
+        {
+          "action": "destroy",
+          "target": "enemy_in_lane"
+        }
+      ],
+      "text": "Send a unit from your reserve to SY, then destroy an enemy card in this lane."
+    },
+    {
+      "id": "tallularia_abyss_lord_reaction_3",
+      "type": "Reaction",
+      "trigger": "ZoneTransfer",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Scrapyard"
+      },
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_commander",
+          "value": 2
+        }
+      ],
+      "text": "When this card is sent to SY from reserve,Scrapyard: deal 2 damage to an enemy commander.",
+      "triggerZoneScope": "self",
+      "triggerFromZone": "RESERVE",
+      "triggerToZone": "SCRAPYARD"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "e9g3do:1284",
+    "nodes": [
+      {
+        "id": "event_my00s61f_774",
+        "kind": "event",
+        "x": 80,
+        "y": 80,
+        "data": {
+          "abilityId": "tallularia_abyss_lord_arrival_1",
+          "category": "Arrival",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Place up to 2 Abyssguard units with different names from your SY to your reserve."
+        }
+      },
+      {
+        "id": "action_my00s61f_775",
+        "kind": "action",
+        "x": 416,
+        "y": 80,
+        "data": {
+          "actionType": "search",
+          "value": 2,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "fromZones": [
+            "SCRAPYARD"
+          ],
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Abyssguard",
+          "poolType": "unit",
+          "poolDistinctBy": "name",
+          "recoverMode": "recover_used",
+          "count": 2
+        }
+      },
+      {
+        "id": "action_my00s61f_779",
+        "kind": "action",
+        "x": 768,
+        "y": 96,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "toZone": "RESERVE",
+          "reserveSlotMode": "ask"
+        }
+      },
+      {
+        "id": "event_my00s61f_782",
+        "kind": "event",
+        "x": 800,
+        "y": 656,
+        "data": {
+          "abilityId": "tallularia_abyss_lord_action_2",
+          "category": "Action",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Send a unit from your reserve to SY, then destroy an enemy card in this lane.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_compare_my00s61f_783",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 768,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_my00s61f_785",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 720,
+        "data": {
+          "zone": "RESERVE",
+          "filterType": "unit"
+        }
+      },
+      {
+        "id": "action_my00s61f_787",
+        "kind": "action",
+        "x": 1184,
+        "y": 640,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "RESERVE",
+          "stealMode": "hand_random",
+          "fromZones": [
+            "RESERVE"
+          ],
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolType": "unit",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_my00s61f_789",
+        "kind": "action",
+        "x": 1536,
+        "y": 640,
+        "data": {
+          "actionType": "move_zone",
+          "target": "searched_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "SCRAPYARD",
+          "toSide": "self",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_my00s61f_792",
+        "kind": "action",
+        "x": 1904,
+        "y": 640,
+        "data": {
+          "actionType": "destroy",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_my00s61f_794",
+        "kind": "event",
+        "x": 32,
+        "y": 1152,
+        "data": {
+          "abilityId": "tallularia_abyss_lord_reaction_3",
+          "category": "Reaction",
+          "trigger": "ZoneTransfer",
+          "fromZone": "Scrapyard",
+          "triggerFromZone": "RESERVE",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "When this card is sent to SY from reserve,Scrapyard: deal 2 damage to an enemy commander."
+        }
+      },
+      {
+        "id": "action_my00s61g_795",
+        "kind": "action",
+        "x": 400,
+        "y": 1216,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_commander",
+          "value": 2,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 2
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_my00s61f_774",
+        "fp": "execOut",
+        "to": "action_my00s61f_775",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my00s61f_775",
+        "fp": "execOut",
+        "to": "action_my00s61f_779",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my00s61f_775",
+        "fp": "targetOut",
+        "to": "action_my00s61f_779",
+        "tp": "targetIn"
+      },
+      {
+        "from": "cond_compare_my00s61f_783",
+        "fp": "boolOut",
+        "to": "event_my00s61f_782",
+        "tp": "condIn"
+      },
+      {
+        "from": "zone_read_my00s61f_785",
+        "fp": "varOut",
+        "to": "cond_compare_my00s61f_783",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_my00s61f_782",
+        "fp": "execOut",
+        "to": "action_my00s61f_787",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my00s61f_787",
+        "fp": "execOut",
+        "to": "action_my00s61f_789",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my00s61f_787",
+        "fp": "targetOut",
+        "to": "action_my00s61f_789",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_my00s61f_789",
+        "fp": "execOut",
+        "to": "action_my00s61f_792",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my00s61f_794",
+        "fp": "execOut",
+        "to": "action_my00s61g_795",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Place up to 2 Abyssguard units with different names from your SY to your reserve. Send a unit from your reserve to SY, then destroy an enemy card in this lane. When this card is sent to SY from reserve,Scrapyard: deal 2 damage to an enemy commander."
+}

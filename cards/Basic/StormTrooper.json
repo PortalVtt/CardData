@@ -1,0 +1,254 @@
+{
+  "id": "storm-trooper",
+  "sequenceId": 27,
+  "name": "Storm Trooper",
+  "type": "Unit",
+  "group": "Basic",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13588911287544388523/FD56FAE37BE65CC570B3D1332B5766CDABC3E4C7/",
+  "imageSources": [
+    "1ojCKVMLcNmgRSZLAkyFiaxo9hOnuNVgi",
+    "https://lh3.googleusercontent.com/d/1ojCKVMLcNmgRSZLAkyFiaxo9hOnuNVgi=w480"
+  ],
+  "abilities": [
+    {
+      "id": "storm-trooper_action_1",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "require": "target_count('json:{\"select\":\"any_enemy\",\"lane_filter\":[{\"kind\":\"same_lane\",\"refTarget\":{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}}],\"target_spec\":{\"scope\":{\"side\":\"enemy\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"relative_slots\",\"slots\":{\"center\":true}},\"filter\":{},\"pick\":{\"policy\":\"player\",\"count\":1},\"order\":{}},\"rules\":[{\"kind\":\"logic\",\"op\":\"or\",\"rules\":[{\"kind\":\"property\",\"prop\":\"type\",\"op\":\"eq\",\"value\":\"unit\"},{\"kind\":\"property\",\"prop\":\"type\",\"op\":\"eq\",\"value\":\"building\"}]}]}') >= 1",
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_in_lane",
+          "value": "source.atk"
+        },
+        {
+          "action": "add_status",
+          "target": "self",
+          "status": "CannotStrike",
+          "duration": "turn"
+        }
+      ],
+      "text": "Deal damage equal to the ATK of this card to an enemy unit in this lane, and then this card can't strike until the end of the turn."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "29ep22:1120",
+    "nodes": [
+      {
+        "id": "target_read_mxn95dhg_27529",
+        "kind": "target_read",
+        "x": 1312,
+        "y": 480,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "target_select_mxn95dhg_27530",
+        "kind": "target_select",
+        "x": 480,
+        "y": 240,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "center": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "target_select_mxn95dhg_27531",
+        "kind": "target_select",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "self",
+              "kinds": [
+                "card"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_mxn95dhg_27533",
+        "kind": "filter",
+        "x": 928,
+        "y": 464,
+        "data": {
+          "filterOp": "logic"
+        }
+      },
+      {
+        "id": "filter_mxn95dhh_27534",
+        "kind": "filter",
+        "x": 480,
+        "y": 32,
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "filter_mxn95dhh_27536",
+        "kind": "filter",
+        "x": 480,
+        "y": 976,
+        "data": {
+          "filterOp": "type",
+          "cardType": "building"
+        }
+      },
+      {
+        "id": "action_mxn95dhh_27542",
+        "kind": "action",
+        "x": 2080,
+        "y": 688,
+        "data": {
+          "actionType": "damage",
+          "value": "source.atk",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": null
+        }
+      },
+      {
+        "id": "board_data_mxn95dhh_27544",
+        "kind": "board_data",
+        "x": 1696,
+        "y": 800,
+        "data": {
+          "field": "source.atk"
+        }
+      },
+      {
+        "id": "action_mxn95dhh_27546",
+        "kind": "action",
+        "x": 2480,
+        "y": 512,
+        "data": {
+          "actionType": "add_status",
+          "value": 1,
+          "duration": "turn",
+          "status": "CannotStrike",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "self",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "event_mxn9c0vm_30749",
+        "kind": "event",
+        "x": 1680,
+        "y": 352,
+        "data": {
+          "category": "Action"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "target_select_mxn95dhg_27531",
+        "fp": "targetOut",
+        "to": "target_select_mxn95dhg_27530",
+        "tp": "anchorIn"
+      },
+      {
+        "from": "filter_mxn95dhh_27534",
+        "fp": "filterOut",
+        "to": "filter_mxn95dhg_27533",
+        "tp": "filterInA"
+      },
+      {
+        "from": "filter_mxn95dhh_27536",
+        "fp": "filterOut",
+        "to": "filter_mxn95dhg_27533",
+        "tp": "filterInB"
+      },
+      {
+        "from": "target_select_mxn95dhg_27530",
+        "fp": "targetOut",
+        "to": "filter_mxn95dhg_27533",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxn95dhg_27533",
+        "fp": "targetOut",
+        "to": "target_read_mxn95dhg_27529",
+        "tp": "targetIn"
+      },
+      {
+        "from": "board_data_mxn95dhh_27544",
+        "fp": "varOut",
+        "to": "action_mxn95dhh_27542",
+        "tp": "valIn"
+      },
+      {
+        "from": "action_mxn95dhh_27542",
+        "fp": "execOut",
+        "to": "action_mxn95dhh_27546",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_read_mxn95dhg_27529",
+        "fp": "boolOut",
+        "to": "event_mxn9c0vm_30749",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_mxn9c0vm_30749",
+        "fp": "execOut",
+        "to": "action_mxn95dhh_27542",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Deal damage equal to the ATK of this card to an enemy unit in this lane, and then this card can't strike until the end of the turn."
+}

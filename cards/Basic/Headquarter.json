@@ -1,0 +1,113 @@
+{
+  "id": "headquarter",
+  "sequenceId": 44,
+  "name": "Headquarter",
+  "type": "Building",
+  "group": "Basic",
+  "cost": {
+    "regular": 4,
+    "gold": 1
+  },
+  "stats": {
+    "hp": 5
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2475367014621562058/F17E5C54C2A22ECB05A929EDC02FBD9BBCA26571/",
+  "imageSources": [
+    "1l03A6HDnxsPFEyDPEX6Dqhq9jYSfeT2L",
+    "https://lh3.googleusercontent.com/d/1l03A6HDnxsPFEyDPEX6Dqhq9jYSfeT2L=w480"
+  ],
+  "abilities": [
+    {
+      "id": "headquarter_action_1",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "require": "zone_extract('self', 'SCRAPYARD', 'count', 'type=unit;max_cost=2') >= 1",
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "unit",
+            "max_cost": 2
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND",
+          "to_side": "self"
+        }
+      ],
+      "text": "Add a cost 2 or below unit from your SY to your hand."
+    },
+    {
+      "id": "headquarter_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "require": "target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"type\":\"unit\"}') >= 1",
+      "run": [
+        {
+          "action": "buff",
+          "target": {
+            "select": "any_ally",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            },
+            "type": "unit"
+          },
+          "atk": 1,
+          "hp": 1,
+          "permanent": true
+        }
+      ],
+      "text": "Give +1/+1 to a ally unit."
+    },
+    {
+      "id": "headquarter_action_3",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        }
+      ],
+      "text": "Draw a card."
+    },
+    {
+      "id": "headquarter_action_4",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "require": "target_count('json:{\"select\":\"all_enemies\",\"target_spec\":{\"scope\":{\"side\":\"enemy\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1",
+      "run": [
+        {
+          "action": "damage",
+          "target": "any_enemy",
+          "value": 3
+        }
+      ],
+      "text": "Deal 3 damage to an enemy card."
+    }
+  ],
+  "effect": "Add a cost 2 or below unit from your SY to your hand. Give +1/+1 to a ally unit. Draw a card. Deal 3 damage to an enemy card."
+}

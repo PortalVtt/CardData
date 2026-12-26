@@ -1,0 +1,177 @@
+{
+  "id": "usanami-hime",
+  "sequenceId": 476,
+  "name": "Usanami Hime",
+  "type": "Unit",
+  "group": "Unreality",
+  "cost": {
+    "regular": 6
+  },
+  "stats": {
+    "atk": 4,
+    "hp": 5
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11229670781322485168/46CD3B8E1F94B93403BDA87C1A171AB988D87062/",
+  "abilities": [
+    {
+      "id": "hime_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "draw",
+          "player": "self",
+          "value": "(context.holding_overgold >= 1) ? (3) : (2)"
+        }
+      ],
+      "text": "Draw 2 cards. Overgold(1): Draw 3 instead."
+    },
+    {
+      "id": "hime_passive_2",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "all_enemies",
+          "atk": -1,
+          "hp": 0,
+          "duration": "turn"
+        }
+      ],
+      "aura": {
+        "target": "all_enemies",
+        "atk": -1,
+        "hp": 0
+      },
+      "text": "All enemy units in the same lane as Ads Break gain -1/-0 (Unique) You can shuffle any allied cards that cost 2 or higher into your Deck to subtract X cost from this card to deploy it."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1lgs32r:494",
+    "nodes": [
+      {
+        "id": "event_mxgtgw0c_15300",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "hime_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Draw 2 cards. Overgold(1): Draw 3 instead."
+        }
+      },
+      {
+        "id": "action_mxgtgw0c_15301",
+        "kind": "action",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "actionType": "draw",
+          "value": "context.holding_overgold >= 1 ? 3 : 2",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgtgw0c_15303",
+        "kind": "math_expr",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "mathOp": "ternary",
+          "valA": "3",
+          "valB": "2",
+          "defaultCond": "true"
+        }
+      },
+      {
+        "id": "overgold_hold_check_mxgtgw0c_15305",
+        "kind": "overgold_hold_check",
+        "x": 32,
+        "y": 288
+      },
+      {
+        "id": "event_mxgtgw0c_15307",
+        "kind": "event",
+        "x": 32,
+        "y": 688,
+        "data": {
+          "abilityId": "hime_passive_2",
+          "category": "Passive",
+          "text": "(Passive) All enemy units in the same lane as Ads Break gain -1/-0"
+        }
+      },
+      {
+        "id": "aura_mxgtgw0c_15308",
+        "kind": "aura",
+        "x": 416,
+        "y": 624,
+        "data": {
+          "subMode": "stat_keyword",
+          "target": "all_enemies",
+          "atk": -1,
+          "hp": 0
+        }
+      },
+      {
+        "id": "action_mxgtgw0c_15310",
+        "kind": "action",
+        "x": 800,
+        "y": 592,
+        "data": {
+          "actionType": "buff",
+          "target": "all_enemies",
+          "atk": -1,
+          "hp": 0,
+          "duration": "turn",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgtgw0c_15300",
+        "fp": "execOut",
+        "to": "action_mxgtgw0c_15301",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgtgw0c_15303",
+        "fp": "varOut",
+        "to": "action_mxgtgw0c_15301",
+        "tp": "valIn"
+      },
+      {
+        "from": "overgold_hold_check_mxgtgw0c_15305",
+        "fp": "boolOut",
+        "to": "math_expr_mxgtgw0c_15303",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_mxgtgw0c_15307",
+        "fp": "execOut",
+        "to": "aura_mxgtgw0c_15308",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "aura_mxgtgw0c_15308",
+        "fp": "execOut",
+        "to": "action_mxgtgw0c_15310",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Draw 2 cards. Overgold(1): Draw 3 instead. All enemy units in the same lane as Ads Break gain -1/-0 (Unique) You can shuffle any allied cards that cost 2 or higher into your Deck to subtract X cost from this card to deploy it."
+}

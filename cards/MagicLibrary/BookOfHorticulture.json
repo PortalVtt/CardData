@@ -1,0 +1,230 @@
+{
+  "id": "book-of-horticulture",
+  "sequenceId": 1061,
+  "name": "Book of Horticulture",
+  "type": "Support",
+  "group": "Magic Library",
+  "cost": {
+    "regular": 1
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2492268754998095022/0FC35B6FBEBCF417884405BD72E2A9F66CDE1873/",
+  "abilities": [
+    {
+      "id": "book_of_horticulture_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "commander.scrapyard_count >= 1",
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "name": "Book of Horticulture"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            },
+            {
+              "action": "move_zone",
+              "target": "self",
+              "to_zone": "VOID",
+              "to_side": "self"
+            }
+          ],
+          "else": [
+            {
+              "action": "choice",
+              "prompt": "Choose an ability effect:",
+              "pick_count": 1,
+              "optionLabels": [
+                "Create a Farm Fields (Soft Deploy)",
+                "Destroy all allied Farm Fields"
+              ],
+              "options": [
+                {
+                  "label": "Create a Farm Fields (Soft Deploy)",
+                  "effects": []
+                },
+                {
+                  "label": "Destroy all allied Farm Fields",
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "If you have a Book of Horticulture in your SY, add it to your hand then void this card. If you don't have. Active one of the following effects. - Create a Farm Field. Soft deploy it. - Destroy all allied Farm Fields."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "w2dfmb:914",
+    "nodes": [
+      {
+        "id": "event_mxgt1p7b_69384",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "book_of_horticulture_play_1",
+          "category": "Play",
+          "text": "If you have a Book of Horticulture in your SY, add it to your hand then void this card. \nIf you don't have. Active one of the following effects.\n- Create a Farm Field. Soft deploy it.\n- Destroy all allied Farm Fields."
+        }
+      },
+      {
+        "id": "control_if_mxgt1p7b_69385",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "commander.scrapyard_count >= 1"
+        }
+      },
+      {
+        "id": "cond_compare_mxgt1p7b_69387",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgt1p7b_69389",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "commander.scrapyard_count"
+        }
+      },
+      {
+        "id": "action_mxgt1p7b_69391",
+        "kind": "action",
+        "x": 1184,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Book of Horticulture",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt1p7b_69393",
+        "kind": "action",
+        "x": 1568,
+        "y": 96,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "action_mxgt1p7b_69396",
+        "kind": "action",
+        "x": 1952,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "VOID",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "control_choice_mxgt1p7b_69398",
+        "kind": "control_choice",
+        "x": 1184,
+        "y": 480,
+        "data": {
+          "pickCount": 1,
+          "prompt": "Choose an ability effect:",
+          "optionLabels": [
+            "Create a Farm Fields (Soft Deploy)",
+            "Destroy all allied Farm Fields"
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt1p7b_69384",
+        "fp": "execOut",
+        "to": "control_if_mxgt1p7b_69385",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgt1p7b_69387",
+        "fp": "boolOut",
+        "to": "control_if_mxgt1p7b_69385",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgt1p7b_69389",
+        "fp": "varOut",
+        "to": "cond_compare_mxgt1p7b_69387",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgt1p7b_69385",
+        "fp": "thenOut",
+        "to": "action_mxgt1p7b_69391",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1p7b_69391",
+        "fp": "execOut",
+        "to": "action_mxgt1p7b_69393",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1p7b_69391",
+        "fp": "targetOut",
+        "to": "action_mxgt1p7b_69393",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt1p7b_69393",
+        "fp": "execOut",
+        "to": "action_mxgt1p7b_69396",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxgt1p7b_69385",
+        "fp": "elseOut",
+        "to": "control_choice_mxgt1p7b_69398",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "If you have a Book of Horticulture in your SY, add it to your hand then void this card. If you don't have. Active one of the following effects. - Create a Farm Field. Soft deploy it. - Destroy all allied Farm Fields."
+}

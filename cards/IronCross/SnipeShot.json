@@ -1,0 +1,108 @@
+{
+  "id": "snipe-shot",
+  "sequenceId": 552,
+  "name": "Snipe Shot",
+  "type": "Support",
+  "group": "Iron Cross",
+  "cost": {
+    "regular": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13742998506955696692/AB790EBCA315BFBD2AE8227B4EDD460009D922EA/",
+  "abilities": [
+    {
+      "id": "snipe_shot_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": "board.ally.count_group('Iron Cross') >= 1",
+      "run": [
+        {
+          "action": "damage",
+          "target": "any_enemy",
+          "value": 2
+        }
+      ],
+      "text": "You can only play this card if you have at least 1 allied Iron Cross card, or if all cards in your SY are Iron Cross cards (at least 1). Deal 2 damage to an enemy card."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "7o2kz4:356",
+    "nodes": [
+      {
+        "id": "event_mxgsvir6_56804",
+        "kind": "event",
+        "x": 800,
+        "y": 64,
+        "data": {
+          "abilityId": "snipe_shot_play_1",
+          "category": "Play",
+          "text": "You can only play this card if you have at least 1 allied Iron Cross card, or if all cards in your SY are Iron Cross cards (at least 1). Deal 2 damage to an enemy card.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsvir6_56805",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 64,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "let_var_mxgsvir6_56807",
+        "kind": "let_var",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_group('Iron Cross')"
+        }
+      },
+      {
+        "id": "action_mxgsvir6_56809",
+        "kind": "action",
+        "x": 1184,
+        "y": 32,
+        "data": {
+          "actionType": "damage",
+          "target": "any_enemy",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "cond_compare_mxgsvir6_56805",
+        "fp": "boolOut",
+        "to": "event_mxgsvir6_56804",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgsvir6_56807",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsvir6_56805",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxgsvir6_56804",
+        "fp": "execOut",
+        "to": "action_mxgsvir6_56809",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "You can only play this card if you have at least 1 allied Iron Cross card, or if all cards in your SY are Iron Cross cards (at least 1). Deal 2 damage to an enemy card."
+}

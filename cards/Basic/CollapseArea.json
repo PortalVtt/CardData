@@ -1,0 +1,84 @@
+{
+  "id": "collapse-area",
+  "sequenceId": 76,
+  "name": "Collapse Area",
+  "type": "Field",
+  "group": "Basic",
+  "cost": {
+    "regular": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2462986576126257056/37FB828CA31077472984F044232A648447753B7D/",
+  "abilities": [
+    {
+      "id": "collapse_area_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "destroy",
+          "target": {
+            "select": "all_in_lane",
+            "where": "target.type == 'BUILDING'",
+            "lane_filter": [
+              {
+                "kind": "same_lane"
+              }
+            ],
+            "target_spec": {
+              "scope": {
+                "side": "any",
+                "kinds": [
+                  "building"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "same"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          }
+        }
+      ],
+      "text": "Destroy all buildings in this lane."
+    },
+    {
+      "id": "collapse_area_passive_2",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "cannotDeployInLane": true,
+          "deployBanCardType": "building",
+          "deployBanSide": "both"
+        }
+      },
+      "text": "Neither player deploys building in this lane."
+    }
+  ],
+  "effect": "Destroy all buildings in this lane. Neither player deploys building in this lane.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1d12gvq:701",
+    "nodes": [
+      {"id":"event_mxn8qo24_18673","kind":"event","x":32,"y":32,"data":{"abilityId":"collapse_area_arrival_1","category":"Arrival","triggerDestroyLaneScope":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"Destroy all buildings in this lane."}},
+      {"id":"action_mxn8qo24_18674","kind":"action","x":688,"y":-368,"data":{"actionType":"destroy","target":"all_in_lane","stealMode":"hand_random","destinationLane":"same_lane","batchArrival":"per_card","intoMode":"card","grantMode":"grant","recoverMode":"recover_used","targetSpec":{"scope":{"side":"any","kinds":["building"]},"lane":{"kind":"same"},"pick":{"policy":"all"}}}},
+      {"id":"event_mxn8qo24_18676","kind":"event","x":32,"y":384,"data":{"abilityId":"collapse_area_passive_2","category":"Passive","triggerDestroyLaneScope":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"Neither player deploys building in this lane."}},
+      {"id":"aura_mxn8qwal_18679","kind":"aura","x":688,"y":384,"data":{"subMode":"restriction_immunity","restrictionRule":"cannotDeployInLane","restrictions":{"cannotDeployInLane":true,"deployBanCardType":"building","deployBanSide":"both"}}}
+    ],
+    "edges": [
+      {"from":"event_mxn8qo24_18673","fp":"execOut","to":"action_mxn8qo24_18674","tp":"execIn","exec":1},
+      {"from":"event_mxn8qo24_18676","fp":"execOut","to":"aura_mxn8qwal_18679","tp":"execIn","exec":1}
+    ]
+  }
+}

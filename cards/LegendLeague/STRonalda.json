@@ -1,0 +1,309 @@
+{
+  "id": "st-ronalda",
+  "sequenceId": 393,
+  "name": "ST Ronalda",
+  "type": "Unit",
+  "group": "Legend League",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/10562885482297624295/A8D189C383BCA392C19EC11BB776BC2BAB1969EF/",
+  "abilities": [
+    {
+      "id": "st_ronalda_reaction_1",
+      "type": "Reaction",
+      "trigger": "Deploy",
+      "flags": [
+        "Innate"
+      ],
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "modify_attacks",
+          "target": "self",
+          "attack_op": "add",
+          "value": 1
+        },
+        {
+          "action": "add_status",
+          "target": "self",
+          "status": "Haste"
+        }
+      ],
+      "text": "Innate: If the enemy \"Winner's Sphere\" comes into this lane by an allied card effect, gain 1 attack and Haste (Reaction) Strike(Clash): If the enemy card is a \"Winner's Sphere\", deal damage to an enemy commander equal to the ATK of this card.",
+      "triggerFilterType": "unit",
+      "triggerFilterName": "Winner's Sphere"
+    },
+    {
+      "id": "st_ronalda_reaction_2",
+      "type": "Reaction",
+      "trigger": "Strike(Clash)",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_commander",
+          "value": "self.atk"
+        }
+      ],
+      "text": "Strike(Clash): If the enemy card is a \"Winner's Sphere\", deal damage to an enemy commander equal to the ATK of this card."
+    },
+    {
+      "id": "st_ronalda_unique_3",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "require": "board.enemy.count_name(\"Winner's Sphere\") == 0",
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "Winner's Sphere",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "to_side": "enemy",
+          "soft_deploy": false
+        }
+      ],
+      "text": "When this card is placed on your side of the battlefield while the enemy doesn't have a \"Winner's Sphere\" on the battlefield, create a Winner's Sphere. The enemy must deploy it."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1dxggr8:1284",
+    "nodes": [
+      {
+        "id": "event_mxgt032l_59744",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "st_ronalda_reaction_1",
+          "category": "Reaction",
+          "trigger": "Deploy",
+          "flags": [
+            "Innate"
+          ],
+          "triggerFilterName": "Winner's Sphere",
+          "triggerFilterType": "unit",
+          "text": "(Reaction) Innate: If the enemy \"Winner's Sphere\" comes into this lane by an allied card effect, gain 1 attack and Haste"
+        }
+      },
+      {
+        "id": "action_mxgt032m_59745",
+        "kind": "action",
+        "x": 416,
+        "y": 64,
+        "data": {
+          "actionType": "modify_attacks",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt032m_59747",
+        "kind": "action",
+        "x": 800,
+        "y": 80,
+        "data": {
+          "actionType": "add_status",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgt032m_59749",
+        "kind": "event",
+        "x": 32,
+        "y": 464,
+        "data": {
+          "abilityId": "st_ronalda_reaction_2",
+          "category": "Reaction",
+          "trigger": "Strike(Clash)",
+          "text": "(Reaction) Strike(Clash): If the enemy card is a \"Winner's Sphere\", deal damage to an enemy commander equal to the ATK of this card."
+        }
+      },
+      {
+        "id": "action_mxgt032m_59750",
+        "kind": "action",
+        "x": 416,
+        "y": 560,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_commander",
+          "value": "self.atk",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgt032m_59752",
+        "kind": "board_data",
+        "x": 32,
+        "y": 720,
+        "data": {
+          "field": "self.atk"
+        }
+      },
+      {
+        "id": "event_mxgt032m_59754",
+        "kind": "event",
+        "x": 32,
+        "y": 1008,
+        "data": {
+          "abilityId": "st_ronalda_unique_3",
+          "category": "Unique",
+          "text": "(Unique) When this card is placed on your side of the battlefield while the enemy doesn't have a \"Winner's Sphere\" on the battlefield, create a Winner's Sphere. The enemy must deploy it."
+        }
+      },
+      {
+        "id": "control_if_mxgt032m_59755",
+        "kind": "control_if",
+        "x": 800,
+        "y": 1120,
+        "data": {
+          "condition": "board.enemy.count_name(\"Winner's Sphere\") == 0",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgt032m_59757",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 1248,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "0"
+        }
+      },
+      {
+        "id": "let_var_mxgt032m_59759",
+        "kind": "let_var",
+        "x": 32,
+        "y": 1264,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.enemy.count_name(\"Winner's Sphere\")"
+        }
+      },
+      {
+        "id": "action_mxgt032m_59761",
+        "kind": "action",
+        "x": 1184,
+        "y": 1088,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "Winner's Sphere",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt032m_59763",
+        "kind": "action",
+        "x": 1568,
+        "y": 1104,
+        "data": {
+          "actionType": "deploy",
+          "toSide": "enemy"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt032l_59744",
+        "fp": "execOut",
+        "to": "action_mxgt032m_59745",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt032m_59745",
+        "fp": "execOut",
+        "to": "action_mxgt032m_59747",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgt032m_59749",
+        "fp": "execOut",
+        "to": "action_mxgt032m_59750",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgt032m_59752",
+        "fp": "varOut",
+        "to": "action_mxgt032m_59750",
+        "tp": "valIn"
+      },
+      {
+        "from": "event_mxgt032m_59754",
+        "fp": "execOut",
+        "to": "control_if_mxgt032m_59755",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgt032m_59757",
+        "fp": "boolOut",
+        "to": "control_if_mxgt032m_59755",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgt032m_59759",
+        "fp": "varOut",
+        "to": "cond_compare_mxgt032m_59757",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgt032m_59755",
+        "fp": "thenOut",
+        "to": "action_mxgt032m_59761",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt032m_59761",
+        "fp": "execOut",
+        "to": "action_mxgt032m_59763",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt032m_59761",
+        "fp": "targetOut",
+        "to": "action_mxgt032m_59763",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Innate: If the enemy \"Winner's Sphere\" comes into this lane by an allied card effect, gain 1 attack and Haste (Reaction) Strike(Clash): If the enemy card is a \"Winner's Sphere\", deal damage to an enemy commander equal to the ATK of this card. When this card is placed on your side of the battlefield while the enemy doesn't have a \"Winner's Sphere\" on the battlefield, create a Winner's Sphere. The enemy must deploy it."
+}

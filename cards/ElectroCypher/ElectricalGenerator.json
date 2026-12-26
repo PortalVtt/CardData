@@ -1,0 +1,229 @@
+{
+  "id": "electrical-generator",
+  "sequenceId": 324,
+  "name": "Electrical Generator",
+  "type": "Building",
+  "group": "Electro Cypher",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2495648990714640535/A4E27AC6B78BF0B00BD8FD8A5159EEFCB05B01B6/",
+  "abilities": [
+    {
+      "id": "electrical_generator_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": 2
+        }
+      ],
+      "text": "Add 2 counters to this card."
+    },
+    {
+      "id": "electrical_generator_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "require": "self.counters >= 4",
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": -4
+        },
+        {
+          "action": "recover_die",
+          "value": 1
+        }
+      ],
+      "text": "Remove 4 counter on this card, then recover 1 dice."
+    },
+    {
+      "id": "electrical_generator_reaction_3",
+      "type": "Reaction",
+      "trigger": "StartOfTurn",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": 2
+        }
+      ],
+      "text": "At the start of the turn, add 2 counters to this card."
+    },
+    {
+      "id": "electrical_generator_passive_4",
+      "type": "Passive",
+      "text": "At the start of the turn, add 2 counters to this card."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1l3am3c:689",
+    "nodes": [
+      {
+        "id": "event_mxgsoohj_43318",
+        "kind": "event",
+        "x": 32,
+        "y": 64,
+        "data": {
+          "abilityId": "electrical_generator_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Add 2 counters to this card."
+        }
+      },
+      {
+        "id": "action_mxgsoohj_43319",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "counter",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsoohj_43321",
+        "kind": "event",
+        "x": 800,
+        "y": 432,
+        "data": {
+          "abilityId": "electrical_generator_action_2",
+          "category": "Action",
+          "text": "(Action) Remove 4 counter on this card, then recover 1 dice.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsoohj_43322",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 432,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "4"
+        }
+      },
+      {
+        "id": "board_data_mxgsoohj_43324",
+        "kind": "board_data",
+        "x": 32,
+        "y": 448,
+        "data": {
+          "field": "self.counters"
+        }
+      },
+      {
+        "id": "action_mxgsoohj_43326",
+        "kind": "action",
+        "x": 1184,
+        "y": 400,
+        "data": {
+          "actionType": "counter",
+          "value": -4,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsoohk_43328",
+        "kind": "action",
+        "x": 1568,
+        "y": 416,
+        "data": {
+          "actionType": "recover_die",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsoohk_43330",
+        "kind": "event",
+        "x": 32,
+        "y": 800,
+        "data": {
+          "abilityId": "electrical_generator_reaction_3",
+          "category": "Reaction",
+          "trigger": "StartOfTurn",
+          "text": "(Passive) At the start of the turn, add 2 counters to this card."
+        }
+      },
+      {
+        "id": "action_mxgsoohk_43331",
+        "kind": "action",
+        "x": 416,
+        "y": 768,
+        "data": {
+          "actionType": "counter",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsoohj_43318",
+        "fp": "execOut",
+        "to": "action_mxgsoohj_43319",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsoohj_43322",
+        "fp": "boolOut",
+        "to": "event_mxgsoohj_43321",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsoohj_43324",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsoohj_43322",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxgsoohj_43321",
+        "fp": "execOut",
+        "to": "action_mxgsoohj_43326",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsoohj_43326",
+        "fp": "execOut",
+        "to": "action_mxgsoohk_43328",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsoohk_43330",
+        "fp": "execOut",
+        "to": "action_mxgsoohk_43331",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Add 2 counters to this card. Remove 4 counter on this card, then recover 1 dice. At the start of the turn, add 2 counters to this card."
+}

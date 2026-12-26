@@ -1,0 +1,453 @@
+{
+  "id": "sniper-specialist",
+  "sequenceId": 31,
+  "name": "Sniper Specialist",
+  "type": "Unit",
+  "group": "Basic",
+  "cost": {
+    "regular": 4
+  },
+  "stats": {
+    "atk": 4,
+    "hp": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12885713087923217145/E279F6735524AA3B49A0D512ABC9B74A3CEF93DF/",
+  "imageSources": [
+    "1QBPTg8UT4gt6P081BNNohSGq7VzC5sOB",
+    "https://lh3.googleusercontent.com/d/1QBPTg8UT4gt6P081BNNohSGq7VzC5sOB=w480"
+  ],
+  "abilities": [
+    {
+      "id": "sniper_specialist_reaction_1",
+      "type": "Reaction",
+      "trigger": "StartOfTurn",
+      "flags": [
+        "Innate"
+      ],
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "require": "get_card_var(\"flag\") == 1",
+      "run": [
+        {
+          "action": "deploy",
+          "target": "self",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": true
+        },
+        {
+          "action": "set_var",
+          "varScope": "self_card",
+          "varName": "flag",
+          "varOp": "set",
+          "value": 0
+        }
+      ],
+      "text": "At the start of the turn. Innate,Reserve: If this card is in your reserve because it was sent from the battlefield, deploy this card."
+    },
+    {
+      "id": "sniper-specialist_reaction_2",
+      "type": "Reaction",
+      "trigger": "StartOfBattlePhase",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "RESERVE",
+          "reserve_slot_mode": "ask"
+        },
+        {
+          "action": "set_var",
+          "varScope": "self_card",
+          "varName": "flag",
+          "varOp": "set",
+          "value": 1
+        },
+        {
+          "if": "target_count('json:{\"select\":\"all_enemies\",\"target_spec\":{\"scope\":{\"side\":\"enemy\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1",
+          "then": [
+            {
+              "action": "open_ui_modal",
+              "modalId": "ui_modal_mxms2ww8_3187",
+              "uiSteps": [
+                {
+                  "id": "ui_modal_mxms2ww8_3187_sec_0",
+                  "mode": "target",
+                  "targetSelector": "any_enemy"
+                }
+              ],
+              "midChain": true
+            },
+            {
+              "action": "damage",
+              "target": "target",
+              "value": "source.atk"
+            }
+          ],
+          "else": [
+            {
+              "action": "damage",
+              "target": "enemy_commander",
+              "value": "source.atk"
+            }
+          ]
+        }
+      ],
+      "text": "At the start of the battle phase. You can send this card to your reserve, then deal X damage to an enemy card. If it has no enemy card, deal to an enemy commander instead. X is equal to the ATK of this card."
+    },
+    {
+      "id": "sniper_specialist_unique_3",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": "all_allies",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "zeroAttacksPerTurn": true
+        }
+      },
+      "text": "This card can't strike, and has 0 attack per turn."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "99syw4:1900",
+    "nodes": [
+      {
+        "id": "event_mxmrzwe8_7",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "sniper_specialist_reaction_1",
+          "category": "Reaction",
+          "trigger": "StartOfTurn",
+          "flags": [
+            "Innate"
+          ],
+          "fromZone": "Reserve",
+          "text": "At the start of the turn. Innate,Reserve: If this card is in your reserve because it was sent from the battlefield, deploy this card.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "action_mxmrzweb_8",
+        "kind": "action",
+        "x": 544,
+        "y": 48,
+        "data": {
+          "actionType": "deploy",
+          "deploySource": "self",
+          "stealMode": "hand_random",
+          "toZone": "BATTLEFIELD",
+          "softDeploy": true,
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "control_if_mxmrzwec_13",
+        "kind": "control_if",
+        "x": 864,
+        "y": 800,
+        "data": {
+          "condition": "target_count('json:{\"select\":\"any_enemy\",\"lane_filter\":[{\"kind\":\"same_lane\"}],\"target_spec\":{\"scope\":{\"side\":\"enemy\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"relative_slots\",\"slots\":{\"center\":true}},\"filter\":{},\"pick\":{\"policy\":\"player\",\"count\":1},\"order\":{}}}') >= 1"
+        }
+      },
+      {
+        "id": "target_read_mxmrzwed_15",
+        "kind": "target_read",
+        "x": 480,
+        "y": 1024,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "board_data_mxmrzwed_21",
+        "kind": "board_data",
+        "x": 1248,
+        "y": 1344,
+        "data": {
+          "field": "source.atk"
+        }
+      },
+      {
+        "id": "action_mxmrzwee_23",
+        "kind": "action",
+        "x": 1248,
+        "y": 1072,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_commander",
+          "value": "source.atk",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": null
+        }
+      },
+      {
+        "id": "board_data_mxmrzwee_25",
+        "kind": "board_data",
+        "x": 864,
+        "y": 1040,
+        "data": {
+          "field": "source.atk"
+        }
+      },
+      {
+        "id": "event_mxmrzwee_27",
+        "kind": "event",
+        "x": 32,
+        "y": 1584,
+        "data": {
+          "abilityId": "sniper_specialist_unique_3",
+          "category": "Unique",
+          "text": "This card can't strike, and has 0 attack per turn."
+        }
+      },
+      {
+        "id": "aura_mxmrzwee_28",
+        "kind": "aura",
+        "x": 352,
+        "y": 1584,
+        "data": {
+          "subMode": "restriction_immunity",
+          "target": "all_allies",
+          "restrictionRule": "zeroAttacksPerTurn",
+          "restrictions": {
+            "zeroAttacksPerTurn": true
+          }
+        }
+      },
+      {
+        "id": "target_select_mxms1az3_1790",
+        "kind": "target_select",
+        "x": 32,
+        "y": 912,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "ui_modal_mxms2ww8_3187",
+        "kind": "ui_modal",
+        "x": 1248,
+        "y": 784,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "",
+              "mode": "target",
+              "title": "",
+              "prompt": "",
+              "target": "any_enemy",
+              "cardType": "",
+              "group": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_mxms7ug1_7514",
+        "kind": "action",
+        "x": 480,
+        "y": 528,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "RESERVE",
+          "reserveSlotMode": "ask"
+        }
+      },
+      {
+        "id": "event_mxms8s5m_8537",
+        "kind": "event",
+        "x": 48,
+        "y": 448,
+        "data": {
+          "category": "Reaction",
+          "trigger": "StartOfBattlePhase"
+        }
+      },
+      {
+        "id": "action_mxmsa3rv_11188",
+        "kind": "action",
+        "x": 1616,
+        "y": 784,
+        "data": {
+          "actionType": "damage"
+        }
+      },
+      {
+        "id": "action_mxmscei8_14179",
+        "kind": "action",
+        "x": 832,
+        "y": 416,
+        "data": {
+          "actionType": "set_var"
+        }
+      },
+      {
+        "id": "action_mxmsdcfe_373",
+        "kind": "action",
+        "x": 880,
+        "y": 48,
+        "data": {
+          "actionType": "set_var",
+          "value": "0"
+        }
+      },
+      {
+        "id": "cond_compare_mxmse8de_14183",
+        "kind": "cond_compare",
+        "x": 272,
+        "y": -224,
+        "data": {
+          "op": "==",
+          "right": "1"
+        }
+      },
+      {
+        "id": "var_read_mxmsf7wx_14188",
+        "kind": "var_read",
+        "x": -32,
+        "y": -240,
+        "data": {
+          "varScope": "self_card"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "target_read_mxmrzwed_15",
+        "fp": "boolOut",
+        "to": "control_if_mxmrzwec_13",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxmrzwec_13",
+        "fp": "elseOut",
+        "to": "action_mxmrzwee_23",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxmrzwee_25",
+        "fp": "varOut",
+        "to": "action_mxmrzwee_23",
+        "tp": "valIn"
+      },
+      {
+        "from": "event_mxmrzwee_27",
+        "fp": "execOut",
+        "to": "aura_mxmrzwee_28",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_mxms1az3_1790",
+        "fp": "targetOut",
+        "to": "target_read_mxmrzwed_15",
+        "tp": "targetIn"
+      },
+      {
+        "from": "control_if_mxmrzwec_13",
+        "fp": "thenOut",
+        "to": "ui_modal_mxms2ww8_3187",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxms8s5m_8537",
+        "fp": "execOut",
+        "to": "action_mxms7ug1_7514",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxms2ww8_3187",
+        "fp": "execOut",
+        "to": "action_mxmsa3rv_11188",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxms2ww8_3187",
+        "fp": "targetOut",
+        "to": "action_mxmsa3rv_11188",
+        "tp": "targetIn"
+      },
+      {
+        "from": "board_data_mxmrzwed_21",
+        "fp": "varOut",
+        "to": "action_mxmsa3rv_11188",
+        "tp": "valIn"
+      },
+      {
+        "from": "action_mxms7ug1_7514",
+        "fp": "execOut",
+        "to": "action_mxmscei8_14179",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxmscei8_14179",
+        "fp": "execOut",
+        "to": "control_if_mxmrzwec_13",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxmrzweb_8",
+        "fp": "execOut",
+        "to": "action_mxmsdcfe_373",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "var_read_mxmsf7wx_14188",
+        "fp": "varOut",
+        "to": "cond_compare_mxmse8de_14183",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxmse8de_14183",
+        "fp": "boolOut",
+        "to": "event_mxmrzwe8_7",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_mxmrzwe8_7",
+        "fp": "execOut",
+        "to": "action_mxmrzweb_8",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "At the start of the turn. Innate,Reserve: If this card is in your reserve because it was sent from the battlefield, deploy this card. At the start of the battle phase. You can send this card to your reserve, then deal X damage to an enemy card. If it has no enemy card, deal to an enemy commander instead. X is equal to the ATK of this card. This card can't strike, and has 0 attack per turn."
+}

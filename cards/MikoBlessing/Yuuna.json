@@ -1,0 +1,861 @@
+{
+  "id": "yuuna",
+  "sequenceId": 354,
+  "name": "Yuuna",
+  "type": "Unit",
+  "group": "Miko Blessing",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12476221541221207430/AEEEC7A18613F3204FA9AF106C14E3DE818067F6/",
+  "abilities": [
+    {
+      "id": "yuuna_action_1",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "pay": {
+        "cost": 1,
+        "optional": true
+      },
+      "require": "target_count('json:{\"select\":\"all_enemies\",\"lane_filter\":[{\"kind\":\"same_lane\"}],\"target_spec\":{\"scope\":{\"side\":\"enemy\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"relative_slots\",\"slots\":{\"center\":true}},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_my2x6ku9_0_mhc",
+          "mode": "pay",
+          "canSkip": true,
+          "optional": true,
+          "costType": "X",
+          "amountExpr": 1
+        }
+      ],
+      "run": [
+        {
+          "if": "context.pay_passed >= 1",
+          "then": [
+            {
+              "action": "damage",
+              "target": {
+                "select": "all_enemies",
+                "lane_filter": [
+                  {
+                    "kind": "same_lane"
+                  }
+                ],
+                "target_spec": {
+                  "scope": {
+                    "side": "enemy",
+                    "kinds": [
+                      "unit",
+                      "building"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "relative_slots",
+                    "slots": {
+                      "center": true
+                    }
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "all"
+                  },
+                  "order": {}
+                }
+              },
+              "value": 2
+            }
+          ],
+          "else": [
+            {
+              "action": "damage",
+              "target": {
+                "select": "all_enemies",
+                "lane_filter": [
+                  {
+                    "kind": "same_lane"
+                  }
+                ],
+                "target_spec": {
+                  "scope": {
+                    "side": "enemy",
+                    "kinds": [
+                      "unit",
+                      "building"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "relative_slots",
+                    "slots": {
+                      "center": true
+                    }
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "all"
+                  },
+                  "order": {}
+                }
+              },
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "Deal 1 damage to an enemy card in this lane. Cost(1): Deal 1 additional damage."
+    },
+    {
+      "id": "yuuna_reaction_2",
+      "type": "Reaction",
+      "trigger": "Deploy",
+      "textDisplayOnly": true,
+      "require": "commander.unused_gold_count + commander.used_gold_count >= 1",
+      "run": [
+        {
+          "action": "convert_die_gold",
+          "value": 1,
+          "convert_mode": "ally_gold_to_reg",
+          "convertMode": "ally_gold_to_reg"
+        },
+        {
+          "action": "search",
+          "from_zone": "WIRED",
+          "target": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "DECK"
+            ],
+            "search_pool": {
+              "group": "Miko Blessing"
+            }
+          },
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Miko Blessing"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
+        },
+        {
+          "action": "remove_ability",
+          "target": "self",
+          "match_mode": "self",
+          "remove_self": true,
+          "ability_category": "Passive",
+          "remove_scope": "all"
+        }
+      ],
+      "text": "When an allied card is deployed, you can change 1 die with a gold cost to a regular cost, then add a Miko Blessing card from your Deck to your hand and remove this effect.",
+      "triggerFilterSide": "ally",
+      "triggerExcludeSelf": true
+    },
+    {
+      "id": "yuuna_unique_3",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "require": {
+        "all": [
+          {
+            "all": [
+              "target_count('json:{\"select\":\"ally_cards\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"property\",\"prop\":\"ability_category\",\"op\":\"eq\",\"value\":\"Arrival\"}]}') >= 1",
+              "target_count('json:{\"select\":\"ally_cards\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"property\",\"prop\":\"ability_category\",\"op\":\"eq\",\"value\":\"Arrival\"}]}') >= 1"
+            ]
+          },
+          "target_count('json:{\"select\":\"ally_cards\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"property\",\"prop\":\"ability_category\",\"op\":\"eq\",\"value\":\"Arrival\"}]}') >= 1"
+        ]
+      },
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "negate_ability",
+        "negateScope": "category",
+        "negateCategory": "non_unique",
+        "activeIf": "target_count('json:{\"select\":\"ally_cards\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"property\",\"prop\":\"ability_category\",\"op\":\"eq\",\"value\":\"Arrival\"}]}') >= 1"
+      },
+      "text": "While you have at least 1 allied card that has an (Arrival) effect, negate all effects of this card."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "ffcxj5:13",
+    "nodes": [
+      {
+        "id": "event_my2yuqwq_2",
+        "kind": "event",
+        "x": 832,
+        "y": 64,
+        "data": {
+          "abilityId": "yuuna_action_1",
+          "category": "Action",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Deal 1 damage to an enemy card in this lane. Cost(1): Deal 1 additional damage.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "ui_modal_my2yuqwr_3",
+        "kind": "ui_modal",
+        "x": 1216,
+        "y": 32,
+        "data": {
+          "modalAction": "open",
+          "canSkip": true,
+          "sections": [
+            {
+              "id": "sec_my2x6ku9_0_mhc",
+              "mode": "pay",
+              "promptMode": "pay",
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": true,
+              "costType": "X",
+              "amountExpr": 1,
+              "target": "any_enemy",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterToken": "",
+              "filterName": "",
+              "poolCardNames": "",
+              "poolDistinctBy": "",
+              "poolExcludeSelf": false,
+              "costFilterMode": "none",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "canSkip": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "target_read_my2yuqws_5",
+        "kind": "target_read",
+        "x": 448,
+        "y": 64,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "target_select_my2yuqwt_6",
+        "kind": "target_select",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "center": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "control_if_my2yuqwu_9",
+        "kind": "control_if",
+        "x": 1600,
+        "y": 224,
+        "data": {
+          "condition": "context.pay_passed >= 1"
+        }
+      },
+      {
+        "id": "cond_compare_my2yuqwv_11",
+        "kind": "cond_compare",
+        "x": 1216,
+        "y": 384,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_my2yuqww_13",
+        "kind": "board_data",
+        "x": 832,
+        "y": 352,
+        "data": {
+          "field": "context.pay_passed"
+        }
+      },
+      {
+        "id": "action_my2yuqwy_15",
+        "kind": "action",
+        "x": 1984,
+        "y": 192,
+        "data": {
+          "actionType": "damage",
+          "target": "all_enemies",
+          "value": 2,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 2,
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "center": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "action_my2yuqwy_17",
+        "kind": "action",
+        "x": 1984,
+        "y": 528,
+        "data": {
+          "actionType": "damage",
+          "target": "all_enemies",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "center": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "event_my2yuqwy_19",
+        "kind": "event",
+        "x": 1184,
+        "y": 928,
+        "data": {
+          "abilityId": "yuuna_reaction_2",
+          "category": "Reaction",
+          "trigger": "Deploy",
+          "triggerFilterSide": "ally",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerExcludeSelf": true,
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "When an allied card is deployed, you can change 1 die with a gold cost to a regular cost, then add a Miko Blessing card from your Deck to your hand and remove this effect.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_compare_my2yuqwy_20",
+        "kind": "cond_compare",
+        "x": 800,
+        "y": 1008,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "math_expr_my2yuqwz_22",
+        "kind": "math_expr",
+        "x": 416,
+        "y": 1008,
+        "data": {
+          "valA": "0",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "board_data_my2yuqwz_24",
+        "kind": "board_data",
+        "x": 32,
+        "y": 896,
+        "data": {
+          "field": "commander.unused_gold_count"
+        }
+      },
+      {
+        "id": "board_data_my2yuqwz_26",
+        "kind": "board_data",
+        "x": 32,
+        "y": 1136,
+        "data": {
+          "field": "commander.used_gold_count"
+        }
+      },
+      {
+        "id": "action_my2yuqwz_28",
+        "kind": "action",
+        "x": 1568,
+        "y": 976,
+        "data": {
+          "actionType": "convert_die_gold",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "convertMode": "ally_gold_to_reg"
+        }
+      },
+      {
+        "id": "action_my2yuqwz_30",
+        "kind": "action",
+        "x": 1952,
+        "y": 928,
+        "data": {
+          "actionType": "search",
+          "target": "batch_zone_cards",
+          "value": 1,
+          "fromZone": "WIRED",
+          "stealMode": "hand_random",
+          "fromZones": [
+            "WIRED"
+          ],
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Miko Blessing",
+          "countMode": "exact",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_my2yuqx0_32",
+        "kind": "action",
+        "x": 2336,
+        "y": 944,
+        "data": {
+          "actionType": "move_zone",
+          "target": "searched_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "HAND",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_my2yuqx0_35",
+        "kind": "action",
+        "x": 2720,
+        "y": 976,
+        "data": {
+          "actionType": "remove_ability",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "abilityCategory": "Passive",
+          "recoverMode": "recover_used",
+          "matchMode": "self",
+          "removeSelf": true,
+          "removeScope": "all"
+        }
+      },
+      {
+        "id": "event_my2yuqx0_37",
+        "kind": "event",
+        "x": 1600,
+        "y": 1584,
+        "data": {
+          "abilityId": "yuuna_unique_3",
+          "category": "Unique",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "While you have at least 1 allied card that has an (Arrival) effect, negate all effects of this card.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_logic_my2yuqx0_38",
+        "kind": "cond_logic",
+        "x": 1216,
+        "y": 1584,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "target_read_my2yuqx0_40",
+        "kind": "target_read",
+        "x": 832,
+        "y": 1440,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "target_select_my2yuqx0_41",
+        "kind": "target_select",
+        "x": 32,
+        "y": 1424,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "card"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_my2yuqx0_42",
+        "kind": "filter",
+        "x": 448,
+        "y": 1424,
+        "data": {
+          "filterOp": "keyword",
+          "propKind": "ability_category",
+          "abilityOp": "eq"
+        }
+      },
+      {
+        "id": "target_read_my2yuqx0_47",
+        "kind": "target_read",
+        "x": 832,
+        "y": 1728,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "filter_my2yuqx0_49",
+        "kind": "filter",
+        "x": 448,
+        "y": 1728,
+        "data": {
+          "filterOp": "keyword",
+          "propKind": "ability_category",
+          "abilityOp": "eq"
+        }
+      },
+      {
+        "id": "aura_my2yuqx0_54",
+        "kind": "aura",
+        "x": 1984,
+        "y": 1680,
+        "data": {
+          "subMode": "negate_ability",
+          "target": "self",
+          "negateCategory": "non_unique"
+        }
+      },
+      {
+        "id": "target_read_my2yuqx0_56",
+        "kind": "target_read",
+        "x": 1600,
+        "y": 1872,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "filter_my2yuqx0_58",
+        "kind": "filter",
+        "x": 1216,
+        "y": 1840,
+        "data": {
+          "filterOp": "keyword",
+          "propKind": "ability_category",
+          "abilityOp": "eq"
+        }
+      },
+      {
+        "id": "search_pool_yuuna_deck",
+        "kind": "search_pool",
+        "x": 1632,
+        "y": 1108,
+        "data": {
+          "poolGroup": "Miko Blessing"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_my2yuqwq_2",
+        "fp": "execOut",
+        "to": "ui_modal_my2yuqwr_3",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_my2yuqwt_6",
+        "fp": "targetOut",
+        "to": "target_read_my2yuqws_5",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_my2yuqws_5",
+        "fp": "boolOut",
+        "to": "event_my2yuqwq_2",
+        "tp": "condIn"
+      },
+      {
+        "from": "ui_modal_my2yuqwr_3",
+        "fp": "execOut",
+        "to": "control_if_my2yuqwu_9",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my2yuqwv_11",
+        "fp": "boolOut",
+        "to": "control_if_my2yuqwu_9",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_my2yuqww_13",
+        "fp": "varOut",
+        "to": "cond_compare_my2yuqwv_11",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_my2yuqwu_9",
+        "fp": "thenOut",
+        "to": "action_my2yuqwy_15",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my2yuqwu_9",
+        "fp": "elseOut",
+        "to": "action_my2yuqwy_17",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my2yuqwy_20",
+        "fp": "boolOut",
+        "to": "event_my2yuqwy_19",
+        "tp": "condIn"
+      },
+      {
+        "from": "math_expr_my2yuqwz_22",
+        "fp": "varOut",
+        "to": "cond_compare_my2yuqwy_20",
+        "tp": "leftIn"
+      },
+      {
+        "from": "board_data_my2yuqwz_24",
+        "fp": "varOut",
+        "to": "math_expr_my2yuqwz_22",
+        "tp": "valIn1"
+      },
+      {
+        "from": "board_data_my2yuqwz_26",
+        "fp": "varOut",
+        "to": "math_expr_my2yuqwz_22",
+        "tp": "valIn2"
+      },
+      {
+        "from": "event_my2yuqwy_19",
+        "fp": "execOut",
+        "to": "action_my2yuqwz_28",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my2yuqwz_28",
+        "fp": "execOut",
+        "to": "action_my2yuqwz_30",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my2yuqwz_30",
+        "fp": "execOut",
+        "to": "action_my2yuqx0_32",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my2yuqwz_30",
+        "fp": "targetOut",
+        "to": "action_my2yuqx0_32",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_my2yuqx0_32",
+        "fp": "execOut",
+        "to": "action_my2yuqx0_35",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_logic_my2yuqx0_38",
+        "fp": "boolOut",
+        "to": "event_my2yuqx0_37",
+        "tp": "condIn"
+      },
+      {
+        "from": "target_select_my2yuqx0_41",
+        "fp": "targetOut",
+        "to": "filter_my2yuqx0_42",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_my2yuqx0_42",
+        "fp": "targetOut",
+        "to": "target_read_my2yuqx0_40",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_my2yuqx0_40",
+        "fp": "boolOut",
+        "to": "cond_logic_my2yuqx0_38",
+        "tp": "condIn1"
+      },
+      {
+        "from": "target_select_my2yuqx0_41",
+        "fp": "targetOut",
+        "to": "filter_my2yuqx0_49",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_my2yuqx0_49",
+        "fp": "targetOut",
+        "to": "target_read_my2yuqx0_47",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_my2yuqx0_47",
+        "fp": "boolOut",
+        "to": "cond_logic_my2yuqx0_38",
+        "tp": "condIn2"
+      },
+      {
+        "from": "event_my2yuqx0_37",
+        "fp": "execOut",
+        "to": "aura_my2yuqx0_54",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_my2yuqx0_41",
+        "fp": "targetOut",
+        "to": "filter_my2yuqx0_58",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_my2yuqx0_58",
+        "fp": "targetOut",
+        "to": "target_read_my2yuqx0_56",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_my2yuqx0_56",
+        "fp": "boolOut",
+        "to": "aura_my2yuqx0_54",
+        "tp": "condIn"
+      },
+      {
+        "from": "search_pool_yuuna_deck",
+        "fp": "targetOut",
+        "to": "action_my2yuqwz_30",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Deal 1 damage to an enemy card in this lane. Cost(1): Deal 1 additional damage. When an allied card is deployed, you can change 1 die with a gold cost to a regular cost, then add a Miko Blessing card from your Deck to your hand and remove this effect. While you have at least 1 allied card that has an (Arrival) effect, negate all effects of this card."
+}

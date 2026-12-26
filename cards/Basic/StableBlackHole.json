@@ -1,0 +1,339 @@
+{
+  "id": "stable-black-hole",
+  "sequenceId": 68,
+  "name": "Stable Black Hole",
+  "type": "Support",
+  "group": "Basic",
+  "cost": {
+    "regular": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11406450008305184340/B00DC798840F339D71B01D06746D20F50AF962A6/",
+  "imageSources": [
+    "1DTMtmV0XeWNzb5bgTPV_GMeEyFZN9H9W",
+    "https://lh3.googleusercontent.com/d/1DTMtmV0XeWNzb5bgTPV_GMeEyFZN9H9W=w480"
+  ],
+  "abilities": [
+    {
+      "id": "stable_black_hole_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "turn_zone_redirect",
+          "from_zone": "ANY",
+          "to_zone": "SCRAPYARD",
+          "redirect_to": "VOID"
+        },
+        {
+          "if": "target_count('json:{\"select\":\"all_cards\",\"target_spec\":{\"scope\":{\"side\":\"any\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1",
+          "then": [
+            {
+              "action": "open_ui_modal",
+              "modalId": "modal_pay5",
+              "uiSteps": [
+                {
+                  "id": "ui_sbh_pay5",
+                  "mode": "pay",
+                  "canSkip": true,
+                  "optional": true,
+                  "title": "Cost(5): Void a card on the battlefield?",
+                  "costType": "regular",
+                  "amountExpr": 5
+                }
+              ],
+              "midChain": true
+            },
+            {
+              "action": "pay_cost",
+              "cost_type": "cost",
+              "value": 5,
+              "optional": true,
+              "fromUiModal": true
+            },
+            {
+              "if": "context.pay_passed >= 1",
+              "then": [
+                {
+                  "action": "open_ui_modal",
+                  "modalId": "modal_pick",
+                  "uiSteps": [
+                    {
+                      "id": "ui_sbh_target",
+                      "mode": "target",
+                      "title": "Void a card on the battlefield",
+                      "targetSelector": {
+                        "select": "all_cards",
+                        "target_spec": {
+                          "scope": {
+                            "side": "any",
+                            "kinds": [
+                              "card"
+                            ],
+                            "zones": [
+                              "board"
+                            ]
+                          },
+                          "lane": {
+                            "kind": "any"
+                          },
+                          "filter": {},
+                          "pick": {
+                            "policy": "all"
+                          },
+                          "order": {}
+                        }
+                      }
+                    }
+                  ],
+                  "midChain": true
+                },
+                {
+                  "action": "move_zone",
+                  "target": "target",
+                  "to_zone": "VOID"
+                }
+              ],
+              "fromUiModalGate": true
+            }
+          ]
+        }
+      ],
+      "text": "For the rest of this turn, any card sent to the SY is sent to void instead. (Destroyed cards can still activate (Demise) effects) Cost(5): Void a card on the battlefield."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "clcqkf:1379",
+    "nodes": [
+      {
+        "id": "ev_sbh",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "category": "Play",
+          "text": "For the rest of this turn, any card sent to the SY is sent to void instead. (Destroyed cards can still activate (Demise) effects) Cost(5): Void a card on the battlefield.",
+          "abilityId": "stable_black_hole_play_1"
+        }
+      },
+      {
+        "id": "act_tzr",
+        "kind": "action",
+        "x": 480,
+        "y": 64,
+        "data": {
+          "actionType": "turn_zone_redirect"
+        }
+      },
+      {
+        "id": "ts_board",
+        "kind": "target_select",
+        "x": 32,
+        "y": 368,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "any",
+              "kinds": [
+                "card"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "tr_exists",
+        "kind": "target_read",
+        "x": 480,
+        "y": 480,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "if_board",
+        "kind": "control_if",
+        "x": 880,
+        "y": 288
+      },
+      {
+        "id": "modal_pay5",
+        "kind": "ui_modal",
+        "x": 1264,
+        "y": 224,
+        "data": {
+          "modalAction": "open",
+          "title": "Cost(5): Void a card on the battlefield?",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "Cost(5): Void a card on the battlefield?",
+              "prompt": "",
+              "optional": true,
+              "costType": "regular",
+              "amountExpr": 5,
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "pay",
+              "id": "ui_sbh_pay5",
+              "mode": "pay",
+              "canSkip": true
+            }
+          ],
+          "canSkip": true
+        }
+      },
+      {
+        "id": "modal_pick",
+        "kind": "ui_modal",
+        "x": 1680,
+        "y": 336,
+        "data": {
+          "modalAction": "open",
+          "title": "Void a card on the battlefield",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "X",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "target",
+              "id": "ui_sbh_target",
+              "mode": "target",
+              "target": "any_card",
+              "targetSpec": {
+                "scope": {
+                  "side": "any",
+                  "kinds": [
+                    "card"
+                  ],
+                  "zones": [
+                    "board"
+                  ]
+                },
+                "pick": {
+                  "policy": "player",
+                  "count": 1
+                }
+              }
+            }
+          ],
+          "useDynamicInputs": true
+        }
+      },
+      {
+        "id": "act_void",
+        "kind": "action",
+        "x": 2096,
+        "y": 384,
+        "data": {
+          "actionType": "move_zone",
+          "target": "target",
+          "toZone": "VOID"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "ev_sbh",
+        "fp": "execOut",
+        "to": "act_tzr",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "act_tzr",
+        "fp": "execOut",
+        "to": "if_board",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ts_board",
+        "fp": "targetOut",
+        "to": "tr_exists",
+        "tp": "targetIn"
+      },
+      {
+        "from": "tr_exists",
+        "fp": "boolOut",
+        "to": "if_board",
+        "tp": "condIn"
+      },
+      {
+        "from": "if_board",
+        "fp": "thenOut",
+        "to": "modal_pay5",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "modal_pay5",
+        "fp": "execOut",
+        "to": "modal_pick",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "modal_pick",
+        "fp": "execOut",
+        "to": "act_void",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "modal_pick",
+        "fp": "targetOut",
+        "to": "act_void",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ts_board",
+        "fp": "targetOut",
+        "to": "modal_pick",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "For the rest of this turn, any card sent to the SY is sent to void instead. (Destroyed cards can still activate (Demise) effects) Cost(5): Void a card on the battlefield."
+}

@@ -1,0 +1,528 @@
+{
+  "id": "bill",
+  "sequenceId": 1033,
+  "name": "Bill",
+  "type": "Support",
+  "group": "Delicious Frenzy",
+  "cost": {
+    "regular": 0,
+    "gold": 1
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/51322199272033928/972B7153B0B55BC9DA966573F2C89BD873115508/",
+  "abilities": [
+    {
+      "id": "bill_reaction_1",
+      "type": "Reaction",
+      "trigger": "CardDestroyed",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "require": "target_count({ select: 'triggered_card', where: 'target.base_atk == 0' }) >= 1",
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": "destroyed.cost"
+        }
+      ],
+      "text": "Reserve: Whenever an allied unit with 0 base ATK is destroyed by the strike, add a counter to this card equal to it cost.",
+      "triggerFilterSide": "ally",
+      "triggerDestroyScope": "any",
+      "triggerDestroyCause": "combat"
+    },
+    {
+      "id": "bill_unique_2",
+      "type": "Unique",
+      "trigger": "EndOfTurn",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "pay": {
+        "cost": "selected_coins_count",
+        "optional": true,
+        "discard": "X"
+      },
+      "ui_steps": [
+        {
+          "id": "ui_modal_mxgue5aq_1008",
+          "mode": "composite",
+          "responder": "enemy",
+          "title": "Bill: Pay Dice, Discard & Sacrifice (+X)",
+          "sections": [
+            {
+              "id": "bill_pay",
+              "mode": "pay",
+              "responder": "enemy",
+              "canSkip": true,
+              "optional": true,
+              "title": "Pay Any Dice (+X)",
+              "costType": "X",
+              "amountExpr": "X"
+            },
+            {
+              "id": "bill_disc",
+              "mode": "discard",
+              "responder": "enemy",
+              "canSkip": true,
+              "optional": true,
+              "title": "Discard Any Cards (+X)",
+              "amountExpr": "X"
+            },
+            {
+              "id": "bill_sy",
+              "mode": "multi_target",
+              "responder": "enemy",
+              "canSkip": true,
+              "optional": true,
+              "title": "Send Units/Buildings to SY (+X)",
+              "minCount": 0,
+              "maxCount": 7,
+              "targetSelector": "all_allies"
+            }
+          ]
+        }
+      ],
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "target",
+          "to_zone": "SCRAPYARD",
+          "to_side": "self"
+        },
+        {
+          "action": "damage",
+          "target": "enemy_commander",
+          "value": "max(0, source.counters - modal_total_count)"
+        },
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "VOID",
+          "to_side": "self"
+        }
+      ],
+      "text": "Reserve: At the end of the turn, set X to 0, then the enemy activates all following effects: - Pay any dice, then increase X by the number of dice paid. - Discard any cards, then increase X by the number of cards discarded. - Send any units and/or buildings from your side of the battlefield to the SY, then increase X by the number sent. After all the previous effects are resolved, deal damage to the enemy commander equal to the counter minus X, then void this card."
+    },
+    {
+      "id": "bill_passive_3",
+      "type": "Passive",
+      "text": "Reserve: Whenever an allied unit with 0 base ATK is destroyed by the strike, add a counter to this card equal to it cost."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "vwbyfa:2064",
+    "nodes": [
+      {
+        "id": "event_mxgue5aq_996",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "bill_reaction_1",
+          "category": "Reaction",
+          "trigger": "CardDestroyed",
+          "fromZone": "Reserve",
+          "triggerFilterSide": "ally",
+          "triggerDestroyCause": "combat",
+          "text": "(Passive) Reserve: Whenever an allied unit with 0 base ATK is destroyed by the strike, add a counter to this card equal to it cost."
+        }
+      },
+      {
+        "id": "control_if_mxgue5aq_997",
+        "kind": "control_if",
+        "x": 800,
+        "y": 176,
+        "data": {
+          "condition": "target_count({ select: 'triggered_card', where: 'target.base_atk == 0' }) >= 1",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgue5aq_999",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 320,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "let_var_mxgue5aq_1001",
+        "kind": "let_var",
+        "x": 32,
+        "y": 336,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "target_count({ select: 'triggered_card', where: 'target.base_atk == 0' })"
+        }
+      },
+      {
+        "id": "action_mxgue5aq_1003",
+        "kind": "action",
+        "x": 1184,
+        "y": 288,
+        "data": {
+          "actionType": "counter",
+          "value": "destroyed.cost",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgue5aq_1005",
+        "kind": "board_data",
+        "x": 800,
+        "y": 464,
+        "data": {
+          "field": "destroyed.cost"
+        }
+      },
+      {
+        "id": "event_mxgue5aq_1007",
+        "kind": "event",
+        "x": 32,
+        "y": 848,
+        "data": {
+          "abilityId": "bill_unique_2",
+          "category": "Unique",
+          "trigger": "EndOfTurn",
+          "fromZone": "Reserve",
+          "text": "(Unique) Reserve: At the end of the turn, set X to 0, then the enemy activates all following effects:\n- Pay any dice, then increase X by the number of dice paid.\n- Discard any cards, then increase X by the number of cards discarded.\n- Send any units and/or buildings from your side of the battlefield to the SY, then increase X by the number sent.\nAfter all the previous effects are resolved, deal damage to the enemy commander equal to the counter minus X, then void this card."
+        }
+      },
+      {
+        "id": "ui_modal_mxgue5aq_1008",
+        "kind": "ui_modal",
+        "x": 416,
+        "y": 752,
+        "data": {
+          "modalAction": "open",
+          "responder": "enemy",
+          "title": "Bill: Pay Dice, Discard & Sacrifice (+X)",
+          "sections": [
+            {
+              "id": "bill_pay",
+              "mode": "pay",
+              "promptMode": "pay",
+              "responder": "enemy",
+              "title": "Pay Any Dice (+X)",
+              "prompt": "",
+              "optional": true,
+              "costType": "X",
+              "amountExpr": "X",
+              "target": "any_enemy",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type"
+            },
+            {
+              "id": "bill_disc",
+              "mode": "discard",
+              "promptMode": "discard",
+              "responder": "enemy",
+              "title": "Discard Any Cards (+X)",
+              "prompt": "",
+              "optional": true,
+              "costType": "X",
+              "amountExpr": "X",
+              "target": "any_enemy",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type"
+            },
+            {
+              "id": "bill_sy",
+              "mode": "multi_target",
+              "promptMode": "multi_target",
+              "responder": "enemy",
+              "title": "Send Units/Buildings to SY (+X)",
+              "prompt": "",
+              "optional": true,
+              "costType": "X",
+              "amountExpr": "X",
+              "target": "all_allies",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "minCount": 0,
+              "maxCount": 7
+            }
+          ]
+        }
+      },
+      {
+        "id": "pay_mxgue5aq_1010",
+        "kind": "pay",
+        "x": 800,
+        "y": 960,
+        "data": {
+          "costType": "cost",
+          "amount": "selected_coins_count",
+          "optional": true
+        }
+      },
+      {
+        "id": "board_data_mxgue5aq_1012",
+        "kind": "board_data",
+        "x": 416,
+        "y": 1200,
+        "data": {
+          "field": "selected_coins_count"
+        }
+      },
+      {
+        "id": "action_mxgue5ar_1014",
+        "kind": "action",
+        "x": 1184,
+        "y": 960,
+        "data": {
+          "actionType": "move_zone",
+          "target": "target",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "SCRAPYARD",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_mxgue5ar_1016",
+        "kind": "action",
+        "x": 1568,
+        "y": 1232,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_commander",
+          "value": "max(0, source.counters - modal_total_count)",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgue5ar_1018",
+        "kind": "math_expr",
+        "x": 1184,
+        "y": 1536,
+        "data": {
+          "mathOp": "max",
+          "valA": "0",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "math_expr_mxgue5ar_1020",
+        "kind": "math_expr",
+        "x": 800,
+        "y": 1536,
+        "data": {
+          "mathOp": "sub",
+          "valA": "0",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "board_data_mxgue5ar_1022",
+        "kind": "board_data",
+        "x": 416,
+        "y": 1440,
+        "data": {
+          "field": "source.counters"
+        }
+      },
+      {
+        "id": "board_data_mxgue5ar_1024",
+        "kind": "board_data",
+        "x": 416,
+        "y": 1680,
+        "data": {
+          "field": "modal_total_count"
+        }
+      },
+      {
+        "id": "action_mxgue5ar_1026",
+        "kind": "action",
+        "x": 1952,
+        "y": 1216,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "VOID",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgue5aq_996",
+        "fp": "execOut",
+        "to": "control_if_mxgue5aq_997",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgue5aq_999",
+        "fp": "boolOut",
+        "to": "control_if_mxgue5aq_997",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgue5aq_1001",
+        "fp": "varOut",
+        "to": "cond_compare_mxgue5aq_999",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgue5aq_997",
+        "fp": "thenOut",
+        "to": "action_mxgue5aq_1003",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgue5aq_1005",
+        "fp": "varOut",
+        "to": "action_mxgue5aq_1003",
+        "tp": "valIn"
+      },
+      {
+        "from": "event_mxgue5aq_1007",
+        "fp": "execOut",
+        "to": "ui_modal_mxgue5aq_1008",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxgue5aq_1008",
+        "fp": "execOut",
+        "to": "pay_mxgue5aq_1010",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgue5aq_1012",
+        "fp": "varOut",
+        "to": "pay_mxgue5aq_1010",
+        "tp": "valIn"
+      },
+      {
+        "from": "pay_mxgue5aq_1010",
+        "fp": "execOut",
+        "to": "action_mxgue5ar_1014",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgue5ar_1014",
+        "fp": "execOut",
+        "to": "action_mxgue5ar_1016",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgue5ar_1018",
+        "fp": "varOut",
+        "to": "action_mxgue5ar_1016",
+        "tp": "valIn"
+      },
+      {
+        "from": "math_expr_mxgue5ar_1020",
+        "fp": "varOut",
+        "to": "math_expr_mxgue5ar_1018",
+        "tp": "valIn2"
+      },
+      {
+        "from": "board_data_mxgue5ar_1022",
+        "fp": "varOut",
+        "to": "math_expr_mxgue5ar_1020",
+        "tp": "valIn1"
+      },
+      {
+        "from": "board_data_mxgue5ar_1024",
+        "fp": "varOut",
+        "to": "math_expr_mxgue5ar_1020",
+        "tp": "valIn2"
+      },
+      {
+        "from": "action_mxgue5ar_1016",
+        "fp": "execOut",
+        "to": "action_mxgue5ar_1026",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Reserve: Whenever an allied unit with 0 base ATK is destroyed by the strike, add a counter to this card equal to it cost. Reserve: At the end of the turn, set X to 0, then the enemy activates all following effects: - Pay any dice, then increase X by the number of dice paid. - Discard any cards, then increase X by the number of cards discarded. - Send any units and/or buildings from your side of the battlefield to the SY, then increase X by the number sent. After all the previous effects are resolved, deal damage to the enemy commander equal to the counter minus X, then void this card."
+}

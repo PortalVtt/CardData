@@ -1,0 +1,224 @@
+{
+  "id": "sleep-dart",
+  "sequenceId": 66,
+  "name": "Sleep Dart",
+  "type": "Support",
+  "group": "Basic",
+  "cost": {
+    "regular": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11343828332488937388/81EAC2E0FC04835C54B61E260A5B82B8CB19AC66/",
+  "effect": "Target an enemy unit, deal 1 damage to it, then it can't move, strike, or activate effect until taking damage or until the end of the turn. (can strike back when taking damage from the strike)",
+  "abilities": [
+    {
+      "id": "sleep_dart_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": "target_count('json:{\"select\":\"all_enemies\",\"target_spec\":{\"scope\":{\"side\":\"enemy\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"type\":\"unit\"}') >= 1",
+      "ui_steps": [
+        {
+          "id": "ui_sleep_dart_target",
+          "mode": "target",
+          "targetSelector": {
+            "select": "all_enemies",
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "type": "unit"
+          }
+        }
+      ],
+      "run": [
+        {
+          "action": "damage",
+          "target": "target",
+          "value": 1
+        },
+        {
+          "action": "add_status",
+          "target": "last_target",
+          "status": "Sleep",
+          "statuses": [
+            "CannotMove",
+            "CannotStrike",
+            "CannotActivateEffect"
+          ],
+          "clear_on_damage": true,
+          "duration": "turn"
+        }
+      ],
+      "text": "Target an enemy unit, deal 1 damage to it, then it can't move, strike, or activate effect until taking damage or until the end of the turn. (can strike back when taking damage from the strike)"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "17msibo:1014",
+    "nodes": [
+      {
+        "id": "ev_sleep",
+        "kind": "event",
+        "x": 1088,
+        "y": 256,
+        "data": {
+          "category": "Play",
+          "abilityId": "sleep_dart_play_1",
+          "useRequirePin": true,
+          "text": "Target an enemy unit, deal 1 damage to it, then it can't move, strike, or activate effect until taking damage or until the end of the turn. (can strike back when taking damage from the strike)"
+        }
+      },
+      {
+        "id": "ts_enemies",
+        "kind": "target_select",
+        "x": 64,
+        "y": 64,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "flt_unit",
+        "kind": "filter",
+        "x": 416,
+        "y": 64,
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "tr_exists",
+        "kind": "target_read",
+        "x": 768,
+        "y": 64,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "modal_sleep",
+        "kind": "ui_modal",
+        "x": 1440,
+        "y": 256,
+        "data": {
+          "modalAction": "open",
+          "useDynamicInputs": true,
+          "sections": [
+            {
+              "id": "ui_sleep_dart_target",
+              "mode": "target",
+              "promptMode": "target",
+              "target": "any_enemy"
+            }
+          ]
+        }
+      },
+      {
+        "id": "act_dmg",
+        "kind": "action",
+        "x": 1824,
+        "y": 256,
+        "data": {
+          "actionType": "damage",
+          "target": "target",
+          "value": 1
+        }
+      },
+      {
+        "id": "act_sleep",
+        "kind": "action",
+        "x": 2176,
+        "y": 256,
+        "data": {
+          "actionType": "add_status",
+          "target": "last_target",
+          "status": "Sleep",
+          "statuses": [
+            "CannotMove",
+            "CannotStrike",
+            "CannotActivateEffect"
+          ],
+          "clearOnDamage": true
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "ts_enemies",
+        "fp": "targetOut",
+        "to": "flt_unit",
+        "tp": "targetIn"
+      },
+      {
+        "from": "flt_unit",
+        "fp": "targetOut",
+        "to": "tr_exists",
+        "tp": "targetIn"
+      },
+      {
+        "from": "tr_exists",
+        "fp": "boolOut",
+        "to": "ev_sleep",
+        "tp": "condIn"
+      },
+      {
+        "from": "flt_unit",
+        "fp": "targetOut",
+        "to": "modal_sleep",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ev_sleep",
+        "fp": "execOut",
+        "to": "modal_sleep",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "modal_sleep",
+        "fp": "execOut",
+        "to": "act_dmg",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "modal_sleep",
+        "fp": "targetOut",
+        "to": "act_dmg",
+        "tp": "targetIn"
+      },
+      {
+        "from": "act_dmg",
+        "fp": "execOut",
+        "to": "act_sleep",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "id": "napalm-bullet",
+  "sequenceId": 1020,
+  "name": "Napalm Bullet",
+  "type": "Support",
+  "group": "Nano Cylinder",
+  "cost": {
+    "regular": 0
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17602467279706008660/E76A9393894D37B618B1248C2CB5EAE4D9CE2170/",
+  "abilities": [
+    {
+      "id": "napalm_bullet_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "RESERVE",
+          "to_side": "self"
+        },
+        {
+          "action": "extra_act"
+        }
+      ],
+      "text": "Place this card to your reserve, then perform another Act immediately."
+    },
+    {
+      "id": "napalm_bullet_reaction_2",
+      "type": "Reaction",
+      "trigger": "ReserveToScrapyard",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "Burned Land",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, give it the following effect until the end of the next strike. - (Unique) Strike(After): Create a Burned Land. Deploy it to the struck lane."
+    },
+    {
+      "id": "napalm_bullet_passive_3",
+      "type": "Passive",
+      "text": "Reserve: Move this card to the leftmost as possible."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "cxahr0:942",
+    "nodes": [
+      {
+        "id": "event_mxgt24yu_73258",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "napalm_bullet_play_1",
+          "category": "Play",
+          "text": "Place this card to your reserve, then perform another Act immediately."
+        }
+      },
+      {
+        "id": "action_mxgt24yu_73259",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "RESERVE",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_mxgt24yu_73261",
+        "kind": "action",
+        "x": 800,
+        "y": 80,
+        "data": {
+          "actionType": "extra_act",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgt24yu_73263",
+        "kind": "event",
+        "x": 32,
+        "y": 480,
+        "data": {
+          "abilityId": "napalm_bullet_reaction_2",
+          "category": "Reaction",
+          "trigger": "ReserveToScrapyard",
+          "fromZone": "Reserve",
+          "triggerSourceGroup": "Nano Cylinder",
+          "text": "Place this card to your reserve, then perform another Act immediately.\n(Passive) Reserve: Move this card to the leftmost as possible.\n(Reaction) Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, give it the following effect until the end of the next strike.\n- (Unique) Strike(After): Create a Burned Land. Deploy it to the struck lane."
+        }
+      },
+      {
+        "id": "action_mxgt24yu_73264",
+        "kind": "action",
+        "x": 416,
+        "y": 432,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "Burned Land",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt24yu_73266",
+        "kind": "action",
+        "x": 800,
+        "y": 448,
+        "data": {
+          "actionType": "deploy"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt24yu_73258",
+        "fp": "execOut",
+        "to": "action_mxgt24yu_73259",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt24yu_73259",
+        "fp": "execOut",
+        "to": "action_mxgt24yu_73261",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgt24yu_73263",
+        "fp": "execOut",
+        "to": "action_mxgt24yu_73264",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt24yu_73264",
+        "fp": "execOut",
+        "to": "action_mxgt24yu_73266",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt24yu_73264",
+        "fp": "targetOut",
+        "to": "action_mxgt24yu_73266",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Place this card to your reserve, then perform another Act immediately. Reserve: Move this card to the leftmost as possible. Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, give it the following effect until the end of the next strike. - (Unique) Strike(After): Create a Burned Land. Deploy it to the struck lane."
+}

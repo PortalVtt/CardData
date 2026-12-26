@@ -1,0 +1,165 @@
+{
+  "id": "kawaii-twin-blader",
+  "sequenceId": 108,
+  "name": "Kawaii Twin Blader",
+  "type": "Unit",
+  "group": "Append",
+  "cost": {
+    "regular": 2,
+    "gold": 2
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13250569603996047252/7D56FF892C6DE0C9F8638FEB85A3D275D21BDB54/",
+  "abilities": [
+    {
+      "id": "kawaii_twin_blader_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "require": "commander.scrapyard_units >= 10",
+      "run": [
+        {
+          "action": "add_status",
+          "target": "self",
+          "status": "Flash"
+        }
+      ],
+      "text": "If at least 10 units are in your SY, gain Flash."
+    },
+    {
+      "id": "kawaii_twin_blader_passive_2",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0
+      },
+      "text": "This card has 2 attacks per turn."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "dnh2f9:427",
+    "nodes": [
+      {
+        "id": "event_mxgsgo9j_20602",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "kawaii_twin_blader_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) If at least 10 units are in your SY, gain Flash."
+        }
+      },
+      {
+        "id": "control_if_mxgsgo9j_20603",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "commander.scrapyard_units >= 10",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsgo9j_20605",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "10"
+        }
+      },
+      {
+        "id": "board_data_mxgsgo9j_20607",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "commander.scrapyard_units"
+        }
+      },
+      {
+        "id": "action_mxgsgo9j_20609",
+        "kind": "action",
+        "x": 1184,
+        "y": 128,
+        "data": {
+          "actionType": "add_status",
+          "value": 1,
+          "status": "Flash",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsgo9j_20611",
+        "kind": "event",
+        "x": 32,
+        "y": 624,
+        "data": {
+          "abilityId": "kawaii_twin_blader_passive_2",
+          "category": "Passive",
+          "text": "(Passive) This card has 2 attacks per turn."
+        }
+      },
+      {
+        "id": "aura_mxgsgo9j_20612",
+        "kind": "aura",
+        "x": 416,
+        "y": 576,
+        "data": {
+          "subMode": "stat_keyword",
+          "target": "self",
+          "atk": 0,
+          "hp": 0
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsgo9j_20602",
+        "fp": "execOut",
+        "to": "control_if_mxgsgo9j_20603",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsgo9j_20605",
+        "fp": "boolOut",
+        "to": "control_if_mxgsgo9j_20603",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsgo9j_20607",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsgo9j_20605",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsgo9j_20603",
+        "fp": "thenOut",
+        "to": "action_mxgsgo9j_20609",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsgo9j_20611",
+        "fp": "execOut",
+        "to": "aura_mxgsgo9j_20612",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "If at least 10 units are in your SY, gain Flash. This card has 2 attacks per turn."
+}

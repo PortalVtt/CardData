@@ -1,0 +1,198 @@
+{
+  "id": "heavy-bombardment",
+  "sequenceId": 556,
+  "name": "Heavy Bombardment",
+  "type": "Support",
+  "group": "Iron Cross",
+  "cost": {
+    "regular": 6
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14302690894527339785/4CF61439A319EDE76F13E794D4988F9EDD4D5CE3/",
+  "abilities": [
+    {
+      "id": "heavy_bombardment_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": "board.ally.count_group('Iron Cross') >= 1",
+      "run": [
+        {
+          "action": "damage",
+          "target": "all_cards",
+          "value": "6 + context.holding_overgold"
+        },
+        {
+          "if": "context.holding_overgold >= 1",
+          "then": [
+            {
+              "action": "destroy",
+              "target": "any_field"
+            }
+          ]
+        }
+      ],
+      "text": "You can only play this card if you have at least 1 allied Iron Cross card, or if all cards in your SY are Iron Cross cards (at least 1). Deal 6 damage to all cards on the battlefield. Overgold(X): Deal X additional damage. If X at least 1, destroy all fields."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "q4kymg:573",
+    "nodes": [
+      {
+        "id": "event_mxgsvkq7_57119",
+        "kind": "event",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "abilityId": "heavy_bombardment_play_1",
+          "category": "Play",
+          "text": "You can only play this card if you have at least 1 allied Iron Cross card, or if all cards in your SY are Iron Cross cards (at least 1). Deal 6 damage to all cards on the battlefield. Overgold(X): Deal X additional damage. If X at least 1, destroy all fields.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsvkq7_57120",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "let_var_mxgsvkq7_57122",
+        "kind": "let_var",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_group('Iron Cross')"
+        }
+      },
+      {
+        "id": "action_mxgsvkq7_57124",
+        "kind": "action",
+        "x": 1184,
+        "y": 128,
+        "data": {
+          "actionType": "damage",
+          "target": "all_cards",
+          "value": "6 + context.holding_overgold",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgsvkq7_57126",
+        "kind": "math_expr",
+        "x": 800,
+        "y": 288,
+        "data": {
+          "valA": "6",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "board_data_mxgsvkq7_57128",
+        "kind": "board_data",
+        "x": 416,
+        "y": 288,
+        "data": {
+          "field": "context.holding_overgold"
+        }
+      },
+      {
+        "id": "control_if_mxgsvkq7_57130",
+        "kind": "control_if",
+        "x": 1568,
+        "y": 288,
+        "data": {
+          "condition": "context.holding_overgold >= 1"
+        }
+      },
+      {
+        "id": "overgold_hold_check_mxgsvkq7_57132",
+        "kind": "overgold_hold_check",
+        "x": 1184,
+        "y": 464
+      },
+      {
+        "id": "action_mxgsvkq7_57134",
+        "kind": "action",
+        "x": 1952,
+        "y": 288,
+        "data": {
+          "actionType": "destroy",
+          "target": "any_field",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "cond_compare_mxgsvkq7_57120",
+        "fp": "boolOut",
+        "to": "event_mxgsvkq7_57119",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgsvkq7_57122",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsvkq7_57120",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxgsvkq7_57119",
+        "fp": "execOut",
+        "to": "action_mxgsvkq7_57124",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgsvkq7_57126",
+        "fp": "varOut",
+        "to": "action_mxgsvkq7_57124",
+        "tp": "valIn"
+      },
+      {
+        "from": "board_data_mxgsvkq7_57128",
+        "fp": "varOut",
+        "to": "math_expr_mxgsvkq7_57126",
+        "tp": "valIn2"
+      },
+      {
+        "from": "action_mxgsvkq7_57124",
+        "fp": "execOut",
+        "to": "control_if_mxgsvkq7_57130",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_mxgsvkq7_57132",
+        "fp": "boolOut",
+        "to": "control_if_mxgsvkq7_57130",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxgsvkq7_57130",
+        "fp": "thenOut",
+        "to": "action_mxgsvkq7_57134",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "You can only play this card if you have at least 1 allied Iron Cross card, or if all cards in your SY are Iron Cross cards (at least 1). Deal 6 damage to all cards on the battlefield. Overgold(X): Deal X additional damage. If X at least 1, destroy all fields."
+}

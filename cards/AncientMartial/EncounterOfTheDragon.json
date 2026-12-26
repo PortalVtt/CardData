@@ -1,0 +1,1085 @@
+{
+  "id": "encounter-of-the-dragon",
+  "sequenceId": 151,
+  "name": "Encounter of the Dragon",
+  "type": "Support",
+  "group": "Ancient Martial",
+  "cost": {
+    "regular": 0
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16967256927301384415/A6B15072C380090335F6EE137A8C3B30F8A440E3/",
+  "abilities": [
+    {
+      "id": "encounter_of_the_dragon_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": {
+        "any": [
+          {
+            "all": [
+              "target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"name\":\"Black Serpent\"}') >= 1",
+              "zone_extract('self', 'DECK', 'count', 'type=unit;name=Red Dragon') >= 1"
+            ]
+          },
+          {
+            "all": [
+              "target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"name\":\"Red Dragon\"}') >= 1",
+              "zone_extract('self', 'DECK', 'count', 'type=unit;name=Black Serpent') >= 1"
+            ]
+          }
+        ]
+      },
+      "run": [
+        {
+          "if": {
+            "all": [
+              "target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"name\":\"Red Dragon\"}') >= 1",
+              "target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"name\":\"Black Serpent\"}') >= 1"
+            ]
+          },
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "DECK",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "group": "Ancient Martial",
+                "type": "unit"
+              }
+            },
+            {
+              "action": "open_ui_modal",
+              "modalId": "ui_modal_mxx6aq8s_61876",
+              "uiSteps": [
+                {
+                  "id": "ui_modal_mxx6aq8s_61876",
+                  "mode": "composite",
+                  "title": "Configure Choice",
+                  "sections": [
+                    {
+                      "id": "ui_modal_mxx6aq8s_61876_sec_0",
+                      "mode": "pay",
+                      "costType": "X",
+                      "amountExpr": "target_stat('searched_cards', 'reg_cost', 'sum')"
+                    },
+                    {
+                      "id": "sec_mxx4jfqk_1_00c",
+                      "mode": "pay",
+                      "costType": "gold",
+                      "amountExpr": "target_stat('searched_cards', 'gold_cost', 'sum')"
+                    }
+                  ]
+                }
+              ],
+              "midChain": true
+            },
+            {
+              "action": "pay_cost",
+              "cost_type": "cost",
+              "value": "target_stat('searched_cards', 'reg_cost', 'sum')",
+              "fromUiModal": true
+            },
+            {
+              "action": "pay_cost",
+              "cost_type": "gold",
+              "value": "target_stat('searched_cards', 'gold_cost', 'sum')",
+              "fromUiModal": true
+            },
+            {
+              "if": "context.pay_passed >= 1",
+              "then": [
+                {
+                  "action": "deploy",
+                  "target": "searched_cards",
+                  "to_zone": "BATTLEFIELD",
+                  "soft_deploy": false,
+                  "overgold_expr": 0
+                }
+              ],
+              "fromUiModalGate": true
+            }
+          ],
+          "else": [
+            {
+              "if": "target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"name\":\"Red Dragon\"}') >= 1",
+              "then": [
+                {
+                  "action": "search",
+                  "from_zone": "DECK",
+                  "to_zone": "NONE",
+                  "value": 1,
+                  "search_pool": {
+                    "group": "Ancient Martial",
+                    "type": "unit",
+                    "name": "Black Serpent"
+                  }
+                },
+                {
+                  "action": "open_ui_modal",
+                  "modalId": "ui_modal_mxx6cjqw_61886",
+                  "uiSteps": [
+                    {
+                      "id": "ui_modal_mxx6cjqw_61886",
+                      "mode": "composite",
+                      "title": "Configure Choice",
+                      "sections": [
+                        {
+                          "id": "ui_modal_mxx6cjqw_61886_sec_0",
+                          "mode": "pay",
+                          "costType": "X",
+                          "amountExpr": "target_stat('searched_cards', 'reg_cost', 'sum')"
+                        },
+                        {
+                          "id": "sec_mxx4jfqk_1_00c",
+                          "mode": "pay",
+                          "costType": "gold",
+                          "amountExpr": "target_stat('searched_cards', 'gold_cost', 'sum')"
+                        }
+                      ]
+                    }
+                  ],
+                  "midChain": true
+                },
+                {
+                  "action": "pay_cost",
+                  "cost_type": "cost",
+                  "value": "target_stat('searched_cards', 'reg_cost', 'sum')",
+                  "fromUiModal": true
+                },
+                {
+                  "action": "pay_cost",
+                  "cost_type": "gold",
+                  "value": "target_stat('searched_cards', 'gold_cost', 'sum')",
+                  "fromUiModal": true
+                },
+                {
+                  "if": "context.pay_passed >= 1",
+                  "then": [
+                    {
+                      "action": "deploy",
+                      "target": "searched_cards",
+                      "to_zone": "BATTLEFIELD",
+                      "soft_deploy": false,
+                      "overgold_expr": 0
+                    }
+                  ],
+                  "fromUiModalGate": true
+                }
+              ],
+              "else": [
+                {
+                  "if": "target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"name\":\"Black Serpent\"}') >= 1",
+                  "then": [
+                    {
+                      "action": "search",
+                      "from_zone": "DECK",
+                      "to_zone": "NONE",
+                      "value": 1,
+                      "search_pool": {
+                        "group": "Ancient Martial",
+                        "type": "unit",
+                        "name": "Red Dragon"
+                      }
+                    },
+                    {
+                      "action": "open_ui_modal",
+                      "modalId": "ui_modal_mxx6ck0g_61893",
+                      "uiSteps": [
+                        {
+                          "id": "ui_modal_mxx6ck0g_61893",
+                          "mode": "composite",
+                          "title": "Configure Choice",
+                          "sections": [
+                            {
+                              "id": "ui_modal_mxx6ck0g_61893_sec_0",
+                              "mode": "pay",
+                              "costType": "X",
+                              "amountExpr": "target_stat('searched_cards', 'reg_cost', 'sum')"
+                            },
+                            {
+                              "id": "sec_mxx4jfqk_1_00c",
+                              "mode": "pay",
+                              "costType": "gold",
+                              "amountExpr": "target_stat('searched_cards', 'gold_cost', 'sum')"
+                            }
+                          ]
+                        }
+                      ],
+                      "midChain": true
+                    },
+                    {
+                      "action": "pay_cost",
+                      "cost_type": "cost",
+                      "value": "target_stat('searched_cards', 'reg_cost', 'sum')",
+                      "fromUiModal": true
+                    },
+                    {
+                      "action": "pay_cost",
+                      "cost_type": "gold",
+                      "value": "target_stat('searched_cards', 'gold_cost', 'sum')",
+                      "fromUiModal": true
+                    },
+                    {
+                      "if": "context.pay_passed >= 1",
+                      "then": [
+                        {
+                          "action": "deploy",
+                          "target": "searched_cards",
+                          "to_zone": "BATTLEFIELD",
+                          "soft_deploy": false,
+                          "overgold_expr": 0
+                        }
+                      ],
+                      "fromUiModalGate": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Activate 1 of the following effects. - If you have an allied Ancient Martial \"Black Serpent\" unit, deploy an Ancient Martial \"Red Dragon\" unit from your Deck by paying its cost. - If you have an allied Ancient Martial \"Red Dragon\" unit, deploy an Ancient Martial \"Black Serpent\" unit from your Deck by paying its cost."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1o3x5lw:5193",
+    "nodes": [
+      {
+        "id": "event_mxx5pkhe_61508",
+        "kind": "event",
+        "x": 2016,
+        "y": 576,
+        "data": {
+          "category": "Play",
+          "text": "Activate 1 of the following effects. - If you have an allied Ancient Martial \"Black Serpent\" unit, deploy an Ancient Martial \"Red Dragon\" unit from your Deck by paying its cost. - If you have an allied Ancient Martial \"Red Dragon\" unit, deploy an Ancient Martial \"Black Serpent\" unit from your Deck by paying its cost.",
+          "abilityId": "encounter_of_the_dragon_play_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "target_read_mxx5tyj1_61514",
+        "kind": "target_read",
+        "x": 864,
+        "y": 864,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "target_select_mxx5u395_61515",
+        "kind": "target_select",
+        "x": 416,
+        "y": 768,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_mxx5ubuj_61517",
+        "kind": "filter",
+        "x": 32,
+        "y": 304,
+        "data": {
+          "filterOp": "name",
+          "nameText": "Red Dragon"
+        }
+      },
+      {
+        "id": "target_read_mxx5uwev_61519",
+        "kind": "target_read",
+        "x": 864,
+        "y": 416,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "target_select_mxx5uwev_61520",
+        "kind": "target_select",
+        "x": 416,
+        "y": 304,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_mxx5uwev_61521",
+        "kind": "filter",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "filterOp": "name",
+          "nameText": "Black Serpent"
+        }
+      },
+      {
+        "id": "cond_logic_mxx5x915_61528",
+        "kind": "cond_logic",
+        "x": 2016,
+        "y": 912,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "control_if_mxx5xcvc_61531",
+        "kind": "control_if",
+        "x": 2400,
+        "y": 768
+      },
+      {
+        "id": "action_mxx5y2sr_61535",
+        "kind": "action",
+        "x": 2784,
+        "y": 1056,
+        "data": {
+          "actionType": "search",
+          "value": "1",
+          "poolGroup": "Ancient Martial",
+          "poolType": "unit"
+        }
+      },
+      {
+        "id": "control_if_mxx5zu4o_61541",
+        "kind": "control_if",
+        "x": 2784,
+        "y": 816
+      },
+      {
+        "id": "control_if_mxx602z0_61544",
+        "kind": "control_if",
+        "x": 3168,
+        "y": 608
+      },
+      {
+        "id": "action_mxx6087v_717",
+        "kind": "action",
+        "x": 3168,
+        "y": 848,
+        "data": {
+          "actionType": "search",
+          "value": "1",
+          "poolGroup": "Ancient Martial",
+          "poolType": "unit",
+          "poolNameContains": "Black Serpent"
+        }
+      },
+      {
+        "id": "action_mxx60cye_591",
+        "kind": "action",
+        "x": 3552,
+        "y": 1632,
+        "data": {
+          "actionType": "search",
+          "value": "1",
+          "poolGroup": "Ancient Martial",
+          "poolType": "unit",
+          "poolNameContains": "Red Dragon"
+        }
+      },
+      {
+        "id": "cond_logic_mxx61cuv_61550",
+        "kind": "cond_logic",
+        "x": 1632,
+        "y": 656,
+        "data": {
+          "logicOp": "any"
+        }
+      },
+      {
+        "id": "zone_read_mxx653v9_61556",
+        "kind": "zone_read",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "zone": "DECK",
+          "filterName": "Red Dragon",
+          "filterType": "unit"
+        }
+      },
+      {
+        "id": "cond_compare_mxx66qz5_61559",
+        "kind": "cond_compare",
+        "x": 864,
+        "y": 48,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "cond_logic_mxx67hf7_61561",
+        "kind": "cond_logic",
+        "x": 1248,
+        "y": 240,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "zone_read_mxx67tiw_61565",
+        "kind": "zone_read",
+        "x": 416,
+        "y": 1232,
+        "data": {
+          "zone": "DECK",
+          "filterName": "Black Serpent",
+          "filterType": "unit"
+        }
+      },
+      {
+        "id": "cond_compare_mxx67tiw_61566",
+        "kind": "cond_compare",
+        "x": 864,
+        "y": 1232,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "cond_logic_mxx67tiw_61567",
+        "kind": "cond_logic",
+        "x": 1248,
+        "y": 1056,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "action_mxx6aq8s_61875",
+        "kind": "action",
+        "x": 3968,
+        "y": 1152,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "BATTLEFIELD",
+          "overgoldMode": "from_paid"
+        }
+      },
+      {
+        "id": "ui_modal_mxx6aq8s_61876",
+        "kind": "ui_modal",
+        "x": 3552,
+        "y": 1248,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "pay",
+              "id": "",
+              "mode": "pay"
+            },
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "gold",
+              "amountExpr": "X",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "pay",
+              "id": "sec_mxx4jfqk_1_00c",
+              "mode": "pay"
+            }
+          ],
+          "useDynamicInputs": true
+        }
+      },
+      {
+        "id": "target_read_mxx6aq8s_61877",
+        "kind": "target_read",
+        "x": 3168,
+        "y": 1296,
+        "data": {
+          "readVariant": "value",
+          "prop": "reg_cost"
+        }
+      },
+      {
+        "id": "target_read_mxx6aq8s_61878",
+        "kind": "target_read",
+        "x": 3168,
+        "y": 1552,
+        "data": {
+          "readVariant": "value",
+          "prop": "gold_cost"
+        }
+      },
+      {
+        "id": "action_mxx6cjqw_61885",
+        "kind": "action",
+        "x": 4384,
+        "y": 1392,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "BATTLEFIELD",
+          "overgoldMode": "from_paid"
+        }
+      },
+      {
+        "id": "ui_modal_mxx6cjqw_61886",
+        "kind": "ui_modal",
+        "x": 3968,
+        "y": 1696,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "pay",
+              "id": "",
+              "mode": "pay"
+            },
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "gold",
+              "amountExpr": "X",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "pay",
+              "id": "sec_mxx4jfqk_1_00c",
+              "mode": "pay"
+            }
+          ],
+          "useDynamicInputs": true
+        }
+      },
+      {
+        "id": "target_read_mxx6cjqw_61887",
+        "kind": "target_read",
+        "x": 3552,
+        "y": 2080,
+        "data": {
+          "readVariant": "value",
+          "prop": "reg_cost"
+        }
+      },
+      {
+        "id": "target_read_mxx6cjqw_61888",
+        "kind": "target_read",
+        "x": 3552,
+        "y": 2336,
+        "data": {
+          "readVariant": "value",
+          "prop": "gold_cost"
+        }
+      },
+      {
+        "id": "action_mxx6ck0g_61892",
+        "kind": "action",
+        "x": 4800,
+        "y": 1840,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "BATTLEFIELD",
+          "overgoldMode": "from_paid"
+        }
+      },
+      {
+        "id": "ui_modal_mxx6ck0g_61893",
+        "kind": "ui_modal",
+        "x": 4384,
+        "y": 1968,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "pay",
+              "id": "",
+              "mode": "pay"
+            },
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "gold",
+              "amountExpr": "X",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "pay",
+              "id": "sec_mxx4jfqk_1_00c",
+              "mode": "pay"
+            }
+          ],
+          "useDynamicInputs": true
+        }
+      },
+      {
+        "id": "target_read_mxx6ck0g_61894",
+        "kind": "target_read",
+        "x": 3968,
+        "y": 2080,
+        "data": {
+          "readVariant": "value",
+          "prop": "reg_cost"
+        }
+      },
+      {
+        "id": "target_read_mxx6ck0g_61895",
+        "kind": "target_read",
+        "x": 3968,
+        "y": 2336,
+        "data": {
+          "readVariant": "value",
+          "prop": "gold_cost"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "target_select_mxx5u395_61515",
+        "fp": "targetOut",
+        "to": "target_read_mxx5tyj1_61514",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxx5ubuj_61517",
+        "fp": "filterOut",
+        "to": "target_select_mxx5u395_61515",
+        "tp": "filterIn"
+      },
+      {
+        "from": "target_select_mxx5uwev_61520",
+        "fp": "targetOut",
+        "to": "target_read_mxx5uwev_61519",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxx5uwev_61521",
+        "fp": "filterOut",
+        "to": "target_select_mxx5uwev_61520",
+        "tp": "filterIn"
+      },
+      {
+        "from": "target_read_mxx5tyj1_61514",
+        "fp": "boolOut",
+        "to": "cond_logic_mxx5x915_61528",
+        "tp": "condIn1"
+      },
+      {
+        "from": "target_read_mxx5uwev_61519",
+        "fp": "boolOut",
+        "to": "cond_logic_mxx5x915_61528",
+        "tp": "condIn2"
+      },
+      {
+        "from": "cond_logic_mxx5x915_61528",
+        "fp": "boolOut",
+        "to": "control_if_mxx5xcvc_61531",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_mxx5pkhe_61508",
+        "fp": "execOut",
+        "to": "control_if_mxx5xcvc_61531",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxx5xcvc_61531",
+        "fp": "thenOut",
+        "to": "action_mxx5y2sr_61535",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxx5xcvc_61531",
+        "fp": "elseOut",
+        "to": "control_if_mxx5zu4o_61541",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_read_mxx5tyj1_61514",
+        "fp": "boolOut",
+        "to": "control_if_mxx5zu4o_61541",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxx5zu4o_61541",
+        "fp": "elseOut",
+        "to": "control_if_mxx602z0_61544",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_read_mxx5uwev_61519",
+        "fp": "boolOut",
+        "to": "control_if_mxx602z0_61544",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxx5zu4o_61541",
+        "fp": "thenOut",
+        "to": "action_mxx6087v_717",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxx602z0_61544",
+        "fp": "thenOut",
+        "to": "action_mxx60cye_591",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "zone_read_mxx653v9_61556",
+        "fp": "varOut",
+        "to": "cond_compare_mxx66qz5_61559",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxx66qz5_61559",
+        "fp": "boolOut",
+        "to": "cond_logic_mxx67hf7_61561",
+        "tp": "condIn2"
+      },
+      {
+        "from": "zone_read_mxx67tiw_61565",
+        "fp": "varOut",
+        "to": "cond_compare_mxx67tiw_61566",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxx67tiw_61566",
+        "fp": "boolOut",
+        "to": "cond_logic_mxx67tiw_61567",
+        "tp": "condIn2"
+      },
+      {
+        "from": "target_read_mxx5tyj1_61514",
+        "fp": "boolOut",
+        "to": "cond_logic_mxx67tiw_61567",
+        "tp": "condIn1"
+      },
+      {
+        "from": "target_read_mxx5uwev_61519",
+        "fp": "boolOut",
+        "to": "cond_logic_mxx67hf7_61561",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_logic_mxx67hf7_61561",
+        "fp": "boolOut",
+        "to": "cond_logic_mxx61cuv_61550",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_logic_mxx67tiw_61567",
+        "fp": "boolOut",
+        "to": "cond_logic_mxx61cuv_61550",
+        "tp": "condIn2"
+      },
+      {
+        "from": "cond_logic_mxx61cuv_61550",
+        "fp": "boolOut",
+        "to": "event_mxx5pkhe_61508",
+        "tp": "condIn"
+      },
+      {
+        "from": "target_read_mxx6aq8s_61877",
+        "fp": "varOut",
+        "to": "ui_modal_mxx6aq8s_61876",
+        "tp": "secValIn_0"
+      },
+      {
+        "from": "target_read_mxx6aq8s_61878",
+        "fp": "varOut",
+        "to": "ui_modal_mxx6aq8s_61876",
+        "tp": "secValIn_1"
+      },
+      {
+        "from": "ui_modal_mxx6aq8s_61876",
+        "fp": "execOut",
+        "to": "action_mxx6aq8s_61875",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxx5y2sr_61535",
+        "fp": "targetOut",
+        "to": "target_read_mxx6aq8s_61877",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxx5y2sr_61535",
+        "fp": "targetOut",
+        "to": "target_read_mxx6aq8s_61878",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxx5y2sr_61535",
+        "fp": "execOut",
+        "to": "ui_modal_mxx6aq8s_61876",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_read_mxx6cjqw_61887",
+        "fp": "varOut",
+        "to": "ui_modal_mxx6cjqw_61886",
+        "tp": "secValIn_0"
+      },
+      {
+        "from": "target_read_mxx6cjqw_61888",
+        "fp": "varOut",
+        "to": "ui_modal_mxx6cjqw_61886",
+        "tp": "secValIn_1"
+      },
+      {
+        "from": "ui_modal_mxx6cjqw_61886",
+        "fp": "execOut",
+        "to": "action_mxx6cjqw_61885",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_read_mxx6ck0g_61894",
+        "fp": "varOut",
+        "to": "ui_modal_mxx6ck0g_61893",
+        "tp": "secValIn_0"
+      },
+      {
+        "from": "target_read_mxx6ck0g_61895",
+        "fp": "varOut",
+        "to": "ui_modal_mxx6ck0g_61893",
+        "tp": "secValIn_1"
+      },
+      {
+        "from": "ui_modal_mxx6ck0g_61893",
+        "fp": "execOut",
+        "to": "action_mxx6ck0g_61892",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxx6087v_717",
+        "fp": "targetOut",
+        "to": "target_read_mxx6cjqw_61887",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxx6087v_717",
+        "fp": "targetOut",
+        "to": "target_read_mxx6cjqw_61888",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxx6087v_717",
+        "fp": "execOut",
+        "to": "ui_modal_mxx6cjqw_61886",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxx60cye_591",
+        "fp": "execOut",
+        "to": "ui_modal_mxx6ck0g_61893",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxx60cye_591",
+        "fp": "targetOut",
+        "to": "target_read_mxx6ck0g_61894",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxx60cye_591",
+        "fp": "targetOut",
+        "to": "target_read_mxx6ck0g_61895",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxx6087v_717",
+        "fp": "targetOut",
+        "to": "action_mxx6cjqw_61885",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxx5y2sr_61535",
+        "fp": "targetOut",
+        "to": "action_mxx6aq8s_61875",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxx60cye_591",
+        "fp": "targetOut",
+        "to": "action_mxx6ck0g_61892",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ui_modal_mxx6ck0g_61893",
+        "fp": "secRes_0_overgoldOut",
+        "to": "action_mxx6ck0g_61892",
+        "tp": "overgoldIn"
+      },
+      {
+        "from": "ui_modal_mxx6cjqw_61886",
+        "fp": "secRes_0_overgoldOut",
+        "to": "action_mxx6cjqw_61885",
+        "tp": "overgoldIn"
+      },
+      {
+        "from": "ui_modal_mxx6aq8s_61876",
+        "fp": "secRes_0_overgoldOut",
+        "to": "action_mxx6aq8s_61875",
+        "tp": "overgoldIn"
+      }
+    ]
+  },
+  "effect": "Activate 1 of the following effects. - If you have an allied Ancient Martial \"Black Serpent\" unit, deploy an Ancient Martial \"Red Dragon\" unit from your Deck by paying its cost. - If you have an allied Ancient Martial \"Red Dragon\" unit, deploy an Ancient Martial \"Black Serpent\" unit from your Deck by paying its cost."
+}

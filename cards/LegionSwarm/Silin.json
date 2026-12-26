@@ -1,0 +1,424 @@
+{
+  "id": "silin",
+  "sequenceId": 501,
+  "name": "Silin",
+  "type": "Unit",
+  "group": "Legion Swarm",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14303394429557588646/4DFE0E78443F90FFF870096C36C3674D6728583E/",
+  "abilities": [
+    {
+      "id": "silin_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "Blood Ova",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        },
+        {
+          "if": "context.holding_overgold >= 1",
+          "then": [
+            {
+              "action": "counter",
+              "target": "__createdCards",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "Create a Blood Ova. Deploy it. Overgold(1): Add 1 counter to it."
+    },
+    {
+      "id": "silin_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "any_ally",
+          "to_zone": "VOID",
+          "to_side": "self"
+        },
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Legion Swarm",
+            "type": "unit"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
+        }
+      ],
+      "text": "Void an allied Blood Ova with 1 or more counter, then add a Legion Swarm unit that isn't Silin from your Deck to your hand."
+    },
+    {
+      "id": "silin_action_3",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "destroy",
+          "target": "any_ally"
+        },
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        }
+      ],
+      "text": "Destroy an allied Blood Ova, then draw a card."
+    },
+    {
+      "id": "silin_demise_4",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "Blood Ova",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "Create a Blood Ova. Deploy it."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1m1zg6t:1407",
+    "nodes": [
+      {
+        "id": "event_mxgt07lz_60713",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "silin_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Create a Blood Ova. Deploy it. Overgold(1): Add 1 counter to it."
+        }
+      },
+      {
+        "id": "action_mxgt07m0_60714",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "Blood Ova",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt07m0_60716",
+        "kind": "action",
+        "x": 800,
+        "y": 48,
+        "data": {
+          "actionType": "deploy"
+        }
+      },
+      {
+        "id": "control_if_mxgt07m0_60719",
+        "kind": "control_if",
+        "x": 1184,
+        "y": 208,
+        "data": {
+          "condition": "context.holding_overgold >= 1"
+        }
+      },
+      {
+        "id": "overgold_hold_check_mxgt07m0_60721",
+        "kind": "overgold_hold_check",
+        "x": 800,
+        "y": 384
+      },
+      {
+        "id": "action_mxgt07m0_60723",
+        "kind": "action",
+        "x": 1568,
+        "y": 192,
+        "data": {
+          "actionType": "counter",
+          "target": "__createdCards",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgt07m0_60725",
+        "kind": "event",
+        "x": 32,
+        "y": 752,
+        "data": {
+          "abilityId": "silin_action_2",
+          "category": "Action",
+          "text": "(Action) Void an allied Blood Ova with 1 or more counter, then add a Legion Swarm unit that isn't Silin from your Deck to your hand."
+        }
+      },
+      {
+        "id": "action_mxgt07m0_60726",
+        "kind": "action",
+        "x": 416,
+        "y": 704,
+        "data": {
+          "actionType": "move_zone",
+          "target": "any_ally",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "VOID",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_mxgt07m0_60728",
+        "kind": "action",
+        "x": 800,
+        "y": 688,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "stealMode": "deck_top",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Legion Swarm",
+          "poolType": "unit",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt07m0_60730",
+        "kind": "action",
+        "x": 1184,
+        "y": 688,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK"
+        }
+      },
+      {
+        "id": "event_mxgt07m0_60733",
+        "kind": "event",
+        "x": 32,
+        "y": 1120,
+        "data": {
+          "abilityId": "silin_action_3",
+          "category": "Action",
+          "text": "(Action) Destroy an allied Blood Ova, then draw a card."
+        }
+      },
+      {
+        "id": "action_mxgt07m0_60734",
+        "kind": "action",
+        "x": 416,
+        "y": 1104,
+        "data": {
+          "actionType": "destroy",
+          "target": "any_ally",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt07m0_60736",
+        "kind": "action",
+        "x": 800,
+        "y": 1120,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgt07m0_60738",
+        "kind": "event",
+        "x": 32,
+        "y": 1504,
+        "data": {
+          "abilityId": "silin_demise_4",
+          "category": "Demise",
+          "text": "(Demise) Create a Blood Ova. Deploy it."
+        }
+      },
+      {
+        "id": "action_mxgt07m0_60739",
+        "kind": "action",
+        "x": 416,
+        "y": 1456,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "Blood Ova",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt07m0_60741",
+        "kind": "action",
+        "x": 800,
+        "y": 1472,
+        "data": {
+          "actionType": "deploy"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt07lz_60713",
+        "fp": "execOut",
+        "to": "action_mxgt07m0_60714",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt07m0_60714",
+        "fp": "execOut",
+        "to": "action_mxgt07m0_60716",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt07m0_60714",
+        "fp": "targetOut",
+        "to": "action_mxgt07m0_60716",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt07m0_60716",
+        "fp": "execOut",
+        "to": "control_if_mxgt07m0_60719",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_mxgt07m0_60721",
+        "fp": "boolOut",
+        "to": "control_if_mxgt07m0_60719",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxgt07m0_60719",
+        "fp": "thenOut",
+        "to": "action_mxgt07m0_60723",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgt07m0_60725",
+        "fp": "execOut",
+        "to": "action_mxgt07m0_60726",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt07m0_60726",
+        "fp": "execOut",
+        "to": "action_mxgt07m0_60728",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt07m0_60728",
+        "fp": "execOut",
+        "to": "action_mxgt07m0_60730",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt07m0_60728",
+        "fp": "targetOut",
+        "to": "action_mxgt07m0_60730",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgt07m0_60733",
+        "fp": "execOut",
+        "to": "action_mxgt07m0_60734",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt07m0_60734",
+        "fp": "execOut",
+        "to": "action_mxgt07m0_60736",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgt07m0_60738",
+        "fp": "execOut",
+        "to": "action_mxgt07m0_60739",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt07m0_60739",
+        "fp": "execOut",
+        "to": "action_mxgt07m0_60741",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt07m0_60739",
+        "fp": "targetOut",
+        "to": "action_mxgt07m0_60741",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Create a Blood Ova. Deploy it. Overgold(1): Add 1 counter to it. Void an allied Blood Ova with 1 or more counter, then add a Legion Swarm unit that isn't Silin from your Deck to your hand. Destroy an allied Blood Ova, then draw a card. Create a Blood Ova. Deploy it."
+}

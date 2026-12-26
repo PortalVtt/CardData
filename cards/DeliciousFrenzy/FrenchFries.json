@@ -1,0 +1,207 @@
+{
+  "id": "french-fries",
+  "sequenceId": 176,
+  "name": "French Fries",
+  "type": "Unit",
+  "group": "Delicious Frenzy",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 0,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2483255848379138811/BA1ABE57BBBC48E29040F0D8995BB90CEA94EB6B/",
+  "keywords": [
+    "Haste"
+  ],
+  "abilities": [
+    {
+      "id": "french_fries_demise_1",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        }
+      ],
+      "text": "Draw a card."
+    },
+    {
+      "id": "french_fries_unique_2",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "require": "board.ally.count_name('Bill') == 0",
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "Bill",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "RESERVE",
+          "soft_deploy": false
+        }
+      ],
+      "text": "When this card is placed on your side of the battlefield while you don't have an ally Bill on reserve, place a Bill to your reserve."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1b5fbfu:585",
+    "nodes": [
+      {
+        "id": "event_mxgso9k4_39682",
+        "kind": "event",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "abilityId": "french_fries_demise_1",
+          "category": "Demise",
+          "text": "(Demise) Draw a card."
+        }
+      },
+      {
+        "id": "action_mxgso9k4_39683",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgso9k4_39685",
+        "kind": "event",
+        "x": 32,
+        "y": 368,
+        "data": {
+          "abilityId": "french_fries_unique_2",
+          "category": "Unique",
+          "text": "(Unique) When this card is placed on your side of the battlefield while you don't have an ally Bill on reserve, place a Bill to your reserve."
+        }
+      },
+      {
+        "id": "control_if_mxgso9k4_39686",
+        "kind": "control_if",
+        "x": 800,
+        "y": 480,
+        "data": {
+          "condition": "board.ally.count_name('Bill') == 0",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgso9k4_39688",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 608,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "0"
+        }
+      },
+      {
+        "id": "let_var_mxgso9k4_39690",
+        "kind": "let_var",
+        "x": 32,
+        "y": 624,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Bill')"
+        }
+      },
+      {
+        "id": "action_mxgso9k4_39692",
+        "kind": "action",
+        "x": 1184,
+        "y": 448,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "Bill",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgso9k4_39694",
+        "kind": "action",
+        "x": 1568,
+        "y": 464,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "RESERVE"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgso9k4_39682",
+        "fp": "execOut",
+        "to": "action_mxgso9k4_39683",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgso9k4_39685",
+        "fp": "execOut",
+        "to": "control_if_mxgso9k4_39686",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgso9k4_39688",
+        "fp": "boolOut",
+        "to": "control_if_mxgso9k4_39686",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgso9k4_39690",
+        "fp": "varOut",
+        "to": "cond_compare_mxgso9k4_39688",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgso9k4_39686",
+        "fp": "thenOut",
+        "to": "action_mxgso9k4_39692",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgso9k4_39692",
+        "fp": "execOut",
+        "to": "action_mxgso9k4_39694",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgso9k4_39692",
+        "fp": "targetOut",
+        "to": "action_mxgso9k4_39694",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Draw a card. When this card is placed on your side of the battlefield while you don't have an ally Bill on reserve, place a Bill to your reserve."
+}

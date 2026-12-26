@@ -1,0 +1,408 @@
+{
+  "id": "ocean-blessing",
+  "sequenceId": 508,
+  "name": "Ocean Blessing",
+  "type": "Support",
+  "group": "Abyssguard",
+  "cost": {
+    "regular": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/10391593389771607424/315418AFB646EFF0DF1FDD1E5B10A10F9C1DA365/",
+  "imageSources": [
+    "14aLOwSREwXPbMLS_aCEtLNO32ReWQz5z",
+    "https://lh3.googleusercontent.com/d/14aLOwSREwXPbMLS_aCEtLNO32ReWQz5z=w480"
+  ],
+  "abilities": [
+    {
+      "id": "ocean_blessing_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": {
+        "all": [
+          "zone_extract('self', 'RESERVE', 'count') < 10",
+          {
+            "any": [
+              "zone_extract('self', 'SCRAPYARD', 'count', 'group=Abyssguard;type=unit') >= 1",
+              {
+                "all": [
+                  "context.holding_overgold >= 1",
+                  "zone_extract('self', 'DECK', 'count', 'group=Abyssguard;type=unit') >= 1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "run": [
+        {
+          "if": "context.holding_overgold >= 1",
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "SCRAPYARD",
+              "from_zones": [
+                "SCRAPYARD",
+                "DECK"
+              ],
+              "to_zone": "NONE",
+              "value": 2,
+              "search_pool": {
+                "group": "Abyssguard",
+                "type": "unit"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "RESERVE",
+              "reserve_slot_mode": "ask"
+            }
+          ],
+          "else": [
+            {
+              "action": "search",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 2,
+              "search_pool": {
+                "group": "Abyssguard",
+                "type": "unit"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "RESERVE",
+              "reserve_slot_mode": "ask"
+            }
+          ]
+        }
+      ],
+      "text": "Place up to 2 Abyssguard units from your hand and/or SY to your reserve. Overgold(1): Including from your deck."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "j61f2s:998",
+    "nodes": [
+      {
+        "id": "event_mxyhmbvr_24",
+        "kind": "event",
+        "x": 1216,
+        "y": 32,
+        "data": {
+          "category": "Play",
+          "text": "Place up to 2 Abyssguard units from your hand and/or SY to your reserve. Overgold(1): Including from your deck.",
+          "abilityId": "ocean_blessing_play_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_compare_mxyhmbvt_25",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 96,
+        "data": {
+          "left": "0",
+          "op": "<",
+          "right": "10"
+        }
+      },
+      {
+        "id": "zone_read_mxyhmbvu_27",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "zone": "RESERVE"
+        }
+      },
+      {
+        "id": "control_if_mxyhmbvv_29",
+        "kind": "control_if",
+        "x": 1616,
+        "y": 224,
+        "data": {
+          "condition": "context.holding_overgold >= 1"
+        }
+      },
+      {
+        "id": "overgold_hold_check_mxyhmbvv_31",
+        "kind": "overgold_hold_check",
+        "x": 1216,
+        "y": 368
+      },
+      {
+        "id": "action_mxyhmbvw_33",
+        "kind": "action",
+        "x": 2000,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "fromZone": "SCRAPYARD",
+          "value": 2,
+          "poolGroup": "Abyssguard",
+          "poolType": "unit",
+          "stealMode": "hand_random",
+          "fromZones": [
+            "SCRAPYARD",
+            "DECK"
+          ],
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 2
+        }
+      },
+      {
+        "id": "action_mxyhmbvw_35",
+        "kind": "action",
+        "x": 2384,
+        "y": 96,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "HAND",
+          "toZone": "RESERVE",
+          "reserveSlotMode": "ask"
+        }
+      },
+      {
+        "id": "action_mxyhmbvw_38",
+        "kind": "action",
+        "x": 2000,
+        "y": 576,
+        "data": {
+          "actionType": "search",
+          "fromZone": "SCRAPYARD",
+          "value": 2,
+          "poolGroup": "Abyssguard",
+          "poolType": "unit",
+          "stealMode": "hand_random",
+          "fromZones": [
+            "SCRAPYARD"
+          ],
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 2
+        }
+      },
+      {
+        "id": "action_mxyhmbvw_40",
+        "kind": "action",
+        "x": 2400,
+        "y": 576,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "HAND",
+          "toZone": "RESERVE",
+          "reserveSlotMode": "ask"
+        }
+      },
+      {
+        "id": "zone_read_mxyhrq83_55",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 352,
+        "data": {
+          "zones": [
+            "SCRAPYARD"
+          ],
+          "filterGroup": "Abyssguard",
+          "filterType": "unit"
+        }
+      },
+      {
+        "id": "cond_compare_mxyhryey_237",
+        "kind": "cond_compare",
+        "x": 448,
+        "y": 384,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "overgold_hold_check_mxyht25q_78",
+        "kind": "overgold_hold_check",
+        "x": 256,
+        "y": 688
+      },
+      {
+        "id": "cond_logic_mxyht97z_240",
+        "kind": "cond_logic",
+        "x": 640,
+        "y": 672,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "zone_read_mxyhtj4m_317",
+        "kind": "zone_read",
+        "x": 272,
+        "y": 864,
+        "data": {
+          "zone": "DECK",
+          "zones": [
+            "DECK"
+          ],
+          "filterGroup": "Abyssguard",
+          "filterType": "unit"
+        }
+      },
+      {
+        "id": "cond_compare_mxyhtkr2_174",
+        "kind": "cond_compare",
+        "x": 640,
+        "y": 832,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "cond_logic_mxyhvw31_461",
+        "kind": "cond_logic",
+        "x": 816,
+        "y": 64,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "cond_logic_mxyhvxui_463",
+        "kind": "cond_logic",
+        "x": 832,
+        "y": 400,
+        "data": {
+          "logicOp": "any"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "zone_read_mxyhmbvu_27",
+        "fp": "varOut",
+        "to": "cond_compare_mxyhmbvt_25",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxyhmbvr_24",
+        "fp": "execOut",
+        "to": "control_if_mxyhmbvv_29",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_mxyhmbvv_31",
+        "fp": "boolOut",
+        "to": "control_if_mxyhmbvv_29",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxyhmbvv_29",
+        "fp": "thenOut",
+        "to": "action_mxyhmbvw_33",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxyhmbvw_33",
+        "fp": "execOut",
+        "to": "action_mxyhmbvw_35",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxyhmbvw_33",
+        "fp": "targetOut",
+        "to": "action_mxyhmbvw_35",
+        "tp": "targetIn"
+      },
+      {
+        "from": "control_if_mxyhmbvv_29",
+        "fp": "elseOut",
+        "to": "action_mxyhmbvw_38",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxyhmbvw_38",
+        "fp": "execOut",
+        "to": "action_mxyhmbvw_40",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxyhmbvw_38",
+        "fp": "targetOut",
+        "to": "action_mxyhmbvw_40",
+        "tp": "targetIn"
+      },
+      {
+        "from": "zone_read_mxyhrq83_55",
+        "fp": "varOut",
+        "to": "cond_compare_mxyhryey_237",
+        "tp": "leftIn"
+      },
+      {
+        "from": "overgold_hold_check_mxyht25q_78",
+        "fp": "boolOut",
+        "to": "cond_logic_mxyht97z_240",
+        "tp": "condIn1"
+      },
+      {
+        "from": "zone_read_mxyhtj4m_317",
+        "fp": "varOut",
+        "to": "cond_compare_mxyhtkr2_174",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxyhtkr2_174",
+        "fp": "boolOut",
+        "to": "cond_logic_mxyht97z_240",
+        "tp": "condIn2"
+      },
+      {
+        "from": "cond_compare_mxyhmbvt_25",
+        "fp": "boolOut",
+        "to": "cond_logic_mxyhvw31_461",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_compare_mxyhryey_237",
+        "fp": "boolOut",
+        "to": "cond_logic_mxyhvxui_463",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_logic_mxyht97z_240",
+        "fp": "boolOut",
+        "to": "cond_logic_mxyhvxui_463",
+        "tp": "condIn2"
+      },
+      {
+        "from": "cond_logic_mxyhvxui_463",
+        "fp": "boolOut",
+        "to": "cond_logic_mxyhvw31_461",
+        "tp": "condIn2"
+      },
+      {
+        "from": "cond_logic_mxyhvw31_461",
+        "fp": "boolOut",
+        "to": "event_mxyhmbvr_24",
+        "tp": "condIn"
+      }
+    ]
+  },
+  "effect": "Place up to 2 Abyssguard units from your hand and/or SY to your reserve. Overgold(1): Including from your deck."
+}

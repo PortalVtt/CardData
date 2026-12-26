@@ -1,0 +1,175 @@
+{
+  "id": "nocturnal-death-syndrome",
+  "sequenceId": 430,
+  "name": "Nocturnal Death Syndrome",
+  "type": "Support",
+  "group": "Dream Catcher",
+  "cost": {
+    "regular": 0
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15924390389411978967/23D11D1F88BB3E8D1EC2576448548CB155F81849/",
+  "abilities": [
+    {
+      "id": "nocturnal_death_syndrome_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "RESERVE",
+          "to_side": "self"
+        }
+      ],
+      "text": "Place this card to your reserve."
+    },
+    {
+      "id": "nocturnal_death_syndrome_reaction_2",
+      "type": "Reaction",
+      "trigger": "EnemyPass",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Reserve",
+        "to": "Scrapyard"
+      },
+      "pay": {
+        "cost": 5,
+        "forced": true
+      },
+      "run": [
+        {
+          "action": "negate",
+          "target": "any_unit",
+          "duration": "turn"
+        },
+        {
+          "action": "destroy",
+          "target": "last_target"
+        }
+      ],
+      "text": "When the enemy declares PASS. Reserve(Scrapyard),Cost(5): Target a unit on the battlefield. Negate its effects, then destroy it."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "b4ddkn:651",
+    "nodes": [
+      {
+        "id": "event_mxgsohym_41436",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "nocturnal_death_syndrome_play_1",
+          "category": "Play",
+          "text": "Place this card to your reserve."
+        }
+      },
+      {
+        "id": "action_mxgsohyn_41437",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "RESERVE",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "event_mxgsohyn_41439",
+        "kind": "event",
+        "x": 32,
+        "y": 480,
+        "data": {
+          "abilityId": "nocturnal_death_syndrome_reaction_2",
+          "category": "Reaction",
+          "trigger": "EnemyPass",
+          "fromZone": "Reserve",
+          "toZone": "Scrapyard",
+          "text": "(Reaction) When the enemy declares PASS. Reserve(Scrapyard),Cost(5): Target a unit on the battlefield. Negate its effects, then destroy it."
+        }
+      },
+      {
+        "id": "pay_mxgsohyn_41440",
+        "kind": "pay",
+        "x": 416,
+        "y": 432,
+        "data": {
+          "costType": "cost",
+          "amount": 5
+        }
+      },
+      {
+        "id": "action_mxgsohyn_41442",
+        "kind": "action",
+        "x": 800,
+        "y": 448,
+        "data": {
+          "actionType": "negate",
+          "target": "any_unit",
+          "duration": "turn",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsohyn_41444",
+        "kind": "action",
+        "x": 1184,
+        "y": 448,
+        "data": {
+          "actionType": "destroy",
+          "target": "last_target",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsohym_41436",
+        "fp": "execOut",
+        "to": "action_mxgsohyn_41437",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsohyn_41439",
+        "fp": "execOut",
+        "to": "pay_mxgsohyn_41440",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxgsohyn_41440",
+        "fp": "execOut",
+        "to": "action_mxgsohyn_41442",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsohyn_41442",
+        "fp": "execOut",
+        "to": "action_mxgsohyn_41444",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Place this card to your reserve. When the enemy declares PASS. Reserve(Scrapyard),Cost(5): Target a unit on the battlefield. Negate its effects, then destroy it."
+}

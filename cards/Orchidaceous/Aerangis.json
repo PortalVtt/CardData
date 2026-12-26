@@ -1,0 +1,319 @@
+{
+  "id": "aerangis",
+  "sequenceId": 229,
+  "name": "Aerangis",
+  "type": "Unit",
+  "group": "Orchidaceous",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/18391940049582581099/FBBEE38FAEFE81015A53059AAC92604D745F811B/",
+  "abilities": [
+    {
+      "id": "aerangis_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "ui_steps": [
+        {
+          "id": "ui_modal_my1gv91j_296_sec_0",
+          "mode": "confirm",
+          "prompt": "Send a card from your hand to the bottom of your Deck, and then draw a card."
+        }
+      ],
+      "run": [
+        {
+          "if": "context.confirmed == 1",
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "HAND",
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "DECK",
+              "deck_position": "bottom"
+            },
+            {
+              "action": "draw",
+              "player": "self",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "You can send a card from your hand to the bottom of your Deck, and then draw a card."
+    },
+    {
+      "id": "aerangis_reaction_2",
+      "type": "Unique",
+      "trigger": "CardDestroyed",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Scrapyard"
+      },
+      "run": [
+        {
+          "action": "move_zone",
+          "from_zone": "DECK",
+          "value": 1,
+          "to_zone": "SCRAPYARD"
+        },
+        {
+          "action": "transform",
+          "target": "self",
+          "into_card_id": "Catasetum"
+        },
+        {
+          "action": "move_zone",
+          "target": "transformed_cards",
+          "to_zone": "DECK",
+          "deck_position": "shuffle"
+        }
+      ],
+      "text": "When this card is destroyed and sent to SY, Scrapyard: Send a card from the top of your Deck to SY, then transform this card to Catasetum and shuffle into the Deck.",
+      "triggerDestroyScope": "self",
+      "triggerDestroyCause": "any"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "16skmdp:1254",
+    "nodes": [
+      {
+        "id": "event_my1gg17h_7",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "category": "Arrival",
+          "text": "You can send a card from your hand to the bottom of your Deck, and then draw a card.",
+          "abilityId": "aerangis_arrival_1",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my1gg17j_8",
+        "kind": "action",
+        "x": 832,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "fromZone": "HAND",
+          "value": 1,
+          "stealMode": "hand_random",
+          "fromZones": [
+            "HAND"
+          ],
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_my1gg17k_13",
+        "kind": "action",
+        "x": 1600,
+        "y": 160,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_my1gg17k_15",
+        "kind": "event",
+        "x": 32,
+        "y": 544,
+        "data": {
+          "category": "Unique",
+          "trigger": "CardDestroyed",
+          "triggerDestroyScope": "self",
+          "fromZone": "Scrapyard",
+          "text": "You can send a card from your hand to the bottom of your Deck, and then draw a card. When this card is destroyed and sent to SY, Scrapyard: Send a card from the top of your Deck to SY, then transform this card to Catasetum and shuffle into the Deck.",
+          "abilityId": "aerangis_reaction_2",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my1gg17k_18",
+        "kind": "action",
+        "x": 800,
+        "y": 640,
+        "data": {
+          "actionType": "transform",
+          "intoMode": "card",
+          "intoCardId": "Catasetum",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_my1gm8ig_23",
+        "kind": "action",
+        "x": 1216,
+        "y": 128,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "DECK",
+          "deckPosition": "bottom"
+        }
+      },
+      {
+        "id": "action_my1gs4vb_28",
+        "kind": "action",
+        "x": 416,
+        "y": 688,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK",
+          "toZone": "SCRAPYARD",
+          "value": "1"
+        }
+      },
+      {
+        "id": "action_my1gtlnr_31",
+        "kind": "action",
+        "x": 1184,
+        "y": 672,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "DECK"
+        }
+      },
+      {
+        "id": "ui_modal_my1gv91j_296",
+        "kind": "ui_modal",
+        "x": 416,
+        "y": 96,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "Send a card from your hand to the bottom of your Deck, and then draw a card.",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "X",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "confirm",
+              "id": "",
+              "mode": "confirm",
+              "confirmLabel": "Confirm",
+              "declineLabel": "Decline"
+            }
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "action_my1gg17j_8",
+        "fp": "execOut",
+        "to": "action_my1gm8ig_23",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my1gg17j_8",
+        "fp": "targetOut",
+        "to": "action_my1gm8ig_23",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_my1gm8ig_23",
+        "fp": "execOut",
+        "to": "action_my1gg17k_13",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my1gg17k_15",
+        "fp": "execOut",
+        "to": "action_my1gs4vb_28",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my1gs4vb_28",
+        "fp": "execOut",
+        "to": "action_my1gg17k_18",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my1gg17k_18",
+        "fp": "execOut",
+        "to": "action_my1gtlnr_31",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my1gg17k_18",
+        "fp": "targetOut",
+        "to": "action_my1gtlnr_31",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_my1gg17h_7",
+        "fp": "execOut",
+        "to": "ui_modal_my1gv91j_296",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my1gv91j_296",
+        "fp": "yesOut",
+        "to": "action_my1gg17j_8",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "You can send a card from your hand to the bottom of your Deck, and then draw a card. When this card is destroyed and sent to SY, Scrapyard: Send a card from the top of your Deck to SY, then transform this card to Catasetum and shuffle into the Deck."
+}

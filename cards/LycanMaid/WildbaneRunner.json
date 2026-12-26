@@ -1,0 +1,157 @@
+{
+  "id": "wildbane-runner",
+  "sequenceId": 382,
+  "name": "Wildbane Runner",
+  "type": "Unit",
+  "group": "Lycan Maid",
+  "cost": {
+    "regular": 4,
+    "gold": 3
+  },
+  "stats": {
+    "atk": 5,
+    "hp": 6
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/9309586823005807965/67586C12D47E2ADFABA948D21BF4A27B4185C07E/",
+  "abilities": [
+    {
+      "id": "wildbane_runner_passive_1",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0
+      },
+      "text": "This card has 2 attacks per turn, but the strike deals 1 less damage."
+    },
+    {
+      "id": "wildbane_runner_demise_2",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Lycan Maid",
+            "max_cost": 3
+          }
+        },
+        {
+          "action": "deploy",
+          "target": "searched_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": true
+        }
+      ],
+      "text": "Soft deploy a Lycan Maid with a cost of 3 or less from your SY."
+    },
+    {
+      "id": "wildbane_runner_unique_3",
+      "type": "Unique",
+      "text": "You can send an allied with a cost of 3 or higher to SY to subtract 3 from this gold cost to deploy it."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "12ivl7b:578",
+    "nodes": [
+      {
+        "id": "event_mxgt0lsm_65216",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "wildbane_runner_passive_1",
+          "category": "Passive",
+          "text": "(Passive) This card has 2 attacks per turn, but the strike deals 1 less damage."
+        }
+      },
+      {
+        "id": "aura_mxgt0lsm_65217",
+        "kind": "aura",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "subMode": "stat_keyword",
+          "target": "self",
+          "atk": 0,
+          "hp": 0
+        }
+      },
+      {
+        "id": "event_mxgt0lsm_65219",
+        "kind": "event",
+        "x": 32,
+        "y": 512,
+        "data": {
+          "abilityId": "wildbane_runner_demise_2",
+          "category": "Demise",
+          "text": "(Demise) Soft deploy a Lycan Maid with a cost of 3 or less from your SY."
+        }
+      },
+      {
+        "id": "action_mxgt0lsm_65220",
+        "kind": "action",
+        "x": 416,
+        "y": 448,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Lycan Maid",
+          "costFilterMode": "max",
+          "poolMaxCost": "3",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt0lsm_65222",
+        "kind": "action",
+        "x": 800,
+        "y": 480,
+        "data": {
+          "actionType": "deploy",
+          "softDeploy": true
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt0lsm_65216",
+        "fp": "execOut",
+        "to": "aura_mxgt0lsm_65217",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgt0lsm_65219",
+        "fp": "execOut",
+        "to": "action_mxgt0lsm_65220",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0lsm_65220",
+        "fp": "execOut",
+        "to": "action_mxgt0lsm_65222",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0lsm_65220",
+        "fp": "targetOut",
+        "to": "action_mxgt0lsm_65222",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "This card has 2 attacks per turn, but the strike deals 1 less damage. Soft deploy a Lycan Maid with a cost of 3 or less from your SY. You can send an allied with a cost of 3 or higher to SY to subtract 3 from this gold cost to deploy it."
+}

@@ -1,0 +1,453 @@
+{
+  "id": "neighbor-taking-revenge",
+  "sequenceId": 60,
+  "name": "Neighbor Taking Revenge",
+  "type": "Support",
+  "group": "Basic",
+  "cost": {
+    "regular": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2475367014628434298/AEEAC89B64A2BD8C9004C184D5233E0EA231A1D5/",
+  "imageSources": [
+    "1Sqt-GymPtyc03-nHY6o69w7Ue_J_zAUp",
+    "https://lh3.googleusercontent.com/d/1Sqt-GymPtyc03-nHY6o69w7Ue_J_zAUp=w480"
+  ],
+  "abilities": [
+    {
+      "id": "neighbor-taking-revenge_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "pay": {
+        "cost": "X"
+      },
+      "require": {
+        "all": [
+          "target_count('json:{\"select\":\"all_enemies\",\"target_spec\":{\"scope\":{\"side\":\"enemy\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1",
+          "lane_has_any('__LANE_URL:%5B%7B%22kind%22%3A%22no_ally%22%7D%5D') == 1"
+        ]
+      },
+      "ui_steps": [
+        {
+          "id": "sec_pay",
+          "mode": "pay",
+          "costType": "X",
+          "amountExpr": "X"
+        },
+        {
+          "id": "sec_tgt",
+          "mode": "target",
+          "targetSelector": {
+            "select": "any_enemy",
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit",
+                  "building"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            },
+            "rules": [
+              {
+                "kind": "stat",
+                "field": "cost",
+                "op": "<=",
+                "value": "X"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sec_lane",
+          "mode": "lane",
+          "title": "Choose Destination Lane",
+          "lane_filter": [
+            {
+              "kind": "no_ally"
+            }
+          ]
+        }
+      ],
+      "run": [
+        {
+          "action": "take_control",
+          "target": "target",
+          "destination_lane": "player_pick",
+          "turns": 1
+        },
+        {
+          "action": "negate",
+          "target": "last_target",
+          "duration": "turn"
+        }
+      ],
+      "text": "Cost(X): Take control of an enemy unit with a cost equal to X and negate its effect until the end of the turn."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1yz0do2:1181",
+    "nodes": [
+      {
+        "id": "event_mxvg1ehs_2686",
+        "kind": "event",
+        "x": 1264,
+        "y": 128,
+        "data": {
+          "abilityId": "neighbor-taking-revenge_play_1",
+          "category": "Play",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Cost(X): Take control of an enemy unit with a cost equal to X and negate its effect until the end of the turn.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "ui_modal_mxvg1ehs_2687",
+        "kind": "ui_modal",
+        "x": 1712,
+        "y": 128,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_pay",
+              "mode": "pay",
+              "promptMode": "pay",
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "X",
+              "target": "any_enemy",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ui_modal_mxvg1ehs_2689",
+        "kind": "ui_modal",
+        "x": 2128,
+        "y": 336,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_tgt",
+              "mode": "target",
+              "promptMode": "target",
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "X",
+              "target": "any_enemy",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type"
+            }
+          ],
+          "useDynamicInputs": true
+        }
+      },
+      {
+        "id": "target_select_mxvg1ehs_2690",
+        "kind": "target_select",
+        "x": 1264,
+        "y": 464,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_mxvg1ehs_2691",
+        "kind": "filter",
+        "x": 1712,
+        "y": 576,
+        "data": {
+          "filterOp": "stat",
+          "statField": "cost",
+          "statOp": "<=",
+          "statValue": "X"
+        }
+      },
+      {
+        "id": "ui_modal_mxvg1ehs_2696",
+        "kind": "ui_modal",
+        "x": 2544,
+        "y": 336,
+        "data": {
+          "modalAction": "open",
+          "title": "Choose Destination Lane",
+          "sections": [
+            {
+              "id": "sec_lane",
+              "mode": "lane",
+              "promptMode": "lane",
+              "responder": "self",
+              "title": "Choose Destination Lane",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "X",
+              "target": "any_enemy",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "laneFilter": [
+                {
+                  "kind": "no_ally"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "cond_logic_mxvg1ehs_2698",
+        "kind": "cond_logic",
+        "x": 880,
+        "y": 192,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "target_read_mxvg1ehs_2700",
+        "kind": "target_read",
+        "x": 480,
+        "y": 304,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "target_select_mxvg1ehs_2701",
+        "kind": "target_select",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "lane_filter_mxvg1ehs_2704",
+        "kind": "lane_filter",
+        "x": 480,
+        "y": 32,
+        "data": {
+          "laneFilterKind": "no_ally",
+          "showStatPins": true,
+          "laneUiMode": "rule"
+        }
+      },
+      {
+        "id": "action_mxvg1ehs_2706",
+        "kind": "action",
+        "x": 2960,
+        "y": 352,
+        "data": {
+          "actionType": "take_control",
+          "target": "target",
+          "stealMode": "hand_random",
+          "destinationLane": "player_pick",
+          "turns": 1,
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxvg1ehs_2709",
+        "kind": "action",
+        "x": 3344,
+        "y": 336,
+        "data": {
+          "actionType": "negate",
+          "target": "last_target",
+          "duration": "turn",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxvg1ehs_2686",
+        "fp": "execOut",
+        "to": "ui_modal_mxvg1ehs_2687",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_mxvg1ehs_2690",
+        "fp": "targetOut",
+        "to": "filter_mxvg1ehs_2691",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxvg1ehs_2691",
+        "fp": "targetOut",
+        "to": "ui_modal_mxvg1ehs_2689",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ui_modal_mxvg1ehs_2687",
+        "fp": "execOut",
+        "to": "ui_modal_mxvg1ehs_2689",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxvg1ehs_2689",
+        "fp": "execOut",
+        "to": "ui_modal_mxvg1ehs_2696",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_logic_mxvg1ehs_2698",
+        "fp": "boolOut",
+        "to": "event_mxvg1ehs_2686",
+        "tp": "condIn"
+      },
+      {
+        "from": "target_select_mxvg1ehs_2701",
+        "fp": "targetOut",
+        "to": "target_read_mxvg1ehs_2700",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_mxvg1ehs_2700",
+        "fp": "boolOut",
+        "to": "cond_logic_mxvg1ehs_2698",
+        "tp": "condIn1"
+      },
+      {
+        "from": "lane_filter_mxvg1ehs_2704",
+        "fp": "boolOut",
+        "to": "cond_logic_mxvg1ehs_2698",
+        "tp": "condIn2"
+      },
+      {
+        "from": "ui_modal_mxvg1ehs_2696",
+        "fp": "execOut",
+        "to": "action_mxvg1ehs_2706",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxvg1ehs_2689",
+        "fp": "targetOut",
+        "to": "action_mxvg1ehs_2706",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxvg1ehs_2706",
+        "fp": "execOut",
+        "to": "action_mxvg1ehs_2709",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxvg1ehs_2687",
+        "fp": "varOut",
+        "to": "filter_mxvg1ehs_2691",
+        "tp": "valIn"
+      }
+    ]
+  },
+  "effect": "Cost(X): Take control of an enemy unit with a cost equal to X and negate its effect until the end of the turn."
+}

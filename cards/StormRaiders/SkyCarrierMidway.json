@@ -1,0 +1,406 @@
+{
+  "id": "sky-carrier-midway",
+  "sequenceId": 214,
+  "name": "Sky Carrier Midway",
+  "type": "Building",
+  "group": "Storm Raiders",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17006265941749953818/98C6CA29EEDCEBF8C6DC0760270C030B59848769/",
+  "abilities": [
+    {
+      "id": "midway_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "HAND",
+          "to_zone": "NONE",
+          "value": 7,
+          "search_pool": {
+            "type": "unit",
+            "max_cost": 2,
+            "distinct_by": "name"
+          }
+        },
+        {
+          "action": "deploy",
+          "target": "searched_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": true
+        },
+        {
+          "action": "open_ui_modal",
+          "modalId": "ui_modal_my042ey9_5699",
+          "uiSteps": [
+            {
+              "id": "sec_my042hyf_0_z25",
+              "mode": "target",
+              "minCount": 2,
+              "maxCount": "target_count('searched_cards')",
+              "targetSelector": "all_allies"
+            }
+          ],
+          "midChain": true
+        },
+        {
+          "action": "move_zone",
+          "target": "target_step:sec_my042hyf_0_z25",
+          "to_zone": "HAND"
+        }
+      ],
+      "text": "Soft deploy any unit with cost 2 or less and different names from your hand, then add allied units from the battlefield to your hand equal to the number of soft-deployed."
+    },
+    {
+      "id": "midway_reaction_2",
+      "type": "Reaction",
+      "trigger": "CardRecalled",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "recover_die",
+          "value": 1
+        }
+      ],
+      "text": "Whenever unit(s) are added from the battlefield to your hand, recover 1 die."
+    },
+    {
+      "id": "sky_carrier_midway_unique_3",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'name=Sky Carrier Midway') >= 1",
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "cannotDeploy": true
+        },
+        "activeIf": "zone_extract('self', 'BATTLEFIELD', 'count', 'name=Sky Carrier Midway') >= 1"
+      },
+      "text": "This card can't be deployed if you have an allied Sky Carrier Midway."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "2r9qse:1443",
+    "nodes": [
+      {
+        "id": "event_my038vz7_4494",
+        "kind": "event",
+        "x": 32,
+        "y": 128,
+        "data": {
+          "category": "Arrival",
+          "text": "Soft deploy any unit with cost 2 or less and different names from your hand, then add allied units from the battlefield to your hand equal to the number of soft-deployed.",
+          "abilityId": "midway_arrival_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my038vz7_4495",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "fromZone": "HAND",
+          "costFilterMode": "max",
+          "value": "7",
+          "poolType": "unit",
+          "poolMaxCost": "2",
+          "stealMode": "hand_random",
+          "fromZones": [
+            "HAND"
+          ],
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 7
+        }
+      },
+      {
+        "id": "event_my038vz7_4502",
+        "kind": "event",
+        "x": 32,
+        "y": 752,
+        "data": {
+          "category": "Reaction",
+          "trigger": "CardRecalled",
+          "text": "Whenever unit(s) are added from the battlefield to your hand, recover 1 die.",
+          "abilityId": "midway_reaction_2",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my038vz7_4503",
+        "kind": "action",
+        "x": 416,
+        "y": 816,
+        "data": {
+          "actionType": "recover_die",
+          "recoverMode": "recover_used",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant"
+        }
+      },
+      {
+        "id": "event_my038vz7_4505",
+        "kind": "event",
+        "x": 32,
+        "y": 1216,
+        "data": {
+          "category": "Unique",
+          "text": "This card can't be deployed if you have an allied Sky Carrier Midway.",
+          "abilityId": "sky_carrier_midway_unique_3",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "aura_my0393an_4506",
+        "kind": "aura",
+        "x": 800,
+        "y": 1424,
+        "data": {
+          "subMode": "restriction_immunity",
+          "restrictionRule": "cannotDeploy",
+          "restrictions": {
+            "cannotDeploy": true
+          }
+        }
+      },
+      {
+        "id": "zone_read_my03ah96_4511",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 1584,
+        "data": {
+          "zone": "BATTLEFIELD",
+          "zones": [
+            "BATTLEFIELD"
+          ],
+          "filterName": "Sky Carrier Midway"
+        }
+      },
+      {
+        "id": "cond_compare_my03avkp_4512",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 1632,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "action_my03pywp_5184",
+        "kind": "action",
+        "x": 912,
+        "y": -32,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "BATTLEFIELD",
+          "softDeploy": true
+        }
+      },
+      {
+        "id": "target_read_my03xkbk_5689",
+        "kind": "target_read",
+        "x": 1136,
+        "y": 480,
+        "data": {
+          "readVariant": "value"
+        }
+      },
+      {
+        "id": "ui_modal_my042ey9_5699",
+        "kind": "ui_modal",
+        "x": 1216,
+        "y": 0,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "X",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "multi_target",
+              "id": "sec_my042hyf_0_z25",
+              "mode": "multi_target",
+              "target": "all_allies",
+              "minCount": 2,
+              "maxCount": 2,
+              "targetSpec": {
+                "scope": {
+                  "side": "ally",
+                  "kinds": [
+                    "unit"
+                  ],
+                  "zones": [
+                    "board"
+                  ]
+                },
+                "lane": {
+                  "kind": "any"
+                },
+                "filter": {},
+                "pick": {
+                  "policy": "all"
+                },
+                "order": {}
+              }
+            }
+          ],
+          "useDynamicInputs": true
+        }
+      },
+      {
+        "id": "action_my04307u_5701",
+        "kind": "action",
+        "x": 1600,
+        "y": 144,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "HAND"
+        }
+      },
+      {
+        "id": "filter_my0dgrdh_910",
+        "kind": "filter",
+        "x": 48,
+        "y": 400,
+        "data": {
+          "filterOp": "distinct"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_my038vz7_4502",
+        "fp": "execOut",
+        "to": "action_my038vz7_4503",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my038vz7_4505",
+        "fp": "execOut",
+        "to": "aura_my0393an_4506",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "zone_read_my03ah96_4511",
+        "fp": "varOut",
+        "to": "cond_compare_my03avkp_4512",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my03avkp_4512",
+        "fp": "boolOut",
+        "to": "aura_my0393an_4506",
+        "tp": "condIn"
+      },
+      {
+        "from": "action_my038vz7_4495",
+        "fp": "execOut",
+        "to": "action_my03pywp_5184",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my038vz7_4494",
+        "fp": "execOut",
+        "to": "action_my038vz7_4495",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my038vz7_4495",
+        "fp": "targetOut",
+        "to": "action_my03pywp_5184",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_my03pywp_5184",
+        "fp": "execOut",
+        "to": "ui_modal_my042ey9_5699",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my042ey9_5699",
+        "fp": "execOut",
+        "to": "action_my04307u_5701",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my042ey9_5699",
+        "fp": "targetOut",
+        "to": "action_my04307u_5701",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_my03xkbk_5689",
+        "fp": "varOut",
+        "to": "ui_modal_my042ey9_5699",
+        "tp": "maxCountIn"
+      },
+      {
+        "from": "action_my038vz7_4495",
+        "fp": "targetOut",
+        "to": "target_read_my03xkbk_5689",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_my0dgrdh_910",
+        "fp": "filterOut",
+        "to": "action_my038vz7_4495",
+        "tp": "filterIn"
+      }
+    ]
+  },
+  "effect": "Soft deploy any unit with cost 2 or less and different names from your hand, then add allied units from the battlefield to your hand equal to the number of soft-deployed. Whenever unit(s) are added from the battlefield to your hand, recover 1 die. This card can't be deployed if you have an allied Sky Carrier Midway."
+}

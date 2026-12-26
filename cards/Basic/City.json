@@ -1,0 +1,296 @@
+{
+  "id": "city",
+  "sequenceId": 85,
+  "name": "City",
+  "type": "Field",
+  "group": "Basic",
+  "cost": {
+    "regular": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2495649625446170240/1BF6565E57585B44126577D2C804AE88B7AA954C/",
+  "abilities": [
+    {
+      "id": "city_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        }
+      ],
+      "text": "Draw a card."
+    },
+    {
+      "id": "city_passive_2",
+      "type": "Passive",
+      "trigger": "StartOfTurn",
+      "textDisplayOnly": true,
+      "require": {
+        "any": [
+          "target_count('json:{\"select\":\"all_allies\",\"lane_filter\":[{\"kind\":\"same_lane\"}],\"where\":\"target.type == __sq__BUILDING__sq__\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"relative_slots\",\"slots\":{\"center\":true}},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1",
+          "target_count('json:{\"select\":\"all_enemies\",\"lane_filter\":[{\"kind\":\"same_lane\"}],\"where\":\"target.type == __sq__BUILDING__sq__\",\"target_spec\":{\"scope\":{\"side\":\"enemy\",\"kinds\":[\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"relative_slots\",\"slots\":{\"center\":true}},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1"
+        ]
+      },
+      "run": [
+        {
+          "if": "target_count('json:{\"select\":\"all_allies\",\"lane_filter\":[{\"kind\":\"same_lane\"}],\"where\":\"target.type == __sq__BUILDING__sq__\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"relative_slots\",\"slots\":{\"center\":true}},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1",
+          "then": [
+            {
+              "action": "draw",
+              "player": "self",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "if": "target_count('json:{\"select\":\"all_enemies\",\"lane_filter\":[{\"kind\":\"same_lane\"}],\"where\":\"target.type == __sq__BUILDING__sq__\",\"target_spec\":{\"scope\":{\"side\":\"enemy\",\"kinds\":[\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"relative_slots\",\"slots\":{\"center\":true}},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1",
+          "then": [
+            {
+              "action": "draw",
+              "player": "enemy",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "At the start of the turn, the owner of a building in this lane, draws a card."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "cleo46:2042",
+    "nodes": [
+      {
+        "id": "event_mxgskcps_32718",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "category": "Arrival",
+          "text": "(Arrival) Draw a card.",
+          "abilityId": "city_arrival_1"
+        }
+      },
+      {
+        "id": "action_mxgskcpt_32719",
+        "kind": "action",
+        "x": 416,
+        "y": 96,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "target_select_mxmumuqb_42136",
+        "kind": "target_select",
+        "x": 32,
+        "y": 384,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "building"
+              ]
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "center": true
+              }
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "target_read_mxmunqf3_42137",
+        "kind": "target_read",
+        "x": 480,
+        "y": 624,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "target_select_mxmuo22v_42139",
+        "kind": "target_select",
+        "x": 32,
+        "y": 1104,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "building"
+              ]
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "center": true
+              }
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "target_read_mxmuo22w_42140",
+        "kind": "target_read",
+        "x": 480,
+        "y": 1344,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "control_if_mxmuodmz_42142",
+        "kind": "control_if",
+        "x": 1632,
+        "y": 800
+      },
+      {
+        "id": "action_mxmuowe8_42145",
+        "kind": "action",
+        "x": 2016,
+        "y": 832,
+        "data": {
+          "actionType": "draw",
+          "value": "1"
+        }
+      },
+      {
+        "id": "control_if_mxmup92f_42147",
+        "kind": "control_if",
+        "x": 2016,
+        "y": 1072
+      },
+      {
+        "id": "action_mxmuph00_611",
+        "kind": "action",
+        "x": 2400,
+        "y": 1088,
+        "data": {
+          "actionType": "draw",
+          "player": "enemy",
+          "value": "1"
+        }
+      },
+      {
+        "id": "event_mxmuujjv_51115",
+        "kind": "event",
+        "x": 1248,
+        "y": 880,
+        "data": {
+          "category": "Passive",
+          "trigger": "StartOfTurn",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_logic_mxmuwtqr_54483",
+        "kind": "cond_logic",
+        "x": 864,
+        "y": 1008,
+        "data": {
+          "logicOp": "any"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgskcps_32718",
+        "fp": "execOut",
+        "to": "action_mxgskcpt_32719",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_mxmumuqb_42136",
+        "fp": "targetOut",
+        "to": "target_read_mxmunqf3_42137",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_select_mxmuo22v_42139",
+        "fp": "targetOut",
+        "to": "target_read_mxmuo22w_42140",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_mxmunqf3_42137",
+        "fp": "boolOut",
+        "to": "control_if_mxmuodmz_42142",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxmuodmz_42142",
+        "fp": "thenOut",
+        "to": "action_mxmuowe8_42145",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxmuodmz_42142",
+        "fp": "nextOut",
+        "to": "control_if_mxmup92f_42147",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_read_mxmuo22w_42140",
+        "fp": "boolOut",
+        "to": "control_if_mxmup92f_42147",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxmup92f_42147",
+        "fp": "thenOut",
+        "to": "action_mxmuph00_611",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxmuujjv_51115",
+        "fp": "execOut",
+        "to": "control_if_mxmuodmz_42142",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_read_mxmunqf3_42137",
+        "fp": "boolOut",
+        "to": "cond_logic_mxmuwtqr_54483",
+        "tp": "condIn1"
+      },
+      {
+        "from": "target_read_mxmuo22w_42140",
+        "fp": "boolOut",
+        "to": "cond_logic_mxmuwtqr_54483",
+        "tp": "condIn2"
+      },
+      {
+        "from": "cond_logic_mxmuwtqr_54483",
+        "fp": "boolOut",
+        "to": "event_mxmuujjv_51115",
+        "tp": "condIn"
+      }
+    ]
+  },
+  "effect": "Draw a card. At the start of the turn, the owner of a building in this lane, draws a card."
+}

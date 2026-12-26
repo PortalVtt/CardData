@@ -1,0 +1,103 @@
+{
+  "id": "shrine",
+  "sequenceId": 89,
+  "name": "Shrine",
+  "type": "Field",
+  "group": "Basic",
+  "cost": {
+    "regular": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14195884803137521144/6FDD7E20A4E7A5876C9AB0A4C1AC4EA2A7CFECDC/",
+  "abilities": [
+    {
+      "id": "shrine_action_1",
+      "type": "Action",
+      "flags": [
+        "Instant"
+      ],
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "DECK",
+          "to_side": "self",
+          "deck_position": "shuffle"
+        }
+      ],
+      "text": "Instant: Shuffle a card from your SY into your Deck."
+    },
+    {
+      "id": "shrine_passive_2",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": {
+          "select": "all_cards_in_lane",
+          "lane_filter": [
+            {
+              "kind": "same_lane"
+            }
+          ],
+          "target_spec": {
+            "scope": {
+              "side": "any",
+              "kinds": [
+                "card"
+              ],
+              "zones": [
+                "board"
+              ]
+            },
+            "lane": {
+              "kind": "same"
+            },
+            "filter": {},
+            "pick": {
+              "policy": "all"
+            },
+            "order": {}
+          }
+        },
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "cannotBeNegated": true
+        }
+      },
+      "text": "All cards in this lane can't be negated by other card effects."
+    }
+  ],
+  "effect": "Instant: Shuffle a card from your SY into your Deck. All cards in this lane can't be negated by other card effects.",
+  "imageFileId": "1kWD_lsOyPOPbMFfbzkNYTwsJDHV1FdhN",
+  "imageSources": [
+    "1kWD_lsOyPOPbMFfbzkNYTwsJDHV1FdhN",
+    "https://lh3.googleusercontent.com/d/1kWD_lsOyPOPbMFfbzkNYTwsJDHV1FdhN=w480"
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1pob6do:791",
+    "nodes": [
+      {"id":"event_mxn8f4sl_14329","kind":"event","x":32,"y":48,"data":{"abilityId":"shrine_action_1","category":"Action","flags":["Instant"],"triggerDestroyLaneScope":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"Instant: Shuffle a card from your SY into your Deck."}},
+      {"id":"action_mxn8f4sl_14330","kind":"action","x":416,"y":32,"data":{"actionType":"search","value":1,"fromZone":"SCRAPYARD","stealMode":"hand_random","destinationLane":"same_lane","batchArrival":"per_card","intoMode":"card","grantMode":"grant","recoverMode":"recover_used"}},
+      {"id":"action_mxn8f4sl_14332","kind":"action","x":800,"y":112,"data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","stealMode":"hand_random","toZone":"DECK","toSide":"self","destinationLane":"same_lane","batchArrival":"per_card","intoMode":"card","grantMode":"grant","recoverMode":"recover_used"}},
+      {"id":"event_mxn8f4sl_14335","kind":"event","x":32,"y":512,"data":{"abilityId":"shrine_passive_2","category":"Passive","triggerDestroyLaneScope":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"All cards in this lane can't be negated by other card effects."}},
+      {"id":"aura_mxn8fpso_14338","kind":"aura","x":448,"y":512,"data":{"subMode":"restriction_immunity","target":"all_cards_in_lane","restrictionRule":"cannotBeNegated","restrictions":{"cannotBeNegated":true},"targetSpec":{"scope":{"side":"any","kinds":["card"]},"lane":{"kind":"same"},"pick":{"policy":"all"}}}},
+      {"id":"target_select_mxn8mspz_16706","kind":"target_select","x":192,"y":800,"data":{"targetSpec":{"scope":{"side":"any","kinds":["card"]},"lane":{"kind":"same"},"pick":{"policy":"all"}}}}
+    ],
+    "edges": [
+      {"from":"event_mxn8f4sl_14329","fp":"execOut","to":"action_mxn8f4sl_14330","tp":"execIn","exec":1},
+      {"from":"action_mxn8f4sl_14330","fp":"execOut","to":"action_mxn8f4sl_14332","tp":"execIn","exec":1},
+      {"from":"action_mxn8f4sl_14330","fp":"targetOut","to":"action_mxn8f4sl_14332","tp":"targetIn"},
+      {"from":"event_mxn8f4sl_14335","fp":"execOut","to":"aura_mxn8fpso_14338","tp":"execIn","exec":1},
+      {"from":"target_select_mxn8mspz_16706","fp":"targetOut","to":"aura_mxn8fpso_14338","tp":"targetIn"}
+    ]
+  }
+}

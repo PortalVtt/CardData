@@ -1,0 +1,221 @@
+{
+  "id": "transporter-truck",
+  "sequenceId": 548,
+  "name": "Transporter Truck",
+  "type": "Unit",
+  "group": "Iron Cross",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17859649941447867722/2A75094FC6BF8D5FBC73D499C5E293603359C924/",
+  "abilities": [
+    {
+      "id": "transporter_truck_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "modify_moves",
+          "target": "self",
+          "move_op": "add",
+          "value": 1
+        }
+      ],
+      "text": "Gain 1 move."
+    },
+    {
+      "id": "transporter_truck_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "pay_move",
+          "count": 1,
+          "target": "self"
+        },
+        {
+          "action": "move_lane",
+          "target": "self",
+          "move_mode": "move",
+          "destination": "open_adjacent"
+        },
+        {
+          "action": "move_lane",
+          "target": "any_ally",
+          "move_mode": "move",
+          "destination": "open_adjacent"
+        }
+      ],
+      "text": "Use 1 move to move this card to another lane, then move an allied unit to the adjacent lane of this card."
+    },
+    {
+      "id": "transporter_truck_unique_3",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "restrict_group": "Iron Cross",
+      "aura": {
+        "target": "self_commander",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "hand_play_restriction",
+        "restrictSide": "self",
+        "restrictAction": "play_or_deploy",
+        "exceptGroups": [
+          "Iron Cross"
+        ]
+      },
+      "text": "You can't play or deploy any card from your hand except an Iron Cross card."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1e9lxe7:990",
+    "nodes": [
+      {
+        "id": "event_mxgsvgpn_56498",
+        "kind": "event",
+        "x": 32,
+        "y": 64,
+        "data": {
+          "abilityId": "transporter_truck_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Gain 1 move."
+        }
+      },
+      {
+        "id": "action_mxgsvgpo_56499",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "modify_moves",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsvgpo_56501",
+        "kind": "event",
+        "x": 32,
+        "y": 432,
+        "data": {
+          "abilityId": "transporter_truck_action_2",
+          "category": "Action",
+          "text": "(Action) Use 1 move to move this card to another lane, then move an allied unit to the adjacent lane of this card."
+        }
+      },
+      {
+        "id": "action_mxgsvgpo_56502",
+        "kind": "action",
+        "x": 416,
+        "y": 416,
+        "data": {
+          "actionType": "pay_move",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 1
+        }
+      },
+      {
+        "id": "action_mxgsvgpo_56504",
+        "kind": "action",
+        "x": 800,
+        "y": 400,
+        "data": {
+          "actionType": "move_lane",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsvgpo_56506",
+        "kind": "action",
+        "x": 1184,
+        "y": 400,
+        "data": {
+          "actionType": "move_lane",
+          "target": "any_ally",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsvgpo_56508",
+        "kind": "event",
+        "x": 32,
+        "y": 800,
+        "data": {
+          "abilityId": "transporter_truck_unique_3",
+          "category": "Unique",
+          "restrictGroup": "Iron Cross",
+          "text": "(Unique) You can't play or deploy any card from your hand except an Iron Cross card."
+        }
+      },
+      {
+        "id": "aura_mxgsvgpo_56509",
+        "kind": "aura",
+        "x": 416,
+        "y": 768,
+        "data": {
+          "subMode": "hand_play_restriction",
+          "target": "self_commander",
+          "exceptGroups": "Iron Cross"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsvgpn_56498",
+        "fp": "execOut",
+        "to": "action_mxgsvgpo_56499",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsvgpo_56501",
+        "fp": "execOut",
+        "to": "action_mxgsvgpo_56502",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsvgpo_56502",
+        "fp": "execOut",
+        "to": "action_mxgsvgpo_56504",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsvgpo_56504",
+        "fp": "execOut",
+        "to": "action_mxgsvgpo_56506",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsvgpo_56508",
+        "fp": "execOut",
+        "to": "aura_mxgsvgpo_56509",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Gain 1 move. Use 1 move to move this card to another lane, then move an allied unit to the adjacent lane of this card. You can't play or deploy any card from your hand except an Iron Cross card."
+}

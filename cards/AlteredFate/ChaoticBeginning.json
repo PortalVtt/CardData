@@ -1,0 +1,384 @@
+{
+  "id": "chaotic-beginning",
+  "sequenceId": 296,
+  "name": "Chaotic Beginning",
+  "type": "Support",
+  "group": "Altered Fate",
+  "cost": {
+    "regular": 0
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14636669256236488864/F8F5CF9592572FBFE1C9A821A38954553EEE01B9/",
+  "abilities": [
+    {
+      "id": "chaotic_beginning_action_1",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Hand",
+        "to": "Reserve"
+      },
+      "pay": {
+        "cost": 1,
+        "forced": true
+      },
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "HAND",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "VOID",
+          "to_side": "self"
+        },
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Altered Fate",
+            "type": "unit"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND",
+          "to_side": "self"
+        }
+      ],
+      "text": "Cost,Hand(Reserve): void a card from your hand, then add a Altered Fate unit from your Deck or SY to your hand."
+    },
+    {
+      "id": "chaotic_beginning_reaction_2",
+      "type": "Reaction",
+      "trigger": "EndOfTurn",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "run": [
+        {
+          "action": "choice",
+          "prompt": "Choose an ability effect:",
+          "pick_count": 1,
+          "optionLabels": [
+            "Void an allied card on board & send this card to SY",
+            "Void this card instead"
+          ],
+          "options": [
+            {
+              "label": "Void an allied card on board & send this card to SY",
+              "effects": []
+            },
+            {
+              "label": "Void this card instead",
+              "effects": []
+            }
+          ]
+        }
+      ],
+      "text": "At the end of the turn Reserve: Void an allied card on the battlefield, then send this card to SY Or void this card instead."
+    },
+    {
+      "id": "chaotic_beginning_action_3",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Scrapyard",
+        "to": "Void"
+      },
+      "require": "self.var.sent_by_self == 1",
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "any_field",
+          "to_zone": "VOID",
+          "to_side": "self"
+        }
+      ],
+      "text": "If this card is in the SY by this card effect. Scrapyard(Void): Void a card on the battlefield."
+    },
+    {
+      "id": "chaotic_beginning_play_4",
+      "type": "Play",
+      "text": "Add an Altered Fate unit from your Deck or SY to your hand."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "egxym:1588",
+    "nodes": [
+      {
+        "id": "event_mxgsgbdr_16012",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "category": "Action",
+          "fromZone": "Hand",
+          "toZone": "Reserve",
+          "text": "(Action) Cost,Hand(Reserve): void a card from your hand, then add a Altered Fate unit from your Deck or SY to your hand.",
+          "abilityId": "chaotic_beginning_action_1"
+        }
+      },
+      {
+        "id": "pay_mxgsgbdr_16013",
+        "kind": "pay",
+        "x": 416,
+        "y": 48,
+        "data": {
+          "costType": "cost",
+          "amount": 1
+        }
+      },
+      {
+        "id": "action_mxgsgbdr_16015",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "fromZone": "HAND",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsgbdr_16017",
+        "kind": "action",
+        "x": 1184,
+        "y": 48,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "searched_cards",
+          "toZone": "VOID",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsgbdr_16020",
+        "kind": "action",
+        "x": 1568,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "poolGroup": "Altered Fate",
+          "poolType": "unit",
+          "stealMode": "deck_top",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsgbdr_16022",
+        "kind": "action",
+        "x": 1952,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "searched_cards",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsgbdr_16025",
+        "kind": "event",
+        "x": 32,
+        "y": 480,
+        "data": {
+          "category": "Reaction",
+          "trigger": "EndOfTurn",
+          "fromZone": "Reserve",
+          "text": "(Reaction) At the end of the turn Reserve: Void an allied card on the battlefield, then send this card to SY Or void this card instead.",
+          "abilityId": "chaotic_beginning_reaction_2"
+        }
+      },
+      {
+        "id": "control_choice_mxgsgbdr_16026",
+        "kind": "control_choice",
+        "x": 416,
+        "y": 448,
+        "data": {
+          "pickCount": 1,
+          "prompt": "Choose an ability effect:",
+          "optionLabels": [
+            "Void an allied card on board & send this card to SY",
+            "Void this card instead"
+          ]
+        }
+      },
+      {
+        "id": "event_mxgsgbdr_16028",
+        "kind": "event",
+        "x": 800,
+        "y": 880,
+        "data": {
+          "category": "Action",
+          "fromZone": "Scrapyard",
+          "toZone": "Void",
+          "text": "(Action) If this card is in the SY by this card effect. Scrapyard(Void): Void a card on the battlefield.",
+          "abilityId": "chaotic_beginning_action_3",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsgbdr_16029",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 880,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgsgbdr_16031",
+        "kind": "board_data",
+        "x": 32,
+        "y": 896,
+        "data": {
+          "field": "self.var.sent_by_self"
+        }
+      },
+      {
+        "id": "action_mxgsgbdr_16033",
+        "kind": "action",
+        "x": 1184,
+        "y": 832,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "any_field",
+          "toZone": "VOID",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "any",
+              "kinds": [
+                "unit",
+                "building",
+                "field"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsgbdr_16012",
+        "fp": "execOut",
+        "to": "pay_mxgsgbdr_16013",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxgsgbdr_16013",
+        "fp": "execOut",
+        "to": "action_mxgsgbdr_16015",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsgbdr_16015",
+        "fp": "execOut",
+        "to": "action_mxgsgbdr_16017",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsgbdr_16015",
+        "fp": "targetOut",
+        "to": "action_mxgsgbdr_16017",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgsgbdr_16017",
+        "fp": "execOut",
+        "to": "action_mxgsgbdr_16020",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsgbdr_16020",
+        "fp": "execOut",
+        "to": "action_mxgsgbdr_16022",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsgbdr_16020",
+        "fp": "targetOut",
+        "to": "action_mxgsgbdr_16022",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgsgbdr_16025",
+        "fp": "execOut",
+        "to": "control_choice_mxgsgbdr_16026",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsgbdr_16029",
+        "fp": "boolOut",
+        "to": "event_mxgsgbdr_16028",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsgbdr_16031",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsgbdr_16029",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxgsgbdr_16028",
+        "fp": "execOut",
+        "to": "action_mxgsgbdr_16033",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Add an Altered Fate unit from your Deck or SY to your hand."
+}

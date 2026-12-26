@@ -1,0 +1,156 @@
+{
+  "id": "sugar-rush",
+  "sequenceId": 444,
+  "name": "Sugar Rush",
+  "type": "Support",
+  "group": "Sweet & Bitter Syndrome",
+  "cost": {
+    "regular": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16498062992990688585/A19C3BA8D183AAE5E8787CB1EA743B36BA59C0BB/",
+  "abilities": [
+    {
+      "id": "sugar_rush_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "heal",
+          "target": "self_commander",
+          "value": 2
+        },
+        {
+          "if": "board.ally.count_group('Sweet & Bitter Syndrome') >= 1",
+          "then": [
+            {
+              "action": "heal",
+              "target": "all_allies",
+              "full_heal": true,
+              "value": "full"
+            }
+          ]
+        }
+      ],
+      "text": "Heal 2 HP to your commander. If you have allied Sweet & Bitter Syndrome with a cost of 5, fully heal HP to them."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1ooth23:394",
+    "nodes": [
+      {
+        "id": "event_mxgtgk89_13108",
+        "kind": "event",
+        "x": 32,
+        "y": 64,
+        "data": {
+          "abilityId": "sugar_rush_play_1",
+          "category": "Play",
+          "text": "Heal 2 HP to your commander. If you have allied Sweet & Bitter Syndrome with a cost of 5, fully heal HP to them."
+        }
+      },
+      {
+        "id": "action_mxgtgk89_13109",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "heal",
+          "target": "self_commander",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "control_if_mxgtgk89_13111",
+        "kind": "control_if",
+        "x": 800,
+        "y": 192,
+        "data": {
+          "condition": "board.ally.count_group('Sweet & Bitter Syndrome') >= 1"
+        }
+      },
+      {
+        "id": "cond_compare_mxgtgk89_13113",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 368,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "let_var_mxgtgk89_13115",
+        "kind": "let_var",
+        "x": 32,
+        "y": 320,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_group('Sweet & Bitter Syndrome')"
+        }
+      },
+      {
+        "id": "action_mxgtgk89_13117",
+        "kind": "action",
+        "x": 1184,
+        "y": 176,
+        "data": {
+          "actionType": "heal",
+          "target": "all_allies",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "fullHeal": true
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgtgk89_13108",
+        "fp": "execOut",
+        "to": "action_mxgtgk89_13109",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtgk89_13109",
+        "fp": "execOut",
+        "to": "control_if_mxgtgk89_13111",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgtgk89_13113",
+        "fp": "boolOut",
+        "to": "control_if_mxgtgk89_13111",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgtgk89_13115",
+        "fp": "varOut",
+        "to": "cond_compare_mxgtgk89_13113",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgtgk89_13111",
+        "fp": "thenOut",
+        "to": "action_mxgtgk89_13117",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Heal 2 HP to your commander. If you have allied Sweet & Bitter Syndrome with a cost of 5, fully heal HP to them."
+}

@@ -1,0 +1,158 @@
+{
+  "id": "wind-priestesses",
+  "sequenceId": 115,
+  "name": "Wind Priestesses",
+  "type": "Unit",
+  "group": "Append",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12634109175329977222/8B5A0D1886008F7F04E8EC207A42776BD23ACDA7/",
+  "abilities": [
+    {
+      "id": "wind_priestesses_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "context.holding_overgold >= 1",
+          "then": [
+            {
+              "action": "move_zone",
+              "target": "enemy_in_lane",
+              "to_zone": "HAND",
+              "to_side": "enemy"
+            }
+          ],
+          "else": [
+            {
+              "action": "move_zone",
+              "target": "any_enemy_field",
+              "to_zone": "HAND",
+              "to_side": "enemy"
+            }
+          ]
+        }
+      ],
+      "text": "Send an enemy card with a cost of 3 or less from this lane to the enemy hand. Overgold(1): Send a card with any cost instead."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1q99h2m:455",
+    "nodes": [
+      {
+        "id": "event_mxgsgptw_21236",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "wind_priestesses_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Send an enemy card with a cost of 3 or less from this lane to the enemy hand. Overgold(1): Send a card with any cost instead."
+        }
+      },
+      {
+        "id": "control_if_mxgsgptw_21237",
+        "kind": "control_if",
+        "x": 416,
+        "y": 144,
+        "data": {
+          "condition": "context.holding_overgold >= 1"
+        }
+      },
+      {
+        "id": "overgold_hold_check_mxgsgptw_21239",
+        "kind": "overgold_hold_check",
+        "x": 32,
+        "y": 288
+      },
+      {
+        "id": "action_mxgsgptw_21241",
+        "kind": "action",
+        "x": 800,
+        "y": 96,
+        "data": {
+          "actionType": "move_zone",
+          "target": "enemy_in_lane",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toSide": "enemy",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_mxgsgptw_21243",
+        "kind": "action",
+        "x": 800,
+        "y": 480,
+        "data": {
+          "actionType": "move_zone",
+          "target": "any_enemy_field",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toSide": "enemy",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0,
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building",
+                "field"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsgptw_21236",
+        "fp": "execOut",
+        "to": "control_if_mxgsgptw_21237",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_mxgsgptw_21239",
+        "fp": "boolOut",
+        "to": "control_if_mxgsgptw_21237",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxgsgptw_21237",
+        "fp": "thenOut",
+        "to": "action_mxgsgptw_21241",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxgsgptw_21237",
+        "fp": "elseOut",
+        "to": "action_mxgsgptw_21243",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Send an enemy card with a cost of 3 or less from this lane to the enemy hand. Overgold(1): Send a card with any cost instead."
+}

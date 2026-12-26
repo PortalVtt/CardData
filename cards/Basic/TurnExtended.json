@@ -1,0 +1,145 @@
+{
+  "id": "turn-extended",
+  "sequenceId": 69,
+  "name": "Turn Extended",
+  "type": "Support",
+  "group": "Basic",
+  "cost": {
+    "regular": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17888921691431548901/F153CDDF54494FFD5D7421F23AEFFD3630EF8CDC/",
+  "imageSources": [
+    "1a1pmkavNPP85dODt4eGbxJegeHmL4IZ1",
+    "https://lh3.googleusercontent.com/d/1a1pmkavNPP85dODt4eGbxJegeHmL4IZ1=w480"
+  ],
+  "abilities": [
+    {
+      "id": "turn-extended_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": {
+        "not": "enemy_commander.has_passed == true"
+      },
+      "run": [
+        {
+          "action": "recover_die",
+          "value": "all",
+          "player": "enemy",
+          "target_player": "enemy",
+          "save_dice_as": "d_act_enemy_rec"
+        },
+        {
+          "action": "recover_die",
+          "value": "dice_stat('count', 'd_act_enemy_rec')"
+        }
+      ],
+      "text": "This card can't be played after the enemy declares PASS. The enemy recovers all dice, then you recover X dice. X is equal to the enemy recovered dice."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "rre545:477",
+    "nodes": [
+      {
+        "id": "ev_1",
+        "kind": "event",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "category": "Play",
+          "text": "This card can't be played after the enemy declares PASS. The enemy recovers all dice, then you recover X dice. X is equal to the enemy recovered dice.",
+          "abilityId": "turn-extended_play_1",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "chk_pass",
+        "kind": "cond_check",
+        "x": 32,
+        "y": 112,
+        "data": {
+          "checkKind": "enemy_has_passed"
+        }
+      },
+      {
+        "id": "not_1",
+        "kind": "cond_logic",
+        "x": 416,
+        "y": 128,
+        "data": {
+          "logicOp": "not"
+        }
+      },
+      {
+        "id": "act_enemy_rec",
+        "kind": "action",
+        "x": 1184,
+        "y": 80,
+        "data": {
+          "actionType": "recover_die",
+          "recoverMode": "recover_used",
+          "player": "enemy",
+          "recoverAll": true
+        }
+      },
+      {
+        "id": "dr_1",
+        "kind": "dice_read",
+        "x": 1568,
+        "y": 80
+      },
+      {
+        "id": "act_self_rec",
+        "kind": "action",
+        "x": 1952,
+        "y": 64,
+        "data": {
+          "actionType": "recover_die",
+          "recoverMode": "recover_used",
+          "value": 0
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "chk_pass",
+        "fp": "boolOut",
+        "to": "not_1",
+        "tp": "condIn1"
+      },
+      {
+        "from": "not_1",
+        "fp": "boolOut",
+        "to": "ev_1",
+        "tp": "condIn"
+      },
+      {
+        "from": "ev_1",
+        "fp": "execOut",
+        "to": "act_enemy_rec",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "act_enemy_rec",
+        "fp": "execOut",
+        "to": "act_self_rec",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "act_enemy_rec",
+        "fp": "diceOut",
+        "to": "dr_1",
+        "tp": "diceIn"
+      },
+      {
+        "from": "dr_1",
+        "fp": "varOut",
+        "to": "act_self_rec",
+        "tp": "valIn"
+      }
+    ]
+  },
+  "effect": "This card can't be played after the enemy declares PASS. The enemy recovers all dice, then you recover X dice. X is equal to the enemy recovered dice."
+}

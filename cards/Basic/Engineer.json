@@ -1,0 +1,68 @@
+{
+  "id": "engineer",
+  "sequenceId": 17,
+  "name": "Engineer",
+  "type": "Unit",
+  "color": "Silver",
+  "group": "Basic",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageFileId": "1vzEc0xSas11MAK9msqQDLZZG8i1ZHf4m",
+  "abilities": [
+    {
+      "id": "engineer_arrival_1",
+      "type": "Arrival",
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "building"
+          },
+          "filter": "type == \"building\""
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
+        }
+      ],
+      "text": "Add a building from your Deck to your hand."
+    },
+    {
+      "id": "engineer_action_2",
+      "type": "Action",
+      "require": {
+        "all": [
+          "zone_extract('self', 'BATTLEFIELD', 'count', 'type=building') >= 1",
+          "target_stat('json:{\"select\":\"all_allies\",\"type\":\"BUILDING\"}', 'damage_taken', 'sum') >= 1"
+        ]
+      },
+      "run": [
+        {
+          "action": "heal",
+          "target": {
+            "select": "any_ally",
+            "type": "BUILDING",
+            "where": "distance(source.lane, target.lane) <= 1"
+          },
+          "value": 2
+        }
+      ],
+      "text": "Heal 2 HP to an allied building."
+    }
+  ],
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11000825794337151219/AC4D8034B60DCCA10837E3AE8781D542818FCABD/",
+  "imageSources": [
+    "1vzEc0xSas11MAK9msqQDLZZG8i1ZHf4m",
+    "https://lh3.googleusercontent.com/d/1vzEc0xSas11MAK9msqQDLZZG8i1ZHf4m=w480"
+  ],
+  "effect": "Add a building from your Deck to your hand. Heal 2 HP to an allied building."
+}

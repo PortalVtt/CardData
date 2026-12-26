@@ -1,0 +1,239 @@
+{
+  "id": "assassinate",
+  "sequenceId": 52,
+  "name": "Assassinate",
+  "type": "Support",
+  "group": "Basic",
+  "cost": {
+    "regular": 5
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13834757391607280277/9D00D69D3FE6CDA15311382375E9C437A1CC8755/",
+  "imageSources": [
+    "1bsMA_G8nIJ8qnqBDDSkhCz-xJ6HMwMc9",
+    "https://lh3.googleusercontent.com/d/1bsMA_G8nIJ8qnqBDDSkhCz-xJ6HMwMc9=w480"
+  ],
+  "abilities": [
+    {
+      "id": "assassinate_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": "target_count('json:{\"select\":\"all_units\",\"target_spec\":{\"scope\":{\"side\":\"any\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1",
+      "ui_steps": [
+        {
+          "id": "ui_modal_mxn93n8r_26680_sec_0",
+          "mode": "target",
+          "targetSelector": {
+            "select": "any_unit",
+            "type": "unit"
+          }
+        }
+      ],
+      "run": [
+        {
+          "action": "destroy",
+          "target": "target"
+        },
+        {
+          "action": "damage",
+          "target": "enemy_commander",
+          "value": 2
+        }
+      ],
+      "text": "Destroy a unit on the battlefield, then deal 2 damage to an enemy commander."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "ikg11k:617",
+    "nodes": [
+      {
+        "id": "event_mxn91u6x_25866",
+        "kind": "event",
+        "x": 768,
+        "y": 0,
+        "data": {
+          "abilityId": "assassinate_play_1",
+          "category": "Play",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Destroy a unit on the battlefield, then deal 2 damage to an enemy commander.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "target_read_mxn91u6x_25867",
+        "kind": "target_read",
+        "x": 480,
+        "y": 192,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "target_select_mxn91u6x_25868",
+        "kind": "target_select",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "any",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "action_mxn91u6y_25871",
+        "kind": "action",
+        "x": 1520,
+        "y": -64,
+        "data": {
+          "actionType": "destroy",
+          "target": "any_unit",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "any",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "action_mxn91u6y_25873",
+        "kind": "action",
+        "x": 1632,
+        "y": 176,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_commander",
+          "value": 2,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 2
+        }
+      },
+      {
+        "id": "ui_modal_mxn93n8r_26680",
+        "kind": "ui_modal",
+        "x": 1152,
+        "y": 176,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "",
+              "mode": "target",
+              "title": "",
+              "prompt": "",
+              "target": "any_unit",
+              "cardType": "",
+              "group": "",
+              "targetSpec": {
+                "scope": {
+                  "side": "any",
+                  "kinds": [
+                    "unit"
+                  ],
+                  "zones": [
+                    "board"
+                  ]
+                },
+                "lane": {
+                  "kind": "absolute_lanes"
+                },
+                "filter": {},
+                "pick": {
+                  "policy": "player",
+                  "count": 1
+                },
+                "order": {}
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_mxn94wcy_27194",
+        "kind": "filter",
+        "x": 768,
+        "y": 288,
+        "data": {
+          "filterOp": "type"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "target_select_mxn91u6x_25868",
+        "fp": "targetOut",
+        "to": "target_read_mxn91u6x_25867",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_mxn91u6x_25867",
+        "fp": "boolOut",
+        "to": "event_mxn91u6x_25866",
+        "tp": "condIn"
+      },
+      {
+        "from": "action_mxn91u6y_25871",
+        "fp": "execOut",
+        "to": "action_mxn91u6y_25873",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxn91u6x_25866",
+        "fp": "execOut",
+        "to": "ui_modal_mxn93n8r_26680",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxn93n8r_26680",
+        "fp": "targetOut",
+        "to": "action_mxn91u6y_25871",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ui_modal_mxn93n8r_26680",
+        "fp": "execOut",
+        "to": "action_mxn91u6y_25871",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_mxn94wcy_27194",
+        "fp": "filterOut",
+        "to": "ui_modal_mxn93n8r_26680",
+        "tp": "filterIn"
+      }
+    ]
+  },
+  "effect": "Destroy a unit on the battlefield, then deal 2 damage to an enemy commander."
+}

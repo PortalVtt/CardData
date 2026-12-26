@@ -1,0 +1,356 @@
+{
+  "id": "nature-restoration",
+  "sequenceId": 58,
+  "name": "Nature Restoration",
+  "type": "Support",
+  "group": "Basic",
+  "cost": {
+    "regular": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13499499216925401790/1567E062903EA3B9AC1DBBE4C7332A1350D8AC0B/",
+  "abilities": [
+    {
+      "id": "nature_restoration_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": {
+        "any": [
+          {
+            "all": [
+              "zone_extract('self', 'DECK', 'count', 'type=field') >= 1",
+              "context.holding_overgold >= 1"
+            ]
+          },
+          "zone_extract('self', 'SCRAPYARD', 'count', 'type=field') >= 1"
+        ]
+      },
+      "run": [
+        {
+          "if": "context.overgold >= 1",
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "SCRAPYARD",
+              "from_zones": [
+                "SCRAPYARD",
+                "DECK"
+              ],
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "type": "field"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND",
+              "to_side": "self"
+            }
+          ],
+          "else": [
+            {
+              "action": "search",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "type": "field"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND",
+              "to_side": "self"
+            }
+          ]
+        }
+      ],
+      "text": "Add a field from your SY to your hand. Overgold(1): You can add from your deck instead."
+    },
+    {
+      "id": "nature_restoration_action_2",
+      "type": "Action",
+      "text": "Scrapyard,Cost(1): Void a field from your SY, then add this card to your hand."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "rkqfy3:889",
+    "nodes": [
+      {
+        "id": "event_mxily8xe_16501",
+        "kind": "event",
+        "x": 1568,
+        "y": 160,
+        "data": {
+          "abilityId": "nature_restoration_play_1",
+          "category": "Play",
+          "text": "If the number of cards in your SY matching (group=field) is at least 1 or the number of cards in your Deck matching (group=field) is at least 1 and Overgold(1),",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_logic_mxily8xe_16502",
+        "kind": "cond_logic",
+        "x": 1184,
+        "y": 240,
+        "data": {
+          "logicOp": "any"
+        }
+      },
+      {
+        "id": "cond_logic_mxily8xe_16504",
+        "kind": "cond_logic",
+        "x": 800,
+        "y": 416,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "cond_compare_mxily8xe_16506",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 304,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_mxily8xf_16508",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "zone": "DECK",
+          "filterType": "field"
+        }
+      },
+      {
+        "id": "cond_compare_mxily8xf_16510",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 528,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxily8xf_16512",
+        "kind": "board_data",
+        "x": 32,
+        "y": 304,
+        "data": {
+          "field": "context.holding_overgold"
+        }
+      },
+      {
+        "id": "cond_compare_mxily8xf_16514",
+        "kind": "cond_compare",
+        "x": 800,
+        "y": 48,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_mxily8xf_16516",
+        "kind": "zone_read",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "filterType": "field"
+        }
+      },
+      {
+        "id": "pay_mxily8xf_16518",
+        "kind": "pay",
+        "x": 1952,
+        "y": 192,
+        "data": {
+          "costType": "overgold",
+          "amount": 1,
+          "optional": true
+        }
+      },
+      {
+        "id": "action_mxily8xf_16520",
+        "kind": "action",
+        "x": 2336,
+        "y": 112,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolType": "field",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxily8xf_16522",
+        "kind": "action",
+        "x": 2720,
+        "y": 192,
+        "data": {
+          "actionType": "move_zone",
+          "target": "searched_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_mxily8xf_16525",
+        "kind": "action",
+        "x": 2336,
+        "y": 576,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolType": "field",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxily8xf_16527",
+        "kind": "action",
+        "x": 2720,
+        "y": 624,
+        "data": {
+          "actionType": "move_zone",
+          "target": "searched_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "cond_logic_mxily8xe_16502",
+        "fp": "boolOut",
+        "to": "event_mxily8xe_16501",
+        "tp": "condIn"
+      },
+      {
+        "from": "cond_logic_mxily8xe_16504",
+        "fp": "boolOut",
+        "to": "cond_logic_mxily8xe_16502",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_compare_mxily8xe_16506",
+        "fp": "boolOut",
+        "to": "cond_logic_mxily8xe_16504",
+        "tp": "condIn1"
+      },
+      {
+        "from": "zone_read_mxily8xf_16508",
+        "fp": "varOut",
+        "to": "cond_compare_mxily8xe_16506",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxily8xf_16510",
+        "fp": "boolOut",
+        "to": "cond_logic_mxily8xe_16504",
+        "tp": "condIn2"
+      },
+      {
+        "from": "board_data_mxily8xf_16512",
+        "fp": "varOut",
+        "to": "cond_compare_mxily8xf_16510",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxily8xf_16514",
+        "fp": "boolOut",
+        "to": "cond_logic_mxily8xe_16502",
+        "tp": "condIn2"
+      },
+      {
+        "from": "zone_read_mxily8xf_16516",
+        "fp": "varOut",
+        "to": "cond_compare_mxily8xf_16514",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxily8xe_16501",
+        "fp": "execOut",
+        "to": "pay_mxily8xf_16518",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxily8xf_16518",
+        "fp": "execOut",
+        "to": "action_mxily8xf_16520",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxily8xf_16520",
+        "fp": "execOut",
+        "to": "action_mxily8xf_16522",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxily8xf_16520",
+        "fp": "targetOut",
+        "to": "action_mxily8xf_16522",
+        "tp": "targetIn"
+      },
+      {
+        "from": "pay_mxily8xf_16518",
+        "fp": "failOut",
+        "to": "action_mxily8xf_16525",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxily8xf_16525",
+        "fp": "execOut",
+        "to": "action_mxily8xf_16527",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxily8xf_16525",
+        "fp": "targetOut",
+        "to": "action_mxily8xf_16527",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Add a field from your SY to your hand. Overgold(1): You can add from your deck instead. Scrapyard,Cost(1): Void a field from your SY, then add this card to your hand."
+}

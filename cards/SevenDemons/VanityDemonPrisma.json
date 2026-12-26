@@ -1,0 +1,191 @@
+{
+  "id": "vanity-demon-prisma",
+  "sequenceId": 120,
+  "name": "Vanity Demon Prisma",
+  "type": "Unit",
+  "group": "Seven Demons",
+  "cost": {
+    "regular": 3,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 5,
+    "hp": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15675998715906827353/CA5FE04592DCC65917E11C0DBAAC16B865F7F5A6/",
+  "imageSources": [
+    "1RB5P7FQsx3kYDZ9wibBD2f_6JulUEczt",
+    "https://lh3.googleusercontent.com/d/1RB5P7FQsx3kYDZ9wibBD2f_6JulUEczt=w480"
+  ],
+  "abilities": [
+    {
+      "id": "vanity_demon_prisma_action_1",
+      "type": "Action",
+      "flags": [
+        "Instant"
+      ],
+      "textDisplayOnly": true,
+      "pay": {
+        "cost": 1,
+        "forced": true
+      },
+      "run": [
+        {
+          "action": "heal",
+          "target": "self",
+          "value": 3
+        }
+      ],
+      "text": "Instant,Cost(1): Heal 3 HP to this card."
+    },
+    {
+      "id": "vanity_demon_prisma_unique_2",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "require": "source.damage_taken >= 1",
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "set_exact_stat",
+        "exactStatMode": "always_atk",
+        "lockedAtk": 1,
+        "activeIf": "source.damage_taken >= 1"
+      },
+      "text": "Whenever this card has any damage, the ATK of this card becomes 1."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1qctkqm:569",
+    "nodes": [
+      {
+        "id": "event_mxxax7zv_179",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "category": "Action",
+          "flags": [
+            "Instant"
+          ],
+          "text": "Instant,Cost(1): Heal 3 HP to this card.",
+          "abilityId": "vanity_demon_prisma_action_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "pay_mxxax7zv_180",
+        "kind": "pay",
+        "x": 416,
+        "y": 96,
+        "data": {
+          "costType": "cost",
+          "amount": 1
+        }
+      },
+      {
+        "id": "action_mxxax7zw_182",
+        "kind": "action",
+        "x": 800,
+        "y": 112,
+        "data": {
+          "actionType": "heal",
+          "target": "self",
+          "value": 3,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 3
+        }
+      },
+      {
+        "id": "event_mxxax7zw_184",
+        "kind": "event",
+        "x": 32,
+        "y": 512,
+        "data": {
+          "category": "Unique",
+          "text": "Whenever this card has any damage, the ATK of this card becomes 1.",
+          "abilityId": "vanity_demon_prisma_unique_2",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "aura_mxxax7zw_185",
+        "kind": "aura",
+        "x": 800,
+        "y": 688,
+        "data": {
+          "subMode": "set_exact_stat",
+          "lockedAtk": 1
+        }
+      },
+      {
+        "id": "cond_compare_mxxax7zw_187",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 864,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxxax7zw_189",
+        "kind": "board_data",
+        "x": 32,
+        "y": 880,
+        "data": {
+          "field": "source.damage_taken"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxxax7zv_179",
+        "fp": "execOut",
+        "to": "pay_mxxax7zv_180",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxxax7zv_180",
+        "fp": "execOut",
+        "to": "action_mxxax7zw_182",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxxax7zw_184",
+        "fp": "execOut",
+        "to": "aura_mxxax7zw_185",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxxax7zw_187",
+        "fp": "boolOut",
+        "to": "aura_mxxax7zw_185",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxxax7zw_189",
+        "fp": "varOut",
+        "to": "cond_compare_mxxax7zw_187",
+        "tp": "leftIn"
+      }
+    ]
+  },
+  "effect": "Instant,Cost(1): Heal 3 HP to this card. Whenever this card has any damage, the ATK of this card becomes 1."
+}

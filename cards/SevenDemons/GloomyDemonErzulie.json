@@ -1,0 +1,223 @@
+{
+  "id": "gloomy-demon-erzulie",
+  "sequenceId": 119,
+  "name": "Gloomy Demon Erzulie",
+  "type": "Unit",
+  "group": "Seven Demons",
+  "cost": {
+    "regular": 1
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12686531628598138331/F9BD0182B0CC9758271DAD1965F3EE696AD3F4C7/",
+  "imageSources": [
+    "1OWNHwm8VDkoi8BGXsjpaxB7uM_j0BbNG",
+    "https://lh3.googleusercontent.com/d/1OWNHwm8VDkoi8BGXsjpaxB7uM_j0BbNG=w480"
+  ],
+  "abilities": [
+    {
+      "id": "gloomy_demon_erzulie_unique_1",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "require": {
+        "all": [
+          {
+            "all": [
+              "enemy_in_lane != null",
+              "enemy_in_lane.atk >= source.atk"
+            ]
+          },
+          {
+            "all": [
+              "enemy_in_lane != null",
+              "enemy_in_lane.atk >= source.atk"
+            ]
+          }
+        ]
+      },
+      "aura": [
+        {
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
+          "subMode": "restriction_immunity",
+          "restrictions": {
+            "cannotStrike": true
+          },
+          "activeIf": {
+            "all": [
+              "enemy_in_lane != null",
+              "enemy_in_lane.atk >= source.atk"
+            ]
+          }
+        },
+        {
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
+          "subMode": "restriction_immunity",
+          "restrictions": {
+            "cannotMove": true
+          },
+          "activeIf": {
+            "all": [
+              "enemy_in_lane != null",
+              "enemy_in_lane.atk >= source.atk"
+            ]
+          }
+        }
+      ],
+      "text": "When an enemy in this lane has equal to or more ATK than this card, this card can't strike and can't move on its own."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "jz8uqi:733",
+    "nodes": [
+      {
+        "id": "event_mxxax7zi_70",
+        "kind": "event",
+        "x": 80,
+        "y": -112,
+        "data": {
+          "category": "Unique",
+          "text": "When an enemy in this lane has equal to or more ATK than this card, this card can't strike and can't move on its own.",
+          "abilityId": "gloomy_demon_erzulie_unique_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "aura_mxxax7zi_71",
+        "kind": "aura",
+        "x": 1216,
+        "y": 0,
+        "data": {
+          "subMode": "restriction_immunity",
+          "restrictionRule": "cannotStrike",
+          "restrictions": {
+            "cannotStrike": true
+          }
+        }
+      },
+      {
+        "id": "cond_logic_mxxax7zi_73",
+        "kind": "cond_logic",
+        "x": 768,
+        "y": 240,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "cond_check_mxxax7zi_75",
+        "kind": "cond_check",
+        "x": 416,
+        "y": 240,
+        "data": {
+          "checkKind": "lane_has_enemy",
+          "count": 1
+        }
+      },
+      {
+        "id": "cond_compare_mxxax7zi_77",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 480,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "0"
+        }
+      },
+      {
+        "id": "board_data_mxxax7zi_79",
+        "kind": "board_data",
+        "x": 32,
+        "y": 400,
+        "data": {
+          "field": "enemy_in_lane.atk"
+        }
+      },
+      {
+        "id": "aura_mxxax7zi_83",
+        "kind": "aura",
+        "x": 1648,
+        "y": 64,
+        "data": {
+          "subMode": "restriction_immunity",
+          "restrictionRule": "cannotMove",
+          "restrictions": {
+            "cannotMove": true
+          }
+        }
+      },
+      {
+        "id": "board_data_mxxc214a_503",
+        "kind": "board_data",
+        "x": 32,
+        "y": 592,
+        "data": {
+          "field": "source.atk"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxxax7zi_70",
+        "fp": "execOut",
+        "to": "aura_mxxax7zi_71",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_logic_mxxax7zi_73",
+        "fp": "boolOut",
+        "to": "aura_mxxax7zi_71",
+        "tp": "condIn"
+      },
+      {
+        "from": "cond_check_mxxax7zi_75",
+        "fp": "boolOut",
+        "to": "cond_logic_mxxax7zi_73",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_compare_mxxax7zi_77",
+        "fp": "boolOut",
+        "to": "cond_logic_mxxax7zi_73",
+        "tp": "condIn2"
+      },
+      {
+        "from": "board_data_mxxax7zi_79",
+        "fp": "varOut",
+        "to": "cond_compare_mxxax7zi_77",
+        "tp": "leftIn"
+      },
+      {
+        "from": "aura_mxxax7zi_71",
+        "fp": "execOut",
+        "to": "aura_mxxax7zi_83",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_logic_mxxax7zi_73",
+        "fp": "boolOut",
+        "to": "aura_mxxax7zi_83",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxxc214a_503",
+        "fp": "varOut",
+        "to": "cond_compare_mxxax7zi_77",
+        "tp": "rightIn"
+      }
+    ]
+  },
+  "effect": "When an enemy in this lane has equal to or more ATK than this card, this card can't strike and can't move on its own."
+}

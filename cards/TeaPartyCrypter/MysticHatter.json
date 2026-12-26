@@ -1,0 +1,218 @@
+{
+  "id": "mystic-hatter",
+  "sequenceId": 467,
+  "name": "Mystic Hatter",
+  "type": "Unit",
+  "group": "TeaParty Crypter",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 1,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/9799716080350517450/B6DF5EEAB5D8B44EC65AFAC48B74C3B84182DCB9/",
+  "abilities": [
+    {
+      "id": "mystic_hatter_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "TeaParty Crypter"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "RESERVE",
+          "to_side": "enemy"
+        }
+      ],
+      "text": "Target a TeaParty Crypter \"Malware\" card in your SY. Place it to an enemy reserve."
+    },
+    {
+      "id": "mystic_hatter_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "pay": {
+        "cost": 2,
+        "forced": true
+      },
+      "run": [
+        {
+          "action": "create_token",
+          "create_pool": {
+            "token_mode": "tokens_only",
+            "random": true,
+            "group": "TeaParty Crypter"
+          },
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "RESERVE",
+          "to_side": "enemy",
+          "soft_deploy": false
+        }
+      ],
+      "text": "Cost(2): Create a random TeaParty Crypter \"Malware\" card. Place it in an enemy reserve."
+    },
+    {
+      "id": "mystic_hatter_passive_3",
+      "type": "Passive",
+      "text": "When the enemy activates the (Action) effect of TeaParty Crypter \"Malware\" card, the enemy must activate effect twice to send it to SY."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "aw3wd9:845",
+    "nodes": [
+      {
+        "id": "event_mxgtgo8p_13758",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "abilityId": "mystic_hatter_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Target a TeaParty Crypter \"Malware\" card in your SY. Place it to an enemy reserve."
+        }
+      },
+      {
+        "id": "action_mxgtgo8q_13759",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "TeaParty Crypter",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgtgo8q_13761",
+        "kind": "action",
+        "x": 800,
+        "y": 48,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "toZone": "RESERVE",
+          "toSide": "enemy"
+        }
+      },
+      {
+        "id": "event_mxgtgo8q_13764",
+        "kind": "event",
+        "x": 32,
+        "y": 496,
+        "data": {
+          "abilityId": "mystic_hatter_action_2",
+          "category": "Action",
+          "text": "(Action) Cost(2): Create a random TeaParty Crypter \"Malware\" card. Place it in an enemy reserve."
+        }
+      },
+      {
+        "id": "pay_mxgtgo8q_13765",
+        "kind": "pay",
+        "x": 416,
+        "y": 448,
+        "data": {
+          "costType": "cost",
+          "amount": 2
+        }
+      },
+      {
+        "id": "action_mxgtgo8q_13767",
+        "kind": "action",
+        "x": 800,
+        "y": 448,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "createMode": "pool",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgtgo8q_13769",
+        "kind": "action",
+        "x": 1184,
+        "y": 464,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "RESERVE",
+          "toSide": "enemy"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgtgo8p_13758",
+        "fp": "execOut",
+        "to": "action_mxgtgo8q_13759",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtgo8q_13759",
+        "fp": "execOut",
+        "to": "action_mxgtgo8q_13761",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtgo8q_13759",
+        "fp": "targetOut",
+        "to": "action_mxgtgo8q_13761",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgtgo8q_13764",
+        "fp": "execOut",
+        "to": "pay_mxgtgo8q_13765",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxgtgo8q_13765",
+        "fp": "execOut",
+        "to": "action_mxgtgo8q_13767",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtgo8q_13767",
+        "fp": "execOut",
+        "to": "action_mxgtgo8q_13769",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtgo8q_13767",
+        "fp": "targetOut",
+        "to": "action_mxgtgo8q_13769",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Target a TeaParty Crypter \"Malware\" card in your SY. Place it to an enemy reserve. Cost(2): Create a random TeaParty Crypter \"Malware\" card. Place it in an enemy reserve. When the enemy activates the (Action) effect of TeaParty Crypter \"Malware\" card, the enemy must activate effect twice to send it to SY."
+}

@@ -1,0 +1,341 @@
+{
+  "id": "energy-tower",
+  "sequenceId": 224,
+  "name": "Energy Tower",
+  "type": "Building",
+  "group": "Exotic Obelisk",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "hp": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15115432337415467403/9B2B61CB86AD2CE80361397A108E2D2CBB5C5760/",
+  "abilities": [
+    {
+      "id": "energy_tower_action_1",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "target_count('json:{\"select\":\"all_enemies\",\"lane_filter\":[{\"kind\":\"same_lane\"}],\"target_spec\":{\"scope\":{\"side\":\"enemy\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"relative_slots\",\"slots\":{\"center\":true}},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1",
+          "then": [
+            {
+              "action": "damage",
+              "target": {
+                "select": "all_enemies",
+                "lane_filter": [
+                  {
+                    "kind": "same_lane"
+                  }
+                ],
+                "target_spec": {
+                  "scope": {
+                    "side": "enemy",
+                    "kinds": [
+                      "unit",
+                      "building"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "relative_slots",
+                    "slots": {
+                      "center": true
+                    }
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "all"
+                  },
+                  "order": {}
+                }
+              },
+              "value": "(source.is_ignited == true) ? (target_count('json:{\"select\":\"all_allies\",\"where\":\"target.type == __sq__BUILDING__sq__\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"group\":\"Exotic Obelisk\"}')) : (target_count('json:{\"select\":\"ally_in_lane_and_adjacent\",\"lane_filter\":[{\"kind\":\"distance\",\"distanceOp\":\"<=\",\"value\":1}],\"where\":\"target.type == __sq__BUILDING__sq__\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"relative_slots\",\"slots\":{\"left\":true,\"center\":true,\"right\":true}},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"group\":\"Exotic Obelisk\"}'))"
+            }
+          ],
+          "else": [
+            {
+              "action": "damage",
+              "target": "enemy_commander",
+              "value": "(source.is_ignited == true) ? (target_count('json:{\"select\":\"all_allies\",\"where\":\"target.type == __sq__BUILDING__sq__\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"group\":\"Exotic Obelisk\"}')) : (target_count('json:{\"select\":\"ally_in_lane_and_adjacent\",\"lane_filter\":[{\"kind\":\"distance\",\"distanceOp\":\"<=\",\"value\":1}],\"where\":\"target.type == __sq__BUILDING__sq__\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"relative_slots\",\"slots\":{\"left\":true,\"center\":true,\"right\":true}},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"group\":\"Exotic Obelisk\"}'))"
+            }
+          ]
+        }
+      ],
+      "text": "Deal 1 damage per ally Exotic Obelisk buildings in this and adjacent lane (including this card.) to an enemy card in this lane. If there is no enemy card to deal damage, deals to enemy commander instead."
+    },
+    {
+      "id": "energy_tower_unique_2",
+      "type": "Unique",
+      "trigger": "Ignite",
+      "textDisplayOnly": true,
+      "text": "Ignite:The (Action) effect of this card deals 1 damage per ally Exotic Obelisk building on battlefield instead."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "16j9ip3:14",
+    "nodes": [
+      {
+        "id": "ev_a1",
+        "kind": "event",
+        "x": 32,
+        "y": 60,
+        "data": {
+          "abilityId": "energy_tower_action_1",
+          "category": "Action",
+          "text": "Deal 1 damage per ally Exotic Obelisk buildings in this and adjacent lane (including this card.) to an enemy card in this lane. If there is no enemy card to deal damage, deals to enemy commander instead."
+        }
+      },
+      {
+        "id": "f_grp1",
+        "kind": "filter",
+        "x": 32,
+        "y": 260,
+        "data": {
+          "filterOp": "group",
+          "group": "Exotic Obelisk"
+        }
+      },
+      {
+        "id": "t_adj",
+        "kind": "target_select",
+        "x": 300,
+        "y": 260,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "building"
+              ]
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "left": true,
+                "center": true,
+                "right": true
+              }
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "f_grp2",
+        "kind": "filter",
+        "x": 32,
+        "y": 400,
+        "data": {
+          "filterOp": "group",
+          "group": "Exotic Obelisk"
+        }
+      },
+      {
+        "id": "t_all",
+        "kind": "target_select",
+        "x": 300,
+        "y": 400,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "cc_ign",
+        "kind": "cond_check",
+        "x": 300,
+        "y": 120,
+        "data": {
+          "checkKind": "source_is_ignited"
+        }
+      },
+      {
+        "id": "m_dmg",
+        "kind": "math_expr",
+        "x": 620,
+        "y": 260,
+        "data": {
+          "mathOp": "ternary",
+          "valA": "0",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "t_e",
+        "kind": "target_select",
+        "x": 300,
+        "y": 560,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "center": true
+              }
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "tr_e",
+        "kind": "target_read",
+        "x": 600,
+        "y": 560,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "if_e",
+        "kind": "control_if",
+        "x": 900,
+        "y": 60
+      },
+      {
+        "id": "act_d_e",
+        "kind": "action",
+        "x": 1200,
+        "y": 20,
+        "data": {
+          "actionType": "damage",
+          "value": 1
+        }
+      },
+      {
+        "id": "act_d_c",
+        "kind": "action",
+        "x": 1200,
+        "y": 200,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_commander",
+          "value": 1
+        }
+      },
+      {
+        "id": "ev_u2",
+        "kind": "event",
+        "x": 32,
+        "y": 740,
+        "data": {
+          "abilityId": "energy_tower_unique_2",
+          "category": "Unique",
+          "trigger": "Ignite",
+          "triggerIgniteMode": "while_ignited",
+          "text": "Ignite:The (Action) effect of this card deals 1 damage per ally Exotic Obelisk building on battlefield instead."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "f_grp1",
+        "fp": "filterOut",
+        "to": "t_adj",
+        "tp": "filterIn"
+      },
+      {
+        "from": "f_grp2",
+        "fp": "filterOut",
+        "to": "t_all",
+        "tp": "filterIn"
+      },
+      {
+        "from": "cc_ign",
+        "fp": "boolOut",
+        "to": "m_dmg",
+        "tp": "condIn"
+      },
+      {
+        "from": "t_all",
+        "fp": "targetOut",
+        "to": "m_dmg",
+        "tp": "valIn1"
+      },
+      {
+        "from": "t_adj",
+        "fp": "targetOut",
+        "to": "m_dmg",
+        "tp": "valIn2"
+      },
+      {
+        "from": "m_dmg",
+        "fp": "varOut",
+        "to": "act_d_e",
+        "tp": "valIn"
+      },
+      {
+        "from": "m_dmg",
+        "fp": "varOut",
+        "to": "act_d_c",
+        "tp": "valIn"
+      },
+      {
+        "from": "t_e",
+        "fp": "targetOut",
+        "to": "tr_e",
+        "tp": "targetIn"
+      },
+      {
+        "from": "t_e",
+        "fp": "targetOut",
+        "to": "act_d_e",
+        "tp": "targetIn"
+      },
+      {
+        "from": "tr_e",
+        "fp": "boolOut",
+        "to": "if_e",
+        "tp": "condIn"
+      },
+      {
+        "from": "ev_a1",
+        "fp": "execOut",
+        "to": "if_e",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "if_e",
+        "fp": "thenOut",
+        "to": "act_d_e",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "if_e",
+        "fp": "elseOut",
+        "to": "act_d_c",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Deal 1 damage per ally Exotic Obelisk buildings in this and adjacent lane (including this card.) to an enemy card in this lane. If there is no enemy card to deal damage, deals to enemy commander instead. Ignite:The (Action) effect of this card deals 1 damage per ally Exotic Obelisk building on battlefield instead."
+}

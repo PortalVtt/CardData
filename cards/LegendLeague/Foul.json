@@ -1,0 +1,263 @@
+{
+  "id": "foul",
+  "sequenceId": 394,
+  "name": "Foul !!",
+  "type": "Support",
+  "group": "Legend League",
+  "cost": {
+    "regular": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/18354854955138349051/AB434A2FAE285B030104AAC766E1D428A65BC086/",
+  "abilities": [
+    {
+      "id": "foul_reaction_1",
+      "type": "Reaction",
+      "trigger": "CommanderDamage",
+      "textDisplayOnly": true,
+      "pay": {
+        "cost": 1,
+        "forced": true
+      },
+      "require": {
+        "all": [
+          "board.ally.count_group('Legend League') >= 1",
+          "board.ally.count_name('Yellow Card') == 0"
+        ]
+      },
+      "run": [
+        {
+          "action": "transform",
+          "target": "self",
+          "into_card_id": "Yellow Card"
+        },
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "RESERVE",
+          "to_side": "self"
+        },
+        {
+          "action": "move_lane",
+          "target": "any_enemy",
+          "move_mode": "move",
+          "destination": "open_adjacent"
+        }
+      ],
+      "text": "If your commander takes damage from the enemy while you have at least 1 allied Legend League unit and you have no Yellow Card in your reserve. Cost: Transform this card into a Yellow Card, then place it to your reserve, then you can move an enemy Winner's Sphere to another lane."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "udbnrr:782",
+    "nodes": [
+      {
+        "id": "event_mxgt03lk_59917",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "foul_reaction_1",
+          "category": "Reaction",
+          "trigger": "CommanderDamage",
+          "text": "(Reaction) If your commander takes damage from the enemy while you have at least 1 allied Legend League unit and you have no Yellow Card in your reserve. Cost: Transform this card into a Yellow Card, then place it to your reserve, then you can move an enemy Winner's Sphere to another lane."
+        }
+      },
+      {
+        "id": "pay_mxgt03lk_59918",
+        "kind": "pay",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "costType": "cost",
+          "amount": 1
+        }
+      },
+      {
+        "id": "control_if_mxgt03lk_59920",
+        "kind": "control_if",
+        "x": 1184,
+        "y": 272,
+        "data": {
+          "condition": "board.ally.count_group('Legend League') >= 1 && board.ally.count_name('Yellow Card') == 0",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_logic_mxgt03lk_59922",
+        "kind": "cond_logic",
+        "x": 800,
+        "y": 496,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "cond_compare_mxgt03lk_59924",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 368,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "let_var_mxgt03lk_59926",
+        "kind": "let_var",
+        "x": 32,
+        "y": 336,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_group('Legend League')"
+        }
+      },
+      {
+        "id": "cond_compare_mxgt03lk_59928",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 624,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "0"
+        }
+      },
+      {
+        "id": "let_var_mxgt03lk_59930",
+        "kind": "let_var",
+        "x": 32,
+        "y": 576,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Yellow Card')"
+        }
+      },
+      {
+        "id": "action_mxgt03lk_59932",
+        "kind": "action",
+        "x": 1568,
+        "y": 256,
+        "data": {
+          "actionType": "transform",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoCardId": "Yellow Card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt03lk_59934",
+        "kind": "action",
+        "x": 1952,
+        "y": 240,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "RESERVE",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_mxgt03lk_59936",
+        "kind": "action",
+        "x": 2336,
+        "y": 256,
+        "data": {
+          "actionType": "move_lane",
+          "target": "any_enemy",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt03lk_59917",
+        "fp": "execOut",
+        "to": "pay_mxgt03lk_59918",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxgt03lk_59918",
+        "fp": "execOut",
+        "to": "control_if_mxgt03lk_59920",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_logic_mxgt03lk_59922",
+        "fp": "boolOut",
+        "to": "control_if_mxgt03lk_59920",
+        "tp": "condIn"
+      },
+      {
+        "from": "cond_compare_mxgt03lk_59924",
+        "fp": "boolOut",
+        "to": "cond_logic_mxgt03lk_59922",
+        "tp": "condIn1"
+      },
+      {
+        "from": "let_var_mxgt03lk_59926",
+        "fp": "varOut",
+        "to": "cond_compare_mxgt03lk_59924",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxgt03lk_59928",
+        "fp": "boolOut",
+        "to": "cond_logic_mxgt03lk_59922",
+        "tp": "condIn2"
+      },
+      {
+        "from": "let_var_mxgt03lk_59930",
+        "fp": "varOut",
+        "to": "cond_compare_mxgt03lk_59928",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgt03lk_59920",
+        "fp": "thenOut",
+        "to": "action_mxgt03lk_59932",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt03lk_59932",
+        "fp": "execOut",
+        "to": "action_mxgt03lk_59934",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt03lk_59934",
+        "fp": "execOut",
+        "to": "action_mxgt03lk_59936",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "If your commander takes damage from the enemy while you have at least 1 allied Legend League unit and you have no Yellow Card in your reserve. Cost: Transform this card into a Yellow Card, then place it to your reserve, then you can move an enemy Winner's Sphere to another lane."
+}

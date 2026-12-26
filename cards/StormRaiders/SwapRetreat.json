@@ -1,0 +1,541 @@
+{
+  "id": "swap-retreat",
+  "sequenceId": 217,
+  "name": "Swap Retreat",
+  "type": "Support",
+  "group": "Storm Raiders",
+  "cost": {
+    "regular": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17778446197706623221/656A89A1A8C1B361509A3760D18BF1663781A138/",
+  "abilities": [
+    {
+      "id": "swap_retreat_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": {
+        "all": [
+          "zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit') >= 1",
+          "target_count('json:{\"select\":\"all_allies\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"compare_target\",\"matchMode\":\"any\",\"conditions\":[{\"field\":\"cost\",\"op\":\">=\"},{\"field\":\"name\",\"op\":\"!=\"}],\"target\":{\"select\":\"zone_pool\",\"from_owner\":\"self\",\"from_zones\":[\"HAND\"],\"search_pool\":{\"type\":\"unit\"}}}]}') >= 1"
+        ]
+      },
+      "ui_steps": [
+        {
+          "id": "sec_my04o2yt_0_uu0",
+          "mode": "target",
+          "targetSelector": {
+            "select": "all_allies",
+            "where": "target.type == 'UNIT'",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "rules": [
+              {
+                "kind": "compare_target",
+                "matchMode": "any",
+                "conditions": [
+                  {
+                    "field": "cost",
+                    "op": ">="
+                  },
+                  {
+                    "field": "name",
+                    "op": "!="
+                  }
+                ],
+                "target": {
+                  "select": "zone_pool",
+                  "from_owner": "self",
+                  "from_zones": [
+                    "HAND"
+                  ],
+                  "search_pool": {
+                    "type": "unit"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "run": [
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "snap_1",
+          "snapshot_mode": "target_stats",
+          "metric": "cost",
+          "target": "target"
+        },
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "snap_2",
+          "snapshot_mode": "target_stats",
+          "metric": "name",
+          "target": "target"
+        },
+        {
+          "action": "move_zone",
+          "target": "target",
+          "to_zone": "HAND",
+          "to_side": "self"
+        },
+        {
+          "action": "search",
+          "from_zone": "HAND",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "unit",
+            "max_cost": "snapshot.snap_1.cost",
+            "rules": [
+              {
+                "kind": "logic",
+                "op": "not",
+                "rules": [
+                  {
+                    "kind": "property",
+                    "prop": "name",
+                    "op": "eq",
+                    "value": "$expr:snapshot.snap_2.name"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "action": "deploy",
+          "target": "searched_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "Add an allied unit from the battlefield to your hand, then deploy a unit from your hand with equal or less cost, but with a different name."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "16d8uh8:2860",
+    "nodes": [
+      {
+        "id": "event_my04lzxy_6652",
+        "kind": "event",
+        "x": 1232,
+        "y": 96,
+        "data": {
+          "category": "Play",
+          "text": "Add an allied unit from the battlefield to your hand, then deploy a unit from your hand with equal or less cost, but with a different name.",
+          "abilityId": "swap_retreat_play_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "action_my04lzxy_6655",
+        "kind": "action",
+        "x": 2800,
+        "y": 128,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "any_ally",
+          "toZone": "HAND",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_my04lzxy_6657",
+        "kind": "action",
+        "x": 3568,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "fromZone": "HAND",
+          "costFilterMode": "max",
+          "value": 1,
+          "poolType": "unit",
+          "stealMode": "hand_random",
+          "fromZones": [
+            "HAND"
+          ],
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_my04lzxy_6661",
+        "kind": "action",
+        "x": 3968,
+        "y": 144,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "BATTLEFIELD",
+          "target": "searched_cards",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "ui_modal_my04o09b_6664",
+        "kind": "ui_modal",
+        "x": 1616,
+        "y": 96,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "X",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "target",
+              "id": "sec_my04o2yt_0_uu0",
+              "mode": "target",
+              "target": "any_ally",
+              "targetSpec": {
+                "scope": {
+                  "side": "ally",
+                  "kinds": [
+                    "unit"
+                  ],
+                  "zones": [
+                    "board"
+                  ]
+                },
+                "lane": {
+                  "kind": "any"
+                },
+                "filter": {},
+                "pick": {
+                  "policy": "player",
+                  "count": 1
+                },
+                "order": {}
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_my04s6px_6672",
+        "kind": "filter",
+        "x": 2800,
+        "y": 432,
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact"
+        }
+      },
+      {
+        "id": "snapshot_data_my04sq6f_352",
+        "kind": "snapshot_data",
+        "x": 2416,
+        "y": 128,
+        "data": {
+          "snapshotKey": "snap_2",
+          "snapshotMode": "target_stats",
+          "metric": "name"
+        }
+      },
+      {
+        "id": "snapshot_data_my052t00_811",
+        "kind": "snapshot_data",
+        "x": 2032,
+        "y": 128,
+        "data": {
+          "snapshotMode": "target_stats",
+          "metric": "cost"
+        }
+      },
+      {
+        "id": "filter_not_same_name",
+        "kind": "filter",
+        "x": 3184,
+        "y": 432,
+        "data": {
+          "filterOp": "logic",
+          "logicOp": "not"
+        }
+      },
+      {
+        "id": "zr_bf_units",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "zone": "BATTLEFIELD",
+          "filterType": "unit"
+        }
+      },
+      {
+        "id": "cmp_bf_ge1",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 288,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "guard_swap_retreat",
+        "kind": "guard_config",
+        "x": 816,
+        "y": 144,
+        "data": {
+          "rules": [
+            {
+              "text": "Requires at least 1 allied unit on the battlefield."
+            },
+            {
+              "text": "Requires a unit in your hand with equal or less cost and a different name than an allied unit on the battlefield."
+            }
+          ]
+        }
+      },
+      {
+        "id": "ts_bf_units",
+        "kind": "target_select",
+        "x": 1020,
+        "y": 220,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "sp_hand_units",
+        "kind": "search_pool",
+        "x": 1020,
+        "y": 420,
+        "data": {
+          "fromZone": "HAND",
+          "fromZones": [
+            "HAND"
+          ],
+          "poolType": "unit"
+        }
+      },
+      {
+        "id": "flt_pair_match",
+        "kind": "filter",
+        "x": 1380,
+        "y": 260,
+        "data": {
+          "filterOp": "compare_target",
+          "compareConditions": [
+            {
+              "field": "cost",
+              "op": ">="
+            },
+            {
+              "field": "name",
+              "op": "!="
+            }
+          ],
+          "compareField": "cost",
+          "compareOp": ">="
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "action_my04lzxy_6657",
+        "fp": "execOut",
+        "to": "action_my04lzxy_6661",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my04lzxy_6657",
+        "fp": "targetOut",
+        "to": "action_my04lzxy_6661",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_my04lzxy_6652",
+        "fp": "execOut",
+        "to": "ui_modal_my04o09b_6664",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my04o09b_6664",
+        "fp": "targetOut",
+        "to": "action_my04lzxy_6655",
+        "tp": "targetIn"
+      },
+      {
+        "from": "snapshot_data_my04sq6f_352",
+        "fp": "valOut",
+        "to": "filter_my04s6px_6672",
+        "tp": "valIn"
+      },
+      {
+        "from": "snapshot_data_my04sq6f_352",
+        "fp": "execOut",
+        "to": "action_my04lzxy_6655",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my04o09b_6664",
+        "fp": "execOut",
+        "to": "snapshot_data_my052t00_811",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my04o09b_6664",
+        "fp": "targetOut",
+        "to": "snapshot_data_my04sq6f_352",
+        "tp": "targetIn"
+      },
+      {
+        "from": "snapshot_data_my052t00_811",
+        "fp": "execOut",
+        "to": "snapshot_data_my04sq6f_352",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my04o09b_6664",
+        "fp": "targetOut",
+        "to": "snapshot_data_my052t00_811",
+        "tp": "targetIn"
+      },
+      {
+        "from": "snapshot_data_my052t00_811",
+        "fp": "valOut",
+        "to": "action_my04lzxy_6657",
+        "tp": "maxCostIn"
+      },
+      {
+        "from": "action_my04lzxy_6655",
+        "fp": "execOut",
+        "to": "action_my04lzxy_6657",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my04s6px_6672",
+        "fp": "filterOut",
+        "to": "filter_not_same_name",
+        "tp": "filterInA"
+      },
+      {
+        "from": "filter_not_same_name",
+        "fp": "filterOut",
+        "to": "action_my04lzxy_6657",
+        "tp": "filterIn"
+      },
+      {
+        "from": "zr_bf_units",
+        "fp": "varOut",
+        "to": "cmp_bf_ge1",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cmp_bf_ge1",
+        "fp": "boolOut",
+        "to": "guard_swap_retreat",
+        "tp": "condIn1"
+      },
+      {
+        "from": "guard_swap_retreat",
+        "fp": "boolOut",
+        "to": "event_my04lzxy_6652",
+        "tp": "condIn"
+      },
+      {
+        "from": "ts_bf_units",
+        "fp": "targetOut",
+        "to": "flt_pair_match",
+        "tp": "targetIn"
+      },
+      {
+        "from": "sp_hand_units",
+        "fp": "targetOut",
+        "to": "flt_pair_match",
+        "tp": "refTargetIn"
+      },
+      {
+        "from": "flt_pair_match",
+        "fp": "boolOut",
+        "to": "guard_swap_retreat",
+        "tp": "condIn2"
+      },
+      {
+        "from": "flt_pair_match",
+        "fp": "targetOut",
+        "to": "ui_modal_my04o09b_6664",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Add an allied unit from the battlefield to your hand, then deploy a unit from your hand with equal or less cost, but with a different name."
+}

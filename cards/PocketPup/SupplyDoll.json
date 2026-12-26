@@ -1,0 +1,334 @@
+{
+  "id": "supply-doll",
+  "sequenceId": 1081,
+  "name": "Supply Doll",
+  "type": "Unit",
+  "group": "Pocket Pup",
+  "cost": {
+    "regular": 1
+  },
+  "stats": {
+    "atk": 1,
+    "hp": 1
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11063245656748379163/F1BAA2B32453FF4294CCAC9EFB46F4CFA70F7F7A/",
+  "abilities": [
+    {
+      "id": "supply_doll_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "ui_steps": [
+        {
+          "id": "sec_my3hd8vd_0_bt8",
+          "mode": "choice",
+          "options": [
+            {
+              "index": 0,
+              "label": "Draw a card."
+            },
+            {
+              "index": 1,
+              "label": "Card(1): Add a Pocket Pup card with at least 2 Cost from your Deck to your hand."
+            }
+          ]
+        }
+      ],
+      "run": [
+        {
+          "if": "context.choice_index == 0",
+          "then": [
+            {
+              "action": "draw",
+              "player": "self",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "action": "pay_cost",
+          "cost_type": "discard",
+          "value": 1,
+          "forced": true
+        },
+        {
+          "if": "context.pay_passed >= 1",
+          "then": [
+            {
+              "action": "search",
+              "step_id": "sec_my3feygp_0_8v0",
+              "from_zone": "DECK",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "group": "Pocket Pup",
+                "rules": [
+                  {
+                    "kind": "stat",
+                    "field": "cost",
+                    "op": ">=",
+                    "value": 2
+                  }
+                ]
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            }
+          ]
+        }
+      ],
+      "text": "Choose 1 of the following effects. - Draw a card. - Card(1): Add a Pocket Pup card with at least 2 Cost from your Deck to your hand."
+    },
+    {
+      "id": "doll_unique_void",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "replacement",
+        "replaceEvent": "send_to_sy",
+        "replaceOutcome": "to_void",
+        "value": 1,
+        "once": false
+      },
+      "text": "When this card is sent to SY, void this card instead."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "wbw1qa:1158",
+    "nodes": [
+      {
+        "id": "event_my3hcxn6_2703",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "supply_doll_arrival_1",
+          "category": "Arrival",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Choose 1 of the following effects. - Draw a card. - Card(1): Add a Pocket Pup card with at least 2 Cost from your Deck to your hand."
+        }
+      },
+      {
+        "id": "event_my3hcxn6_2706",
+        "kind": "event",
+        "x": 32,
+        "y": 416,
+        "data": {
+          "abilityId": "doll_unique_void",
+          "category": "Unique",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "When this card is sent to SY, void this card instead."
+        }
+      },
+      {
+        "id": "aura_my3hcxn6_2707",
+        "kind": "aura",
+        "x": 416,
+        "y": 416,
+        "data": {
+          "subMode": "replacement",
+          "replaceOutcome": "to_void",
+          "duration": "turn",
+          "value": 1
+        }
+      },
+      {
+        "id": "ui_modal_my3hd6de_2709",
+        "kind": "ui_modal",
+        "x": 400,
+        "y": 32,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my3hd8vd_0_bt8",
+              "mode": "choice",
+              "title": "",
+              "optionLabels": [
+                "Draw a card.",
+                "Card(1): Add a Pocket Pup card with at least 2 Cost from your Deck to your hand."
+              ],
+              "pickCount": 1,
+              "minPick": 1,
+              "maxPick": 1,
+              "exactCount": true,
+              "resolveOrder": "selection"
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_my3hdrui_2711",
+        "kind": "action",
+        "x": 768,
+        "y": 32,
+        "data": {
+          "actionType": "draw",
+          "value": "1"
+        }
+      },
+      {
+        "id": "filter_my3he1mf_2713",
+        "kind": "filter",
+        "x": 832,
+        "y": 272,
+        "data": {
+          "filterOp": "group",
+          "group": "Pocket Pup"
+        }
+      },
+      {
+        "id": "filter_my3he1mf_2714",
+        "kind": "filter",
+        "x": 816,
+        "y": 464,
+        "data": {
+          "filterOp": "stat",
+          "nameMode": "name_not_contains",
+          "nameText": "Marina Deepsea Princess",
+          "statField": "cost",
+          "statValue": "2"
+        }
+      },
+      {
+        "id": "action_my3he1mf_2715",
+        "kind": "action",
+        "x": 1536,
+        "y": 288,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "HAND"
+        }
+      },
+      {
+        "id": "ui_modal_my3he1mf_2716",
+        "kind": "ui_modal",
+        "x": 1152,
+        "y": 288,
+        "data": {
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_my3feygp_0_8v0",
+              "mode": "search",
+              "title": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "amountExpr": 1,
+              "countMode": "exact",
+              "exactCount": true,
+              "filterType": "",
+              "filterGroup": "",
+              "filterToken": "",
+              "filterName": "",
+              "poolCardNames": "",
+              "poolDistinctBy": "",
+              "poolExcludeSelf": false,
+              "costFilterMode": "none",
+              "maxCost": "",
+              "exactCost": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "pay_my3heydr_2722",
+        "kind": "pay",
+        "x": 1136,
+        "y": -16,
+        "data": {
+          "costType": "discard",
+          "amount": "1"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_my3hcxn6_2706",
+        "fp": "execOut",
+        "to": "aura_my3hcxn6_2707",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my3hcxn6_2703",
+        "fp": "execOut",
+        "to": "ui_modal_my3hd6de_2709",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my3hd6de_2709",
+        "fp": "optOut1",
+        "to": "action_my3hdrui_2711",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my3he1mf_2713",
+        "fp": "filterOut",
+        "to": "ui_modal_my3he1mf_2716",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my3he1mf_2714",
+        "fp": "filterOut",
+        "to": "filter_my3he1mf_2713",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my3he1mf_2716",
+        "fp": "execOut",
+        "to": "action_my3he1mf_2715",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my3he1mf_2716",
+        "fp": "targetOut",
+        "to": "action_my3he1mf_2715",
+        "tp": "targetIn"
+      },
+      {
+        "from": "pay_my3heydr_2722",
+        "fp": "execOut",
+        "to": "ui_modal_my3he1mf_2716",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my3hd6de_2709",
+        "fp": "execOut",
+        "to": "pay_my3heydr_2722",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Choose 1 of the following effects. - Draw a card. - Card(1): Add a Pocket Pup card with at least 2 Cost from your Deck to your hand. When this card is sent to SY, void this card instead."
+}

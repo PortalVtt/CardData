@@ -1,0 +1,274 @@
+{
+  "id": "water-splash",
+  "sequenceId": 420,
+  "name": "Water Splash",
+  "type": "Support",
+  "group": "Aqua Marine",
+  "cost": {
+    "regular": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/10876938788326286179/674239D81F064EC30C56C31F3F5EFF1302A00979/",
+  "abilities": [
+    {
+      "id": "water_splash_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": "min(target_count('json:{\"select\":\"ally_cards\",\"where\":\"(target.type == __sq__UNIT__sq__ or target.type == __sq__FIELD__sq__)\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\",\"field\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"name\":\"Dense Ocean\",\"name_mode\":\"name_exact\"}'), 3) > 0",
+      "run": [
+        {
+          "action": "damage",
+          "target": {
+            "select": "all_enemies",
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit",
+                  "building"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "lane_filter": [
+              {
+                "kind": "has_enemy"
+              },
+              {
+                "kind": "has_field_named",
+                "value": "Dense Ocean"
+              }
+            ]
+          },
+          "value": "min(target_count('json:{\"select\":\"ally_cards\",\"where\":\"(target.type == __sq__UNIT__sq__ or target.type == __sq__FIELD__sq__)\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\",\"field\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"name\":\"Dense Ocean\",\"name_mode\":\"name_exact\"}'), 3)"
+        }
+      ],
+      "text": "Deal X damage to all enemy cards in the same lane as a Dense Ocean. X is equal to the number of Dense Oceans on the battlefield. (Max 3)"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "utrbsq:1305",
+    "nodes": [
+      {
+        "id": "event_my1gsn5l_807",
+        "kind": "event",
+        "x": 32,
+        "y": 192,
+        "data": {
+          "category": "Play",
+          "text": "Deal X damage to all enemy cards in the same lane as a Dense Ocean. X is equal to the number of Dense Oceans on the battlefield. (Max 3)",
+          "abilityId": "water_splash_play_1",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my1gsn5l_808",
+        "kind": "action",
+        "x": 1712,
+        "y": 304,
+        "data": {
+          "actionType": "damage",
+          "target": "all_enemies",
+          "value": "min(3, board.count_name('Dense Ocean'))",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "lane_filter_my1gt2ij_814",
+        "kind": "lane_filter",
+        "x": 864,
+        "y": 176,
+        "data": {
+          "laneUiMode": "rule",
+          "relativeSlots": {
+            "left": false,
+            "center": true,
+            "right": false
+          },
+          "laneFilterKind": "has_field_named",
+          "fieldName": "Dense Ocean",
+          "value": "Dense Ocean"
+        }
+      },
+      {
+        "id": "target_select_my1gtask_815",
+        "kind": "target_select",
+        "x": 1264,
+        "y": 32,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "lane_filter_my1gteed_817",
+        "kind": "lane_filter",
+        "x": 416,
+        "y": 192,
+        "data": {
+          "laneUiMode": "rule",
+          "relativeSlots": {
+            "left": false,
+            "center": true,
+            "right": false
+          },
+          "laneFilterKind": "has_enemy"
+        }
+      },
+      {
+        "id": "target_select_my1gvtwy_867",
+        "kind": "target_select",
+        "x": 416,
+        "y": 464,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit",
+                "field"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_my1gvwbn_868",
+        "kind": "filter",
+        "x": 32,
+        "y": 560,
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact",
+          "nameText": "Dense Ocean"
+        }
+      },
+      {
+        "id": "target_read_my1gwat9_870",
+        "kind": "target_read",
+        "x": 864,
+        "y": 576,
+        "data": {
+          "readVariant": "value"
+        }
+      },
+      {
+        "id": "math_expr_my1gwjim_872",
+        "kind": "math_expr",
+        "x": 1264,
+        "y": 592,
+        "data": {
+          "mathOp": "min",
+          "valB": "3"
+        }
+      },
+      {
+        "id": "cond_compare_my1h0k5g_916",
+        "kind": "cond_compare",
+        "x": -272,
+        "y": 304,
+        "data": {
+          "op": ">",
+          "right": "0"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_my1gsn5l_807",
+        "fp": "execOut",
+        "to": "action_my1gsn5l_808",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "lane_filter_my1gt2ij_814",
+        "fp": "laneOut",
+        "to": "target_select_my1gtask_815",
+        "tp": "laneIn"
+      },
+      {
+        "from": "lane_filter_my1gteed_817",
+        "fp": "laneOut",
+        "to": "lane_filter_my1gt2ij_814",
+        "tp": "laneIn"
+      },
+      {
+        "from": "target_select_my1gtask_815",
+        "fp": "targetOut",
+        "to": "action_my1gsn5l_808",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_my1gvwbn_868",
+        "fp": "filterOut",
+        "to": "target_select_my1gvtwy_867",
+        "tp": "filterIn"
+      },
+      {
+        "from": "target_select_my1gvtwy_867",
+        "fp": "targetOut",
+        "to": "target_read_my1gwat9_870",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_my1gwat9_870",
+        "fp": "varOut",
+        "to": "math_expr_my1gwjim_872",
+        "tp": "valIn1"
+      },
+      {
+        "from": "math_expr_my1gwjim_872",
+        "fp": "varOut",
+        "to": "action_my1gsn5l_808",
+        "tp": "valIn"
+      },
+      {
+        "from": "math_expr_my1gwjim_872",
+        "fp": "varOut",
+        "to": "cond_compare_my1h0k5g_916",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my1h0k5g_916",
+        "fp": "boolOut",
+        "to": "event_my1gsn5l_807",
+        "tp": "condIn"
+      }
+    ]
+  },
+  "effect": "Deal X damage to all enemy cards in the same lane as a Dense Ocean. X is equal to the number of Dense Oceans on the battlefield. (Max 3)"
+}

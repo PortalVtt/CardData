@@ -1,0 +1,240 @@
+{
+  "id": "anubis-keeper-of-souls",
+  "sequenceId": 335,
+  "name": "Anubis Keeper of Souls",
+  "type": "Unit",
+  "group": "Eternal Sands",
+  "cost": {
+    "regular": 8
+  },
+  "stats": {
+    "atk": 5,
+    "hp": 5
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17610306425600486387/D1DC7F31F1636F2F90FAC48E6BB3A587069C0D1C/",
+  "abilities": [
+    {
+      "id": "anubis_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "pay": {
+        "cost": 4,
+        "optional": true
+      },
+      "run": [
+        {
+          "action": "destroy",
+          "target": {
+            "select": "all_fields",
+            "target_spec": {
+              "scope": {
+                "side": "any",
+                "kinds": [
+                  "unit",
+                  "building",
+                  "field"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {
+                "exclude": {
+                  "self": true
+                }
+              },
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          }
+        }
+      ],
+      "text": "Destroy all other cards on the battlefield."
+    },
+    {
+      "id": "anubis_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Hand"
+      },
+      "pay": {
+        "cost": 4,
+        "forced": true
+      },
+      "run": [
+        {
+          "action": "transform",
+          "target": "self",
+          "into_card_id": "Statue of Anubis",
+          "deploy": true
+        }
+      ],
+      "text": "Hand,Cost(4): Transform this card to Statue of Anubis, then deploy it."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "6qykw5:726",
+    "nodes": [
+      {
+        "id": "event_mxgspa64_46690",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "anubis_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Cost(4): Destroy all other cards on the battlefield."
+        }
+      },
+      {
+        "id": "pay_mxgspa65_46691",
+        "kind": "pay",
+        "x": 448,
+        "y": 32,
+        "data": {
+          "costType": "cost",
+          "amount": 4,
+          "optional": true
+        }
+      },
+      {
+        "id": "action_mxgspa65_46693",
+        "kind": "action",
+        "x": 832,
+        "y": 208,
+        "data": {
+          "actionType": "destroy",
+          "target": "all_cards",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "target_select_mxgspa65_46695",
+        "kind": "target_select",
+        "x": 32,
+        "y": 336,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "any",
+              "kinds": [
+                "unit",
+                "building",
+                "field"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            },
+            "filter": {
+              "exclude": {
+                "self": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_mxgspa65_46696",
+        "kind": "filter",
+        "x": 448,
+        "y": 368,
+        "data": {
+          "filterOp": "exclude"
+        }
+      },
+      {
+        "id": "event_mxgspa65_46699",
+        "kind": "event",
+        "x": 32,
+        "y": 768,
+        "data": {
+          "abilityId": "anubis_action_2",
+          "category": "Action",
+          "fromZone": "Hand",
+          "text": "(Action) Hand,Cost(4): Transform this card to Statue of Anubis, then deploy it."
+        }
+      },
+      {
+        "id": "pay_mxgspa65_46700",
+        "kind": "pay",
+        "x": 416,
+        "y": 720,
+        "data": {
+          "costType": "cost",
+          "amount": 4
+        }
+      },
+      {
+        "id": "action_mxgspa65_46702",
+        "kind": "action",
+        "x": 800,
+        "y": 736,
+        "data": {
+          "actionType": "transform",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoCardId": "Statue of Anubis",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "deployOnTransform": true
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgspa64_46690",
+        "fp": "execOut",
+        "to": "pay_mxgspa65_46691",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxgspa65_46691",
+        "fp": "execOut",
+        "to": "action_mxgspa65_46693",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_mxgspa65_46695",
+        "fp": "targetOut",
+        "to": "filter_mxgspa65_46696",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxgspa65_46696",
+        "fp": "targetOut",
+        "to": "action_mxgspa65_46693",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgspa65_46699",
+        "fp": "execOut",
+        "to": "pay_mxgspa65_46700",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxgspa65_46700",
+        "fp": "execOut",
+        "to": "action_mxgspa65_46702",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Destroy all other cards on the battlefield. Hand,Cost(4): Transform this card to Statue of Anubis, then deploy it."
+}

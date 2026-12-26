@@ -1,0 +1,219 @@
+{
+  "id": "lynn-silent-watcher",
+  "sequenceId": 198,
+  "name": "Lynn Silent Watcher",
+  "type": "Unit",
+  "group": "Abyssguard",
+  "cost": {
+    "regular": 1
+  },
+  "stats": {
+    "atk": 1,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17038159577463331420/1D1AB41051951BB6DD57C405828BBB7103AEAB50/",
+  "imageSources": [
+    "1UfFPVb5EyW_Z8ArZGnKRaFlDLBDD4ufr",
+    "https://lh3.googleusercontent.com/d/1UfFPVb5EyW_Z8ArZGnKRaFlDLBDD4ufr=w480"
+  ],
+  "abilities": [
+    {
+      "id": "lynn_silent_watcher_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "RESERVE",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "unit"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "SCRAPYARD",
+          "to_side": "self"
+        },
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 1,
+          "hp": 1,
+          "permanent": true
+        }
+      ],
+      "text": "Send a unit from your reserve to SY, then gain +1/+1."
+    },
+    {
+      "id": "lynn_silent_watcher_reaction_2",
+      "type": "Reaction",
+      "trigger": "ZoneTransfer",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Scrapyard"
+      },
+      "run": [
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        }
+      ],
+      "text": "When this card is sent to SY from reserve, Scrapyard: draw a card.",
+      "triggerZoneScope": "self",
+      "triggerFromZone": "RESERVE",
+      "triggerToZone": "SCRAPYARD"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1cxiago:753",
+    "nodes": [
+      {
+        "id": "event_mxvkfljz_56",
+        "kind": "event",
+        "x": 416,
+        "y": 80,
+        "data": {
+          "category": "Arrival",
+          "text": "Send a unit from your reserve to SY, then gain +1/+1.",
+          "abilityId": "lynn_silent_watcher_arrival_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_mxvkflk0_63",
+        "kind": "action",
+        "x": 1184,
+        "y": 112,
+        "data": {
+          "actionType": "search",
+          "fromZone": "RESERVE",
+          "value": 1,
+          "poolType": "unit",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxvkflk0_65",
+        "kind": "action",
+        "x": 1552,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "searched_cards",
+          "toZone": "SCRAPYARD",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxvkflk0_68",
+        "kind": "action",
+        "x": 1952,
+        "y": 112,
+        "data": {
+          "actionType": "buff",
+          "atk": 1,
+          "hp": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxvkflk0_70",
+        "kind": "event",
+        "x": 32,
+        "y": 704,
+        "data": {
+          "category": "Reaction",
+          "trigger": "ZoneTransfer",
+          "triggerFromZone": "RESERVE",
+          "fromZone": "Scrapyard",
+          "text": "When this card is sent to SY from reserve, Scrapyard: draw a card.",
+          "abilityId": "lynn_silent_watcher_reaction_2",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_mxvkflk0_71",
+        "kind": "action",
+        "x": 416,
+        "y": 864,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "action_mxvkflk0_63",
+        "fp": "execOut",
+        "to": "action_mxvkflk0_65",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvkflk0_63",
+        "fp": "targetOut",
+        "to": "action_mxvkflk0_65",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxvkflk0_65",
+        "fp": "execOut",
+        "to": "action_mxvkflk0_68",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxvkflk0_70",
+        "fp": "execOut",
+        "to": "action_mxvkflk0_71",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxvkfljz_56",
+        "fp": "execOut",
+        "to": "action_mxvkflk0_63",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Send a unit from your reserve to SY, then gain +1/+1. When this card is sent to SY from reserve, Scrapyard: draw a card."
+}

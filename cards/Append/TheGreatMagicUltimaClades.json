@@ -1,0 +1,157 @@
+{
+  "id": "the-great-magic-ultima-clades",
+  "sequenceId": 1131,
+  "name": "The Great Magic - Ultima Clades",
+  "type": "Support",
+  "group": "Append",
+  "cost": {
+    "regular": 5,
+    "gold": 1
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11490301713720451566/7DDBB94E8DB973AFEECB054A532C5D03C6031C1B/",
+  "abilities": [
+    {
+      "id": "ultima_clades_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": "board.ally.acts_this_turn == 0",
+      "run": [
+        {
+          "action": "negate",
+          "target": "enemy_fields",
+          "duration": "turn"
+        },
+        {
+          "action": "destroy",
+          "target": "enemy_fields"
+        }
+      ],
+      "text": "This card can only be played as your first Act of the turn or as the next Act after it is added to your hand. Negate all effects of all enemy cards, then destroy all enemy cards."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "n0h0v:415",
+    "nodes": [
+      {
+        "id": "event_mxgsgqvh_21700",
+        "kind": "event",
+        "x": 800,
+        "y": 48,
+        "data": {
+          "category": "Play",
+          "text": "This card can only be played as your first Act of the turn or as the next Act after it is added to your hand.\nNegate all effects of all enemy cards, then destroy all enemy cards.",
+          "abilityId": "ultima_clades_play_1",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsgqvh_21701",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 48,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "0"
+        }
+      },
+      {
+        "id": "board_data_mxgsgqvh_21703",
+        "kind": "board_data",
+        "x": 32,
+        "y": 64,
+        "data": {
+          "field": "board.ally.acts_this_turn"
+        }
+      },
+      {
+        "id": "action_mxgsgqvh_21705",
+        "kind": "action",
+        "x": 1184,
+        "y": 32,
+        "data": {
+          "actionType": "negate",
+          "target": "enemy_fields",
+          "duration": "turn",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building",
+                "field"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "action_mxgsgqvh_21707",
+        "kind": "action",
+        "x": 1568,
+        "y": 32,
+        "data": {
+          "actionType": "destroy",
+          "target": "enemy_fields",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building",
+                "field"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "cond_compare_mxgsgqvh_21701",
+        "fp": "boolOut",
+        "to": "event_mxgsgqvh_21700",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsgqvh_21703",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsgqvh_21701",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxgsgqvh_21700",
+        "fp": "execOut",
+        "to": "action_mxgsgqvh_21705",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsgqvh_21705",
+        "fp": "execOut",
+        "to": "action_mxgsgqvh_21707",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "This card can only be played as your first Act of the turn or as the next Act after it is added to your hand. Negate all effects of all enemy cards, then destroy all enemy cards."
+}

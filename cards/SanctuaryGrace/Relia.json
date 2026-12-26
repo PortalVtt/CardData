@@ -1,0 +1,167 @@
+{
+  "id": "relia",
+  "sequenceId": 481,
+  "name": "Relia",
+  "type": "Unit",
+  "group": "Sanctuary Grace",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13998247188550897047/B1FAC33AA9E1B6AF101E5ED786018F049515B44E/",
+  "abilities": [
+    {
+      "id": "relia_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "require": "context.holding_overgold >= 1",
+      "run": [
+        {
+          "action": "heal",
+          "target": "self",
+          "value": 2
+        }
+      ],
+      "text": "Overgold(1): Heal 2 HP to this card."
+    },
+    {
+      "id": "relia_reaction_2",
+      "type": "Reaction",
+      "trigger": "Overhealed",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "heal",
+          "target": "all_allies",
+          "value": "board.overheal_amount"
+        }
+      ],
+      "text": "If this card is overhealed, Heal X HP to all other allied cards. X is equal to the amount of excess healing."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "s9u2x:515",
+    "nodes": [
+      {
+        "id": "event_mxgtetit_4533",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "relia_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Overgold(1): Heal 2 HP to this card."
+        }
+      },
+      {
+        "id": "control_if_mxgtetit_4534",
+        "kind": "control_if",
+        "x": 416,
+        "y": 144,
+        "data": {
+          "condition": "context.holding_overgold >= 1",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "overgold_hold_check_mxgtetit_4536",
+        "kind": "overgold_hold_check",
+        "x": 32,
+        "y": 288
+      },
+      {
+        "id": "action_mxgtetit_4538",
+        "kind": "action",
+        "x": 800,
+        "y": 128,
+        "data": {
+          "actionType": "heal",
+          "target": "self",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgtetit_4540",
+        "kind": "event",
+        "x": 32,
+        "y": 592,
+        "data": {
+          "abilityId": "relia_reaction_2",
+          "category": "Reaction",
+          "trigger": "Overhealed",
+          "text": "(Reaction) If this card is overhealed, Heal X HP to all other allied cards. X is equal to the amount of excess healing."
+        }
+      },
+      {
+        "id": "action_mxgtetit_4541",
+        "kind": "action",
+        "x": 416,
+        "y": 688,
+        "data": {
+          "actionType": "heal",
+          "target": "all_allies",
+          "value": "board.overheal_amount",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgtetit_4543",
+        "kind": "board_data",
+        "x": 32,
+        "y": 848,
+        "data": {
+          "field": "board.overheal_amount"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgtetit_4533",
+        "fp": "execOut",
+        "to": "control_if_mxgtetit_4534",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_mxgtetit_4536",
+        "fp": "boolOut",
+        "to": "control_if_mxgtetit_4534",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxgtetit_4534",
+        "fp": "thenOut",
+        "to": "action_mxgtetit_4538",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgtetit_4540",
+        "fp": "execOut",
+        "to": "action_mxgtetit_4541",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgtetit_4543",
+        "fp": "varOut",
+        "to": "action_mxgtetit_4541",
+        "tp": "valIn"
+      }
+    ]
+  },
+  "effect": "Overgold(1): Heal 2 HP to this card. If this card is overhealed, Heal X HP to all other allied cards. X is equal to the amount of excess healing."
+}

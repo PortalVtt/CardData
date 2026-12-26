@@ -1,0 +1,280 @@
+{
+  "id": "distorted-dormouse",
+  "sequenceId": 466,
+  "name": "Distorted Dormouse",
+  "type": "Unit",
+  "group": "TeaParty Crypter",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/10191544389473188490/712DCFA068D43114C8D634BC391EE6366EE0C500/",
+  "abilities": [
+    {
+      "id": "dormouse_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "require": "context.holding_overgold >= 1",
+      "run": [
+        {
+          "action": "create_token",
+          "create_pool": {
+            "token_mode": "tokens_only",
+            "random": true,
+            "group": "TeaParty Crypter"
+          },
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "RESERVE",
+          "to_side": "enemy",
+          "soft_deploy": false
+        }
+      ],
+      "text": "Overgold(1): Create a random TeaParty Crypter \"Malware\" card. Place it to an enemy reserve."
+    },
+    {
+      "id": "dormouse_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "RESERVE",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "TeaParty Crypter"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "SCRAPYARD"
+        },
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "TeaParty Crypter"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
+        }
+      ],
+      "text": "Send a TeaParty Crypter \"Malware\" card from any reserve to SY, then add a TeaParty Crypter card that isn't The Dormouse from your Deck to your hand."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1secwmu:1177",
+    "nodes": [
+      {
+        "id": "event_mxgtgnn6_13583",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "dormouse_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Overgold(1): Create a random TeaParty Crypter \"Malware\" card. Place it to an enemy reserve."
+        }
+      },
+      {
+        "id": "control_if_mxgtgnn6_13584",
+        "kind": "control_if",
+        "x": 416,
+        "y": 144,
+        "data": {
+          "condition": "context.holding_overgold >= 1",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "overgold_hold_check_mxgtgnn6_13586",
+        "kind": "overgold_hold_check",
+        "x": 32,
+        "y": 288
+      },
+      {
+        "id": "action_mxgtgnn6_13588",
+        "kind": "action",
+        "x": 800,
+        "y": 112,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "createMode": "pool",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgtgnn6_13590",
+        "kind": "action",
+        "x": 1184,
+        "y": 144,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "RESERVE",
+          "toSide": "enemy"
+        }
+      },
+      {
+        "id": "event_mxgtgnn6_13593",
+        "kind": "event",
+        "x": 32,
+        "y": 656,
+        "data": {
+          "abilityId": "dormouse_action_2",
+          "category": "Action",
+          "text": "(Arrival) Overgold(1): Create a random TeaParty Crypter \"Malware\" card. Place it to an enemy reserve. (Action) Send a TeaParty Crypter \"Malware\" card from any reserve to SY, then add a TeaParty Crypter card that isn't The Dormouse from your Deck to your hand."
+        }
+      },
+      {
+        "id": "action_mxgtgnn6_13594",
+        "kind": "action",
+        "x": 416,
+        "y": 592,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "RESERVE",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "TeaParty Crypter",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgtgnn6_13596",
+        "kind": "action",
+        "x": 800,
+        "y": 608,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "RESERVE",
+          "toZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "action_mxgtgnn6_13599",
+        "kind": "action",
+        "x": 1184,
+        "y": 592,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "stealMode": "deck_top",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "TeaParty Crypter",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgtgnn6_13601",
+        "kind": "action",
+        "x": 1568,
+        "y": 592,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgtgnn6_13583",
+        "fp": "execOut",
+        "to": "control_if_mxgtgnn6_13584",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_mxgtgnn6_13586",
+        "fp": "boolOut",
+        "to": "control_if_mxgtgnn6_13584",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxgtgnn6_13584",
+        "fp": "thenOut",
+        "to": "action_mxgtgnn6_13588",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtgnn6_13588",
+        "fp": "execOut",
+        "to": "action_mxgtgnn6_13590",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtgnn6_13588",
+        "fp": "targetOut",
+        "to": "action_mxgtgnn6_13590",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgtgnn6_13593",
+        "fp": "execOut",
+        "to": "action_mxgtgnn6_13594",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtgnn6_13594",
+        "fp": "execOut",
+        "to": "action_mxgtgnn6_13596",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtgnn6_13594",
+        "fp": "targetOut",
+        "to": "action_mxgtgnn6_13596",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgtgnn6_13596",
+        "fp": "execOut",
+        "to": "action_mxgtgnn6_13599",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtgnn6_13599",
+        "fp": "execOut",
+        "to": "action_mxgtgnn6_13601",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtgnn6_13599",
+        "fp": "targetOut",
+        "to": "action_mxgtgnn6_13601",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Overgold(1): Create a random TeaParty Crypter \"Malware\" card. Place it to an enemy reserve. Send a TeaParty Crypter \"Malware\" card from any reserve to SY, then add a TeaParty Crypter card that isn't The Dormouse from your Deck to your hand."
+}

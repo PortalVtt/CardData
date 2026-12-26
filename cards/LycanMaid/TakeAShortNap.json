@@ -1,0 +1,157 @@
+{
+  "id": "take-a-short-nap",
+  "sequenceId": 388,
+  "name": "Take a Short Nap",
+  "type": "Support",
+  "group": "Lycan Maid",
+  "cost": {
+    "regular": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11481983325684102170/B13721600FD2F79226E88BB1F057A3148F205783/",
+  "abilities": [
+    {
+      "id": "take_short_nap_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "nap_cost",
+          "snapshot_mode": "target_stats",
+          "metric": "cost"
+        },
+        {
+          "action": "move_zone",
+          "target": "any_ally",
+          "to_zone": "HAND",
+          "to_side": "self"
+        },
+        {
+          "action": "heal",
+          "target": "self_commander",
+          "value": "ceil(snapshot.nap_cost / 2)"
+        }
+      ],
+      "text": "Add an allied unit with a cost 3 or higher from the battlefield to your hand and heal your commander's HP equal to half of its cost. (rounded up)"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "5veiz4:491",
+    "nodes": [
+      {
+        "id": "event_mxgt0o26_65890",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "category": "Play",
+          "text": "Add an allied unit with a cost 3 or higher from the battlefield to your hand and heal your commander's HP equal to half of its cost. (rounded up)",
+          "abilityId": "take_short_nap_play_1"
+        }
+      },
+      {
+        "id": "snapshot_data_mxgt0o26_65891",
+        "kind": "snapshot_data",
+        "x": 416,
+        "y": 80,
+        "data": {
+          "snapshotKey": "nap_cost",
+          "snapshotMode": "target_stats",
+          "metric": "cost"
+        }
+      },
+      {
+        "id": "action_mxgt0o26_65893",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "any_ally",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt0o26_65895",
+        "kind": "action",
+        "x": 1184,
+        "y": 224,
+        "data": {
+          "actionType": "heal",
+          "target": "self_commander",
+          "value": "ceil(snapshot.nap_cost / 2)",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgt0o26_65897",
+        "kind": "math_expr",
+        "x": 800,
+        "y": 416,
+        "data": {
+          "mathOp": "ceil_div",
+          "valA": "0",
+          "valB": "2"
+        }
+      },
+      {
+        "id": "board_data_mxgt0o26_65899",
+        "kind": "board_data",
+        "x": 416,
+        "y": 384,
+        "data": {
+          "field": "snapshot.nap_cost"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt0o26_65890",
+        "fp": "execOut",
+        "to": "snapshot_data_mxgt0o26_65891",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_mxgt0o26_65891",
+        "fp": "execOut",
+        "to": "action_mxgt0o26_65893",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0o26_65893",
+        "fp": "execOut",
+        "to": "action_mxgt0o26_65895",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgt0o26_65897",
+        "fp": "varOut",
+        "to": "action_mxgt0o26_65895",
+        "tp": "valIn"
+      },
+      {
+        "from": "board_data_mxgt0o26_65899",
+        "fp": "varOut",
+        "to": "math_expr_mxgt0o26_65897",
+        "tp": "valIn1"
+      }
+    ]
+  },
+  "effect": "Add an allied unit with a cost 3 or higher from the battlefield to your hand and heal your commander's HP equal to half of its cost. (rounded up)"
+}

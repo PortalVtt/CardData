@@ -1,0 +1,405 @@
+{
+  "id": "tabina",
+  "sequenceId": 135,
+  "name": "Tabina",
+  "type": "Unit",
+  "group": "Anitopia",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16963722639963934390/6BE4A46A6512971897C7668CF4D5972D2BB017C5/",
+  "imageSources": [
+    "1hofoiGO3X7pyM5XTiFo8o_jlMb2abRIF",
+    "https://lh3.googleusercontent.com/d/1hofoiGO3X7pyM5XTiFo8o_jlMb2abRIF=w480"
+  ],
+  "keywords": [
+    "Sentry"
+  ],
+  "abilities": [
+    {
+      "id": "tabina_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "grand-nature",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "move_zone",
+          "target": "created_cards",
+          "to_zone": "HAND"
+        }
+      ],
+      "text": "Create a Grand Nature. Add it to your hand (Reaction) Repeat: When this card takes damage, you can destroy an allied Grand Nature to reduce the damage taken by 2."
+    },
+    {
+      "id": "tabina_reaction_2",
+      "type": "Reaction",
+      "trigger": "BeforeDamage",
+      "flags": [
+        "Repeat"
+      ],
+      "textDisplayOnly": true,
+      "require": "target_count('json:{\"select\":\"any_ally_field\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"field\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"player\",\"count\":1},\"order\":{}},\"name\":\"Grand Nature\",\"name_mode\":\"name_exact\"}') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_mxvzqil4_0_8ea",
+          "mode": "target",
+          "targetSelector": {
+            "select": "any_ally_field",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "field"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            },
+            "name": "Grand Nature",
+            "name_mode": "name_exact"
+          }
+        }
+      ],
+      "run": [
+        {
+          "action": "destroy",
+          "target": "target"
+        },
+        {
+          "action": "reduce_pending_damage",
+          "amount": 2
+        }
+      ],
+      "text": "Repeat: When this card takes damage, you can destroy an allied Grand Nature to reduce the damage taken by 2."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "18hx83r:1218",
+    "nodes": [
+      {
+        "id": "event_mxx3pxbs_17187",
+        "kind": "event",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "category": "Arrival",
+          "text": "Create a Grand Nature. Add it to your hand.",
+          "abilityId": "tabina_arrival_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_mxx3pxbs_17188",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "create_token",
+          "cardId": "grand-nature",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxx3pxbs_17193",
+        "kind": "event",
+        "x": 32,
+        "y": 416,
+        "data": {
+          "category": "Reaction",
+          "trigger": "BeforeDamage",
+          "flags": [
+            "Repeat"
+          ],
+          "text": "Repeat: When this card takes damage, you can destroy an allied Grand Nature to reduce the damage taken by 2.",
+          "abilityId": "tabina_reaction_2",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "ui_modal_mxx3pxbs_17194",
+        "kind": "ui_modal",
+        "x": 864,
+        "y": 720,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "X",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "target",
+              "id": "sec_mxvzqil4_0_8ea",
+              "mode": "target",
+              "target": "any_ally_field",
+              "targetSpec": {
+                "scope": {
+                  "side": "ally",
+                  "kinds": [
+                    "field"
+                  ],
+                  "zones": [
+                    "board"
+                  ]
+                },
+                "lane": {
+                  "kind": "any"
+                },
+                "filter": {},
+                "pick": {
+                  "policy": "player",
+                  "count": 1
+                },
+                "order": {}
+              }
+            }
+          ],
+          "useDynamicInputs": true
+        }
+      },
+      {
+        "id": "target_select_mxx3pxbs_17195",
+        "kind": "target_select",
+        "x": 32,
+        "y": 880,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "field"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_mxx3pxbs_17196",
+        "kind": "filter",
+        "x": 480,
+        "y": 992,
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact",
+          "nameText": "Grand Nature"
+        }
+      },
+      {
+        "id": "control_if_mxx3pxbs_17200",
+        "kind": "control_if",
+        "x": 1280,
+        "y": 992,
+        "data": {
+          "condition": "target_count('json:{\"select\":\"any_ally_field\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"field\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"player\",\"count\":1},\"order\":{}},\"name\":\"Grand Nature\",\"name_mode\":\"name_exact\"}') >= 1",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "target_read_mxx3pxbs_17202",
+        "kind": "target_read",
+        "x": 864,
+        "y": 1232,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "filter_mxx3pxbs_17204",
+        "kind": "filter",
+        "x": 480,
+        "y": 1232,
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact",
+          "nameText": "Grand Nature"
+        }
+      },
+      {
+        "id": "action_mxx3pxbs_17208",
+        "kind": "action",
+        "x": 1664,
+        "y": 880,
+        "data": {
+          "actionType": "destroy",
+          "target": "target",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxx3pxbs_17211",
+        "kind": "action",
+        "x": 2048,
+        "y": 912,
+        "data": {
+          "actionType": "reduce_pending_damage",
+          "amount": "2",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxx3rk1w_19575",
+        "kind": "action",
+        "x": 800,
+        "y": 48,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "HAND"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxx3pxbs_17187",
+        "fp": "execOut",
+        "to": "action_mxx3pxbs_17188",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_mxx3pxbs_17195",
+        "fp": "targetOut",
+        "to": "filter_mxx3pxbs_17196",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxx3pxbs_17196",
+        "fp": "targetOut",
+        "to": "ui_modal_mxx3pxbs_17194",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxx3pxbs_17193",
+        "fp": "execOut",
+        "to": "ui_modal_mxx3pxbs_17194",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxx3pxbs_17194",
+        "fp": "execOut",
+        "to": "control_if_mxx3pxbs_17200",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_mxx3pxbs_17195",
+        "fp": "targetOut",
+        "to": "filter_mxx3pxbs_17204",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxx3pxbs_17204",
+        "fp": "targetOut",
+        "to": "target_read_mxx3pxbs_17202",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_mxx3pxbs_17202",
+        "fp": "boolOut",
+        "to": "control_if_mxx3pxbs_17200",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxx3pxbs_17200",
+        "fp": "thenOut",
+        "to": "action_mxx3pxbs_17208",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxx3pxbs_17194",
+        "fp": "targetOut",
+        "to": "action_mxx3pxbs_17208",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxx3pxbs_17208",
+        "fp": "execOut",
+        "to": "action_mxx3pxbs_17211",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxx3pxbs_17188",
+        "fp": "execOut",
+        "to": "action_mxx3rk1w_19575",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxx3pxbs_17188",
+        "fp": "targetOut",
+        "to": "action_mxx3rk1w_19575",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Create a Grand Nature. Add it to your hand (Reaction) Repeat: When this card takes damage, you can destroy an allied Grand Nature to reduce the damage taken by 2."
+}

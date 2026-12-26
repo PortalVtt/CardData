@@ -1,0 +1,219 @@
+{
+  "id": "book-of-speed",
+  "sequenceId": 1067,
+  "name": "Book of Speed",
+  "type": "Support",
+  "group": "Magic Library",
+  "cost": {
+    "regular": 1
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/9894239255559442939/50F1C29345CEB3E0A4667059904A9DEB12DFDF2F/",
+  "abilities": [
+    {
+      "id": "book_of_speed_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "commander.scrapyard_count >= 1",
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "name": "Book of Speed"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            },
+            {
+              "action": "move_zone",
+              "target": "self",
+              "to_zone": "VOID",
+              "to_side": "self"
+            }
+          ],
+          "else": [
+            {
+              "action": "add_status",
+              "target": "any_ally",
+              "status": "Flash"
+            }
+          ]
+        }
+      ],
+      "text": "If you have a Book of Speed in your SY, add it to your hand then void this card. If you don't have. Target an allied unit, it gains Flash"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "hu1tlx:593",
+    "nodes": [
+      {
+        "id": "event_mxgt1ri7_70234",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "book_of_speed_play_1",
+          "category": "Play",
+          "text": "If you have a Book of Speed in your SY, add it to your hand then void this card. \nIf you don't have. Target an allied unit, it gains Flash"
+        }
+      },
+      {
+        "id": "control_if_mxgt1ri7_70235",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "commander.scrapyard_count >= 1"
+        }
+      },
+      {
+        "id": "cond_compare_mxgt1ri8_70237",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgt1ri8_70239",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "commander.scrapyard_count"
+        }
+      },
+      {
+        "id": "action_mxgt1ri8_70241",
+        "kind": "action",
+        "x": 1184,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Book of Speed",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt1ri8_70243",
+        "kind": "action",
+        "x": 1568,
+        "y": 96,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "action_mxgt1ri8_70246",
+        "kind": "action",
+        "x": 1952,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "VOID",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_mxgt1ri8_70248",
+        "kind": "action",
+        "x": 1184,
+        "y": 480,
+        "data": {
+          "actionType": "add_status",
+          "target": "any_ally",
+          "value": 1,
+          "status": "Flash",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt1ri7_70234",
+        "fp": "execOut",
+        "to": "control_if_mxgt1ri7_70235",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgt1ri8_70237",
+        "fp": "boolOut",
+        "to": "control_if_mxgt1ri7_70235",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgt1ri8_70239",
+        "fp": "varOut",
+        "to": "cond_compare_mxgt1ri8_70237",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgt1ri7_70235",
+        "fp": "thenOut",
+        "to": "action_mxgt1ri8_70241",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1ri8_70241",
+        "fp": "execOut",
+        "to": "action_mxgt1ri8_70243",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1ri8_70241",
+        "fp": "targetOut",
+        "to": "action_mxgt1ri8_70243",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt1ri8_70243",
+        "fp": "execOut",
+        "to": "action_mxgt1ri8_70246",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxgt1ri7_70235",
+        "fp": "elseOut",
+        "to": "action_mxgt1ri8_70248",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "If you have a Book of Speed in your SY, add it to your hand then void this card. If you don't have. Target an allied unit, it gains Flash"
+}

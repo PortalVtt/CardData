@@ -1,0 +1,209 @@
+{
+  "id": "outer-world-portal",
+  "sequenceId": 405,
+  "name": "Outer World Portal",
+  "type": "Building",
+  "group": "From Outer",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14484829024411282842/C2F976BF6D599988950AD14DD57187A307ED8EFF/",
+  "abilities": [
+    {
+      "id": "outer_world_portal_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "pay": {
+        "gold": 1,
+        "optional": true
+      },
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "from_zones": [
+            "DECK",
+            "VOID"
+          ],
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "From Outer",
+            "type": "unit"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
+        }
+      ],
+      "text": "Gold(1): Add a From Outer unit from your Deck or your void to your hand."
+    },
+    {
+      "id": "outer_world_portal_passive_2",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": "all_cards",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "replacement",
+        "replaceEvent": "send_to_sy",
+        "replaceOutcome": "to_void",
+        "value": 1,
+        "once": false,
+        "replaceLimit": "first_time_per_turn_per_player",
+        "replaceZoneScope": "all_zones"
+      },
+      "text": "The first time card(s) of each player is sent to the SY in this turn; send it to the Void instead."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "141219d:826",
+    "nodes": [
+      {
+        "id": "event_my0ten8k_432",
+        "kind": "event",
+        "x": 32,
+        "y": 112,
+        "data": {
+          "category": "Arrival",
+          "text": "Gold(1): Add a From Outer unit from your Deck or your void to your hand.",
+          "abilityId": "outer_world_portal_arrival_1",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "pay_my0ten8k_433",
+        "kind": "pay",
+        "x": 416,
+        "y": 112,
+        "data": {
+          "costType": "gold",
+          "amount": 1,
+          "optional": true
+        }
+      },
+      {
+        "id": "action_my0ten8k_435",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "poolGroup": "From Outer",
+          "poolType": "unit",
+          "stealMode": "deck_top",
+          "fromZones": [
+            "DECK",
+            "VOID"
+          ],
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_my0ten8k_437",
+        "kind": "action",
+        "x": 1184,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "searched_cards",
+          "toZone": "HAND",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_my0ten8k_440",
+        "kind": "event",
+        "x": 32,
+        "y": 576,
+        "data": {
+          "category": "Passive",
+          "text": "The first time card(s) of each player is sent to the SY in this turn; send it to the Void instead.",
+          "abilityId": "outer_world_portal_passive_2",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "aura_my0ten8k_441",
+        "kind": "aura",
+        "x": 416,
+        "y": 544,
+        "data": {
+          "subMode": "replacement",
+          "target": "all_cards",
+          "replaceOutcome": "to_void",
+          "value": 1,
+          "replaceLimit": "first_time_per_turn_per_player",
+          "replaceZoneScope": "all_zones"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_my0ten8k_432",
+        "fp": "execOut",
+        "to": "pay_my0ten8k_433",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_my0ten8k_433",
+        "fp": "execOut",
+        "to": "action_my0ten8k_435",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my0ten8k_435",
+        "fp": "execOut",
+        "to": "action_my0ten8k_437",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my0ten8k_435",
+        "fp": "targetOut",
+        "to": "action_my0ten8k_437",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_my0ten8k_440",
+        "fp": "execOut",
+        "to": "aura_my0ten8k_441",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Gold(1): Add a From Outer unit from your Deck or your void to your hand. The first time card(s) of each player is sent to the SY in this turn; send it to the Void instead."
+}

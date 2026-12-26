@@ -1,0 +1,202 @@
+{
+  "id": "library-redestruct",
+  "sequenceId": 253,
+  "name": "Library Redestruct",
+  "type": "Support",
+  "group": "Magic Library",
+  "cost": {
+    "regular": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2483255848379124015/3B584507FD336C74E11573A69EB1C992F8BC7B89/",
+  "abilities": [
+    {
+      "id": "library_redestruct_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "sy_rd",
+          "snapshot_mode": "board_data",
+          "metric": "scrapyard_count"
+        },
+        {
+          "action": "search",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 99,
+          "search_pool": {
+            "group": "Magic Library"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "VOID"
+        },
+        {
+          "action": "damage",
+          "target": "any_enemy",
+          "value": "snapshot.sy_rd - commander.scrapyard_count"
+        }
+      ],
+      "text": "Send any Magic Library \"Book\" from your SY to the void, then deal damage to an enemy card equal to its sent."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "aqkbgw:579",
+    "nodes": [
+      {
+        "id": "event_mxgt1vd8_71197",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "category": "Play",
+          "text": "Send any Magic Library \"Book\" from your SY to the void, then deal damage to an enemy card equal to its sent.",
+          "abilityId": "library_redestruct_play_1"
+        }
+      },
+      {
+        "id": "snapshot_data_mxgt1vd8_71198",
+        "kind": "snapshot_data",
+        "x": 416,
+        "y": 80,
+        "data": {
+          "snapshotKey": "sy_rd",
+          "snapshotMode": "board_data",
+          "metric": "scrapyard_count"
+        }
+      },
+      {
+        "id": "action_mxgt1vd8_71200",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "fromZone": "SCRAPYARD",
+          "value": 99,
+          "poolGroup": "Magic Library",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt1vd8_71202",
+        "kind": "action",
+        "x": 1184,
+        "y": 48,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "toZone": "VOID"
+        }
+      },
+      {
+        "id": "action_mxgt1vd8_71205",
+        "kind": "action",
+        "x": 1568,
+        "y": 272,
+        "data": {
+          "actionType": "damage",
+          "target": "any_enemy",
+          "value": "snapshot.sy_rd - commander.scrapyard_count",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgt1vd8_71207",
+        "kind": "math_expr",
+        "x": 1184,
+        "y": 512,
+        "data": {
+          "mathOp": "sub",
+          "valA": "0",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "board_data_mxgt1vd8_71209",
+        "kind": "board_data",
+        "x": 800,
+        "y": 416,
+        "data": {
+          "field": "snapshot.sy_rd"
+        }
+      },
+      {
+        "id": "board_data_mxgt1vd8_71211",
+        "kind": "board_data",
+        "x": 800,
+        "y": 656,
+        "data": {
+          "field": "commander.scrapyard_count"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt1vd8_71197",
+        "fp": "execOut",
+        "to": "snapshot_data_mxgt1vd8_71198",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_mxgt1vd8_71198",
+        "fp": "execOut",
+        "to": "action_mxgt1vd8_71200",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1vd8_71200",
+        "fp": "execOut",
+        "to": "action_mxgt1vd8_71202",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1vd8_71200",
+        "fp": "targetOut",
+        "to": "action_mxgt1vd8_71202",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt1vd8_71202",
+        "fp": "execOut",
+        "to": "action_mxgt1vd8_71205",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgt1vd8_71207",
+        "fp": "varOut",
+        "to": "action_mxgt1vd8_71205",
+        "tp": "valIn"
+      },
+      {
+        "from": "board_data_mxgt1vd8_71209",
+        "fp": "varOut",
+        "to": "math_expr_mxgt1vd8_71207",
+        "tp": "valIn1"
+      },
+      {
+        "from": "board_data_mxgt1vd8_71211",
+        "fp": "varOut",
+        "to": "math_expr_mxgt1vd8_71207",
+        "tp": "valIn2"
+      }
+    ]
+  },
+  "effect": "Send any Magic Library \"Book\" from your SY to the void, then deal damage to an enemy card equal to its sent."
+}

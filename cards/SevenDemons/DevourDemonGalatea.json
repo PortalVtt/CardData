@@ -1,0 +1,484 @@
+{
+  "id": "devour-demon-galatea",
+  "sequenceId": 117,
+  "name": "Devour Demon Galatea",
+  "type": "Unit",
+  "group": "Seven Demons",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12527070706733372515/47FC7D8BF90DD22992C133AA7C3362EB299F399E/",
+  "imageSources": [
+    "1PP7pthC2fuAZ6uyY8hgZl924urGNTeII",
+    "https://lh3.googleusercontent.com/d/1PP7pthC2fuAZ6uyY8hgZl924urGNTeII=w480"
+  ],
+  "abilities": [
+    {
+      "id": "devour_demon_galatea_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "pay": {
+        "overgold": 1,
+        "forced": true
+      },
+      "run": [
+        {
+          "action": "damage",
+          "target": {
+            "select": "any_enemy",
+            "lane_filter": [
+              {
+                "kind": "same_lane"
+              }
+            ],
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "same"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            }
+          },
+          "value": 2
+        }
+      ],
+      "text": "Overgold(1): Deal 2 damage to an enemy unit in this lane."
+    },
+    {
+      "id": "devour_demon_galatea_passive_2",
+      "type": "Passive",
+      "trigger": "CardDestroyed",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 1,
+          "hp": 1,
+          "permanent": true
+        }
+      ],
+      "text": "Whenever this card destroy an enemy unit, gain +1/+1.",
+      "triggerFilterSide": "enemy",
+      "triggerDestroyScope": "any",
+      "triggerDestroyCause": "any",
+      "triggerDestroySourceSide": "self",
+      "triggerFilter": {
+        "type": "unit"
+      }
+    },
+    {
+      "id": "devour_demon_galatea_unique_3",
+      "type": "Unique",
+      "trigger": "EndOfTurn",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "commander.unused_dice_count >= 1",
+          "then": [
+            {
+              "action": "open_ui_modal",
+              "modalId": "ui_modal_mxxax7zc_58",
+              "uiSteps": [
+                {
+                  "id": "sec_0",
+                  "mode": "pay",
+                  "costType": "cost",
+                  "amountExpr": 1
+                }
+              ],
+              "midChain": true
+            },
+            {
+              "action": "pay_cost",
+              "cost_type": "cost",
+              "value": 1,
+              "fromUiModal": true
+            },
+            {
+              "if": "context.pay_passed < 1",
+              "then": [
+                {
+                  "action": "damage",
+                  "target": "self",
+                  "value": 1
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "action": "damage",
+              "target": "self",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "At the end of the turn, you must pay 1 dice, Otherwise, this card take 1 damage."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "jrv3dg:1452",
+    "nodes": [
+      {
+        "id": "event_mxxax7za_41",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "category": "Arrival",
+          "text": "Overgold(1): Deal 2 damage to an enemy unit in this lane.",
+          "abilityId": "devour_demon_galatea_arrival_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "pay_mxxax7za_42",
+        "kind": "pay",
+        "x": 416,
+        "y": 48,
+        "data": {
+          "costType": "overgold",
+          "amount": 1
+        }
+      },
+      {
+        "id": "action_mxxax7za_44",
+        "kind": "action",
+        "x": 816,
+        "y": -32,
+        "data": {
+          "actionType": "damage",
+          "target": "any_enemy",
+          "value": 2,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 2,
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "lane": {
+              "kind": "same"
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "event_mxxax7za_46",
+        "kind": "event",
+        "x": 416,
+        "y": 384,
+        "data": {
+          "category": "Passive",
+          "trigger": "CardDestroyed",
+          "triggerDestroySourceSide": "self",
+          "triggerFilterSide": "enemy",
+          "text": "Whenever this card destroy an enemy unit, gain +1/+1.",
+          "abilityId": "devour_demon_galatea_passive_2",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "filter_mxxax7zb_47",
+        "kind": "filter",
+        "x": 32,
+        "y": 560,
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "action_mxxax7zb_49",
+        "kind": "action",
+        "x": 848,
+        "y": 336,
+        "data": {
+          "actionType": "buff",
+          "atk": 1,
+          "hp": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxxax7zb_51",
+        "kind": "event",
+        "x": 32,
+        "y": 976,
+        "data": {
+          "category": "Unique",
+          "trigger": "EndOfTurn",
+          "text": "At the end of the turn, you must pay 1 dice, Otherwise, this card take 1 damage.",
+          "abilityId": "devour_demon_galatea_unique_3",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "control_if_mxxax7zb_52",
+        "kind": "control_if",
+        "x": 768,
+        "y": 1056,
+        "data": {
+          "condition": "commander.unused_dice_count >= 1"
+        }
+      },
+      {
+        "id": "cond_compare_mxxax7zc_54",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 1328,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxxax7zc_56",
+        "kind": "board_data",
+        "x": 32,
+        "y": 1344,
+        "data": {
+          "field": "commander.unused_dice_count"
+        }
+      },
+      {
+        "id": "ui_modal_mxxax7zc_58",
+        "kind": "ui_modal",
+        "x": 1200,
+        "y": 1056,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "cost",
+              "amountExpr": 1,
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "pay",
+              "id": "sec_0",
+              "mode": "pay",
+              "target": "any_enemy"
+            }
+          ]
+        }
+      },
+      {
+        "id": "control_if_mxxax7zc_60",
+        "kind": "control_if",
+        "x": 1632,
+        "y": 1360,
+        "data": {
+          "condition": "context.pay_passed < 1"
+        }
+      },
+      {
+        "id": "cond_compare_mxxax7zc_62",
+        "kind": "cond_compare",
+        "x": 1184,
+        "y": 1760,
+        "data": {
+          "left": "0",
+          "op": "<",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxxax7zc_64",
+        "kind": "board_data",
+        "x": 800,
+        "y": 1424,
+        "data": {
+          "field": "context.pay_passed"
+        }
+      },
+      {
+        "id": "action_mxxax7zc_66",
+        "kind": "action",
+        "x": 1984,
+        "y": 1424,
+        "data": {
+          "actionType": "damage",
+          "target": "self",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxxax7zc_68",
+        "kind": "action",
+        "x": 1200,
+        "y": 1360,
+        "data": {
+          "actionType": "damage",
+          "target": "self",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxxax7za_41",
+        "fp": "execOut",
+        "to": "pay_mxxax7za_42",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxxax7za_42",
+        "fp": "execOut",
+        "to": "action_mxxax7za_44",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_mxxax7zb_47",
+        "fp": "filterOut",
+        "to": "event_mxxax7za_46",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_mxxax7za_46",
+        "fp": "execOut",
+        "to": "action_mxxax7zb_49",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxxax7zb_51",
+        "fp": "execOut",
+        "to": "control_if_mxxax7zb_52",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxxax7zc_54",
+        "fp": "boolOut",
+        "to": "control_if_mxxax7zb_52",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxxax7zc_56",
+        "fp": "varOut",
+        "to": "cond_compare_mxxax7zc_54",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxxax7zb_52",
+        "fp": "thenOut",
+        "to": "ui_modal_mxxax7zc_58",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxxax7zc_58",
+        "fp": "execOut",
+        "to": "control_if_mxxax7zc_60",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxxax7zc_62",
+        "fp": "boolOut",
+        "to": "control_if_mxxax7zc_60",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxxax7zc_64",
+        "fp": "varOut",
+        "to": "cond_compare_mxxax7zc_62",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxxax7zc_60",
+        "fp": "thenOut",
+        "to": "action_mxxax7zc_66",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxxax7zb_52",
+        "fp": "elseOut",
+        "to": "action_mxxax7zc_68",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Overgold(1): Deal 2 damage to an enemy unit in this lane. Whenever this card destroy an enemy unit, gain +1/+1. At the end of the turn, you must pay 1 dice, Otherwise, this card take 1 damage."
+}

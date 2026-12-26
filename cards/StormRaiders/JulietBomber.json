@@ -1,0 +1,206 @@
+{
+  "id": "juliet-bomber",
+  "sequenceId": 210,
+  "name": "Juliet Bomber",
+  "type": "Unit",
+  "group": "Storm Raiders",
+  "cost": {
+    "regular": 1,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16462179025877984933/76E6CCAFEF6AB5363E1805FC84A71CD0083A1894/",
+  "abilities": [
+    {
+      "id": "juliet_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_in_lane_and_adjacent",
+          "value": "(context.holding_overgold >= 2) ? (2) : (1)"
+        }
+      ],
+      "text": "Deal 1 damage to all enemy cards in this lane and adjacent lane. Overgold(1): Deal 2 damage instead."
+    },
+    {
+      "id": "juliet_reaction_2",
+      "type": "Reaction",
+      "trigger": "CardRecalled",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Hand"
+      },
+      "run": [
+        {
+          "action": "damage",
+          "target": "all_enemies",
+          "value": 2,
+          "lane_index": "context.triggered_from_lane - 1"
+        }
+      ],
+      "text": "When this card is added to the hand from the battlefield, Hand: deal 2 damage to an enemy card in the same lane of this card before added."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "7r420g:674",
+    "nodes": [
+      {
+        "id": "event_my01ukiz_2844",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "category": "Arrival",
+          "text": "Deal 1 damage to all enemy cards in this lane and adjacent lane. Overgold(2): Deal 2 damage instead.",
+          "abilityId": "juliet_arrival_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my01ukiz_2845",
+        "kind": "action",
+        "x": 816,
+        "y": 224,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_in_lane_and_adjacent",
+          "value": "(context.holding_overgold >= 2) ? (2) : (1)",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_my01ukiz_2847",
+        "kind": "math_expr",
+        "x": 432,
+        "y": 320,
+        "data": {
+          "mathOp": "ternary",
+          "valA": "2",
+          "valB": "1",
+          "defaultCond": "true"
+        }
+      },
+      {
+        "id": "overgold_hold_check_my01ukiz_2849",
+        "kind": "overgold_hold_check",
+        "x": 32,
+        "y": 352,
+        "data": {
+          "amount": 2
+        }
+      },
+      {
+        "id": "event_my01ukiz_2851",
+        "kind": "event",
+        "x": 32,
+        "y": 624,
+        "data": {
+          "category": "Reaction",
+          "trigger": "CardRecalled",
+          "fromZone": "Hand",
+          "text": "When this card is added to the hand from the battlefield, Hand: deal 2 damage to an enemy card in the same lane of this card before added.",
+          "abilityId": "juliet_reaction_2",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my01ukiz_2852",
+        "kind": "action",
+        "x": 816,
+        "y": 816,
+        "data": {
+          "actionType": "damage",
+          "target": "all_enemies",
+          "value": "2",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 2,
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "math_expr_my0t9old_320",
+        "kind": "math_expr",
+        "x": 400,
+        "y": 816,
+        "data": {
+          "mathOp": "sub",
+          "valB": "1"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_my01ukiz_2844",
+        "fp": "execOut",
+        "to": "action_my01ukiz_2845",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_my01ukiz_2847",
+        "fp": "varOut",
+        "to": "action_my01ukiz_2845",
+        "tp": "valIn"
+      },
+      {
+        "from": "overgold_hold_check_my01ukiz_2849",
+        "fp": "boolOut",
+        "to": "math_expr_my01ukiz_2847",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_my01ukiz_2851",
+        "fp": "execOut",
+        "to": "action_my01ukiz_2852",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my01ukiz_2851",
+        "fp": "valOut",
+        "to": "math_expr_my0t9old_320",
+        "tp": "valIn1"
+      },
+      {
+        "from": "math_expr_my0t9old_320",
+        "fp": "varOut",
+        "to": "action_my01ukiz_2852",
+        "tp": "laneIndexIn"
+      }
+    ]
+  },
+  "effect": "Deal 1 damage to all enemy cards in this lane and adjacent lane. Overgold(1): Deal 2 damage instead. When this card is added to the hand from the battlefield, Hand: deal 2 damage to an enemy card in the same lane of this card before added."
+}

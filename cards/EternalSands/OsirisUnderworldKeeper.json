@@ -1,0 +1,204 @@
+{
+  "id": "osiris-underworld-keeper",
+  "sequenceId": 333,
+  "name": "Osiris Underworld Keeper",
+  "type": "Unit",
+  "group": "Eternal Sands",
+  "cost": {
+    "regular": 6
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11822513049990388360/D3F5E668064F490B0F965A1DE30F88A1CE812E24/",
+  "abilities": [
+    {
+      "id": "osiris_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "pay": {
+        "cost": 3,
+        "optional": true
+      },
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "unit",
+            "max_cost": 4
+          }
+        },
+        {
+          "action": "deploy",
+          "target": "searched_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "Deploy a unit that costs 4 or less from your SY."
+    },
+    {
+      "id": "osiris_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Hand"
+      },
+      "pay": {
+        "cost": 3,
+        "forced": true
+      },
+      "run": [
+        {
+          "action": "transform",
+          "target": "self",
+          "into_card_id": "Statue of Osiris",
+          "deploy": true
+        }
+      ],
+      "text": "Hand,Cost(3): Transform this card to Statue of Osiris, then deploy it."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "q5ak1i:696",
+    "nodes": [
+      {
+        "id": "event_mxgsp95u_46481",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "abilityId": "osiris_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Cost(3): Deploy a unit that costs 4 or less from your SY."
+        }
+      },
+      {
+        "id": "pay_mxgsp95u_46482",
+        "kind": "pay",
+        "x": 416,
+        "y": 64,
+        "data": {
+          "costType": "cost",
+          "amount": 3,
+          "optional": true
+        }
+      },
+      {
+        "id": "action_mxgsp95u_46484",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolType": "unit",
+          "costFilterMode": "max",
+          "poolMaxCost": "4",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsp95u_46486",
+        "kind": "action",
+        "x": 1184,
+        "y": 64,
+        "data": {
+          "actionType": "deploy"
+        }
+      },
+      {
+        "id": "event_mxgsp95u_46489",
+        "kind": "event",
+        "x": 32,
+        "y": 528,
+        "data": {
+          "abilityId": "osiris_action_2",
+          "category": "Action",
+          "fromZone": "Hand",
+          "text": "(Action) Hand,Cost(3): Transform this card to Statue of Osiris, then deploy it."
+        }
+      },
+      {
+        "id": "pay_mxgsp95u_46490",
+        "kind": "pay",
+        "x": 416,
+        "y": 480,
+        "data": {
+          "costType": "cost",
+          "amount": 3
+        }
+      },
+      {
+        "id": "action_mxgsp95v_46492",
+        "kind": "action",
+        "x": 800,
+        "y": 496,
+        "data": {
+          "actionType": "transform",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoCardId": "Statue of Osiris",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "deployOnTransform": true
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsp95u_46481",
+        "fp": "execOut",
+        "to": "pay_mxgsp95u_46482",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxgsp95u_46482",
+        "fp": "execOut",
+        "to": "action_mxgsp95u_46484",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsp95u_46484",
+        "fp": "execOut",
+        "to": "action_mxgsp95u_46486",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsp95u_46484",
+        "fp": "targetOut",
+        "to": "action_mxgsp95u_46486",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgsp95u_46489",
+        "fp": "execOut",
+        "to": "pay_mxgsp95u_46490",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxgsp95u_46490",
+        "fp": "execOut",
+        "to": "action_mxgsp95v_46492",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Deploy a unit that costs 4 or less from your SY. Hand,Cost(3): Transform this card to Statue of Osiris, then deploy it."
+}

@@ -1,0 +1,858 @@
+{
+  "id": "sin-of-the-lust-liliana",
+  "sequenceId": 1118,
+  "name": "SIN OF THE LUST LILIANA",
+  "type": "Unit",
+  "group": "Seven Demons",
+  "cost": {
+    "regular": 10
+  },
+  "stats": {
+    "atk": 7,
+    "hp": 9
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11231478058035221010/07B3EFEE3BB9DB0BE1336FF52269729611978B49/",
+  "imageSources": [
+    "1Tc-ja61FwVdGU5b5kOpJRTG1bL0cGbXX",
+    "https://lh3.googleusercontent.com/d/1Tc-ja61FwVdGU5b5kOpJRTG1bL0cGbXX=w480"
+  ],
+  "keywords": [
+    "Sentry"
+  ],
+  "abilities": [
+    {
+      "id": "sin_of_the_lust_liliana_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "lust_ally",
+          "snapshot_mode": "target_stats",
+          "metric": "count",
+          "target": {
+            "select": "all_allies",
+            "where": "target.instanceId != source.instanceId",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit",
+                  "building"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {
+                "exclude": {
+                  "self": true
+                }
+              },
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          }
+        },
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "lust_enemy",
+          "snapshot_mode": "target_stats",
+          "metric": "count",
+          "target": "all_enemies"
+        },
+        {
+          "action": "move_zone",
+          "target": {
+            "select": "all_units",
+            "where": "target.instanceId != source.instanceId",
+            "target_spec": {
+              "scope": {
+                "side": "any",
+                "kinds": [
+                  "unit",
+                  "building"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {
+                "exclude": {
+                  "self": true
+                }
+              },
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          },
+          "to_zone": "DECK",
+          "deck_position": "shuffle"
+        },
+        {
+          "action": "draw",
+          "player": "self",
+          "value": "snapshot.lust_ally.count"
+        },
+        {
+          "action": "draw",
+          "player": "enemy",
+          "value": "snapshot.lust_enemy.count"
+        }
+      ],
+      "text": "Shuffle all other cards on the battlefield (except field) into the Deck, then each player draws an equal number of cards they shuffled."
+    },
+    {
+      "id": "sin_of_the_lust_liliana_passive_2",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "require": {
+        "all": [
+          "target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1",
+          "target_count('json:{\"select\":\"all_enemies\",\"target_spec\":{\"scope\":{\"side\":\"enemy\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1"
+        ]
+      },
+      "aura": [
+        {
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
+          "subMode": "hand_play_restriction",
+          "restrictSide": "self",
+          "restrictAction": "deploy_only",
+          "activeIf": "target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1"
+        },
+        {
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
+          "subMode": "hand_play_restriction",
+          "restrictSide": "enemy",
+          "restrictAction": "deploy_only",
+          "activeIf": "target_count('json:{\"select\":\"all_enemies\",\"target_spec\":{\"scope\":{\"side\":\"enemy\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1"
+        }
+      ],
+      "text": "Neither players can deploy a card while having a card (except field) on their side of the battlefield."
+    },
+    {
+      "id": "sin_of_the_lust_liliana_passive_3",
+      "type": "Passive",
+      "trigger": "Strike(Clash)",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": {
+            "all": [
+              "enemy_in_lane != null",
+              "source.atk > enemy_in_lane.hp"
+            ]
+          },
+          "then": [
+            {
+              "action": "damage",
+              "target": "enemy_commander",
+              "value": "source.atk - enemy_in_lane.hp"
+            }
+          ]
+        }
+      ],
+      "text": "Strike(Clash): If this card's ATK is more than the enemy's HP, deal damage to the enemy commander equal to the difference."
+    },
+    {
+      "id": "sin_of_the_lust_liliana_passive_4",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "aura": [
+        {
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
+          "subMode": "restriction_immunity",
+          "restrictions": {
+            "cannotBeDestroyedByEffect": true
+          }
+        },
+        {
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
+          "subMode": "restriction_immunity",
+          "restrictions": {
+            "cannotBeVoidedByEffect": true
+          }
+        }
+      ],
+      "text": "This card can't be destroyed or voided by a card effect."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "6klpas:3465",
+    "nodes": [
+      {
+        "id": "event_mxxax80e_327",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "category": "Arrival",
+          "text": "Shuffle all other cards on the battlefield (except field) into the Deck, then each player draws an equal number of cards they shuffled.",
+          "abilityId": "sin_of_the_lust_liliana_arrival_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "snapshot_data_mxxax80e_328",
+        "kind": "snapshot_data",
+        "x": 864,
+        "y": 240,
+        "data": {
+          "snapshotKey": "lust_ally",
+          "snapshotMode": "target_stats",
+          "metric": "count",
+          "target": "all_allies",
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "filter": {
+              "exclude": {
+                "self": true
+              }
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "target_select_mxxax80e_330",
+        "kind": "target_select",
+        "x": 32,
+        "y": 352,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            },
+            "filter": {
+              "exclude": {
+                "self": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_mxxax80e_331",
+        "kind": "filter",
+        "x": 480,
+        "y": 464,
+        "data": {
+          "filterOp": "exclude"
+        }
+      },
+      {
+        "id": "snapshot_data_mxxax80e_334",
+        "kind": "snapshot_data",
+        "x": 1312,
+        "y": 240,
+        "data": {
+          "snapshotKey": "lust_enemy",
+          "snapshotMode": "target_stats",
+          "metric": "count",
+          "target": "all_enemies",
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "action_mxxax80e_336",
+        "kind": "action",
+        "x": 1696,
+        "y": 432,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "all_units",
+          "toZone": "DECK",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "target_select_mxxax80e_338",
+        "kind": "target_select",
+        "x": 864,
+        "y": 528,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "any",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            },
+            "filter": {
+              "exclude": {
+                "self": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_mxxax80e_339",
+        "kind": "filter",
+        "x": 1312,
+        "y": 640,
+        "data": {
+          "filterOp": "exclude"
+        }
+      },
+      {
+        "id": "action_mxxax80e_342",
+        "kind": "action",
+        "x": 2080,
+        "y": 368,
+        "data": {
+          "actionType": "draw",
+          "value": "snapshot.lust_ally",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxxax80e_346",
+        "kind": "action",
+        "x": 2464,
+        "y": 336,
+        "data": {
+          "actionType": "draw",
+          "player": "enemy",
+          "value": "snapshot.lust_enemy",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxxax80e_350",
+        "kind": "event",
+        "x": 32,
+        "y": 1040,
+        "data": {
+          "category": "Passive",
+          "text": "Neither players can deploy a card while having a card (except field) on their side of the battlefield.",
+          "abilityId": "sin_of_the_lust_liliana_passive_2",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "aura_mxxax80e_351",
+        "kind": "aura",
+        "x": 1312,
+        "y": 1248,
+        "data": {
+          "subMode": "hand_play_restriction",
+          "restrictAction": "deploy_only"
+        }
+      },
+      {
+        "id": "aura_mxxax80f_357",
+        "kind": "aura",
+        "x": 1696,
+        "y": 1520,
+        "data": {
+          "subMode": "hand_play_restriction",
+          "restrictSide": "enemy",
+          "restrictAction": "deploy_only"
+        }
+      },
+      {
+        "id": "event_mxxax80f_363",
+        "kind": "event",
+        "x": 32,
+        "y": 2224,
+        "data": {
+          "category": "Passive",
+          "trigger": "Strike(Clash)",
+          "text": "Strike(Clash): If this card's ATK is more than the enemy's HP, deal damage to the enemy commander equal to the difference.",
+          "abilityId": "sin_of_the_lust_liliana_passive_3",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "control_if_mxxax80f_364",
+        "kind": "control_if",
+        "x": 1184,
+        "y": 2336,
+        "data": {
+          "condition": "board.lane_has_enemy && self.atk > enemy_in_lane.hp"
+        }
+      },
+      {
+        "id": "cond_logic_mxxax80f_366",
+        "kind": "cond_logic",
+        "x": 800,
+        "y": 2432,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "cond_check_mxxax80f_368",
+        "kind": "cond_check",
+        "x": 416,
+        "y": 2224,
+        "data": {
+          "checkKind": "lane_has_enemy",
+          "count": 1
+        }
+      },
+      {
+        "id": "cond_compare_mxxax80f_370",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 2640,
+        "data": {
+          "left": "0",
+          "op": ">",
+          "right": "0"
+        }
+      },
+      {
+        "id": "board_data_mxxax80f_372",
+        "kind": "board_data",
+        "x": 32,
+        "y": 2560,
+        "data": {
+          "field": "source.atk"
+        }
+      },
+      {
+        "id": "board_data_mxxax80f_374",
+        "kind": "board_data",
+        "x": 32,
+        "y": 2752,
+        "data": {
+          "field": "enemy_in_lane.hp"
+        }
+      },
+      {
+        "id": "action_mxxax80f_376",
+        "kind": "action",
+        "x": 1568,
+        "y": 2464,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_commander",
+          "value": "self.atk - enemy_in_lane.hp",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxxax80f_378",
+        "kind": "math_expr",
+        "x": 1184,
+        "y": 2640,
+        "data": {
+          "mathOp": "sub",
+          "valA": "0",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "event_mxxax80f_384",
+        "kind": "event",
+        "x": 32,
+        "y": 2992,
+        "data": {
+          "category": "Passive",
+          "text": "This card can't be destroyed or voided by a card effect.",
+          "abilityId": "sin_of_the_lust_liliana_passive_4",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "aura_mxxax80f_385",
+        "kind": "aura",
+        "x": 416,
+        "y": 3024,
+        "data": {
+          "subMode": "restriction_immunity",
+          "restrictionRule": "cannotBeDestroyedByEffect",
+          "restrictions": {
+            "cannotBeDestroyedByEffect": true
+          }
+        }
+      },
+      {
+        "id": "aura_mxxax80f_387",
+        "kind": "aura",
+        "x": 800,
+        "y": 3024,
+        "data": {
+          "subMode": "restriction_immunity",
+          "restrictionRule": "cannotBeVoidedByEffect",
+          "restrictions": {
+            "cannotBeVoidedByEffect": true
+          }
+        }
+      },
+      {
+        "id": "target_select_mxxzp8d7_3377",
+        "kind": "target_select",
+        "x": 32,
+        "y": 1376,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "target_read_mxxzplud_3378",
+        "kind": "target_read",
+        "x": 480,
+        "y": 1488,
+        "data": {
+          "readVariant": "value"
+        }
+      },
+      {
+        "id": "cond_compare_mxxzqt8k_3384",
+        "kind": "cond_compare",
+        "x": 928,
+        "y": 1504,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "target_select_mxxzr69i_3387",
+        "kind": "target_select",
+        "x": 480,
+        "y": 1712,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "target_read_mxxzr69i_3388",
+        "kind": "target_read",
+        "x": 928,
+        "y": 1840,
+        "data": {
+          "readVariant": "value"
+        }
+      },
+      {
+        "id": "cond_compare_mxxzr69i_3389",
+        "kind": "cond_compare",
+        "x": 1312,
+        "y": 1840,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "snapshot_data_mxxzy5x2_3609",
+        "kind": "snapshot_data",
+        "x": 32,
+        "y": 3376,
+        "data": {
+          "snapshotMode": "board_data"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxxax80e_327",
+        "fp": "execOut",
+        "to": "snapshot_data_mxxax80e_328",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_mxxax80e_330",
+        "fp": "targetOut",
+        "to": "filter_mxxax80e_331",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxxax80e_331",
+        "fp": "targetOut",
+        "to": "snapshot_data_mxxax80e_328",
+        "tp": "targetIn"
+      },
+      {
+        "from": "snapshot_data_mxxax80e_328",
+        "fp": "execOut",
+        "to": "snapshot_data_mxxax80e_334",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_mxxax80e_334",
+        "fp": "execOut",
+        "to": "action_mxxax80e_336",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_mxxax80e_338",
+        "fp": "targetOut",
+        "to": "filter_mxxax80e_339",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxxax80e_339",
+        "fp": "targetOut",
+        "to": "action_mxxax80e_336",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxxax80e_336",
+        "fp": "execOut",
+        "to": "action_mxxax80e_342",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxxax80e_342",
+        "fp": "execOut",
+        "to": "action_mxxax80e_346",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxxax80e_350",
+        "fp": "execOut",
+        "to": "aura_mxxax80e_351",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "aura_mxxax80e_351",
+        "fp": "execOut",
+        "to": "aura_mxxax80f_357",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxxax80f_363",
+        "fp": "execOut",
+        "to": "control_if_mxxax80f_364",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_logic_mxxax80f_366",
+        "fp": "boolOut",
+        "to": "control_if_mxxax80f_364",
+        "tp": "condIn"
+      },
+      {
+        "from": "cond_check_mxxax80f_368",
+        "fp": "boolOut",
+        "to": "cond_logic_mxxax80f_366",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_compare_mxxax80f_370",
+        "fp": "boolOut",
+        "to": "cond_logic_mxxax80f_366",
+        "tp": "condIn2"
+      },
+      {
+        "from": "board_data_mxxax80f_372",
+        "fp": "varOut",
+        "to": "cond_compare_mxxax80f_370",
+        "tp": "leftIn"
+      },
+      {
+        "from": "board_data_mxxax80f_374",
+        "fp": "varOut",
+        "to": "cond_compare_mxxax80f_370",
+        "tp": "rightIn"
+      },
+      {
+        "from": "control_if_mxxax80f_364",
+        "fp": "thenOut",
+        "to": "action_mxxax80f_376",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxxax80f_378",
+        "fp": "varOut",
+        "to": "action_mxxax80f_376",
+        "tp": "valIn"
+      },
+      {
+        "from": "event_mxxax80f_384",
+        "fp": "execOut",
+        "to": "aura_mxxax80f_385",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "aura_mxxax80f_385",
+        "fp": "execOut",
+        "to": "aura_mxxax80f_387",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_mxxax80e_328",
+        "fp": "valOut",
+        "to": "action_mxxax80e_342",
+        "tp": "valIn"
+      },
+      {
+        "from": "snapshot_data_mxxax80e_334",
+        "fp": "valOut",
+        "to": "action_mxxax80e_346",
+        "tp": "valIn"
+      },
+      {
+        "from": "target_select_mxxzp8d7_3377",
+        "fp": "targetOut",
+        "to": "target_read_mxxzplud_3378",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_mxxzplud_3378",
+        "fp": "varOut",
+        "to": "cond_compare_mxxzqt8k_3384",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxxzqt8k_3384",
+        "fp": "boolOut",
+        "to": "aura_mxxax80e_351",
+        "tp": "condIn"
+      },
+      {
+        "from": "target_select_mxxzr69i_3387",
+        "fp": "targetOut",
+        "to": "target_read_mxxzr69i_3388",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_mxxzr69i_3388",
+        "fp": "varOut",
+        "to": "cond_compare_mxxzr69i_3389",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxxzr69i_3389",
+        "fp": "boolOut",
+        "to": "aura_mxxax80f_357",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxxax80f_374",
+        "fp": "varOut",
+        "to": "math_expr_mxxax80f_378",
+        "tp": "valIn2"
+      },
+      {
+        "from": "board_data_mxxax80f_372",
+        "fp": "varOut",
+        "to": "math_expr_mxxax80f_378",
+        "tp": "valIn1"
+      }
+    ]
+  },
+  "effect": "Shuffle all other cards on the battlefield (except field) into the Deck, then each player draws an equal number of cards they shuffled. Neither players can deploy a card while having a card (except field) on their side of the battlefield. Strike(Clash): If this card's ATK is more than the enemy's HP, deal damage to the enemy commander equal to the difference. This card can't be destroyed or voided by a card effect."
+}

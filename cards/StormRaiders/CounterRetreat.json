@@ -1,0 +1,309 @@
+{
+  "id": "counter-retreat",
+  "sequenceId": 216,
+  "name": "Counter Retreat",
+  "type": "Support",
+  "group": "Storm Raiders",
+  "cost": {
+    "regular": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13751030472171846897/4DDB560948B538111E8FF0570A578EE5BBB9855D/",
+  "abilities": [
+    {
+      "id": "counter_retreat_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "ui_steps": [
+        {
+          "id": "ui_modal_my04aa6p_6239_sec_0",
+          "mode": "lane",
+          "lane_filter": [
+            {
+              "kind": "has_ally_unit"
+            }
+          ]
+        }
+      ],
+      "run": [
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "snap_1",
+          "snapshot_mode": "target_stats",
+          "metric": "lane",
+          "target": {
+            "select": "all_allies",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "lane_filter": [
+              {
+                "kind": "has_ally_unit"
+              },
+              {
+                "kind": "lane_index",
+                "laneIndex": "context.selected_lane - 1"
+              }
+            ]
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": {
+            "select": "all_allies",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "lane_filter": [
+              {
+                "kind": "has_ally_unit"
+              },
+              {
+                "kind": "lane_index",
+                "laneIndex": "context.selected_lane - 1"
+              }
+            ]
+          },
+          "to_zone": "HAND",
+          "to_side": "self"
+        },
+        {
+          "action": "damage",
+          "target": "all_enemies",
+          "value": 2,
+          "lane_index": "snapshot.snap_1.lane"
+        }
+      ],
+      "text": "Add an allied unit from the battlefield to your hand, then deal 2 damage to an enemy card in the same lane of the added unit."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1ea9nux:1123",
+    "nodes": [
+      {
+        "id": "event_my047cwo_6078",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "counter_retreat_play_1",
+          "category": "Play",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Add an allied unit from the battlefield to your hand, then deal 2 damage to an enemy card in the same lane of the added unit."
+        }
+      },
+      {
+        "id": "action_my047cwp_6079",
+        "kind": "action",
+        "x": 1680,
+        "y": 208,
+        "data": {
+          "actionType": "move_zone",
+          "target": "any_ally",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "HAND",
+          "toSide": "self",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_my047cwp_6081",
+        "kind": "action",
+        "x": 2064,
+        "y": 48,
+        "data": {
+          "actionType": "damage",
+          "target": "all_enemies",
+          "value": 2,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 2,
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "ui_modal_my04aa6p_6239",
+        "kind": "ui_modal",
+        "x": 432,
+        "y": 176,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "",
+              "mode": "lane",
+              "title": "",
+              "prompt": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "lane_filter_my04aqko_6241",
+        "kind": "lane_filter",
+        "x": 32,
+        "y": 368,
+        "data": {
+          "laneUiMode": "any",
+          "relativeSlots": {
+            "left": false,
+            "center": true,
+            "right": false
+          },
+          "laneRules": [
+            {
+              "kind": "has_ally_unit"
+            }
+          ]
+        }
+      },
+      {
+        "id": "target_select_my04d22l_6385",
+        "kind": "target_select",
+        "x": 848,
+        "y": 80,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "snapshot_data_my04gkmz_6515",
+        "kind": "snapshot_data",
+        "x": 1296,
+        "y": 208,
+        "data": {
+          "snapshotMode": "target_stats",
+          "metric": "lane"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "action_my047cwp_6079",
+        "fp": "execOut",
+        "to": "action_my047cwp_6081",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my047cwo_6078",
+        "fp": "execOut",
+        "to": "ui_modal_my04aa6p_6239",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "lane_filter_my04aqko_6241",
+        "fp": "laneOut",
+        "to": "ui_modal_my04aa6p_6239",
+        "tp": "laneIn"
+      },
+      {
+        "from": "ui_modal_my04aa6p_6239",
+        "fp": "laneOut",
+        "to": "target_select_my04d22l_6385",
+        "tp": "laneIn"
+      },
+      {
+        "from": "ui_modal_my04aa6p_6239",
+        "fp": "execOut",
+        "to": "snapshot_data_my04gkmz_6515",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_my04d22l_6385",
+        "fp": "targetOut",
+        "to": "snapshot_data_my04gkmz_6515",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_select_my04d22l_6385",
+        "fp": "targetOut",
+        "to": "action_my047cwp_6079",
+        "tp": "targetIn"
+      },
+      {
+        "from": "snapshot_data_my04gkmz_6515",
+        "fp": "execOut",
+        "to": "action_my047cwp_6079",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_my04gkmz_6515",
+        "fp": "valOut",
+        "to": "action_my047cwp_6081",
+        "tp": "laneIndexIn"
+      }
+    ]
+  },
+  "effect": "Add an allied unit from the battlefield to your hand, then deal 2 damage to an enemy card in the same lane of the added unit."
+}

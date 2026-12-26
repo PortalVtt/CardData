@@ -1,0 +1,259 @@
+{
+  "id": "tom-yum-kung",
+  "sequenceId": 180,
+  "name": "Tom Yum Kung",
+  "type": "Unit",
+  "group": "Delicious Frenzy",
+  "cost": {
+    "regular": 5,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 0,
+    "hp": 5
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2483255848379137707/6D946512A4D3F05397445C8E3E9941031C5FA90D/",
+  "keywords": [
+    "Sentry"
+  ],
+  "abilities": [
+    {
+      "id": "tom_yum_kung_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "recover_die",
+          "value": 1
+        }
+      ],
+      "text": "Recovery 1 dice with regular cost."
+    },
+    {
+      "id": "tom_yum_kung_reaction_2",
+      "type": "Reaction",
+      "trigger": "Strike(Before)",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_in_lane",
+          "value": 1
+        }
+      ],
+      "text": "Whenever this card is attacked, deal 1 damage to the attacker."
+    },
+    {
+      "id": "tom_yum_kung_unique_3",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "require": "board.ally.count_name('Bill') == 0",
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "Bill",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "RESERVE",
+          "soft_deploy": false
+        }
+      ],
+      "text": "When this card is placed on your side of the battlefield while you don't have an ally Bill on reserve, place a Bill to your reserve."
+    },
+    {
+      "id": "tom_yum_kung_passive_4",
+      "type": "Passive",
+      "text": "Whenever this card is attacked, deal 1 damage to the attacker."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "l4538t:847",
+    "nodes": [
+      {
+        "id": "event_mxgsob70_40183",
+        "kind": "event",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "abilityId": "tom_yum_kung_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Recovery 1 dice with regular cost."
+        }
+      },
+      {
+        "id": "action_mxgsob70_40184",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "recover_die",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsob70_40186",
+        "kind": "event",
+        "x": 32,
+        "y": 416,
+        "data": {
+          "abilityId": "tom_yum_kung_reaction_2",
+          "category": "Reaction",
+          "trigger": "Strike(Before)",
+          "text": "(Passive) Whenever this card is attacked, deal 1 damage to the attacker."
+        }
+      },
+      {
+        "id": "action_mxgsob70_40187",
+        "kind": "action",
+        "x": 416,
+        "y": 384,
+        "data": {
+          "actionType": "damage",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsob70_40189",
+        "kind": "event",
+        "x": 32,
+        "y": 752,
+        "data": {
+          "abilityId": "tom_yum_kung_unique_3",
+          "category": "Unique",
+          "text": "(Unique) When this card is placed on your side of the battlefield while you don't have an ally Bill on reserve, place a Bill to your reserve."
+        }
+      },
+      {
+        "id": "control_if_mxgsob70_40190",
+        "kind": "control_if",
+        "x": 800,
+        "y": 864,
+        "data": {
+          "condition": "board.ally.count_name('Bill') == 0",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsob71_40192",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 992,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "0"
+        }
+      },
+      {
+        "id": "let_var_mxgsob71_40194",
+        "kind": "let_var",
+        "x": 32,
+        "y": 1008,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Bill')"
+        }
+      },
+      {
+        "id": "action_mxgsob71_40196",
+        "kind": "action",
+        "x": 1184,
+        "y": 832,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "Bill",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsob71_40198",
+        "kind": "action",
+        "x": 1568,
+        "y": 848,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "RESERVE"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsob70_40183",
+        "fp": "execOut",
+        "to": "action_mxgsob70_40184",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsob70_40186",
+        "fp": "execOut",
+        "to": "action_mxgsob70_40187",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsob70_40189",
+        "fp": "execOut",
+        "to": "control_if_mxgsob70_40190",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsob71_40192",
+        "fp": "boolOut",
+        "to": "control_if_mxgsob70_40190",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgsob71_40194",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsob71_40192",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsob70_40190",
+        "fp": "thenOut",
+        "to": "action_mxgsob71_40196",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsob71_40196",
+        "fp": "execOut",
+        "to": "action_mxgsob71_40198",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsob71_40196",
+        "fp": "targetOut",
+        "to": "action_mxgsob71_40198",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Recovery 1 dice with regular cost. Whenever this card is attacked, deal 1 damage to the attacker. When this card is placed on your side of the battlefield while you don't have an ally Bill on reserve, place a Bill to your reserve."
+}

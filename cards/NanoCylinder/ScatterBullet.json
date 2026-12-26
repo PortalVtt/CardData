@@ -1,0 +1,172 @@
+{
+  "id": "scatter-bullet",
+  "sequenceId": 1015,
+  "name": "Scatter Bullet",
+  "type": "Support",
+  "group": "Nano Cylinder",
+  "cost": {
+    "regular": 0
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14439804558294766362/F3E7321F6383B359989B9F34FDBBEE351733FDA2/",
+  "abilities": [
+    {
+      "id": "scatter_bullet_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "RESERVE",
+          "to_side": "self"
+        },
+        {
+          "action": "extra_act"
+        }
+      ],
+      "text": "Place this card to your reserve, then perform another Act immediately."
+    },
+    {
+      "id": "scatter_bullet_reaction_2",
+      "type": "Reaction",
+      "trigger": "ReserveToScrapyard",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_in_lane_and_adjacent",
+          "value": "self.atk"
+        }
+      ],
+      "text": "Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, give it the following effects until the end of this strike. - (Reaction) Innate,Strike(Before): Half the ATK of this card. (rounded up) until the end of the next strike. - (Reaction) Innate,Strike(After): Deal damage to all enemy cards in the adjacent lane of the attacked lane equal this card's ATK."
+    },
+    {
+      "id": "scatter_bullet_passive_3",
+      "type": "Passive",
+      "text": "Reserve: Move this card to the leftmost as possible."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "4n5i53:1016",
+    "nodes": [
+      {
+        "id": "event_mxgt2331_72877",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "scatter_bullet_play_1",
+          "category": "Play",
+          "text": "Place this card to your reserve, then perform another Act immediately."
+        }
+      },
+      {
+        "id": "action_mxgt2331_72878",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "RESERVE",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_mxgt2331_72880",
+        "kind": "action",
+        "x": 800,
+        "y": 80,
+        "data": {
+          "actionType": "extra_act",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgt2331_72882",
+        "kind": "event",
+        "x": 32,
+        "y": 432,
+        "data": {
+          "abilityId": "scatter_bullet_reaction_2",
+          "category": "Reaction",
+          "trigger": "ReserveToScrapyard",
+          "fromZone": "Reserve",
+          "triggerSourceGroup": "Nano Cylinder",
+          "text": "Place this card to your reserve, then perform another Act immediately.\n(Passive) Reserve: Move this card to the leftmost as possible.\n(Reaction) Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, give it the following effects until the end of this strike.\n- (Reaction) Innate,Strike(Before): Half the ATK of this card. (rounded up) until the end of the next strike.\n- (Reaction) Innate,Strike(After): Deal damage to all enemy cards in the adjacent lane of the attacked lane equal this card's ATK."
+        }
+      },
+      {
+        "id": "action_mxgt2331_72883",
+        "kind": "action",
+        "x": 416,
+        "y": 528,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_in_lane_and_adjacent",
+          "value": "self.atk",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgt2331_72885",
+        "kind": "board_data",
+        "x": 32,
+        "y": 688,
+        "data": {
+          "field": "self.atk"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt2331_72877",
+        "fp": "execOut",
+        "to": "action_mxgt2331_72878",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt2331_72878",
+        "fp": "execOut",
+        "to": "action_mxgt2331_72880",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgt2331_72882",
+        "fp": "execOut",
+        "to": "action_mxgt2331_72883",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgt2331_72885",
+        "fp": "varOut",
+        "to": "action_mxgt2331_72883",
+        "tp": "valIn"
+      }
+    ]
+  },
+  "effect": "Place this card to your reserve, then perform another Act immediately. Reserve: Move this card to the leftmost as possible. Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, give it the following effects until the end of this strike. - (Reaction) Innate,Strike(Before): Half the ATK of this card. (rounded up) until the end of the next strike. - (Reaction) Innate,Strike(After): Deal damage to all enemy cards in the adjacent lane of the attacked lane equal this card's ATK."
+}

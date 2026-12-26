@@ -1,0 +1,309 @@
+{
+  "id": "cm-amelie",
+  "sequenceId": 392,
+  "name": "CM Amelie",
+  "type": "Unit",
+  "group": "Legend League",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12667008230940751635/64DA2E13F46CEAC7129F7DD8D7DD1AC84643B2DF/",
+  "abilities": [
+    {
+      "id": "cm_amelie_reaction_1",
+      "type": "Reaction",
+      "trigger": "Deploy",
+      "flags": [
+        "Innate"
+      ],
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "move_lane",
+          "target": "any_enemy",
+          "move_mode": "move",
+          "destination": "open_adjacent"
+        },
+        {
+          "action": "modify_moves",
+          "target": "self",
+          "move_op": "add",
+          "value": 1
+        }
+      ],
+      "text": "Innate: If the enemy \"Winner's Sphere\" comes into this lane or the adjacent lane of this card, you can move an enemy \"Winner's Sphere\" to another lane, then gain 1 move.",
+      "triggerFilterType": "unit",
+      "triggerFilterName": "Winner's Sphere"
+    },
+    {
+      "id": "cm_amelie_reaction_2",
+      "type": "Reaction",
+      "trigger": "Strike(Clash)",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_commander",
+          "value": "self.atk"
+        }
+      ],
+      "text": "Strike(Clash): If the enemy card is a \"Winner's Sphere\", deal damage to an enemy commander equal to the ATK of this card."
+    },
+    {
+      "id": "cm_amelie_unique_3",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "require": "board.enemy.count_name(\"Winner's Sphere\") == 0",
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "Winner's Sphere",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "to_side": "enemy",
+          "soft_deploy": false
+        }
+      ],
+      "text": "When this card is placed on your side of the battlefield while the enemy doesn't have a \"Winner's Sphere\" on the battlefield, create a Winner's Sphere. The enemy must deploy it."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "u607bc:1375",
+    "nodes": [
+      {
+        "id": "event_mxgt02in_59546",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "cm_amelie_reaction_1",
+          "category": "Reaction",
+          "trigger": "Deploy",
+          "flags": [
+            "Innate"
+          ],
+          "triggerFilterName": "Winner's Sphere",
+          "triggerFilterType": "unit",
+          "text": "(Reaction) Innate: If the enemy \"Winner's Sphere\" comes into this lane or the adjacent lane of this card, you can move an enemy \"Winner's Sphere\" to another lane, then gain 1 move."
+        }
+      },
+      {
+        "id": "action_mxgt02ir_59547",
+        "kind": "action",
+        "x": 416,
+        "y": 64,
+        "data": {
+          "actionType": "move_lane",
+          "target": "any_enemy",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt02ir_59549",
+        "kind": "action",
+        "x": 800,
+        "y": 64,
+        "data": {
+          "actionType": "modify_moves",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgt02ir_59551",
+        "kind": "event",
+        "x": 32,
+        "y": 464,
+        "data": {
+          "abilityId": "cm_amelie_reaction_2",
+          "category": "Reaction",
+          "trigger": "Strike(Clash)",
+          "text": "(Reaction) Strike(Clash): If the enemy card is a \"Winner's Sphere\", deal damage to an enemy commander equal to the ATK of this card."
+        }
+      },
+      {
+        "id": "action_mxgt02ir_59552",
+        "kind": "action",
+        "x": 416,
+        "y": 560,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_commander",
+          "value": "self.atk",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgt02ir_59554",
+        "kind": "board_data",
+        "x": 32,
+        "y": 720,
+        "data": {
+          "field": "self.atk"
+        }
+      },
+      {
+        "id": "event_mxgt02ir_59556",
+        "kind": "event",
+        "x": 32,
+        "y": 1008,
+        "data": {
+          "abilityId": "cm_amelie_unique_3",
+          "category": "Unique",
+          "text": "(Unique) When this card is placed on your side of the battlefield while the enemy doesn't have a \"Winner's Sphere\" on the battlefield, create a Winner's Sphere. The enemy must deploy it."
+        }
+      },
+      {
+        "id": "control_if_mxgt02ir_59557",
+        "kind": "control_if",
+        "x": 800,
+        "y": 1120,
+        "data": {
+          "condition": "board.enemy.count_name(\"Winner's Sphere\") == 0",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgt02ir_59559",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 1248,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "0"
+        }
+      },
+      {
+        "id": "let_var_mxgt02ir_59561",
+        "kind": "let_var",
+        "x": 32,
+        "y": 1264,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.enemy.count_name(\"Winner's Sphere\")"
+        }
+      },
+      {
+        "id": "action_mxgt02ir_59563",
+        "kind": "action",
+        "x": 1184,
+        "y": 1088,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "Winner's Sphere",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt02ir_59565",
+        "kind": "action",
+        "x": 1568,
+        "y": 1104,
+        "data": {
+          "actionType": "deploy",
+          "toSide": "enemy"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt02in_59546",
+        "fp": "execOut",
+        "to": "action_mxgt02ir_59547",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt02ir_59547",
+        "fp": "execOut",
+        "to": "action_mxgt02ir_59549",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgt02ir_59551",
+        "fp": "execOut",
+        "to": "action_mxgt02ir_59552",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgt02ir_59554",
+        "fp": "varOut",
+        "to": "action_mxgt02ir_59552",
+        "tp": "valIn"
+      },
+      {
+        "from": "event_mxgt02ir_59556",
+        "fp": "execOut",
+        "to": "control_if_mxgt02ir_59557",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgt02ir_59559",
+        "fp": "boolOut",
+        "to": "control_if_mxgt02ir_59557",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgt02ir_59561",
+        "fp": "varOut",
+        "to": "cond_compare_mxgt02ir_59559",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgt02ir_59557",
+        "fp": "thenOut",
+        "to": "action_mxgt02ir_59563",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt02ir_59563",
+        "fp": "execOut",
+        "to": "action_mxgt02ir_59565",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt02ir_59563",
+        "fp": "targetOut",
+        "to": "action_mxgt02ir_59565",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Innate: If the enemy \"Winner's Sphere\" comes into this lane or the adjacent lane of this card, you can move an enemy \"Winner's Sphere\" to another lane, then gain 1 move. Strike(Clash): If the enemy card is a \"Winner's Sphere\", deal damage to an enemy commander equal to the ATK of this card. When this card is placed on your side of the battlefield while the enemy doesn't have a \"Winner's Sphere\" on the battlefield, create a Winner's Sphere. The enemy must deploy it."
+}

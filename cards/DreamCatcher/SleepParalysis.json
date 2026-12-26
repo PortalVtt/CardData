@@ -1,0 +1,177 @@
+{
+  "id": "sleep-paralysis",
+  "sequenceId": 428,
+  "name": "Sleep Paralysis",
+  "type": "Support",
+  "group": "Dream Catcher",
+  "cost": {
+    "regular": 0
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15781562139289355456/557C5B0DB0535FE166A38926080CB8D52C7C0A8F/",
+  "abilities": [
+    {
+      "id": "sleep_paralysis_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "RESERVE",
+          "to_side": "self"
+        }
+      ],
+      "text": "Place this card to your reserve."
+    },
+    {
+      "id": "sleep_paralysis_reaction_2",
+      "type": "Reaction",
+      "trigger": "EnemyPass",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Reserve",
+        "to": "Scrapyard"
+      },
+      "pay": {
+        "cost": 2,
+        "forced": true
+      },
+      "run": [
+        {
+          "action": "set_stat",
+          "target": "any_enemy",
+          "atk": 0
+        },
+        {
+          "action": "negate",
+          "target": "last_target",
+          "duration": "turn"
+        }
+      ],
+      "text": "When the enemy declares PASS. Reserve(Scrapyard),Cost(2): Target an enemy unit. Its attack becomes 0, and the effects are negated until the end of the turn."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1sa875:671",
+    "nodes": [
+      {
+        "id": "event_mxgsoh5a_41274",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "sleep_paralysis_play_1",
+          "category": "Play",
+          "text": "Place this card to your reserve."
+        }
+      },
+      {
+        "id": "action_mxgsoh5a_41275",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "RESERVE",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "event_mxgsoh5b_41277",
+        "kind": "event",
+        "x": 32,
+        "y": 528,
+        "data": {
+          "abilityId": "sleep_paralysis_reaction_2",
+          "category": "Reaction",
+          "trigger": "EnemyPass",
+          "fromZone": "Reserve",
+          "toZone": "Scrapyard",
+          "text": "(Reaction) When the enemy declares PASS. Reserve(Scrapyard),Cost(2): Target an enemy unit. Its attack becomes 0, and the effects are negated until the end of the turn."
+        }
+      },
+      {
+        "id": "pay_mxgsoh5b_41278",
+        "kind": "pay",
+        "x": 416,
+        "y": 480,
+        "data": {
+          "costType": "cost",
+          "amount": 2
+        }
+      },
+      {
+        "id": "action_mxgsoh5b_41280",
+        "kind": "action",
+        "x": 800,
+        "y": 432,
+        "data": {
+          "actionType": "set_stat",
+          "target": "any_enemy",
+          "atk": 0,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsoh5b_41282",
+        "kind": "action",
+        "x": 1184,
+        "y": 496,
+        "data": {
+          "actionType": "negate",
+          "target": "last_target",
+          "duration": "turn",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsoh5a_41274",
+        "fp": "execOut",
+        "to": "action_mxgsoh5a_41275",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsoh5b_41277",
+        "fp": "execOut",
+        "to": "pay_mxgsoh5b_41278",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxgsoh5b_41278",
+        "fp": "execOut",
+        "to": "action_mxgsoh5b_41280",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsoh5b_41280",
+        "fp": "execOut",
+        "to": "action_mxgsoh5b_41282",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Place this card to your reserve. When the enemy declares PASS. Reserve(Scrapyard),Cost(2): Target an enemy unit. Its attack becomes 0, and the effects are negated until the end of the turn."
+}

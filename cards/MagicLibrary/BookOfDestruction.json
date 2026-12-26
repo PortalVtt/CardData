@@ -1,0 +1,216 @@
+{
+  "id": "book-of-destruction",
+  "sequenceId": 1046,
+  "name": "Book of Destruction",
+  "type": "Support",
+  "group": "Magic Library",
+  "cost": {
+    "regular": 1
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2483255848379122773/CECA9C4C40983C5B3F290C6E1AE65B39B8172477/",
+  "abilities": [
+    {
+      "id": "book_of_destruction_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "commander.scrapyard_count >= 1",
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "name": "Book of Destruction"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            },
+            {
+              "action": "move_zone",
+              "target": "self",
+              "to_zone": "VOID",
+              "to_side": "self"
+            }
+          ],
+          "else": [
+            {
+              "action": "destroy",
+              "target": "any_board"
+            }
+          ]
+        }
+      ],
+      "text": "If you have a Book of Destruction in your SY, add it to your hand then void this card. If you don't have. Cost(2): Destroy a card on the battlefield."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1vas17j:598",
+    "nodes": [
+      {
+        "id": "event_mxgt1jkl_67174",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "book_of_destruction_play_1",
+          "category": "Play",
+          "text": "If you have a Book of Destruction in your SY, add it to your hand then void this card. \nIf you don't have. Cost(2): Destroy a card on the battlefield."
+        }
+      },
+      {
+        "id": "control_if_mxgt1jkl_67175",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "commander.scrapyard_count >= 1"
+        }
+      },
+      {
+        "id": "cond_compare_mxgt1jkl_67177",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgt1jkl_67179",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "commander.scrapyard_count"
+        }
+      },
+      {
+        "id": "action_mxgt1jkl_67181",
+        "kind": "action",
+        "x": 1184,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Book of Destruction",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt1jkl_67183",
+        "kind": "action",
+        "x": 1568,
+        "y": 96,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "action_mxgt1jkl_67186",
+        "kind": "action",
+        "x": 1952,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "VOID",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_mxgt1jkl_67188",
+        "kind": "action",
+        "x": 1184,
+        "y": 480,
+        "data": {
+          "actionType": "destroy",
+          "target": "any_board",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt1jkl_67174",
+        "fp": "execOut",
+        "to": "control_if_mxgt1jkl_67175",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgt1jkl_67177",
+        "fp": "boolOut",
+        "to": "control_if_mxgt1jkl_67175",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgt1jkl_67179",
+        "fp": "varOut",
+        "to": "cond_compare_mxgt1jkl_67177",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgt1jkl_67175",
+        "fp": "thenOut",
+        "to": "action_mxgt1jkl_67181",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1jkl_67181",
+        "fp": "execOut",
+        "to": "action_mxgt1jkl_67183",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1jkl_67181",
+        "fp": "targetOut",
+        "to": "action_mxgt1jkl_67183",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt1jkl_67183",
+        "fp": "execOut",
+        "to": "action_mxgt1jkl_67186",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxgt1jkl_67175",
+        "fp": "elseOut",
+        "to": "action_mxgt1jkl_67188",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "If you have a Book of Destruction in your SY, add it to your hand then void this card. If you don't have. Cost(2): Destroy a card on the battlefield."
+}

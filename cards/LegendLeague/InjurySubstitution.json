@@ -1,0 +1,190 @@
+{
+  "id": "injury-substitution",
+  "sequenceId": 396,
+  "name": "Injury Substitution",
+  "type": "Support",
+  "group": "Legend League",
+  "cost": {
+    "regular": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16349956044564805785/045DC630AC5C4BBF5028CB4DD5E7CE38A71A5E71/",
+  "abilities": [
+    {
+      "id": "injury_substitution_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Legend League",
+            "type": "unit"
+          }
+        },
+        {
+          "action": "damage",
+          "target": "searched_cards",
+          "value": 1
+        },
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Legend League",
+            "type": "unit",
+            "min_cost": 2
+          }
+        },
+        {
+          "action": "deploy",
+          "target": "searched_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "Shuffle a Legend League unit from your SY into your Deck, then deploy a non-cost 1 Legend League unit with a different name from your Deck."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "8i5e3l:635",
+    "nodes": [
+      {
+        "id": "event_mxgt04mr_60157",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "abilityId": "injury_substitution_play_1",
+          "category": "Play",
+          "text": "Shuffle a Legend League unit from your SY into your Deck, then deploy a non-cost 1 Legend League unit with a different name from your Deck."
+        }
+      },
+      {
+        "id": "action_mxgt04mr_60158",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Legend League",
+          "poolType": "unit",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt04mr_60160",
+        "kind": "action",
+        "x": 800,
+        "y": 80,
+        "data": {
+          "actionType": "move_to_deck",
+          "target": "searched_cards",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt04mr_60163",
+        "kind": "action",
+        "x": 1184,
+        "y": 176,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "stealMode": "deck_top",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Legend League",
+          "poolType": "unit",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "filter_mxgt04mr_60165",
+        "kind": "filter",
+        "x": 800,
+        "y": 368,
+        "data": {
+          "filterOp": "cost",
+          "costMode": "min",
+          "costValue": 2
+        }
+      },
+      {
+        "id": "action_mxgt04mr_60167",
+        "kind": "action",
+        "x": 1568,
+        "y": 208,
+        "data": {
+          "actionType": "deploy"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt04mr_60157",
+        "fp": "execOut",
+        "to": "action_mxgt04mr_60158",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt04mr_60158",
+        "fp": "execOut",
+        "to": "action_mxgt04mr_60160",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt04mr_60158",
+        "fp": "targetOut",
+        "to": "action_mxgt04mr_60160",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt04mr_60160",
+        "fp": "execOut",
+        "to": "action_mxgt04mr_60163",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_mxgt04mr_60165",
+        "fp": "filterOut",
+        "to": "action_mxgt04mr_60163",
+        "tp": "filterIn"
+      },
+      {
+        "from": "action_mxgt04mr_60163",
+        "fp": "execOut",
+        "to": "action_mxgt04mr_60167",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt04mr_60163",
+        "fp": "targetOut",
+        "to": "action_mxgt04mr_60167",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Shuffle a Legend League unit from your SY into your Deck, then deploy a non-cost 1 Legend League unit with a different name from your Deck."
+}

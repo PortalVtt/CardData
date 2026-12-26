@@ -1,0 +1,230 @@
+{
+  "id": "dark-split",
+  "sequenceId": 452,
+  "name": "Dark Split",
+  "type": "Support",
+  "group": "Gothic Guardian",
+  "cost": {
+    "regular": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15778610143449338828/DAB8E0F559F2AA0FD969A81984175F928AD5E999/",
+  "abilities": [
+    {
+      "id": "dark_split_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "srv_c",
+          "snapshot_mode": "target_stats",
+          "metric": "counters"
+        },
+        {
+          "action": "counter",
+          "target": "any_ally",
+          "value": "-floor(snapshot.srv_c / 2)"
+        },
+        {
+          "action": "create_token",
+          "card_id": "Dark Servant",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        },
+        {
+          "action": "counter",
+          "target": "__createdCards",
+          "value": "floor(snapshot.srv_c / 2)"
+        }
+      ],
+      "text": "Target an allied \"Servant\" unit with at least 2 counters, half its counters (rounded down), then create a Dark Servant. Deploy and add X counters to it. X is equal to half the amount."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "165a9uh:697",
+    "nodes": [
+      {
+        "id": "event_mxgstd60_51438",
+        "kind": "event",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "abilityId": "dark_split_play_1",
+          "category": "Play",
+          "text": "Target an allied \"Servant\" unit with at least 2 counters, half its counters (rounded down), then create a Dark Servant. Deploy and add X counters to it. X is equal to half the amount."
+        }
+      },
+      {
+        "id": "snapshot_data_mxgstd60_51439",
+        "kind": "snapshot_data",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "snapshotKey": "srv_c",
+          "snapshotMode": "target_stats",
+          "metric": "counters"
+        }
+      },
+      {
+        "id": "action_mxgstd60_51441",
+        "kind": "action",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "actionType": "counter",
+          "target": "any_ally",
+          "value": "-floor(snapshot.srv_c / 2)",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "let_var_mxgstd60_51443",
+        "kind": "let_var",
+        "x": 416,
+        "y": 336,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "-floor(snapshot.srv_c / 2)"
+        }
+      },
+      {
+        "id": "action_mxgstd60_51445",
+        "kind": "action",
+        "x": 1184,
+        "y": 144,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "Dark Servant",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgstd60_51447",
+        "kind": "action",
+        "x": 1568,
+        "y": 144,
+        "data": {
+          "actionType": "deploy"
+        }
+      },
+      {
+        "id": "action_mxgstd60_51450",
+        "kind": "action",
+        "x": 1952,
+        "y": 288,
+        "data": {
+          "actionType": "counter",
+          "target": "__createdCards",
+          "value": "floor(snapshot.srv_c / 2)",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgstd60_51452",
+        "kind": "math_expr",
+        "x": 1568,
+        "y": 480,
+        "data": {
+          "mathOp": "floor_div",
+          "valA": "0",
+          "valB": "2"
+        }
+      },
+      {
+        "id": "board_data_mxgstd60_51454",
+        "kind": "board_data",
+        "x": 1184,
+        "y": 496,
+        "data": {
+          "field": "snapshot.srv_c"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgstd60_51438",
+        "fp": "execOut",
+        "to": "snapshot_data_mxgstd60_51439",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_mxgstd60_51439",
+        "fp": "execOut",
+        "to": "action_mxgstd60_51441",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "let_var_mxgstd60_51443",
+        "fp": "varOut",
+        "to": "action_mxgstd60_51441",
+        "tp": "valIn"
+      },
+      {
+        "from": "action_mxgstd60_51441",
+        "fp": "execOut",
+        "to": "action_mxgstd60_51445",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgstd60_51445",
+        "fp": "execOut",
+        "to": "action_mxgstd60_51447",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgstd60_51445",
+        "fp": "targetOut",
+        "to": "action_mxgstd60_51447",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgstd60_51447",
+        "fp": "execOut",
+        "to": "action_mxgstd60_51450",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgstd60_51452",
+        "fp": "varOut",
+        "to": "action_mxgstd60_51450",
+        "tp": "valIn"
+      },
+      {
+        "from": "board_data_mxgstd60_51454",
+        "fp": "varOut",
+        "to": "math_expr_mxgstd60_51452",
+        "tp": "valIn1"
+      }
+    ]
+  },
+  "effect": "Target an allied \"Servant\" unit with at least 2 counters, half its counters (rounded down), then create a Dark Servant. Deploy and add X counters to it. X is equal to half the amount."
+}

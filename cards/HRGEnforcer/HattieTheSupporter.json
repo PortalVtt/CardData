@@ -1,0 +1,472 @@
+{
+  "id": "hattie-the-supporter",
+  "sequenceId": 138,
+  "name": "Hattie the Supporter",
+  "type": "Unit",
+  "group": "HRG Enforcer",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/18167419640544939574/44B112C6019233ADDD8CAF23D364898B3CB21A8C/",
+  "abilities": [
+    {
+      "id": "hattie_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "commander.scrapyard_count >= 1",
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "name": "Mecha Blossom"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            }
+          ],
+          "else": [
+            {
+              "action": "create_token",
+              "card_id": "Mecha Blossom",
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "move_zone",
+              "target": "created_cards",
+              "to_zone": "HAND",
+              "to_side": "self"
+            }
+          ]
+        }
+      ],
+      "text": "Add a Mecha Blossom from your SY to your hand. Otherwise, Create a Mecha Blossom. Add it to your hand."
+    },
+    {
+      "id": "hattie_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "heal",
+          "target": "any_ally",
+          "value": 2
+        }
+      ],
+      "text": "Heal 2 HP to an allied unit."
+    },
+    {
+      "id": "hattie_action_3",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "pay": {
+        "cost": 3,
+        "forced": true
+      },
+      "run": [
+        {
+          "action": "deploy",
+          "target": "self",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "Reserve,Cost(3): Deploy this card."
+    },
+    {
+      "id": "hattie_demise_4",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "require": "board.ally.count_name('Hattie the Supporter') == 0",
+      "run": [
+        {
+          "action": "discard",
+          "player": "self",
+          "value": 1,
+          "to_zone": "SCRAPYARD"
+        },
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "RESERVE",
+          "to_side": "self"
+        }
+      ],
+      "text": "If you have no Hattie the Supporter in your Reserve, discard Mecha Blossom, then send this card to Reserve instead of SY."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1p7ouhp:1446",
+    "nodes": [
+      {
+        "id": "event_mxgsv68f_54516",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "hattie_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Add a Mecha Blossom from your SY to your hand. Otherwise, Create a Mecha Blossom. Add it to your hand."
+        }
+      },
+      {
+        "id": "control_if_mxgsv68f_54517",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "commander.scrapyard_count >= 1"
+        }
+      },
+      {
+        "id": "cond_compare_mxgsv68f_54519",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgsv68f_54521",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "commander.scrapyard_count"
+        }
+      },
+      {
+        "id": "action_mxgsv68f_54523",
+        "kind": "action",
+        "x": 1184,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Mecha Blossom",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsv68f_54525",
+        "kind": "action",
+        "x": 1568,
+        "y": 96,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "action_mxgsv68f_54528",
+        "kind": "action",
+        "x": 1184,
+        "y": 480,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "Mecha Blossom",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsv68f_54530",
+        "kind": "action",
+        "x": 1568,
+        "y": 480,
+        "data": {
+          "actionType": "move_zone",
+          "toSide": "self",
+          "deckPosition": "bottom"
+        }
+      },
+      {
+        "id": "event_mxgsv68f_54533",
+        "kind": "event",
+        "x": 32,
+        "y": 928,
+        "data": {
+          "abilityId": "hattie_action_2",
+          "category": "Action",
+          "text": "(Action) Heal 2 HP to an allied unit."
+        }
+      },
+      {
+        "id": "action_mxgsv68f_54534",
+        "kind": "action",
+        "x": 416,
+        "y": 896,
+        "data": {
+          "actionType": "heal",
+          "target": "any_ally",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsv68f_54536",
+        "kind": "event",
+        "x": 32,
+        "y": 1312,
+        "data": {
+          "abilityId": "hattie_action_3",
+          "category": "Action",
+          "fromZone": "Reserve",
+          "text": "(Action) Reserve,Cost(3): Deploy this card."
+        }
+      },
+      {
+        "id": "pay_mxgsv68f_54537",
+        "kind": "pay",
+        "x": 416,
+        "y": 1264,
+        "data": {
+          "costType": "cost",
+          "amount": 3
+        }
+      },
+      {
+        "id": "action_mxgsv68f_54539",
+        "kind": "action",
+        "x": 800,
+        "y": 1280,
+        "data": {
+          "actionType": "deploy",
+          "deploySource": "self",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsv68f_54541",
+        "kind": "event",
+        "x": 32,
+        "y": 1648,
+        "data": {
+          "abilityId": "hattie_demise_4",
+          "category": "Demise",
+          "text": "(Demise) If you have no Hattie the Supporter in your Reserve, discard Mecha Blossom, then send this card to Reserve instead of SY."
+        }
+      },
+      {
+        "id": "control_if_mxgsv68f_54542",
+        "kind": "control_if",
+        "x": 800,
+        "y": 1760,
+        "data": {
+          "condition": "board.ally.count_name('Hattie the Supporter') == 0",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsv68f_54544",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 1888,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "0"
+        }
+      },
+      {
+        "id": "let_var_mxgsv68f_54546",
+        "kind": "let_var",
+        "x": 32,
+        "y": 1904,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Hattie the Supporter')"
+        }
+      },
+      {
+        "id": "action_mxgsv68f_54548",
+        "kind": "action",
+        "x": 1184,
+        "y": 1760,
+        "data": {
+          "actionType": "discard",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsv68f_54550",
+        "kind": "action",
+        "x": 1568,
+        "y": 1728,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "RESERVE",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsv68f_54516",
+        "fp": "execOut",
+        "to": "control_if_mxgsv68f_54517",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsv68f_54519",
+        "fp": "boolOut",
+        "to": "control_if_mxgsv68f_54517",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsv68f_54521",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsv68f_54519",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsv68f_54517",
+        "fp": "thenOut",
+        "to": "action_mxgsv68f_54523",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsv68f_54523",
+        "fp": "execOut",
+        "to": "action_mxgsv68f_54525",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsv68f_54523",
+        "fp": "targetOut",
+        "to": "action_mxgsv68f_54525",
+        "tp": "targetIn"
+      },
+      {
+        "from": "control_if_mxgsv68f_54517",
+        "fp": "elseOut",
+        "to": "action_mxgsv68f_54528",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsv68f_54528",
+        "fp": "execOut",
+        "to": "action_mxgsv68f_54530",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsv68f_54528",
+        "fp": "targetOut",
+        "to": "action_mxgsv68f_54530",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgsv68f_54533",
+        "fp": "execOut",
+        "to": "action_mxgsv68f_54534",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsv68f_54536",
+        "fp": "execOut",
+        "to": "pay_mxgsv68f_54537",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxgsv68f_54537",
+        "fp": "execOut",
+        "to": "action_mxgsv68f_54539",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsv68f_54541",
+        "fp": "execOut",
+        "to": "control_if_mxgsv68f_54542",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsv68f_54544",
+        "fp": "boolOut",
+        "to": "control_if_mxgsv68f_54542",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgsv68f_54546",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsv68f_54544",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsv68f_54542",
+        "fp": "thenOut",
+        "to": "action_mxgsv68f_54548",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsv68f_54548",
+        "fp": "execOut",
+        "to": "action_mxgsv68f_54550",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Add a Mecha Blossom from your SY to your hand. Otherwise, Create a Mecha Blossom. Add it to your hand. Heal 2 HP to an allied unit. Reserve,Cost(3): Deploy this card. If you have no Hattie the Supporter in your Reserve, discard Mecha Blossom, then send this card to Reserve instead of SY."
+}

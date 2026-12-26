@@ -1,0 +1,334 @@
+{
+  "id": "history-creator",
+  "sequenceId": 1034,
+  "name": "History Creator",
+  "type": "Unit",
+  "group": "Append",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 2
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14560181246823208334/409E48672588D346C3C9CB1AEFB592F73CE40A68/",
+  "abilities": [
+    {
+      "id": "history_creator_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "repeat": 3,
+          "run": [
+            {
+              "action": "open_ui_modal",
+              "modalId": "ui_modal_mxydupej_45",
+              "uiSteps": [
+                {
+                  "id": "sec_mxydusof_0_z3i",
+                  "mode": "choice",
+                  "canSkip": true,
+                  "optional": true,
+                  "options": [
+                    {
+                      "index": 0,
+                      "label": "Your SY.",
+                      "condition": "commander.scrapyard_count >= 1"
+                    },
+                    {
+                      "index": 1,
+                      "label": "Enemy SY.",
+                      "condition": "enemy_commander.scrapyard_count >= 1"
+                    }
+                  ]
+                }
+              ],
+              "midChain": true
+            },
+            {
+              "if": "context.choice_index == 0",
+              "then": [
+                {
+                  "action": "search",
+                  "from_zone": "SCRAPYARD",
+                  "to_zone": "NONE",
+                  "value": 1
+                },
+                {
+                  "action": "move_zone",
+                  "target": "searched_cards",
+                  "to_zone": "DECK",
+                  "deck_position": "bottom"
+                }
+              ],
+              "else": [
+                {
+                  "if": "context.choice_index == 1",
+                  "then": [
+                    {
+                      "action": "search",
+                      "from_owner": "enemy",
+                      "from_zone": "SCRAPYARD",
+                      "to_zone": "NONE",
+                      "value": 1
+                    },
+                    {
+                      "action": "move_zone",
+                      "target": "searched_cards",
+                      "to_zone": "DECK",
+                      "to_side": "enemy",
+                      "deck_position": "bottom"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Send up to 3 cards from any SY to the bottom of owner's Deck."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "f1gwqx:970",
+    "nodes": [
+      {
+        "id": "event_mxydtbxr_37",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "category": "Arrival",
+          "text": "Send up to 3 cards from any SY to the bottom of owner's Deck.",
+          "abilityId": "history_creator_arrival_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "control_loop_mxydu8i6_43",
+        "kind": "control_loop",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "loopType": "repeat",
+          "countOrExpr": "3"
+        }
+      },
+      {
+        "id": "ui_modal_mxydupej_45",
+        "kind": "ui_modal",
+        "x": 800,
+        "y": 240,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": true,
+              "costType": "X",
+              "amountExpr": "X",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Your SY.",
+                "Enemy SY."
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "choice",
+              "id": "sec_mxydusof_0_z3i",
+              "mode": "choice"
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_mxydvivq_47",
+        "kind": "action",
+        "x": 1184,
+        "y": 224,
+        "data": {
+          "actionType": "search",
+          "fromZone": "SCRAPYARD",
+          "fromZones": [
+            "SCRAPYARD"
+          ]
+        }
+      },
+      {
+        "id": "action_mxydwjzd_49",
+        "kind": "action",
+        "x": 1568,
+        "y": 224,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "DECK",
+          "deckPosition": "bottom"
+        }
+      },
+      {
+        "id": "action_mxydx4eg_421",
+        "kind": "action",
+        "x": 1184,
+        "y": 608,
+        "data": {
+          "actionType": "search",
+          "fromOwner": "enemy",
+          "fromZone": "SCRAPYARD",
+          "fromZones": [
+            "SCRAPYARD"
+          ]
+        }
+      },
+      {
+        "id": "action_mxydx6mh_338",
+        "kind": "action",
+        "x": 1568,
+        "y": 608,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "DECK",
+          "toSide": "enemy",
+          "deckPosition": "bottom"
+        }
+      },
+      {
+        "id": "board_data_mxye8iq3_977",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "commander.scrapyard_count"
+        }
+      },
+      {
+        "id": "board_data_mxye9f5l_465",
+        "kind": "board_data",
+        "x": 32,
+        "y": 528,
+        "data": {
+          "field": "enemy_commander.scrapyard_count"
+        }
+      },
+      {
+        "id": "cond_compare_mxye9txx_980",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 288,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "cond_compare_mxyea214_791",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 544,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxydtbxr_37",
+        "fp": "execOut",
+        "to": "control_loop_mxydu8i6_43",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_loop_mxydu8i6_43",
+        "fp": "bodyOut",
+        "to": "ui_modal_mxydupej_45",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxydupej_45",
+        "fp": "optOut1",
+        "to": "action_mxydvivq_47",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxydvivq_47",
+        "fp": "execOut",
+        "to": "action_mxydwjzd_49",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxydvivq_47",
+        "fp": "targetOut",
+        "to": "action_mxydwjzd_49",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxydx4eg_421",
+        "fp": "targetOut",
+        "to": "action_mxydx6mh_338",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxydx4eg_421",
+        "fp": "execOut",
+        "to": "action_mxydx6mh_338",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxydupej_45",
+        "fp": "optOut2",
+        "to": "action_mxydx4eg_421",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxye8iq3_977",
+        "fp": "varOut",
+        "to": "cond_compare_mxye9txx_980",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxye9txx_980",
+        "fp": "boolOut",
+        "to": "ui_modal_mxydupej_45",
+        "tp": "optCondIn1"
+      },
+      {
+        "from": "board_data_mxye9f5l_465",
+        "fp": "varOut",
+        "to": "cond_compare_mxyea214_791",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxyea214_791",
+        "fp": "boolOut",
+        "to": "ui_modal_mxydupej_45",
+        "tp": "optCondIn2"
+      }
+    ]
+  },
+  "effect": "Send up to 3 cards from any SY to the bottom of owner's Deck."
+}

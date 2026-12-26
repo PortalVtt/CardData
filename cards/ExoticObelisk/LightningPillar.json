@@ -1,0 +1,260 @@
+{
+  "id": "lightning-pillar",
+  "sequenceId": 221,
+  "name": "Lightning Pillar",
+  "type": "Building",
+  "group": "Exotic Obelisk",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14925536980208274103/B12CB904CF1777084042B16923184D607D4030DB/",
+  "abilities": [
+    {
+      "id": "lightning_pillar_action_1",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "target_count('json:{\"select\":\"enemy_in_lane_and_adjacent\",\"lane_filter\":[{\"kind\":\"distance\",\"distanceOp\":\"<=\",\"value\":1}],\"target_spec\":{\"scope\":{\"side\":\"enemy\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"relative_slots\",\"slots\":{\"left\":true,\"center\":true,\"right\":true}},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1",
+          "then": [
+            {
+              "action": "open_ui_modal",
+              "modalId": "ui_e",
+              "uiSteps": [
+                {
+                  "id": "sec_lp_tgt",
+                  "mode": "target",
+                  "title": "Select Enemy Target",
+                  "targetSelector": "any_enemy"
+                }
+              ],
+              "midChain": true
+            },
+            {
+              "action": "damage",
+              "target": "target",
+              "value": 1
+            }
+          ],
+          "else": [
+            {
+              "action": "damage",
+              "target": "enemy_commander",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "Deal 1 damage to an enemy card in same or adjacent lane of this card. If there is no enemy card to deal damage, deals to enemy commander instead."
+    },
+    {
+      "id": "lightning_pillar_unique_2",
+      "type": "Unique",
+      "trigger": "Ignite",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "context_modifier",
+        "contextEffectFilter": "damage",
+        "contextAbilityCategory": "Action",
+        "contextModOp": "set",
+        "contextModValue": 2
+      },
+      "text": "Ignite:The (Action) effect of this card deals 2 damage instead."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1frk6hm:14",
+    "nodes": [
+      {
+        "id": "ev_a1",
+        "kind": "event",
+        "x": 32,
+        "y": 60,
+        "data": {
+          "abilityId": "lightning_pillar_action_1",
+          "category": "Action",
+          "text": "Deal 1 damage to an enemy card in same or adjacent lane of this card. If there is no enemy card to deal damage, deals to enemy commander instead."
+        }
+      },
+      {
+        "id": "t_e",
+        "kind": "target_select",
+        "x": 32,
+        "y": 260,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "left": true,
+                "center": true,
+                "right": true
+              }
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "tr_ex",
+        "kind": "target_read",
+        "x": 340,
+        "y": 260,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "if_e",
+        "kind": "control_if",
+        "x": 620,
+        "y": 60
+      },
+      {
+        "id": "ui_e",
+        "kind": "ui_modal",
+        "x": 920,
+        "y": 20,
+        "data": {
+          "modalAction": "open",
+          "title": "Select Enemy Target",
+          "sections": [
+            {
+              "id": "sec_lp_tgt",
+              "mode": "target",
+              "promptMode": "target",
+              "title": "Select Enemy Target"
+            }
+          ]
+        }
+      },
+      {
+        "id": "act_d_e",
+        "kind": "action",
+        "x": 1240,
+        "y": 20,
+        "data": {
+          "actionType": "damage",
+          "value": 1
+        }
+      },
+      {
+        "id": "act_d_c",
+        "kind": "action",
+        "x": 920,
+        "y": 220,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_commander",
+          "value": 1
+        }
+      },
+      {
+        "id": "ev_u2",
+        "kind": "event",
+        "x": 32,
+        "y": 460,
+        "data": {
+          "abilityId": "lightning_pillar_unique_2",
+          "category": "Unique",
+          "trigger": "Ignite",
+          "triggerIgniteMode": "while_ignited",
+          "text": "Ignite:The (Action) effect of this card deals 2 damage instead."
+        }
+      },
+      {
+        "id": "a_ctx",
+        "kind": "aura",
+        "x": 420,
+        "y": 460,
+        "data": {
+          "subMode": "context_modifier",
+          "target": "self",
+          "contextEffectFilter": "damage",
+          "contextAbilityCategory": "Action",
+          "contextModOp": "set",
+          "contextModValue": 2
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "t_e",
+        "fp": "targetOut",
+        "to": "tr_ex",
+        "tp": "targetIn"
+      },
+      {
+        "from": "t_e",
+        "fp": "targetOut",
+        "to": "ui_e",
+        "tp": "secTgtIn_0"
+      },
+      {
+        "from": "tr_ex",
+        "fp": "boolOut",
+        "to": "if_e",
+        "tp": "condIn"
+      },
+      {
+        "from": "ui_e",
+        "fp": "secRes_0_targetOut",
+        "to": "act_d_e",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ev_a1",
+        "fp": "execOut",
+        "to": "if_e",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "if_e",
+        "fp": "thenOut",
+        "to": "ui_e",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_e",
+        "fp": "execOut",
+        "to": "act_d_e",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "if_e",
+        "fp": "elseOut",
+        "to": "act_d_c",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ev_u2",
+        "fp": "execOut",
+        "to": "a_ctx",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Deal 1 damage to an enemy card in same or adjacent lane of this card. If there is no enemy card to deal damage, deals to enemy commander instead. Ignite:The (Action) effect of this card deals 2 damage instead."
+}

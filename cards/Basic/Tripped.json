@@ -1,0 +1,120 @@
+{
+  "id": "tripped",
+  "sequenceId": 75,
+  "name": "Tripped",
+  "type": "Support",
+  "group": "Basic",
+  "cost": {
+    "regular": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13978716769006609631/A2F98D4F6586250D70F539E4F4571A91D1ED622E/",
+  "imageSources": [
+    "1s-U5l9iyas38C7AG7WPaC0oovWfBYgt2",
+    "https://lh3.googleusercontent.com/d/1s-U5l9iyas38C7AG7WPaC0oovWfBYgt2=w480"
+  ],
+  "effect": "If an enemy unit is moved. Hand(Scrapyard),Cost: Deal damage to it equal to the distance it moves.",
+  "abilities": [
+    {
+      "id": "tripped_reaction_1",
+      "type": "Reaction",
+      "trigger": "LaneMoved",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Hand",
+        "to": "Scrapyard"
+      },
+      "pay": {
+        "cost": "base",
+        "forced": true
+      },
+      "run": [
+        {
+          "action": "damage",
+          "target": "triggered_card",
+          "value": "move_distance"
+        }
+      ],
+      "text": "If an enemy unit is moved. Hand(Scrapyard),Cost: Deal damage to it equal to the distance it moves.",
+      "triggerFilterType": "unit",
+      "triggerFilterSide": "enemy"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1f2dp40:425",
+    "nodes": [
+      {
+        "id": "ev_tr",
+        "kind": "event",
+        "x": 60,
+        "y": 220,
+        "data": {
+          "abilityId": "tripped_reaction_1",
+          "category": "Reaction",
+          "trigger": "LaneMoved",
+          "triggerMoveScope": "any",
+          "triggerMoveSource": "any",
+          "fromZone": "Hand",
+          "toZone": "Scrapyard",
+          "text": "(Reaction) If an enemy unit is moved. Hand(Scrapyard),Cost: Deal damage to it equal to the distance it moves."
+        }
+      },
+      {
+        "id": "pay_tr",
+        "kind": "pay",
+        "x": 380,
+        "y": 220,
+        "data": {
+          "costType": "cost",
+          "amount": "base"
+        }
+      },
+      {
+        "id": "bd_dist",
+        "kind": "board_data",
+        "x": 380,
+        "y": 60,
+        "data": {
+          "field": "move_distance"
+        }
+      },
+      {
+        "id": "dmg_tr",
+        "kind": "action",
+        "x": 680,
+        "y": 220,
+        "data": {
+          "actionType": "damage"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "ev_tr",
+        "fp": "execOut",
+        "to": "pay_tr",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_tr",
+        "fp": "execOut",
+        "to": "dmg_tr",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ev_tr",
+        "fp": "targetOut",
+        "to": "dmg_tr",
+        "tp": "targetIn"
+      },
+      {
+        "from": "bd_dist",
+        "fp": "valOut",
+        "to": "dmg_tr",
+        "tp": "valIn"
+      }
+    ]
+  }
+}

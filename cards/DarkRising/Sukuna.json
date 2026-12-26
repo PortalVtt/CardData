@@ -1,0 +1,309 @@
+{
+  "id": "sukuna",
+  "sequenceId": 528,
+  "name": "Sukuna",
+  "type": "Unit",
+  "group": "Dark Rising",
+  "cost": {
+    "regular": 4,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 4,
+    "hp": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/9678937703542250320/6896D8B6DA087209712EC4EE08AB1009D20A2E5B/",
+  "abilities": [
+    {
+      "id": "sukuna_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "require": "self.deployed_from != 'SCRAPYARD'",
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Dark Rising",
+            "type": "unit"
+          }
+        },
+        {
+          "action": "deploy",
+          "target": "searched_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "If this card isn't deployed from SY, deploy a Dark Rising unit from your SY."
+    },
+    {
+      "id": "sukuna_arrival_2",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "require": "self.deployed_from == 'SCRAPYARD'",
+      "run": [
+        {
+          "action": "destroy",
+          "target": "enemy_in_lane"
+        }
+      ],
+      "text": "If this card is deployed from SY, destroy an enemy card in this lane."
+    },
+    {
+      "id": "sukuna_reaction_3",
+      "type": "Reaction",
+      "trigger": "Deploy",
+      "flags": [
+        "Repeat"
+      ],
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_in_lane",
+          "value": 2
+        }
+      ],
+      "text": "Repeat: If another unit is deployed from SY, deal 2 damage to an enemy card in this lane. If this lane has no enemy cards, deal to an enemy commander instead.",
+      "triggerFilterType": "unit"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1xco1lx:1060",
+    "nodes": [
+      {
+        "id": "event_mxgso5zi_39002",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "sukuna_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) If this card isn't deployed from SY, deploy a Dark Rising unit from your SY."
+        }
+      },
+      {
+        "id": "control_if_mxgso5zi_39003",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "self.deployed_from != 'SCRAPYARD'",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgso5zi_39005",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": "!=",
+          "right": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "board_data_mxgso5zi_39007",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "self.deployed_from"
+        }
+      },
+      {
+        "id": "action_mxgso5zi_39009",
+        "kind": "action",
+        "x": 1184,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Dark Rising",
+          "poolType": "unit",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgso5zi_39011",
+        "kind": "action",
+        "x": 1568,
+        "y": 128,
+        "data": {
+          "actionType": "deploy"
+        }
+      },
+      {
+        "id": "event_mxgso5zi_39014",
+        "kind": "event",
+        "x": 32,
+        "y": 576,
+        "data": {
+          "abilityId": "sukuna_arrival_2",
+          "category": "Arrival",
+          "text": "(Arrival) If this card is deployed from SY, destroy an enemy card in this lane."
+        }
+      },
+      {
+        "id": "control_if_mxgso5zi_39015",
+        "kind": "control_if",
+        "x": 800,
+        "y": 688,
+        "data": {
+          "condition": "self.deployed_from == 'SCRAPYARD'",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgso5zi_39017",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 816,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "board_data_mxgso5zi_39019",
+        "kind": "board_data",
+        "x": 32,
+        "y": 832,
+        "data": {
+          "field": "self.deployed_from"
+        }
+      },
+      {
+        "id": "action_mxgso5zi_39021",
+        "kind": "action",
+        "x": 1184,
+        "y": 672,
+        "data": {
+          "actionType": "destroy",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgso5zi_39023",
+        "kind": "event",
+        "x": 32,
+        "y": 1120,
+        "data": {
+          "abilityId": "sukuna_reaction_3",
+          "category": "Reaction",
+          "trigger": "Deploy",
+          "flags": [
+            "Repeat"
+          ],
+          "triggerFilterType": "unit",
+          "text": "(Reaction) Repeat: If another unit is deployed from SY, deal 2 damage to an enemy card in this lane. If this lane has no enemy cards, deal to an enemy commander instead."
+        }
+      },
+      {
+        "id": "action_mxgso5zi_39024",
+        "kind": "action",
+        "x": 416,
+        "y": 1152,
+        "data": {
+          "actionType": "damage",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgso5zi_39002",
+        "fp": "execOut",
+        "to": "control_if_mxgso5zi_39003",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgso5zi_39005",
+        "fp": "boolOut",
+        "to": "control_if_mxgso5zi_39003",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgso5zi_39007",
+        "fp": "varOut",
+        "to": "cond_compare_mxgso5zi_39005",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgso5zi_39003",
+        "fp": "thenOut",
+        "to": "action_mxgso5zi_39009",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgso5zi_39009",
+        "fp": "execOut",
+        "to": "action_mxgso5zi_39011",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgso5zi_39009",
+        "fp": "targetOut",
+        "to": "action_mxgso5zi_39011",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgso5zi_39014",
+        "fp": "execOut",
+        "to": "control_if_mxgso5zi_39015",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgso5zi_39017",
+        "fp": "boolOut",
+        "to": "control_if_mxgso5zi_39015",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgso5zi_39019",
+        "fp": "varOut",
+        "to": "cond_compare_mxgso5zi_39017",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgso5zi_39015",
+        "fp": "thenOut",
+        "to": "action_mxgso5zi_39021",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgso5zi_39023",
+        "fp": "execOut",
+        "to": "action_mxgso5zi_39024",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "If this card isn't deployed from SY, deploy a Dark Rising unit from your SY. If this card is deployed from SY, destroy an enemy card in this lane. Repeat: If another unit is deployed from SY, deal 2 damage to an enemy card in this lane. If this lane has no enemy cards, deal to an enemy commander instead."
+}

@@ -1,0 +1,488 @@
+{
+  "id": "isla-blade-dancer",
+  "sequenceId": 199,
+  "name": "Isla Blade Dancer",
+  "type": "Unit",
+  "group": "Abyssguard",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13813119683071023467/A92FCB5FC30860DD90AE2F5CBF7BEF84648D71D6/",
+  "imageSources": [
+    "1hMAU0cMYxZGwTZ5vX-yPp-rVo8DqTcdZ",
+    "https://lh3.googleusercontent.com/d/1hMAU0cMYxZGwTZ5vX-yPp-rVo8DqTcdZ=w480"
+  ],
+  "abilities": [
+    {
+      "id": "isla_blade_dancer_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "require": "zone_extract('self', 'RESERVE', 'count', 'type=unit') >= 1",
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "RESERVE",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "unit"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "SCRAPYARD",
+          "to_side": "self"
+        },
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Abyssguard",
+            "type": "unit"
+          },
+          "filter": "!contains(target.name, 'Isla Blade Dancer')"
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "RESERVE",
+          "reserve_slot_mode": "ask"
+        }
+      ],
+      "text": "Send a unit from your reserve to SY, then place an Abyssguard unit isn't Isla Blade Dancer from your Deck to your reserve."
+    },
+    {
+      "id": "isla_blade_dancer_reaction_2",
+      "type": "Reaction",
+      "trigger": "ZoneTransfer",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Scrapyard"
+      },
+      "run": [
+        {
+          "if": {
+            "all": [
+              "zone_extract('self', 'SCRAPYARD', 'count', 'type=unit;group=Abyssguard;name_not_contains=Isla Blade Dancer') >= 1",
+              "zone_extract('self', 'RESERVE', 'count') < 10"
+            ]
+          },
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "group": "Abyssguard"
+              },
+              "filter": "!contains(target.name, 'Isla Blade Dancer')"
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "RESERVE",
+              "reserve_slot_mode": "ask"
+            }
+          ]
+        }
+      ],
+      "text": "When this card is sent to SY from reserve, Scrapyard: you can place an Abyssguard unit isn't Isla Blade Dancer from your SY to your reserve.",
+      "triggerZoneScope": "self",
+      "triggerFromZone": "RESERVE",
+      "triggerToZone": "SCRAPYARD"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "ydylcj:1568",
+    "nodes": [
+      {
+        "id": "event_mxvkfljx_24",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "category": "Arrival",
+          "text": "Send a unit from your reserve to SY, then place an Abyssguard unit isn't Isla Blade Dancer from your Deck to your reserve.",
+          "abilityId": "isla_blade_dancer_arrival_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "control_if_mxvkfljx_25",
+        "kind": "control_if",
+        "x": 800,
+        "y": 224,
+        "data": {
+          "condition": "zone_extract('self', 'RESERVE', 'count', 'type=unit') >= 1",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxvkfljx_27",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 384,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_mxvkfljx_29",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 352,
+        "data": {
+          "zone": "RESERVE",
+          "filterType": "unit"
+        }
+      },
+      {
+        "id": "action_mxvkfljx_31",
+        "kind": "action",
+        "x": 1184,
+        "y": 112,
+        "data": {
+          "actionType": "search",
+          "fromZone": "RESERVE",
+          "value": 1,
+          "poolType": "unit",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxvkfljx_33",
+        "kind": "action",
+        "x": 1568,
+        "y": 224,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "searched_cards",
+          "toZone": "SCRAPYARD",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxvkfljx_36",
+        "kind": "action",
+        "x": 1952,
+        "y": 112,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "poolGroup": "Abyssguard",
+          "poolType": "unit",
+          "stealMode": "deck_top",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxvkfljx_38",
+        "kind": "action",
+        "x": 2336,
+        "y": 208,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK",
+          "toZone": "RESERVE",
+          "reserveSlotMode": "ask"
+        }
+      },
+      {
+        "id": "event_mxvkfljx_41",
+        "kind": "event",
+        "x": 32,
+        "y": 704,
+        "data": {
+          "category": "Reaction",
+          "trigger": "ZoneTransfer",
+          "triggerFromZone": "RESERVE",
+          "fromZone": "Scrapyard",
+          "text": "When this card is sent to SY from reserve, Scrapyard: you can place an Abyssguard unit isn't Isla Blade Dancer from your SY to your reserve.",
+          "abilityId": "isla_blade_dancer_reaction_2",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "control_if_mxvkfljx_42",
+        "kind": "control_if",
+        "x": 1184,
+        "y": 1120,
+        "data": {
+          "condition": "{\"all\":[\"zone_extract('self', 'SCRAPYARD', 'count', 'group=Abyssguard;type=unit') >= 1\",\"zone_extract('self', 'RESERVE', 'count') < 10\"]}"
+        }
+      },
+      {
+        "id": "cond_logic_mxvkfljx_44",
+        "kind": "cond_logic",
+        "x": 800,
+        "y": 1424,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "cond_compare_mxvkfljx_46",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 1248,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_mxvkfljx_48",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 1216,
+        "data": {
+          "filterType": "unit"
+        }
+      },
+      {
+        "id": "cond_compare_mxvkfljx_50",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 1552,
+        "data": {
+          "left": "0",
+          "op": "<",
+          "right": "10"
+        }
+      },
+      {
+        "id": "zone_read_mxvkfljx_52",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 1536,
+        "data": {
+          "zone": "RESERVE"
+        }
+      },
+      {
+        "id": "filter_mxzl1ycf_337",
+        "kind": "filter",
+        "x": 832,
+        "y": 752,
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_not_contains",
+          "nameText": "Isla Blade Dancer"
+        }
+      },
+      {
+        "id": "filter_mxzl2eit_339",
+        "kind": "filter",
+        "x": -272,
+        "y": 1456,
+        "data": {
+          "filterOp": "group",
+          "group": "Abyssguard"
+        }
+      },
+      {
+        "id": "action_mxzl3v74_341",
+        "kind": "action",
+        "x": 1504,
+        "y": 832,
+        "data": {
+          "actionType": "search",
+          "fromZone": "SCRAPYARD",
+          "fromZones": [
+            "SCRAPYARD"
+          ]
+        }
+      },
+      {
+        "id": "action_mxzl4q49_344",
+        "kind": "action",
+        "x": 1888,
+        "y": 816,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "RESERVE",
+          "reserveSlotMode": "ask"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxvkfljx_24",
+        "fp": "execOut",
+        "to": "control_if_mxvkfljx_25",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxvkfljx_27",
+        "fp": "boolOut",
+        "to": "control_if_mxvkfljx_25",
+        "tp": "condIn"
+      },
+      {
+        "from": "zone_read_mxvkfljx_29",
+        "fp": "varOut",
+        "to": "cond_compare_mxvkfljx_27",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxvkfljx_25",
+        "fp": "thenOut",
+        "to": "action_mxvkfljx_31",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvkfljx_31",
+        "fp": "execOut",
+        "to": "action_mxvkfljx_33",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvkfljx_31",
+        "fp": "targetOut",
+        "to": "action_mxvkfljx_33",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxvkfljx_33",
+        "fp": "execOut",
+        "to": "action_mxvkfljx_36",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvkfljx_36",
+        "fp": "execOut",
+        "to": "action_mxvkfljx_38",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvkfljx_36",
+        "fp": "targetOut",
+        "to": "action_mxvkfljx_38",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxvkfljx_41",
+        "fp": "execOut",
+        "to": "control_if_mxvkfljx_42",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_logic_mxvkfljx_44",
+        "fp": "boolOut",
+        "to": "control_if_mxvkfljx_42",
+        "tp": "condIn"
+      },
+      {
+        "from": "cond_compare_mxvkfljx_46",
+        "fp": "boolOut",
+        "to": "cond_logic_mxvkfljx_44",
+        "tp": "condIn1"
+      },
+      {
+        "from": "zone_read_mxvkfljx_48",
+        "fp": "varOut",
+        "to": "cond_compare_mxvkfljx_46",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxvkfljx_50",
+        "fp": "boolOut",
+        "to": "cond_logic_mxvkfljx_44",
+        "tp": "condIn2"
+      },
+      {
+        "from": "zone_read_mxvkfljx_52",
+        "fp": "varOut",
+        "to": "cond_compare_mxvkfljx_50",
+        "tp": "leftIn"
+      },
+      {
+        "from": "filter_mxzl1ycf_337",
+        "fp": "filterOut",
+        "to": "zone_read_mxvkfljx_48",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_mxzl2eit_339",
+        "fp": "filterOut",
+        "to": "filter_mxzl1ycf_337",
+        "tp": "filterIn"
+      },
+      {
+        "from": "control_if_mxvkfljx_42",
+        "fp": "thenOut",
+        "to": "action_mxzl3v74_341",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_mxzl1ycf_337",
+        "fp": "filterOut",
+        "to": "action_mxzl3v74_341",
+        "tp": "filterIn"
+      },
+      {
+        "from": "action_mxzl3v74_341",
+        "fp": "execOut",
+        "to": "action_mxzl4q49_344",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxzl3v74_341",
+        "fp": "targetOut",
+        "to": "action_mxzl4q49_344",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxzl1ycf_337",
+        "fp": "filterOut",
+        "to": "action_mxvkfljx_36",
+        "tp": "filterIn"
+      }
+    ]
+  },
+  "effect": "Send a unit from your reserve to SY, then place an Abyssguard unit isn't Isla Blade Dancer from your Deck to your reserve. When this card is sent to SY from reserve, Scrapyard: you can place an Abyssguard unit isn't Isla Blade Dancer from your SY to your reserve."
+}

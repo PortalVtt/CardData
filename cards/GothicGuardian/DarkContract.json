@@ -1,0 +1,214 @@
+{
+  "id": "dark-contract",
+  "sequenceId": 450,
+  "name": "Dark Contract",
+  "type": "Support",
+  "group": "Gothic Guardian",
+  "cost": {
+    "regular": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14508505794710987647/0236DFE26DE36D2C702B38A9E58822A104811B38/",
+  "abilities": [
+    {
+      "id": "dark_contract_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "board.ally.count_name_contains('Servant') == 0",
+          "then": [
+            {
+              "action": "create_token",
+              "card_id": "Dark Servant",
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "deploy",
+              "target": "created_cards",
+              "to_zone": "BATTLEFIELD",
+              "soft_deploy": false
+            },
+            {
+              "action": "counter",
+              "target": "__createdCards",
+              "value": 3
+            }
+          ],
+          "else": [
+            {
+              "action": "counter",
+              "target": "any_ally",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "text": "If you have no allied \"Servant\" unit, create a Dark Servant. Deploy and add 3 counters to it. Otherwise, add 3 counters to an allied Gothic Guardian."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "3bmtj4:586",
+    "nodes": [
+      {
+        "id": "event_mxgstc75_51266",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "dark_contract_play_1",
+          "category": "Play",
+          "text": "If you have no allied \"Servant\" unit, create a Dark Servant. Deploy and add 3 counters to it. Otherwise, add 3 counters to an allied Gothic Guardian."
+        }
+      },
+      {
+        "id": "control_if_mxgstc75_51267",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "board.ally.count_name_contains('Servant') == 0"
+        }
+      },
+      {
+        "id": "cond_compare_mxgstc75_51269",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "0"
+        }
+      },
+      {
+        "id": "let_var_mxgstc75_51271",
+        "kind": "let_var",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name_contains('Servant')"
+        }
+      },
+      {
+        "id": "action_mxgstc76_51273",
+        "kind": "action",
+        "x": 1184,
+        "y": 112,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "Dark Servant",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgstc76_51275",
+        "kind": "action",
+        "x": 1568,
+        "y": 128,
+        "data": {
+          "actionType": "deploy"
+        }
+      },
+      {
+        "id": "action_mxgstc76_51278",
+        "kind": "action",
+        "x": 1952,
+        "y": 128,
+        "data": {
+          "actionType": "counter",
+          "target": "__createdCards",
+          "value": 3,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgstc76_51280",
+        "kind": "action",
+        "x": 1184,
+        "y": 464,
+        "data": {
+          "actionType": "counter",
+          "target": "any_ally",
+          "value": 3,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgstc75_51266",
+        "fp": "execOut",
+        "to": "control_if_mxgstc75_51267",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgstc75_51269",
+        "fp": "boolOut",
+        "to": "control_if_mxgstc75_51267",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgstc75_51271",
+        "fp": "varOut",
+        "to": "cond_compare_mxgstc75_51269",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgstc75_51267",
+        "fp": "thenOut",
+        "to": "action_mxgstc76_51273",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgstc76_51273",
+        "fp": "execOut",
+        "to": "action_mxgstc76_51275",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgstc76_51273",
+        "fp": "targetOut",
+        "to": "action_mxgstc76_51275",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgstc76_51275",
+        "fp": "execOut",
+        "to": "action_mxgstc76_51278",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxgstc75_51267",
+        "fp": "elseOut",
+        "to": "action_mxgstc76_51280",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "If you have no allied \"Servant\" unit, create a Dark Servant. Deploy and add 3 counters to it. Otherwise, add 3 counters to an allied Gothic Guardian."
+}

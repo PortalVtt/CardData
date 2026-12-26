@@ -1,0 +1,181 @@
+{
+  "id": "discharge",
+  "sequenceId": 326,
+  "name": "Discharge",
+  "type": "Support",
+  "group": "Electro Cypher",
+  "cost": {
+    "regular": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/9573899557312104594/150BCCFB05C758E0C207111CB4ED0866E4ACE8B9/",
+  "abilities": [
+    {
+      "id": "discharge_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "dis_c",
+          "snapshot_mode": "target_stats",
+          "metric": "counters"
+        },
+        {
+          "action": "counter",
+          "target": "any_ally",
+          "value": "-snapshot.dis_c"
+        },
+        {
+          "action": "damage",
+          "target": "enemy_in_lane",
+          "value": "snapshot.dis_c"
+        },
+        {
+          "action": "counter",
+          "target": "last_target",
+          "value": 1
+        }
+      ],
+      "text": "Target an allied Electro Cypher card with at least 1 counter, Remove all counters on it, then deal X damage to an enemy card in its lane, then add 1 counter to the target. X is equal to removed counters."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1pmfnua:577",
+    "nodes": [
+      {
+        "id": "event_mxgsopdn_43701",
+        "kind": "event",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "abilityId": "discharge_play_1",
+          "category": "Play",
+          "text": "Target an allied Electro Cypher card with at least 1 counter, Remove all counters on it, then deal X damage to an enemy card in its lane, then add 1 counter to the target. X is equal to removed counters."
+        }
+      },
+      {
+        "id": "snapshot_data_mxgsopdn_43702",
+        "kind": "snapshot_data",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "snapshotKey": "dis_c",
+          "snapshotMode": "target_stats",
+          "metric": "counters"
+        }
+      },
+      {
+        "id": "action_mxgsopdn_43704",
+        "kind": "action",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "actionType": "counter",
+          "target": "any_ally",
+          "value": "-snapshot.dis_c",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "let_var_mxgsopdn_43706",
+        "kind": "let_var",
+        "x": 416,
+        "y": 336,
+        "data": {
+          "leftOperand": "-snapshot.dis_c",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "-snapshot.dis_c"
+        }
+      },
+      {
+        "id": "action_mxgsopdo_43708",
+        "kind": "action",
+        "x": 1184,
+        "y": 288,
+        "data": {
+          "actionType": "damage",
+          "value": "snapshot.dis_c",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgsopdo_43710",
+        "kind": "board_data",
+        "x": 800,
+        "y": 480,
+        "data": {
+          "field": "snapshot.dis_c"
+        }
+      },
+      {
+        "id": "action_mxgsopdo_43712",
+        "kind": "action",
+        "x": 1568,
+        "y": 288,
+        "data": {
+          "actionType": "counter",
+          "target": "last_target",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsopdn_43701",
+        "fp": "execOut",
+        "to": "snapshot_data_mxgsopdn_43702",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_mxgsopdn_43702",
+        "fp": "execOut",
+        "to": "action_mxgsopdn_43704",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "let_var_mxgsopdn_43706",
+        "fp": "varOut",
+        "to": "action_mxgsopdn_43704",
+        "tp": "valIn"
+      },
+      {
+        "from": "action_mxgsopdn_43704",
+        "fp": "execOut",
+        "to": "action_mxgsopdo_43708",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgsopdo_43710",
+        "fp": "varOut",
+        "to": "action_mxgsopdo_43708",
+        "tp": "valIn"
+      },
+      {
+        "from": "action_mxgsopdo_43708",
+        "fp": "execOut",
+        "to": "action_mxgsopdo_43712",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Target an allied Electro Cypher card with at least 1 counter, Remove all counters on it, then deal X damage to an enemy card in its lane, then add 1 counter to the target. X is equal to removed counters."
+}

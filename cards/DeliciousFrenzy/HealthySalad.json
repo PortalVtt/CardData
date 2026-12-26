@@ -1,0 +1,205 @@
+{
+  "id": "healthy-salad",
+  "sequenceId": 178,
+  "name": "Healthy Salad",
+  "type": "Unit",
+  "group": "Delicious Frenzy",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 0,
+    "hp": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2483255848379138299/1C4907FC06679E26750D146D2E8CC249B3A617D2/",
+  "abilities": [
+    {
+      "id": "healthy_salad_demise_1",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "heal",
+          "target": "self_commander",
+          "value": 2
+        }
+      ],
+      "text": "Heal 2 to your commander."
+    },
+    {
+      "id": "healthy_salad_unique_2",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "require": "board.ally.count_name('Bill') == 0",
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "Bill",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "RESERVE",
+          "soft_deploy": false
+        }
+      ],
+      "text": "When this card is placed on your side of the battlefield while you don't have an ally Bill on reserve, place a Bill to your reserve."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "ie872z:610",
+    "nodes": [
+      {
+        "id": "event_mxgsoaf5_39937",
+        "kind": "event",
+        "x": 32,
+        "y": 64,
+        "data": {
+          "abilityId": "healthy_salad_demise_1",
+          "category": "Demise",
+          "text": "(Demise) Heal 2 to your commander."
+        }
+      },
+      {
+        "id": "action_mxgsoaf5_39938",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "heal",
+          "target": "self_commander",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsoaf5_39940",
+        "kind": "event",
+        "x": 32,
+        "y": 400,
+        "data": {
+          "abilityId": "healthy_salad_unique_2",
+          "category": "Unique",
+          "text": "(Unique) When this card is placed on your side of the battlefield while you don't have an ally Bill on reserve, place a Bill to your reserve."
+        }
+      },
+      {
+        "id": "control_if_mxgsoaf5_39941",
+        "kind": "control_if",
+        "x": 800,
+        "y": 512,
+        "data": {
+          "condition": "board.ally.count_name('Bill') == 0",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsoaf5_39943",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 640,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "0"
+        }
+      },
+      {
+        "id": "let_var_mxgsoaf5_39945",
+        "kind": "let_var",
+        "x": 32,
+        "y": 656,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Bill')"
+        }
+      },
+      {
+        "id": "action_mxgsoaf5_39947",
+        "kind": "action",
+        "x": 1184,
+        "y": 480,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "Bill",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsoaf5_39949",
+        "kind": "action",
+        "x": 1568,
+        "y": 496,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "RESERVE"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsoaf5_39937",
+        "fp": "execOut",
+        "to": "action_mxgsoaf5_39938",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsoaf5_39940",
+        "fp": "execOut",
+        "to": "control_if_mxgsoaf5_39941",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsoaf5_39943",
+        "fp": "boolOut",
+        "to": "control_if_mxgsoaf5_39941",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgsoaf5_39945",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsoaf5_39943",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsoaf5_39941",
+        "fp": "thenOut",
+        "to": "action_mxgsoaf5_39947",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsoaf5_39947",
+        "fp": "execOut",
+        "to": "action_mxgsoaf5_39949",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsoaf5_39947",
+        "fp": "targetOut",
+        "to": "action_mxgsoaf5_39949",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Heal 2 to your commander. When this card is placed on your side of the battlefield while you don't have an ally Bill on reserve, place a Bill to your reserve."
+}

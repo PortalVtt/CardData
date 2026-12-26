@@ -1,0 +1,125 @@
+{
+  "id": "yomizuki",
+  "sequenceId": 523,
+  "name": "Yomizuki",
+  "type": "Unit",
+  "group": "Dark Rising",
+  "cost": {
+    "regular": 1
+  },
+  "stats": {
+    "atk": 1,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/18215647481859415417/FE79EEE9CBF8874E9982E8ADBFA38897CD28AAD9/",
+  "abilities": [
+    {
+      "id": "yomizuki_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "require": "self.deployed_from == 'SCRAPYARD'",
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 1,
+          "hp": 0,
+          "permanent": true
+        }
+      ],
+      "text": "If this card is deployed from SY, gain +1/+0"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1lww1o5:253",
+    "nodes": [
+      {
+        "id": "event_mxgso3tr_37875",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "yomizuki_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) If this card is deployed from SY, gain +1/+0"
+        }
+      },
+      {
+        "id": "control_if_mxgso3ts_37876",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "self.deployed_from == 'SCRAPYARD'",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgso3ts_37878",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "board_data_mxgso3ts_37880",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "self.deployed_from"
+        }
+      },
+      {
+        "id": "action_mxgso3ts_37882",
+        "kind": "action",
+        "x": 1184,
+        "y": 64,
+        "data": {
+          "actionType": "buff",
+          "atk": 1,
+          "hp": 0,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgso3tr_37875",
+        "fp": "execOut",
+        "to": "control_if_mxgso3ts_37876",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgso3ts_37878",
+        "fp": "boolOut",
+        "to": "control_if_mxgso3ts_37876",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgso3ts_37880",
+        "fp": "varOut",
+        "to": "cond_compare_mxgso3ts_37878",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgso3ts_37876",
+        "fp": "thenOut",
+        "to": "action_mxgso3ts_37882",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "If this card is deployed from SY, gain +1/+0"
+}

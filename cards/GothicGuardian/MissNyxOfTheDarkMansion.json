@@ -1,0 +1,641 @@
+{
+  "id": "miss-nyx-of-the-dark-mansion",
+  "sequenceId": 449,
+  "name": "Miss Nyx of the Dark Mansion",
+  "type": "Unit",
+  "group": "Gothic Guardian",
+  "cost": {
+    "regular": 6
+  },
+  "stats": {
+    "atk": 0,
+    "hp": 6
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17509695403341183624/C592208BE0E29853BBD3DEDC1BE148EBE8E36DC3/",
+  "abilities": [
+    {
+      "id": "miss_nyx_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "board.ally.count_name_contains('Servant') == 0",
+          "then": [
+            {
+              "action": "create_token",
+              "card_id": "Grim Servant",
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "deploy",
+              "target": "created_cards",
+              "to_zone": "BATTLEFIELD",
+              "soft_deploy": false
+            },
+            {
+              "action": "counter",
+              "target": "__createdCards",
+              "value": 6
+            }
+          ],
+          "else": [
+            {
+              "action": "counter",
+              "target": "any_ally",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "if": "context.holding_overgold >= 1",
+          "then": [
+            {
+              "action": "counter",
+              "target": "self",
+              "value": "context.holding_overgold"
+            }
+          ]
+        }
+      ],
+      "text": "If you have no allied \"Servant\" unit, create a Grim Servant. Deploy and add 6 counters to it. Otherwise, add 4 counters to an allied Gothic Guardian. Overgold(X): Add X counter to this card."
+    },
+    {
+      "id": "miss_nyx_action_2",
+      "type": "Action",
+      "flags": [
+        "Innate",
+        "Instant"
+      ],
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "c_nyx3",
+          "snapshot_mode": "target_stats",
+          "metric": "counters"
+        },
+        {
+          "action": "counter",
+          "target": "self",
+          "value": "-self.counters"
+        },
+        {
+          "action": "counter",
+          "target": "any_ally",
+          "value": "snapshot.c_nyx3"
+        }
+      ],
+      "text": "Innate,Instant: Move all counters on this card to an allied Gothic Guardian card."
+    },
+    {
+      "id": "miss_nyx_action_3",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "counter",
+          "target": "any_ally",
+          "value": -4
+        },
+        {
+          "action": "damage",
+          "target": "all_enemies",
+          "value": 3
+        }
+      ],
+      "text": "Remove 4 counter on allied \"Servant\", deal 3 damage to all enemy cards."
+    },
+    {
+      "id": "miss_nyx_reaction_4",
+      "type": "Reaction",
+      "trigger": "StartOfTurn",
+      "textDisplayOnly": true,
+      "pay": {
+        "cost": 2,
+        "optional": true
+      },
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": 2
+        }
+      ],
+      "text": "At the start of the turn, Cost(2): Add 2 counters to this card."
+    },
+    {
+      "id": "miss_nyx_unique_5",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "zeroAttacksPerTurn": true
+        }
+      },
+      "text": "This card has 0 attack per turn."
+    },
+    {
+      "id": "miss_nyx_of_the_dark_mansion_passive_6",
+      "type": "Passive",
+      "text": "At the start of the turn, Cost(2): Add 2 counters to this card."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "vg8on4:2052",
+    "nodes": [
+      {
+        "id": "event_mxgstbfz_50946",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "miss_nyx_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) If you have no allied \"Servant\" unit, create a Grim Servant. Deploy and add 6 counters to it. Otherwise, add 4 counters to an allied Gothic Guardian. Overgold(X): Add X counter to this card."
+        }
+      },
+      {
+        "id": "control_if_mxgstbfz_50947",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "board.ally.count_name_contains('Servant') == 0"
+        }
+      },
+      {
+        "id": "cond_compare_mxgstbfz_50949",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "0"
+        }
+      },
+      {
+        "id": "let_var_mxgstbfz_50951",
+        "kind": "let_var",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name_contains('Servant')"
+        }
+      },
+      {
+        "id": "action_mxgstbfz_50953",
+        "kind": "action",
+        "x": 1184,
+        "y": 112,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "Grim Servant",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgstbfz_50955",
+        "kind": "action",
+        "x": 1568,
+        "y": 128,
+        "data": {
+          "actionType": "deploy"
+        }
+      },
+      {
+        "id": "action_mxgstbfz_50958",
+        "kind": "action",
+        "x": 1952,
+        "y": 128,
+        "data": {
+          "actionType": "counter",
+          "target": "__createdCards",
+          "value": 6,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgstbfz_50960",
+        "kind": "action",
+        "x": 1184,
+        "y": 464,
+        "data": {
+          "actionType": "counter",
+          "target": "any_ally",
+          "value": 4,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "control_if_mxgstbfz_50962",
+        "kind": "control_if",
+        "x": 1184,
+        "y": 800,
+        "data": {
+          "condition": "context.holding_overgold >= 1"
+        }
+      },
+      {
+        "id": "overgold_hold_check_mxgstbfz_50964",
+        "kind": "overgold_hold_check",
+        "x": 800,
+        "y": 432
+      },
+      {
+        "id": "action_mxgstbfz_50966",
+        "kind": "action",
+        "x": 1568,
+        "y": 880,
+        "data": {
+          "actionType": "counter",
+          "value": "context.holding_overgold",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgstbfz_50968",
+        "kind": "board_data",
+        "x": 1184,
+        "y": 1088,
+        "data": {
+          "field": "context.holding_overgold"
+        }
+      },
+      {
+        "id": "event_mxgstbfz_50970",
+        "kind": "event",
+        "x": 32,
+        "y": 1392,
+        "data": {
+          "abilityId": "miss_nyx_action_2",
+          "category": "Action",
+          "flags": [
+            "Innate",
+            "Instant"
+          ],
+          "text": "(Action) Innate,Instant: Move all counters on this card to an allied Gothic Guardian card."
+        }
+      },
+      {
+        "id": "snapshot_data_mxgstbfz_50971",
+        "kind": "snapshot_data",
+        "x": 416,
+        "y": 1376,
+        "data": {
+          "snapshotKey": "c_nyx3",
+          "snapshotMode": "target_stats",
+          "metric": "counters"
+        }
+      },
+      {
+        "id": "action_mxgstbfz_50973",
+        "kind": "action",
+        "x": 800,
+        "y": 1488,
+        "data": {
+          "actionType": "counter",
+          "value": "-self.counters",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "let_var_mxgstbfz_50975",
+        "kind": "let_var",
+        "x": 416,
+        "y": 1680,
+        "data": {
+          "leftOperand": "-self.counters",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "-self.counters"
+        }
+      },
+      {
+        "id": "action_mxgstbfz_50977",
+        "kind": "action",
+        "x": 1184,
+        "y": 1632,
+        "data": {
+          "actionType": "counter",
+          "target": "any_ally",
+          "value": "snapshot.c_nyx3",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgstbfz_50979",
+        "kind": "board_data",
+        "x": 800,
+        "y": 1824,
+        "data": {
+          "field": "snapshot.c_nyx3"
+        }
+      },
+      {
+        "id": "event_mxgstbfz_50981",
+        "kind": "event",
+        "x": 32,
+        "y": 2144,
+        "data": {
+          "abilityId": "miss_nyx_action_3",
+          "category": "Action",
+          "text": "(Action) Remove 4 counter on allied \"Servant\", deal 3 damage to all enemy cards."
+        }
+      },
+      {
+        "id": "action_mxgstbfz_50982",
+        "kind": "action",
+        "x": 416,
+        "y": 2112,
+        "data": {
+          "actionType": "counter",
+          "target": "any_ally",
+          "value": -4,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "action_mxgstbg0_50984",
+        "kind": "action",
+        "x": 800,
+        "y": 2112,
+        "data": {
+          "actionType": "damage",
+          "target": "all_enemies",
+          "value": 3,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgstbg0_50986",
+        "kind": "event",
+        "x": 32,
+        "y": 2528,
+        "data": {
+          "abilityId": "miss_nyx_reaction_4",
+          "category": "Reaction",
+          "trigger": "StartOfTurn",
+          "text": "(Passive) At the start of the turn, Cost(2): Add 2 counters to this card."
+        }
+      },
+      {
+        "id": "pay_mxgstbg0_50987",
+        "kind": "pay",
+        "x": 416,
+        "y": 2480,
+        "data": {
+          "costType": "cost",
+          "amount": 2,
+          "optional": true
+        }
+      },
+      {
+        "id": "action_mxgstbg0_50989",
+        "kind": "action",
+        "x": 800,
+        "y": 2480,
+        "data": {
+          "actionType": "counter",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgstbg0_50991",
+        "kind": "event",
+        "x": 32,
+        "y": 2896,
+        "data": {
+          "abilityId": "miss_nyx_unique_5",
+          "category": "Unique",
+          "text": "(Unique) This card has 0 attack per turn."
+        }
+      },
+      {
+        "id": "aura_mxgstbg0_50992",
+        "kind": "aura",
+        "x": 416,
+        "y": 2864,
+        "data": {
+          "subMode": "restriction_immunity",
+          "restrictionRule": "zeroAttacksPerTurn",
+          "restrictions": {
+            "zeroAttacksPerTurn": true
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgstbfz_50946",
+        "fp": "execOut",
+        "to": "control_if_mxgstbfz_50947",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgstbfz_50949",
+        "fp": "boolOut",
+        "to": "control_if_mxgstbfz_50947",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgstbfz_50951",
+        "fp": "varOut",
+        "to": "cond_compare_mxgstbfz_50949",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgstbfz_50947",
+        "fp": "thenOut",
+        "to": "action_mxgstbfz_50953",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgstbfz_50953",
+        "fp": "execOut",
+        "to": "action_mxgstbfz_50955",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgstbfz_50953",
+        "fp": "targetOut",
+        "to": "action_mxgstbfz_50955",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgstbfz_50955",
+        "fp": "execOut",
+        "to": "action_mxgstbfz_50958",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxgstbfz_50947",
+        "fp": "elseOut",
+        "to": "action_mxgstbfz_50960",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxgstbfz_50947",
+        "fp": "nextOut",
+        "to": "control_if_mxgstbfz_50962",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_mxgstbfz_50964",
+        "fp": "boolOut",
+        "to": "control_if_mxgstbfz_50962",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxgstbfz_50962",
+        "fp": "thenOut",
+        "to": "action_mxgstbfz_50966",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgstbfz_50968",
+        "fp": "varOut",
+        "to": "action_mxgstbfz_50966",
+        "tp": "valIn"
+      },
+      {
+        "from": "event_mxgstbfz_50970",
+        "fp": "execOut",
+        "to": "snapshot_data_mxgstbfz_50971",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_mxgstbfz_50971",
+        "fp": "execOut",
+        "to": "action_mxgstbfz_50973",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "let_var_mxgstbfz_50975",
+        "fp": "varOut",
+        "to": "action_mxgstbfz_50973",
+        "tp": "valIn"
+      },
+      {
+        "from": "action_mxgstbfz_50973",
+        "fp": "execOut",
+        "to": "action_mxgstbfz_50977",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgstbfz_50979",
+        "fp": "varOut",
+        "to": "action_mxgstbfz_50977",
+        "tp": "valIn"
+      },
+      {
+        "from": "event_mxgstbfz_50981",
+        "fp": "execOut",
+        "to": "action_mxgstbfz_50982",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgstbfz_50982",
+        "fp": "execOut",
+        "to": "action_mxgstbg0_50984",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgstbg0_50986",
+        "fp": "execOut",
+        "to": "pay_mxgstbg0_50987",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxgstbg0_50987",
+        "fp": "execOut",
+        "to": "action_mxgstbg0_50989",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgstbg0_50991",
+        "fp": "execOut",
+        "to": "aura_mxgstbg0_50992",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "If you have no allied \"Servant\" unit, create a Grim Servant. Deploy and add 6 counters to it. Otherwise, add 4 counters to an allied Gothic Guardian. Overgold(X): Add X counter to this card. Innate,Instant: Move all counters on this card to an allied Gothic Guardian card. Remove 4 counter on allied \"Servant\", deal 3 damage to all enemy cards. At the start of the turn, Cost(2): Add 2 counters to this card. This card has 0 attack per turn."
+}

@@ -1,0 +1,327 @@
+{
+  "id": "natsumi",
+  "sequenceId": 353,
+  "name": "Natsumi",
+  "type": "Unit",
+  "group": "Miko Blessing",
+  "cost": {
+    "regular": 1
+  },
+  "stats": {
+    "atk": 1,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13608011637189136948/433EF6A7FA1FD1DA1DCC8B3FB24466073F615071/",
+  "abilities": [
+    {
+      "id": "natsumi_passive_1",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "require": {
+        "all": [
+          "target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"where\":\"target.instanceId != source.instanceId\"}') >= 1",
+          "target_count('json:{\"select\":\"ally_cards\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\",\"building\",\"field\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"property\",\"prop\":\"ability_category\",\"op\":\"eq\",\"value\":\"Arrival\"}]}') == 0"
+        ]
+      },
+      "aura": {
+        "target": "self",
+        "atk": 1,
+        "hp": 0,
+        "activeIf": {
+          "all": [
+            "target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"where\":\"target.instanceId != source.instanceId\"}') >= 1",
+            "target_count('json:{\"select\":\"ally_cards\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\",\"building\",\"field\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"property\",\"prop\":\"ability_category\",\"op\":\"eq\",\"value\":\"Arrival\"}]}') == 0"
+          ]
+        }
+      },
+      "text": "While you have at least 1 other unit and all allied cards that have no (Arrival) effect, this card gains +1/+0 (Demise) You can Create a Shikigami, then the enemy must deploy it. Otherwise void it instead."
+    },
+    {
+      "id": "natsumi_demise_2",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "shikigami",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "to_side": "enemy",
+          "soft_deploy": false
+        }
+      ],
+      "text": "You can Create a Shikigami, then the enemy must deploy it. Otherwise void it instead."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1o32pf2:1998",
+    "nodes": [
+      {
+        "id": "event_my0262d6_400",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "natsumi_passive_1",
+          "category": "Passive",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "While you have at least 1 other unit and all allied cards that have no (Arrival) effect, this card gains +1/+0 (Demise) You can Create a Shikigami, then the enemy must deploy it. Otherwise void it instead."
+        }
+      },
+      {
+        "id": "aura_my0262d6_407",
+        "kind": "aura",
+        "x": 2016,
+        "y": 288,
+        "data": {
+          "subMode": "stat_keyword",
+          "target": "self",
+          "atk": 1,
+          "hp": 0
+        }
+      },
+      {
+        "id": "event_my0262d7_415",
+        "kind": "event",
+        "x": 32,
+        "y": 1408,
+        "data": {
+          "abilityId": "natsumi_demise_2",
+          "category": "Demise",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "You can Create a Shikigami, then the enemy must deploy it. Otherwise void it instead."
+        }
+      },
+      {
+        "id": "action_my0262d7_416",
+        "kind": "action",
+        "x": 416,
+        "y": 1392,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "shikigami",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "cond_logic_my0272g7_422",
+        "kind": "cond_logic",
+        "x": 1632,
+        "y": 736,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "target_select_my027axu_424",
+        "kind": "target_select",
+        "x": 32,
+        "y": 832,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit",
+                "building",
+                "field"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "target_read_my0296eb_425",
+        "kind": "target_read",
+        "x": 864,
+        "y": 944,
+        "data": {
+          "readVariant": "value"
+        }
+      },
+      {
+        "id": "target_select_my02ayz9_334",
+        "kind": "target_select",
+        "x": 32,
+        "y": 368,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_my02bqyh_435",
+        "kind": "filter",
+        "x": 480,
+        "y": 496,
+        "data": {
+          "filterOp": "exclude"
+        }
+      },
+      {
+        "id": "target_read_my02bzze_437",
+        "kind": "target_read",
+        "x": 864,
+        "y": 480,
+        "data": {
+          "readVariant": "value"
+        }
+      },
+      {
+        "id": "cond_compare_my02eng0_493",
+        "kind": "cond_compare",
+        "x": 1248,
+        "y": 496,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "filter_my02faro_498",
+        "kind": "filter",
+        "x": 480,
+        "y": 944,
+        "data": {
+          "filterOp": "keyword",
+          "propKind": "ability_category"
+        }
+      },
+      {
+        "id": "cond_compare_my02gceq_908",
+        "kind": "cond_compare",
+        "x": 1248,
+        "y": 944,
+        "data": {
+          "op": "==",
+          "right": "0"
+        }
+      },
+      {
+        "id": "action_my02i7as_691",
+        "kind": "action",
+        "x": 816,
+        "y": 1376,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "BATTLEFIELD",
+          "toSide": "enemy"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_my0262d7_415",
+        "fp": "execOut",
+        "to": "action_my0262d7_416",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my0262d6_400",
+        "fp": "execOut",
+        "to": "aura_my0262d6_407",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_logic_my0272g7_422",
+        "fp": "boolOut",
+        "to": "aura_my0262d6_407",
+        "tp": "condIn"
+      },
+      {
+        "from": "target_select_my02ayz9_334",
+        "fp": "targetOut",
+        "to": "filter_my02bqyh_435",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_my02bqyh_435",
+        "fp": "targetOut",
+        "to": "target_read_my02bzze_437",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_my02bzze_437",
+        "fp": "varOut",
+        "to": "cond_compare_my02eng0_493",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my02eng0_493",
+        "fp": "boolOut",
+        "to": "cond_logic_my0272g7_422",
+        "tp": "condIn1"
+      },
+      {
+        "from": "target_select_my027axu_424",
+        "fp": "targetOut",
+        "to": "filter_my02faro_498",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_my02faro_498",
+        "fp": "targetOut",
+        "to": "target_read_my0296eb_425",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_my0296eb_425",
+        "fp": "varOut",
+        "to": "cond_compare_my02gceq_908",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my02gceq_908",
+        "fp": "boolOut",
+        "to": "cond_logic_my0272g7_422",
+        "tp": "condIn2"
+      },
+      {
+        "from": "action_my0262d7_416",
+        "fp": "execOut",
+        "to": "action_my02i7as_691",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my0262d7_416",
+        "fp": "targetOut",
+        "to": "action_my02i7as_691",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "While you have at least 1 other unit and all allied cards that have no (Arrival) effect, this card gains +1/+0 (Demise) You can Create a Shikigami, then the enemy must deploy it. Otherwise void it instead."
+}

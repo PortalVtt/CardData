@@ -1,0 +1,344 @@
+{
+  "id": "luminous-celestial-gate",
+  "sequenceId": 92,
+  "name": "Luminous Celestial Gate",
+  "type": "Field",
+  "group": "Basic",
+  "cost": {
+    "regular": 3,
+    "gold": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14024329615435418610/A4AE3AF98866905130F988376B71FBD07764476C/",
+  "abilities": [
+    {
+      "id": "luminous_celestial_gate_action_1",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "HAND",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "unit",
+            "max_cost": 4
+          }
+        },
+        {
+          "action": "deploy",
+          "target": "searched_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false,
+          "lane_filter": [
+            {
+              "kind": "same_lane"
+            },
+            {
+              "kind": "lane_index",
+              "laneIndex": "context.selected_lane - 1"
+            }
+          ]
+        }
+      ],
+      "text": "Deploy 1 unit that costs 4 or less from your hand into this lane."
+    },
+    {
+      "id": "luminous_celestial_gate_passive_2",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": "all_allies",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "cannotMove": true
+        }
+      },
+      "text": "an allied unit in this lane, can't move to another lane on it own."
+    },
+    {
+      "id": "luminous_celestial_gate_demise_3",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "destroy",
+          "target": {
+            "select": "all_units",
+            "lane_filter": [
+              {
+                "kind": "same_lane"
+              }
+            ],
+            "target_spec": {
+              "scope": {
+                "side": "any",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "relative_slots",
+                "slots": {
+                  "center": true
+                }
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          }
+        }
+      ],
+      "text": "Destroy all units in this lane."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1l6jd4c:1134",
+    "nodes": [
+      {
+        "id": "event_mxn8o6ef_17611",
+        "kind": "event",
+        "x": 32,
+        "y": 64,
+        "data": {
+          "abilityId": "luminous_celestial_gate_action_1",
+          "category": "Action",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Deploy 1 unit that costs 4 or less from your hand into this lane."
+        }
+      },
+      {
+        "id": "action_mxn8o6ef_17612",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "HAND",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolType": "unit",
+          "costFilterMode": "max",
+          "poolMaxCost": "4",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxn8o6ef_17616",
+        "kind": "action",
+        "x": 1232,
+        "y": 272,
+        "data": {
+          "actionType": "deploy",
+          "target": "searched_cards",
+          "stealMode": "hand_random",
+          "toZone": "BATTLEFIELD",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "lane_filter_mxn8o6ef_17619",
+        "kind": "lane_filter",
+        "x": 416,
+        "y": 512,
+        "data": {
+          "laneFilterKind": "same_lane",
+          "laneUiMode": "relative",
+          "relativeSlots": {
+            "left": false,
+            "center": true,
+            "right": false
+          }
+        }
+      },
+      {
+        "id": "lane_filter_mxn8o6ef_17620",
+        "kind": "lane_filter",
+        "x": 816,
+        "y": 736,
+        "data": {
+          "laneFilterKind": "lane_index",
+          "laneUiMode": "rule"
+        }
+      },
+      {
+        "id": "math_expr_mxn8o6ef_17621",
+        "kind": "math_expr",
+        "x": 416,
+        "y": 912,
+        "data": {
+          "mathOp": "sub",
+          "valA": "0",
+          "valB": "1"
+        }
+      },
+      {
+        "id": "board_data_mxn8o6ef_17623",
+        "kind": "board_data",
+        "x": 32,
+        "y": 480,
+        "data": {
+          "field": "context.selected_lane"
+        }
+      },
+      {
+        "id": "event_mxn8o6ef_17627",
+        "kind": "event",
+        "x": 32,
+        "y": 1168,
+        "data": {
+          "abilityId": "luminous_celestial_gate_passive_2",
+          "category": "Passive",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "an allied unit in this lane, can't move to another lane on it own."
+        }
+      },
+      {
+        "id": "aura_mxn8o6ef_17628",
+        "kind": "aura",
+        "x": 416,
+        "y": 1184,
+        "data": {
+          "subMode": "restriction_immunity",
+          "target": "all_allies",
+          "restrictionRule": "cannotMove",
+          "restrictions": {
+            "cannotMove": true
+          }
+        }
+      },
+      {
+        "id": "event_mxn8o6ef_17630",
+        "kind": "event",
+        "x": 32,
+        "y": 1552,
+        "data": {
+          "abilityId": "luminous_celestial_gate_demise_3",
+          "category": "Demise",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Destroy all units in this lane."
+        }
+      },
+      {
+        "id": "action_mxn8o6ef_17631",
+        "kind": "action",
+        "x": 416,
+        "y": 1600,
+        "data": {
+          "actionType": "destroy",
+          "target": "all_units",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "any",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "center": true
+              }
+            }
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxn8o6ef_17611",
+        "fp": "execOut",
+        "to": "action_mxn8o6ef_17612",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxn8o6ef_17612",
+        "fp": "targetOut",
+        "to": "action_mxn8o6ef_17616",
+        "tp": "targetIn"
+      },
+      {
+        "from": "math_expr_mxn8o6ef_17621",
+        "fp": "varOut",
+        "to": "lane_filter_mxn8o6ef_17620",
+        "tp": "valIn"
+      },
+      {
+        "from": "board_data_mxn8o6ef_17623",
+        "fp": "varOut",
+        "to": "math_expr_mxn8o6ef_17621",
+        "tp": "valIn1"
+      },
+      {
+        "from": "lane_filter_mxn8o6ef_17619",
+        "fp": "laneOut",
+        "to": "lane_filter_mxn8o6ef_17620",
+        "tp": "laneIn"
+      },
+      {
+        "from": "lane_filter_mxn8o6ef_17620",
+        "fp": "laneOut",
+        "to": "action_mxn8o6ef_17616",
+        "tp": "laneIn"
+      },
+      {
+        "from": "event_mxn8o6ef_17627",
+        "fp": "execOut",
+        "to": "aura_mxn8o6ef_17628",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxn8o6ef_17630",
+        "fp": "execOut",
+        "to": "action_mxn8o6ef_17631",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxn8o6ef_17612",
+        "fp": "execOut",
+        "to": "action_mxn8o6ef_17616",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Deploy 1 unit that costs 4 or less from your hand into this lane. an allied unit in this lane, can't move to another lane on it own. Destroy all units in this lane."
+}

@@ -1,0 +1,232 @@
+{
+  "id": "attentive-puppeteer",
+  "sequenceId": 297,
+  "name": "Attentive Puppeteer",
+  "type": "Unit",
+  "group": "Pocket Pup",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 1,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12230727513549365878/AE43602DFD70231FACE53FC843CA9A7FCDBBDA63/",
+  "imageSources": [
+    "1KmeI9jdJTcNkjrJjYIVyLCpnkglJ3J0g",
+    "https://lh3.googleusercontent.com/d/1KmeI9jdJTcNkjrJjYIVyLCpnkglJ3J0g=w480"
+  ],
+  "abilities": [
+    {
+      "id": "attentive_puppeteer_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "create_pool": {
+            "token_mode": "tokens_only",
+            "random": true,
+            "group": "Pocket Pup",
+            "name": "Doll"
+          },
+          "pool_filter": {
+            "group": "Pocket Pup",
+            "name": "Doll"
+          },
+          "to_zone": "NONE",
+          "value": 2
+        },
+        {
+          "action": "move_zone",
+          "target": "created_cards",
+          "to_zone": "DECK",
+          "deck_position": "shuffle"
+        }
+      ],
+      "text": "Create 2 random Pocket Pup \"Doll\". Shuffle them into your Deck."
+    },
+    {
+      "id": "attentive_puppeteer_reaction_2",
+      "type": "Reaction",
+      "trigger": "Deploy",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "deployed_card",
+          "atk": 1,
+          "hp": 1,
+          "permanent": true
+        }
+      ],
+      "text": "When an allied unit with a cost of 1 is deployed, it gains +1/+1.",
+      "triggerFilterSide": "ally",
+      "triggerFilterCostOp": "==",
+      "triggerFilterCost": "1"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1geqlhj:786",
+    "nodes": [
+      {
+        "id": "event_my3d94ot_7",
+        "kind": "event",
+        "x": 112,
+        "y": 32,
+        "data": {
+          "category": "Arrival",
+          "text": "Create 2 random Pocket Pup \"Doll\". Shuffle them into your Deck.",
+          "abilityId": "attentive_puppeteer_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my3d94ox_8",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "create_token",
+          "createMode": "pool",
+          "cardId": "Doll",
+          "value": 2,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 2
+        }
+      },
+      {
+        "id": "action_my3d94ox_10",
+        "kind": "action",
+        "x": 720,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "DECK"
+        }
+      },
+      {
+        "id": "event_my3d94ox_13",
+        "kind": "event",
+        "x": 32,
+        "y": 448,
+        "data": {
+          "category": "Reaction",
+          "trigger": "Deploy",
+          "triggerFilterSide": "ally",
+          "triggerFilterCostOp": "==",
+          "triggerFilterCost": "1",
+          "text": "When an allied unit with a cost of 1 is deployed, it gains +1/+1.",
+          "abilityId": "attentive_puppeteer_reaction_2",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my3d94ox_14",
+        "kind": "action",
+        "x": 416,
+        "y": 608,
+        "data": {
+          "actionType": "buff",
+          "target": "deployed_card",
+          "atk": 1,
+          "hp": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "filter_my3eaazz_935",
+        "kind": "filter",
+        "x": 416,
+        "y": -336,
+        "data": {
+          "filterOp": "group",
+          "group": "Pocket Pup"
+        }
+      },
+      {
+        "id": "filter_my3ean1e_937",
+        "kind": "filter",
+        "x": 416,
+        "y": -176,
+        "data": {
+          "filterOp": "name",
+          "nameText": "Doll"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_my3d94ot_7",
+        "fp": "execOut",
+        "to": "action_my3d94ox_8",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my3d94ox_8",
+        "fp": "execOut",
+        "to": "action_my3d94ox_10",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my3d94ox_8",
+        "fp": "targetOut",
+        "to": "action_my3d94ox_10",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_my3d94ox_13",
+        "fp": "execOut",
+        "to": "action_my3d94ox_14",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my3d94ox_13",
+        "fp": "targetOut",
+        "to": "action_my3d94ox_14",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_my3eaazz_935",
+        "fp": "filterOut",
+        "to": "filter_my3ean1e_937",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my3ean1e_937",
+        "fp": "filterOut",
+        "to": "action_my3d94ox_8",
+        "tp": "filterIn"
+      }
+    ]
+  },
+  "effect": "Create 2 random Pocket Pup \"Doll\". Shuffle them into your Deck. When an allied unit with a cost of 1 is deployed, it gains +1/+1."
+}

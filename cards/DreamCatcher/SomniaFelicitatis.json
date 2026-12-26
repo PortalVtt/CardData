@@ -1,0 +1,180 @@
+{
+  "id": "somnia-felicitatis",
+  "sequenceId": 426,
+  "name": "Somnia Felicitatis",
+  "type": "Unit",
+  "group": "Dream Catcher",
+  "cost": {
+    "regular": 2,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15338045460095832670/0B66025C611BFE339CF0C6C9215D8A2EE8022EDF/",
+  "abilities": [
+    {
+      "id": "somnia_felicitatis_reaction_1",
+      "type": "Reaction",
+      "trigger": "EnemyPass",
+      "textDisplayOnly": true,
+      "require": "board.lane_enemy_count >= 1",
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 1,
+          "hp": 0,
+          "permanent": true
+        }
+      ],
+      "text": "When the enemy declares PASS if this lane has enemy cards (except field), gain +1/+0 (Passive) When at least 3 (Reaction) effects are active at the same time, deal 2 damage to enemy cards in this lane and the adjacent lane."
+    },
+    {
+      "id": "somnia_felicitatis_reaction_2",
+      "type": "Passive",
+      "trigger": "SimultaneousReactions",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_in_lane_and_adjacent",
+          "value": 2
+        }
+      ],
+      "text": "When at least 3 (Reaction) effects are active at the same time, deal 2 damage to enemy cards in this lane and the adjacent lane.",
+      "triggerMinCount": 3
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1aiieae:648",
+    "nodes": [
+      {
+        "id": "event_mxgsogf1_41134",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "somnia_felicitatis_reaction_1",
+          "category": "Reaction",
+          "trigger": "EnemyPass",
+          "text": "(Reaction) When the enemy declares PASS if this lane has enemy cards (except field), gain +1/+0"
+        }
+      },
+      {
+        "id": "control_if_mxgsogf1_41135",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "board.lane_enemy_count >= 1",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsogf1_41137",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgsogf1_41139",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "board.lane_enemy_count"
+        }
+      },
+      {
+        "id": "action_mxgsogf1_41141",
+        "kind": "action",
+        "x": 1184,
+        "y": 64,
+        "data": {
+          "actionType": "buff",
+          "atk": 1,
+          "hp": 0,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsogf1_41143",
+        "kind": "event",
+        "x": 32,
+        "y": 608,
+        "data": {
+          "abilityId": "somnia_felicitatis_reaction_2",
+          "category": "Passive",
+          "trigger": "SimultaneousReactions",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "text": "(Passive) When at least 3 (Reaction) effects are active at the same time, deal 2 damage to enemy cards in this lane and the adjacent lane."
+        }
+      },
+      {
+        "id": "action_mxgsogf1_41144",
+        "kind": "action",
+        "x": 416,
+        "y": 576,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_in_lane_and_adjacent",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsogf1_41134",
+        "fp": "execOut",
+        "to": "control_if_mxgsogf1_41135",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsogf1_41137",
+        "fp": "boolOut",
+        "to": "control_if_mxgsogf1_41135",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsogf1_41139",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsogf1_41137",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsogf1_41135",
+        "fp": "thenOut",
+        "to": "action_mxgsogf1_41141",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsogf1_41143",
+        "fp": "execOut",
+        "to": "action_mxgsogf1_41144",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "When the enemy declares PASS if this lane has enemy cards (except field), gain +1/+0 (Passive) When at least 3 (Reaction) effects are active at the same time, deal 2 damage to enemy cards in this lane and the adjacent lane."
+}

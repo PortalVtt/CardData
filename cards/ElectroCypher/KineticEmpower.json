@@ -1,0 +1,258 @@
+{
+  "id": "kinetic-empower",
+  "sequenceId": 319,
+  "name": "Kinetic Empower",
+  "type": "Unit",
+  "group": "Electro Cypher",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 0,
+    "hp": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17080011744932947264/222B577FFA6BF8FFB872A37EB65BF4A746809575/",
+  "abilities": [
+    {
+      "id": "kinetic_empower_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": "1 + context.holding_overgold"
+        }
+      ],
+      "text": "Add 1 counter to this card. Overgold(X): add X more counters."
+    },
+    {
+      "id": "kinetic_empower_reaction_2",
+      "type": "Reaction",
+      "trigger": "Deploy",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": 1
+        }
+      ],
+      "text": "If an allied unit is deployed, add 1 counter to this card.",
+      "triggerFilterType": "unit",
+      "triggerFilterSide": "ally"
+    },
+    {
+      "id": "kinetic_empower_passive_3",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "set_exact_stat",
+        "exactStatMode": "counters_equal_atk",
+        "lockedAtk": 0
+      },
+      "text": "The base ATK of this card is equal to the current counters on this card."
+    },
+    {
+      "id": "kinetic_empower_demise_4",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_in_lane",
+          "value": "self.counters"
+        }
+      ],
+      "text": "Deal Y damage to an enemy card in this lane. Y is equal to counters on this card."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1fitzp4:1060",
+    "nodes": [
+      {
+        "id": "event_mxgsom01_42416",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "kinetic_empower_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Add 1 counter to this card. Overgold(X): add X more counters."
+        }
+      },
+      {
+        "id": "action_mxgsom02_42417",
+        "kind": "action",
+        "x": 800,
+        "y": 128,
+        "data": {
+          "actionType": "counter",
+          "value": "1 + context.holding_overgold",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgsom02_42419",
+        "kind": "math_expr",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "valA": "1",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "board_data_mxgsom02_42421",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "context.holding_overgold"
+        }
+      },
+      {
+        "id": "event_mxgsom02_42423",
+        "kind": "event",
+        "x": 32,
+        "y": 576,
+        "data": {
+          "abilityId": "kinetic_empower_reaction_2",
+          "category": "Reaction",
+          "trigger": "Deploy",
+          "triggerFilterType": "unit",
+          "triggerFilterSide": "ally",
+          "text": "(Reaction) If an allied unit is deployed, add 1 counter to this card."
+        }
+      },
+      {
+        "id": "action_mxgsom02_42424",
+        "kind": "action",
+        "x": 416,
+        "y": 608,
+        "data": {
+          "actionType": "counter",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsom03_42426",
+        "kind": "event",
+        "x": 32,
+        "y": 1040,
+        "data": {
+          "abilityId": "kinetic_empower_passive_3",
+          "category": "Passive",
+          "text": "(Passive) The base ATK of this card is equal to the current counters on this card."
+        }
+      },
+      {
+        "id": "aura_mxgsom03_42427",
+        "kind": "aura",
+        "x": 416,
+        "y": 1008,
+        "data": {
+          "subMode": "set_exact_stat",
+          "exactStatMode": "counters_equal_atk",
+          "lockedAtk": 0
+        }
+      },
+      {
+        "id": "event_mxgsom03_42429",
+        "kind": "event",
+        "x": 32,
+        "y": 1376,
+        "data": {
+          "abilityId": "kinetic_empower_demise_4",
+          "category": "Demise",
+          "text": "(Demise) Deal Y damage to an enemy card in this lane. Y is equal to counters on this card."
+        }
+      },
+      {
+        "id": "action_mxgsom03_42430",
+        "kind": "action",
+        "x": 416,
+        "y": 1472,
+        "data": {
+          "actionType": "damage",
+          "value": "self.counters",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgsom03_42432",
+        "kind": "board_data",
+        "x": 32,
+        "y": 1632,
+        "data": {
+          "field": "self.counters"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsom01_42416",
+        "fp": "execOut",
+        "to": "action_mxgsom02_42417",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgsom02_42419",
+        "fp": "varOut",
+        "to": "action_mxgsom02_42417",
+        "tp": "valIn"
+      },
+      {
+        "from": "board_data_mxgsom02_42421",
+        "fp": "varOut",
+        "to": "math_expr_mxgsom02_42419",
+        "tp": "valIn2"
+      },
+      {
+        "from": "event_mxgsom02_42423",
+        "fp": "execOut",
+        "to": "action_mxgsom02_42424",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsom03_42426",
+        "fp": "execOut",
+        "to": "aura_mxgsom03_42427",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsom03_42429",
+        "fp": "execOut",
+        "to": "action_mxgsom03_42430",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgsom03_42432",
+        "fp": "varOut",
+        "to": "action_mxgsom03_42430",
+        "tp": "valIn"
+      }
+    ]
+  },
+  "effect": "Add 1 counter to this card. Overgold(X): add X more counters. If an allied unit is deployed, add 1 counter to this card. The base ATK of this card is equal to the current counters on this card. Deal Y damage to an enemy card in this lane. Y is equal to counters on this card."
+}

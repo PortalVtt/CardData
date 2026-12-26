@@ -1,0 +1,326 @@
+{
+  "id": "dark-mansion",
+  "sequenceId": 453,
+  "name": "Dark Mansion",
+  "type": "Building",
+  "group": "Gothic Guardian",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/9683363434215562465/17122214CF6095FE0379FA4C052B7B3A381BD913/",
+  "abilities": [
+    {
+      "id": "dark_mansion_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Gothic Guardian",
+            "type": "unit"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
+        },
+        {
+          "if": "context.holding_overgold >= 1",
+          "then": [
+            {
+              "action": "counter",
+              "target": "self",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "Add a Gothic Guardian unit from your deck to your hand. Overgold(1): Add 1 counter to this card."
+    },
+    {
+      "id": "dark_mansion_demise_2",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "dm_c",
+          "snapshot_mode": "target_stats",
+          "metric": "counters"
+        },
+        {
+          "action": "counter",
+          "target": "any_ally",
+          "value": "snapshot.dm_c"
+        }
+      ],
+      "text": "Move all counters on this card to an allied Gothic Guardian card."
+    },
+    {
+      "id": "dark_mansion_passive_3",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": "self_commander",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "damage_mod",
+        "damageModKind": "reduce_all",
+        "damageModValue": "floor(self.counters / 2)"
+      },
+      "text": "Your commander takes X less damage. X is equal to half of counter on this card (rounded down)"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1q3h1wi:1109",
+    "nodes": [
+      {
+        "id": "event_mxgstdnk_51616",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "abilityId": "dark_mansion_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Add a Gothic Guardian unit from your deck to your hand. Overgold(1): Add 1 counter to this card."
+        }
+      },
+      {
+        "id": "action_mxgstdnk_51617",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "stealMode": "deck_top",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Gothic Guardian",
+          "poolType": "unit",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgstdnk_51619",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK"
+        }
+      },
+      {
+        "id": "control_if_mxgstdnk_51622",
+        "kind": "control_if",
+        "x": 1184,
+        "y": 240,
+        "data": {
+          "condition": "context.holding_overgold >= 1"
+        }
+      },
+      {
+        "id": "overgold_hold_check_mxgstdnk_51624",
+        "kind": "overgold_hold_check",
+        "x": 800,
+        "y": 416
+      },
+      {
+        "id": "action_mxgstdnk_51626",
+        "kind": "action",
+        "x": 1568,
+        "y": 224,
+        "data": {
+          "actionType": "counter",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgstdnk_51628",
+        "kind": "event",
+        "x": 32,
+        "y": 736,
+        "data": {
+          "abilityId": "dark_mansion_demise_2",
+          "category": "Demise",
+          "text": "(Demise) Move all counters on this card to an allied Gothic Guardian card."
+        }
+      },
+      {
+        "id": "snapshot_data_mxgstdnk_51629",
+        "kind": "snapshot_data",
+        "x": 416,
+        "y": 720,
+        "data": {
+          "snapshotKey": "dm_c",
+          "snapshotMode": "target_stats",
+          "metric": "counters"
+        }
+      },
+      {
+        "id": "action_mxgstdnk_51631",
+        "kind": "action",
+        "x": 800,
+        "y": 832,
+        "data": {
+          "actionType": "counter",
+          "target": "any_ally",
+          "value": "snapshot.dm_c",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgstdnk_51633",
+        "kind": "board_data",
+        "x": 416,
+        "y": 1024,
+        "data": {
+          "field": "snapshot.dm_c"
+        }
+      },
+      {
+        "id": "event_mxgstdnk_51635",
+        "kind": "event",
+        "x": 32,
+        "y": 1312,
+        "data": {
+          "abilityId": "dark_mansion_passive_3",
+          "category": "Passive",
+          "text": "(Passive) Your commander takes X less damage. X is equal to half of counter on this card (rounded down)"
+        }
+      },
+      {
+        "id": "aura_mxgstdnk_51636",
+        "kind": "aura",
+        "x": 800,
+        "y": 1376,
+        "data": {
+          "subMode": "damage_mod",
+          "target": "self_commander",
+          "damageModValue": "floor(self.counters / 2)"
+        }
+      },
+      {
+        "id": "math_expr_mxgstdnk_51638",
+        "kind": "math_expr",
+        "x": 416,
+        "y": 1552,
+        "data": {
+          "mathOp": "floor_div",
+          "valA": "0",
+          "valB": "2"
+        }
+      },
+      {
+        "id": "board_data_mxgstdnk_51640",
+        "kind": "board_data",
+        "x": 32,
+        "y": 1568,
+        "data": {
+          "field": "self.counters"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgstdnk_51616",
+        "fp": "execOut",
+        "to": "action_mxgstdnk_51617",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgstdnk_51617",
+        "fp": "execOut",
+        "to": "action_mxgstdnk_51619",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgstdnk_51617",
+        "fp": "targetOut",
+        "to": "action_mxgstdnk_51619",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgstdnk_51619",
+        "fp": "execOut",
+        "to": "control_if_mxgstdnk_51622",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_mxgstdnk_51624",
+        "fp": "boolOut",
+        "to": "control_if_mxgstdnk_51622",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxgstdnk_51622",
+        "fp": "thenOut",
+        "to": "action_mxgstdnk_51626",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgstdnk_51628",
+        "fp": "execOut",
+        "to": "snapshot_data_mxgstdnk_51629",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_mxgstdnk_51629",
+        "fp": "execOut",
+        "to": "action_mxgstdnk_51631",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgstdnk_51633",
+        "fp": "varOut",
+        "to": "action_mxgstdnk_51631",
+        "tp": "valIn"
+      },
+      {
+        "from": "event_mxgstdnk_51635",
+        "fp": "execOut",
+        "to": "aura_mxgstdnk_51636",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgstdnk_51638",
+        "fp": "varOut",
+        "to": "aura_mxgstdnk_51636",
+        "tp": "valIn"
+      },
+      {
+        "from": "board_data_mxgstdnk_51640",
+        "fp": "varOut",
+        "to": "math_expr_mxgstdnk_51638",
+        "tp": "valIn1"
+      }
+    ]
+  },
+  "effect": "Add a Gothic Guardian unit from your deck to your hand. Overgold(1): Add 1 counter to this card. Move all counters on this card to an allied Gothic Guardian card. Your commander takes X less damage. X is equal to half of counter on this card (rounded down)"
+}

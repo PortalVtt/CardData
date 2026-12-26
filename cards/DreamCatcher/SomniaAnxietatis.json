@@ -1,0 +1,140 @@
+{
+  "id": "somnia-anxietatis",
+  "sequenceId": 427,
+  "name": "Somnia Anxietatis",
+  "type": "Unit",
+  "group": "Dream Catcher",
+  "cost": {
+    "regular": 4,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 4,
+    "hp": 5
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14800577123967521201/CF7709BCD705E7B8C31D35E1065561BF10B4321C/",
+  "abilities": [
+    {
+      "id": "somnia_anxietatis_reaction_1",
+      "type": "Reaction",
+      "trigger": "EnemyPass",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "all_enemies",
+          "atk": -1,
+          "hp": -1,
+          "permanent": true
+        }
+      ],
+      "text": "When the enemy declares PASS, all enemy units gains -1/-1 (Passive) When at least 2 (Reaction) effects are active at the same time, gains +X/+0 until the end of this turn. X is equal to the number of activated (Reaction) effects."
+    },
+    {
+      "id": "somnia_anxietatis_reaction_2",
+      "type": "Passive",
+      "trigger": "SimultaneousReactions",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": "context.active_reactions_count",
+          "hp": 0,
+          "duration": "turn"
+        }
+      ],
+      "text": "When at least 2 (Reaction) effects are active at the same time, gains +X/+0 until the end of this turn. X is equal to the number of activated (Reaction) effects.",
+      "triggerMinCount": 2
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1ab09h6:620",
+    "nodes": [
+      {
+        "id": "event_mxgsogsk_41218",
+        "kind": "event",
+        "x": 32,
+        "y": 128,
+        "data": {
+          "abilityId": "somnia_anxietatis_reaction_1",
+          "category": "Reaction",
+          "trigger": "EnemyPass",
+          "text": "(Reaction) When the enemy declares PASS, all enemy units gains -1/-1"
+        }
+      },
+      {
+        "id": "action_mxgsogsk_41219",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "buff",
+          "target": "all_enemies",
+          "atk": -1,
+          "hp": -1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsogsk_41221",
+        "kind": "event",
+        "x": 32,
+        "y": 608,
+        "data": {
+          "abilityId": "somnia_anxietatis_reaction_2",
+          "category": "Passive",
+          "trigger": "SimultaneousReactions",
+          "triggerMinCount": 2,
+          "triggerOwnerScope": "any",
+          "text": "(Passive) When at least 2 (Reaction) effects are active at the same time, gains +X/+0 until the end of this turn. X is equal to the number of activated (Reaction) effects."
+        }
+      },
+      {
+        "id": "action_mxgsogsk_41222",
+        "kind": "action",
+        "x": 416,
+        "y": 512,
+        "data": {
+          "actionType": "buff",
+          "atk": 2,
+          "hp": 0,
+          "duration": "turn",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsogsk_41218",
+        "fp": "execOut",
+        "to": "action_mxgsogsk_41219",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsogsk_41221",
+        "fp": "execOut",
+        "to": "action_mxgsogsk_41222",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsogsk_41221",
+        "fp": "valOut",
+        "to": "action_mxgsogsk_41222",
+        "tp": "atkIn"
+      }
+    ]
+  },
+  "effect": "When the enemy declares PASS, all enemy units gains -1/-1 (Passive) When at least 2 (Reaction) effects are active at the same time, gains +X/+0 until the end of this turn. X is equal to the number of activated (Reaction) effects."
+}

@@ -1,0 +1,367 @@
+{
+  "id": "centurion",
+  "sequenceId": 504,
+  "name": "Centurion",
+  "type": "Unit",
+  "group": "Legion Swarm",
+  "cost": {
+    "regular": 4
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11004713481346340964/AC9E6A3C910FE5966E8144FD1090A74A3B638426/",
+  "keywords": [
+    "Sentry"
+  ],
+  "abilities": [
+    {
+      "id": "centurion_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "Blood Ova",
+          "to_zone": "NONE",
+          "value": 2
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        },
+        {
+          "action": "counter",
+          "target": "__createdCards",
+          "value": 2
+        }
+      ],
+      "text": "Create 2 Blood Ovas. Deploy them, then add 2 counters to them."
+    },
+    {
+      "id": "centurion_arrival_2",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 0,
+          "hp": "board.ally.count_name('Blood Ova')",
+          "permanent": true
+        }
+      ],
+      "text": "Gains +0/+X X is equal to the number of allied Blood Ova."
+    },
+    {
+      "id": "centurion_action_3",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "ova_c",
+          "snapshot_mode": "target_stats",
+          "metric": "counters"
+        },
+        {
+          "action": "destroy",
+          "target": "any_ally"
+        },
+        {
+          "action": "heal",
+          "target": "self",
+          "value": "snapshot.ova_c"
+        }
+      ],
+      "text": "Destroy an allied Blood Ova, then heal Y to this card. Y is equal to its counters."
+    },
+    {
+      "id": "centurion_reaction_4",
+      "type": "Reaction",
+      "trigger": "Strike(Before)",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "move_lane",
+          "target": "self",
+          "move_mode": "move",
+          "destination": "open_adjacent"
+        }
+      ],
+      "text": "Whenever an allied Blood Ova would be struck, you can swap this card with it before the strike."
+    },
+    {
+      "id": "centurion_passive_5",
+      "type": "Passive",
+      "text": "Whenever an allied Blood Ova would be struck, you can swap this card with it before the strike."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "vido73:1434",
+    "nodes": [
+      {
+        "id": "event_mxgt0904_61439",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "centurion_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Create 2 Blood Ovas. Deploy them, then add 2 counters to them."
+        }
+      },
+      {
+        "id": "action_mxgt0904_61440",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "create_token",
+          "value": 2,
+          "cardId": "Blood Ova",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt0904_61442",
+        "kind": "action",
+        "x": 800,
+        "y": 48,
+        "data": {
+          "actionType": "deploy"
+        }
+      },
+      {
+        "id": "action_mxgt0904_61445",
+        "kind": "action",
+        "x": 1184,
+        "y": 48,
+        "data": {
+          "actionType": "counter",
+          "target": "__createdCards",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgt0904_61447",
+        "kind": "event",
+        "x": 32,
+        "y": 416,
+        "data": {
+          "abilityId": "centurion_arrival_2",
+          "category": "Arrival",
+          "text": "(Arrival) Gains +0/+X X is equal to the number of allied Blood Ova."
+        }
+      },
+      {
+        "id": "action_mxgt0904_61448",
+        "kind": "action",
+        "x": 416,
+        "y": 448,
+        "data": {
+          "actionType": "buff",
+          "atk": 0,
+          "hp": "board.ally.count_name('Blood Ova')",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "let_var_mxgt0904_61450",
+        "kind": "let_var",
+        "x": 32,
+        "y": 672,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Blood Ova')"
+        }
+      },
+      {
+        "id": "event_mxgt0904_61452",
+        "kind": "event",
+        "x": 32,
+        "y": 976,
+        "data": {
+          "abilityId": "centurion_action_3",
+          "category": "Action",
+          "text": "(Action) Destroy an allied Blood Ova, then heal Y to this card. Y is equal to its counters."
+        }
+      },
+      {
+        "id": "snapshot_data_mxgt0904_61453",
+        "kind": "snapshot_data",
+        "x": 416,
+        "y": 960,
+        "data": {
+          "snapshotKey": "ova_c",
+          "snapshotMode": "target_stats",
+          "metric": "counters"
+        }
+      },
+      {
+        "id": "action_mxgt0904_61455",
+        "kind": "action",
+        "x": 800,
+        "y": 960,
+        "data": {
+          "actionType": "destroy",
+          "target": "any_ally",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt0904_61457",
+        "kind": "action",
+        "x": 1184,
+        "y": 1088,
+        "data": {
+          "actionType": "heal",
+          "target": "self",
+          "value": "snapshot.ova_c",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgt0904_61459",
+        "kind": "board_data",
+        "x": 800,
+        "y": 1264,
+        "data": {
+          "field": "snapshot.ova_c"
+        }
+      },
+      {
+        "id": "event_mxgt0904_61461",
+        "kind": "event",
+        "x": 32,
+        "y": 1584,
+        "data": {
+          "abilityId": "centurion_reaction_4",
+          "category": "Reaction",
+          "trigger": "Strike(Before)",
+          "text": "(Passive) Whenever an allied Blood Ova would be struck, you can swap this card with it before the strike."
+        }
+      },
+      {
+        "id": "action_mxgt0904_61462",
+        "kind": "action",
+        "x": 416,
+        "y": 1552,
+        "data": {
+          "actionType": "move_lane",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt0904_61439",
+        "fp": "execOut",
+        "to": "action_mxgt0904_61440",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0904_61440",
+        "fp": "execOut",
+        "to": "action_mxgt0904_61442",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0904_61440",
+        "fp": "targetOut",
+        "to": "action_mxgt0904_61442",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt0904_61442",
+        "fp": "execOut",
+        "to": "action_mxgt0904_61445",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgt0904_61447",
+        "fp": "execOut",
+        "to": "action_mxgt0904_61448",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "let_var_mxgt0904_61450",
+        "fp": "varOut",
+        "to": "action_mxgt0904_61448",
+        "tp": "hpIn"
+      },
+      {
+        "from": "event_mxgt0904_61452",
+        "fp": "execOut",
+        "to": "snapshot_data_mxgt0904_61453",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_mxgt0904_61453",
+        "fp": "execOut",
+        "to": "action_mxgt0904_61455",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0904_61455",
+        "fp": "execOut",
+        "to": "action_mxgt0904_61457",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgt0904_61459",
+        "fp": "varOut",
+        "to": "action_mxgt0904_61457",
+        "tp": "valIn"
+      },
+      {
+        "from": "event_mxgt0904_61461",
+        "fp": "execOut",
+        "to": "action_mxgt0904_61462",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Create 2 Blood Ovas. Deploy them, then add 2 counters to them. Gains +0/+X X is equal to the number of allied Blood Ova. Destroy an allied Blood Ova, then heal Y to this card. Y is equal to its counters. Whenever an allied Blood Ova would be struck, you can swap this card with it before the strike."
+}

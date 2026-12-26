@@ -1,0 +1,152 @@
+{
+  "id": "cute-cuppy",
+  "sequenceId": 439,
+  "name": "Cute Cuppy",
+  "type": "Unit",
+  "group": "Sweet & Bitter Syndrome",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15010974683088758846/5B8BEC3DE3E6332CFE03DD598FFE1870274073E0/",
+  "abilities": [
+    {
+      "id": "cute_cuppy_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "require": "context.holding_overgold >= 1",
+      "run": [
+        {
+          "action": "heal",
+          "target": "self_commander",
+          "value": 2
+        }
+      ],
+      "text": "Overgold(1): Heal 2 HP to your commander."
+    },
+    {
+      "id": "cute_cuppy_reaction_2",
+      "type": "Reaction",
+      "trigger": "CommanderDamage",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "heal",
+          "target": "self_commander",
+          "value": 1
+        }
+      ],
+      "text": "It your commander takes damage from an effect, Heal X HP to your commander. X is equal to half of the damage taken (rounded up)"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1utbdte:598",
+    "nodes": [
+      {
+        "id": "event_mxgtggfo_12606",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "cute_cuppy_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Overgold(1): Heal 2 HP to your commander."
+        }
+      },
+      {
+        "id": "control_if_mxgtggfo_12607",
+        "kind": "control_if",
+        "x": 416,
+        "y": 144,
+        "data": {
+          "condition": "context.holding_overgold >= 1",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "overgold_hold_check_mxgtggfo_12609",
+        "kind": "overgold_hold_check",
+        "x": 32,
+        "y": 288
+      },
+      {
+        "id": "action_mxgtggfo_12611",
+        "kind": "action",
+        "x": 800,
+        "y": 128,
+        "data": {
+          "actionType": "heal",
+          "target": "self_commander",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgtggfo_12613",
+        "kind": "event",
+        "x": 32,
+        "y": 624,
+        "data": {
+          "abilityId": "cute_cuppy_reaction_2",
+          "category": "Reaction",
+          "trigger": "CommanderDamage",
+          "text": "(Arrival) Overgold(1): Heal 2 HP to your commander. (Reaction) It your commander takes damage from an effect, Heal X HP to your commander. X is equal to half of the damage taken (rounded up)"
+        }
+      },
+      {
+        "id": "action_mxgtggfo_12614",
+        "kind": "action",
+        "x": 416,
+        "y": 592,
+        "data": {
+          "actionType": "heal",
+          "target": "self_commander",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgtggfo_12606",
+        "fp": "execOut",
+        "to": "control_if_mxgtggfo_12607",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_mxgtggfo_12609",
+        "fp": "boolOut",
+        "to": "control_if_mxgtggfo_12607",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxgtggfo_12607",
+        "fp": "thenOut",
+        "to": "action_mxgtggfo_12611",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgtggfo_12613",
+        "fp": "execOut",
+        "to": "action_mxgtggfo_12614",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Overgold(1): Heal 2 HP to your commander. It your commander takes damage from an effect, Heal X HP to your commander. X is equal to half of the damage taken (rounded up)"
+}

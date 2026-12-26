@@ -1,0 +1,235 @@
+{
+  "id": "powerful-dragon-punch",
+  "sequenceId": 153,
+  "name": "Powerful Dragon Punch",
+  "type": "Support",
+  "group": "Ancient Martial",
+  "cost": {
+    "regular": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15780654397837468755/4CAA89C99B0CE454FB63161FF7AF00F9598B2F2D/",
+  "abilities": [
+    {
+      "id": "powerful_dragon_punch_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": "target_count('json:{\"select\":\"any_ally\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"player\",\"count\":1},\"order\":{}},\"lane_filter\":[{\"kind\":\"has_enemy\"}],\"group\":\"Ancient Martial\"}') >= 1",
+      "run": [
+        {
+          "action": "modify_attacks",
+          "target": {
+            "select": "any_ally",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            },
+            "lane_filter": [
+              {
+                "kind": "has_enemy"
+              }
+            ],
+            "group": "Ancient Martial"
+          },
+          "attack_op": "add",
+          "value": 1
+        },
+        {
+          "action": "add_status",
+          "target": "last_target",
+          "status": "Haste"
+        }
+      ],
+      "text": "Target an allied Ancient Martial unit in the same lane as an enemy card (except field). It gain 1 attack and Haste"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1npn8c5:907",
+    "nodes": [
+      {
+        "id": "event_mxx6mpvm_72886",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "powerful_dragon_punch_play_1",
+          "category": "Play",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Target an allied Ancient Martial unit in the same lane as an enemy card (except field). It gain 1 attack and Haste"
+        }
+      },
+      {
+        "id": "action_mxx6mpvn_72887",
+        "kind": "action",
+        "x": 416,
+        "y": 48,
+        "data": {
+          "actionType": "modify_attacks",
+          "target": "any_ally",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "action_mxx6mpvn_72889",
+        "kind": "action",
+        "x": 800,
+        "y": 80,
+        "data": {
+          "actionType": "add_status",
+          "target": "last_target",
+          "value": 1,
+          "status": "Haste",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "target_select_mxx6o13w_72893",
+        "kind": "target_select",
+        "x": 80,
+        "y": 416,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "lane_filter_mxx6oe91_72895",
+        "kind": "lane_filter",
+        "x": -304,
+        "y": 464,
+        "data": {
+          "laneUiMode": "any",
+          "relativeSlots": {
+            "left": false,
+            "center": true,
+            "right": false
+          },
+          "laneRules": [
+            {
+              "kind": "has_enemy"
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_mxx6piwm_73010",
+        "kind": "filter",
+        "x": -304,
+        "y": 752,
+        "data": {
+          "filterOp": "group",
+          "group": "Ancient Martial"
+        }
+      },
+      {
+        "id": "target_read_mxx6r4cr_73780",
+        "kind": "target_read",
+        "x": -368,
+        "y": 160,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxx6mpvm_72886",
+        "fp": "execOut",
+        "to": "action_mxx6mpvn_72887",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxx6mpvn_72887",
+        "fp": "execOut",
+        "to": "action_mxx6mpvn_72889",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_mxx6o13w_72893",
+        "fp": "targetOut",
+        "to": "action_mxx6mpvn_72887",
+        "tp": "targetIn"
+      },
+      {
+        "from": "lane_filter_mxx6oe91_72895",
+        "fp": "laneOut",
+        "to": "target_select_mxx6o13w_72893",
+        "tp": "laneIn"
+      },
+      {
+        "from": "filter_mxx6piwm_73010",
+        "fp": "filterOut",
+        "to": "target_select_mxx6o13w_72893",
+        "tp": "filterIn"
+      },
+      {
+        "from": "target_select_mxx6o13w_72893",
+        "fp": "targetOut",
+        "to": "target_read_mxx6r4cr_73780",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_mxx6r4cr_73780",
+        "fp": "boolOut",
+        "to": "event_mxx6mpvm_72886",
+        "tp": "condIn"
+      }
+    ]
+  },
+  "effect": "Target an allied Ancient Martial unit in the same lane as an enemy card (except field). It gain 1 attack and Haste"
+}

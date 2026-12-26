@@ -1,0 +1,190 @@
+{
+  "id": "mourning-warden",
+  "sequenceId": 283,
+  "name": "Mourning Warden",
+  "type": "Unit",
+  "group": "Cemetery Protector",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17507167866438940497/3CF12BF9596F127F55FF3960E37A1CC4C03D08C2/",
+  "abilities": [
+    {
+      "id": "mourning_warden_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "unit",
+            "max_cost": 3
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "SCRAPYARD"
+        },
+        {
+          "action": "damage",
+          "target": "searched_cards",
+          "value": 1
+        }
+      ],
+      "text": "Send a unit with a cost of 3 or less that has (Demise) effects that isn't Mourning Warden from your Deck to SY, then activate its (Demise) effects."
+    },
+    {
+      "id": "mourning_warden_demise_2",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_in_lane_and_adjacent",
+          "value": 2
+        }
+      ],
+      "text": "Deal 2 damage to all enemy cards in the same lane and the adjacent lane as this card."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1300s90:740",
+    "nodes": [
+      {
+        "id": "event_mxgso081_37172",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "abilityId": "mourning_warden_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Send a unit with a cost of 3 or less that has (Demise) effects that isn't Mourning Warden from your Deck to SY, then activate its (Demise) effects."
+        }
+      },
+      {
+        "id": "action_mxgso082_37173",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "stealMode": "deck_top",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolType": "unit",
+          "costFilterMode": "max",
+          "poolMaxCost": "3",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgso082_37175",
+        "kind": "action",
+        "x": 800,
+        "y": 48,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK",
+          "toZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "action_mxgso082_37178",
+        "kind": "action",
+        "x": 1184,
+        "y": 96,
+        "data": {
+          "actionType": "activate_demise",
+          "target": "searched_cards",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgso082_37181",
+        "kind": "event",
+        "x": 32,
+        "y": 512,
+        "data": {
+          "abilityId": "mourning_warden_demise_2",
+          "category": "Demise",
+          "text": "(Demise) Deal 2 damage to all enemy cards in the same lane and the adjacent lane as this card."
+        }
+      },
+      {
+        "id": "action_mxgso082_37182",
+        "kind": "action",
+        "x": 416,
+        "y": 480,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_in_lane_and_adjacent",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgso081_37172",
+        "fp": "execOut",
+        "to": "action_mxgso082_37173",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgso082_37173",
+        "fp": "execOut",
+        "to": "action_mxgso082_37175",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgso082_37173",
+        "fp": "targetOut",
+        "to": "action_mxgso082_37175",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgso082_37175",
+        "fp": "execOut",
+        "to": "action_mxgso082_37178",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgso082_37173",
+        "fp": "targetOut",
+        "to": "action_mxgso082_37178",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgso082_37181",
+        "fp": "execOut",
+        "to": "action_mxgso082_37182",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Send a unit with a cost of 3 or less that has (Demise) effects that isn't Mourning Warden from your Deck to SY, then activate its (Demise) effects. Deal 2 damage to all enemy cards in the same lane and the adjacent lane as this card."
+}

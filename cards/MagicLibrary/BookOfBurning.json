@@ -1,0 +1,247 @@
+{
+  "id": "book-of-burning",
+  "sequenceId": 1043,
+  "name": "Book of Burning",
+  "type": "Support",
+  "group": "Magic Library",
+  "cost": {
+    "regular": 1
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2483255848379123514/9679BDF359E729DE54AAB4C90E2919B273B09FEE/",
+  "abilities": [
+    {
+      "id": "book_of_burning_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "commander.scrapyard_count >= 1",
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "name": "Book of Burning"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            },
+            {
+              "action": "move_zone",
+              "target": "self",
+              "to_zone": "VOID",
+              "to_side": "self"
+            }
+          ],
+          "else": [
+            {
+              "action": "create_token",
+              "card_id": "Burned Land",
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "deploy",
+              "target": "created_cards",
+              "to_zone": "BATTLEFIELD",
+              "soft_deploy": false
+            }
+          ]
+        }
+      ],
+      "text": "If you have a Book of Burning in your SY, add it to your hand then void this card. If you don't have. Create a Burned Land. Deploy it."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "11kbrxx:699",
+    "nodes": [
+      {
+        "id": "event_mxgt1ieu_66695",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "book_of_burning_play_1",
+          "category": "Play",
+          "text": "If you have a Book of Burning in your SY, add it to your hand then void this card. \nIf you don't have. Create a Burned Land. Deploy it."
+        }
+      },
+      {
+        "id": "control_if_mxgt1ieu_66696",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "commander.scrapyard_count >= 1"
+        }
+      },
+      {
+        "id": "cond_compare_mxgt1ieu_66698",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgt1ieu_66700",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "commander.scrapyard_count"
+        }
+      },
+      {
+        "id": "action_mxgt1ieu_66702",
+        "kind": "action",
+        "x": 1184,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Book of Burning",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt1ieu_66704",
+        "kind": "action",
+        "x": 1568,
+        "y": 96,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "action_mxgt1iew_66707",
+        "kind": "action",
+        "x": 1952,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "VOID",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_mxgt1iex_66709",
+        "kind": "action",
+        "x": 1184,
+        "y": 480,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "Burned Land",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt1iex_66711",
+        "kind": "action",
+        "x": 1568,
+        "y": 480,
+        "data": {
+          "actionType": "deploy"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt1ieu_66695",
+        "fp": "execOut",
+        "to": "control_if_mxgt1ieu_66696",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgt1ieu_66698",
+        "fp": "boolOut",
+        "to": "control_if_mxgt1ieu_66696",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgt1ieu_66700",
+        "fp": "varOut",
+        "to": "cond_compare_mxgt1ieu_66698",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgt1ieu_66696",
+        "fp": "thenOut",
+        "to": "action_mxgt1ieu_66702",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1ieu_66702",
+        "fp": "execOut",
+        "to": "action_mxgt1ieu_66704",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1ieu_66702",
+        "fp": "targetOut",
+        "to": "action_mxgt1ieu_66704",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt1ieu_66704",
+        "fp": "execOut",
+        "to": "action_mxgt1iew_66707",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxgt1ieu_66696",
+        "fp": "elseOut",
+        "to": "action_mxgt1iex_66709",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1iex_66709",
+        "fp": "execOut",
+        "to": "action_mxgt1iex_66711",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1iex_66709",
+        "fp": "targetOut",
+        "to": "action_mxgt1iex_66711",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "If you have a Book of Burning in your SY, add it to your hand then void this card. If you don't have. Create a Burned Land. Deploy it."
+}

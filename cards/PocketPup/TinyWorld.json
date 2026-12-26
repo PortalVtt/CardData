@@ -1,0 +1,211 @@
+{
+  "id": "tiny-world",
+  "sequenceId": 305,
+  "name": "Tiny World",
+  "type": "Field",
+  "group": "Pocket Pup",
+  "cost": {
+    "regular": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12015703522059407592/385F7AE99A6074FD85E6DE4EB2BABE2C878F581D/",
+  "abilities": [
+    {
+      "id": "tiny_world_reaction_1",
+      "type": "Reaction",
+      "trigger": "CardDestroyed",
+      "triggerDestroyScope": "self",
+      "triggerDestroyCause": "any",
+      "run": [
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        }
+      ],
+      "text": "When a Cost 1 unit in this lane leaves the battlefield, draw a card.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "tiny_world_passive_2",
+      "type": "Passive",
+      "aura": {
+        "target": {
+          "select": "all_units",
+          "lane_filter": [
+            {
+              "kind": "same_lane"
+            }
+          ],
+          "where": "target.type == 'UNIT'",
+          "target_spec": {
+            "scope": {
+              "side": "any",
+              "kinds": [
+                "unit"
+              ],
+              "zones": [
+                "board"
+              ]
+            },
+            "lane": {
+              "kind": "relative_slots"
+            },
+            "filter": {},
+            "pick": {
+              "policy": "all"
+            },
+            "order": {}
+          },
+          "rules": [
+            {
+              "kind": "stat",
+              "field": "cost",
+              "op": "==",
+              "value": 1
+            }
+          ]
+        },
+        "atk": 1,
+        "hp": 1
+      },
+      "text": "All Cost 1 units in this lane gain +1/+1 until they leave the lane.",
+      "textDisplayOnly": true
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1lypdpj:773",
+    "nodes": [
+      {
+        "id": "event_my3pjs26_898",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "category": "Reaction",
+          "trigger": "CardDestroyed",
+          "triggerDestroyScope": "self",
+          "text": "When a Cost 1 unit in this lane leaves the battlefield, draw a card.",
+          "abilityId": "tiny_world_reaction_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my3pjs26_899",
+        "kind": "action",
+        "x": 656,
+        "y": 48,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_my3pjs26_901",
+        "kind": "event",
+        "x": -320,
+        "y": 784,
+        "data": {
+          "category": "Passive",
+          "text": "All Cost 1 units in this lane gain +1/+1 until they leave the lane.",
+          "abilityId": "tiny_world_passive_2",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "aura_my3pjs26_902",
+        "kind": "aura",
+        "x": 896,
+        "y": 864,
+        "data": {
+          "subMode": "stat_keyword",
+          "target": "all_units_in_lane",
+          "atk": 1,
+          "hp": 1
+        }
+      },
+      {
+        "id": "target_select_my3pk4s0_906",
+        "kind": "target_select",
+        "x": -288,
+        "y": 1328,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "any",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "lane": {
+              "kind": "relative_slots"
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_my3pnjm3_916",
+        "kind": "filter",
+        "x": 160,
+        "y": 1200,
+        "data": {
+          "filterOp": "stat",
+          "statField": "cost",
+          "statOp": "==",
+          "statValue": "1"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_my3pjs26_898",
+        "fp": "execOut",
+        "to": "action_my3pjs26_899",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my3pjs26_901",
+        "fp": "execOut",
+        "to": "aura_my3pjs26_902",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my3pnjm3_916",
+        "fp": "filterOut",
+        "to": "target_select_my3pk4s0_906",
+        "tp": "filterIn"
+      },
+      {
+        "from": "target_select_my3pk4s0_906",
+        "fp": "targetOut",
+        "to": "aura_my3pjs26_902",
+        "tp": "targetIn"
+      }
+    ]
+  }
+}

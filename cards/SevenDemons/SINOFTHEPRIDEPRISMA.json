@@ -1,0 +1,290 @@
+{
+  "id": "sin-of-the-pride-prisma",
+  "sequenceId": 1119,
+  "name": "SIN OF THE PRIDE PRISMA",
+  "type": "Unit",
+  "group": "Seven Demons",
+  "cost": {
+    "regular": 10
+  },
+  "stats": {
+    "atk": 8,
+    "hp": 8
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14706070790795718019/ACC9CD2C2ECE9003C2C83D69386514CBB6FCF715/",
+  "imageSources": [
+    "1-VI-XgUcYf-8LCr3iOWiLh4EAtOhgOJT",
+    "https://lh3.googleusercontent.com/d/1-VI-XgUcYf-8LCr3iOWiLh4EAtOhgOJT=w480"
+  ],
+  "abilities": [
+    {
+      "id": "sin_of_the_pride_prisma_passive_1",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "onlyExtremeAtkCanStrike": true,
+          "extremeAtkMode": "highest",
+          "extremeAtkSide": "both",
+          "extremeAtkTieBreak": "leftmost"
+        }
+      },
+      "text": "Only the player's unit with the highest ATK can strike. (include strike back) (If it's a tie, only the leftmost unit of those units of the player.)"
+    },
+    {
+      "id": "sin_of_the_pride_prisma_passive_2",
+      "type": "Passive",
+      "trigger": "CardDestroyed",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": {
+            "select": "target_owner_commander",
+            "source_target": "triggered_card"
+          },
+          "value": "target_stat('triggered_card', 'atk', 'sum')"
+        }
+      ],
+      "text": "Whenever a unit is destroyed from strike, deal X damage to the owner's commander. X is equal to its ATK.",
+      "triggerDestroyScope": "any",
+      "triggerDestroyCause": "combat",
+      "triggerFilter": {
+        "type": "unit"
+      }
+    },
+    {
+      "id": "sin_of_the_pride_prisma_passive_3",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "aura": [
+        {
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
+          "subMode": "restriction_immunity",
+          "restrictions": {
+            "cannotBeDestroyedByEffect": true
+          }
+        },
+        {
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
+          "subMode": "restriction_immunity",
+          "restrictions": {
+            "cannotBeVoidedByEffect": true
+          }
+        }
+      ],
+      "text": "This card can't be destroyed or voided by a card effect."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1u1qkxo:1306",
+    "nodes": [
+      {
+        "id": "event_mxxax80n_389",
+        "kind": "event",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "category": "Passive",
+          "text": "Only the player's unit with the highest ATK can strike. (include strike back) (If it's a tie, only the leftmost unit of those units of the player.)",
+          "abilityId": "sin_of_the_pride_prisma_passive_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "aura_mxxax80n_390",
+        "kind": "aura",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "subMode": "restriction_immunity",
+          "restrictionRule": "onlyExtremeAtkCanStrike",
+          "restrictions": {
+            "onlyExtremeAtkCanStrike": true,
+            "extremeAtkMode": "highest",
+            "extremeAtkSide": "both"
+          },
+          "extremeAtkMode": "highest",
+          "extremeAtkSide": "both"
+        }
+      },
+      {
+        "id": "event_mxxax80n_392",
+        "kind": "event",
+        "x": 416,
+        "y": 432,
+        "data": {
+          "category": "Passive",
+          "trigger": "CardDestroyed",
+          "triggerDestroyCause": "combat",
+          "text": "Whenever a unit is destroyed from strike, deal X damage to the owner's commander. X is equal to its ATK.",
+          "abilityId": "sin_of_the_pride_prisma_passive_2",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "filter_mxxax80n_393",
+        "kind": "filter",
+        "x": 32,
+        "y": 608,
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "action_mxxax80n_395",
+        "kind": "action",
+        "x": 1184,
+        "y": 640,
+        "data": {
+          "actionType": "damage",
+          "target": "target_owner_commander",
+          "value": "context.destroyed_atk",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxxax80o_402",
+        "kind": "event",
+        "x": 32,
+        "y": 1104,
+        "data": {
+          "category": "Passive",
+          "text": "This card can't be destroyed or voided by a card effect.",
+          "abilityId": "sin_of_the_pride_prisma_passive_3",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "aura_mxxax80o_403",
+        "kind": "aura",
+        "x": 416,
+        "y": 1136,
+        "data": {
+          "subMode": "restriction_immunity",
+          "restrictionRule": "cannotBeDestroyedByEffect",
+          "restrictions": {
+            "cannotBeDestroyedByEffect": true
+          }
+        }
+      },
+      {
+        "id": "aura_mxxax80o_405",
+        "kind": "aura",
+        "x": 800,
+        "y": 1136,
+        "data": {
+          "subMode": "restriction_immunity",
+          "restrictionRule": "cannotBeVoidedByEffect",
+          "restrictions": {
+            "cannotBeVoidedByEffect": true
+          }
+        }
+      },
+      {
+        "id": "target_read_mxxxlien_16818",
+        "kind": "target_read",
+        "x": 800,
+        "y": 592,
+        "data": {
+          "readVariant": "derive"
+        }
+      },
+      {
+        "id": "target_read_mxxxltk0_16821",
+        "kind": "target_read",
+        "x": 800,
+        "y": 816,
+        "data": {
+          "readVariant": "value",
+          "prop": "atk"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxxax80n_389",
+        "fp": "execOut",
+        "to": "aura_mxxax80n_390",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_mxxax80n_393",
+        "fp": "filterOut",
+        "to": "event_mxxax80n_392",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_mxxax80n_392",
+        "fp": "execOut",
+        "to": "action_mxxax80n_395",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxxax80o_402",
+        "fp": "execOut",
+        "to": "aura_mxxax80o_403",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "aura_mxxax80o_403",
+        "fp": "execOut",
+        "to": "aura_mxxax80o_405",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxxax80n_392",
+        "fp": "targetOut",
+        "to": "target_read_mxxxlien_16818",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_mxxxlien_16818",
+        "fp": "targetOut",
+        "to": "action_mxxax80n_395",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxxax80n_392",
+        "fp": "targetOut",
+        "to": "target_read_mxxxltk0_16821",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_mxxxltk0_16821",
+        "fp": "varOut",
+        "to": "action_mxxax80n_395",
+        "tp": "valIn"
+      }
+    ]
+  },
+  "effect": "Only the player's unit with the highest ATK can strike. (include strike back) (If it's a tie, only the leftmost unit of those units of the player.) Whenever a unit is destroyed from strike, deal X damage to the owner's commander. X is equal to its ATK. This card can't be destroyed or voided by a card effect."
+}

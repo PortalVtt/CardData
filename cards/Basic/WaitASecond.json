@@ -1,0 +1,128 @@
+{
+  "id": "wait-a-second",
+  "sequenceId": 70,
+  "name": "Wait a second!!",
+  "type": "Support",
+  "group": "Basic",
+  "cost": {
+    "regular": 2
+  },
+  "imageFileId": "1TagjeQlRia4p6ujdGmMrczPqSwQsqUK0",
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/18350994333602785589/C605672BCDFF9B03888A3DD9785429ABFD1E38F4/",
+  "imageSources": [
+    "1TagjeQlRia4p6ujdGmMrczPqSwQsqUK0",
+    "https://lh3.googleusercontent.com/d/1TagjeQlRia4p6ujdGmMrczPqSwQsqUK0=w480"
+  ],
+  "effect": "When the enemy declares PASS while you have already passed. Hand(Scrapyard),Cost: You can Act once more time before the end of this phase.",
+  "abilities": [
+    {
+      "id": "wait_a_second_reaction_1",
+      "type": "Reaction",
+      "trigger": "EnemyPass",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Hand",
+        "to": "Scrapyard"
+      },
+      "pay": {
+        "cost": "base",
+        "forced": true
+      },
+      "require": "board.player_passed == 1",
+      "run": [
+        {
+          "action": "extra_act"
+        }
+      ],
+      "text": "When the enemy declares PASS while you have already passed. Hand(Scrapyard),Cost: You can Act once more time before the end of this phase."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "7ysuea:406",
+    "nodes": [
+      {
+        "id": "ev_wait",
+        "kind": "event",
+        "x": 768,
+        "y": 224,
+        "data": {
+          "category": "Reaction",
+          "trigger": "EnemyPass",
+          "fromZone": "Hand",
+          "toZone": "Scrapyard",
+          "useRequirePin": true,
+          "abilityId": "wait_a_second_reaction_1",
+          "text": "(Reaction) When the enemy declares PASS while you have already passed. Hand(Scrapyard),Cost: You can Act once more time before the end of this phase."
+        }
+      },
+      {
+        "id": "bd_passed",
+        "kind": "board_data",
+        "x": 64,
+        "y": 64,
+        "data": {
+          "field": "board.player_passed"
+        }
+      },
+      {
+        "id": "cmp_passed",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 64,
+        "data": {
+          "op": "==",
+          "left": "board.player_passed",
+          "right": "1"
+        }
+      },
+      {
+        "id": "pay_wait",
+        "kind": "pay",
+        "x": 1120,
+        "y": 224,
+        "data": {
+          "costType": "cost",
+          "amount": "base"
+        }
+      },
+      {
+        "id": "act_extra",
+        "kind": "action",
+        "x": 1472,
+        "y": 224,
+        "data": {
+          "actionType": "extra_act"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "bd_passed",
+        "fp": "valOut",
+        "to": "cmp_passed",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cmp_passed",
+        "fp": "boolOut",
+        "to": "ev_wait",
+        "tp": "condIn"
+      },
+      {
+        "from": "ev_wait",
+        "fp": "execOut",
+        "to": "pay_wait",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_wait",
+        "fp": "execOut",
+        "to": "act_extra",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  }
+}

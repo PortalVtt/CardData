@@ -1,0 +1,168 @@
+{
+  "id": "warp-gate",
+  "sequenceId": 96,
+  "name": "Warp Gate",
+  "type": "Field",
+  "group": "Basic",
+  "cost": {
+    "regular": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11060213258588932590/55AB4C0E2C0374D98D00834D93FEC402D660278F/",
+  "imageSources": [
+    "https://lh3.googleusercontent.com/d/1N80RsFWnS29B3DF0NOS_9ld3QsTScIx-=w480",
+    "1N80RsFWnS29B3DF0NOS_9ld3QsTScIx-"
+  ],
+  "abilities": [
+    {
+      "id": "warp_gate_action_1",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "move_lane",
+          "target": {
+            "select": "all_allies",
+            "lane_filter": [
+              {
+                "kind": "same_lane"
+              }
+            ],
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "same"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          },
+          "move_mode": "move",
+          "destination": "any_open"
+        }
+      ],
+      "text": "Move an allied unit in this lane to another lane."
+    },
+    {
+      "id": "warp_gate_unique_2",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "bothPlayersCanUse": true
+        }
+      },
+      "text": "Both players can use the effects of this card as its owner."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "7f074x:668",
+    "nodes": [
+      {
+        "id": "ev_wg_act",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "category": "Action",
+          "text": "Move an allied unit in this lane to another lane.",
+          "abilityId": "warp_gate_action_1"
+        }
+      },
+      {
+        "id": "tgt_wg",
+        "kind": "target_select",
+        "x": 32,
+        "y": 480,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "lane": {
+              "kind": "same"
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "act_move",
+        "kind": "action",
+        "x": 480,
+        "y": 368,
+        "data": {
+          "actionType": "move_lane",
+          "destination": "any_open"
+        }
+      },
+      {
+        "id": "ev_wg_uniq",
+        "kind": "event",
+        "x": 32,
+        "y": 1248,
+        "data": {
+          "category": "Unique",
+          "text": "Both players can use the effects of this card as its owner.",
+          "abilityId": "warp_gate_unique_2"
+        }
+      },
+      {
+        "id": "aura_shared",
+        "kind": "aura",
+        "x": 416,
+        "y": 1280,
+        "data": {
+          "subMode": "restriction_immunity",
+          "restrictionRule": "bothPlayersCanUse",
+          "restrictions": {
+            "bothPlayersCanUse": true
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "ev_wg_act",
+        "fp": "execOut",
+        "to": "act_move",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "tgt_wg",
+        "fp": "targetOut",
+        "to": "act_move",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ev_wg_uniq",
+        "fp": "execOut",
+        "to": "aura_shared",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Move an allied unit in this lane to another lane. Both players can use the effects of this card as its owner."
+}

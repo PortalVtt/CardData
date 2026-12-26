@@ -1,0 +1,241 @@
+{
+  "id": "sapphire-eye-gunner",
+  "sequenceId": 435,
+  "name": "Sapphire-Eye Gunner",
+  "type": "Unit",
+  "group": "Black Plunder",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16793860277036538495/6BFE4E48919BB26E6B3EBB39D513B837D639948C/",
+  "abilities": [
+    {
+      "id": "sapphire_eye_gunner_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "convert_die_gold",
+          "value": 1,
+          "convert_mode": "ally_reg_to_gold",
+          "convertMode": "ally_reg_to_gold"
+        },
+        {
+          "if": "commander.gold_dice_count >= 3",
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "type": "unit",
+                "max_cost": 2
+              }
+            },
+            {
+              "action": "deploy",
+              "target": "searched_cards",
+              "to_zone": "BATTLEFIELD",
+              "soft_deploy": false
+            }
+          ]
+        }
+      ],
+      "text": "Change 1 of your dice from a regular cost to a gold cost. If you have at least 3 dice with a gold cost,deploy a unit that costs 2 or less from your SY."
+    },
+    {
+      "id": "sapphire_eye_gunner_reaction_2",
+      "type": "Reaction",
+      "trigger": "Strike(Before)",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 1,
+          "hp": 0,
+          "permanent": true
+        }
+      ],
+      "text": "If your dice with a gold cost become unused dice, gains +1/+0"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "c02pw:883",
+    "nodes": [
+      {
+        "id": "event_mxgsm7f9_34564",
+        "kind": "event",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "abilityId": "sapphire_eye_gunner_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Change 1 of your dice from a regular cost to a gold cost. If you have at least 3 dice with a gold cost,deploy a unit that costs 2 or less from your SY."
+        }
+      },
+      {
+        "id": "action_mxgsm7f9_34565",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "convert_die_gold",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "control_if_mxgsm7f9_34567",
+        "kind": "control_if",
+        "x": 800,
+        "y": 176,
+        "data": {
+          "condition": "commander.gold_dice_count >= 3"
+        }
+      },
+      {
+        "id": "cond_compare_mxgsm7f9_34569",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 336,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "3"
+        }
+      },
+      {
+        "id": "board_data_mxgsm7f9_34571",
+        "kind": "board_data",
+        "x": 32,
+        "y": 304,
+        "data": {
+          "field": "commander.gold_dice_count"
+        }
+      },
+      {
+        "id": "action_mxgsm7fa_34573",
+        "kind": "action",
+        "x": 1184,
+        "y": 128,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolType": "unit",
+          "costFilterMode": "max",
+          "poolMaxCost": "2",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsm7fa_34575",
+        "kind": "action",
+        "x": 1568,
+        "y": 160,
+        "data": {
+          "actionType": "deploy"
+        }
+      },
+      {
+        "id": "event_mxgsm7fa_34578",
+        "kind": "event",
+        "x": 32,
+        "y": 736,
+        "data": {
+          "abilityId": "sapphire_eye_gunner_reaction_2",
+          "category": "Reaction",
+          "trigger": "Strike(Before)",
+          "text": "(Reaction) If your dice with a gold cost become unused dice, gains +1/+0"
+        }
+      },
+      {
+        "id": "action_mxgsm7fa_34579",
+        "kind": "action",
+        "x": 416,
+        "y": 640,
+        "data": {
+          "actionType": "buff",
+          "atk": 1,
+          "hp": 0,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsm7f9_34564",
+        "fp": "execOut",
+        "to": "action_mxgsm7f9_34565",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsm7f9_34565",
+        "fp": "execOut",
+        "to": "control_if_mxgsm7f9_34567",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsm7f9_34569",
+        "fp": "boolOut",
+        "to": "control_if_mxgsm7f9_34567",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsm7f9_34571",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsm7f9_34569",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsm7f9_34567",
+        "fp": "thenOut",
+        "to": "action_mxgsm7fa_34573",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsm7fa_34573",
+        "fp": "execOut",
+        "to": "action_mxgsm7fa_34575",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsm7fa_34573",
+        "fp": "targetOut",
+        "to": "action_mxgsm7fa_34575",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgsm7fa_34578",
+        "fp": "execOut",
+        "to": "action_mxgsm7fa_34579",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Change 1 of your dice from a regular cost to a gold cost. If you have at least 3 dice with a gold cost,deploy a unit that costs 2 or less from your SY. If your dice with a gold cost become unused dice, gains +1/+0"
+}

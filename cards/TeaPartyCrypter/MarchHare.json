@@ -1,0 +1,239 @@
+{
+  "id": "march-hare",
+  "sequenceId": 465,
+  "name": "March Hare",
+  "type": "Unit",
+  "group": "TeaParty Crypter",
+  "cost": {
+    "regular": 1
+  },
+  "stats": {
+    "atk": 1,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11106258743045033829/A4F75C4747FBA59FC742EDECD17DA6141EA8787E/",
+  "abilities": [
+    {
+      "id": "march_hare_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "pay": {
+        "cost": 2,
+        "optional": true
+      },
+      "run": [
+        {
+          "action": "create_token",
+          "create_pool": {
+            "token_mode": "tokens_only",
+            "random": true,
+            "group": "TeaParty Crypter"
+          },
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "RESERVE",
+          "to_side": "enemy",
+          "soft_deploy": false
+        }
+      ],
+      "text": "Cost(2): Create a random TeaParty Crypter \"Malware\" card. Place it to an enemy reserve."
+    },
+    {
+      "id": "march_hare_passive_2",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "require": "board.enemy.reserve_count >= 1",
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 1,
+          "hp": 0,
+          "duration": "turn"
+        }
+      ],
+      "aura": {
+        "target": "self",
+        "atk": 1,
+        "hp": 0,
+        "activeIf": "board.enemy.reserve_count >= 1"
+      },
+      "text": "While an enemy has at least 1 TeaParty Crypter \"Malware\" card in their reserve, gain +1/+0"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "66xp9r:845",
+    "nodes": [
+      {
+        "id": "event_mxgtgn14_13409",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "march_hare_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Cost(2): Create a random TeaParty Crypter \"Malware\" card. Place it to an enemy reserve."
+        }
+      },
+      {
+        "id": "pay_mxgtgn14_13410",
+        "kind": "pay",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "costType": "cost",
+          "amount": 2,
+          "optional": true
+        }
+      },
+      {
+        "id": "action_mxgtgn14_13412",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "createMode": "pool",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgtgn14_13414",
+        "kind": "action",
+        "x": 1184,
+        "y": 48,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "RESERVE",
+          "toSide": "enemy"
+        }
+      },
+      {
+        "id": "event_mxgtgn14_13417",
+        "kind": "event",
+        "x": 32,
+        "y": 416,
+        "data": {
+          "abilityId": "march_hare_passive_2",
+          "category": "Passive",
+          "text": "(Passive) While an enemy has at least 1 TeaParty Crypter \"Malware\" card in their reserve, gain +1/+0"
+        }
+      },
+      {
+        "id": "aura_mxgtgn14_13418",
+        "kind": "aura",
+        "x": 800,
+        "y": 480,
+        "data": {
+          "subMode": "stat_keyword",
+          "target": "self",
+          "atk": 1,
+          "hp": 0
+        }
+      },
+      {
+        "id": "cond_compare_mxgtgn14_13420",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 656,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgtgn14_13422",
+        "kind": "board_data",
+        "x": 32,
+        "y": 672,
+        "data": {
+          "field": "board.enemy.reserve_count"
+        }
+      },
+      {
+        "id": "action_mxgtgn14_13424",
+        "kind": "action",
+        "x": 1184,
+        "y": 448,
+        "data": {
+          "actionType": "buff",
+          "atk": 1,
+          "hp": 0,
+          "duration": "turn",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgtgn14_13409",
+        "fp": "execOut",
+        "to": "pay_mxgtgn14_13410",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxgtgn14_13410",
+        "fp": "execOut",
+        "to": "action_mxgtgn14_13412",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtgn14_13412",
+        "fp": "execOut",
+        "to": "action_mxgtgn14_13414",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtgn14_13412",
+        "fp": "targetOut",
+        "to": "action_mxgtgn14_13414",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgtgn14_13417",
+        "fp": "execOut",
+        "to": "aura_mxgtgn14_13418",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgtgn14_13420",
+        "fp": "boolOut",
+        "to": "aura_mxgtgn14_13418",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgtgn14_13422",
+        "fp": "varOut",
+        "to": "cond_compare_mxgtgn14_13420",
+        "tp": "leftIn"
+      },
+      {
+        "from": "aura_mxgtgn14_13418",
+        "fp": "execOut",
+        "to": "action_mxgtgn14_13424",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Cost(2): Create a random TeaParty Crypter \"Malware\" card. Place it to an enemy reserve. While an enemy has at least 1 TeaParty Crypter \"Malware\" card in their reserve, gain +1/+0"
+}

@@ -1,0 +1,287 @@
+{
+  "id": "balance",
+  "sequenceId": 72,
+  "name": "BALANCE!!",
+  "type": "Support",
+  "group": "Basic",
+  "cost": {
+    "regular": 1,
+    "gold": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16101457433382921586/E98FB9072F2CDAC542C218F97EDD2779B7411428/",
+  "imageSources": [
+    "1PX2yyA2eM4BEb5Eh6Z7Eq8UGBcyFMT0f",
+    "https://lh3.googleusercontent.com/d/1PX2yyA2eM4BEb5Eh6Z7Eq8UGBcyFMT0f=w480"
+  ],
+  "abilities": [
+    {
+      "id": "balance_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": "commander.hand_count < enemy_commander.hand_count",
+      "run": [
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "snap_1",
+          "snapshot_mode": "board_data",
+          "metric": "hand_count"
+        },
+        {
+          "action": "draw",
+          "player": "self",
+          "value": "ceil((enemy_commander.hand_count - snapshot.snap_1.hand_count) / 2)"
+        },
+        {
+          "action": "search",
+          "responder": "enemy",
+          "from_owner": "enemy",
+          "from_zone": "HAND",
+          "to_zone": "NONE",
+          "value": "floor((enemy_commander.hand_count - snapshot.snap_1.hand_count) / 2)"
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "DECK",
+          "deck_position": "shuffle"
+        }
+      ],
+      "text": "You can play this card only if you have fewer cards in your hand than the enemy hand. Draw X cards, and the enemy sends Y cards to the bottom of their Deck. X is equal to half of the difference between your hand and the enemy. (rounded up) Y is equal to half of the difference between your hand and the enemy. (rounded down)"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1ajq2ve:948",
+    "nodes": [
+      {
+        "id": "event_mxll2r9l_5783",
+        "kind": "event",
+        "x": 800,
+        "y": 48,
+        "data": {
+          "category": "Play",
+          "text": "You can play this card only if you have fewer cards in your hand than the enemy hand. Draw X cards, and the enemy sends Y cards to the bottom of their Deck. X is equal to half of the difference between your hand and the enemy. (rounded up) Y is equal to half of the difference between your hand and the enemy. (rounded down)",
+          "abilityId": "balance_play_1",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_compare_mxll2r9m_5787",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 112,
+        "data": {
+          "left": "0",
+          "op": "<",
+          "right": "0"
+        }
+      },
+      {
+        "id": "board_data_mxll2r9m_5789",
+        "kind": "board_data",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "field": "commander.hand_count"
+        }
+      },
+      {
+        "id": "board_data_mxll2r9m_5791",
+        "kind": "board_data",
+        "x": 32,
+        "y": 224,
+        "data": {
+          "field": "enemy_commander.hand_count"
+        }
+      },
+      {
+        "id": "snapshot_data_mxll7jn8_5822",
+        "kind": "snapshot_data",
+        "x": 1184,
+        "y": 96,
+        "data": {
+          "snapshotMode": "board_data",
+          "metric": "hand_count"
+        }
+      },
+      {
+        "id": "math_expr_mxll8ddm_5826",
+        "kind": "math_expr",
+        "x": 1568,
+        "y": 224,
+        "data": {
+          "mathOp": "sub"
+        }
+      },
+      {
+        "id": "board_data_mxll8qca_5828",
+        "kind": "board_data",
+        "x": 1184,
+        "y": 352,
+        "data": {
+          "field": "enemy_commander.hand_count"
+        }
+      },
+      {
+        "id": "math_expr_mxll9290_5830",
+        "kind": "math_expr",
+        "x": 1952,
+        "y": 224,
+        "data": {
+          "mathOp": "ceil_div",
+          "valB": "2"
+        }
+      },
+      {
+        "id": "action_mxll9col_5832",
+        "kind": "action",
+        "x": 2336,
+        "y": 176,
+        "data": {
+          "actionType": "draw"
+        }
+      },
+      {
+        "id": "math_expr_mxll9zd5_5837",
+        "kind": "math_expr",
+        "x": 2336,
+        "y": 368,
+        "data": {
+          "mathOp": "floor_div",
+          "valB": "2"
+        }
+      },
+      {
+        "id": "action_mxllc28k_5841",
+        "kind": "action",
+        "x": 3136,
+        "y": 240,
+        "data": {
+          "actionType": "move_zone"
+        }
+      },
+      {
+        "id": "ui_modal_mxllda0r_6410",
+        "kind": "ui_modal",
+        "x": 2720,
+        "y": 192,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "",
+              "mode": "search",
+              "title": "",
+              "prompt": "",
+              "fromOwner": "self",
+              "fromZone": "HAND",
+              "fromZones": [
+                "HAND"
+              ],
+              "amountExpr": "",
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "responder": "enemy"
+            }
+          ],
+          "useDynamicInputs": true,
+          "responder": "enemy"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "cond_compare_mxll2r9m_5787",
+        "fp": "boolOut",
+        "to": "event_mxll2r9l_5783",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxll2r9m_5789",
+        "fp": "varOut",
+        "to": "cond_compare_mxll2r9m_5787",
+        "tp": "leftIn"
+      },
+      {
+        "from": "board_data_mxll2r9m_5791",
+        "fp": "varOut",
+        "to": "cond_compare_mxll2r9m_5787",
+        "tp": "rightIn"
+      },
+      {
+        "from": "event_mxll2r9l_5783",
+        "fp": "execOut",
+        "to": "snapshot_data_mxll7jn8_5822",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxll9col_5832",
+        "fp": "execOut",
+        "to": "ui_modal_mxllda0r_6410",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxllda0r_6410",
+        "fp": "execOut",
+        "to": "action_mxllc28k_5841",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxllda0r_6410",
+        "fp": "targetOut",
+        "to": "action_mxllc28k_5841",
+        "tp": "targetIn"
+      },
+      {
+        "from": "math_expr_mxll9zd5_5837",
+        "fp": "varOut",
+        "to": "ui_modal_mxllda0r_6410",
+        "tp": "countIn"
+      },
+      {
+        "from": "math_expr_mxll9290_5830",
+        "fp": "varOut",
+        "to": "action_mxll9col_5832",
+        "tp": "valIn"
+      },
+      {
+        "from": "math_expr_mxll8ddm_5826",
+        "fp": "varOut",
+        "to": "math_expr_mxll9290_5830",
+        "tp": "valIn1"
+      },
+      {
+        "from": "math_expr_mxll8ddm_5826",
+        "fp": "varOut",
+        "to": "math_expr_mxll9zd5_5837",
+        "tp": "valIn1"
+      },
+      {
+        "from": "snapshot_data_mxll7jn8_5822",
+        "fp": "valOut",
+        "to": "math_expr_mxll8ddm_5826",
+        "tp": "valIn2"
+      },
+      {
+        "from": "board_data_mxll8qca_5828",
+        "fp": "varOut",
+        "to": "math_expr_mxll8ddm_5826",
+        "tp": "valIn1"
+      },
+      {
+        "from": "snapshot_data_mxll7jn8_5822",
+        "fp": "execOut",
+        "to": "action_mxll9col_5832",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "You can play this card only if you have fewer cards in your hand than the enemy hand. Draw X cards, and the enemy sends Y cards to the bottom of their Deck. X is equal to half of the difference between your hand and the enemy. (rounded up) Y is equal to half of the difference between your hand and the enemy. (rounded down)"
+}

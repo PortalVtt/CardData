@@ -1,0 +1,182 @@
+{
+  "id": "maintenance-center",
+  "sequenceId": 557,
+  "name": "Maintenance Center",
+  "type": "Building",
+  "group": "Iron Cross",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11803691416580594023/F800887CFA417C8C0340ED66AB9971D5D402DAED/",
+  "abilities": [
+    {
+      "id": "maintenance_center_action_1",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "damage",
+          "target": "searched_cards",
+          "value": 1
+        },
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        }
+      ],
+      "text": "Shuffle a card from your SY to your Deck, then draw a card."
+    },
+    {
+      "id": "maintenance_center_unique_2",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "restrict_group": "Iron Cross",
+      "aura": {
+        "target": "self_commander",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "hand_play_restriction",
+        "restrictSide": "self",
+        "restrictAction": "play_or_deploy",
+        "exceptGroups": [
+          "Iron Cross"
+        ]
+      },
+      "text": "You can't play or deploy any card from your hand except an Iron Cross card."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1nijaud:704",
+    "nodes": [
+      {
+        "id": "event_mxgsvl9p_57243",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "abilityId": "maintenance_center_action_1",
+          "category": "Action",
+          "text": "(Action) Shuffle a card from your SY to your Deck, then draw a card."
+        }
+      },
+      {
+        "id": "action_mxgsvl9p_57244",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsvl9p_57246",
+        "kind": "action",
+        "x": 800,
+        "y": 80,
+        "data": {
+          "actionType": "move_to_deck",
+          "target": "searched_cards",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsvl9p_57249",
+        "kind": "action",
+        "x": 1184,
+        "y": 80,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsvl9p_57251",
+        "kind": "event",
+        "x": 32,
+        "y": 480,
+        "data": {
+          "abilityId": "maintenance_center_unique_2",
+          "category": "Unique",
+          "restrictGroup": "Iron Cross",
+          "text": "(Unique) You can't play or deploy any card from your hand except an Iron Cross card."
+        }
+      },
+      {
+        "id": "aura_mxgsvl9p_57252",
+        "kind": "aura",
+        "x": 416,
+        "y": 448,
+        "data": {
+          "subMode": "hand_play_restriction",
+          "target": "self_commander",
+          "exceptGroups": "Iron Cross"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsvl9p_57243",
+        "fp": "execOut",
+        "to": "action_mxgsvl9p_57244",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsvl9p_57244",
+        "fp": "execOut",
+        "to": "action_mxgsvl9p_57246",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsvl9p_57244",
+        "fp": "targetOut",
+        "to": "action_mxgsvl9p_57246",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgsvl9p_57246",
+        "fp": "execOut",
+        "to": "action_mxgsvl9p_57249",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsvl9p_57251",
+        "fp": "execOut",
+        "to": "aura_mxgsvl9p_57252",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Shuffle a card from your SY to your Deck, then draw a card. You can't play or deploy any card from your hand except an Iron Cross card."
+}

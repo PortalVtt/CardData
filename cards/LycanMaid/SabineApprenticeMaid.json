@@ -1,0 +1,202 @@
+{
+  "id": "sabine-apprentice-maid",
+  "sequenceId": 378,
+  "name": "Sabine Apprentice Maid",
+  "type": "Unit",
+  "group": "Lycan Maid",
+  "cost": {
+    "regular": 1
+  },
+  "stats": {
+    "atk": 1,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15820159092259566506/C22F50D46C528FF66CA06D5163F86C66E55CFC79/",
+  "abilities": [
+    {
+      "id": "sabine_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "HAND",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Lycan Maid",
+            "type": "unit",
+            "min_cost": 5
+          }
+        },
+        {
+          "action": "damage",
+          "target": "searched_cards",
+          "value": 1
+        },
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        }
+      ],
+      "text": "You can shuffle Lycan Maid unit with a cost of 5 or higher from your hand to the Deck, then draw a card."
+    },
+    {
+      "id": "sabine_unique_2",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "set_exact_stat",
+        "exactStatMode": "always_cost",
+        "lockedAtk": 0
+      },
+      "text": "This card becomes a cost-3 card while it is on the battlefield."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1vmnvu6:686",
+    "nodes": [
+      {
+        "id": "event_mxgt0kem_64834",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "sabine_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) You can shuffle Lycan Maid unit with a cost of 5 or higher from your hand to the Deck, then draw a card."
+        }
+      },
+      {
+        "id": "action_mxgt0kem_64835",
+        "kind": "action",
+        "x": 416,
+        "y": 112,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "HAND",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Lycan Maid",
+          "poolType": "unit",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "filter_mxgt0kem_64837",
+        "kind": "filter",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "filterOp": "cost",
+          "costMode": "min",
+          "costValue": 5
+        }
+      },
+      {
+        "id": "action_mxgt0kem_64839",
+        "kind": "action",
+        "x": 800,
+        "y": 160,
+        "data": {
+          "actionType": "move_to_deck",
+          "target": "searched_cards",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt0kem_64842",
+        "kind": "action",
+        "x": 1184,
+        "y": 160,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgt0kem_64844",
+        "kind": "event",
+        "x": 32,
+        "y": 672,
+        "data": {
+          "abilityId": "sabine_unique_2",
+          "category": "Unique",
+          "text": "(Unique) This card becomes a cost-3 card while it is on the battlefield."
+        }
+      },
+      {
+        "id": "aura_mxgt0kem_64845",
+        "kind": "aura",
+        "x": 416,
+        "y": 640,
+        "data": {
+          "subMode": "set_exact_stat",
+          "exactStatMode": "always_cost",
+          "lockedAtk": 0
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt0kem_64834",
+        "fp": "execOut",
+        "to": "action_mxgt0kem_64835",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_mxgt0kem_64837",
+        "fp": "filterOut",
+        "to": "action_mxgt0kem_64835",
+        "tp": "filterIn"
+      },
+      {
+        "from": "action_mxgt0kem_64835",
+        "fp": "execOut",
+        "to": "action_mxgt0kem_64839",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0kem_64835",
+        "fp": "targetOut",
+        "to": "action_mxgt0kem_64839",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt0kem_64839",
+        "fp": "execOut",
+        "to": "action_mxgt0kem_64842",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgt0kem_64844",
+        "fp": "execOut",
+        "to": "aura_mxgt0kem_64845",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "You can shuffle Lycan Maid unit with a cost of 5 or higher from your hand to the Deck, then draw a card. This card becomes a cost-3 card while it is on the battlefield."
+}

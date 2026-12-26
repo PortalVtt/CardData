@@ -1,0 +1,254 @@
+{
+  "id": "demon-castle",
+  "sequenceId": 123,
+  "name": "Demon Castle",
+  "type": "Building",
+  "group": "Seven Demons",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/9385882650347912468/001820A6482989A19EE1988CDF26431DF670F0E1/",
+  "imageSources": [
+    "18yi3Bh6O9hAmSQndE3PdN2cMpI9wN69k",
+    "https://lh3.googleusercontent.com/d/18yi3Bh6O9hAmSQndE3PdN2cMpI9wN69k=w480"
+  ],
+  "abilities": [
+    {
+      "id": "demon_castle_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Seven Demons",
+            "type": "unit"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
+        }
+      ],
+      "text": "Add a Seven Demons unit from your Deck to your hand."
+    },
+    {
+      "id": "demon_castle_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "negate",
+          "target": {
+            "select": "any_ally",
+            "pick_policy": "player",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            },
+            "group": "Seven Demons",
+            "type": "unit"
+          },
+          "unique": true,
+          "duration": "turn",
+          "match_mode": "category",
+          "ability_category": "Unique"
+        }
+      ],
+      "text": "Target an allied Seven Demons unit, negate its (Unique) effects until the start of the next turn."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "ai4an7:865",
+    "nodes": [
+      {
+        "id": "event_mxxax7yz_8",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "category": "Arrival",
+          "text": "Add a Seven Demons unit from your Deck to your hand.",
+          "abilityId": "demon_castle_arrival_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_mxxax7z0_9",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "poolGroup": "Seven Demons",
+          "poolType": "unit",
+          "stealMode": "deck_top",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxxax7z0_11",
+        "kind": "action",
+        "x": 800,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK",
+          "toZone": "HAND"
+        }
+      },
+      {
+        "id": "event_mxxax7z0_14",
+        "kind": "event",
+        "x": 32,
+        "y": 512,
+        "data": {
+          "category": "Action",
+          "text": "Target an allied Seven Demons unit, negate its (Unique) effects until the start of the next turn.",
+          "abilityId": "demon_castle_action_2",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_mxxax7z0_15",
+        "kind": "action",
+        "x": 1248,
+        "y": 816,
+        "data": {
+          "actionType": "negate",
+          "target": "any_ally",
+          "unique": true,
+          "duration": "turn",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "target_select_mxxax7z0_17",
+        "kind": "target_select",
+        "x": 32,
+        "y": 960,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_mxxax7z0_18",
+        "kind": "filter",
+        "x": 480,
+        "y": 1088,
+        "data": {
+          "filterOp": "group",
+          "group": "Seven Demons"
+        }
+      },
+      {
+        "id": "filter_mxxwireo_5620",
+        "kind": "filter",
+        "x": 864,
+        "y": 1088,
+        "data": {
+          "filterOp": "type"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxxax7yz_8",
+        "fp": "execOut",
+        "to": "action_mxxax7z0_9",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxxax7z0_9",
+        "fp": "execOut",
+        "to": "action_mxxax7z0_11",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxxax7z0_9",
+        "fp": "targetOut",
+        "to": "action_mxxax7z0_11",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxxax7z0_14",
+        "fp": "execOut",
+        "to": "action_mxxax7z0_15",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_mxxax7z0_17",
+        "fp": "targetOut",
+        "to": "filter_mxxax7z0_18",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxxax7z0_18",
+        "fp": "targetOut",
+        "to": "filter_mxxwireo_5620",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxxwireo_5620",
+        "fp": "targetOut",
+        "to": "action_mxxax7z0_15",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Add a Seven Demons unit from your Deck to your hand. Target an allied Seven Demons unit, negate its (Unique) effects until the start of the next turn."
+}

@@ -1,0 +1,228 @@
+{
+  "id": "star-rain-spell",
+  "sequenceId": 1101,
+  "name": "Star Rain Spell",
+  "type": "Support",
+  "group": "Elementess",
+  "cost": {
+    "regular": 0
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15985215964583188546/AFE98B4A91D2CD217E7042A38872AEDE1D457688/",
+  "abilities": [
+    {
+      "id": "star_rain_spell_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": {
+        "all": [
+          "board.ally.count_name('Fire Orb') >= 2",
+          "board.ally.count_name('Ice Orb') >= 1"
+        ]
+      },
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "RESERVE",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "name": "Fire Orb"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "VOID"
+        },
+        {
+          "action": "damage",
+          "target": "all_enemies",
+          "value": 1
+        }
+      ],
+      "text": "If you have 2 Fire Orb and 1 Ice Orb on your reserve, void 1 of them, then deal 1 damage to all enemies."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1rkg7dq:515",
+    "nodes": [
+      {
+        "id": "event_mxgsp2vy_44974",
+        "kind": "event",
+        "x": 1184,
+        "y": 160,
+        "data": {
+          "abilityId": "star_rain_spell_play_1",
+          "category": "Play",
+          "text": "If you have 2 Fire Orb and 1 Ice Orb on your reserve, void 1 of them, then deal 1 damage to all enemies.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_logic_mxgsp2vy_44975",
+        "kind": "cond_logic",
+        "x": 800,
+        "y": 160,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "cond_compare_mxgsp2vy_44977",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "2"
+        }
+      },
+      {
+        "id": "let_var_mxgsp2vy_44979",
+        "kind": "let_var",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Fire Orb')"
+        }
+      },
+      {
+        "id": "cond_compare_mxgsp2vy_44981",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 288,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "let_var_mxgsp2vy_44983",
+        "kind": "let_var",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Ice Orb')"
+        }
+      },
+      {
+        "id": "action_mxgsp2vy_44985",
+        "kind": "action",
+        "x": 1568,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "RESERVE",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Fire Orb",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsp2vy_44987",
+        "kind": "action",
+        "x": 1952,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "RESERVE",
+          "toZone": "VOID"
+        }
+      },
+      {
+        "id": "action_mxgsp2vy_44990",
+        "kind": "action",
+        "x": 2336,
+        "y": 128,
+        "data": {
+          "actionType": "damage",
+          "target": "all_enemies",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "cond_logic_mxgsp2vy_44975",
+        "fp": "boolOut",
+        "to": "event_mxgsp2vy_44974",
+        "tp": "condIn"
+      },
+      {
+        "from": "cond_compare_mxgsp2vy_44977",
+        "fp": "boolOut",
+        "to": "cond_logic_mxgsp2vy_44975",
+        "tp": "condIn1"
+      },
+      {
+        "from": "let_var_mxgsp2vy_44979",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsp2vy_44977",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxgsp2vy_44981",
+        "fp": "boolOut",
+        "to": "cond_logic_mxgsp2vy_44975",
+        "tp": "condIn2"
+      },
+      {
+        "from": "let_var_mxgsp2vy_44983",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsp2vy_44981",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxgsp2vy_44974",
+        "fp": "execOut",
+        "to": "action_mxgsp2vy_44985",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsp2vy_44985",
+        "fp": "execOut",
+        "to": "action_mxgsp2vy_44987",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsp2vy_44985",
+        "fp": "targetOut",
+        "to": "action_mxgsp2vy_44987",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgsp2vy_44987",
+        "fp": "execOut",
+        "to": "action_mxgsp2vy_44990",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "If you have 2 Fire Orb and 1 Ice Orb on your reserve, void 1 of them, then deal 1 damage to all enemies."
+}

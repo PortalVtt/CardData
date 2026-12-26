@@ -1,0 +1,82 @@
+{
+  "id": "hospital",
+  "sequenceId": 42,
+  "name": "Hospital",
+  "type": "Building",
+  "color": "Silver",
+  "group": "Basic",
+  "cost": {
+    "regular": 4
+  },
+  "stats": {
+    "hp": 4
+  },
+  "imageFileId": "1gbNKBqRBmoCAvf5JGxX4OoIWa23JiTRJ",
+  "abilities": [
+    {
+      "id": "hospital_arrival_1",
+      "type": "Arrival",
+      "run": [
+        {
+          "action": "heal",
+          "target": {
+            "select": "all_allies",
+            "type": "UNIT"
+          },
+          "value": 2
+        }
+      ],
+      "text": "Heal 2 HP to all allied units."
+    },
+    {
+      "id": "hospital_action_2",
+      "type": "Action",
+      "require": {
+        "all": [
+          "zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit') >= 1",
+          "target_check('json:{\"select\":\"all_allies\",\"type\":\"UNIT\"}', 'is_damaged') >= 1"
+        ]
+      },
+      "run": [
+        {
+          "action": "heal",
+          "target": {
+            "select": "any_ally",
+            "type": "UNIT"
+          },
+          "value": 4
+        }
+      ],
+      "text": "Heal 4 HP to an allied unit."
+    },
+    {
+      "id": "hospital_action_3",
+      "type": "Action",
+      "pay": {
+        "cost": 2,
+        "forced": true
+      },
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "field-medic",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "Cost(2): Create a Field Madic. Deploy it."
+    }
+  ],
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15368590459307433887/1865D1674A3570A16CBD9F6B876644C9D03916F4/",
+  "imageSources": [
+    "1gbNKBqRBmoCAvf5JGxX4OoIWa23JiTRJ",
+    "https://lh3.googleusercontent.com/d/1gbNKBqRBmoCAvf5JGxX4OoIWa23JiTRJ=w480"
+  ],
+  "effect": "Heal 2 HP to all allied units. Heal 4 HP to an allied unit. Cost(2): Create a Field Madic. Deploy it."
+}

@@ -1,0 +1,217 @@
+{
+  "id": "book-of-gamble",
+  "sequenceId": 1058,
+  "name": "Book of Gamble",
+  "type": "Support",
+  "group": "Magic Library",
+  "cost": {
+    "regular": 1
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/10467289558079550308/B2EDD86B80BF677925E2FEA1EB6388ECD7BE0A14/",
+  "abilities": [
+    {
+      "id": "book_of_gamble_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "commander.scrapyard_count >= 1",
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "name": "Book of Gamble"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            },
+            {
+              "action": "move_zone",
+              "target": "self",
+              "to_zone": "VOID",
+              "to_side": "self"
+            }
+          ],
+          "else": [
+            {
+              "action": "draw",
+              "player": "self",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "If you have a Book of Gamble in your SY, add it to your hand then void this card. If you don't have. Roll(1+): Active the following effects based on the amount of gold in the roll result. - least 1: Draw a card. - least 2: Heal 2 to your commander. - least 3: Draw a card - least 4: Target an allied unit, it gains +1/+1. - least 5: Deal 2 damage to a enemy commander."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1vfk1i2:819",
+    "nodes": [
+      {
+        "id": "event_mxgt1o5z_68968",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "book_of_gamble_play_1",
+          "category": "Play",
+          "text": "If you have a Book of Gamble in your SY, add it to your hand then void this card. \nIf you don't have. Roll(1+): Active the following effects based on the amount of gold in the roll result.\n - least 1: Draw a card.\n - least 2: Heal 2 to your commander.\n - least 3: Draw a card\n - least 4: Target an allied unit, it gains +1/+1.\n - least 5: Deal 2 damage to a enemy commander."
+        }
+      },
+      {
+        "id": "control_if_mxgt1o5z_68969",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "commander.scrapyard_count >= 1"
+        }
+      },
+      {
+        "id": "cond_compare_mxgt1o5z_68971",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgt1o5z_68973",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "commander.scrapyard_count"
+        }
+      },
+      {
+        "id": "action_mxgt1o5z_68975",
+        "kind": "action",
+        "x": 1184,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Book of Gamble",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt1o5z_68977",
+        "kind": "action",
+        "x": 1568,
+        "y": 96,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "action_mxgt1o5z_68980",
+        "kind": "action",
+        "x": 1952,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "VOID",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_mxgt1o5z_68982",
+        "kind": "action",
+        "x": 1184,
+        "y": 480,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt1o5z_68968",
+        "fp": "execOut",
+        "to": "control_if_mxgt1o5z_68969",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgt1o5z_68971",
+        "fp": "boolOut",
+        "to": "control_if_mxgt1o5z_68969",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgt1o5z_68973",
+        "fp": "varOut",
+        "to": "cond_compare_mxgt1o5z_68971",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgt1o5z_68969",
+        "fp": "thenOut",
+        "to": "action_mxgt1o5z_68975",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1o5z_68975",
+        "fp": "execOut",
+        "to": "action_mxgt1o5z_68977",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1o5z_68975",
+        "fp": "targetOut",
+        "to": "action_mxgt1o5z_68977",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt1o5z_68977",
+        "fp": "execOut",
+        "to": "action_mxgt1o5z_68980",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxgt1o5z_68969",
+        "fp": "elseOut",
+        "to": "action_mxgt1o5z_68982",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "If you have a Book of Gamble in your SY, add it to your hand then void this card. If you don't have. Roll(1+): Active the following effects based on the amount of gold in the roll result. - least 1: Draw a card. - least 2: Heal 2 to your commander. - least 3: Draw a card - least 4: Target an allied unit, it gains +1/+1. - least 5: Deal 2 damage to a enemy commander."
+}

@@ -1,0 +1,227 @@
+{
+  "id": "lightning-draw-spell",
+  "sequenceId": 1106,
+  "name": "Lightning Dash Spell",
+  "type": "Support",
+  "group": "Elementess",
+  "cost": {
+    "regular": 0
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16392859154331066742/BDCA920041C643D37CE958103F1DF094F8459B59/",
+  "abilities": [
+    {
+      "id": "lightning_draw_spell_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": {
+        "all": [
+          "board.ally.count_name('Bolt Orb') >= 2",
+          "board.ally.count_name('Ice Orb') >= 1"
+        ]
+      },
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "RESERVE",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "name": "Bolt Orb"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "VOID"
+        },
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 2
+        }
+      ],
+      "text": "If you have 2 Bolt Orb and 1 Ice Orb on your reserve, void 1 of them, then draw 2 cards."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "157e7uc:495",
+    "nodes": [
+      {
+        "id": "event_mxgsp4zw_45736",
+        "kind": "event",
+        "x": 1184,
+        "y": 160,
+        "data": {
+          "abilityId": "lightning_draw_spell_play_1",
+          "category": "Play",
+          "text": "If you have 2 Bolt Orb and 1 Ice Orb on your reserve, void 1 of them, then draw 2 cards.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_logic_mxgsp4zw_45737",
+        "kind": "cond_logic",
+        "x": 800,
+        "y": 160,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "cond_compare_mxgsp4zw_45739",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "2"
+        }
+      },
+      {
+        "id": "let_var_mxgsp4zw_45741",
+        "kind": "let_var",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Bolt Orb')"
+        }
+      },
+      {
+        "id": "cond_compare_mxgsp4zw_45743",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 288,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "let_var_mxgsp4zw_45745",
+        "kind": "let_var",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Ice Orb')"
+        }
+      },
+      {
+        "id": "action_mxgsp4zw_45747",
+        "kind": "action",
+        "x": 1568,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "RESERVE",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Bolt Orb",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsp4zw_45749",
+        "kind": "action",
+        "x": 1952,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "RESERVE",
+          "toZone": "VOID"
+        }
+      },
+      {
+        "id": "action_mxgsp4zw_45752",
+        "kind": "action",
+        "x": 2336,
+        "y": 144,
+        "data": {
+          "actionType": "draw",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "cond_logic_mxgsp4zw_45737",
+        "fp": "boolOut",
+        "to": "event_mxgsp4zw_45736",
+        "tp": "condIn"
+      },
+      {
+        "from": "cond_compare_mxgsp4zw_45739",
+        "fp": "boolOut",
+        "to": "cond_logic_mxgsp4zw_45737",
+        "tp": "condIn1"
+      },
+      {
+        "from": "let_var_mxgsp4zw_45741",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsp4zw_45739",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxgsp4zw_45743",
+        "fp": "boolOut",
+        "to": "cond_logic_mxgsp4zw_45737",
+        "tp": "condIn2"
+      },
+      {
+        "from": "let_var_mxgsp4zw_45745",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsp4zw_45743",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxgsp4zw_45736",
+        "fp": "execOut",
+        "to": "action_mxgsp4zw_45747",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsp4zw_45747",
+        "fp": "execOut",
+        "to": "action_mxgsp4zw_45749",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsp4zw_45747",
+        "fp": "targetOut",
+        "to": "action_mxgsp4zw_45749",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgsp4zw_45749",
+        "fp": "execOut",
+        "to": "action_mxgsp4zw_45752",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "If you have 2 Bolt Orb and 1 Ice Orb on your reserve, void 1 of them, then draw 2 cards."
+}

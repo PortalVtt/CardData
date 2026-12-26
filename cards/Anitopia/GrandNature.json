@@ -1,0 +1,483 @@
+{
+  "id": "grand-nature",
+  "sequenceId": 1008,
+  "name": "Grand Nature",
+  "type": "Field",
+  "group": "Anitopia",
+  "cost": {
+    "regular": 1
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12849564297646400628/F86E11E569A8B048D09083B53A44EC363ED87B7A/",
+  "imageSources": [
+    "1FMJKx6CCK-Rid6BqcuZ28YYZRcXOUtm9",
+    "https://lh3.googleusercontent.com/d/1FMJKx6CCK-Rid6BqcuZ28YYZRcXOUtm9=w480"
+  ],
+  "abilities": [
+    {
+      "id": "grand_nature_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "extra_act"
+        }
+      ],
+      "text": "Perform another Act immediately."
+    },
+    {
+      "id": "grand_nature_action_2",
+      "type": "Action",
+      "flags": [
+        "Instant"
+      ],
+      "textDisplayOnly": true,
+      "require": "target_count('json:{\"select\":\"ally_fields\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"field\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{\"exclude\":{\"self\":true}},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1",
+      "run": [
+        {
+          "action": "destroy",
+          "target": {
+            "select": "any_ally_field",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "field"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {
+                "exclude": {
+                  "self": true
+                }
+              },
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            },
+            "name": "Grand Nature",
+            "name_mode": "name_exact"
+          }
+        },
+        {
+          "action": "damage",
+          "target": "self",
+          "value": 1
+        }
+      ],
+      "text": "Instant: Destroy another allied Grand Nature on the battlefield. If you do, you can't active the (Action) effect of allied Grand Nature for the rest of this turn."
+    },
+    {
+      "id": "grand_nature_demise_3",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "require": "zone_extract('self', 'HAND', 'count') <= 7",
+      "run": [
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        }
+      ],
+      "text": "If you have 7 or fewer cards in your hand, draw a card."
+    },
+    {
+      "id": "grand_nature_unique_4",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "fieldCannotBeReplaced": true
+        }
+      },
+      "text": "Another field card can't be replaced with this card."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1gq3vmr:1871",
+    "nodes": [
+      {
+        "id": "event_mxvdm7bd_76",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "category": "Arrival",
+          "text": "Perform another Act immediately.",
+          "abilityId": "grand_nature_arrival_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_mxvdm7bd_77",
+        "kind": "action",
+        "x": 416,
+        "y": 128,
+        "data": {
+          "actionType": "extra_act",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxvdm7bd_79",
+        "kind": "event",
+        "x": 1728,
+        "y": 400,
+        "data": {
+          "category": "Action",
+          "flags": [
+            "Instant"
+          ],
+          "text": "Instant: Destroy another allied Grand Nature on the battlefield. If you do, you can't activate the (Action) effect of allied Grand Nature for the rest of this turn.",
+          "abilityId": "grand_nature_action_2",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "guard_config_mxvdm7bd_80",
+        "kind": "guard_config",
+        "x": 1312,
+        "y": 512,
+        "data": {
+          "rules": [
+            {
+              "text": "Requires another allied Grand Nature on the battlefield."
+            }
+          ]
+        }
+      },
+      {
+        "id": "target_read_mxvdm7bd_82",
+        "kind": "target_read",
+        "x": 864,
+        "y": 496,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "target_select_mxvdm7be_83",
+        "kind": "target_select",
+        "x": 32,
+        "y": 384,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "field"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            },
+            "filter": {
+              "exclude": {
+                "self": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_mxvdm7be_84",
+        "kind": "filter",
+        "x": 480,
+        "y": 512,
+        "data": {
+          "filterOp": "exclude"
+        }
+      },
+      {
+        "id": "action_mxvdm7be_88",
+        "kind": "action",
+        "x": 2112,
+        "y": 672,
+        "data": {
+          "actionType": "destroy",
+          "target": "any_ally_field",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "target_select_mxvdm7be_90",
+        "kind": "target_select",
+        "x": 864,
+        "y": 720,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "field"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            },
+            "filter": {
+              "exclude": {
+                "self": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_mxvdm7be_91",
+        "kind": "filter",
+        "x": 1312,
+        "y": 832,
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact",
+          "nameText": "Grand Nature"
+        }
+      },
+      {
+        "id": "filter_mxvdm7be_93",
+        "kind": "filter",
+        "x": 1728,
+        "y": 848,
+        "data": {
+          "filterOp": "exclude"
+        }
+      },
+      {
+        "id": "action_mxvdm7be_96",
+        "kind": "action",
+        "x": 2496,
+        "y": 704,
+        "data": {
+          "actionType": "lock_action_by_name",
+          "target": "self",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxvdm7be_98",
+        "kind": "event",
+        "x": 32,
+        "y": 1232,
+        "data": {
+          "category": "Demise",
+          "text": "If you have 7 or fewer cards in your hand, draw a card.",
+          "abilityId": "grand_nature_demise_3",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "control_if_mxvdm7be_99",
+        "kind": "control_if",
+        "x": 800,
+        "y": 1424,
+        "data": {
+          "condition": "zone_extract('self', 'HAND', 'count') <= 7",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxvdm7be_101",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 1568,
+        "data": {
+          "left": "0",
+          "right": "7"
+        }
+      },
+      {
+        "id": "zone_read_mxvdm7bf_103",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 1552,
+        "data": {
+          "zone": "HAND"
+        }
+      },
+      {
+        "id": "action_mxvdm7bf_105",
+        "kind": "action",
+        "x": 1184,
+        "y": 1440,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxvdm7bf_107",
+        "kind": "event",
+        "x": 32,
+        "y": 1856,
+        "data": {
+          "category": "Unique",
+          "text": "Another field card can't be replaced with this card.",
+          "abilityId": "grand_nature_unique_4",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "aura_mxvdm7bf_108",
+        "kind": "aura",
+        "x": 416,
+        "y": 1888,
+        "data": {
+          "subMode": "restriction_immunity",
+          "restrictionRule": "fieldCannotBeReplaced",
+          "restrictions": {
+            "fieldCannotBeReplaced": true
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxvdm7bd_76",
+        "fp": "execOut",
+        "to": "action_mxvdm7bd_77",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "guard_config_mxvdm7bd_80",
+        "fp": "boolOut",
+        "to": "event_mxvdm7bd_79",
+        "tp": "condIn"
+      },
+      {
+        "from": "target_select_mxvdm7be_83",
+        "fp": "targetOut",
+        "to": "filter_mxvdm7be_84",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxvdm7be_84",
+        "fp": "targetOut",
+        "to": "target_read_mxvdm7bd_82",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_mxvdm7bd_82",
+        "fp": "boolOut",
+        "to": "guard_config_mxvdm7bd_80",
+        "tp": "condIn1"
+      },
+      {
+        "from": "event_mxvdm7bd_79",
+        "fp": "execOut",
+        "to": "action_mxvdm7be_88",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_mxvdm7be_90",
+        "fp": "targetOut",
+        "to": "filter_mxvdm7be_91",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxvdm7be_91",
+        "fp": "targetOut",
+        "to": "filter_mxvdm7be_93",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxvdm7be_93",
+        "fp": "targetOut",
+        "to": "action_mxvdm7be_88",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxvdm7be_88",
+        "fp": "execOut",
+        "to": "action_mxvdm7be_96",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxvdm7be_98",
+        "fp": "execOut",
+        "to": "control_if_mxvdm7be_99",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxvdm7be_101",
+        "fp": "boolOut",
+        "to": "control_if_mxvdm7be_99",
+        "tp": "condIn"
+      },
+      {
+        "from": "zone_read_mxvdm7bf_103",
+        "fp": "varOut",
+        "to": "cond_compare_mxvdm7be_101",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxvdm7be_99",
+        "fp": "thenOut",
+        "to": "action_mxvdm7bf_105",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxvdm7bf_107",
+        "fp": "execOut",
+        "to": "aura_mxvdm7bf_108",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Perform another Act immediately. Instant: Destroy another allied Grand Nature on the battlefield. If you do, you can't active the (Action) effect of allied Grand Nature for the rest of this turn. If you have 7 or fewer cards in your hand, draw a card. Another field card can't be replaced with this card."
+}

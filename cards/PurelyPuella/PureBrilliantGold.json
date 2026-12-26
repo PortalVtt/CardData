@@ -1,0 +1,398 @@
+{
+  "id": "pure-brilliant-gold",
+  "sequenceId": 485,
+  "name": "Pure Brilliant Gold",
+  "type": "Unit",
+  "group": "Purely Puella",
+  "cost": {
+    "regular": 5
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 5
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11075384906412403421/20C5342190072814C79E4267F5E540953DC10C1B/",
+  "abilities": [
+    {
+      "id": "pbg_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "pay": {
+        "dice": 1,
+        "forced": true
+      },
+      "run": [
+        {
+          "if": "context.holding_overgold >= 1",
+          "then": [
+            {
+              "action": "gain_die",
+              "tier": 3,
+              "value": 1,
+              "zone": "unused",
+              "temporary": false
+            }
+          ],
+          "else": [
+            {
+              "action": "gain_die",
+              "tier": 2,
+              "value": 1,
+              "zone": "unused",
+              "temporary": false
+            }
+          ]
+        }
+      ],
+      "text": "Dice(1): Gain a used T2 dice. Overgold(1): Gain a used T3 dice instead."
+    },
+    {
+      "id": "pbg_action_2",
+      "type": "Action",
+      "flags": [
+        "Instant"
+      ],
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "convert_die_gold",
+          "value": 2,
+          "convert_mode": "ally_reg_to_gold",
+          "convertMode": "ally_reg_to_gold"
+        }
+      ],
+      "text": "Instant: Change up to 2 dice with a regular cost to a gold cost."
+    },
+    {
+      "id": "pbg_passive_3",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": "X",
+          "hp": 0,
+          "duration": "turn"
+        }
+      ],
+      "aura": {
+        "target": "self",
+        "atk": "commander.gold_dice_count",
+        "hp": 0
+      },
+      "text": "Gain +X/+0 X is equal to all your dice with gold cost."
+    },
+    {
+      "id": "pbg_demise_4",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "VOID",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "name": "Millionaire"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
+        }
+      ],
+      "text": "Add a Millionaire from your Void to your hand."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "wt6t58:1458",
+    "nodes": [
+      {
+        "id": "event_mxgte844_1260",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "pbg_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Dice(1): Gain a used T2 dice. Overgold(1): Gain a used T3 dice instead. (Action) Instant: Change up to 2 dice with a regular cost to a gold cost. (Passive) Gain +X/+0 X is equal to all your dice with gold cost. (Demise) Add a Millionaire from your Void to your hand."
+        }
+      },
+      {
+        "id": "pay_mxgte844_1261",
+        "kind": "pay",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "costType": "dice",
+          "amount": 1
+        }
+      },
+      {
+        "id": "control_if_mxgte844_1263",
+        "kind": "control_if",
+        "x": 800,
+        "y": 208,
+        "data": {
+          "condition": "context.holding_overgold >= 1"
+        }
+      },
+      {
+        "id": "overgold_hold_check_mxgte844_1265",
+        "kind": "overgold_hold_check",
+        "x": 416,
+        "y": 368
+      },
+      {
+        "id": "action_mxgte844_1267",
+        "kind": "action",
+        "x": 1184,
+        "y": 208,
+        "data": {
+          "actionType": "gain_die",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "tier": 3,
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgte845_1269",
+        "kind": "action",
+        "x": 1184,
+        "y": 496,
+        "data": {
+          "actionType": "gain_die",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "tier": 2,
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgte845_1271",
+        "kind": "event",
+        "x": 32,
+        "y": 848,
+        "data": {
+          "abilityId": "pbg_action_2",
+          "category": "Action",
+          "flags": [
+            "Instant"
+          ],
+          "text": "(Action) Instant: Change up to 2 dice with a regular cost to a gold cost."
+        }
+      },
+      {
+        "id": "action_mxgte845_1272",
+        "kind": "action",
+        "x": 416,
+        "y": 832,
+        "data": {
+          "actionType": "convert_die_gold",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgte845_1274",
+        "kind": "event",
+        "x": 32,
+        "y": 1184,
+        "data": {
+          "abilityId": "pbg_passive_3",
+          "category": "Passive",
+          "text": "(Passive) Gain +X/+0 X is equal to all your dice with gold cost."
+        }
+      },
+      {
+        "id": "aura_mxgte845_1275",
+        "kind": "aura",
+        "x": 416,
+        "y": 1248,
+        "data": {
+          "subMode": "stat_keyword",
+          "target": "self",
+          "atk": "commander.gold_dice_count",
+          "hp": 0
+        }
+      },
+      {
+        "id": "board_data_mxgte845_1277",
+        "kind": "board_data",
+        "x": 32,
+        "y": 1440,
+        "data": {
+          "field": "commander.gold_dice_count"
+        }
+      },
+      {
+        "id": "action_mxgte845_1279",
+        "kind": "action",
+        "x": 800,
+        "y": 1360,
+        "data": {
+          "actionType": "buff",
+          "atk": "X",
+          "hp": 0,
+          "duration": "turn",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgte845_1281",
+        "kind": "board_data",
+        "x": 416,
+        "y": 1616,
+        "data": {
+          "field": "X"
+        }
+      },
+      {
+        "id": "event_mxgte845_1283",
+        "kind": "event",
+        "x": 32,
+        "y": 1968,
+        "data": {
+          "abilityId": "pbg_demise_4",
+          "category": "Demise",
+          "text": "(Demise) Add a Millionaire from your Void to your hand."
+        }
+      },
+      {
+        "id": "action_mxgte845_1284",
+        "kind": "action",
+        "x": 416,
+        "y": 1904,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "VOID",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Millionaire",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgte845_1286",
+        "kind": "action",
+        "x": 800,
+        "y": 1904,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "VOID"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgte844_1260",
+        "fp": "execOut",
+        "to": "pay_mxgte844_1261",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxgte844_1261",
+        "fp": "execOut",
+        "to": "control_if_mxgte844_1263",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_mxgte844_1265",
+        "fp": "boolOut",
+        "to": "control_if_mxgte844_1263",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxgte844_1263",
+        "fp": "thenOut",
+        "to": "action_mxgte844_1267",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxgte844_1263",
+        "fp": "elseOut",
+        "to": "action_mxgte845_1269",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgte845_1271",
+        "fp": "execOut",
+        "to": "action_mxgte845_1272",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgte845_1274",
+        "fp": "execOut",
+        "to": "aura_mxgte845_1275",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgte845_1277",
+        "fp": "varOut",
+        "to": "aura_mxgte845_1275",
+        "tp": "atkIn"
+      },
+      {
+        "from": "aura_mxgte845_1275",
+        "fp": "execOut",
+        "to": "action_mxgte845_1279",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgte845_1281",
+        "fp": "varOut",
+        "to": "action_mxgte845_1279",
+        "tp": "atkIn"
+      },
+      {
+        "from": "event_mxgte845_1283",
+        "fp": "execOut",
+        "to": "action_mxgte845_1284",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgte845_1284",
+        "fp": "execOut",
+        "to": "action_mxgte845_1286",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgte845_1284",
+        "fp": "targetOut",
+        "to": "action_mxgte845_1286",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Dice(1): Gain a used T2 dice. Overgold(1): Gain a used T3 dice instead. Instant: Change up to 2 dice with a regular cost to a gold cost. Gain +X/+0 X is equal to all your dice with gold cost. Add a Millionaire from your Void to your hand."
+}

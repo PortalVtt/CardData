@@ -1,0 +1,227 @@
+{
+  "id": "bizarre-biolab",
+  "sequenceId": 241,
+  "name": "Bizarre Biolab",
+  "type": "Building",
+  "group": "Necro Biologic",
+  "cost": {
+    "regular": 4
+  },
+  "stats": {
+    "hp": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11121508095950871226/0AEA8B9B029924682829B20FEEAA52B667CD6968/",
+  "abilities": [
+    {
+      "id": "bizarre_biolab_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Necro Biologic"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
+        }
+      ],
+      "text": "Add a Necro Biologic card that isn't Bizarre Biolab from your Deck to your hand."
+    },
+    {
+      "id": "bizarre_biolab_reaction_2",
+      "type": "Reaction",
+      "trigger": "CardTransformed",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "copy_target": "triggered_card",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "When an enemy unit tranforms to Necro Biologic \"Subject\", you can create a copy of it. Deploy it.",
+      "triggerFilterSide": "enemy"
+    },
+    {
+      "id": "bizarre_biolab_passive_3",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": "all_allies",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "negate_ability",
+        "negateScope": "category",
+        "negateCategory": "Reaction"
+      },
+      "text": "Negate the (Reaction) effect of all allied Necro Biologic \"Subject\" on the battlefield."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "u6rxuo:1098",
+    "nodes": [
+      {
+        "id": "event_mxgt6kzp_76105",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "abilityId": "bizarre_biolab_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Add a Necro Biologic card that isn't Bizarre Biolab from your Deck to your hand."
+        }
+      },
+      {
+        "id": "action_mxgt6kzp_76106",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "stealMode": "deck_top",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Necro Biologic",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt6kzp_76108",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK"
+        }
+      },
+      {
+        "id": "event_mxgt6kzp_76111",
+        "kind": "event",
+        "x": 32,
+        "y": 496,
+        "data": {
+          "abilityId": "bizarre_biolab_reaction_2",
+          "category": "Reaction",
+          "trigger": "CardTransformed",
+          "text": "(Reaction) When an enemy unit tranforms to Necro Biologic \"Subject\", you can create a copy of it. Deploy it."
+        }
+      },
+      {
+        "id": "action_mxgt6kzp_76112",
+        "kind": "action",
+        "x": 416,
+        "y": 448,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "createMode": "copy_target",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "copyTarget": "triggered_card"
+        }
+      },
+      {
+        "id": "action_mxgt6kzp_76114",
+        "kind": "action",
+        "x": 800,
+        "y": 464,
+        "data": {
+          "actionType": "deploy"
+        }
+      },
+      {
+        "id": "event_mxgt6kzp_76117",
+        "kind": "event",
+        "x": 32,
+        "y": 880,
+        "data": {
+          "abilityId": "bizarre_biolab_passive_3",
+          "category": "Passive",
+          "text": "(Passive) Negate the (Reaction) effect of all allied Necro Biologic \"Subject\" on the battlefield."
+        }
+      },
+      {
+        "id": "aura_mxgt6kzp_76118",
+        "kind": "aura",
+        "x": 416,
+        "y": 832,
+        "data": {
+          "subMode": "negate_ability",
+          "target": "all_allies",
+          "negateCategory": "Reaction"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt6kzp_76105",
+        "fp": "execOut",
+        "to": "action_mxgt6kzp_76106",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt6kzp_76106",
+        "fp": "execOut",
+        "to": "action_mxgt6kzp_76108",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt6kzp_76106",
+        "fp": "targetOut",
+        "to": "action_mxgt6kzp_76108",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgt6kzp_76111",
+        "fp": "execOut",
+        "to": "action_mxgt6kzp_76112",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt6kzp_76112",
+        "fp": "execOut",
+        "to": "action_mxgt6kzp_76114",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt6kzp_76112",
+        "fp": "targetOut",
+        "to": "action_mxgt6kzp_76114",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgt6kzp_76117",
+        "fp": "execOut",
+        "to": "aura_mxgt6kzp_76118",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Add a Necro Biologic card that isn't Bizarre Biolab from your Deck to your hand. When an enemy unit tranforms to Necro Biologic \"Subject\", you can create a copy of it. Deploy it. Negate the (Reaction) effect of all allied Necro Biologic \"Subject\" on the battlefield."
+}

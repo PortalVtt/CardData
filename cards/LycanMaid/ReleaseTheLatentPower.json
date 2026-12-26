@@ -1,0 +1,230 @@
+{
+  "id": "release-the-latent-power",
+  "sequenceId": 386,
+  "name": "Release The Latent Power",
+  "type": "Support",
+  "group": "Lycan Maid",
+  "cost": {
+    "regular": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/10501253288452494903/3ED1F910BC6E2D75B0953D5864C830F421CE0C7C/",
+  "abilities": [
+    {
+      "id": "release_latent_power_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "any_ally",
+          "to_zone": "SCRAPYARD",
+          "to_side": "self"
+        },
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Lycan Maid",
+            "type": "unit",
+            "min_cost": 5
+          }
+        },
+        {
+          "action": "deploy",
+          "target": "searched_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": true
+        },
+        {
+          "action": "set_stat",
+          "target": "searched_cards",
+          "atk": 3,
+          "hp": 4,
+          "costValue": 3
+        },
+        {
+          "action": "grant_ability",
+          "target": "searched_cards",
+          "duration": "perm",
+          "granted_category": "Demise",
+          "granted_trigger": "Strike(Before)",
+          "run": []
+        }
+      ],
+      "text": "Send an allied Lycan Maid unit to SY, then soft deploy a Lycan Maid unit with a cost 5 or higher from your Deck, but it becomes cost 3 3/4 and replace the (Demise) effect of it with the following effect. - (Demise) Shuffle this card into your Deck instead of sending it to SY."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1ine8vi:890",
+    "nodes": [
+      {
+        "id": "event_mxgt0ncf_65716",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "release_latent_power_play_1",
+          "category": "Play",
+          "text": "Send an allied Lycan Maid unit to SY, then soft deploy a Lycan Maid unit with a cost 5 or higher from your Deck, but it becomes cost 3 3/4 and replace the (Demise) effect of it with the following effect. - (Demise) Shuffle this card into your Deck instead of sending it to SY."
+        }
+      },
+      {
+        "id": "action_mxgt0ncf_65717",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "target": "any_ally",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "SCRAPYARD",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_mxgt0ncf_65719",
+        "kind": "action",
+        "x": 800,
+        "y": 192,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "stealMode": "deck_top",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Lycan Maid",
+          "poolType": "unit",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "filter_mxgt0ncf_65721",
+        "kind": "filter",
+        "x": 416,
+        "y": 400,
+        "data": {
+          "filterOp": "cost",
+          "costMode": "min",
+          "costValue": 5
+        }
+      },
+      {
+        "id": "action_mxgt0ncf_65723",
+        "kind": "action",
+        "x": 1184,
+        "y": 224,
+        "data": {
+          "actionType": "deploy",
+          "softDeploy": true
+        }
+      },
+      {
+        "id": "action_mxgt0ncf_65726",
+        "kind": "action",
+        "x": 1568,
+        "y": 160,
+        "data": {
+          "actionType": "set_stat",
+          "target": "searched_cards",
+          "atk": 3,
+          "hp": 4,
+          "cost": 3,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt0ncf_65729",
+        "kind": "action",
+        "x": 1952,
+        "y": 192,
+        "data": {
+          "actionType": "grant_ability",
+          "target": "searched_cards",
+          "duration": "perm",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt0ncf_65716",
+        "fp": "execOut",
+        "to": "action_mxgt0ncf_65717",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0ncf_65717",
+        "fp": "execOut",
+        "to": "action_mxgt0ncf_65719",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_mxgt0ncf_65721",
+        "fp": "filterOut",
+        "to": "action_mxgt0ncf_65719",
+        "tp": "filterIn"
+      },
+      {
+        "from": "action_mxgt0ncf_65719",
+        "fp": "execOut",
+        "to": "action_mxgt0ncf_65723",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0ncf_65719",
+        "fp": "targetOut",
+        "to": "action_mxgt0ncf_65723",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt0ncf_65723",
+        "fp": "execOut",
+        "to": "action_mxgt0ncf_65726",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0ncf_65719",
+        "fp": "targetOut",
+        "to": "action_mxgt0ncf_65726",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt0ncf_65726",
+        "fp": "execOut",
+        "to": "action_mxgt0ncf_65729",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0ncf_65719",
+        "fp": "targetOut",
+        "to": "action_mxgt0ncf_65729",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Send an allied Lycan Maid unit to SY, then soft deploy a Lycan Maid unit with a cost 5 or higher from your Deck, but it becomes cost 3 3/4 and replace the (Demise) effect of it with the following effect. - (Demise) Shuffle this card into your Deck instead of sending it to SY."
+}

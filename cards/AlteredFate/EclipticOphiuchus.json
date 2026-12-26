@@ -1,0 +1,331 @@
+{
+  "id": "ecliptic-ophiuchus",
+  "sequenceId": 290,
+  "name": "Ecliptic Ophiuchus",
+  "type": "Unit",
+  "group": "Altered Fate",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17415723085759385772/18F876DA84FD74A4B18698E141370423C41110B7/",
+  "abilities": [
+    {
+      "id": "ecliptic_ophiuchus_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "require": "board.other_units >= 3",
+      "run": [
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        }
+      ],
+      "text": "If there are at least 3 units on the battlefield (except this card), draw a card."
+    },
+    {
+      "id": "ecliptic_ophiuchus_arrival_2",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "require": "board.buildings >= 3",
+      "run": [
+        {
+          "action": "damage",
+          "target": "any_enemy",
+          "value": 3
+        }
+      ],
+      "text": "If there are at least 3 buildings on the battlefield, deal 3 damage to an enemy card in this lane."
+    },
+    {
+      "id": "ecliptic_ophiuchus_arrival_3",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "require": "board.fields >= 3",
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 1,
+          "hp": 1,
+          "permanent": true
+        }
+      ],
+      "text": "If there are at least 3 fields on the battlefield, gain +1/+1."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "8keomw:806",
+    "nodes": [
+      {
+        "id": "event_mxgsg9h8_14990",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "ecliptic_ophiuchus_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) If there are at least 3 units on the battlefield (except this card), draw a card."
+        }
+      },
+      {
+        "id": "control_if_mxgsg9h8_14991",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "board.other_units >= 3",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsg9h8_14993",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "3"
+        }
+      },
+      {
+        "id": "board_data_mxgsg9h8_14995",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "board.other_units"
+        }
+      },
+      {
+        "id": "action_mxgsg9h8_14997",
+        "kind": "action",
+        "x": 1184,
+        "y": 144,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsg9h8_14999",
+        "kind": "event",
+        "x": 32,
+        "y": 576,
+        "data": {
+          "abilityId": "ecliptic_ophiuchus_arrival_2",
+          "category": "Arrival",
+          "text": "(Arrival) If there are at least 3 buildings on the battlefield, deal 3 damage to an enemy card."
+        }
+      },
+      {
+        "id": "control_if_mxgsg9h8_15000",
+        "kind": "control_if",
+        "x": 800,
+        "y": 688,
+        "data": {
+          "condition": "board.buildings >= 3",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsg9h8_15002",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 816,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "3"
+        }
+      },
+      {
+        "id": "board_data_mxgsg9h9_15004",
+        "kind": "board_data",
+        "x": 32,
+        "y": 832,
+        "data": {
+          "field": "board.buildings"
+        }
+      },
+      {
+        "id": "action_mxgsg9h9_15006",
+        "kind": "action",
+        "x": 1184,
+        "y": 672,
+        "data": {
+          "actionType": "damage",
+          "target": "any_enemy",
+          "value": 3,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "event_mxgsg9h9_15008",
+        "kind": "event",
+        "x": 32,
+        "y": 1120,
+        "data": {
+          "abilityId": "ecliptic_ophiuchus_arrival_3",
+          "category": "Arrival",
+          "text": "(Arrival) If there are at least 3 fields on the battlefield, gain +1/+1."
+        }
+      },
+      {
+        "id": "control_if_mxgsg9h9_15009",
+        "kind": "control_if",
+        "x": 800,
+        "y": 1232,
+        "data": {
+          "condition": "board.fields >= 3",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsg9h9_15011",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 1360,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "3"
+        }
+      },
+      {
+        "id": "board_data_mxgsg9h9_15013",
+        "kind": "board_data",
+        "x": 32,
+        "y": 1376,
+        "data": {
+          "field": "board.fields"
+        }
+      },
+      {
+        "id": "action_mxgsg9h9_15015",
+        "kind": "action",
+        "x": 1184,
+        "y": 1152,
+        "data": {
+          "actionType": "buff",
+          "atk": 1,
+          "hp": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsg9h8_14990",
+        "fp": "execOut",
+        "to": "control_if_mxgsg9h8_14991",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsg9h8_14993",
+        "fp": "boolOut",
+        "to": "control_if_mxgsg9h8_14991",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsg9h8_14995",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsg9h8_14993",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsg9h8_14991",
+        "fp": "thenOut",
+        "to": "action_mxgsg9h8_14997",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsg9h8_14999",
+        "fp": "execOut",
+        "to": "control_if_mxgsg9h8_15000",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsg9h8_15002",
+        "fp": "boolOut",
+        "to": "control_if_mxgsg9h8_15000",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsg9h9_15004",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsg9h8_15002",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsg9h8_15000",
+        "fp": "thenOut",
+        "to": "action_mxgsg9h9_15006",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsg9h9_15008",
+        "fp": "execOut",
+        "to": "control_if_mxgsg9h9_15009",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsg9h9_15011",
+        "fp": "boolOut",
+        "to": "control_if_mxgsg9h9_15009",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsg9h9_15013",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsg9h9_15011",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsg9h9_15009",
+        "fp": "thenOut",
+        "to": "action_mxgsg9h9_15015",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "If there are at least 3 units on the battlefield (except this card), draw a card. If there are at least 3 buildings on the battlefield, deal 3 damage to an enemy card in this lane. If there are at least 3 fields on the battlefield, gain +1/+1."
+}

@@ -1,0 +1,212 @@
+{
+  "id": "novice-keyboard",
+  "sequenceId": 166,
+  "name": "Novice Keyboard",
+  "type": "Unit",
+  "group": "Girl Band Rocky",
+  "cost": {
+    "regular": 1
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/9817785347445936355/3D632FA06BEE3375F7372160C688562E1C444127/",
+  "abilities": [
+    {
+      "id": "novice_keyboard_passive_1",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": "X",
+          "hp": 0,
+          "duration": "turn"
+        }
+      ],
+      "aura": {
+        "target": "self",
+        "atk": "max(0, (board.ally.count_group('Girl Band Rocky')) - 1)",
+        "hp": 0
+      },
+      "text": "This card's ATK is equal to its base ATK plus the number of other Girl Band Rocky allied units with a different name."
+    },
+    {
+      "id": "novice_keyboard_passive_2",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "damage_mod",
+        "damageModKind": "multiply_all",
+        "damageModValue": 0.5
+      },
+      "text": "The strike damage of this card is halved. (rounded down)"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "2fl2yy:652",
+    "nodes": [
+      {
+        "id": "event_mxgst43k_48943",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "novice_keyboard_passive_1",
+          "category": "Passive",
+          "text": "(Passive) This card's ATK is equal to its base ATK plus the number of other Girl Band Rocky allied units with a different name."
+        }
+      },
+      {
+        "id": "aura_mxgst43k_48944",
+        "kind": "aura",
+        "x": 1184,
+        "y": 96,
+        "data": {
+          "subMode": "stat_keyword",
+          "target": "self",
+          "atk": "max(0, board.ally.count_group('Girl Band Rocky') - 1)",
+          "hp": 0
+        }
+      },
+      {
+        "id": "math_expr_mxgst43k_48946",
+        "kind": "math_expr",
+        "x": 800,
+        "y": 272,
+        "data": {
+          "mathOp": "max",
+          "valA": "0",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "math_expr_mxgst43k_48948",
+        "kind": "math_expr",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "mathOp": "sub",
+          "valA": "0",
+          "valB": "1"
+        }
+      },
+      {
+        "id": "let_var_mxgst43k_48950",
+        "kind": "let_var",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_group('Girl Band Rocky')"
+        }
+      },
+      {
+        "id": "action_mxgst43k_48952",
+        "kind": "action",
+        "x": 1568,
+        "y": 208,
+        "data": {
+          "actionType": "buff",
+          "atk": "X",
+          "hp": 0,
+          "duration": "turn",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgst43k_48954",
+        "kind": "board_data",
+        "x": 1184,
+        "y": 464,
+        "data": {
+          "field": "X"
+        }
+      },
+      {
+        "id": "event_mxgst43k_48956",
+        "kind": "event",
+        "x": 32,
+        "y": 800,
+        "data": {
+          "abilityId": "novice_keyboard_passive_2",
+          "category": "Passive",
+          "text": "(Passive) The strike damage of this card is halved. (rounded down)"
+        }
+      },
+      {
+        "id": "aura_mxgst43k_48957",
+        "kind": "aura",
+        "x": 416,
+        "y": 752,
+        "data": {
+          "subMode": "damage_mod",
+          "damageModKind": "multiply_all",
+          "damageModValue": 0.5
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgst43k_48943",
+        "fp": "execOut",
+        "to": "aura_mxgst43k_48944",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgst43k_48946",
+        "fp": "varOut",
+        "to": "aura_mxgst43k_48944",
+        "tp": "atkIn"
+      },
+      {
+        "from": "math_expr_mxgst43k_48948",
+        "fp": "varOut",
+        "to": "math_expr_mxgst43k_48946",
+        "tp": "valIn2"
+      },
+      {
+        "from": "let_var_mxgst43k_48950",
+        "fp": "varOut",
+        "to": "math_expr_mxgst43k_48948",
+        "tp": "valIn1"
+      },
+      {
+        "from": "aura_mxgst43k_48944",
+        "fp": "execOut",
+        "to": "action_mxgst43k_48952",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgst43k_48954",
+        "fp": "varOut",
+        "to": "action_mxgst43k_48952",
+        "tp": "atkIn"
+      },
+      {
+        "from": "event_mxgst43k_48956",
+        "fp": "execOut",
+        "to": "aura_mxgst43k_48957",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "This card's ATK is equal to its base ATK plus the number of other Girl Band Rocky allied units with a different name. The strike damage of this card is halved. (rounded down)"
+}

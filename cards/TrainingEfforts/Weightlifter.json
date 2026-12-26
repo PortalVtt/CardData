@@ -1,0 +1,249 @@
+{
+  "id": "weightlifter",
+  "sequenceId": 572,
+  "name": "Weightlifter",
+  "type": "Unit",
+  "group": "Training Efforts",
+  "cost": {
+    "regular": 4,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 1,
+    "hp": 5
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/10147658656445790178/833B0A9465E1B724E90A1E449793C7C0735CD7FC/",
+  "abilities": [
+    {
+      "id": "weightlifter_arrival_1",
+      "type": "Arrival",
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 2,
+          "hp": 0
+        }
+      ],
+      "text": "Gain +2/+0.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "weightlifter_reaction_2",
+      "type": "Reaction",
+      "trigger": "StatChanged",
+      "triggerStatScope": "self",
+      "triggerStatKind": "atk",
+      "triggerStatDirection": "gained",
+      "triggerStatSource": "active_effect",
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 2,
+          "hp": 0
+        }
+      ],
+      "text": "When this card gains ATK from an active effect, gain +2/+0.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "weightlifter_reaction_3",
+      "type": "Reaction",
+      "trigger": "Strike(Clash)",
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_commander",
+          "value": "source.atk"
+        }
+      ],
+      "text": "Strike(Clash): Deal X damage to an enemy commander. X is equal to this card's ATK.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "weightlifter_demise_4",
+      "type": "Demise",
+      "require": "source.atk >= 5",
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "replacement",
+        "replaceEvent": "send_to_sy",
+        "replaceOutcome": "deploy_self",
+        "value": 1,
+        "once": false,
+        "activeIf": "source.atk >= 5"
+      },
+      "text": "If this card has 5 or more ATK, soft deploy this card instead of sending it to SY.",
+      "textDisplayOnly": true
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1n15sd7:1126",
+    "nodes": [
+      {
+        "id": "wl_arr",
+        "kind": "event",
+        "x": 40,
+        "y": 40,
+        "data": {
+          "abilityId": "weightlifter_arrival_1",
+          "category": "Arrival",
+          "text": "Gain +2/+0."
+        }
+      },
+      {
+        "id": "wl_b1",
+        "kind": "action",
+        "x": 360,
+        "y": 40,
+        "data": {
+          "actionType": "buff",
+          "atk": 2,
+          "hp": 0
+        }
+      },
+      {
+        "id": "wl_stat",
+        "kind": "event",
+        "x": 40,
+        "y": 260,
+        "data": {
+          "abilityId": "weightlifter_reaction_2",
+          "category": "Reaction",
+          "trigger": "StatChanged",
+          "triggerStatScope": "self",
+          "triggerStatKind": "atk",
+          "triggerStatDirection": "gained",
+          "triggerStatSource": "active_effect",
+          "triggerStatIgnoreOwnAbility": true,
+          "text": "When this card gains ATK from an active effect, gain +2/+0."
+        }
+      },
+      {
+        "id": "wl_b2",
+        "kind": "action",
+        "x": 420,
+        "y": 260,
+        "data": {
+          "actionType": "buff",
+          "atk": 2,
+          "hp": 0
+        }
+      },
+      {
+        "id": "wl_clash",
+        "kind": "event",
+        "x": 40,
+        "y": 480,
+        "data": {
+          "abilityId": "weightlifter_reaction_3",
+          "category": "Reaction",
+          "trigger": "Strike(Clash)",
+          "text": "Strike(Clash): Deal X damage to an enemy commander. X is equal to this card's ATK."
+        }
+      },
+      {
+        "id": "wl_satk",
+        "kind": "board_data",
+        "x": 40,
+        "y": 660,
+        "data": {
+          "field": "source.atk"
+        }
+      },
+      {
+        "id": "wl_dmg",
+        "kind": "action",
+        "x": 420,
+        "y": 480,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_commander"
+        }
+      },
+      {
+        "id": "wl_dem",
+        "kind": "event",
+        "x": 40,
+        "y": 860,
+        "data": {
+          "abilityId": "weightlifter_demise_4",
+          "category": "Demise",
+          "text": "If this card has 5 or more ATK, soft deploy this card instead of sending it to SY."
+        }
+      },
+      {
+        "id": "wl_cmp5",
+        "kind": "cond_compare",
+        "x": 40,
+        "y": 1060,
+        "data": {
+          "op": ">=",
+          "right": 5
+        }
+      },
+      {
+        "id": "wl_rep",
+        "kind": "aura",
+        "x": 420,
+        "y": 860,
+        "data": {
+          "subMode": "replacement",
+          "replaceOutcome": "deploy_self"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "wl_arr",
+        "fp": "execOut",
+        "to": "wl_b1",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "wl_stat",
+        "fp": "execOut",
+        "to": "wl_b2",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "wl_clash",
+        "fp": "execOut",
+        "to": "wl_dmg",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "wl_satk",
+        "fp": "varOut",
+        "to": "wl_dmg",
+        "tp": "valIn"
+      },
+      {
+        "from": "wl_satk",
+        "fp": "varOut",
+        "to": "wl_cmp5",
+        "tp": "leftIn"
+      },
+      {
+        "from": "wl_dem",
+        "fp": "execOut",
+        "to": "wl_rep",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "wl_cmp5",
+        "fp": "boolOut",
+        "to": "wl_rep",
+        "tp": "condIn"
+      }
+    ]
+  }
+}

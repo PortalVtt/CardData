@@ -1,0 +1,288 @@
+{
+  "id": "yankee-traitor",
+  "sequenceId": 289,
+  "name": "Yankee Traitor",
+  "type": "Unit",
+  "group": "Altered Fate",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11668581139558469385/DB05942330C4AFBA27D737F7F642B35D92527440/",
+  "abilities": [
+    {
+      "id": "yankee_traitor_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "board.ally.units >= 1",
+          "then": [
+            {
+              "action": "move_zone",
+              "target": "any_ally",
+              "to_zone": "HAND",
+              "to_side": "self"
+            }
+          ],
+          "else": [
+            {
+              "action": "move_zone",
+              "target": "self",
+              "to_zone": "VOID",
+              "to_side": "self"
+            }
+          ]
+        }
+      ],
+      "text": "You must add an allied unit from the battlefield to your hand. Otherwise void this card."
+    },
+    {
+      "id": "yankee_traitor_reaction_2",
+      "type": "Reaction",
+      "trigger": "CardRecalled",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Hand",
+        "to": "Scrapyard"
+      },
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "any_ally",
+          "to_zone": "SCRAPYARD",
+          "to_side": "self"
+        },
+        {
+          "action": "destroy",
+          "target": "any_enemy"
+        }
+      ],
+      "text": "If this card added to your hand not from the Deck, Hand(Scrapyard): Send an allied card (except field) to SY then destroy an enemy card."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "hqi4od:825",
+    "nodes": [
+      {
+        "id": "event_mxgsg95a_14813",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "category": "Arrival",
+          "text": "(Arrival) You must add an allied unit from the battlefield to your hand. Otherwise void this card.",
+          "abilityId": "yankee_traitor_arrival_1"
+        }
+      },
+      {
+        "id": "control_if_mxgsg95a_14814",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "board.ally.units >= 1"
+        }
+      },
+      {
+        "id": "cond_compare_mxgsg95a_14816",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgsg95a_14818",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "board.ally.units"
+        }
+      },
+      {
+        "id": "action_mxgsg95a_14820",
+        "kind": "action",
+        "x": 1184,
+        "y": 96,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "any_ally",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "action_mxgsg95a_14822",
+        "kind": "action",
+        "x": 1184,
+        "y": 480,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "toZone": "VOID",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsg95a_14824",
+        "kind": "event",
+        "x": 32,
+        "y": 928,
+        "data": {
+          "category": "Reaction",
+          "trigger": "CardRecalled",
+          "fromZone": "Hand",
+          "toZone": "Scrapyard",
+          "text": "(Reaction) If this card added to your hand not from the Deck, Hand(Scrapyard): Send an allied card (except field) to SY then destroy an enemy card.",
+          "abilityId": "yankee_traitor_reaction_2"
+        }
+      },
+      {
+        "id": "action_mxgsg95a_14825",
+        "kind": "action",
+        "x": 416,
+        "y": 880,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "any_ally",
+          "toZone": "SCRAPYARD",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "action_mxgsg95a_14827",
+        "kind": "action",
+        "x": 800,
+        "y": 912,
+        "data": {
+          "actionType": "destroy",
+          "target": "any_enemy",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsg95a_14813",
+        "fp": "execOut",
+        "to": "control_if_mxgsg95a_14814",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsg95a_14816",
+        "fp": "boolOut",
+        "to": "control_if_mxgsg95a_14814",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsg95a_14818",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsg95a_14816",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsg95a_14814",
+        "fp": "thenOut",
+        "to": "action_mxgsg95a_14820",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxgsg95a_14814",
+        "fp": "elseOut",
+        "to": "action_mxgsg95a_14822",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsg95a_14824",
+        "fp": "execOut",
+        "to": "action_mxgsg95a_14825",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsg95a_14825",
+        "fp": "execOut",
+        "to": "action_mxgsg95a_14827",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "You must add an allied unit from the battlefield to your hand. Otherwise void this card. If this card added to your hand not from the Deck, Hand(Scrapyard): Send an allied card (except field) to SY then destroy an enemy card."
+}

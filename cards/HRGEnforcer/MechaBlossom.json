@@ -1,0 +1,334 @@
+{
+  "id": "mecha-blossom",
+  "sequenceId": 1002,
+  "name": "Mecha Blossom",
+  "type": "Unit",
+  "group": "HRG Enforcer",
+  "cost": {
+    "regular": 4
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13361738983468109082/E14A812BB7A28B76CB97957A839D0BE4E247F8BA/",
+  "abilities": [
+    {
+      "id": "mecha_blossom_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "heal",
+          "target": "all_allies",
+          "value": 2
+        },
+        {
+          "action": "search",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "unit",
+            "max_cost": 2
+          }
+        },
+        {
+          "action": "deploy",
+          "target": "searched_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "Heal 2 HP to all allied cards, then deploy a unit that costs 2 or less from your SY."
+    },
+    {
+      "id": "mecha_blossom_unique_2",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "board.ally.count_name('Hattie the Supporter') >= 1",
+          "then": [
+            {
+              "action": "move_zone",
+              "target": {
+                "select": "any_ally",
+                "target_spec": {
+                  "scope": {
+                    "side": "ally",
+                    "kinds": [
+                      "unit"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "any"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "player",
+                    "count": 1
+                  },
+                  "order": {}
+                }
+              },
+              "to_zone": "RESERVE",
+              "to_side": "self"
+            }
+          ],
+          "else": [
+            {
+              "action": "move_zone",
+              "target": "self",
+              "to_zone": "HAND",
+              "to_side": "self"
+            }
+          ]
+        }
+      ],
+      "text": "When this card is deployed from your hand, you must send an allied Hattie the Supporter to your reserve. If you can't, add this card to your hand."
+    },
+    {
+      "id": "mecha_blossom_unique_3",
+      "type": "Unique",
+      "text": "This card can be transformed into Blossom H Machina."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "xndn3q:1083",
+    "nodes": [
+      {
+        "id": "event_mxgsv8hl_55302",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "abilityId": "mecha_blossom_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Heal 2 HP to all allied cards, then deploy a unit that costs 2 or less from your SY."
+        }
+      },
+      {
+        "id": "action_mxgsv8hl_55303",
+        "kind": "action",
+        "x": 416,
+        "y": 64,
+        "data": {
+          "actionType": "heal",
+          "target": "all_allies",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsv8hl_55305",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolType": "unit",
+          "costFilterMode": "max",
+          "poolMaxCost": "2",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsv8hl_55307",
+        "kind": "action",
+        "x": 1184,
+        "y": 64,
+        "data": {
+          "actionType": "deploy"
+        }
+      },
+      {
+        "id": "event_mxgsv8hl_55310",
+        "kind": "event",
+        "x": 32,
+        "y": 480,
+        "data": {
+          "abilityId": "mecha_blossom_unique_2",
+          "category": "Unique",
+          "text": "(Unique) When this card is deployed from your hand, you must send an allied Hattie the Supporter to your reserve. If you can't, add this card to your hand."
+        }
+      },
+      {
+        "id": "control_if_mxgsv8hl_55311",
+        "kind": "control_if",
+        "x": 800,
+        "y": 592,
+        "data": {
+          "condition": "board.ally.count_name('Hattie the Supporter') >= 1"
+        }
+      },
+      {
+        "id": "cond_compare_mxgsv8hl_55313",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 720,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "let_var_mxgsv8hl_55315",
+        "kind": "let_var",
+        "x": 32,
+        "y": 736,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Hattie the Supporter')"
+        }
+      },
+      {
+        "id": "action_mxgsv8hl_55317",
+        "kind": "action",
+        "x": 1216,
+        "y": 928,
+        "data": {
+          "actionType": "move_zone",
+          "target": "any_ally",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "RESERVE",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "target_select_mxgsv8hl_55319",
+        "kind": "target_select",
+        "x": 800,
+        "y": 880,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "action_mxgsv8hm_55321",
+        "kind": "action",
+        "x": 1216,
+        "y": 544,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsv8hl_55302",
+        "fp": "execOut",
+        "to": "action_mxgsv8hl_55303",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsv8hl_55303",
+        "fp": "execOut",
+        "to": "action_mxgsv8hl_55305",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsv8hl_55305",
+        "fp": "execOut",
+        "to": "action_mxgsv8hl_55307",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsv8hl_55305",
+        "fp": "targetOut",
+        "to": "action_mxgsv8hl_55307",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgsv8hl_55310",
+        "fp": "execOut",
+        "to": "control_if_mxgsv8hl_55311",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsv8hl_55313",
+        "fp": "boolOut",
+        "to": "control_if_mxgsv8hl_55311",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgsv8hl_55315",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsv8hl_55313",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsv8hl_55311",
+        "fp": "thenOut",
+        "to": "action_mxgsv8hl_55317",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_mxgsv8hl_55319",
+        "fp": "targetOut",
+        "to": "action_mxgsv8hl_55317",
+        "tp": "targetIn"
+      },
+      {
+        "from": "control_if_mxgsv8hl_55311",
+        "fp": "elseOut",
+        "to": "action_mxgsv8hm_55321",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Heal 2 HP to all allied cards, then deploy a unit that costs 2 or less from your SY. When this card is deployed from your hand, you must send an allied Hattie the Supporter to your reserve. If you can't, add this card to your hand. This card can be transformed into Blossom H Machina."
+}

@@ -1,0 +1,202 @@
+{
+  "id": "plain-rice",
+  "sequenceId": 174,
+  "name": "Plain Rice",
+  "type": "Unit",
+  "group": "Delicious Frenzy",
+  "cost": {
+    "regular": 1
+  },
+  "stats": {
+    "atk": 0,
+    "hp": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2483255848379139376/CCD990E9080E62AC6ABF6D56DE147DD21C766411/",
+  "abilities": [
+    {
+      "id": "plain_rice_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "recover_die",
+          "value": 1
+        }
+      ],
+      "text": "Recovery 1 dice."
+    },
+    {
+      "id": "plain_rice_unique_2",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "require": "board.ally.count_name('Bill') == 0",
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "Bill",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "RESERVE",
+          "soft_deploy": false
+        }
+      ],
+      "text": "When this card is placed on your side of the battlefield while you don't have an ally Bill on reserve, place a Bill to your reserve."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1vatkbs:579",
+    "nodes": [
+      {
+        "id": "event_mxgso8tp_39427",
+        "kind": "event",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "abilityId": "plain_rice_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Recovery 1 dice."
+        }
+      },
+      {
+        "id": "action_mxgso8tp_39428",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "recover_die",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgso8tp_39430",
+        "kind": "event",
+        "x": 32,
+        "y": 384,
+        "data": {
+          "abilityId": "plain_rice_unique_2",
+          "category": "Unique",
+          "text": "(Unique) When this card is placed on your side of the battlefield while you don't have an ally Bill on reserve, place a Bill to your reserve."
+        }
+      },
+      {
+        "id": "control_if_mxgso8tp_39431",
+        "kind": "control_if",
+        "x": 800,
+        "y": 496,
+        "data": {
+          "condition": "board.ally.count_name('Bill') == 0",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgso8tp_39433",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 624,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "0"
+        }
+      },
+      {
+        "id": "let_var_mxgso8tp_39435",
+        "kind": "let_var",
+        "x": 32,
+        "y": 640,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Bill')"
+        }
+      },
+      {
+        "id": "action_mxgso8tp_39437",
+        "kind": "action",
+        "x": 1184,
+        "y": 464,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "Bill",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgso8tp_39439",
+        "kind": "action",
+        "x": 1568,
+        "y": 480,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "RESERVE"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgso8tp_39427",
+        "fp": "execOut",
+        "to": "action_mxgso8tp_39428",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgso8tp_39430",
+        "fp": "execOut",
+        "to": "control_if_mxgso8tp_39431",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgso8tp_39433",
+        "fp": "boolOut",
+        "to": "control_if_mxgso8tp_39431",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgso8tp_39435",
+        "fp": "varOut",
+        "to": "cond_compare_mxgso8tp_39433",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgso8tp_39431",
+        "fp": "thenOut",
+        "to": "action_mxgso8tp_39437",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgso8tp_39437",
+        "fp": "execOut",
+        "to": "action_mxgso8tp_39439",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgso8tp_39437",
+        "fp": "targetOut",
+        "to": "action_mxgso8tp_39439",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Recovery 1 dice. When this card is placed on your side of the battlefield while you don't have an ally Bill on reserve, place a Bill to your reserve."
+}

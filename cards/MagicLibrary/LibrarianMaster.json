@@ -1,0 +1,155 @@
+{
+  "id": "librarian-master",
+  "sequenceId": 248,
+  "name": "Librarian Master",
+  "type": "Unit",
+  "group": "Magic Library",
+  "cost": {
+    "regular": 5
+  },
+  "stats": {
+    "atk": 4,
+    "hp": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/18373560245365314946/B92E705A2D0E7F734F11BD2EF7D94F75B730F735/",
+  "abilities": [
+    {
+      "id": "librarian_master_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "manifest",
+          "token_mode": "tokens_only",
+          "select_count": 1,
+          "pool_size": 5,
+          "to_zone": "HAND",
+          "to_side": "self",
+          "soft": false
+        }
+      ],
+      "text": "Create 2 of 5 random Magic Library \"Book\". Add them to your hand. Overgold(1): Create 3 of 5 instead."
+    },
+    {
+      "id": "librarian_master_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_in_lane",
+          "value": "floor(commander.scrapyard_count / 2)"
+        }
+      ],
+      "text": "Deal X damage to an enemy card in this lane. If this lane has no enemy cards (except field), deal damage to the commander instead. X is equal to half of the different Magic Library \"Book\" in your SY. (rounded down)"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "17i5o8b:744",
+    "nodes": [
+      {
+        "id": "event_mxgt1tdi_70726",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "abilityId": "librarian_master_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Create 2 of 5 random Magic Library \"Book\". Add them to your hand. Overgold(1): Create 3 of 5 instead."
+        }
+      },
+      {
+        "id": "action_mxgt1tdi_70727",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "manifest",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "poolSize": "5"
+        }
+      },
+      {
+        "id": "event_mxgt1tdi_70729",
+        "kind": "event",
+        "x": 32,
+        "y": 448,
+        "data": {
+          "abilityId": "librarian_master_action_2",
+          "category": "Action",
+          "text": "(Action) Deal X damage to an enemy card in this lane. If this lane has no enemy cards (except field), deal damage to the commander instead. X is equal to half of the different Magic Library \"Book\" in your SY. (rounded down)"
+        }
+      },
+      {
+        "id": "action_mxgt1tdi_70730",
+        "kind": "action",
+        "x": 800,
+        "y": 544,
+        "data": {
+          "actionType": "damage",
+          "value": "floor(commander.scrapyard_count / 2)",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgt1tdj_70732",
+        "kind": "math_expr",
+        "x": 416,
+        "y": 688,
+        "data": {
+          "mathOp": "floor_div",
+          "valA": "0",
+          "valB": "2"
+        }
+      },
+      {
+        "id": "board_data_mxgt1tdj_70734",
+        "kind": "board_data",
+        "x": 32,
+        "y": 704,
+        "data": {
+          "field": "commander.scrapyard_count"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt1tdi_70726",
+        "fp": "execOut",
+        "to": "action_mxgt1tdi_70727",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgt1tdi_70729",
+        "fp": "execOut",
+        "to": "action_mxgt1tdi_70730",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgt1tdj_70732",
+        "fp": "varOut",
+        "to": "action_mxgt1tdi_70730",
+        "tp": "valIn"
+      },
+      {
+        "from": "board_data_mxgt1tdj_70734",
+        "fp": "varOut",
+        "to": "math_expr_mxgt1tdj_70732",
+        "tp": "valIn1"
+      }
+    ]
+  },
+  "effect": "Create 2 of 5 random Magic Library \"Book\". Add them to your hand. Overgold(1): Create 3 of 5 instead. Deal X damage to an enemy card in this lane. If this lane has no enemy cards (except field), deal damage to the commander instead. X is equal to half of the different Magic Library \"Book\" in your SY. (rounded down)"
+}

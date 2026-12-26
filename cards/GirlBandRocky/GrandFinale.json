@@ -1,0 +1,102 @@
+{
+  "id": "grand-finale",
+  "sequenceId": 173,
+  "name": "Grand Finale",
+  "type": "Support",
+  "group": "Girl Band Rocky",
+  "cost": {
+    "regular": 4,
+    "gold": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14654781798320548031/2BC12A81FDDA7597B1A0CAA5BAE66E4A8DC386AC/",
+  "abilities": [
+    {
+      "id": "grand_finale_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "all_enemies",
+          "value": "ceil(board.ally.total_atk / 2)"
+        }
+      ],
+      "text": "Set X as the half of the total ATK of all allied units (rounded up). If X is equal to or more leftmost enemy card HP in the lane, destroy it and reduce X by its HP. Repeat until X is less than the HP of the leftmost enemy card in the lane, then deal X damage to it, or until have no enemy cards (except field), deal X damage to an enemy commander."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1v6ti8t:516",
+    "nodes": [
+      {
+        "id": "event_mxgst7te_49935",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "category": "Play",
+          "text": "Set X as the half of the total ATK of all allied units (rounded up). If X is equal to or more leftmost enemy card HP in the lane, destroy it and reduce X by its HP. Repeat until X is less than the HP of the leftmost enemy card in the lane, then deal X damage to it, or until have no enemy cards (except field), deal X damage to an enemy commander.",
+          "abilityId": "grand_finale_play_1"
+        }
+      },
+      {
+        "id": "action_mxgst7te_49936",
+        "kind": "action",
+        "x": 800,
+        "y": 128,
+        "data": {
+          "actionType": "damage",
+          "target": "all_enemies",
+          "value": "ceil(board.ally.total_atk / 2)",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgst7te_49938",
+        "kind": "math_expr",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "mathOp": "ceil_div",
+          "valA": "0",
+          "valB": "2"
+        }
+      },
+      {
+        "id": "board_data_mxgst7te_49940",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "board.ally.total_atk"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgst7te_49935",
+        "fp": "execOut",
+        "to": "action_mxgst7te_49936",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgst7te_49938",
+        "fp": "varOut",
+        "to": "action_mxgst7te_49936",
+        "tp": "valIn"
+      },
+      {
+        "from": "board_data_mxgst7te_49940",
+        "fp": "varOut",
+        "to": "math_expr_mxgst7te_49938",
+        "tp": "valIn1"
+      }
+    ]
+  },
+  "effect": "Set X as the half of the total ATK of all allied units (rounded up). If X is equal to or more leftmost enemy card HP in the lane, destroy it and reduce X by its HP. Repeat until X is less than the HP of the leftmost enemy card in the lane, then deal X damage to it, or until have no enemy cards (except field), deal X damage to an enemy commander."
+}

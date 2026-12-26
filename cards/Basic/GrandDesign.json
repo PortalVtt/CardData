@@ -1,0 +1,186 @@
+{
+  "id": "grand-design",
+  "sequenceId": 56,
+  "name": "Grand Design",
+  "type": "Support",
+  "group": "Basic",
+  "cost": {
+    "regular": 0
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17045663998507381958/4C5D6B3975A562BAD9F4B535E712BC4562B02E93/",
+  "imageSources": [
+    "1Mf9zxfVK3aBEkjPuUA1pNwpTdcPS2Zko",
+    "https://lh3.googleusercontent.com/d/1Mf9zxfVK3aBEkjPuUA1pNwpTdcPS2Zko=w480"
+  ],
+  "abilities": [
+    {
+      "id": "grand_design_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "pay": {
+        "gold": "X",
+        "forced": true
+      },
+      "require": "target_count('json:{\"select\":\"searched_cards\",\"target_spec\":{\"scope\":{\"side\":\"any\",\"ref\":\"searched\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"player\",\"count\":1},\"order\":{}}}') >= 1",
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "building",
+            "max_cost": "X"
+          }
+        },
+        {
+          "action": "deploy",
+          "target": "searched_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "Gold(X): Deploy a building that costs X from your Deck."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "rvnx0v:672",
+    "nodes": [
+      {
+        "id": "event_mxilv7bj_16485",
+        "kind": "event",
+        "x": 864,
+        "y": 32,
+        "data": {
+          "abilityId": "grand_design_play_1",
+          "category": "Play",
+          "text": "Gold(X): Deploy a building that costs X from your Deck.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "pay_mxilv7bj_16486",
+        "kind": "pay",
+        "x": 1248,
+        "y": 48,
+        "data": {
+          "costType": "gold",
+          "amount": "X"
+        }
+      },
+      {
+        "id": "target_read_mxilv7bj_16488",
+        "kind": "target_read",
+        "x": 480,
+        "y": 96,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "target_select_mxilv7bj_16489",
+        "kind": "target_select",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "any",
+              "ref": "searched",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "action_mxilv7bj_16492",
+        "kind": "action",
+        "x": 1632,
+        "y": 80,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "stealMode": "deck_top",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolType": "building",
+          "costFilterMode": "max",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxilv7bj_16496",
+        "kind": "action",
+        "x": 2016,
+        "y": 128,
+        "data": {
+          "actionType": "deploy",
+          "target": "searched_cards",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxilv7bj_16485",
+        "fp": "execOut",
+        "to": "pay_mxilv7bj_16486",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_mxilv7bj_16489",
+        "fp": "targetOut",
+        "to": "target_read_mxilv7bj_16488",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_mxilv7bj_16488",
+        "fp": "boolOut",
+        "to": "event_mxilv7bj_16485",
+        "tp": "condIn"
+      },
+      {
+        "from": "pay_mxilv7bj_16486",
+        "fp": "execOut",
+        "to": "action_mxilv7bj_16492",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxilv7bj_16492",
+        "fp": "execOut",
+        "to": "action_mxilv7bj_16496",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxilv7bj_16492",
+        "fp": "targetOut",
+        "to": "action_mxilv7bj_16496",
+        "tp": "targetIn"
+      },
+      {
+        "from": "pay_mxilv7bj_16486",
+        "fp": "varOut",
+        "to": "action_mxilv7bj_16492",
+        "tp": "maxCostIn"
+      }
+    ]
+  },
+  "effect": "Gold(X): Deploy a building that costs X from your Deck."
+}

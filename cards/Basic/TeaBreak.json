@@ -1,0 +1,207 @@
+{
+  "id": "tea-break",
+  "sequenceId": 101,
+  "name": "Tea Break",
+  "type": "Field",
+  "group": "Basic",
+  "cost": {
+    "regular": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11616914758104244163/0BDF8C8BA767C7CF1314BCA9D0ED0344B9744410/",
+  "keywords": [
+    "Decay(1)"
+  ],
+  "abilities": [
+    {
+      "id": "tea_break_passive_1",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "require": "target_count('json:{\"select\":\"all_units\",\"target_spec\":{\"scope\":{\"side\":\"any\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"relative_slots\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') == 2",
+      "aura": {
+        "target": "all_units_in_lane",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "cannotStrike": true
+        },
+        "activeIf": "target_count('json:{\"select\":\"all_units\",\"target_spec\":{\"scope\":{\"side\":\"any\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"relative_slots\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') == 2"
+      },
+      "text": "Whenever there are 2 units in this lane, all units in this lane can't strike."
+    },
+    {
+      "id": "tea_break_passive_2",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "require": {
+        "not": "target_count('json:{\"select\":\"all_units\",\"target_spec\":{\"scope\":{\"side\":\"any\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"relative_slots\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') == 2"
+      },
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "cannotReduceDecay": true
+        },
+        "activeIf": {
+          "not": "target_count('json:{\"select\":\"all_units\",\"target_spec\":{\"scope\":{\"side\":\"any\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"relative_slots\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') == 2"
+        }
+      },
+      "text": "If this lane has 1 or fewer units, the Decay of this card can't be reduced."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "15k7aon:1591",
+    "nodes": [
+      {
+        "id": "event_mxgskgyu_33623",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "category": "Passive",
+          "text": "(Passive) Whenever there are 2 units in this lane, all units in this lane can't strike.",
+          "abilityId": "tea_break_passive_1"
+        }
+      },
+      {
+        "id": "aura_mxgskgyu_33624",
+        "kind": "aura",
+        "x": 800,
+        "y": 176,
+        "data": {
+          "subMode": "restriction_immunity",
+          "target": "all_units_in_lane",
+          "restrictionRule": "cannotStrike",
+          "restrictions": {
+            "cannotStrike": true
+          }
+        }
+      },
+      {
+        "id": "cond_compare_mxgskgyu_33626",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 352,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "2"
+        }
+      },
+      {
+        "id": "event_mxgskgyu_33630",
+        "kind": "event",
+        "x": 32,
+        "y": 608,
+        "data": {
+          "category": "Passive",
+          "text": "(Passive) If this lane has 1 or fewer units, the Decay of this card can't be reduced.",
+          "abilityId": "tea_break_passive_2"
+        }
+      },
+      {
+        "id": "aura_mxgskgyu_33631",
+        "kind": "aura",
+        "x": 800,
+        "y": 752,
+        "data": {
+          "subMode": "restriction_immunity",
+          "restrictionRule": "cannotReduceDecay",
+          "restrictions": {
+            "cannotReduceDecay": true
+          }
+        }
+      },
+      {
+        "id": "target_read_mxmxa989_105177",
+        "kind": "target_read",
+        "x": 32,
+        "y": 368,
+        "data": {
+          "readVariant": "value"
+        }
+      },
+      {
+        "id": "target_select_mxmxae1z_105179",
+        "kind": "target_select",
+        "x": -336,
+        "y": 304,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "any",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "lane": {
+              "kind": "relative_slots"
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "cond_logic_mxmxbigj_105181",
+        "kind": "cond_logic",
+        "x": 480,
+        "y": 864,
+        "data": {
+          "logicOp": "not"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgskgyu_33623",
+        "fp": "execOut",
+        "to": "aura_mxgskgyu_33624",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgskgyu_33626",
+        "fp": "boolOut",
+        "to": "aura_mxgskgyu_33624",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_mxgskgyu_33630",
+        "fp": "execOut",
+        "to": "aura_mxgskgyu_33631",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_read_mxmxa989_105177",
+        "fp": "varOut",
+        "to": "cond_compare_mxgskgyu_33626",
+        "tp": "leftIn"
+      },
+      {
+        "from": "target_select_mxmxae1z_105179",
+        "fp": "targetOut",
+        "to": "target_read_mxmxa989_105177",
+        "tp": "targetIn"
+      },
+      {
+        "from": "cond_compare_mxgskgyu_33626",
+        "fp": "boolOut",
+        "to": "cond_logic_mxmxbigj_105181",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_logic_mxmxbigj_105181",
+        "fp": "boolOut",
+        "to": "aura_mxgskgyu_33631",
+        "tp": "condIn"
+      }
+    ]
+  },
+  "effect": "Whenever there are 2 units in this lane, all units in this lane can't strike. If this lane has 1 or fewer units, the Decay of this card can't be reduced."
+}

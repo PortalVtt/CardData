@@ -1,0 +1,243 @@
+{
+  "id": "boundary-controller",
+  "sequenceId": 366,
+  "name": "Boundary Controller",
+  "type": "Unit",
+  "group": "Parallel Barriers",
+  "cost": {
+    "regular": 4,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 4,
+    "hp": 5
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17402533492937994837/4C693CFB50EE0193C6D43F47FF2A16476128D8BE/",
+  "abilities": [
+    {
+      "id": "boundary_controller_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "destroy",
+          "target": "any_field"
+        },
+        {
+          "action": "create_token",
+          "card_id": "Expanded Domain",
+          "to_zone": "NONE",
+          "value": 3
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "Destroy all fields in this lane and adjacent lane of this card, then Create 3 Expanded Domain. Deploy them to this lane and adjacent lane of this card."
+    },
+    {
+      "id": "boundary_controller_passive_2",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": "X",
+          "hp": 0,
+          "duration": "turn"
+        }
+      ],
+      "aura": {
+        "target": "self",
+        "atk": "board.ally.count_name('Expanded Domain')",
+        "hp": 0
+      },
+      "text": "Gain +X/+0. X is equal to a number of allied Expanded Domains on the battlefield."
+    },
+    {
+      "id": "boundary_controller_passive_3",
+      "type": "Passive",
+      "text": "All allied Expanded Domain in this lane and adjacent lane of this card gain the following effect. - (Passive) All allied units in this lane can't leave the battlefield by an enemy card effect."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "401gov:1104",
+    "nodes": [
+      {
+        "id": "event_mxgtda5d_588",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "boundary_controller_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Destroy all fields in this lane and adjacent lane of this card, then Create 3 Expanded Domain. Deploy them to this lane and adjacent lane of this card. (Passive) Gain +X/+0. X is equal to a number of allied Expanded Domains on the battlefield. (Passive) All allied Expanded Domain in this lane and adjacent lane of this card gain the following effect. - (Passive) All allied units in this lane can't leave the battlefield by an enemy card effect."
+        }
+      },
+      {
+        "id": "action_mxgtda5d_589",
+        "kind": "action",
+        "x": 416,
+        "y": 48,
+        "data": {
+          "actionType": "destroy",
+          "target": "any_field",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgtda5d_591",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "create_token",
+          "value": 3,
+          "cardId": "Expanded Domain",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgtda5d_593",
+        "kind": "action",
+        "x": 1184,
+        "y": 48,
+        "data": {
+          "actionType": "deploy"
+        }
+      },
+      {
+        "id": "event_mxgtda5d_596",
+        "kind": "event",
+        "x": 32,
+        "y": 416,
+        "data": {
+          "abilityId": "boundary_controller_passive_2",
+          "category": "Passive",
+          "text": "(Passive) Gain +X/+0. X is equal to a number of allied Expanded Domains on the battlefield."
+        }
+      },
+      {
+        "id": "aura_mxgtda5d_597",
+        "kind": "aura",
+        "x": 416,
+        "y": 480,
+        "data": {
+          "subMode": "stat_keyword",
+          "target": "self",
+          "atk": "board.ally.count_name('Expanded Domain')",
+          "hp": 0
+        }
+      },
+      {
+        "id": "let_var_mxgtda5d_599",
+        "kind": "let_var",
+        "x": 32,
+        "y": 672,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Expanded Domain')"
+        }
+      },
+      {
+        "id": "action_mxgtda5e_601",
+        "kind": "action",
+        "x": 800,
+        "y": 592,
+        "data": {
+          "actionType": "buff",
+          "atk": "X",
+          "hp": 0,
+          "duration": "turn",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgtda5e_603",
+        "kind": "board_data",
+        "x": 416,
+        "y": 848,
+        "data": {
+          "field": "X"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgtda5d_588",
+        "fp": "execOut",
+        "to": "action_mxgtda5d_589",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtda5d_589",
+        "fp": "execOut",
+        "to": "action_mxgtda5d_591",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtda5d_591",
+        "fp": "execOut",
+        "to": "action_mxgtda5d_593",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtda5d_591",
+        "fp": "targetOut",
+        "to": "action_mxgtda5d_593",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgtda5d_596",
+        "fp": "execOut",
+        "to": "aura_mxgtda5d_597",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "let_var_mxgtda5d_599",
+        "fp": "varOut",
+        "to": "aura_mxgtda5d_597",
+        "tp": "atkIn"
+      },
+      {
+        "from": "aura_mxgtda5d_597",
+        "fp": "execOut",
+        "to": "action_mxgtda5e_601",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgtda5e_603",
+        "fp": "varOut",
+        "to": "action_mxgtda5e_601",
+        "tp": "atkIn"
+      }
+    ]
+  },
+  "effect": "Destroy all fields in this lane and adjacent lane of this card, then Create 3 Expanded Domain. Deploy them to this lane and adjacent lane of this card. Gain +X/+0. X is equal to a number of allied Expanded Domains on the battlefield. All allied Expanded Domain in this lane and adjacent lane of this card gain the following effect. - (Passive) All allied units in this lane can't leave the battlefield by an enemy card effect."
+}

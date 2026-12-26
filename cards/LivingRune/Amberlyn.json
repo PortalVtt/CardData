@@ -1,0 +1,517 @@
+{
+  "id": "amberlyn",
+  "sequenceId": 584,
+  "name": "Amberlyn",
+  "type": "Unit",
+  "group": "Living Rune",
+  "cost": {
+    "regular": 4,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12439912948082074787/83FC9B778CE4FDD7651A6BFB67C674781498813A/",
+  "abilities": [
+    {
+      "id": "amberlyn_arrival_1",
+      "type": "Arrival",
+      "ui_steps": [
+        {
+          "id": "arr_pick",
+          "mode": "search",
+          "canSkip": true,
+          "optional": true,
+          "title": "Place up to 3 Living Rune unit(s) into Reserve",
+          "amountExpr": 3,
+          "minCount": 0,
+          "maxCount": 3,
+          "countMode": "up_to",
+          "upTo": true,
+          "fromZone": "DECK",
+          "searchPool": {
+            "type": "unit",
+            "group": "Living Rune"
+          }
+        }
+      ],
+      "run": [
+        {
+          "action": "search",
+          "step_id": "arr_pick",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 3,
+          "count_mode": "up_to",
+          "up_to": true,
+          "search_pool": {
+            "type": "unit",
+            "group": "Living Rune"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "search_step:arr_pick",
+          "to_zone": "RESERVE"
+        }
+      ],
+      "text": "You can place 3 Living Rune units from your Deck to your reserve.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "amberlyn_passive_2",
+      "type": "Passive",
+      "trigger": "ZoneTransfer",
+      "triggerZoneScope": "self",
+      "triggerFromZone": "ANY",
+      "triggerToZone": "RESERVE",
+      "triggerBatchMode": "per_batch",
+      "triggerCausedByMode": "group",
+      "triggerCausedByGroup": "Living Rune",
+      "triggerCausedByType": "unit",
+      "pay": {
+        "cost": 3,
+        "optional": true
+      },
+      "run": [
+        {
+          "action": "grant_ability",
+          "target": "action_source",
+          "duration": "until_source_leaves_zone",
+          "granted_category": "Passive",
+          "granted_trigger": "OnGranted",
+          "granted_ability": {
+            "id": "granted_res-grant_passive_1",
+            "type": "Passive",
+            "autoRemoveAfterResolve": true,
+            "trigger": "OnGranted",
+            "run": [
+              {
+                "action": "destroy",
+                "target": "enemy_in_lane"
+              }
+            ],
+            "text": "Immediately destroy an enemy card in this lane, then remove this effect.",
+            "textDisplayOnly": true
+          },
+          "granted_text": "Immediately destroy an enemy card in this lane, then remove this effect.",
+          "run": [
+            {
+              "action": "destroy",
+              "target": "enemy_in_lane"
+            }
+          ]
+        }
+      ],
+      "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve,Cost(3): that unit gains the following effects until this card leaves the reserve. - (Passive) Immediately destroy an enemy card in this lane, then remove this effect.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "amberlyn_unique_3",
+      "type": "Unique",
+      "trigger": "ZoneTransfer",
+      "triggerZoneScope": "self",
+      "triggerFromZone": "BATTLEFIELD",
+      "triggerToZone": "ANY",
+      "triggerBatchMode": "per_batch",
+      "ui_steps": [
+        {
+          "id": "uniq_pick",
+          "mode": "search",
+          "title": "Deploy 1 Living Rune (not Amberlyn)",
+          "amountExpr": 1,
+          "exactCount": true,
+          "targetSelector": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "RESERVE"
+            ],
+            "search_pool": {
+              "type": "unit",
+              "group": "Living Rune",
+              "rules": [
+                {
+                  "kind": "provenance",
+                  "field": "placed_by",
+                  "mode": "this_card"
+                }
+              ],
+              "expr": "!contains(target.name, 'Amberlyn')"
+            }
+          },
+          "fromZone": "WIRED"
+        }
+      ],
+      "run": [
+        {
+          "action": "search",
+          "step_id": "uniq_pick",
+          "from_zone": "WIRED",
+          "target": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "RESERVE"
+            ],
+            "search_pool": {
+              "type": "unit",
+              "group": "Living Rune",
+              "rules": [
+                {
+                  "kind": "provenance",
+                  "field": "placed_by",
+                  "mode": "this_card"
+                }
+              ],
+              "expr": "!contains(target.name, 'Amberlyn')"
+            }
+          },
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "search_step:uniq_pick",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        },
+        {
+          "action": "move_zone",
+          "target": "search_rest_step:uniq_pick",
+          "to_zone": "DECK",
+          "deck_position": "shuffle"
+        }
+      ],
+      "text": "When this card leaves the battlefield, you must deploy 1 of your Living Rune units that isn't Amberlyn from your reserve that was placed by this card's effect, and shuffle the rest into your Deck.",
+      "textDisplayOnly": true
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "pwg18:3194",
+    "nodes": [
+      {
+        "id": "arr_ev",
+        "kind": "event",
+        "x": 40,
+        "y": 40,
+        "data": {
+          "abilityId": "amberlyn_arrival_1",
+          "category": "Arrival",
+          "text": "You can place 3 Living Rune units from your Deck to your reserve."
+        }
+      },
+      {
+        "id": "arr_pick",
+        "kind": "ui_prompt",
+        "x": 380,
+        "y": 40,
+        "data": {
+          "promptMode": "search",
+          "fromZones": [
+            "DECK"
+          ],
+          "filterType": "unit",
+          "filterGroup": "Living Rune",
+          "amountExpr": "3",
+          "countMode": "up_to",
+          "upTo": true,
+          "canSkip": true,
+          "title": "Place up to 3 Living Rune unit(s) into Reserve"
+        }
+      },
+      {
+        "id": "arr_mv",
+        "kind": "action",
+        "x": 740,
+        "y": 40,
+        "data": {
+          "actionType": "move_zone",
+          "target": "searched_cards",
+          "toZone": "RESERVE"
+        }
+      },
+      {
+        "id": "res_ev",
+        "kind": "event",
+        "x": 40,
+        "y": 420,
+        "data": {
+          "abilityId": "amberlyn_passive_2",
+          "category": "Passive",
+          "trigger": "ZoneTransfer",
+          "triggerToZone": "RESERVE",
+          "triggerCausedByGroup": "Living Rune",
+          "triggerCausedByType": "unit",
+          "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve,Cost(3): that unit gains the following effects until this card leaves the reserve. - (Passive) Immediately destroy an enemy card in this lane, then remove this effect."
+        }
+      },
+      {
+        "id": "res_pay",
+        "kind": "pay",
+        "x": 340,
+        "y": 420,
+        "data": {
+          "costType": "cost",
+          "amount": "3",
+          "optional": true
+        }
+      },
+      {
+        "id": "res_grant",
+        "kind": "action",
+        "x": 660,
+        "y": 420,
+        "data": {
+          "actionType": "grant_ability",
+          "grantMode": "grant",
+          "duration": "until_source_leaves_zone",
+          "grantedCategory": "Passive",
+          "grantedTrigger": "OnGranted"
+        }
+      },
+      {
+        "id": "res_gev",
+        "kind": "event",
+        "x": 1020,
+        "y": 420,
+        "data": {
+          "category": "Passive",
+          "trigger": "OnGranted",
+          "autoRemoveAfterResolve": true,
+          "text": "Immediately destroy an enemy card in this lane, then remove this effect."
+        }
+      },
+      {
+        "id": "res_destr",
+        "kind": "action",
+        "x": 1360,
+        "y": 420,
+        "data": {
+          "actionType": "destroy"
+        }
+      },
+      {
+        "id": "uniq_ev",
+        "kind": "event",
+        "x": 40,
+        "y": 760,
+        "data": {
+          "abilityId": "amberlyn_unique_3",
+          "category": "Unique",
+          "trigger": "ZoneTransfer",
+          "triggerFromZone": "BATTLEFIELD",
+          "triggerToZone": "ANY",
+          "text": "When this card leaves the battlefield, you must deploy 1 of your Living Rune units that isn't Amberlyn from your reserve that was placed by this card's effect, and shuffle the rest into your Deck."
+        }
+      },
+      {
+        "id": "uniq_prov",
+        "kind": "filter",
+        "x": 40,
+        "y": 960,
+        "data": {
+          "filterOp": "provenance"
+        }
+      },
+      {
+        "id": "uniq_grp",
+        "kind": "filter",
+        "x": 320,
+        "y": 960,
+        "data": {
+          "filterOp": "group",
+          "group": "Living Rune"
+        }
+      },
+      {
+        "id": "uniq_typ",
+        "kind": "filter",
+        "x": 600,
+        "y": 960,
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "uniq_exname",
+        "kind": "filter",
+        "x": 880,
+        "y": 960,
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_not_contains",
+          "nameText": "Amberlyn"
+        }
+      },
+      {
+        "id": "uniq_pool",
+        "kind": "search_pool",
+        "x": 1160,
+        "y": 960,
+        "data": {
+          "fromZone": "RESERVE",
+          "fromZones": [
+            "RESERVE"
+          ]
+        }
+      },
+      {
+        "id": "uniq_pick",
+        "kind": "ui_prompt",
+        "x": 440,
+        "y": 760,
+        "data": {
+          "promptMode": "search",
+          "fromZone": "WIRED",
+          "amountExpr": "1",
+          "countMode": "exact",
+          "exactCount": true,
+          "title": "Deploy 1 Living Rune (not Amberlyn)"
+        }
+      },
+      {
+        "id": "uniq_act1",
+        "kind": "action",
+        "x": 860,
+        "y": 760,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "BATTLEFIELD"
+        }
+      },
+      {
+        "id": "uniq_rest",
+        "kind": "action",
+        "x": 1240,
+        "y": 760,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "DECK"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "arr_ev",
+        "fp": "execOut",
+        "to": "arr_pick",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "arr_pick",
+        "fp": "execOut",
+        "to": "arr_mv",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "arr_pick",
+        "fp": "targetOut",
+        "to": "arr_mv",
+        "tp": "targetIn"
+      },
+      {
+        "from": "res_ev",
+        "fp": "execOut",
+        "to": "res_pay",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "res_pay",
+        "fp": "execOut",
+        "to": "res_grant",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "res_ev",
+        "fp": "sourceOut",
+        "to": "res_grant",
+        "tp": "targetIn"
+      },
+      {
+        "from": "res_grant",
+        "fp": "grantOut",
+        "to": "res_gev",
+        "tp": "grantIn",
+        "exec": 1
+      },
+      {
+        "from": "res_gev",
+        "fp": "execOut",
+        "to": "res_destr",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "uniq_prov",
+        "fp": "filterOut",
+        "to": "uniq_grp",
+        "tp": "filterIn"
+      },
+      {
+        "from": "uniq_grp",
+        "fp": "filterOut",
+        "to": "uniq_typ",
+        "tp": "filterIn"
+      },
+      {
+        "from": "uniq_typ",
+        "fp": "filterOut",
+        "to": "uniq_exname",
+        "tp": "filterIn"
+      },
+      {
+        "from": "uniq_exname",
+        "fp": "filterOut",
+        "to": "uniq_pool",
+        "tp": "filterIn"
+      },
+      {
+        "from": "uniq_ev",
+        "fp": "execOut",
+        "to": "uniq_pick",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "uniq_pool",
+        "fp": "targetOut",
+        "to": "uniq_pick",
+        "tp": "targetIn"
+      },
+      {
+        "from": "uniq_pick",
+        "fp": "execOut",
+        "to": "uniq_act1",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "uniq_pick",
+        "fp": "targetOut",
+        "to": "uniq_act1",
+        "tp": "targetIn"
+      },
+      {
+        "from": "uniq_act1",
+        "fp": "execOut",
+        "to": "uniq_rest",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "uniq_pick",
+        "fp": "restOut",
+        "to": "uniq_rest",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "You can place 3 Living Rune units from your Deck to your reserve. When this card is placed in your reserve by a Living Rune unit effect, Reserve,Cost(3): that unit gains the following effects until this card leaves the reserve. - (Passive) Immediately destroy an enemy card in this lane, then remove this effect. When this card leaves the battlefield, you must deploy 1 of your Living Rune units that isn't Amberlyn from your reserve that was placed by this card's effect, and shuffle the rest into your Deck."
+}

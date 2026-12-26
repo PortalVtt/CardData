@@ -1,0 +1,204 @@
+{
+  "id": "legacy-repairing",
+  "sequenceId": 274,
+  "name": "Legacy Repairing",
+  "type": "Support",
+  "group": "Legacy Gear",
+  "cost": {
+    "regular": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2440481165940594899/8A1F4CBD8B0ACC0807078484F4C657598D3676FE/",
+  "abilities": [
+    {
+      "id": "legacy_repairing_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "context.holding_overgold >= 1",
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "group": "Legacy Gear",
+                "type": "support"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "RESERVE"
+            }
+          ],
+          "else": [
+            {
+              "action": "search",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "group": "Legacy Gear",
+                "type": "support"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "RESERVE"
+            }
+          ]
+        }
+      ],
+      "text": "Choose 1 of the following effects. - Place a Legacy Gear support named \"Lagr\" from your SY on your reserve. - Overgold(1): Place a Legacy Gear support named \"Mior\" from your SY on your reserve."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1j0bzk3:733",
+    "nodes": [
+      {
+        "id": "event_mxgsvulk_58153",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "legacy_repairing_play_1",
+          "category": "Play",
+          "text": "Choose 1 of the following effects. - Place a Legacy Gear support named \"Lagr\" from your SY on your reserve. - Overgold(1): Place a Legacy Gear support named \"Mior\" from your SY on your reserve."
+        }
+      },
+      {
+        "id": "control_if_mxgsvulk_58154",
+        "kind": "control_if",
+        "x": 416,
+        "y": 144,
+        "data": {
+          "condition": "context.holding_overgold >= 1"
+        }
+      },
+      {
+        "id": "overgold_hold_check_mxgsvulk_58156",
+        "kind": "overgold_hold_check",
+        "x": 32,
+        "y": 288
+      },
+      {
+        "id": "action_mxgsvulk_58158",
+        "kind": "action",
+        "x": 800,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Legacy Gear",
+          "poolType": "support",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsvulk_58160",
+        "kind": "action",
+        "x": 1184,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "toZone": "RESERVE"
+        }
+      },
+      {
+        "id": "action_mxgsvulk_58163",
+        "kind": "action",
+        "x": 800,
+        "y": 480,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Legacy Gear",
+          "poolType": "support",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsvulk_58165",
+        "kind": "action",
+        "x": 1184,
+        "y": 480,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "toZone": "RESERVE"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsvulk_58153",
+        "fp": "execOut",
+        "to": "control_if_mxgsvulk_58154",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_mxgsvulk_58156",
+        "fp": "boolOut",
+        "to": "control_if_mxgsvulk_58154",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxgsvulk_58154",
+        "fp": "thenOut",
+        "to": "action_mxgsvulk_58158",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsvulk_58158",
+        "fp": "execOut",
+        "to": "action_mxgsvulk_58160",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsvulk_58158",
+        "fp": "targetOut",
+        "to": "action_mxgsvulk_58160",
+        "tp": "targetIn"
+      },
+      {
+        "from": "control_if_mxgsvulk_58154",
+        "fp": "elseOut",
+        "to": "action_mxgsvulk_58163",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsvulk_58163",
+        "fp": "execOut",
+        "to": "action_mxgsvulk_58165",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsvulk_58163",
+        "fp": "targetOut",
+        "to": "action_mxgsvulk_58165",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Choose 1 of the following effects. - Place a Legacy Gear support named \"Lagr\" from your SY on your reserve. - Overgold(1): Place a Legacy Gear support named \"Mior\" from your SY on your reserve."
+}

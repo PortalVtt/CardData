@@ -1,0 +1,468 @@
+{
+  "id": "mary-left-hand-leader",
+  "sequenceId": 438,
+  "name": "Mary, Left-hand Leader",
+  "type": "Unit",
+  "group": "Black Plunder",
+  "cost": {
+    "regular": 3,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 4,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14664783354412960889/C084212DF4E336D1F4344823E4F3D5FA078D41BC/",
+  "keywords": [
+    "Haste"
+  ],
+  "abilities": [
+    {
+      "id": "mary_left_hand_leader_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "convert_die_gold",
+          "value": 2,
+          "convert_mode": "ally_reg_to_gold",
+          "convertMode": "ally_reg_to_gold"
+        },
+        {
+          "action": "convert_die_gold",
+          "value": 2,
+          "convert_mode": "ally_reg_to_gold",
+          "convertMode": "ally_reg_to_gold"
+        },
+        {
+          "if": "commander.gold_dice_count >= 3",
+          "then": [
+            {
+              "action": "choice",
+              "prompt": "Choose an ability effect:",
+              "pick_count": 1,
+              "optionLabels": [
+                "Cost(1): Soft deploy Ann, Right-hand Leader",
+                "Skip"
+              ],
+              "options": [
+                {
+                  "label": "Cost(1): Soft deploy Ann, Right-hand Leader",
+                  "effects": []
+                },
+                {
+                  "label": "Skip",
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Change up to 2 of the enemy dice from gold cost to regular cost. Then, change the same number of your dice from regular cost to gold cost. If you have at least 3 dice with a gold cost, Cost(1): Soft deploy Ann, Right-hand Leader from your hand, Deck, or SY."
+    },
+    {
+      "id": "mary_left_hand_leader_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "recover_die",
+          "value": 3
+        },
+        {
+          "if": "board.swapped_gold_count >= 2",
+          "then": [
+            {
+              "action": "damage",
+              "target": "enemy_in_lane",
+              "value": "board.swapped_gold_count * 2"
+            }
+          ]
+        }
+      ],
+      "text": "Swap up to 3 of your used dice with your unused dice. If at least 2 dice with a gold cost are swapped, deal X damage to an enemy card in this lane. X is equal to double the number of dice with a gold cost that are swapped."
+    },
+    {
+      "id": "mary_left_hand_leader_passive_3",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "require": "board.ally.count_name('Ann, Right-hand Leader') >= 1",
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 2,
+          "hp": 0,
+          "duration": "turn"
+        }
+      ],
+      "aura": {
+        "target": "self",
+        "atk": 2,
+        "hp": 0,
+        "activeIf": "board.ally.count_name('Ann, Right-hand Leader') >= 1"
+      },
+      "text": "Gain +2/+0 while you have an allied Ann, Right-hand Leader."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "hbqo1i:1784",
+    "nodes": [
+      {
+        "id": "event_mxgsm8hf_35187",
+        "kind": "event",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "category": "Arrival",
+          "text": "(Arrival) Change up to 2 of the enemy dice from gold cost to regular cost. Then, change the same number of your dice from regular cost to gold cost. If you have at least 3 dice with a gold cost, Cost(1): Soft deploy Ann, Right-hand Leader from your hand, Deck, or SY.",
+          "abilityId": "mary_left_hand_leader_arrival_1"
+        }
+      },
+      {
+        "id": "action_mxgsm8hf_35188",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "convert_die_gold",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsm8hf_35190",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "convert_die_gold",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "control_if_mxgsm8hf_35192",
+        "kind": "control_if",
+        "x": 1184,
+        "y": 176,
+        "data": {
+          "condition": "commander.gold_dice_count >= 3"
+        }
+      },
+      {
+        "id": "cond_compare_mxgsm8hf_35194",
+        "kind": "cond_compare",
+        "x": 800,
+        "y": 336,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "3"
+        }
+      },
+      {
+        "id": "board_data_mxgsm8hf_35196",
+        "kind": "board_data",
+        "x": 416,
+        "y": 336,
+        "data": {
+          "field": "commander.gold_dice_count"
+        }
+      },
+      {
+        "id": "control_choice_mxgsm8hf_35198",
+        "kind": "control_choice",
+        "x": 1568,
+        "y": 160,
+        "data": {
+          "pickCount": 1,
+          "prompt": "Choose an ability effect:",
+          "optionLabels": [
+            "Cost(1): Soft deploy Ann, Right-hand Leader",
+            "Skip"
+          ]
+        }
+      },
+      {
+        "id": "event_mxgsm8hf_35200",
+        "kind": "event",
+        "x": 32,
+        "y": 656,
+        "data": {
+          "category": "Action",
+          "text": "(Action) Swap up to 3 of your used dice with your unused dice. If at least 2 dice with a gold cost are swapped, deal X damage to an enemy card in this lane. X is equal to double the number of dice with a gold cost that are swapped.",
+          "abilityId": "mary_left_hand_leader_action_2"
+        }
+      },
+      {
+        "id": "action_mxgsm8hg_35201",
+        "kind": "action",
+        "x": 416,
+        "y": 640,
+        "data": {
+          "actionType": "recover_die",
+          "recoverMode": "recover_used",
+          "value": 3,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant"
+        }
+      },
+      {
+        "id": "control_if_mxgsm8hg_35203",
+        "kind": "control_if",
+        "x": 800,
+        "y": 784,
+        "data": {
+          "condition": "board.swapped_gold_count >= 2"
+        }
+      },
+      {
+        "id": "cond_compare_mxgsm8hg_35205",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 944,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "2"
+        }
+      },
+      {
+        "id": "board_data_mxgsm8hg_35207",
+        "kind": "board_data",
+        "x": 32,
+        "y": 912,
+        "data": {
+          "field": "board.swapped_gold_count"
+        }
+      },
+      {
+        "id": "action_mxgsm8hg_35209",
+        "kind": "action",
+        "x": 1184,
+        "y": 960,
+        "data": {
+          "actionType": "damage",
+          "value": "board.swapped_gold_count * 2",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgsm8hg_35211",
+        "kind": "math_expr",
+        "x": 800,
+        "y": 1184,
+        "data": {
+          "mathOp": "mul",
+          "valA": "0",
+          "valB": "2"
+        }
+      },
+      {
+        "id": "board_data_mxgsm8hg_35213",
+        "kind": "board_data",
+        "x": 416,
+        "y": 1200,
+        "data": {
+          "field": "board.swapped_gold_count"
+        }
+      },
+      {
+        "id": "event_mxgsm8hg_35215",
+        "kind": "event",
+        "x": 32,
+        "y": 1488,
+        "data": {
+          "category": "Passive",
+          "text": "(Passive) Gain +2/+0 while you have an allied Ann, Right-hand Leader.",
+          "abilityId": "mary_left_hand_leader_passive_3"
+        }
+      },
+      {
+        "id": "aura_mxgsm8hg_35216",
+        "kind": "aura",
+        "x": 800,
+        "y": 1552,
+        "data": {
+          "subMode": "stat_keyword",
+          "target": "self",
+          "atk": 2,
+          "hp": 0
+        }
+      },
+      {
+        "id": "cond_compare_mxgsm8hg_35218",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 1728,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "let_var_mxgsm8hg_35220",
+        "kind": "let_var",
+        "x": 32,
+        "y": 1744,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Ann, Right-hand Leader')"
+        }
+      },
+      {
+        "id": "action_mxgsm8hg_35222",
+        "kind": "action",
+        "x": 1184,
+        "y": 1520,
+        "data": {
+          "actionType": "buff",
+          "atk": 2,
+          "hp": 0,
+          "duration": "turn",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsm8hf_35187",
+        "fp": "execOut",
+        "to": "action_mxgsm8hf_35188",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsm8hf_35188",
+        "fp": "execOut",
+        "to": "action_mxgsm8hf_35190",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsm8hf_35190",
+        "fp": "execOut",
+        "to": "control_if_mxgsm8hf_35192",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsm8hf_35194",
+        "fp": "boolOut",
+        "to": "control_if_mxgsm8hf_35192",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsm8hf_35196",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsm8hf_35194",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsm8hf_35192",
+        "fp": "thenOut",
+        "to": "control_choice_mxgsm8hf_35198",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsm8hf_35200",
+        "fp": "execOut",
+        "to": "action_mxgsm8hg_35201",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsm8hg_35201",
+        "fp": "execOut",
+        "to": "control_if_mxgsm8hg_35203",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsm8hg_35205",
+        "fp": "boolOut",
+        "to": "control_if_mxgsm8hg_35203",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsm8hg_35207",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsm8hg_35205",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsm8hg_35203",
+        "fp": "thenOut",
+        "to": "action_mxgsm8hg_35209",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgsm8hg_35211",
+        "fp": "varOut",
+        "to": "action_mxgsm8hg_35209",
+        "tp": "valIn"
+      },
+      {
+        "from": "board_data_mxgsm8hg_35213",
+        "fp": "varOut",
+        "to": "math_expr_mxgsm8hg_35211",
+        "tp": "valIn1"
+      },
+      {
+        "from": "event_mxgsm8hg_35215",
+        "fp": "execOut",
+        "to": "aura_mxgsm8hg_35216",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsm8hg_35218",
+        "fp": "boolOut",
+        "to": "aura_mxgsm8hg_35216",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgsm8hg_35220",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsm8hg_35218",
+        "tp": "leftIn"
+      },
+      {
+        "from": "aura_mxgsm8hg_35216",
+        "fp": "execOut",
+        "to": "action_mxgsm8hg_35222",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Change up to 2 of the enemy dice from gold cost to regular cost. Then, change the same number of your dice from regular cost to gold cost. If you have at least 3 dice with a gold cost, Cost(1): Soft deploy Ann, Right-hand Leader from your hand, Deck, or SY. Swap up to 3 of your used dice with your unused dice. If at least 2 dice with a gold cost are swapped, deal X damage to an enemy card in this lane. X is equal to double the number of dice with a gold cost that are swapped. Gain +2/+0 while you have an allied Ann, Right-hand Leader."
+}

@@ -1,0 +1,249 @@
+{
+  "id": "library-restock",
+  "sequenceId": 250,
+  "name": "Library Restock",
+  "type": "Support",
+  "group": "Magic Library",
+  "cost": {
+    "regular": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17106594185351764467/05F78B897D14E6384236F3DE0472DAD1D2123C68/",
+  "abilities": [
+    {
+      "id": "library_restock_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "pay": {
+        "cost": 1,
+        "forced": true
+      },
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": "2 + board.total_paid",
+          "search_pool": {
+            "group": "Magic Library"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "VOID"
+        },
+        {
+          "action": "create_token",
+          "create_pool": {
+            "token_mode": "tokens_only",
+            "random": true,
+            "group": "Magic Library"
+          },
+          "to_zone": "NONE",
+          "value": "2 + board.total_paid"
+        },
+        {
+          "action": "move_zone",
+          "target": "created_cards",
+          "to_zone": "HAND",
+          "to_side": "self"
+        }
+      ],
+      "text": "Cost(X): Send 2 plus X Magic Library \"Book\" cards from your SY to the void. Then Create random Magic Library \"Book\" equal to its sent. Add them to your hand."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "wupven:715",
+    "nodes": [
+      {
+        "id": "event_mxgt1u64_70919",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "library_restock_play_1",
+          "category": "Play",
+          "text": "Cost(X): Send 2 plus X Magic Library \"Book\" cards from your SY to the void. Then Create random Magic Library \"Book\" equal to its sent. Add them to your hand."
+        }
+      },
+      {
+        "id": "pay_mxgt1u64_70920",
+        "kind": "pay",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "costType": "cost",
+          "amount": 1
+        }
+      },
+      {
+        "id": "action_mxgt1u64_70922",
+        "kind": "action",
+        "x": 800,
+        "y": 160,
+        "data": {
+          "actionType": "search",
+          "value": "2 + board.total_paid",
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Magic Library",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgt1u64_70924",
+        "kind": "math_expr",
+        "x": 416,
+        "y": 368,
+        "data": {
+          "valA": "2",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "board_data_mxgt1u65_70926",
+        "kind": "board_data",
+        "x": 32,
+        "y": 336,
+        "data": {
+          "field": "board.total_paid"
+        }
+      },
+      {
+        "id": "action_mxgt1u65_70928",
+        "kind": "action",
+        "x": 1184,
+        "y": 176,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "toZone": "VOID"
+        }
+      },
+      {
+        "id": "action_mxgt1u65_70931",
+        "kind": "action",
+        "x": 1568,
+        "y": 336,
+        "data": {
+          "actionType": "create_token",
+          "value": "2 + board.total_paid",
+          "createMode": "pool",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgt1u65_70933",
+        "kind": "math_expr",
+        "x": 1184,
+        "y": 544,
+        "data": {
+          "valA": "2",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "board_data_mxgt1u65_70935",
+        "kind": "board_data",
+        "x": 800,
+        "y": 544,
+        "data": {
+          "field": "board.total_paid"
+        }
+      },
+      {
+        "id": "action_mxgt1u65_70937",
+        "kind": "action",
+        "x": 1952,
+        "y": 320,
+        "data": {
+          "actionType": "move_zone",
+          "toSide": "self",
+          "deckPosition": "bottom"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt1u64_70919",
+        "fp": "execOut",
+        "to": "pay_mxgt1u64_70920",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxgt1u64_70920",
+        "fp": "execOut",
+        "to": "action_mxgt1u64_70922",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgt1u64_70924",
+        "fp": "varOut",
+        "to": "action_mxgt1u64_70922",
+        "tp": "valIn"
+      },
+      {
+        "from": "board_data_mxgt1u65_70926",
+        "fp": "varOut",
+        "to": "math_expr_mxgt1u64_70924",
+        "tp": "valIn2"
+      },
+      {
+        "from": "action_mxgt1u64_70922",
+        "fp": "execOut",
+        "to": "action_mxgt1u65_70928",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1u64_70922",
+        "fp": "targetOut",
+        "to": "action_mxgt1u65_70928",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt1u65_70928",
+        "fp": "execOut",
+        "to": "action_mxgt1u65_70931",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgt1u65_70933",
+        "fp": "varOut",
+        "to": "action_mxgt1u65_70931",
+        "tp": "valIn"
+      },
+      {
+        "from": "board_data_mxgt1u65_70935",
+        "fp": "varOut",
+        "to": "math_expr_mxgt1u65_70933",
+        "tp": "valIn2"
+      },
+      {
+        "from": "action_mxgt1u65_70931",
+        "fp": "execOut",
+        "to": "action_mxgt1u65_70937",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1u65_70931",
+        "fp": "targetOut",
+        "to": "action_mxgt1u65_70937",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Cost(X): Send 2 plus X Magic Library \"Book\" cards from your SY to the void. Then Create random Magic Library \"Book\" equal to its sent. Add them to your hand."
+}

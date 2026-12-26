@@ -1,0 +1,247 @@
+{
+  "id": "crimsonia",
+  "sequenceId": 1037,
+  "name": "Crimsonia",
+  "type": "Unit",
+  "group": "Orchidaceous",
+  "cost": {
+    "regular": 2,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 4
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13140872378492928446/E4363CD5AA01A4CBF4166182855BE440E5AB64AA/",
+  "keywords": [
+    "Haste"
+  ],
+  "abilities": [
+    {
+      "id": "crimsonia_reaction_1",
+      "type": "Reaction",
+      "trigger": "Strike(After)",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "contains(board.phase, 'main')",
+          "then": [
+            {
+              "action": "modify_attacks",
+              "target": "self",
+              "attack_op": "add",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "During main phase, if this card strikes, gain 1 attack."
+    },
+    {
+      "id": "crimsonia_reaction_2",
+      "type": "Passive",
+      "trigger": "StartOfTurn",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "add_status",
+          "target": "self",
+          "status": "Haste"
+        }
+      ],
+      "text": "At the start of the main phase, gain Haste"
+    },
+    {
+      "id": "catasetum_unique_4",
+      "type": "Unique",
+      "trigger": "ZoneTransfer",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Scrapyard",
+        "to": "Scrapyard"
+      },
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "HAND"
+        }
+      ],
+      "text": "When this card is sent to SY from the Deck, Scrapyard: add this card to your hand.",
+      "triggerZoneScope": "self",
+      "triggerFromZone": "DECK",
+      "triggerToZone": "SCRAPYARD",
+      "triggerBatchMode": "per_batch"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "li7j7r:910",
+    "nodes": [
+      {
+        "id": "event_my1lgc9s_2645",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "category": "Reaction",
+          "trigger": "Strike(After)",
+          "text": "During main phase, if this card strikes, gain 1 attack.",
+          "abilityId": "crimsonia_reaction_1",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "event_my1lgc9s_2648",
+        "kind": "event",
+        "x": 32,
+        "y": 576,
+        "data": {
+          "category": "Passive",
+          "trigger": "StartOfTurn",
+          "text": "At the start of the main phase, gain Haste",
+          "abilityId": "crimsonia_reaction_2",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my1lgc9t_2649",
+        "kind": "action",
+        "x": 416,
+        "y": 704,
+        "data": {
+          "actionType": "add_status",
+          "status": "Haste",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_my1lgud4_2656",
+        "kind": "event",
+        "x": 32,
+        "y": 1120,
+        "data": {
+          "category": "Unique",
+          "trigger": "ZoneTransfer",
+          "triggerFromZone": "DECK",
+          "fromZone": "Scrapyard",
+          "toZone": "Scrapyard",
+          "text": "When this card is sent to SY from the Deck, Scrapyard: add this card to your hand.",
+          "abilityId": "catasetum_unique_4",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my1lgud4_2657",
+        "kind": "action",
+        "x": 416,
+        "y": 1248,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "HAND"
+        }
+      },
+      {
+        "id": "board_data_my1lp2mj_2677",
+        "kind": "board_data",
+        "x": 416,
+        "y": 496,
+        "data": {
+          "field": "board.phase"
+        }
+      },
+      {
+        "id": "cond_compare_my1lqysw_2678",
+        "kind": "cond_compare",
+        "x": 400,
+        "y": 272,
+        "data": {
+          "compareMode": "text",
+          "op": "contains",
+          "right": "main"
+        }
+      },
+      {
+        "id": "control_if_my1m8hqe_14",
+        "kind": "control_if",
+        "x": 384,
+        "y": 48
+      },
+      {
+        "id": "action_my1m92zh_17",
+        "kind": "action",
+        "x": 768,
+        "y": 32,
+        "data": {
+          "actionType": "modify_attacks",
+          "value": "1"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_my1lgc9s_2648",
+        "fp": "execOut",
+        "to": "action_my1lgc9t_2649",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my1lgud4_2656",
+        "fp": "execOut",
+        "to": "action_my1lgud4_2657",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_my1lp2mj_2677",
+        "fp": "varOut",
+        "to": "cond_compare_my1lqysw_2678",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_my1lgc9s_2645",
+        "fp": "execOut",
+        "to": "control_if_my1m8hqe_14",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my1lqysw_2678",
+        "fp": "boolOut",
+        "to": "control_if_my1m8hqe_14",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_my1m8hqe_14",
+        "fp": "thenOut",
+        "to": "action_my1m92zh_17",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "During main phase, if this card strikes, gain 1 attack. At the start of the main phase, gain Haste When this card is sent to SY from the Deck, Scrapyard: add this card to your hand."
+}

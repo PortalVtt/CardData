@@ -1,0 +1,407 @@
+{
+  "id": "papillon",
+  "sequenceId": 502,
+  "name": "Papillon",
+  "type": "Unit",
+  "group": "Legion Swarm",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13458761801383184486/2FA8D214F8EAFE2A4FCE2C8AC3333EF4CF5CFD4F/",
+  "abilities": [
+    {
+      "id": "papillon_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "Blood Ova",
+          "to_zone": "NONE",
+          "value": 2
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "Create 2 Blood Ovas. Deploy them."
+    },
+    {
+      "id": "papillon_action_2",
+      "type": "Action",
+      "flags": [
+        "Instant"
+      ],
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "sy_p",
+          "snapshot_mode": "board_data",
+          "metric": "scrapyard_count"
+        },
+        {
+          "action": "search",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 2,
+          "search_pool": {
+            "name": "Blood Critter"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "VOID"
+        },
+        {
+          "action": "create_token",
+          "card_id": "Blood Ova",
+          "to_zone": "NONE",
+          "value": "max(1, snapshot.sy_p - commander.scrapyard_count)"
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "Instant: Void up to 2 Blood Critter from your SY, then create X Blood Ova. Deploy them. X is equal to voided."
+    },
+    {
+      "id": "papillon_action_3",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "counter",
+          "target": "any_ally",
+          "value": 2
+        },
+        {
+          "action": "destroy",
+          "target": "last_target"
+        }
+      ],
+      "text": "Add 2 counters to an allied Blood Ova, then destroy it."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1g2f4md:1226",
+    "nodes": [
+      {
+        "id": "event_mxgt080x_60963",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "papillon_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Create 2 Blood Ovas. Deploy them."
+        }
+      },
+      {
+        "id": "action_mxgt080x_60964",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "create_token",
+          "value": 2,
+          "cardId": "Blood Ova",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt080x_60966",
+        "kind": "action",
+        "x": 800,
+        "y": 48,
+        "data": {
+          "actionType": "deploy"
+        }
+      },
+      {
+        "id": "event_mxgt080y_60969",
+        "kind": "event",
+        "x": 32,
+        "y": 480,
+        "data": {
+          "abilityId": "papillon_action_2",
+          "category": "Action",
+          "flags": [
+            "Instant"
+          ],
+          "text": "(Action) Instant: Void up to 2 Blood Critter from your SY, then create X Blood Ova. Deploy them. X is equal to voided."
+        }
+      },
+      {
+        "id": "snapshot_data_mxgt080y_60970",
+        "kind": "snapshot_data",
+        "x": 416,
+        "y": 464,
+        "data": {
+          "snapshotKey": "sy_p",
+          "snapshotMode": "board_data",
+          "metric": "scrapyard_count"
+        }
+      },
+      {
+        "id": "action_mxgt080y_60972",
+        "kind": "action",
+        "x": 800,
+        "y": 416,
+        "data": {
+          "actionType": "search",
+          "value": 2,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Blood Critter",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt080y_60974",
+        "kind": "action",
+        "x": 1184,
+        "y": 432,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "toZone": "VOID"
+        }
+      },
+      {
+        "id": "action_mxgt080y_60977",
+        "kind": "action",
+        "x": 1568,
+        "y": 624,
+        "data": {
+          "actionType": "create_token",
+          "value": "max(1, snapshot.sy_p - commander.scrapyard_count)",
+          "cardId": "Blood Ova",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgt080y_60979",
+        "kind": "math_expr",
+        "x": 1184,
+        "y": 864,
+        "data": {
+          "mathOp": "max",
+          "valA": "1",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "math_expr_mxgt080y_60981",
+        "kind": "math_expr",
+        "x": 800,
+        "y": 864,
+        "data": {
+          "mathOp": "sub",
+          "valA": "0",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "board_data_mxgt080y_60983",
+        "kind": "board_data",
+        "x": 416,
+        "y": 768,
+        "data": {
+          "field": "snapshot.sy_p"
+        }
+      },
+      {
+        "id": "board_data_mxgt080y_60985",
+        "kind": "board_data",
+        "x": 416,
+        "y": 1008,
+        "data": {
+          "field": "commander.scrapyard_count"
+        }
+      },
+      {
+        "id": "action_mxgt080y_60987",
+        "kind": "action",
+        "x": 1952,
+        "y": 640,
+        "data": {
+          "actionType": "deploy"
+        }
+      },
+      {
+        "id": "event_mxgt080y_60990",
+        "kind": "event",
+        "x": 32,
+        "y": 1328,
+        "data": {
+          "abilityId": "papillon_action_3",
+          "category": "Action",
+          "text": "(Action) Add 2 counters to an allied Blood Ova, then destroy it."
+        }
+      },
+      {
+        "id": "action_mxgt080y_60991",
+        "kind": "action",
+        "x": 416,
+        "y": 1296,
+        "data": {
+          "actionType": "counter",
+          "target": "any_ally",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt080y_60993",
+        "kind": "action",
+        "x": 800,
+        "y": 1312,
+        "data": {
+          "actionType": "destroy",
+          "target": "last_target",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt080x_60963",
+        "fp": "execOut",
+        "to": "action_mxgt080x_60964",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt080x_60964",
+        "fp": "execOut",
+        "to": "action_mxgt080x_60966",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt080x_60964",
+        "fp": "targetOut",
+        "to": "action_mxgt080x_60966",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgt080y_60969",
+        "fp": "execOut",
+        "to": "snapshot_data_mxgt080y_60970",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_mxgt080y_60970",
+        "fp": "execOut",
+        "to": "action_mxgt080y_60972",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt080y_60972",
+        "fp": "execOut",
+        "to": "action_mxgt080y_60974",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt080y_60972",
+        "fp": "targetOut",
+        "to": "action_mxgt080y_60974",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt080y_60974",
+        "fp": "execOut",
+        "to": "action_mxgt080y_60977",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgt080y_60979",
+        "fp": "varOut",
+        "to": "action_mxgt080y_60977",
+        "tp": "valIn"
+      },
+      {
+        "from": "math_expr_mxgt080y_60981",
+        "fp": "varOut",
+        "to": "math_expr_mxgt080y_60979",
+        "tp": "valIn2"
+      },
+      {
+        "from": "board_data_mxgt080y_60983",
+        "fp": "varOut",
+        "to": "math_expr_mxgt080y_60981",
+        "tp": "valIn1"
+      },
+      {
+        "from": "board_data_mxgt080y_60985",
+        "fp": "varOut",
+        "to": "math_expr_mxgt080y_60981",
+        "tp": "valIn2"
+      },
+      {
+        "from": "action_mxgt080y_60977",
+        "fp": "execOut",
+        "to": "action_mxgt080y_60987",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt080y_60977",
+        "fp": "targetOut",
+        "to": "action_mxgt080y_60987",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgt080y_60990",
+        "fp": "execOut",
+        "to": "action_mxgt080y_60991",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt080y_60991",
+        "fp": "execOut",
+        "to": "action_mxgt080y_60993",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Create 2 Blood Ovas. Deploy them. Instant: Void up to 2 Blood Critter from your SY, then create X Blood Ova. Deploy them. X is equal to voided. Add 2 counters to an allied Blood Ova, then destroy it."
+}

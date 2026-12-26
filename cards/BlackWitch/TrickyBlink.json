@@ -1,0 +1,241 @@
+{
+  "id": "tricky-blink",
+  "sequenceId": 372,
+  "name": "Tricky Blink",
+  "type": "Unit",
+  "group": "Black Witch",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11453388018603318836/C05838FFFA06DD50DC71EA93C2E0F76ACA965DD6/",
+  "abilities": [
+    {
+      "id": "tricky_blink_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "create_pool": {
+            "token_mode": "tokens_only",
+            "random": true,
+            "group": "Black Witch"
+          },
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "move_zone",
+          "target": "created_cards",
+          "to_zone": "HAND",
+          "to_side": "enemy"
+        },
+        {
+          "action": "choice",
+          "prompt": "Choose an ability effect:",
+          "pick_count": 1,
+          "optionLabels": [
+            "Card(1): Enemy discards 1",
+            "Skip"
+          ],
+          "options": [
+            {
+              "label": "Card(1): Enemy discards 1",
+              "effects": []
+            },
+            {
+              "label": "Skip",
+              "effects": []
+            }
+          ]
+        }
+      ],
+      "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then Card(1): the enemy discards a card."
+    },
+    {
+      "id": "tricky_blink_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_in_lane",
+          "value": "abs(commander.hand_count - enemy_commander.hand_count)"
+        }
+      ],
+      "text": "Deal X damage to an enemy card in this lane. X is equal to the number of different cards from your hand and the enemy hand."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1vvbnjs:973",
+    "nodes": [
+      {
+        "id": "event_mxgsmbag_35947",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "abilityId": "tricky_blink_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then Card(1): the enemy discards a card."
+        }
+      },
+      {
+        "id": "action_mxgsmbah_35948",
+        "kind": "action",
+        "x": 416,
+        "y": 48,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "createMode": "pool",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsmbah_35950",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "toSide": "enemy",
+          "deckPosition": "bottom"
+        }
+      },
+      {
+        "id": "control_choice_mxgsmbah_35953",
+        "kind": "control_choice",
+        "x": 1184,
+        "y": 48,
+        "data": {
+          "pickCount": 1,
+          "prompt": "Choose an ability effect:",
+          "optionLabels": [
+            "Card(1): Enemy discards 1",
+            "Skip"
+          ]
+        }
+      },
+      {
+        "id": "event_mxgsmbah_35955",
+        "kind": "event",
+        "x": 32,
+        "y": 448,
+        "data": {
+          "abilityId": "tricky_blink_action_2",
+          "category": "Action",
+          "text": "(Action) Deal X damage to an enemy card in this lane. X is equal to the number of different cards from your hand and the enemy hand."
+        }
+      },
+      {
+        "id": "action_mxgsmbah_35956",
+        "kind": "action",
+        "x": 800,
+        "y": 592,
+        "data": {
+          "actionType": "damage",
+          "value": "abs(commander.hand_count - enemy_commander.hand_count)",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgsmbah_35958",
+        "kind": "math_expr",
+        "x": 416,
+        "y": 816,
+        "data": {
+          "mathOp": "abs_diff",
+          "valA": "0",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "board_data_mxgsmbah_35960",
+        "kind": "board_data",
+        "x": 32,
+        "y": 704,
+        "data": {
+          "field": "commander.hand_count"
+        }
+      },
+      {
+        "id": "board_data_mxgsmbah_35962",
+        "kind": "board_data",
+        "x": 32,
+        "y": 944,
+        "data": {
+          "field": "enemy_commander.hand_count"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsmbag_35947",
+        "fp": "execOut",
+        "to": "action_mxgsmbah_35948",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsmbah_35948",
+        "fp": "execOut",
+        "to": "action_mxgsmbah_35950",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsmbah_35948",
+        "fp": "targetOut",
+        "to": "action_mxgsmbah_35950",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgsmbah_35950",
+        "fp": "execOut",
+        "to": "control_choice_mxgsmbah_35953",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsmbah_35955",
+        "fp": "execOut",
+        "to": "action_mxgsmbah_35956",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgsmbah_35958",
+        "fp": "varOut",
+        "to": "action_mxgsmbah_35956",
+        "tp": "valIn"
+      },
+      {
+        "from": "board_data_mxgsmbah_35960",
+        "fp": "varOut",
+        "to": "math_expr_mxgsmbah_35958",
+        "tp": "valIn1"
+      },
+      {
+        "from": "board_data_mxgsmbah_35962",
+        "fp": "varOut",
+        "to": "math_expr_mxgsmbah_35958",
+        "tp": "valIn2"
+      }
+    ]
+  },
+  "effect": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then Card(1): the enemy discards a card. Deal X damage to an enemy card in this lane. X is equal to the number of different cards from your hand and the enemy hand."
+}

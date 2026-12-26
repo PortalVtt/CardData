@@ -1,0 +1,280 @@
+{
+  "id": "book-of-resupply",
+  "sequenceId": 1044,
+  "name": "Book of Resupply",
+  "type": "Support",
+  "group": "Magic Library",
+  "cost": {
+    "regular": 1
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2483255848379123255/9C36FFB775E7F4B69DD6E4ACA1CEC3025D138472/",
+  "abilities": [
+    {
+      "id": "book_of_resupply_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "commander.scrapyard_count >= 1",
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "name": "Book of Resupply"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            },
+            {
+              "action": "move_zone",
+              "target": "self",
+              "to_zone": "VOID",
+              "to_side": "self"
+            }
+          ],
+          "else": [
+            {
+              "action": "draw",
+              "player": "self",
+              "value": 2
+            },
+            {
+              "action": "search",
+              "from_zone": "HAND",
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "damage",
+              "target": "searched_cards",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "If you have a Book of Resupply in your SY, add it to your hand then void this card. If you don't have. Draw 2 cards, then send a card from your hand to the bottom of your Deck."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "rc8oic:743",
+    "nodes": [
+      {
+        "id": "event_mxgt1iug_66872",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "book_of_resupply_play_1",
+          "category": "Play",
+          "text": "If you have a Book of Resupply in your SY, add it to your hand then void this card. \nIf you don't have. Draw 2 cards, then send a card from your hand to the bottom of your Deck."
+        }
+      },
+      {
+        "id": "control_if_mxgt1iug_66873",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "commander.scrapyard_count >= 1"
+        }
+      },
+      {
+        "id": "cond_compare_mxgt1iug_66875",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgt1iug_66877",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "commander.scrapyard_count"
+        }
+      },
+      {
+        "id": "action_mxgt1iug_66879",
+        "kind": "action",
+        "x": 1184,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Book of Resupply",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt1iug_66881",
+        "kind": "action",
+        "x": 1568,
+        "y": 96,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "action_mxgt1iuh_66884",
+        "kind": "action",
+        "x": 1952,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "VOID",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_mxgt1iuh_66886",
+        "kind": "action",
+        "x": 1184,
+        "y": 480,
+        "data": {
+          "actionType": "draw",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt1iuh_66888",
+        "kind": "action",
+        "x": 1568,
+        "y": 480,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "HAND",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt1iuh_66890",
+        "kind": "action",
+        "x": 1952,
+        "y": 512,
+        "data": {
+          "actionType": "move_to_deck",
+          "target": "searched_cards",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt1iug_66872",
+        "fp": "execOut",
+        "to": "control_if_mxgt1iug_66873",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgt1iug_66875",
+        "fp": "boolOut",
+        "to": "control_if_mxgt1iug_66873",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgt1iug_66877",
+        "fp": "varOut",
+        "to": "cond_compare_mxgt1iug_66875",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgt1iug_66873",
+        "fp": "thenOut",
+        "to": "action_mxgt1iug_66879",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1iug_66879",
+        "fp": "execOut",
+        "to": "action_mxgt1iug_66881",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1iug_66879",
+        "fp": "targetOut",
+        "to": "action_mxgt1iug_66881",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt1iug_66881",
+        "fp": "execOut",
+        "to": "action_mxgt1iuh_66884",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxgt1iug_66873",
+        "fp": "elseOut",
+        "to": "action_mxgt1iuh_66886",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1iuh_66886",
+        "fp": "execOut",
+        "to": "action_mxgt1iuh_66888",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1iuh_66888",
+        "fp": "execOut",
+        "to": "action_mxgt1iuh_66890",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1iuh_66888",
+        "fp": "targetOut",
+        "to": "action_mxgt1iuh_66890",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "If you have a Book of Resupply in your SY, add it to your hand then void this card. If you don't have. Draw 2 cards, then send a card from your hand to the bottom of your Deck."
+}

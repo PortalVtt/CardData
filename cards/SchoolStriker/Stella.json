@@ -1,0 +1,371 @@
+{
+  "id": "stella",
+  "sequenceId": 461,
+  "name": "Stella",
+  "type": "Unit",
+  "group": "School Striker",
+  "cost": {
+    "regular": 5,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 4,
+    "hp": 6
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15182804069925729062/228B1E31F4B42AAE658D615347BA466DA74EE34A/",
+  "abilities": [
+    {
+      "id": "stella_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "pay": {
+        "discard": 1,
+        "forced": true
+      },
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_in_lane",
+          "value": "min(6, board.total_paid)"
+        },
+        {
+          "action": "damage",
+          "target": "enemy_commander",
+          "value": "min(6, board.total_paid)"
+        }
+      ],
+      "text": "Card(X): Deal X to an enemy in this lane and an enemy commander. (Max 6) (Action) Shuffle 2 School Striker units from your SY into your Deck, then destroy an enemy card in this lane."
+    },
+    {
+      "id": "stella_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 2,
+          "search_pool": {
+            "group": "School Striker",
+            "type": "unit"
+          }
+        },
+        {
+          "action": "damage",
+          "target": "searched_cards",
+          "value": 1
+        },
+        {
+          "action": "destroy",
+          "target": "enemy_in_lane"
+        }
+      ],
+      "text": "Shuffle 2 School Striker units from your SY into your Deck, then destroy an enemy card in this lane."
+    },
+    {
+      "id": "stella_reaction_3",
+      "type": "Reaction",
+      "trigger": "Strike(Before)",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": "commander.scrapyard_count",
+          "hp": 0,
+          "duration": "strike"
+        }
+      ],
+      "text": "Strike(Before): Gain +Y/+0 until the end of this strike. Y is equal to School Striker units in your SY."
+    },
+    {
+      "id": "stella_passive_4",
+      "type": "Passive",
+      "text": "Strike(Clash): If this card's ATK is more than the enemy's HP, deal damage to the enemy commander equal to the difference."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "2196zu:1104",
+    "nodes": [
+      {
+        "id": "event_mxgtf53b_5843",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "stella_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Card(X): Deal X to an enemy in this lane and an enemy commander. (Max 6)"
+        }
+      },
+      {
+        "id": "pay_mxgtf53b_5844",
+        "kind": "pay",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "costType": "discard",
+          "amount": 1
+        }
+      },
+      {
+        "id": "action_mxgtf53b_5846",
+        "kind": "action",
+        "x": 800,
+        "y": 192,
+        "data": {
+          "actionType": "damage",
+          "value": "min(6, board.total_paid)",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgtf53b_5848",
+        "kind": "math_expr",
+        "x": 416,
+        "y": 368,
+        "data": {
+          "mathOp": "min",
+          "valA": "6",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "board_data_mxgtf53b_5850",
+        "kind": "board_data",
+        "x": 32,
+        "y": 336,
+        "data": {
+          "field": "board.total_paid"
+        }
+      },
+      {
+        "id": "action_mxgtf53b_5852",
+        "kind": "action",
+        "x": 1184,
+        "y": 384,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_commander",
+          "value": "min(6, board.total_paid)",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgtf53b_5854",
+        "kind": "math_expr",
+        "x": 800,
+        "y": 608,
+        "data": {
+          "mathOp": "min",
+          "valA": "6",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "board_data_mxgtf53b_5856",
+        "kind": "board_data",
+        "x": 416,
+        "y": 624,
+        "data": {
+          "field": "board.total_paid"
+        }
+      },
+      {
+        "id": "event_mxgtf53b_5858",
+        "kind": "event",
+        "x": 32,
+        "y": 976,
+        "data": {
+          "abilityId": "stella_action_2",
+          "category": "Action",
+          "text": "(Action) Shuffle 2 School Striker units from your SY into your Deck, then destroy an enemy card in this lane."
+        }
+      },
+      {
+        "id": "action_mxgtf53b_5859",
+        "kind": "action",
+        "x": 416,
+        "y": 912,
+        "data": {
+          "actionType": "search",
+          "value": 2,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "School Striker",
+          "poolType": "unit",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgtf53b_5861",
+        "kind": "action",
+        "x": 800,
+        "y": 960,
+        "data": {
+          "actionType": "move_to_deck",
+          "target": "searched_cards",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgtf53b_5864",
+        "kind": "action",
+        "x": 1184,
+        "y": 944,
+        "data": {
+          "actionType": "destroy",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgtf53b_5866",
+        "kind": "event",
+        "x": 32,
+        "y": 1328,
+        "data": {
+          "abilityId": "stella_reaction_3",
+          "category": "Reaction",
+          "trigger": "Strike(Before)",
+          "text": "(Reaction) Strike(Before): Gain +Y/+0 until the end of this strike. Y is equal to School Striker units in your SY."
+        }
+      },
+      {
+        "id": "action_mxgtf53b_5867",
+        "kind": "action",
+        "x": 416,
+        "y": 1360,
+        "data": {
+          "actionType": "buff",
+          "atk": "commander.scrapyard_count",
+          "hp": 0,
+          "duration": "strike",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgtf53b_5869",
+        "kind": "board_data",
+        "x": 32,
+        "y": 1584,
+        "data": {
+          "field": "commander.scrapyard_count"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgtf53b_5843",
+        "fp": "execOut",
+        "to": "pay_mxgtf53b_5844",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxgtf53b_5844",
+        "fp": "execOut",
+        "to": "action_mxgtf53b_5846",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgtf53b_5848",
+        "fp": "varOut",
+        "to": "action_mxgtf53b_5846",
+        "tp": "valIn"
+      },
+      {
+        "from": "board_data_mxgtf53b_5850",
+        "fp": "varOut",
+        "to": "math_expr_mxgtf53b_5848",
+        "tp": "valIn2"
+      },
+      {
+        "from": "action_mxgtf53b_5846",
+        "fp": "execOut",
+        "to": "action_mxgtf53b_5852",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgtf53b_5854",
+        "fp": "varOut",
+        "to": "action_mxgtf53b_5852",
+        "tp": "valIn"
+      },
+      {
+        "from": "board_data_mxgtf53b_5856",
+        "fp": "varOut",
+        "to": "math_expr_mxgtf53b_5854",
+        "tp": "valIn2"
+      },
+      {
+        "from": "event_mxgtf53b_5858",
+        "fp": "execOut",
+        "to": "action_mxgtf53b_5859",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtf53b_5859",
+        "fp": "execOut",
+        "to": "action_mxgtf53b_5861",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtf53b_5859",
+        "fp": "targetOut",
+        "to": "action_mxgtf53b_5861",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgtf53b_5861",
+        "fp": "execOut",
+        "to": "action_mxgtf53b_5864",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgtf53b_5866",
+        "fp": "execOut",
+        "to": "action_mxgtf53b_5867",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgtf53b_5869",
+        "fp": "varOut",
+        "to": "action_mxgtf53b_5867",
+        "tp": "atkIn"
+      }
+    ]
+  },
+  "effect": "Card(X): Deal X to an enemy in this lane and an enemy commander. (Max 6) (Action) Shuffle 2 School Striker units from your SY into your Deck, then destroy an enemy card in this lane. Strike(Before): Gain +Y/+0 until the end of this strike. Y is equal to School Striker units in your SY. Strike(Clash): If this card's ATK is more than the enemy's HP, deal damage to the enemy commander equal to the difference."
+}

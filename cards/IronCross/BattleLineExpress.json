@@ -1,0 +1,183 @@
+{
+  "id": "battle-line-express",
+  "sequenceId": 541,
+  "name": "Battle Line Express",
+  "type": "Unit",
+  "group": "Iron Cross",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12335517490889788725/043530846E8A9029124B73297F82A5CB1F4E7974/",
+  "abilities": [
+    {
+      "id": "battle_line_express_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        },
+        {
+          "if": "context.holding_overgold >= 2",
+          "then": [
+            {
+              "action": "draw",
+              "player": "self",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "Draw a card Overgold(2): draw an additional card."
+    },
+    {
+      "id": "battle_line_express_unique_2",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "restrict_group": "Iron Cross",
+      "aura": {
+        "target": "self_commander",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "hand_play_restriction",
+        "restrictSide": "self",
+        "restrictAction": "play_or_deploy",
+        "exceptGroups": [
+          "Iron Cross"
+        ]
+      },
+      "text": "You can't play or deploy any card from your hand except an Iron Cross card."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1ecwdes:664",
+    "nodes": [
+      {
+        "id": "event_mxgsvd05_55836",
+        "kind": "event",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "abilityId": "battle_line_express_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Draw a card Overgold(2): draw an additional card."
+        }
+      },
+      {
+        "id": "action_mxgsvd06_55837",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "control_if_mxgsvd06_55839",
+        "kind": "control_if",
+        "x": 800,
+        "y": 176,
+        "data": {
+          "condition": "context.holding_overgold >= 2"
+        }
+      },
+      {
+        "id": "overgold_hold_check_mxgsvd06_55841",
+        "kind": "overgold_hold_check",
+        "x": 416,
+        "y": 320,
+        "data": {
+          "amount": 2
+        }
+      },
+      {
+        "id": "action_mxgsvd06_55843",
+        "kind": "action",
+        "x": 1184,
+        "y": 160,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsvd06_55845",
+        "kind": "event",
+        "x": 32,
+        "y": 656,
+        "data": {
+          "abilityId": "battle_line_express_unique_2",
+          "category": "Unique",
+          "restrictGroup": "Iron Cross",
+          "text": "(Unique) You can't play or deploy any card from your hand except an Iron Cross card."
+        }
+      },
+      {
+        "id": "aura_mxgsvd06_55846",
+        "kind": "aura",
+        "x": 416,
+        "y": 624,
+        "data": {
+          "subMode": "hand_play_restriction",
+          "target": "self_commander",
+          "exceptGroups": "Iron Cross"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsvd05_55836",
+        "fp": "execOut",
+        "to": "action_mxgsvd06_55837",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsvd06_55837",
+        "fp": "execOut",
+        "to": "control_if_mxgsvd06_55839",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_mxgsvd06_55841",
+        "fp": "boolOut",
+        "to": "control_if_mxgsvd06_55839",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxgsvd06_55839",
+        "fp": "thenOut",
+        "to": "action_mxgsvd06_55843",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsvd06_55845",
+        "fp": "execOut",
+        "to": "aura_mxgsvd06_55846",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Draw a card Overgold(2): draw an additional card. You can't play or deploy any card from your hand except an Iron Cross card."
+}

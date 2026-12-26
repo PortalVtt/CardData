@@ -1,0 +1,400 @@
+{
+  "id": "bridget",
+  "sequenceId": 128,
+  "name": "Bridget",
+  "type": "Unit",
+  "group": "Anitopia",
+  "cost": {
+    "regular": 4
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/10907031356745191964/297574E87571A5D7BFC664A8E6FD5FC60A3FEE24/",
+  "imageSources": [
+    "1koObONy8XA0MVbCzUnxNUFWjoV2sCs-3",
+    "https://lh3.googleusercontent.com/d/1koObONy8XA0MVbCzUnxNUFWjoV2sCs-3=w480"
+  ],
+  "abilities": [
+    {
+      "id": "bridget_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "grand-nature",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "move_zone",
+          "target": "created_cards",
+          "to_zone": "HAND",
+          "to_side": "self"
+        },
+        {
+          "if": {
+            "all": [
+              "target_count('json:{\"select\":\"ally_fields\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"field\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"name\":\"Grand Nature\",\"name_mode\":\"name_exact\"}') >= 1",
+              "context.holding_overgold >= 1"
+            ]
+          },
+          "then": [
+            {
+              "action": "gain_die",
+              "tier": 1,
+              "value": 1,
+              "zone": "used",
+              "temporary": false
+            }
+          ]
+        }
+      ],
+      "text": "Create a Grand Nature. Add it to your hand, then if you have an allied Grand Nature, Overgold(1): Gain 1 used T1 dice."
+    },
+    {
+      "id": "bridget_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "require": "target_count('json:{\"select\":\"ally_fields\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"field\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"name\":\"Grand Nature\",\"name_mode\":\"name_exact\"}') >= 1",
+      "run": [
+        {
+          "action": "destroy",
+          "target": {
+            "select": "ally_fields",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "field"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "name": "Grand Nature",
+            "name_mode": "name_exact"
+          }
+        },
+        {
+          "action": "damage",
+          "target": "enemy_in_lane",
+          "value": 3
+        }
+      ],
+      "text": "Destroy an allied Grand Nature, deal 3 damage to an enemy unit in this lane."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1ye66v:1924",
+    "nodes": [
+      {
+        "id": "event_mxvdm7b9_43",
+        "kind": "event",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "category": "Arrival",
+          "text": "Create a Grand Nature. Add it to your hand, then if you have an allied Grand Nature, Overgold(1): Gain 1 used T1 dice.",
+          "abilityId": "bridget_arrival_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_mxvdm7b9_44",
+        "kind": "action",
+        "x": 480,
+        "y": 32,
+        "data": {
+          "actionType": "create_token",
+          "cardId": "grand-nature",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxvdm7b9_46",
+        "kind": "action",
+        "x": 864,
+        "y": 48,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "created_cards",
+          "toZone": "HAND",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "control_if_mxvdm7b9_49",
+        "kind": "control_if",
+        "x": 1680,
+        "y": 272,
+        "data": {
+          "condition": "{\"all\":[\"target_count('json:{\\\"select\\\":\\\"all_allies\\\",\\\"target_spec\\\":{\\\"scope\\\":{\\\"side\\\":\\\"ally\\\",\\\"kinds\\\":[\\\"field\\\"],\\\"zones\\\":[\\\"board\\\"]},\\\"lane\\\":{\\\"kind\\\":\\\"any\\\"},\\\"filter\\\":{\\\"name\\\":\\\"Grand Nature\\\",\\\"nameMode\\\":\\\"name_exact\\\"},\\\"pick\\\":{\\\"policy\\\":\\\"all\\\"},\\\"order\\\":{}}}') >= 1\",\"context.holding_overgold >= 1\"]}"
+        }
+      },
+      {
+        "id": "cond_logic_mxvdm7b9_51",
+        "kind": "cond_logic",
+        "x": 1264,
+        "y": 464,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "target_select_mxvdm7ba_54",
+        "kind": "target_select",
+        "x": 32,
+        "y": 368,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "field"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "overgold_hold_check_mxvdm7ba_57",
+        "kind": "overgold_hold_check",
+        "x": 864,
+        "y": 352
+      },
+      {
+        "id": "action_mxvdm7ba_59",
+        "kind": "action",
+        "x": 2064,
+        "y": 256,
+        "data": {
+          "actionType": "gain_die",
+          "value": 1,
+          "dieZone": "used",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxvdm7ba_61",
+        "kind": "event",
+        "x": 1680,
+        "y": 544,
+        "data": {
+          "category": "Action",
+          "text": "Destroy an allied Grand Nature, deal 3 damage to an enemy unit in this lane.",
+          "abilityId": "bridget_action_2",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "guard_config_mxvdm7ba_62",
+        "kind": "guard_config",
+        "x": 1264,
+        "y": 656,
+        "data": {
+          "rules": [
+            {
+              "text": "Requires an allied Grand Nature on the battlefield."
+            }
+          ]
+        }
+      },
+      {
+        "id": "target_read_mxvdm7ba_64",
+        "kind": "target_read",
+        "x": 864,
+        "y": 576,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "action_mxvdm7ba_68",
+        "kind": "action",
+        "x": 2064,
+        "y": 560,
+        "data": {
+          "actionType": "destroy",
+          "target": "any_ally_field",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxvdm7ba_74",
+        "kind": "action",
+        "x": 2448,
+        "y": 544,
+        "data": {
+          "actionType": "damage",
+          "value": 3,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 3
+        }
+      },
+      {
+        "id": "filter_mxvt6wnx_667",
+        "kind": "filter",
+        "x": 480,
+        "y": 464,
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact",
+          "nameText": "Grand Nature"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxvdm7b9_43",
+        "fp": "execOut",
+        "to": "action_mxvdm7b9_44",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvdm7b9_44",
+        "fp": "execOut",
+        "to": "action_mxvdm7b9_46",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvdm7b9_44",
+        "fp": "targetOut",
+        "to": "action_mxvdm7b9_46",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxvdm7b9_46",
+        "fp": "execOut",
+        "to": "control_if_mxvdm7b9_49",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_logic_mxvdm7b9_51",
+        "fp": "boolOut",
+        "to": "control_if_mxvdm7b9_49",
+        "tp": "condIn"
+      },
+      {
+        "from": "overgold_hold_check_mxvdm7ba_57",
+        "fp": "boolOut",
+        "to": "cond_logic_mxvdm7b9_51",
+        "tp": "condIn2"
+      },
+      {
+        "from": "control_if_mxvdm7b9_49",
+        "fp": "thenOut",
+        "to": "action_mxvdm7ba_59",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "guard_config_mxvdm7ba_62",
+        "fp": "boolOut",
+        "to": "event_mxvdm7ba_61",
+        "tp": "condIn"
+      },
+      {
+        "from": "target_read_mxvdm7ba_64",
+        "fp": "boolOut",
+        "to": "guard_config_mxvdm7ba_62",
+        "tp": "condIn1"
+      },
+      {
+        "from": "event_mxvdm7ba_61",
+        "fp": "execOut",
+        "to": "action_mxvdm7ba_68",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvdm7ba_68",
+        "fp": "execOut",
+        "to": "action_mxvdm7ba_74",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_read_mxvdm7ba_64",
+        "fp": "boolOut",
+        "to": "cond_logic_mxvdm7b9_51",
+        "tp": "condIn1"
+      },
+      {
+        "from": "target_select_mxvdm7ba_54",
+        "fp": "targetOut",
+        "to": "filter_mxvt6wnx_667",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxvt6wnx_667",
+        "fp": "targetOut",
+        "to": "target_read_mxvdm7ba_64",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxvt6wnx_667",
+        "fp": "targetOut",
+        "to": "action_mxvdm7ba_68",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Create a Grand Nature. Add it to your hand, then if you have an allied Grand Nature, Overgold(1): Gain 1 used T1 dice. Destroy an allied Grand Nature, deal 3 damage to an enemy unit in this lane."
+}

@@ -1,0 +1,74 @@
+{
+  "id": "side-step",
+  "sequenceId": 63,
+  "name": "Side Step",
+  "type": "Support",
+  "group": "Basic",
+  "cost": {
+    "regular": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11893863279996027648/D0B1E075766D6AAF5FEE1BC588E60EF31AF829EA/",
+  "imageSources": [
+    "1wqqzb5UfcsQib94di_b_4pzu29E4KquI",
+    "https://lh3.googleusercontent.com/d/1wqqzb5UfcsQib94di_b_4pzu29E4KquI=w480"
+  ],
+  "abilities": [
+    {
+      "id": "side_step_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": "target_count('json:{\"select\":\"any_ally\",\"type\":\"unit\"}') >= 1",
+      "ui_steps": [
+        {
+          "id": "ui_ss_target",
+          "mode": "target",
+          "targetSelector": {
+            "select": "any_ally",
+            "type": "unit"
+          }
+        },
+        {
+          "id": "ui_ss_lane",
+          "mode": "lane",
+          "lane_filter": [
+            {
+              "kind": "adjacent"
+            },
+            {
+              "kind": "no_ally"
+            }
+          ]
+        }
+      ],
+      "run": [
+        {
+          "action": "move_lane",
+          "target": {
+            "select": "any_ally",
+            "type": "unit"
+          },
+          "move_mode": "move",
+          "destination": "open_adjacent",
+          "cannot_strike_commander": true,
+          "lane_filter": [
+            {
+              "kind": "adjacent"
+            },
+            {
+              "kind": "lane_index",
+              "laneIndex": "context.selected_lane - 1"
+            }
+          ]
+        },
+        {
+          "action": "add_status",
+          "target": "last_target",
+          "status": "CannotStrikeCommander",
+          "duration": "turn"
+        }
+      ],
+      "text": "Target an allied unit, then move it to an adjacent lane, but it can't strike an enemy commander."
+    }
+  ],
+  "effect": "Target an allied unit, then move it to an adjacent lane, but it can't strike an enemy commander."
+}

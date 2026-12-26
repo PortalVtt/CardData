@@ -1,0 +1,359 @@
+{
+  "id": "red-dragon-seiryu",
+  "sequenceId": 146,
+  "name": "Red Dragon Seiryu",
+  "type": "Unit",
+  "group": "Ancient Martial",
+  "cost": {
+    "regular": 1
+  },
+  "stats": {
+    "atk": 1,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17992626366718332104/064080A6FFF503128EA8A1728B7A77C8C1EA044C/",
+  "abilities": [
+    {
+      "id": "red_dragon_seiryu_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Ancient Martial",
+            "type": "unit",
+            "rules": [
+              {
+                "kind": "stat",
+                "field": "gold_cost",
+                "op": "<=",
+                "value": "commander.unused_gold_count"
+              },
+              {
+                "kind": "stat",
+                "field": "cost",
+                "op": "<=",
+                "value": "commander.unused_dice_count"
+              }
+            ]
+          }
+        },
+        {
+          "action": "open_ui_modal",
+          "modalId": "ui_modal_mxx4fzm6_31232",
+          "uiSteps": [
+            {
+              "id": "ui_modal_mxx4fzm6_31232",
+              "mode": "composite",
+              "title": "Configure Choice",
+              "sections": [
+                {
+                  "id": "ui_modal_mxx4fzm6_31232_sec_0",
+                  "mode": "pay",
+                  "costType": "X",
+                  "amountExpr": "target_stat('searched_cards', 'reg_cost', 'sum')"
+                },
+                {
+                  "id": "sec_mxx4jfqk_1_00c",
+                  "mode": "pay",
+                  "costType": "gold",
+                  "amountExpr": "target_stat('searched_cards', 'gold_cost', 'sum')"
+                }
+              ]
+            }
+          ],
+          "midChain": true
+        },
+        {
+          "action": "pay_cost",
+          "cost_type": "cost",
+          "value": "target_stat('searched_cards', 'reg_cost', 'sum')",
+          "fromUiModal": true
+        },
+        {
+          "action": "pay_cost",
+          "cost_type": "gold",
+          "value": "target_stat('searched_cards', 'gold_cost', 'sum')",
+          "fromUiModal": true
+        },
+        {
+          "if": "context.pay_passed >= 1",
+          "then": [
+            {
+              "action": "deploy",
+              "target": "searched_cards",
+              "to_zone": "BATTLEFIELD",
+              "soft_deploy": false,
+              "overgold_mode": "from_paid"
+            }
+          ],
+          "fromUiModalGate": true
+        }
+      ],
+      "text": "Deploy an Ancient Martial unit from your Deck by paying its cost."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "u94yd4:1316",
+    "nodes": [
+      {
+        "id": "event_mxx46lee_30343",
+        "kind": "event",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "category": "Arrival",
+          "text": "Deploy an Ancient Martial unit from your Deck by paying its cost.",
+          "abilityId": "red_dragon_seiryu_arrival_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "action_mxx46lee_30344",
+        "kind": "action",
+        "x": 1184,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "poolGroup": "Ancient Martial",
+          "poolType": "unit",
+          "stealMode": "deck_top",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxx4edwz_30833",
+        "kind": "action",
+        "x": 2368,
+        "y": 96,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "BATTLEFIELD",
+          "overgoldMode": "from_paid"
+        }
+      },
+      {
+        "id": "ui_modal_mxx4fzm6_31232",
+        "kind": "ui_modal",
+        "x": 1952,
+        "y": 160,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "pay",
+              "id": "",
+              "mode": "pay"
+            },
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "gold",
+              "amountExpr": "X",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "pay",
+              "id": "sec_mxx4jfqk_1_00c",
+              "mode": "pay"
+            }
+          ],
+          "useDynamicInputs": true
+        }
+      },
+      {
+        "id": "filter_mxx4m6ae_31803",
+        "kind": "filter",
+        "x": 800,
+        "y": 192,
+        "data": {
+          "filterOp": "stat",
+          "statField": "cost",
+          "statOp": "<="
+        }
+      },
+      {
+        "id": "board_data_mxx4nlhg_31805",
+        "kind": "board_data",
+        "x": 416,
+        "y": 48,
+        "data": {
+          "field": "commander.unused_dice_count"
+        }
+      },
+      {
+        "id": "filter_mxx4nxto_31807",
+        "kind": "filter",
+        "x": 416,
+        "y": 352,
+        "data": {
+          "filterOp": "stat",
+          "statField": "gold_cost",
+          "statOp": "<="
+        }
+      },
+      {
+        "id": "board_data_mxx4o3f5_876",
+        "kind": "board_data",
+        "x": 32,
+        "y": 384,
+        "data": {
+          "field": "commander.unused_gold_count"
+        }
+      },
+      {
+        "id": "target_read_mxx4oz5j_31810",
+        "kind": "target_read",
+        "x": 1568,
+        "y": 144,
+        "data": {
+          "readVariant": "value",
+          "prop": "reg_cost"
+        }
+      },
+      {
+        "id": "target_read_mxx4pkck_783",
+        "kind": "target_read",
+        "x": 1568,
+        "y": 400,
+        "data": {
+          "readVariant": "value",
+          "prop": "gold_cost"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxx46lee_30343",
+        "fp": "execOut",
+        "to": "action_mxx46lee_30344",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxx46lee_30344",
+        "fp": "targetOut",
+        "to": "action_mxx4edwz_30833",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxx4m6ae_31803",
+        "fp": "filterOut",
+        "to": "action_mxx46lee_30344",
+        "tp": "filterIn"
+      },
+      {
+        "from": "board_data_mxx4nlhg_31805",
+        "fp": "varOut",
+        "to": "filter_mxx4m6ae_31803",
+        "tp": "valIn"
+      },
+      {
+        "from": "filter_mxx4nxto_31807",
+        "fp": "filterOut",
+        "to": "filter_mxx4m6ae_31803",
+        "tp": "filterIn"
+      },
+      {
+        "from": "board_data_mxx4o3f5_876",
+        "fp": "varOut",
+        "to": "filter_mxx4nxto_31807",
+        "tp": "valIn"
+      },
+      {
+        "from": "action_mxx46lee_30344",
+        "fp": "targetOut",
+        "to": "target_read_mxx4oz5j_31810",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_mxx4oz5j_31810",
+        "fp": "varOut",
+        "to": "ui_modal_mxx4fzm6_31232",
+        "tp": "secValIn_0"
+      },
+      {
+        "from": "action_mxx46lee_30344",
+        "fp": "targetOut",
+        "to": "target_read_mxx4pkck_783",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_mxx4pkck_783",
+        "fp": "varOut",
+        "to": "ui_modal_mxx4fzm6_31232",
+        "tp": "secValIn_1"
+      },
+      {
+        "from": "ui_modal_mxx4fzm6_31232",
+        "fp": "execOut",
+        "to": "action_mxx4edwz_30833",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxx46lee_30344",
+        "fp": "execOut",
+        "to": "ui_modal_mxx4fzm6_31232",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Deploy an Ancient Martial unit from your Deck by paying its cost."
+}

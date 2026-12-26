@@ -1,0 +1,293 @@
+{
+  "id": "sanctified-rage",
+  "sequenceId": 374,
+  "name": "Sanctified Rage",
+  "type": "Unit",
+  "group": "Black Witch",
+  "cost": {
+    "regular": 4
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12683505020772413623/D309163A1B5A1419670B6B3C93EF65E1D857B744/",
+  "abilities": [
+    {
+      "id": "sanctified_rage_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "create_pool": {
+            "token_mode": "tokens_only",
+            "random": true,
+            "group": "Black Witch"
+          },
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "move_zone",
+          "target": "created_cards",
+          "to_zone": "HAND",
+          "to_side": "enemy"
+        },
+        {
+          "action": "discard",
+          "player": "enemy",
+          "value": 1,
+          "to_zone": "SCRAPYARD"
+        }
+      ],
+      "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then the enemy discard a card."
+    },
+    {
+      "id": "sanctified_rage_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "discard",
+          "player": "enemy",
+          "value": 2,
+          "to_zone": "SCRAPYARD"
+        },
+        {
+          "action": "draw",
+          "player": "enemy",
+          "value": 2
+        }
+      ],
+      "text": "The enemy discards 2 cards, then they draw 2 cards."
+    },
+    {
+      "id": "sanctified_rage_reaction_3",
+      "type": "Reaction",
+      "trigger": "CardDiscarded",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_in_lane",
+          "value": 1
+        },
+        {
+          "action": "damage",
+          "target": "enemy_commander",
+          "value": 1
+        }
+      ],
+      "text": "Whenever the enemy discards cards, deal X damage to an enemy card in this lane and the enemy commander. X is equal to the number of discarded."
+    },
+    {
+      "id": "sanctified_rage_passive_4",
+      "type": "Passive",
+      "text": "Whenever the enemy discards cards, deal X damage to an enemy card in this lane and the enemy commander. X is equal to the number of discarded."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "7pzbd1:1140",
+    "nodes": [
+      {
+        "id": "event_mxgsmc67_36201",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "abilityId": "sanctified_rage_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then the enemy discard a card."
+        }
+      },
+      {
+        "id": "action_mxgsmc67_36202",
+        "kind": "action",
+        "x": 416,
+        "y": 48,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "createMode": "pool",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsmc67_36204",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "toSide": "enemy",
+          "deckPosition": "bottom"
+        }
+      },
+      {
+        "id": "action_mxgsmc67_36207",
+        "kind": "action",
+        "x": 1184,
+        "y": 80,
+        "data": {
+          "actionType": "discard",
+          "player": "enemy",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsmc67_36209",
+        "kind": "event",
+        "x": 32,
+        "y": 464,
+        "data": {
+          "abilityId": "sanctified_rage_action_2",
+          "category": "Action",
+          "text": "(Action) The enemy discards 2 cards, then they draw 2 cards."
+        }
+      },
+      {
+        "id": "action_mxgsmc68_36210",
+        "kind": "action",
+        "x": 416,
+        "y": 448,
+        "data": {
+          "actionType": "discard",
+          "value": 2,
+          "player": "enemy",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsmc68_36212",
+        "kind": "action",
+        "x": 800,
+        "y": 448,
+        "data": {
+          "actionType": "draw",
+          "value": 2,
+          "player": "enemy",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsmc68_36214",
+        "kind": "event",
+        "x": 32,
+        "y": 816,
+        "data": {
+          "abilityId": "sanctified_rage_reaction_3",
+          "category": "Reaction",
+          "trigger": "CardDiscarded",
+          "text": "(Passive) Whenever the enemy discards cards, deal X damage to an enemy card in this lane and the enemy commander. X is equal to the number of discarded."
+        }
+      },
+      {
+        "id": "action_mxgsmc68_36215",
+        "kind": "action",
+        "x": 416,
+        "y": 784,
+        "data": {
+          "actionType": "damage",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsmc68_36217",
+        "kind": "action",
+        "x": 800,
+        "y": 784,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_commander",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsmc67_36201",
+        "fp": "execOut",
+        "to": "action_mxgsmc67_36202",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsmc67_36202",
+        "fp": "execOut",
+        "to": "action_mxgsmc67_36204",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsmc67_36202",
+        "fp": "targetOut",
+        "to": "action_mxgsmc67_36204",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgsmc67_36204",
+        "fp": "execOut",
+        "to": "action_mxgsmc67_36207",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsmc67_36209",
+        "fp": "execOut",
+        "to": "action_mxgsmc68_36210",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsmc68_36210",
+        "fp": "execOut",
+        "to": "action_mxgsmc68_36212",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsmc68_36214",
+        "fp": "execOut",
+        "to": "action_mxgsmc68_36215",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsmc68_36215",
+        "fp": "execOut",
+        "to": "action_mxgsmc68_36217",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then the enemy discard a card. The enemy discards 2 cards, then they draw 2 cards. Whenever the enemy discards cards, deal X damage to an enemy card in this lane and the enemy commander. X is equal to the number of discarded."
+}

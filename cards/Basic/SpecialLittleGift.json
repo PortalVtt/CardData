@@ -1,0 +1,104 @@
+{
+  "id": "special-little-gift",
+  "sequenceId": 71,
+  "name": "Special Little Gift",
+  "type": "Support",
+  "group": "Basic",
+  "cost": {
+    "regular": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/18286541176086259974/02EB9922DB74FA16378B39B514E52EF4C276B8A2/",
+  "imageSources": [
+    "1iJbF9P4jQX7waSjFfucjBlSnIpUMAiB0",
+    "https://lh3.googleusercontent.com/d/1iJbF9P4jQX7waSjFfucjBlSnIpUMAiB0=w480"
+  ],
+  "abilities": [
+    {
+      "id": "special_little_gift_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "RESERVE",
+          "to_side": "enemy"
+        }
+      ],
+      "text": "Place this card to an enemy Reserve."
+    },
+    {
+      "id": "special_little_gift_action_2",
+      "type": "Action",
+      "flags": [
+        "Repeat"
+      ],
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "pay": {
+        "cost": 1,
+        "forced": true
+      },
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "RESERVE",
+          "to_side": "enemy"
+        }
+      ],
+      "text": "Reserve,Repeat,Cost(1): Place this card to an enemy Reserve."
+    },
+    {
+      "id": "special_little_gift_reaction_3",
+      "type": "Reaction",
+      "trigger": "EndOfTurn",
+      "textDisplayOnly": true,
+      "can_skip": false,
+      "zone_move": {
+        "from": "Reserve",
+        "to": "Scrapyard"
+      },
+      "run": [
+        {
+          "if": {
+            "any": [
+              "target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1",
+              "target_count('json:{\"select\":\"all_allies\",\"where\":\"target.type == __sq__BUILDING__sq__\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1"
+            ]
+          },
+          "then": [
+            {
+              "action": "open_ui_modal",
+              "modalId": "ui_modal_mx8lda1z_19805",
+              "uiSteps": [
+                {
+                  "id": "ui_prompt_mx8ku1cd_7518",
+                  "mode": "target",
+                  "targetSelector": "any_ally"
+                }
+              ],
+              "midChain": true
+            },
+            {
+              "action": "damage",
+              "target": "any_ally",
+              "value": 4
+            }
+          ],
+          "else": [
+            {
+              "action": "damage",
+              "target": "commander",
+              "value": 4
+            }
+          ]
+        }
+      ],
+      "text": "At the end of the turn, you must Reserve(Scrapyard): Deal 4 damage to an allied card. Otherwise, your commander receives 4 damage."
+    }
+  ],
+  "effect": "Place this card to an enemy Reserve. Reserve,Repeat,Cost(1): Place this card to an enemy Reserve. At the end of the turn, you must Reserve(Scrapyard): Deal 4 damage to an allied card. Otherwise, your commander receives 4 damage."
+}

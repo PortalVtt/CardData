@@ -1,0 +1,249 @@
+{
+  "id": "thousand-mind",
+  "sequenceId": 371,
+  "name": "Thousand Mind",
+  "type": "Unit",
+  "group": "Black Witch",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12150260766116158033/CCCE6C4DB7BAC47D8A1AAFFC787FB8D514439C25/",
+  "abilities": [
+    {
+      "id": "thousand_mind_action_1",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Black Witch"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "VOID"
+        },
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Black Witch"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
+        }
+      ],
+      "text": "Void a Black Witch \"Sigil\" card from your SY, then add a Black Witch card from your Deck isn't Thousand Mind to your hand."
+    },
+    {
+      "id": "thousand_mind_demise_2",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "create_pool": {
+            "token_mode": "tokens_only",
+            "random": true,
+            "group": "Black Witch"
+          },
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "move_zone",
+          "target": "created_cards",
+          "to_zone": "HAND",
+          "to_side": "enemy"
+        }
+      ],
+      "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "12vs2dk:950",
+    "nodes": [
+      {
+        "id": "event_mxgsmaw8_35811",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "abilityId": "thousand_mind_action_1",
+          "category": "Action",
+          "text": "(Action) Void a Black Witch \"Sigil\" card from your SY, then add a Black Witch card from your Deck isn't Thousand Mind to your hand."
+        }
+      },
+      {
+        "id": "action_mxgsmaw8_35812",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Black Witch",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsmaw8_35814",
+        "kind": "action",
+        "x": 800,
+        "y": 48,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "toZone": "VOID"
+        }
+      },
+      {
+        "id": "action_mxgsmaw9_35817",
+        "kind": "action",
+        "x": 1184,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "stealMode": "deck_top",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Black Witch",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsmaw9_35819",
+        "kind": "action",
+        "x": 1568,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK"
+        }
+      },
+      {
+        "id": "event_mxgsmaw9_35822",
+        "kind": "event",
+        "x": 32,
+        "y": 512,
+        "data": {
+          "abilityId": "thousand_mind_demise_2",
+          "category": "Demise",
+          "text": "(Demise) Create a random Black Witch \"Sigil\" card, add it to the enemy hand."
+        }
+      },
+      {
+        "id": "action_mxgsmaw9_35823",
+        "kind": "action",
+        "x": 416,
+        "y": 464,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "createMode": "pool",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsmaw9_35825",
+        "kind": "action",
+        "x": 800,
+        "y": 448,
+        "data": {
+          "actionType": "move_zone",
+          "toSide": "enemy",
+          "deckPosition": "bottom"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsmaw8_35811",
+        "fp": "execOut",
+        "to": "action_mxgsmaw8_35812",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsmaw8_35812",
+        "fp": "execOut",
+        "to": "action_mxgsmaw8_35814",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsmaw8_35812",
+        "fp": "targetOut",
+        "to": "action_mxgsmaw8_35814",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgsmaw8_35814",
+        "fp": "execOut",
+        "to": "action_mxgsmaw9_35817",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsmaw9_35817",
+        "fp": "execOut",
+        "to": "action_mxgsmaw9_35819",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsmaw9_35817",
+        "fp": "targetOut",
+        "to": "action_mxgsmaw9_35819",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgsmaw9_35822",
+        "fp": "execOut",
+        "to": "action_mxgsmaw9_35823",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsmaw9_35823",
+        "fp": "execOut",
+        "to": "action_mxgsmaw9_35825",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsmaw9_35823",
+        "fp": "targetOut",
+        "to": "action_mxgsmaw9_35825",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Void a Black Witch \"Sigil\" card from your SY, then add a Black Witch card from your Deck isn't Thousand Mind to your hand. Create a random Black Witch \"Sigil\" card, add it to the enemy hand."
+}

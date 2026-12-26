@@ -1,0 +1,109 @@
+{
+  "id": "behind-the-mess-hall",
+  "sequenceId": 554,
+  "name": "Behind The Mess Hall",
+  "type": "Support",
+  "group": "Iron Cross",
+  "cost": {
+    "regular": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11024975826997565596/CCE36CE5B321C48F3C91DB067C710E45B5A90629/",
+  "abilities": [
+    {
+      "id": "behind_the_mess_hall_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": "board.ally.count_group('Iron Cross') >= 1",
+      "run": [
+        {
+          "action": "gain_die",
+          "tier": 1,
+          "value": 1,
+          "zone": "unused",
+          "temporary": false
+        }
+      ],
+      "text": "You can only play this card if you have at least 1 allied Iron Cross card, or if all cards in your SY are Iron Cross cards (at least 1). Gain 1 used T1 dice."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1lv7ika:379",
+    "nodes": [
+      {
+        "id": "event_mxgsvjpn_56916",
+        "kind": "event",
+        "x": 800,
+        "y": 48,
+        "data": {
+          "abilityId": "behind_the_mess_hall_play_1",
+          "category": "Play",
+          "text": "You can only play this card if you have at least 1 allied Iron Cross card, or if all cards in your SY are Iron Cross cards (at least 1). Gain 1 used T1 dice.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsvjpn_56917",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 48,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "let_var_mxgsvjpn_56919",
+        "kind": "let_var",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_group('Iron Cross')"
+        }
+      },
+      {
+        "id": "action_mxgsvjpn_56921",
+        "kind": "action",
+        "x": 1184,
+        "y": 32,
+        "data": {
+          "actionType": "gain_die",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "cond_compare_mxgsvjpn_56917",
+        "fp": "boolOut",
+        "to": "event_mxgsvjpn_56916",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgsvjpn_56919",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsvjpn_56917",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxgsvjpn_56916",
+        "fp": "execOut",
+        "to": "action_mxgsvjpn_56921",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "You can only play this card if you have at least 1 allied Iron Cross card, or if all cards in your SY are Iron Cross cards (at least 1). Gain 1 used T1 dice."
+}

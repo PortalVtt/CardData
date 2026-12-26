@@ -1,0 +1,230 @@
+{
+  "id": "cute-candy",
+  "sequenceId": 441,
+  "name": "Cute Candy",
+  "type": "Unit",
+  "group": "Sweet & Bitter Syndrome",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11643964233558217574/BFC80B75491AD25E57A5E914B3EDECA5AEA5F685/",
+  "abilities": [
+    {
+      "id": "cute_candy_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "heal",
+          "target": "self_commander",
+          "value": 3
+        },
+        {
+          "if": "context.holding_overgold >= 1",
+          "then": [
+            {
+              "action": "heal",
+              "target": "self_commander",
+              "value": 2
+            },
+            {
+              "action": "damage",
+              "target": "self_commander",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "text": "Heal 3 HP to your commander."
+    },
+    {
+      "id": "cute_candy_reaction_2",
+      "type": "Reaction",
+      "trigger": "CommanderDamage",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_in_lane",
+          "value": "damage.last_amount"
+        }
+      ],
+      "text": "Whenever your commander takes damage from an effect, deal X damage to an enemy card in this lane. X is equal to the damage taken."
+    },
+    {
+      "id": "cute_candy_arrival_3",
+      "type": "Arrival",
+      "text": "Overgold(1): Heal 2 HP to your commander, then deal 2 damage to your commander."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "3tr3sv:1033",
+    "nodes": [
+      {
+        "id": "event_mxgtghqk_12832",
+        "kind": "event",
+        "x": 32,
+        "y": 64,
+        "data": {
+          "abilityId": "cute_candy_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Heal 3 HP to your commander. (Arrival) Overgold(1): Heal 2 HP to your commander, then deal 2 damage to your commander. (Reaction) Whenever your commander takes damage from an effect, deal X damage to an enemy card in this lane.  X is equal to the damage taken."
+        }
+      },
+      {
+        "id": "action_mxgtghqk_12833",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "heal",
+          "target": "self_commander",
+          "value": 3,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "control_if_mxgtghql_12835",
+        "kind": "control_if",
+        "x": 800,
+        "y": 192,
+        "data": {
+          "condition": "context.holding_overgold >= 1"
+        }
+      },
+      {
+        "id": "overgold_hold_check_mxgtghql_12837",
+        "kind": "overgold_hold_check",
+        "x": 416,
+        "y": 368
+      },
+      {
+        "id": "action_mxgtghql_12839",
+        "kind": "action",
+        "x": 1184,
+        "y": 176,
+        "data": {
+          "actionType": "heal",
+          "target": "self_commander",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgtghql_12841",
+        "kind": "action",
+        "x": 1568,
+        "y": 176,
+        "data": {
+          "actionType": "damage",
+          "target": "self_commander",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgtghql_12843",
+        "kind": "event",
+        "x": 32,
+        "y": 672,
+        "data": {
+          "abilityId": "cute_candy_reaction_2",
+          "category": "Reaction",
+          "trigger": "CommanderDamage",
+          "text": "(Arrival) Heal 3 HP to your commander. (Arrival) Overgold(1): Heal 2 HP to your commander, then deal 2 damage to your commander. (Reaction) Whenever your commander takes damage from an effect, deal X damage to an enemy card in this lane.  X is equal to the damage taken."
+        }
+      },
+      {
+        "id": "action_mxgtghql_12844",
+        "kind": "action",
+        "x": 416,
+        "y": 768,
+        "data": {
+          "actionType": "damage",
+          "value": "damage.last_amount",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgtghql_12846",
+        "kind": "board_data",
+        "x": 32,
+        "y": 928,
+        "data": {
+          "field": "damage.last_amount"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgtghqk_12832",
+        "fp": "execOut",
+        "to": "action_mxgtghqk_12833",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtghqk_12833",
+        "fp": "execOut",
+        "to": "control_if_mxgtghql_12835",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_mxgtghql_12837",
+        "fp": "boolOut",
+        "to": "control_if_mxgtghql_12835",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxgtghql_12835",
+        "fp": "thenOut",
+        "to": "action_mxgtghql_12839",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtghql_12839",
+        "fp": "execOut",
+        "to": "action_mxgtghql_12841",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgtghql_12843",
+        "fp": "execOut",
+        "to": "action_mxgtghql_12844",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgtghql_12846",
+        "fp": "varOut",
+        "to": "action_mxgtghql_12844",
+        "tp": "valIn"
+      }
+    ]
+  },
+  "effect": "Heal 3 HP to your commander. Overgold(1): Heal 2 HP to your commander, then deal 2 damage to your commander. Whenever your commander takes damage from an effect, deal X damage to an enemy card in this lane. X is equal to the damage taken."
+}

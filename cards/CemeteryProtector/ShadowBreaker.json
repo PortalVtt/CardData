@@ -1,0 +1,207 @@
+{
+  "id": "shadow-breaker",
+  "sequenceId": 282,
+  "name": "Shadow Breaker",
+  "type": "Unit",
+  "group": "Cemetery Protector",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/9762300830132867856/5A828CBF86076F08FBF031564C10503CFFBA0808/",
+  "abilities": [
+    {
+      "id": "shadow_breaker_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": {
+            "select": "any_ally",
+            "where": "target.instanceId != source.instanceId",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {
+                "exclude": {
+                  "self": true
+                }
+              },
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            }
+          },
+          "value": 1
+        }
+      ],
+      "text": "Target another allied unit with a cost of 3 or less that has (Demise) effects, then activate a (Demise) effect of it."
+    },
+    {
+      "id": "shadow_breaker_demise_2",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_in_lane",
+          "value": "commander.scrapyard_count"
+        }
+      ],
+      "text": "Deal X damage to an enemy card in this lane. X is equal to the number of cards that have (Demise) effects in your SY (except this card)."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "ja3rw1:826",
+    "nodes": [
+      {
+        "id": "event_mxgsnzvh_37076",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "shadow_breaker_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Target another allied unit with a cost of 3 or less that has (Demise) effects, then activate a (Demise) effect of it."
+        }
+      },
+      {
+        "id": "action_mxgsnzvh_37077",
+        "kind": "action",
+        "x": 832,
+        "y": 160,
+        "data": {
+          "actionType": "activate_demise",
+          "target": "any_ally",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "target_select_mxgsnzvh_37079",
+        "kind": "target_select",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            },
+            "filter": {
+              "exclude": {
+                "self": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_mxgsnzvh_37080",
+        "kind": "filter",
+        "x": 448,
+        "y": 272,
+        "data": {
+          "filterOp": "exclude"
+        }
+      },
+      {
+        "id": "event_mxgsnzvh_37083",
+        "kind": "event",
+        "x": 32,
+        "y": 624,
+        "data": {
+          "abilityId": "shadow_breaker_demise_2",
+          "category": "Demise",
+          "text": "(Demise) Deal X damage to an enemy card in this lane. X is equal to the number of cards that have (Demise) effects in your SY (except this card)."
+        }
+      },
+      {
+        "id": "action_mxgsnzvh_37084",
+        "kind": "action",
+        "x": 416,
+        "y": 720,
+        "data": {
+          "actionType": "damage",
+          "value": "commander.scrapyard_count",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgsnzvh_37086",
+        "kind": "board_data",
+        "x": 32,
+        "y": 880,
+        "data": {
+          "field": "commander.scrapyard_count"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsnzvh_37076",
+        "fp": "execOut",
+        "to": "action_mxgsnzvh_37077",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_mxgsnzvh_37079",
+        "fp": "targetOut",
+        "to": "filter_mxgsnzvh_37080",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxgsnzvh_37080",
+        "fp": "targetOut",
+        "to": "action_mxgsnzvh_37077",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgsnzvh_37083",
+        "fp": "execOut",
+        "to": "action_mxgsnzvh_37084",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgsnzvh_37086",
+        "fp": "varOut",
+        "to": "action_mxgsnzvh_37084",
+        "tp": "valIn"
+      }
+    ]
+  },
+  "effect": "Target another allied unit with a cost of 3 or less that has (Demise) effects, then activate a (Demise) effect of it. Deal X damage to an enemy card in this lane. X is equal to the number of cards that have (Demise) effects in your SY (except this card)."
+}

@@ -1,0 +1,337 @@
+{
+  "id": "xierra",
+  "sequenceId": 503,
+  "name": "Xierra",
+  "type": "Unit",
+  "group": "Legion Swarm",
+  "cost": {
+    "regular": 2,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 1,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15038899196109431027/3F444F6DCEFFB80B4F7337ED88478C7440145E1D/",
+  "abilities": [
+    {
+      "id": "xierra_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "Blood Ova",
+          "to_zone": "NONE",
+          "value": 2
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        },
+        {
+          "action": "counter",
+          "target": "__createdCards",
+          "value": 1
+        }
+      ],
+      "text": "Create 2 Blood Ovas. Deploy them, then add 1 counter to them."
+    },
+    {
+      "id": "xierra_reaction_2",
+      "type": "Reaction",
+      "trigger": "Strike(Before)",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_in_lane_and_adjacent",
+          "value": "self.atk"
+        }
+      ],
+      "text": "Strike(Before): Deal X damage to all enemy cards in the adjacent lane. (Not this lane) X is equal to this card ATK."
+    },
+    {
+      "id": "xierra_passive_3",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": "X",
+          "hp": 0,
+          "duration": "turn"
+        }
+      ],
+      "aura": {
+        "target": "self",
+        "atk": "min(5, floor((board.ally.count_name('Blood Ova')) / 2))",
+        "hp": 0
+      },
+      "text": "Gains +Y/+0 Y is equal to half the total number of counters on allied Blood Ova. (rounded down) (max 5)"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1nhx1lf:1055",
+    "nodes": [
+      {
+        "id": "event_mxgt08gj_61207",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "xierra_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Create 2 Blood Ovas. Deploy them, then add 1 counter to them."
+        }
+      },
+      {
+        "id": "action_mxgt08gk_61208",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "create_token",
+          "value": 2,
+          "cardId": "Blood Ova",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt08gk_61210",
+        "kind": "action",
+        "x": 800,
+        "y": 48,
+        "data": {
+          "actionType": "deploy"
+        }
+      },
+      {
+        "id": "action_mxgt08gk_61213",
+        "kind": "action",
+        "x": 1184,
+        "y": 48,
+        "data": {
+          "actionType": "counter",
+          "target": "__createdCards",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgt08gk_61215",
+        "kind": "event",
+        "x": 32,
+        "y": 416,
+        "data": {
+          "abilityId": "xierra_reaction_2",
+          "category": "Reaction",
+          "trigger": "Strike(Before)",
+          "text": "(Reaction) Strike(Before): Deal X damage to all enemy cards in the adjacent lane. (Not this lane) X is equal to this card ATK."
+        }
+      },
+      {
+        "id": "action_mxgt08gk_61216",
+        "kind": "action",
+        "x": 416,
+        "y": 512,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_in_lane_and_adjacent",
+          "value": "self.atk",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgt08gk_61218",
+        "kind": "board_data",
+        "x": 32,
+        "y": 672,
+        "data": {
+          "field": "self.atk"
+        }
+      },
+      {
+        "id": "event_mxgt08gk_61220",
+        "kind": "event",
+        "x": 32,
+        "y": 960,
+        "data": {
+          "abilityId": "xierra_passive_3",
+          "category": "Passive",
+          "text": "(Passive) Gains +Y/+0 Y is equal to half the total number of counters on allied Blood Ova. (rounded down) (max 5)"
+        }
+      },
+      {
+        "id": "aura_mxgt08gk_61221",
+        "kind": "aura",
+        "x": 1184,
+        "y": 1024,
+        "data": {
+          "subMode": "stat_keyword",
+          "target": "self",
+          "atk": "min(5, floor(board.ally.count_name('Blood Ova') / 2))",
+          "hp": 0
+        }
+      },
+      {
+        "id": "math_expr_mxgt08gk_61223",
+        "kind": "math_expr",
+        "x": 800,
+        "y": 1200,
+        "data": {
+          "mathOp": "min",
+          "valA": "5",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "math_expr_mxgt08gk_61225",
+        "kind": "math_expr",
+        "x": 416,
+        "y": 1200,
+        "data": {
+          "mathOp": "floor_div",
+          "valA": "0",
+          "valB": "2"
+        }
+      },
+      {
+        "id": "let_var_mxgt08gk_61227",
+        "kind": "let_var",
+        "x": 32,
+        "y": 1216,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Blood Ova')"
+        }
+      },
+      {
+        "id": "action_mxgt08gk_61229",
+        "kind": "action",
+        "x": 1568,
+        "y": 1136,
+        "data": {
+          "actionType": "buff",
+          "atk": "X",
+          "hp": 0,
+          "duration": "turn",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgt08gk_61231",
+        "kind": "board_data",
+        "x": 1184,
+        "y": 1392,
+        "data": {
+          "field": "X"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt08gj_61207",
+        "fp": "execOut",
+        "to": "action_mxgt08gk_61208",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt08gk_61208",
+        "fp": "execOut",
+        "to": "action_mxgt08gk_61210",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt08gk_61208",
+        "fp": "targetOut",
+        "to": "action_mxgt08gk_61210",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt08gk_61210",
+        "fp": "execOut",
+        "to": "action_mxgt08gk_61213",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgt08gk_61215",
+        "fp": "execOut",
+        "to": "action_mxgt08gk_61216",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgt08gk_61218",
+        "fp": "varOut",
+        "to": "action_mxgt08gk_61216",
+        "tp": "valIn"
+      },
+      {
+        "from": "event_mxgt08gk_61220",
+        "fp": "execOut",
+        "to": "aura_mxgt08gk_61221",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgt08gk_61223",
+        "fp": "varOut",
+        "to": "aura_mxgt08gk_61221",
+        "tp": "atkIn"
+      },
+      {
+        "from": "math_expr_mxgt08gk_61225",
+        "fp": "varOut",
+        "to": "math_expr_mxgt08gk_61223",
+        "tp": "valIn2"
+      },
+      {
+        "from": "let_var_mxgt08gk_61227",
+        "fp": "varOut",
+        "to": "math_expr_mxgt08gk_61225",
+        "tp": "valIn1"
+      },
+      {
+        "from": "aura_mxgt08gk_61221",
+        "fp": "execOut",
+        "to": "action_mxgt08gk_61229",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgt08gk_61231",
+        "fp": "varOut",
+        "to": "action_mxgt08gk_61229",
+        "tp": "atkIn"
+      }
+    ]
+  },
+  "effect": "Create 2 Blood Ovas. Deploy them, then add 1 counter to them. Strike(Before): Deal X damage to all enemy cards in the adjacent lane. (Not this lane) X is equal to this card ATK. Gains +Y/+0 Y is equal to half the total number of counters on allied Blood Ova. (rounded down) (max 5)"
+}

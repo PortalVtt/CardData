@@ -1,0 +1,209 @@
+{
+  "id": "moriel",
+  "sequenceId": 480,
+  "name": "Moriel",
+  "type": "Unit",
+  "group": "Sanctuary Grace",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 1,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/9858927829826968147/7587DA87EE4E820446A574460B8D95A3F4733E42/",
+  "abilities": [
+    {
+      "id": "moriel_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "context.holding_overgold >= 1",
+          "then": [
+            {
+              "action": "heal",
+              "target": "all_allies",
+              "value": 2
+            }
+          ],
+          "else": [
+            {
+              "action": "heal",
+              "target": "any_ally",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "text": "Heal 2 HP to an allied card. Overgold(1): heal all allied card instead."
+    },
+    {
+      "id": "moriel_reaction_2",
+      "type": "Reaction",
+      "trigger": "Overhealed",
+      "flags": [
+        "Repeat"
+      ],
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": "board.overheal_amount",
+          "hp": 0,
+          "duration": "turn"
+        }
+      ],
+      "text": "Repeat: Whenever this card is overhealed, gain +X/+0 until the end of the turn. X is equal to the amount of excess healing."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "a9tupc:672",
+    "nodes": [
+      {
+        "id": "event_mxgtet1k_4411",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "moriel_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Heal 2 HP to an allied card. Overgold(1): heal all allied card instead."
+        }
+      },
+      {
+        "id": "control_if_mxgtet1k_4412",
+        "kind": "control_if",
+        "x": 416,
+        "y": 144,
+        "data": {
+          "condition": "context.holding_overgold >= 1"
+        }
+      },
+      {
+        "id": "overgold_hold_check_mxgtet1k_4414",
+        "kind": "overgold_hold_check",
+        "x": 32,
+        "y": 288
+      },
+      {
+        "id": "action_mxgtet1k_4416",
+        "kind": "action",
+        "x": 800,
+        "y": 128,
+        "data": {
+          "actionType": "heal",
+          "target": "all_allies",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgtet1k_4418",
+        "kind": "action",
+        "x": 800,
+        "y": 464,
+        "data": {
+          "actionType": "heal",
+          "target": "any_ally",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgtet1k_4420",
+        "kind": "event",
+        "x": 32,
+        "y": 832,
+        "data": {
+          "abilityId": "moriel_reaction_2",
+          "category": "Reaction",
+          "trigger": "Overhealed",
+          "flags": [
+            "Repeat"
+          ],
+          "text": "(Reaction) Repeat: Whenever this card is overhealed, gain +X/+0 until the end of the turn. X is equal to the amount of excess healing."
+        }
+      },
+      {
+        "id": "action_mxgtet1k_4421",
+        "kind": "action",
+        "x": 416,
+        "y": 864,
+        "data": {
+          "actionType": "buff",
+          "atk": "board.overheal_amount",
+          "hp": 0,
+          "duration": "turn",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgtet1k_4423",
+        "kind": "board_data",
+        "x": 32,
+        "y": 1088,
+        "data": {
+          "field": "board.overheal_amount"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgtet1k_4411",
+        "fp": "execOut",
+        "to": "control_if_mxgtet1k_4412",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_mxgtet1k_4414",
+        "fp": "boolOut",
+        "to": "control_if_mxgtet1k_4412",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxgtet1k_4412",
+        "fp": "thenOut",
+        "to": "action_mxgtet1k_4416",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxgtet1k_4412",
+        "fp": "elseOut",
+        "to": "action_mxgtet1k_4418",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgtet1k_4420",
+        "fp": "execOut",
+        "to": "action_mxgtet1k_4421",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgtet1k_4423",
+        "fp": "varOut",
+        "to": "action_mxgtet1k_4421",
+        "tp": "atkIn"
+      }
+    ]
+  },
+  "effect": "Heal 2 HP to an allied card. Overgold(1): heal all allied card instead. Repeat: Whenever this card is overhealed, gain +X/+0 until the end of the turn. X is equal to the amount of excess healing."
+}

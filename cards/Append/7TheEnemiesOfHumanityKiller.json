@@ -1,0 +1,220 @@
+{
+  "id": "7-the-enemies-of-humanity-killer",
+  "sequenceId": 104,
+  "name": "7 The Enemies of Humanity Killer",
+  "type": "Unit",
+  "group": "Append",
+  "cost": {
+    "regular": 3,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 1,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17591240254247071625/C8B1FFA09F065AA56CA78ABC62676D4F07FB6188/",
+  "keywords": [
+    "Flash",
+    "Deadly"
+  ],
+  "abilities": [
+    {
+      "id": "7_killer_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "context.overgold >= 1",
+          "then": [
+            {
+              "action": "search",
+              "responder": "enemy",
+              "from_owner": "enemy",
+              "from_zone": "HAND",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "type": "unit"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "SCRAPYARD"
+            }
+          ]
+        }
+      ],
+      "text": "Overgold(1): The enemy must discard 1 unit. Otherwise, look at enemy hand then choose a card, and discard it."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1wlgw8z:444",
+    "nodes": [
+      {
+        "id": "event_mxn9mymd_39839",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "7_killer_arrival_1",
+          "category": "Arrival",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Overgold(1): The enemy must discard 1 unit. Otherwise, look at enemy hand then choose a card, and discard it."
+        }
+      },
+      {
+        "id": "ui_modal_mxn9ov4n_40209",
+        "kind": "ui_modal",
+        "x": 1344,
+        "y": 48,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "",
+              "mode": "search",
+              "title": "",
+              "prompt": "",
+              "fromOwner": "self",
+              "fromZone": "HAND",
+              "fromZones": [
+                "HAND"
+              ],
+              "amountExpr": "1",
+              "filterType": "unit",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "responder": "enemy"
+            }
+          ],
+          "responder": "enemy"
+        }
+      },
+      {
+        "id": "action_mxn9psmm_40215",
+        "kind": "action",
+        "x": 1712,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "action_mxn9qfki_40218",
+        "kind": "action",
+        "x": 1328,
+        "y": 464,
+        "data": {
+          "actionType": "reveal",
+          "revealSource": "enemy_hand",
+          "value": "-1",
+          "targetSpec": {
+            "scope": {
+              "side": "self",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "lane": {
+              "kind": "same"
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "board_data_mxn9rkxz_40223",
+        "kind": "board_data",
+        "x": 944,
+        "y": 528,
+        "data": {
+          "field": "enemy_commander.hand_count"
+        }
+      },
+      {
+        "id": "control_if_mxn9t2zb_40753",
+        "kind": "control_if",
+        "x": 592,
+        "y": 32
+      },
+      {
+        "id": "cond_compare_mxn9t5zj_40755",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 304,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxn9td6o_40757",
+        "kind": "board_data",
+        "x": 64,
+        "y": 320,
+        "data": {
+          "field": "context.overgold"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "ui_modal_mxn9ov4n_40209",
+        "fp": "execOut",
+        "to": "action_mxn9psmm_40215",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxn9ov4n_40209",
+        "fp": "targetOut",
+        "to": "action_mxn9psmm_40215",
+        "tp": "targetIn"
+      },
+      {
+        "from": "board_data_mxn9rkxz_40223",
+        "fp": "varOut",
+        "to": "action_mxn9qfki_40218",
+        "tp": "valIn"
+      },
+      {
+        "from": "event_mxn9mymd_39839",
+        "fp": "execOut",
+        "to": "control_if_mxn9t2zb_40753",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxn9t5zj_40755",
+        "fp": "boolOut",
+        "to": "control_if_mxn9t2zb_40753",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxn9td6o_40757",
+        "fp": "varOut",
+        "to": "cond_compare_mxn9t5zj_40755",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxn9t2zb_40753",
+        "fp": "thenOut",
+        "to": "ui_modal_mxn9ov4n_40209",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Overgold(1): The enemy must discard 1 unit. Otherwise, look at enemy hand then choose a card, and discard it."
+}

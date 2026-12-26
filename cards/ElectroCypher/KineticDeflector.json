@@ -1,0 +1,337 @@
+{
+  "id": "kinetic-deflector",
+  "sequenceId": 318,
+  "name": "Kinetic Deflector",
+  "type": "Unit",
+  "group": "Electro Cypher",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 1,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/18012132991406540121/96E6066D4BB157DC6C53A7AEF3F8C8B7A1BDC71C/",
+  "keywords": [
+    "Sentry"
+  ],
+  "abilities": [
+    {
+      "id": "kinetic_deflector_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": "1 + context.holding_overgold"
+        }
+      ],
+      "text": "Add 1 counter to this card. Overgold(X): add X more counters."
+    },
+    {
+      "id": "kinetic_deflector_reaction_2",
+      "type": "Reaction",
+      "trigger": "CardDamaged",
+      "textDisplayOnly": true,
+      "require": "self.counters >= 1",
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": -1
+        },
+        {
+          "action": "reduce_pending_damage",
+          "amount": 1
+        }
+      ],
+      "text": "Whenever this card receives damage, you can remove any counters on this card, subtract the damage equal to counters removed."
+    },
+    {
+      "id": "kinetic_deflector_reaction_3",
+      "type": "Reaction",
+      "trigger": "EndOfTurn",
+      "textDisplayOnly": true,
+      "require": "self.damage == 0",
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": 2
+        }
+      ],
+      "text": "At the end of the turn, if this card has no damage, add 2 counters to this card."
+    },
+    {
+      "id": "kinetic_deflector_passive_4",
+      "type": "Passive",
+      "text": "Whenever this card receives damage, you can remove any counters on this card, subtract the damage equal to counters removed."
+    },
+    {
+      "id": "kinetic_deflector_passive_5",
+      "type": "Passive",
+      "text": "At the end of the turn, if this card has no damage, add 2 counters to this card."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1tjukqo:908",
+    "nodes": [
+      {
+        "id": "event_mxgsolii_42218",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "kinetic_deflector_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Add 1 counter to this card. Overgold(X): add X more counters."
+        }
+      },
+      {
+        "id": "action_mxgsolii_42219",
+        "kind": "action",
+        "x": 800,
+        "y": 128,
+        "data": {
+          "actionType": "counter",
+          "value": "1 + context.holding_overgold",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgsolii_42221",
+        "kind": "math_expr",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "valA": "1",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "board_data_mxgsolii_42223",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "context.holding_overgold"
+        }
+      },
+      {
+        "id": "event_mxgsolii_42225",
+        "kind": "event",
+        "x": 32,
+        "y": 576,
+        "data": {
+          "abilityId": "kinetic_deflector_reaction_2",
+          "category": "Reaction",
+          "trigger": "CardDamaged",
+          "text": "(Passive) Whenever this card receives damage, you can remove any counters on this card, subtract the damage equal to counters removed."
+        }
+      },
+      {
+        "id": "control_if_mxgsolii_42226",
+        "kind": "control_if",
+        "x": 800,
+        "y": 736,
+        "data": {
+          "condition": "self.counters >= 1",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsolii_42228",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 880,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgsolii_42230",
+        "kind": "board_data",
+        "x": 32,
+        "y": 896,
+        "data": {
+          "field": "self.counters"
+        }
+      },
+      {
+        "id": "action_mxgsolii_42232",
+        "kind": "action",
+        "x": 1184,
+        "y": 704,
+        "data": {
+          "actionType": "counter",
+          "value": -1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsolii_42234",
+        "kind": "action",
+        "x": 1568,
+        "y": 736,
+        "data": {
+          "actionType": "reduce_pending_damage",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsolii_42236",
+        "kind": "event",
+        "x": 32,
+        "y": 1184,
+        "data": {
+          "abilityId": "kinetic_deflector_reaction_3",
+          "category": "Reaction",
+          "trigger": "EndOfTurn",
+          "text": "(Passive) At the end of the turn, if this card has no damage, add 2 counters to this card."
+        }
+      },
+      {
+        "id": "control_if_mxgsolii_42237",
+        "kind": "control_if",
+        "x": 800,
+        "y": 1296,
+        "data": {
+          "condition": "self.damage == 0",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsolii_42239",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 1424,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "0"
+        }
+      },
+      {
+        "id": "board_data_mxgsolii_42241",
+        "kind": "board_data",
+        "x": 32,
+        "y": 1440,
+        "data": {
+          "field": "self.damage"
+        }
+      },
+      {
+        "id": "action_mxgsolii_42243",
+        "kind": "action",
+        "x": 1184,
+        "y": 1280,
+        "data": {
+          "actionType": "counter",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsolii_42218",
+        "fp": "execOut",
+        "to": "action_mxgsolii_42219",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgsolii_42221",
+        "fp": "varOut",
+        "to": "action_mxgsolii_42219",
+        "tp": "valIn"
+      },
+      {
+        "from": "board_data_mxgsolii_42223",
+        "fp": "varOut",
+        "to": "math_expr_mxgsolii_42221",
+        "tp": "valIn2"
+      },
+      {
+        "from": "event_mxgsolii_42225",
+        "fp": "execOut",
+        "to": "control_if_mxgsolii_42226",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsolii_42228",
+        "fp": "boolOut",
+        "to": "control_if_mxgsolii_42226",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsolii_42230",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsolii_42228",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsolii_42226",
+        "fp": "thenOut",
+        "to": "action_mxgsolii_42232",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsolii_42232",
+        "fp": "execOut",
+        "to": "action_mxgsolii_42234",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsolii_42236",
+        "fp": "execOut",
+        "to": "control_if_mxgsolii_42237",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsolii_42239",
+        "fp": "boolOut",
+        "to": "control_if_mxgsolii_42237",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsolii_42241",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsolii_42239",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsolii_42237",
+        "fp": "thenOut",
+        "to": "action_mxgsolii_42243",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Add 1 counter to this card. Overgold(X): add X more counters. Whenever this card receives damage, you can remove any counters on this card, subtract the damage equal to counters removed. At the end of the turn, if this card has no damage, add 2 counters to this card."
+}

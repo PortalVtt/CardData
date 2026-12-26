@@ -1,0 +1,455 @@
+{
+  "id": "leone",
+  "sequenceId": 130,
+  "name": "Leone",
+  "type": "Unit",
+  "group": "Anitopia",
+  "cost": {
+    "regular": 4,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 5,
+    "hp": 5
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13977595987197510361/63DEDB18E60442AAD8201D955450362B8DDA7A5A/",
+  "imageSources": [
+    "1OTovBvHtvxYF8J9BgM59cHU6VXCU4Lvh",
+    "https://lh3.googleusercontent.com/d/1OTovBvHtvxYF8J9BgM59cHU6VXCU4Lvh=w480"
+  ],
+  "abilities": [
+    {
+      "id": "leone_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "require": "target_count('json:{\"select\":\"any_ally_field\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"field\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"player\",\"count\":1},\"order\":{}},\"name\":\"Grand Nature\",\"name_mode\":\"name_exact\"}') >= 1",
+      "run": [
+        {
+          "action": "destroy",
+          "target": {
+            "select": "any_ally_field",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "field"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            },
+            "name": "Grand Nature",
+            "name_mode": "name_exact"
+          }
+        },
+        {
+          "action": "destroy",
+          "target": "enemy_in_lane"
+        }
+      ],
+      "text": "Destroy an allied Grand Nature, then destroy an enemy card in this lane."
+    },
+    {
+      "id": "leone_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "require": "zone_extract('self', 'SCRAPYARD', 'count', 'name_exact=Grand Nature') >= 1",
+      "run": [
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "sy_before",
+          "snapshot_mode": "board_data",
+          "metric": "scrapyard_count"
+        },
+        {
+          "action": "search",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 99,
+          "search_pool": {
+            "name": "Grand Nature"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "VOID",
+          "to_side": "self"
+        },
+        {
+          "action": "damage",
+          "target": "enemy_in_lane",
+          "value": "snapshot.sy_before.scrapyard_count - commander.scrapyard_count"
+        }
+      ],
+      "text": "Void any Grand Natures in your SY, then deal X damage to an enemy card in this lane. X is equal to the number of voided cards."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "6x5gga:1665",
+    "nodes": [
+      {
+        "id": "event_mxvwlz39_2",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "category": "Arrival",
+          "text": "Destroy an allied Grand Nature, then destroy an enemy card in this lane.",
+          "abilityId": "leone_arrival_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "target_read_mxvwlz3b_5",
+        "kind": "target_read",
+        "x": 864,
+        "y": 496,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "action_mxvwlz3d_9",
+        "kind": "action",
+        "x": 1632,
+        "y": 384,
+        "data": {
+          "actionType": "destroy",
+          "target": "any_ally_field",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "target_select_mxvwlz3d_11",
+        "kind": "target_select",
+        "x": 32,
+        "y": 368,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "field"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_mxvwlz3d_12",
+        "kind": "filter",
+        "x": 480,
+        "y": 480,
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact",
+          "nameText": "Grand Nature"
+        }
+      },
+      {
+        "id": "action_mxvwlz3d_15",
+        "kind": "action",
+        "x": 2016,
+        "y": 400,
+        "data": {
+          "actionType": "destroy",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxvwlz3d_17",
+        "kind": "event",
+        "x": 1216,
+        "y": 880,
+        "data": {
+          "category": "Action",
+          "text": "Void any Grand Natures in your SY, then deal X damage to an enemy card in this lane. X is equal to the number of voided cards.",
+          "abilityId": "leone_action_2",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "guard_config_mxvwlz3d_18",
+        "kind": "guard_config",
+        "x": 800,
+        "y": 992,
+        "data": {
+          "rules": [
+            {
+              "text": "Requires at least 1 Grand Nature in your Scrapyard."
+            }
+          ]
+        }
+      },
+      {
+        "id": "cond_compare_mxvwlz3e_20",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 992,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_mxvwlz3f_22",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 976,
+        "data": {
+          "filterNameMode": "name_exact",
+          "filterName": "Grand Nature"
+        }
+      },
+      {
+        "id": "snapshot_data_mxvwlz3f_24",
+        "kind": "snapshot_data",
+        "x": 1600,
+        "y": 976,
+        "data": {
+          "snapshotKey": "sy_before",
+          "snapshotMode": "board_data",
+          "metric": "scrapyard_count"
+        }
+      },
+      {
+        "id": "action_mxvwlz3f_26",
+        "kind": "action",
+        "x": 1984,
+        "y": 880,
+        "data": {
+          "actionType": "search",
+          "fromZone": "SCRAPYARD",
+          "value": 99,
+          "poolNameContains": "Grand Nature",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 99
+        }
+      },
+      {
+        "id": "action_mxvwlz3f_28",
+        "kind": "action",
+        "x": 2368,
+        "y": 992,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "searched_cards",
+          "toZone": "VOID",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxvwlz3g_31",
+        "kind": "action",
+        "x": 2752,
+        "y": 1088,
+        "data": {
+          "actionType": "damage",
+          "value": "snapshot.sy_before.scrapyard_count - zone_extract('self', 'SCRAPYARD', 'count')",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxvwlz3g_33",
+        "kind": "math_expr",
+        "x": 2368,
+        "y": 1232,
+        "data": {
+          "mathOp": "sub",
+          "valA": "0",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "board_data_mxvwyfrx_12893",
+        "kind": "board_data",
+        "x": 1984,
+        "y": 1328,
+        "data": {
+          "field": "commander.scrapyard_count"
+        }
+      },
+      {
+        "id": "control_if_mxvx2zad_14433",
+        "kind": "control_if",
+        "x": 1248,
+        "y": 288,
+        "data": {
+          "isRequireGate": true
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "target_select_mxvwlz3d_11",
+        "fp": "targetOut",
+        "to": "filter_mxvwlz3d_12",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxvwlz3d_12",
+        "fp": "targetOut",
+        "to": "action_mxvwlz3d_9",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxvwlz3d_9",
+        "fp": "execOut",
+        "to": "action_mxvwlz3d_15",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "guard_config_mxvwlz3d_18",
+        "fp": "boolOut",
+        "to": "event_mxvwlz3d_17",
+        "tp": "condIn"
+      },
+      {
+        "from": "cond_compare_mxvwlz3e_20",
+        "fp": "boolOut",
+        "to": "guard_config_mxvwlz3d_18",
+        "tp": "condIn1"
+      },
+      {
+        "from": "zone_read_mxvwlz3f_22",
+        "fp": "varOut",
+        "to": "cond_compare_mxvwlz3e_20",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxvwlz3d_17",
+        "fp": "execOut",
+        "to": "snapshot_data_mxvwlz3f_24",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_mxvwlz3f_24",
+        "fp": "execOut",
+        "to": "action_mxvwlz3f_26",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvwlz3f_26",
+        "fp": "execOut",
+        "to": "action_mxvwlz3f_28",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvwlz3f_26",
+        "fp": "targetOut",
+        "to": "action_mxvwlz3f_28",
+        "tp": "targetIn"
+      },
+      {
+        "from": "math_expr_mxvwlz3g_33",
+        "fp": "varOut",
+        "to": "action_mxvwlz3g_31",
+        "tp": "valIn"
+      },
+      {
+        "from": "snapshot_data_mxvwlz3f_24",
+        "fp": "valOut",
+        "to": "math_expr_mxvwlz3g_33",
+        "tp": "valIn1"
+      },
+      {
+        "from": "board_data_mxvwyfrx_12893",
+        "fp": "varOut",
+        "to": "math_expr_mxvwlz3g_33",
+        "tp": "valIn2"
+      },
+      {
+        "from": "action_mxvwlz3f_28",
+        "fp": "execOut",
+        "to": "action_mxvwlz3g_31",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxvwlz39_2",
+        "fp": "execOut",
+        "to": "control_if_mxvx2zad_14433",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxvx2zad_14433",
+        "fp": "thenOut",
+        "to": "action_mxvwlz3d_9",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_read_mxvwlz3b_5",
+        "fp": "boolOut",
+        "to": "control_if_mxvx2zad_14433",
+        "tp": "condIn"
+      },
+      {
+        "from": "filter_mxvwlz3d_12",
+        "fp": "targetOut",
+        "to": "target_read_mxvwlz3b_5",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Destroy an allied Grand Nature, then destroy an enemy card in this lane. Void any Grand Natures in your SY, then deal X damage to an enemy card in this lane. X is equal to the number of voided cards."
+}

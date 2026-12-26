@@ -1,0 +1,240 @@
+{
+  "id": "dead-hogg-swift-trigger",
+  "sequenceId": 293,
+  "name": "Dead Hogg Swift Trigger",
+  "type": "Unit",
+  "group": "Altered Fate",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15775893762962183103/EE163B11ADE9D1540DE364D9A0A62F3C9443019D/",
+  "abilities": [
+    {
+      "id": "dead_hogg_swift_trigger_action_1",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "before_void",
+          "snapshot_mode": "board_data",
+          "metric": "reserve_count"
+        },
+        {
+          "action": "move_zone",
+          "target": {
+            "select": "ally_reserve",
+            "pick_count": 10,
+            "up_to": true,
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit",
+                  "building",
+                  "support",
+                  "field"
+                ],
+                "zones": [
+                  "reserve"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 10,
+                "upTo": true
+              },
+              "order": {}
+            }
+          },
+          "to_zone": "VOID",
+          "to_side": "self"
+        },
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": "snapshot.before_void - board.ally.reserve_count",
+          "hp": 0,
+          "permanent": true
+        }
+      ],
+      "text": "Void any cards in your reserve, then gain +X/+0 X is equal to the number of voided cards."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1kfzvab:735",
+    "nodes": [
+      {
+        "id": "event_mxgsgahv_15666",
+        "kind": "event",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "abilityId": "dead_hogg_swift_trigger_action_1",
+          "category": "Action",
+          "text": "(Action) Void any cards in your reserve, then gain +X/+0 X is equal to the number of voided cards."
+        }
+      },
+      {
+        "id": "snapshot_data_mxgsgahv_15667",
+        "kind": "snapshot_data",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "snapshotKey": "before_void",
+          "snapshotMode": "board_data",
+          "metric": "reserve_count"
+        }
+      },
+      {
+        "id": "action_mxgsgahv_15669",
+        "kind": "action",
+        "x": 832,
+        "y": 144,
+        "data": {
+          "actionType": "move_zone",
+          "target": "ally_reserve",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "VOID",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "target_select_mxgsgahv_15671",
+        "kind": "target_select",
+        "x": 416,
+        "y": 336,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit",
+                "building",
+                "support",
+                "field"
+              ],
+              "zones": [
+                "reserve"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 10,
+              "upTo": true
+            }
+          }
+        }
+      },
+      {
+        "id": "action_mxgsgahv_15673",
+        "kind": "action",
+        "x": 1216,
+        "y": 352,
+        "data": {
+          "actionType": "buff",
+          "atk": "snapshot.before_void - board.ally.reserve_count",
+          "hp": 0,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgsgahv_15675",
+        "kind": "math_expr",
+        "x": 832,
+        "y": 704,
+        "data": {
+          "mathOp": "sub",
+          "valA": "0",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "board_data_mxgsgahv_15677",
+        "kind": "board_data",
+        "x": 416,
+        "y": 608,
+        "data": {
+          "field": "snapshot.before_void"
+        }
+      },
+      {
+        "id": "board_data_mxgsgahv_15679",
+        "kind": "board_data",
+        "x": 416,
+        "y": 848,
+        "data": {
+          "field": "board.ally.reserve_count"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsgahv_15666",
+        "fp": "execOut",
+        "to": "snapshot_data_mxgsgahv_15667",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_mxgsgahv_15667",
+        "fp": "execOut",
+        "to": "action_mxgsgahv_15669",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_mxgsgahv_15671",
+        "fp": "targetOut",
+        "to": "action_mxgsgahv_15669",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgsgahv_15669",
+        "fp": "execOut",
+        "to": "action_mxgsgahv_15673",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgsgahv_15675",
+        "fp": "varOut",
+        "to": "action_mxgsgahv_15673",
+        "tp": "atkIn"
+      },
+      {
+        "from": "board_data_mxgsgahv_15677",
+        "fp": "varOut",
+        "to": "math_expr_mxgsgahv_15675",
+        "tp": "valIn1"
+      },
+      {
+        "from": "board_data_mxgsgahv_15679",
+        "fp": "varOut",
+        "to": "math_expr_mxgsgahv_15675",
+        "tp": "valIn2"
+      }
+    ]
+  },
+  "effect": "Void any cards in your reserve, then gain +X/+0 X is equal to the number of voided cards."
+}

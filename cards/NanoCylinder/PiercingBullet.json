@@ -1,0 +1,189 @@
+{
+  "id": "piercing-bullet",
+  "sequenceId": 1014,
+  "name": "Piercing Bullet",
+  "type": "Support",
+  "group": "Nano Cylinder",
+  "cost": {
+    "regular": 0
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/10770177202027053945/EB3065B537C4273E2E1D13F5E739A11E3DEF2C50/",
+  "abilities": [
+    {
+      "id": "piercing_bullet_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "RESERVE",
+          "to_side": "self"
+        },
+        {
+          "action": "extra_act"
+        }
+      ],
+      "text": "Place this card to your reserve, then perform another Act immediately."
+    },
+    {
+      "id": "piercing_bullet_reaction_2",
+      "type": "Reaction",
+      "trigger": "ReserveToScrapyard",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_commander",
+          "value": "ceil(self.atk / 2)"
+        }
+      ],
+      "text": "Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, give it the following effect until the end of the turn. - (Unique) Strike(Clash): Deal damage to the commander equal to half of this card's ATK (rounded up)."
+    },
+    {
+      "id": "piercing_bullet_passive_3",
+      "type": "Passive",
+      "text": "Reserve: Move this card to the leftmost as possible."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "532021:873",
+    "nodes": [
+      {
+        "id": "event_mxgt22qa_72773",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "piercing_bullet_play_1",
+          "category": "Play",
+          "text": "Place this card to your reserve, then perform another Act immediately."
+        }
+      },
+      {
+        "id": "action_mxgt22qa_72774",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "RESERVE",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_mxgt22qa_72776",
+        "kind": "action",
+        "x": 800,
+        "y": 80,
+        "data": {
+          "actionType": "extra_act",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgt22qa_72778",
+        "kind": "event",
+        "x": 32,
+        "y": 432,
+        "data": {
+          "abilityId": "piercing_bullet_reaction_2",
+          "category": "Reaction",
+          "trigger": "ReserveToScrapyard",
+          "fromZone": "Reserve",
+          "triggerSourceGroup": "Nano Cylinder",
+          "text": "Place this card to your reserve, then perform another Act immediately.\n(Passive) Reserve: Move this card to the leftmost as possible.\n(Reaction) Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, give it the following effect until the end of the turn.\n- (Unique) Strike(Clash): Deal damage to the commander equal to half of this card's ATK (rounded up)."
+        }
+      },
+      {
+        "id": "action_mxgt22qa_72779",
+        "kind": "action",
+        "x": 800,
+        "y": 528,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_commander",
+          "value": "ceil(self.atk / 2)",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgt22qa_72781",
+        "kind": "math_expr",
+        "x": 416,
+        "y": 672,
+        "data": {
+          "mathOp": "ceil_div",
+          "valA": "0",
+          "valB": "2"
+        }
+      },
+      {
+        "id": "board_data_mxgt22qa_72783",
+        "kind": "board_data",
+        "x": 32,
+        "y": 688,
+        "data": {
+          "field": "self.atk"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt22qa_72773",
+        "fp": "execOut",
+        "to": "action_mxgt22qa_72774",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt22qa_72774",
+        "fp": "execOut",
+        "to": "action_mxgt22qa_72776",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgt22qa_72778",
+        "fp": "execOut",
+        "to": "action_mxgt22qa_72779",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgt22qa_72781",
+        "fp": "varOut",
+        "to": "action_mxgt22qa_72779",
+        "tp": "valIn"
+      },
+      {
+        "from": "board_data_mxgt22qa_72783",
+        "fp": "varOut",
+        "to": "math_expr_mxgt22qa_72781",
+        "tp": "valIn1"
+      }
+    ]
+  },
+  "effect": "Place this card to your reserve, then perform another Act immediately. Reserve: Move this card to the leftmost as possible. Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, give it the following effect until the end of the turn. - (Unique) Strike(Clash): Deal damage to the commander equal to half of this card's ATK (rounded up)."
+}

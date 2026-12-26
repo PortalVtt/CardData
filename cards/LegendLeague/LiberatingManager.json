@@ -1,0 +1,201 @@
+{
+  "id": "liberating-manager",
+  "sequenceId": 1113,
+  "name": "Liberating Manager",
+  "type": "Unit",
+  "group": "Legend League",
+  "cost": {
+    "regular": 1,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 1,
+    "hp": 1
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/10010925008352976922/BD5745706BA08C2CBC555F28F1B134D9427160D7/",
+  "abilities": [
+    {
+      "id": "liberating_manager_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Legend League",
+            "type": "unit",
+            "min_cost": 2
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
+        }
+      ],
+      "text": "Add a Legend League unit that costs 2 or higher from your Deck to your hand."
+    },
+    {
+      "id": "liberating_manager_passive_2",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "all_allies",
+          "atk": 1,
+          "hp": 0,
+          "duration": "turn"
+        }
+      ],
+      "aura": {
+        "target": "all_allies",
+        "atk": 1,
+        "hp": 0
+      },
+      "text": "While this card is on the battlefield, all allied Legend League units gain +1/+0"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "otdz7r:687",
+    "nodes": [
+      {
+        "id": "event_mxgt05j4_60314",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "liberating_manager_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Add a Legend League unit that costs 2 or higher from your Deck to your hand."
+        }
+      },
+      {
+        "id": "action_mxgt05j4_60315",
+        "kind": "action",
+        "x": 416,
+        "y": 112,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "stealMode": "deck_top",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Legend League",
+          "poolType": "unit",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "filter_mxgt05j4_60317",
+        "kind": "filter",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "filterOp": "cost",
+          "costMode": "min",
+          "costValue": 2
+        }
+      },
+      {
+        "id": "action_mxgt05j4_60319",
+        "kind": "action",
+        "x": 800,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK"
+        }
+      },
+      {
+        "id": "event_mxgt05j4_60322",
+        "kind": "event",
+        "x": 32,
+        "y": 736,
+        "data": {
+          "abilityId": "liberating_manager_passive_2",
+          "category": "Passive",
+          "text": "(Passive) While this card is on the battlefield, all allied Legend League units gain +1/+0"
+        }
+      },
+      {
+        "id": "aura_mxgt05j5_60323",
+        "kind": "aura",
+        "x": 416,
+        "y": 672,
+        "data": {
+          "subMode": "stat_keyword",
+          "atk": 1,
+          "hp": 0
+        }
+      },
+      {
+        "id": "action_mxgt05j5_60325",
+        "kind": "action",
+        "x": 800,
+        "y": 640,
+        "data": {
+          "actionType": "buff",
+          "target": "all_allies",
+          "atk": 1,
+          "hp": 0,
+          "duration": "turn",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt05j4_60314",
+        "fp": "execOut",
+        "to": "action_mxgt05j4_60315",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_mxgt05j4_60317",
+        "fp": "filterOut",
+        "to": "action_mxgt05j4_60315",
+        "tp": "filterIn"
+      },
+      {
+        "from": "action_mxgt05j4_60315",
+        "fp": "execOut",
+        "to": "action_mxgt05j4_60319",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt05j4_60315",
+        "fp": "targetOut",
+        "to": "action_mxgt05j4_60319",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgt05j4_60322",
+        "fp": "execOut",
+        "to": "aura_mxgt05j5_60323",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "aura_mxgt05j5_60323",
+        "fp": "execOut",
+        "to": "action_mxgt05j5_60325",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Add a Legend League unit that costs 2 or higher from your Deck to your hand. While this card is on the battlefield, all allied Legend League units gain +1/+0"
+}

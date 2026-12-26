@@ -1,0 +1,491 @@
+{
+  "id": "the-musketeer",
+  "sequenceId": 105,
+  "name": "The Musketeer",
+  "type": "Unit",
+  "group": "Append",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11853270905637883599/8C123E0451100E23348E8F4F989851B2FEC8E721/",
+  "abilities": [
+    {
+      "id": "the_musketeer_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "pay": {
+        "cost": "X"
+      },
+      "ui_steps": [
+        {
+          "id": "sec_my385nnj_0_b10",
+          "mode": "pay",
+          "costType": "X",
+          "amountExpr": "X"
+        }
+      ],
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "magical-musket",
+          "to_zone": "NONE",
+          "value": "floor_div(X, 2)"
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false,
+          "on_full": "void",
+          "batch_arrival": "exclude_batch"
+        }
+      ],
+      "text": "Cost(X): Create Y Magical Muskets. Deploy them. Y is equal to half of X. (rounded down) (Arrival) Gold(1): Create a Magical Musket. Deploy it."
+    },
+    {
+      "id": "the_musketeer_action_3",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "pay": {
+        "gold": 1
+      },
+      "ui_steps": [
+        {
+          "id": "sec_0_my388gml_483",
+          "mode": "pay",
+          "costType": "gold",
+          "amountExpr": 1
+        }
+      ],
+      "run": [
+        {
+          "action": "add_status",
+          "target": {
+            "select": "all_allies",
+            "where": "target.type == 'UNIT'",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "name": "Magical Musket",
+            "name_mode": "name_exact"
+          },
+          "status": "Flash"
+        }
+      ],
+      "text": "Gold(1): give Flash to all allied Magical Muskets."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1psdfhn:1115",
+    "nodes": [
+      {
+        "id": "event_my3858z7_449",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "category": "Arrival",
+          "text": "Cost(X): Create Y Magical Muskets. Deploy them. Y is equal to half of X. (rounded down) (Arrival) Gold(1): Create a Magical Musket. Deploy it.",
+          "abilityId": "the_musketeer_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my3858z8_452",
+        "kind": "action",
+        "x": 1984,
+        "y": 80,
+        "data": {
+          "actionType": "create_token",
+          "cardId": "magical-musket",
+          "value": "1",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_my3858z8_458",
+        "kind": "action",
+        "x": 2368,
+        "y": 32,
+        "data": {
+          "actionType": "deploy",
+          "deploySource": "zone_card",
+          "toZone": "BATTLEFIELD",
+          "onFull": "void",
+          "stealMode": "hand_random",
+          "fromZones": [
+            "SCRAPYARD"
+          ],
+          "destinationLane": "same_lane",
+          "batchArrival": "exclude_batch",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_my3858z8_463",
+        "kind": "action",
+        "x": 832,
+        "y": 544,
+        "data": {
+          "actionType": "create_token",
+          "cardId": "magical-musket",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_my3858z8_465",
+        "kind": "action",
+        "x": 1216,
+        "y": 496,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "BATTLEFIELD",
+          "target": "created_cards",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_my3858z8_468",
+        "kind": "event",
+        "x": 32,
+        "y": 960,
+        "data": {
+          "category": "Action",
+          "text": "Gold(1): give Flash to all allied Magical Muskets.",
+          "abilityId": "the_musketeer_action_3",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my3858z8_471",
+        "kind": "action",
+        "x": 896,
+        "y": 1136,
+        "data": {
+          "actionType": "add_status",
+          "target": "all_allies",
+          "status": "Flash",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "ui_modal_my385k11_473",
+        "kind": "ui_modal",
+        "x": 416,
+        "y": 80,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "X",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "pay",
+              "id": "sec_my385nnj_0_b10",
+              "mode": "pay"
+            }
+          ]
+        }
+      },
+      {
+        "id": "math_expr_my386adt_475",
+        "kind": "math_expr",
+        "x": 832,
+        "y": 128,
+        "data": {
+          "mathOp": "floor_div",
+          "valB": "2"
+        }
+      },
+      {
+        "id": "ui_modal_my387ydm_480",
+        "kind": "ui_modal",
+        "x": 416,
+        "y": 544,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "gold",
+              "amountExpr": "1",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "pay",
+              "id": "sec_my387ztn_0_7i8",
+              "mode": "pay"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ui_modal_my388gml_541",
+        "kind": "ui_modal",
+        "x": 416,
+        "y": 1040,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "gold",
+              "amountExpr": "1",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "pay",
+              "id": "sec_0_my388gml_483",
+              "mode": "pay"
+            }
+          ]
+        }
+      },
+      {
+        "id": "target_select_my388pdq_486",
+        "kind": "target_select",
+        "x": 416,
+        "y": 1360,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_my388vav_488",
+        "kind": "filter",
+        "x": 32,
+        "y": 1440,
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact",
+          "nameText": "Magical Musket"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "action_my3858z8_452",
+        "fp": "execOut",
+        "to": "action_my3858z8_458",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my3858z8_463",
+        "fp": "execOut",
+        "to": "action_my3858z8_465",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my3858z8_463",
+        "fp": "targetOut",
+        "to": "action_my3858z8_465",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_my3858z7_449",
+        "fp": "execOut",
+        "to": "ui_modal_my385k11_473",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my385k11_473",
+        "fp": "varOut",
+        "to": "math_expr_my386adt_475",
+        "tp": "valIn1"
+      },
+      {
+        "from": "action_my3858z8_452",
+        "fp": "targetOut",
+        "to": "action_my3858z8_458",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ui_modal_my387ydm_480",
+        "fp": "execOut",
+        "to": "action_my3858z8_463",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my3858z8_468",
+        "fp": "execOut",
+        "to": "ui_modal_my388gml_541",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my388gml_541",
+        "fp": "execOut",
+        "to": "action_my3858z8_471",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_my388pdq_486",
+        "fp": "targetOut",
+        "to": "action_my3858z8_471",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_my388vav_488",
+        "fp": "filterOut",
+        "to": "target_select_my388pdq_486",
+        "tp": "filterIn"
+      },
+      {
+        "from": "math_expr_my386adt_475",
+        "fp": "varOut",
+        "to": "action_my3858z8_452",
+        "tp": "valIn"
+      },
+      {
+        "from": "ui_modal_my385k11_473",
+        "fp": "execOut",
+        "to": "action_my3858z8_452",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Cost(X): Create Y Magical Muskets. Deploy them. Y is equal to half of X. (rounded down) (Arrival) Gold(1): Create a Magical Musket. Deploy it. Gold(1): give Flash to all allied Magical Muskets."
+}

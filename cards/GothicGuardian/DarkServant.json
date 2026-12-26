@@ -1,0 +1,224 @@
+{
+  "id": "dark-servant",
+  "sequenceId": 1124,
+  "name": "Dark Servant",
+  "type": "Unit",
+  "group": "Gothic Guardian",
+  "cost": {
+    "regular": 0,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 0,
+    "hp": 2
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/10649071165206878607/6ACCFD1FFA96B7CA1B88D376330222AE4C50913E/",
+  "abilities": [
+    {
+      "id": "dark_servant_passive_1",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "target_redirect",
+        "redirectSourceSide": "enemy",
+        "redirectScope": "single_target",
+        "checkLegality": true,
+        "redirectTo": "self_commander"
+      },
+      "text": "All allied Gothic Guardian except \"Servant\" units gain the following effects. - The enemy unit in this lane must strike your commander instead of this card."
+    },
+    {
+      "id": "dark_servant_unique_2",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "set_exact_stat",
+        "exactStatMode": "counters_equal_atk",
+        "lockedAtk": 0
+      },
+      "text": "The base ATK of this card is equal to the current counters on this card."
+    },
+    {
+      "id": "dark_servant_reaction_3",
+      "type": "Reaction",
+      "trigger": "EffectActivated",
+      "textDisplayOnly": true,
+      "require": "self.counters >= 4",
+      "run": [
+        {
+          "action": "transform",
+          "target": "self",
+          "into_card_id": "Shadow Servant"
+        }
+      ],
+      "text": "When the counter on this card is 4 or more, transform this card into Shadow Servant. (counter remains)"
+    },
+    {
+      "id": "dark_servant_unique_4",
+      "type": "Unique",
+      "text": "When the counter on this card is 4 or more, transform this card into Shadow Servant. (counter remains)"
+    },
+    {
+      "id": "dark_servant_unique_5",
+      "type": "Unique",
+      "text": "When this card has no counter, immediately destroy this card."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "19gn4ac:1044",
+    "nodes": [
+      {
+        "id": "event_mxgste6v_51802",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "dark_servant_passive_1",
+          "category": "Passive",
+          "text": "(Passive) All allied Gothic Guardian except \"Servant\" units gain the following effects.\n- The enemy unit in this lane must strike your commander instead of this card."
+        }
+      },
+      {
+        "id": "aura_mxgste6v_51803",
+        "kind": "aura",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "subMode": "target_redirect",
+          "target": "self_commander"
+        }
+      },
+      {
+        "id": "event_mxgste6v_51805",
+        "kind": "event",
+        "x": 32,
+        "y": 448,
+        "data": {
+          "abilityId": "dark_servant_unique_2",
+          "category": "Unique",
+          "text": "(Unique) The base ATK of this card is equal to the current counters on this card."
+        }
+      },
+      {
+        "id": "aura_mxgste6v_51806",
+        "kind": "aura",
+        "x": 416,
+        "y": 416,
+        "data": {
+          "subMode": "set_exact_stat",
+          "exactStatMode": "counters_equal_atk",
+          "lockedAtk": 0
+        }
+      },
+      {
+        "id": "event_mxgste6v_51808",
+        "kind": "event",
+        "x": 32,
+        "y": 784,
+        "data": {
+          "abilityId": "dark_servant_reaction_3",
+          "category": "Reaction",
+          "trigger": "EffectActivated",
+          "text": "(Unique) When the counter on this card is 4 or more, transform this card into Shadow Servant. (counter remains)",
+          "minActivationsThisTurn": 2
+        }
+      },
+      {
+        "id": "control_if_mxgste6v_51809",
+        "kind": "control_if",
+        "x": 800,
+        "y": 896,
+        "data": {
+          "condition": "self.counters >= 4",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgste6v_51811",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 1024,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "4"
+        }
+      },
+      {
+        "id": "board_data_mxgste6v_51813",
+        "kind": "board_data",
+        "x": 32,
+        "y": 1040,
+        "data": {
+          "field": "self.counters"
+        }
+      },
+      {
+        "id": "action_mxgste6v_51815",
+        "kind": "action",
+        "x": 1184,
+        "y": 880,
+        "data": {
+          "actionType": "transform",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoCardId": "Shadow Servant",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgste6v_51802",
+        "fp": "execOut",
+        "to": "aura_mxgste6v_51803",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgste6v_51805",
+        "fp": "execOut",
+        "to": "aura_mxgste6v_51806",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgste6v_51808",
+        "fp": "execOut",
+        "to": "control_if_mxgste6v_51809",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgste6v_51811",
+        "fp": "boolOut",
+        "to": "control_if_mxgste6v_51809",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgste6v_51813",
+        "fp": "varOut",
+        "to": "cond_compare_mxgste6v_51811",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgste6v_51809",
+        "fp": "thenOut",
+        "to": "action_mxgste6v_51815",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "All allied Gothic Guardian except \"Servant\" units gain the following effects. - The enemy unit in this lane must strike your commander instead of this card. The base ATK of this card is equal to the current counters on this card. When the counter on this card is 4 or more, transform this card into Shadow Servant. (counter remains) When this card has no counter, immediately destroy this card."
+}

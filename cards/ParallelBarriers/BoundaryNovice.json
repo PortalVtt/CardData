@@ -1,0 +1,185 @@
+{
+  "id": "boundary-novice",
+  "sequenceId": 361,
+  "name": "Boundary Novice",
+  "type": "Unit",
+  "group": "Parallel Barriers",
+  "cost": {
+    "regular": 1
+  },
+  "stats": {
+    "atk": 1,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12829789905965942193/D3C5950809875E898C4B6DD94ABA455E1E37F7C1/",
+  "abilities": [
+    {
+      "id": "boundary_novice_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "Expanded Domain",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "Create an Expanded Domain. Deploy it to this lane if possible."
+    },
+    {
+      "id": "boundary_novice_passive_2",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "require": "board.ally.count_name('Expanded Domain') >= 1",
+      "aura": {
+        "target": "all_allies",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "damage_mod",
+        "damageModKind": "cap_damage",
+        "damageModValue": 2,
+        "activeIf": "board.ally.count_name('Expanded Domain') >= 1"
+      },
+      "text": "All allied Expanded Domain in this lane and adjacent lane of this card gain the following effect. - (Passive) All allied units in this lane can't take damage more than 2."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "l1b8xb:908",
+    "nodes": [
+      {
+        "id": "event_mxgtd7q9_58",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "boundary_novice_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Create an Expanded Domain. Deploy it to this lane if possible."
+        }
+      },
+      {
+        "id": "action_mxgtd7q9_59",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "Expanded Domain",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgtd7q9_61",
+        "kind": "action",
+        "x": 800,
+        "y": 48,
+        "data": {
+          "actionType": "deploy"
+        }
+      },
+      {
+        "id": "event_mxgtd7q9_64",
+        "kind": "event",
+        "x": 32,
+        "y": 416,
+        "data": {
+          "abilityId": "boundary_novice_passive_2",
+          "category": "Passive",
+          "text": "(Arrival) Create an Expanded Domain. Deploy it to this lane if possible. (Passive) All allied Expanded Domain in this lane and adjacent lane of this card gain the following effect. - (Passive) All allied units in this lane can't take damage more than 2."
+        }
+      },
+      {
+        "id": "aura_mxgtd7q9_65",
+        "kind": "aura",
+        "x": 800,
+        "y": 480,
+        "data": {
+          "subMode": "damage_mod",
+          "target": "all_allies",
+          "damageModKind": "cap_damage",
+          "damageModValue": 2
+        }
+      },
+      {
+        "id": "cond_compare_mxgtd7q9_67",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 656,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "let_var_mxgtd7q9_69",
+        "kind": "let_var",
+        "x": 32,
+        "y": 672,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Expanded Domain')"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgtd7q9_58",
+        "fp": "execOut",
+        "to": "action_mxgtd7q9_59",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtd7q9_59",
+        "fp": "execOut",
+        "to": "action_mxgtd7q9_61",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtd7q9_59",
+        "fp": "targetOut",
+        "to": "action_mxgtd7q9_61",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgtd7q9_64",
+        "fp": "execOut",
+        "to": "aura_mxgtd7q9_65",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgtd7q9_67",
+        "fp": "boolOut",
+        "to": "aura_mxgtd7q9_65",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgtd7q9_69",
+        "fp": "varOut",
+        "to": "cond_compare_mxgtd7q9_67",
+        "tp": "leftIn"
+      }
+    ]
+  },
+  "effect": "Create an Expanded Domain. Deploy it to this lane if possible. All allied Expanded Domain in this lane and adjacent lane of this card gain the following effect. - (Passive) All allied units in this lane can't take damage more than 2."
+}

@@ -1,0 +1,235 @@
+{
+  "id": "holy-blessing-of-only-one-god",
+  "sequenceId": 1007,
+  "name": "Holy Blessing of Only One God",
+  "type": "Support",
+  "group": "Append",
+  "cost": {
+    "regular": 1
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15609328190079939973/3A40A9255C448AF0C54B3B23302B5C9A9BBF6E82/",
+  "abilities": [
+    {
+      "id": "holy_blessing_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": {
+            "select": "any_ally",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            }
+          },
+          "atk": 1,
+          "hp": 0,
+          "permanent": true
+        },
+        {
+          "action": "add_status",
+          "target": "last_target",
+          "status": "Flash"
+        },
+        {
+          "action": "buff",
+          "target": "all_allies",
+          "atk": 1,
+          "hp": 2,
+          "permanent": true
+        },
+        {
+          "action": "modify_damage_taken",
+          "target": "commander",
+          "delta": -999,
+          "damageKind": "effect",
+          "duration": "turn"
+        }
+      ],
+      "text": "Target an allied Divine Saber, give it +1/+0 and Flash, then all allied unit gain +1/+2. And until the end this turn all allied units and your commander can't take any effect damage."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "4ve8ed:749",
+    "nodes": [
+      {
+        "id": "event_mxgsgq4q_21518",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "holy_blessing_play_1",
+          "category": "Play",
+          "text": "Target an allied Divine Saber, give it +1/+0 and Flash, then all allied unit gain +1/+2. And until the end this turn all allied units and your commander can't take any effect damage."
+        }
+      },
+      {
+        "id": "action_mxgsgq4q_21519",
+        "kind": "action",
+        "x": 448,
+        "y": 80,
+        "data": {
+          "actionType": "buff",
+          "target": "any_ally",
+          "atk": 1,
+          "hp": 0,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "target_select_mxgsgq4q_21521",
+        "kind": "target_select",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "action_mxgsgq4q_21523",
+        "kind": "action",
+        "x": 832,
+        "y": 144,
+        "data": {
+          "actionType": "add_status",
+          "target": "last_target",
+          "value": 1,
+          "status": "Flash",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsgq4q_21525",
+        "kind": "action",
+        "x": 1216,
+        "y": 80,
+        "data": {
+          "actionType": "buff",
+          "target": "all_allies",
+          "atk": 1,
+          "hp": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "action_mxgsgq4q_21527",
+        "kind": "action",
+        "x": 1600,
+        "y": 160,
+        "data": {
+          "actionType": "modify_damage_taken",
+          "target": "commander",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "delta": "-999",
+          "damageKind": "effect",
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit",
+                "commander"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsgq4q_21518",
+        "fp": "execOut",
+        "to": "action_mxgsgq4q_21519",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_mxgsgq4q_21521",
+        "fp": "targetOut",
+        "to": "action_mxgsgq4q_21519",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgsgq4q_21519",
+        "fp": "execOut",
+        "to": "action_mxgsgq4q_21523",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsgq4q_21523",
+        "fp": "execOut",
+        "to": "action_mxgsgq4q_21525",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsgq4q_21525",
+        "fp": "execOut",
+        "to": "action_mxgsgq4q_21527",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Target an allied Divine Saber, give it +1/+0 and Flash, then all allied unit gain +1/+2. And until the end this turn all allied units and your commander can't take any effect damage."
+}

@@ -1,0 +1,155 @@
+{
+  "id": "cryptwatcher",
+  "sequenceId": 281,
+  "name": "Cryptwatcher",
+  "type": "Unit",
+  "group": "Cemetery Protector",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16092099919340237741/C81E0CBF6D4B3E8DDC35FDBEF7DC4EF272769A4F/",
+  "abilities": [
+    {
+      "id": "cryptwatcher_demise_1",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "require": "commander.gold_dice_count >= 1",
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "unit"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
+        }
+      ],
+      "text": "You can change 1 your die with a gold cost to a regular cost, then add a unit with (Demise) effects that isn't Cryptwatcher from your Deck to your hand."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1d8jkk4:434",
+    "nodes": [
+      {
+        "id": "event_mxgsnzja_36980",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "cryptwatcher_demise_1",
+          "category": "Demise",
+          "text": "(Demise) If you have at least 1 dice with a gold cost, add a unit with (Demise) effects that isn't Cryptwatcher from your Deck to your hand."
+        }
+      },
+      {
+        "id": "control_if_mxgsnzja_36981",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "commander.gold_dice_count >= 1",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsnzja_36983",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgsnzja_36985",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "commander.gold_dice_count"
+        }
+      },
+      {
+        "id": "action_mxgsnzja_36987",
+        "kind": "action",
+        "x": 1184,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "stealMode": "deck_top",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolType": "unit",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsnzja_36989",
+        "kind": "action",
+        "x": 1568,
+        "y": 96,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsnzja_36980",
+        "fp": "execOut",
+        "to": "control_if_mxgsnzja_36981",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsnzja_36983",
+        "fp": "boolOut",
+        "to": "control_if_mxgsnzja_36981",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsnzja_36985",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsnzja_36983",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsnzja_36981",
+        "fp": "thenOut",
+        "to": "action_mxgsnzja_36987",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsnzja_36987",
+        "fp": "execOut",
+        "to": "action_mxgsnzja_36989",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsnzja_36987",
+        "fp": "targetOut",
+        "to": "action_mxgsnzja_36989",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "You can change 1 your die with a gold cost to a regular cost, then add a unit with (Demise) effects that isn't Cryptwatcher from your Deck to your hand."
+}

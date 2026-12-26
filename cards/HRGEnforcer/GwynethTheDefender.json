@@ -1,0 +1,428 @@
+{
+  "id": "gwyneth-the-defender",
+  "sequenceId": 139,
+  "name": "Gwyneth the Defender",
+  "type": "Unit",
+  "group": "HRG Enforcer",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/18118170740286885291/253067080D2AA2F9C77A170F10E0F8F65397AE84/",
+  "keywords": [
+    "Sentry"
+  ],
+  "abilities": [
+    {
+      "id": "gwyneth_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "commander.scrapyard_count >= 1",
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "name": "Mecha Sylph"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            }
+          ],
+          "else": [
+            {
+              "action": "create_token",
+              "card_id": "Mecha Sylph",
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "move_zone",
+              "target": "created_cards",
+              "to_zone": "HAND",
+              "to_side": "self"
+            }
+          ]
+        }
+      ],
+      "text": "Add a Mecha Sylph from your SY to your hand. Otherwise, Create a Mecha Sylph. Add it to your hand."
+    },
+    {
+      "id": "gwyneth_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "pay": {
+        "cost": 3,
+        "forced": true
+      },
+      "run": [
+        {
+          "action": "deploy",
+          "target": "self",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "Reserve,Cost(3): Deploy this card."
+    },
+    {
+      "id": "gwyneth_demise_3",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "require": "board.ally.count_name('Gwyneth the Defender') == 0",
+      "run": [
+        {
+          "action": "discard",
+          "player": "self",
+          "value": 1,
+          "to_zone": "SCRAPYARD"
+        },
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "RESERVE",
+          "to_side": "self"
+        }
+      ],
+      "text": "If you have no Gwyneth the Defender in your Reserve, discard Mecha Sylph, then send this card to Reserve instead of SY."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "vrpnpr:1272",
+    "nodes": [
+      {
+        "id": "event_mxgsv6tt_54834",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "gwyneth_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Add a Mecha Sylph from your SY to your hand. Otherwise, Create a Mecha Sylph. Add it to your hand."
+        }
+      },
+      {
+        "id": "control_if_mxgsv6tt_54835",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "commander.scrapyard_count >= 1"
+        }
+      },
+      {
+        "id": "cond_compare_mxgsv6tt_54837",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgsv6tt_54839",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "commander.scrapyard_count"
+        }
+      },
+      {
+        "id": "action_mxgsv6tt_54841",
+        "kind": "action",
+        "x": 1184,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Mecha Sylph",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsv6tt_54843",
+        "kind": "action",
+        "x": 1568,
+        "y": 96,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "action_mxgsv6tt_54846",
+        "kind": "action",
+        "x": 1184,
+        "y": 480,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "Mecha Sylph",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsv6tt_54848",
+        "kind": "action",
+        "x": 1568,
+        "y": 480,
+        "data": {
+          "actionType": "move_zone",
+          "toSide": "self",
+          "deckPosition": "bottom"
+        }
+      },
+      {
+        "id": "event_mxgsv6tt_54851",
+        "kind": "event",
+        "x": 32,
+        "y": 944,
+        "data": {
+          "abilityId": "gwyneth_action_2",
+          "category": "Action",
+          "fromZone": "Reserve",
+          "text": "(Action) Reserve,Cost(3): Deploy this card."
+        }
+      },
+      {
+        "id": "pay_mxgsv6tt_54852",
+        "kind": "pay",
+        "x": 416,
+        "y": 896,
+        "data": {
+          "costType": "cost",
+          "amount": 3
+        }
+      },
+      {
+        "id": "action_mxgsv6tt_54854",
+        "kind": "action",
+        "x": 800,
+        "y": 912,
+        "data": {
+          "actionType": "deploy",
+          "deploySource": "self",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsv6tt_54856",
+        "kind": "event",
+        "x": 32,
+        "y": 1280,
+        "data": {
+          "abilityId": "gwyneth_demise_3",
+          "category": "Demise",
+          "text": "(Demise) If you have no Gwyneth the Defender in your Reserve, discard Mecha Sylph, then send this card to Reserve instead of SY."
+        }
+      },
+      {
+        "id": "control_if_mxgsv6tt_54857",
+        "kind": "control_if",
+        "x": 800,
+        "y": 1392,
+        "data": {
+          "condition": "board.ally.count_name('Gwyneth the Defender') == 0",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsv6tt_54859",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 1520,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "0"
+        }
+      },
+      {
+        "id": "let_var_mxgsv6tt_54861",
+        "kind": "let_var",
+        "x": 32,
+        "y": 1536,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Gwyneth the Defender')"
+        }
+      },
+      {
+        "id": "action_mxgsv6tt_54863",
+        "kind": "action",
+        "x": 1184,
+        "y": 1392,
+        "data": {
+          "actionType": "discard",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsv6tu_54865",
+        "kind": "action",
+        "x": 1568,
+        "y": 1360,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "RESERVE",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsv6tt_54834",
+        "fp": "execOut",
+        "to": "control_if_mxgsv6tt_54835",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsv6tt_54837",
+        "fp": "boolOut",
+        "to": "control_if_mxgsv6tt_54835",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsv6tt_54839",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsv6tt_54837",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsv6tt_54835",
+        "fp": "thenOut",
+        "to": "action_mxgsv6tt_54841",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsv6tt_54841",
+        "fp": "execOut",
+        "to": "action_mxgsv6tt_54843",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsv6tt_54841",
+        "fp": "targetOut",
+        "to": "action_mxgsv6tt_54843",
+        "tp": "targetIn"
+      },
+      {
+        "from": "control_if_mxgsv6tt_54835",
+        "fp": "elseOut",
+        "to": "action_mxgsv6tt_54846",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsv6tt_54846",
+        "fp": "execOut",
+        "to": "action_mxgsv6tt_54848",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsv6tt_54846",
+        "fp": "targetOut",
+        "to": "action_mxgsv6tt_54848",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgsv6tt_54851",
+        "fp": "execOut",
+        "to": "pay_mxgsv6tt_54852",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxgsv6tt_54852",
+        "fp": "execOut",
+        "to": "action_mxgsv6tt_54854",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsv6tt_54856",
+        "fp": "execOut",
+        "to": "control_if_mxgsv6tt_54857",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsv6tt_54859",
+        "fp": "boolOut",
+        "to": "control_if_mxgsv6tt_54857",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgsv6tt_54861",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsv6tt_54859",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsv6tt_54857",
+        "fp": "thenOut",
+        "to": "action_mxgsv6tt_54863",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsv6tt_54863",
+        "fp": "execOut",
+        "to": "action_mxgsv6tu_54865",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Add a Mecha Sylph from your SY to your hand. Otherwise, Create a Mecha Sylph. Add it to your hand. Reserve,Cost(3): Deploy this card. If you have no Gwyneth the Defender in your Reserve, discard Mecha Sylph, then send this card to Reserve instead of SY."
+}

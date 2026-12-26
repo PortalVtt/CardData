@@ -1,0 +1,267 @@
+{
+  "id": "cannon-platform",
+  "sequenceId": 1144,
+  "name": "Cannon Platform",
+  "type": "Support",
+  "group": "Locomotive Steam",
+  "cost": {
+    "regular": 5
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15214526671224632743/DB5B2521FD6B334C50F9F9180141C10386442B19/",
+  "abilities": [
+    {
+      "id": "cannon_platform_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": "board.ally.count_name('Gatling Turret Platform') >= 1",
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "RESERVE",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "name": "Gatling Turret Platform"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "SCRAPYARD"
+        },
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "RESERVE",
+          "to_side": "self"
+        }
+      ],
+      "text": "This card can only be placed in your reserve by replacing a Gatling Turret Platform from your reserve (send it to SY)."
+    },
+    {
+      "id": "cannon_platform_reaction_2",
+      "type": "Reaction",
+      "trigger": "Strike(Before)",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "any_enemy",
+          "value": 2
+        },
+        {
+          "action": "damage",
+          "target": "enemy_in_lane_and_adjacent",
+          "value": 1
+        }
+      ],
+      "text": "Ignite: Deal 2 damage to an enemy card, then deal 1 damage all to enemy cards in the adjacent lane of it."
+    },
+    {
+      "id": "cannon_platform_unique_3",
+      "type": "Unique",
+      "text": "Ignite: Deal 2 damage to an enemy card, then deal 1 damage all to enemy cards in the adjacent lane of it."
+    },
+    {
+      "id": "cannon_platform_unique_4",
+      "type": "Unique",
+      "text": "This card can only be placed in your reserve by replacing a Gatling Turret Platform from your reserve (send it to SY)."
+    },
+    {
+      "id": "cannon_platform_passive_5",
+      "type": "Passive",
+      "text": "Reserve: Move this card to the leftmost as possible."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "4j8l4g:901",
+    "nodes": [
+      {
+        "id": "event_mxgt0i2c_64351",
+        "kind": "event",
+        "x": 800,
+        "y": 96,
+        "data": {
+          "abilityId": "cannon_platform_play_1",
+          "category": "Play",
+          "text": "(Unique) This card can only be placed in your reserve by replacing a Gatling Turret Platform from your reserve (send it to SY).",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgt0i2c_64352",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 96,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "let_var_mxgt0i2c_64354",
+        "kind": "let_var",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Gatling Turret Platform')"
+        }
+      },
+      {
+        "id": "action_mxgt0i2c_64356",
+        "kind": "action",
+        "x": 1184,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "RESERVE",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Gatling Turret Platform",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt0i2c_64358",
+        "kind": "action",
+        "x": 1568,
+        "y": 48,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "RESERVE",
+          "toZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "action_mxgt0i2c_64361",
+        "kind": "action",
+        "x": 1952,
+        "y": 48,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "RESERVE",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "event_mxgt0i2c_64363",
+        "kind": "event",
+        "x": 32,
+        "y": 480,
+        "data": {
+          "abilityId": "cannon_platform_reaction_2",
+          "category": "Reaction",
+          "trigger": "Strike(Before)",
+          "text": "(Unique) Ignite: Deal 2 damage to an enemy card, then deal 1 damage all to enemy cards in the adjacent lane of it."
+        }
+      },
+      {
+        "id": "action_mxgt0i2c_64364",
+        "kind": "action",
+        "x": 416,
+        "y": 448,
+        "data": {
+          "actionType": "damage",
+          "target": "any_enemy",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt0i2c_64366",
+        "kind": "action",
+        "x": 800,
+        "y": 448,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_in_lane_and_adjacent",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "cond_compare_mxgt0i2c_64352",
+        "fp": "boolOut",
+        "to": "event_mxgt0i2c_64351",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgt0i2c_64354",
+        "fp": "varOut",
+        "to": "cond_compare_mxgt0i2c_64352",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxgt0i2c_64351",
+        "fp": "execOut",
+        "to": "action_mxgt0i2c_64356",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0i2c_64356",
+        "fp": "execOut",
+        "to": "action_mxgt0i2c_64358",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0i2c_64356",
+        "fp": "targetOut",
+        "to": "action_mxgt0i2c_64358",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt0i2c_64358",
+        "fp": "execOut",
+        "to": "action_mxgt0i2c_64361",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgt0i2c_64363",
+        "fp": "execOut",
+        "to": "action_mxgt0i2c_64364",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0i2c_64364",
+        "fp": "execOut",
+        "to": "action_mxgt0i2c_64366",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Ignite: Deal 2 damage to an enemy card, then deal 1 damage all to enemy cards in the adjacent lane of it. This card can only be placed in your reserve by replacing a Gatling Turret Platform from your reserve (send it to SY). Reserve: Move this card to the leftmost as possible."
+}

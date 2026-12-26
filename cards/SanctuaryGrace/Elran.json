@@ -1,0 +1,180 @@
+{
+  "id": "elran",
+  "sequenceId": 479,
+  "name": "Elran",
+  "type": "Unit",
+  "group": "Sanctuary Grace",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14219666273418206167/FA80CA3CBFEFE1CF8668F098822AF70C42A2F305/",
+  "abilities": [
+    {
+      "id": "elran_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "require": "context.holding_overgold >= 1",
+      "run": [
+        {
+          "action": "heal",
+          "target": "self",
+          "value": 1
+        }
+      ],
+      "text": "Overgold(1): Heal 1 HP to this card."
+    },
+    {
+      "id": "elran_reaction_2",
+      "type": "Reaction",
+      "trigger": "Overhealed",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
+        }
+      ],
+      "text": "If this card is overhealed, add a card that has a healing effect that isn't Elran from your Deck to your hand."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "go4iil:577",
+    "nodes": [
+      {
+        "id": "event_mxgtesl5_4305",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "elran_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Overgold(1): Heal 1 HP to this card."
+        }
+      },
+      {
+        "id": "control_if_mxgtesl5_4306",
+        "kind": "control_if",
+        "x": 416,
+        "y": 144,
+        "data": {
+          "condition": "context.holding_overgold >= 1",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "overgold_hold_check_mxgtesl5_4308",
+        "kind": "overgold_hold_check",
+        "x": 32,
+        "y": 288
+      },
+      {
+        "id": "action_mxgtesl5_4310",
+        "kind": "action",
+        "x": 800,
+        "y": 128,
+        "data": {
+          "actionType": "heal",
+          "target": "self",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgtesl5_4312",
+        "kind": "event",
+        "x": 32,
+        "y": 656,
+        "data": {
+          "abilityId": "elran_reaction_2",
+          "category": "Reaction",
+          "trigger": "Overhealed",
+          "text": "(Reaction) If this card is overhealed, add a card that has a healing effect that isn't Elran from your Deck to your hand."
+        }
+      },
+      {
+        "id": "action_mxgtesl5_4313",
+        "kind": "action",
+        "x": 416,
+        "y": 592,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "stealMode": "deck_top",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgtesl5_4315",
+        "kind": "action",
+        "x": 800,
+        "y": 592,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgtesl5_4305",
+        "fp": "execOut",
+        "to": "control_if_mxgtesl5_4306",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_mxgtesl5_4308",
+        "fp": "boolOut",
+        "to": "control_if_mxgtesl5_4306",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxgtesl5_4306",
+        "fp": "thenOut",
+        "to": "action_mxgtesl5_4310",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgtesl5_4312",
+        "fp": "execOut",
+        "to": "action_mxgtesl5_4313",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtesl5_4313",
+        "fp": "execOut",
+        "to": "action_mxgtesl5_4315",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtesl5_4313",
+        "fp": "targetOut",
+        "to": "action_mxgtesl5_4315",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Overgold(1): Heal 1 HP to this card. If this card is overhealed, add a card that has a healing effect that isn't Elran from your Deck to your hand."
+}

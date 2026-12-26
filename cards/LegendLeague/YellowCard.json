@@ -1,0 +1,160 @@
+{
+  "id": "yellow-card",
+  "sequenceId": 1115,
+  "name": "Yellow Card",
+  "type": "Support",
+  "group": "Legend League",
+  "cost": {
+    "regular": 2
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15332602629758532743/3ED1C77B72B1F41C671BADB65ABCE897D4572E93/",
+  "abilities": [
+    {
+      "id": "yellow_card_reaction_1",
+      "type": "Reaction",
+      "trigger": "CommanderDamage",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Reserve",
+        "to": "Scrapyard"
+      },
+      "pay": {
+        "cost": 1,
+        "optional": true
+      },
+      "require": "board.ally.count_group('Legend League') >= 1",
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "any_enemy",
+          "to_zone": "SCRAPYARD",
+          "to_side": "enemy"
+        }
+      ],
+      "text": "If your commander takes damage from the enemy while you have least 1 allied Legend League unit. Reserve(Scrapyard),Cost: You can send an enemy card from the battlefield to SY."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1pqsgh3:528",
+    "nodes": [
+      {
+        "id": "event_mxgt06cd_60521",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "category": "Reaction",
+          "trigger": "CommanderDamage",
+          "fromZone": "Reserve",
+          "toZone": "Scrapyard",
+          "text": "(Reaction) If your commander takes damage from the enemy while you have least 1 allied Legend League unit. Reserve(Scrapyard),Cost: You can send an enemy card from the battlefield to SY.",
+          "abilityId": "yellow_card_reaction_1"
+        }
+      },
+      {
+        "id": "pay_mxgt06cd_60522",
+        "kind": "pay",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "costType": "cost",
+          "amount": 1,
+          "optional": true
+        }
+      },
+      {
+        "id": "control_if_mxgt06cd_60524",
+        "kind": "control_if",
+        "x": 800,
+        "y": 208,
+        "data": {
+          "condition": "board.ally.count_group('Legend League') >= 1",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgt06cd_60526",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 368,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "let_var_mxgt06ce_60528",
+        "kind": "let_var",
+        "x": 32,
+        "y": 336,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_group('Legend League')"
+        }
+      },
+      {
+        "id": "action_mxgt06ce_60530",
+        "kind": "action",
+        "x": 1184,
+        "y": 176,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "any_enemy",
+          "toZone": "SCRAPYARD",
+          "toSide": "enemy",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt06cd_60521",
+        "fp": "execOut",
+        "to": "pay_mxgt06cd_60522",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxgt06cd_60522",
+        "fp": "execOut",
+        "to": "control_if_mxgt06cd_60524",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgt06cd_60526",
+        "fp": "boolOut",
+        "to": "control_if_mxgt06cd_60524",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgt06ce_60528",
+        "fp": "varOut",
+        "to": "cond_compare_mxgt06cd_60526",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgt06cd_60524",
+        "fp": "thenOut",
+        "to": "action_mxgt06ce_60530",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "If your commander takes damage from the enemy while you have least 1 allied Legend League unit. Reserve(Scrapyard),Cost: You can send an enemy card from the battlefield to SY."
+}

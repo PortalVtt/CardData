@@ -1,0 +1,169 @@
+{
+  "id": "statue-of-isis",
+  "sequenceId": 1088,
+  "name": "Statue of Isis",
+  "type": "Building",
+  "group": "Eternal Sands",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "hp": 2
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17317872142999935311/27E0AC6F75692298D63746034FFC4D781B7D2F2E/",
+  "keywords": [
+    "Decay(3)"
+  ],
+  "abilities": [
+    {
+      "id": "statue_of_isis_action_1",
+      "type": "Action",
+      "flags": [
+        "Innate"
+      ],
+      "textDisplayOnly": true,
+      "pay": {
+        "cost": 1,
+        "forced": true
+      },
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": "-board.total_paid"
+        }
+      ],
+      "text": "Innate,Cost(X): Subtract X Decay from this card."
+    },
+    {
+      "id": "statue_of_isis_demise_2",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "transform",
+          "target": "self",
+          "into_card_id": "Isis Veil of Healing",
+          "deploy": true
+        }
+      ],
+      "text": "Transform this card to Isis Veil of Healing, then if this card is destroyed by decay, deploy it. Otherwise, add this card to your hand."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1dp5gvh:589",
+    "nodes": [
+      {
+        "id": "event_mxgspbid_46954",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "statue_of_isis_action_1",
+          "category": "Action",
+          "flags": [
+            "Innate"
+          ],
+          "text": "(Action) Innate,Cost(X): Subtract X Decay from this card."
+        }
+      },
+      {
+        "id": "pay_mxgspbid_46955",
+        "kind": "pay",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "costType": "cost",
+          "amount": 1
+        }
+      },
+      {
+        "id": "action_mxgspbid_46957",
+        "kind": "action",
+        "x": 800,
+        "y": 176,
+        "data": {
+          "actionType": "counter",
+          "value": "-board.total_paid",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "let_var_mxgspbid_46959",
+        "kind": "let_var",
+        "x": 416,
+        "y": 368,
+        "data": {
+          "leftOperand": "-board.total_paid",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "-board.total_paid"
+        }
+      },
+      {
+        "id": "event_mxgspbid_46961",
+        "kind": "event",
+        "x": 32,
+        "y": 672,
+        "data": {
+          "abilityId": "statue_of_isis_demise_2",
+          "category": "Demise",
+          "text": "(Demise) Transform this card to Isis Veil of Healing, then if this card is destroyed by decay, deploy it.\nOtherwise, add this card to your hand."
+        }
+      },
+      {
+        "id": "action_mxgspbid_46962",
+        "kind": "action",
+        "x": 416,
+        "y": 656,
+        "data": {
+          "actionType": "transform",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoCardId": "Isis Veil of Healing",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "deployOnTransform": true
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgspbid_46954",
+        "fp": "execOut",
+        "to": "pay_mxgspbid_46955",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxgspbid_46955",
+        "fp": "execOut",
+        "to": "action_mxgspbid_46957",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "let_var_mxgspbid_46959",
+        "fp": "varOut",
+        "to": "action_mxgspbid_46957",
+        "tp": "valIn"
+      },
+      {
+        "from": "event_mxgspbid_46961",
+        "fp": "execOut",
+        "to": "action_mxgspbid_46962",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Innate,Cost(X): Subtract X Decay from this card. Transform this card to Isis Veil of Healing, then if this card is destroyed by decay, deploy it. Otherwise, add this card to your hand."
+}

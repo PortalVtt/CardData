@@ -1,0 +1,233 @@
+{
+  "id": "buffet",
+  "sequenceId": 184,
+  "name": "Buffet",
+  "type": "Support",
+  "group": "Delicious Frenzy",
+  "cost": {
+    "regular": 7
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17093838790415795431/F98B63611E857F6469F50F507DC08591FADA8773/",
+  "abilities": [
+    {
+      "id": "buffet_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": "board.ally.count_name('Bill') == 0",
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "Bill",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "RESERVE",
+          "soft_deploy": false
+        },
+        {
+          "action": "counter",
+          "target": "__createdCards",
+          "value": 3
+        },
+        {
+          "action": "search",
+          "from_zone": "HAND",
+          "from_zones": [
+            "HAND",
+            "DECK"
+          ],
+          "to_zone": "NONE",
+          "value": 5,
+          "search_pool": {
+            "group": "Delicious Frenzy",
+            "type": "unit"
+          }
+        },
+        {
+          "action": "deploy",
+          "target": "searched_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "You must play only if you don't have an Bill in your reserve, place a Bill to your reserve and give it 3 counters. Place 5 different cost of Delicious Frenzy units from your hand and/or deck to your side of the battlefield. For the rest of this turn, you can't add a counter to an Bill in your reserve except for this card effect. At the end of the turn before an Bill (Unique) effect active, send all units is placed from this card to SY then add 2 counters for each to Bill."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "bqtghi:1056",
+    "nodes": [
+      {
+        "id": "event_mxgsocvc_40550",
+        "kind": "event",
+        "x": 800,
+        "y": 96,
+        "data": {
+          "abilityId": "buffet_play_1",
+          "category": "Play",
+          "text": "You must play only if you don't have an Bill in your reserve, place a Bill to your reserve and give it 3 counters. Place 5 different cost of Delicious Frenzy units from your hand and/or deck to your side of the battlefield. For the rest of this turn, you can't add a counter to an Bill in your reserve except for this card effect. At the end of the turn before an Bill (Unique) effect active, send all units is placed from this card to SY then add 2 counters for each to Bill.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsocvc_40551",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 96,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "0"
+        }
+      },
+      {
+        "id": "let_var_mxgsocvc_40553",
+        "kind": "let_var",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Bill')"
+        }
+      },
+      {
+        "id": "action_mxgsocvc_40555",
+        "kind": "action",
+        "x": 1184,
+        "y": 48,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "Bill",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsocvc_40557",
+        "kind": "action",
+        "x": 1568,
+        "y": 64,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "RESERVE"
+        }
+      },
+      {
+        "id": "action_mxgsocvc_40560",
+        "kind": "action",
+        "x": 1952,
+        "y": 64,
+        "data": {
+          "actionType": "counter",
+          "target": "__createdCards",
+          "value": 3,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsocvd_40562",
+        "kind": "action",
+        "x": 2336,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 5,
+          "fromZone": "HAND",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Delicious Frenzy",
+          "poolType": "unit",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsocvd_40564",
+        "kind": "action",
+        "x": 2720,
+        "y": 64,
+        "data": {
+          "actionType": "deploy"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "cond_compare_mxgsocvc_40551",
+        "fp": "boolOut",
+        "to": "event_mxgsocvc_40550",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgsocvc_40553",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsocvc_40551",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxgsocvc_40550",
+        "fp": "execOut",
+        "to": "action_mxgsocvc_40555",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsocvc_40555",
+        "fp": "execOut",
+        "to": "action_mxgsocvc_40557",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsocvc_40555",
+        "fp": "targetOut",
+        "to": "action_mxgsocvc_40557",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgsocvc_40557",
+        "fp": "execOut",
+        "to": "action_mxgsocvc_40560",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsocvc_40560",
+        "fp": "execOut",
+        "to": "action_mxgsocvd_40562",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsocvd_40562",
+        "fp": "execOut",
+        "to": "action_mxgsocvd_40564",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsocvd_40562",
+        "fp": "targetOut",
+        "to": "action_mxgsocvd_40564",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "You must play only if you don't have an Bill in your reserve, place a Bill to your reserve and give it 3 counters. Place 5 different cost of Delicious Frenzy units from your hand and/or deck to your side of the battlefield. For the rest of this turn, you can't add a counter to an Bill in your reserve except for this card effect. At the end of the turn before an Bill (Unique) effect active, send all units is placed from this card to SY then add 2 counters for each to Bill."
+}

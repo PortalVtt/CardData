@@ -1,0 +1,210 @@
+{
+  "id": "subject-h",
+  "sequenceId": 1040,
+  "name": "Subject H",
+  "type": "Unit",
+  "group": "Necro Biologic",
+  "cost": {
+    "regular": 0,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 1,
+    "hp": 1
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16130816495679584926/2D9B83074D68D8541D0B52C3E81539D9D1E825B8/",
+  "imageSources": [
+    "1PZPjNYubzEFJQxOcYQd2MKWQyeeSftvF",
+    "https://lh3.googleusercontent.com/d/1PZPjNYubzEFJQxOcYQd2MKWQyeeSftvF=w480"
+  ],
+  "abilities": [
+    {
+      "id": "subject_h_reaction_1",
+      "type": "Reaction",
+      "trigger": "StartOfBattlePhase",
+      "textDisplayOnly": true,
+      "can_skip": false,
+      "run": [
+        {
+          "if": "commander.hand_count >= 1",
+          "then": [
+            {
+              "action": "discard",
+              "player": "self",
+              "value": 1,
+              "to_zone": "SCRAPYARD"
+            }
+          ],
+          "else": [
+            {
+              "action": "damage",
+              "target": "commander",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "text": "At the start of the battle phase, you must discard a card, if you can't, deal 3 damage to your commander."
+    },
+    {
+      "id": "subject_h_unique_2",
+      "type": "Unique",
+      "trigger": "Strike(Clash)",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "add_status",
+          "target": {
+            "select": "any_enemy",
+            "lane_filter": [
+              {
+                "kind": "same_lane"
+              }
+            ],
+            "exclude_group": "Necro Biologic",
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "relative_slots",
+                "slots": {
+                  "center": true
+                }
+              },
+              "filter": {
+                "exclude": {
+                  "group": "Necro Biologic"
+                }
+              },
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            }
+          },
+          "status": "Decay",
+          "value": 2
+        },
+        {
+          "action": "grant_ability",
+          "target": {
+            "select": "any_enemy",
+            "lane_filter": [
+              {
+                "kind": "same_lane"
+              }
+            ],
+            "exclude_group": "Necro Biologic",
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "relative_slots",
+                "slots": {
+                  "center": true
+                }
+              },
+              "filter": {
+                "exclude": {
+                  "group": "Necro Biologic"
+                }
+              },
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            }
+          },
+          "grant_mode": "by_tag",
+          "grantMode": "by_tag",
+          "ability_tag": "subject_infection_h",
+          "abilityTag": "subject_infection_h",
+          "duration": "perm",
+          "granted_category": "Passive",
+          "granted_trigger": "Strike(Before)",
+          "steps": [],
+          "run": []
+        }
+      ],
+      "text": "Strike(Clash): If the attacked unit is a non-Necro Biologic unit, it gains Decay(2) and the following effects. - (Passive) When this card is healed, remove Decay and this effect on this card. - (Passive) When this card is destroyed while has Decay or destroyed by Decay, transform it to Subject H and deploy it."
+    },
+    {
+      "id": "subject_h_infection_heal",
+      "type": "Passive",
+      "trigger": "CardHealed",
+      "tags": [
+        "subject_infection_h"
+      ],
+      "templateOnly": true,
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "remove_status",
+          "target": "self",
+          "status": "Decay",
+          "remove_all": true
+        },
+        {
+          "action": "remove_ability",
+          "target": "self",
+          "match_mode": "tag",
+          "ability_category": "Arrival",
+          "ability_tags": [
+            "subject_infection_h"
+          ],
+          "remove_scope": "granted_and_auras"
+        }
+      ]
+    },
+    {
+      "id": "subject_h_infection_destroy",
+      "type": "Passive",
+      "trigger": "CardDestroyed",
+      "tags": [
+        "subject_infection_h"
+      ],
+      "templateOnly": true,
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": {
+            "any": [
+              "context.source_had_decay == 1",
+              "context.destroyed_by_decay == 1"
+            ]
+          },
+          "then": [
+            {
+              "action": "transform",
+              "target": "self",
+              "into_card_id": "Subject H",
+              "deploy": true,
+              "reset_damage": true,
+              "reset_buffs": true
+            }
+          ]
+        }
+      ],
+      "triggerDestroyScope": "self",
+      "triggerDestroyCause": "any"
+    }
+  ],
+  "effect": "At the start of the battle phase, you must discard a card, if you can't, deal 3 damage to your commander. Strike(Clash): If the attacked unit is a non-Necro Biologic unit, it gains Decay(2) and the following effects. - (Passive) When this card is healed, remove Decay and this effect on this card. - (Passive) When this card is destroyed while has Decay or destroyed by Decay, transform it to Subject H and deploy it."
+}

@@ -1,0 +1,183 @@
+{
+  "id": "somnia-tristitiae",
+  "sequenceId": 425,
+  "name": "Somnia Tristitiae",
+  "type": "Unit",
+  "group": "Dream Catcher",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17113098712069846776/9F350B0054410FB0761E73280A6267639688D525/",
+  "keywords": [
+    "Sentry"
+  ],
+  "abilities": [
+    {
+      "id": "somnia_tristitiae_reaction_1",
+      "type": "Reaction",
+      "trigger": "EnemyPass",
+      "textDisplayOnly": true,
+      "require": "board.lane_enemy_count == 0",
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 0,
+          "hp": 1,
+          "permanent": true
+        }
+      ],
+      "text": "When the enemy declares PASS, if this lane has no enemy cards (except field), gain +0/+1 (Passive) When at least 2 (Reaction) effects are active at the same time, fully heal HP to this card."
+    },
+    {
+      "id": "somnia_tristitiae_reaction_2",
+      "type": "Passive",
+      "trigger": "SimultaneousReactions",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "heal",
+          "target": "self",
+          "full_heal": true,
+          "value": "full"
+        }
+      ],
+      "text": "When at least 2 (Reaction) effects are active at the same time, fully heal HP to this card.",
+      "triggerMinCount": 2
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "v4nqqp:611",
+    "nodes": [
+      {
+        "id": "event_mxgsog0f_41038",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "somnia_tristitiae_reaction_1",
+          "category": "Reaction",
+          "trigger": "EnemyPass",
+          "text": "(Reaction) When the enemy declares PASS, if this lane has no enemy cards (except field), gain +0/+1"
+        }
+      },
+      {
+        "id": "control_if_mxgsog0f_41039",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "board.lane_enemy_count == 0",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsog0f_41041",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "0"
+        }
+      },
+      {
+        "id": "board_data_mxgsog0f_41043",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "board.lane_enemy_count"
+        }
+      },
+      {
+        "id": "action_mxgsog0f_41045",
+        "kind": "action",
+        "x": 1184,
+        "y": 64,
+        "data": {
+          "actionType": "buff",
+          "atk": 0,
+          "hp": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsog0f_41047",
+        "kind": "event",
+        "x": 32,
+        "y": 608,
+        "data": {
+          "abilityId": "somnia_tristitiae_reaction_2",
+          "category": "Passive",
+          "trigger": "SimultaneousReactions",
+          "triggerMinCount": 2,
+          "triggerOwnerScope": "any",
+          "text": "(Passive) When at least 2 (Reaction) effects are active at the same time, fully heal HP to this card."
+        }
+      },
+      {
+        "id": "action_mxgsog0f_41048",
+        "kind": "action",
+        "x": 416,
+        "y": 576,
+        "data": {
+          "actionType": "heal",
+          "target": "self",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "fullHeal": true
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsog0f_41038",
+        "fp": "execOut",
+        "to": "control_if_mxgsog0f_41039",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsog0f_41041",
+        "fp": "boolOut",
+        "to": "control_if_mxgsog0f_41039",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsog0f_41043",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsog0f_41041",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsog0f_41039",
+        "fp": "thenOut",
+        "to": "action_mxgsog0f_41045",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsog0f_41047",
+        "fp": "execOut",
+        "to": "action_mxgsog0f_41048",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "When the enemy declares PASS, if this lane has no enemy cards (except field), gain +0/+1 (Passive) When at least 2 (Reaction) effects are active at the same time, fully heal HP to this card."
+}

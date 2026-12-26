@@ -1,0 +1,169 @@
+{
+  "id": "statue-of-horus",
+  "sequenceId": 1089,
+  "name": "Statue of Horus",
+  "type": "Building",
+  "group": "Eternal Sands",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "hp": 3
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11426398848991761691/2EBC431D4FC94DDE4ED61445F5F1E541F6CFEA10/",
+  "keywords": [
+    "Decay(4)"
+  ],
+  "abilities": [
+    {
+      "id": "statue_of_horus_action_1",
+      "type": "Action",
+      "flags": [
+        "Innate"
+      ],
+      "textDisplayOnly": true,
+      "pay": {
+        "cost": 1,
+        "forced": true
+      },
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": "-board.total_paid"
+        }
+      ],
+      "text": "Innate,Cost(X): Subtract X Decay from this card."
+    },
+    {
+      "id": "statue_of_horus_demise_2",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "transform",
+          "target": "self",
+          "into_card_id": "Horus Eye of Retribution",
+          "deploy": true
+        }
+      ],
+      "text": "Transform this card to Horus Eye of Retribution, then if this card is destroyed by decay, deploy it. Otherwise, add this card to your hand."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "12erg39:599",
+    "nodes": [
+      {
+        "id": "event_mxgspbyg_47044",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "statue_of_horus_action_1",
+          "category": "Action",
+          "flags": [
+            "Innate"
+          ],
+          "text": "(Action) Innate,Cost(X): Subtract X Decay from this card."
+        }
+      },
+      {
+        "id": "pay_mxgspbyg_47045",
+        "kind": "pay",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "costType": "cost",
+          "amount": 1
+        }
+      },
+      {
+        "id": "action_mxgspbyg_47047",
+        "kind": "action",
+        "x": 800,
+        "y": 176,
+        "data": {
+          "actionType": "counter",
+          "value": "-board.total_paid",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "let_var_mxgspbyg_47049",
+        "kind": "let_var",
+        "x": 416,
+        "y": 368,
+        "data": {
+          "leftOperand": "-board.total_paid",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "-board.total_paid"
+        }
+      },
+      {
+        "id": "event_mxgspbyg_47051",
+        "kind": "event",
+        "x": 32,
+        "y": 672,
+        "data": {
+          "abilityId": "statue_of_horus_demise_2",
+          "category": "Demise",
+          "text": "(Demise) Transform this card to Horus Eye of Retribution, then if this card is destroyed by decay, deploy it.\nOtherwise, add this card to your hand."
+        }
+      },
+      {
+        "id": "action_mxgspbyg_47052",
+        "kind": "action",
+        "x": 416,
+        "y": 656,
+        "data": {
+          "actionType": "transform",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoCardId": "Horus Eye of Retribution",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "deployOnTransform": true
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgspbyg_47044",
+        "fp": "execOut",
+        "to": "pay_mxgspbyg_47045",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxgspbyg_47045",
+        "fp": "execOut",
+        "to": "action_mxgspbyg_47047",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "let_var_mxgspbyg_47049",
+        "fp": "varOut",
+        "to": "action_mxgspbyg_47047",
+        "tp": "valIn"
+      },
+      {
+        "from": "event_mxgspbyg_47051",
+        "fp": "execOut",
+        "to": "action_mxgspbyg_47052",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Innate,Cost(X): Subtract X Decay from this card. Transform this card to Horus Eye of Retribution, then if this card is destroyed by decay, deploy it. Otherwise, add this card to your hand."
+}

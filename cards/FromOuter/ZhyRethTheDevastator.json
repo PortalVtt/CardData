@@ -1,0 +1,213 @@
+{
+  "id": "zhy-reth-the-devastator",
+  "sequenceId": 402,
+  "name": "Zhy'reth The Devastator",
+  "type": "Unit",
+  "group": "From Outer",
+  "cost": {
+    "regular": 4,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 4,
+    "hp": 5
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14371621045116878080/B38B8A49DD1474EC21FD522AE0FBA5FE34DBB2BA/",
+  "abilities": [
+    {
+      "id": "zhy_reth_action_1",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_in_lane_and_adjacent",
+          "value": "zone_extract('self', 'VOID', 'count', 'group=From Outer')"
+        },
+        {
+          "action": "damage",
+          "target": "enemy_commander",
+          "value": "ceil((zone_extract('self', 'VOID', 'count', 'group=From Outer')) / 2)"
+        }
+      ],
+      "text": "Deal X damage to all enemy cards in this land and the adjacent lane, then deal Y damage to an enemy commander. X is equal to From Outer cards in your Void. Y is equal to half From Outer cards in your Void. (rounded up) (Reaction) If this card is sent to the Void. Void: Add this card to your hand."
+    },
+    {
+      "id": "zhy_reth_reaction_2",
+      "type": "Reaction",
+      "trigger": "SentToVoid",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Void"
+      },
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "HAND",
+          "to_side": "self"
+        }
+      ],
+      "text": "If this card is sent to the Void. Void: Add this card to your hand."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1loicir:914",
+    "nodes": [
+      {
+        "id": "event_my08taic_10130",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "zhy_reth_action_1",
+          "category": "Action",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Deal X damage to all enemy cards in this land and the adjacent lane, then deal Y damage to an enemy commander. X is equal to From Outer cards in your Void. Y is equal to half From Outer cards in your Void. (rounded up) (Reaction) If this card is sent to the Void. Void: Add this card to your hand."
+        }
+      },
+      {
+        "id": "action_my08taic_10131",
+        "kind": "action",
+        "x": 480,
+        "y": 192,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_in_lane_and_adjacent",
+          "value": "commander.void_count",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": null
+        }
+      },
+      {
+        "id": "action_my08taic_10135",
+        "kind": "action",
+        "x": 848,
+        "y": 384,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_commander",
+          "value": "ceil(commander.void_count / 2)",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": null
+        }
+      },
+      {
+        "id": "event_my08taic_10141",
+        "kind": "event",
+        "x": 48,
+        "y": 1072,
+        "data": {
+          "abilityId": "zhy_reth_reaction_2",
+          "category": "Reaction",
+          "trigger": "SentToVoid",
+          "fromZone": "Void",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "If this card is sent to the Void. Void: Add this card to your hand."
+        }
+      },
+      {
+        "id": "action_my08taic_10142",
+        "kind": "action",
+        "x": 416,
+        "y": 1104,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "HAND",
+          "toSide": "self",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "zone_read_my08uah8_10144",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 576,
+        "data": {
+          "zone": "VOID",
+          "zones": [
+            "VOID"
+          ],
+          "filterGroup": "From Outer"
+        }
+      },
+      {
+        "id": "math_expr_my08vbu7_10146",
+        "kind": "math_expr",
+        "x": 816,
+        "y": 736,
+        "data": {
+          "mathOp": "ceil_div",
+          "valB": "2"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_my08taic_10130",
+        "fp": "execOut",
+        "to": "action_my08taic_10131",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my08taic_10131",
+        "fp": "execOut",
+        "to": "action_my08taic_10135",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my08taic_10141",
+        "fp": "execOut",
+        "to": "action_my08taic_10142",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "zone_read_my08uah8_10144",
+        "fp": "varOut",
+        "to": "action_my08taic_10131",
+        "tp": "valIn"
+      },
+      {
+        "from": "zone_read_my08uah8_10144",
+        "fp": "varOut",
+        "to": "math_expr_my08vbu7_10146",
+        "tp": "valIn1"
+      },
+      {
+        "from": "math_expr_my08vbu7_10146",
+        "fp": "varOut",
+        "to": "action_my08taic_10135",
+        "tp": "valIn"
+      }
+    ]
+  },
+  "effect": "Deal X damage to all enemy cards in this land and the adjacent lane, then deal Y damage to an enemy commander. X is equal to From Outer cards in your Void. Y is equal to half From Outer cards in your Void. (rounded up) (Reaction) If this card is sent to the Void. Void: Add this card to your hand."
+}

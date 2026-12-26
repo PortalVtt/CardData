@@ -1,0 +1,297 @@
+{
+  "id": "kureha-akagi",
+  "sequenceId": 407,
+  "name": "Kureha Akagi",
+  "type": "Unit",
+  "group": "Kouken",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17017641178401348301/8535202203D1D3C7EF00EF7E47E92F0EE923FB1E/",
+  "abilities": [
+    {
+      "id": "kureha_akagi_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "pay": {
+        "cost": 1,
+        "optional": true
+      },
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 1,
+          "hp": 1,
+          "permanent": true
+        },
+        {
+          "if": "self.deployed_by_effect",
+          "then": [
+            {
+              "action": "recover_die",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "Cost(1): Gain +1/+1, then if this card is deployed by another card effect, recover 1 dice."
+    },
+    {
+      "id": "kureha_akagi_reaction_2",
+      "type": "Reaction",
+      "trigger": "Strike(After)",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "destroy",
+          "target": "enemy_in_lane"
+        }
+      ],
+      "text": "Strike(After): If the HP of an enemy card in this lane is equal to or less than this card's ATK, destroy it."
+    },
+    {
+      "id": "kureha_akagi_reaction_3",
+      "type": "Reaction",
+      "trigger": "CardDestroyed",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Kouken",
+            "type": "support"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
+        }
+      ],
+      "text": "Whenever the enemy card is destroyed by this card effect, add a Kouken support from your Deck to your hand.",
+      "triggerDestroyScope": "self",
+      "triggerDestroyCause": "any"
+    },
+    {
+      "id": "kureha_akagi_passive_4",
+      "type": "Passive",
+      "text": "Whenever the enemy card is destroyed by this card effect, add a Kouken support from your Deck to your hand."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "sel8z8:1124",
+    "nodes": [
+      {
+        "id": "event_mxgsvoej_57583",
+        "kind": "event",
+        "x": 32,
+        "y": 128,
+        "data": {
+          "abilityId": "kureha_akagi_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Cost(1): Gain +1/+1, then if this card is deployed by another card effect, recover 1 dice."
+        }
+      },
+      {
+        "id": "pay_mxgsvoej_57584",
+        "kind": "pay",
+        "x": 416,
+        "y": 80,
+        "data": {
+          "costType": "cost",
+          "amount": 1,
+          "optional": true
+        }
+      },
+      {
+        "id": "action_mxgsvoej_57586",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "buff",
+          "atk": 1,
+          "hp": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "control_if_mxgsvoej_57588",
+        "kind": "control_if",
+        "x": 1184,
+        "y": 288,
+        "data": {
+          "condition": "self.deployed_by_effect"
+        }
+      },
+      {
+        "id": "cond_check_mxgsvoej_57590",
+        "kind": "cond_check",
+        "x": 800,
+        "y": 480,
+        "data": {
+          "checkKind": "custom_expr",
+          "count": 1,
+          "customExpr": "self.deployed_by_effect"
+        }
+      },
+      {
+        "id": "action_mxgsvoej_57592",
+        "kind": "action",
+        "x": 1568,
+        "y": 272,
+        "data": {
+          "actionType": "recover_die",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsvoej_57594",
+        "kind": "event",
+        "x": 32,
+        "y": 784,
+        "data": {
+          "abilityId": "kureha_akagi_reaction_2",
+          "category": "Reaction",
+          "trigger": "Strike(After)",
+          "text": "(Reaction) Strike(After): If the HP of an enemy card in this lane is equal to or less than this card's ATK, destroy it."
+        }
+      },
+      {
+        "id": "action_mxgsvoej_57595",
+        "kind": "action",
+        "x": 416,
+        "y": 768,
+        "data": {
+          "actionType": "destroy",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsvoej_57597",
+        "kind": "event",
+        "x": 32,
+        "y": 1168,
+        "data": {
+          "abilityId": "kureha_akagi_reaction_3",
+          "category": "Reaction",
+          "trigger": "CardDestroyed",
+          "triggerDestroyScope": "self",
+          "text": "(Passive) Whenever the enemy card is destroyed by this card effect, add a Kouken support from your Deck to your hand."
+        }
+      },
+      {
+        "id": "action_mxgsvoej_57598",
+        "kind": "action",
+        "x": 416,
+        "y": 1120,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "stealMode": "deck_top",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Kouken",
+          "poolType": "support",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsvoej_57600",
+        "kind": "action",
+        "x": 800,
+        "y": 1120,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsvoej_57583",
+        "fp": "execOut",
+        "to": "pay_mxgsvoej_57584",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxgsvoej_57584",
+        "fp": "execOut",
+        "to": "action_mxgsvoej_57586",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsvoej_57586",
+        "fp": "execOut",
+        "to": "control_if_mxgsvoej_57588",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_check_mxgsvoej_57590",
+        "fp": "boolOut",
+        "to": "control_if_mxgsvoej_57588",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxgsvoej_57588",
+        "fp": "thenOut",
+        "to": "action_mxgsvoej_57592",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsvoej_57594",
+        "fp": "execOut",
+        "to": "action_mxgsvoej_57595",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsvoej_57597",
+        "fp": "execOut",
+        "to": "action_mxgsvoej_57598",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsvoej_57598",
+        "fp": "execOut",
+        "to": "action_mxgsvoej_57600",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsvoej_57598",
+        "fp": "targetOut",
+        "to": "action_mxgsvoej_57600",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Cost(1): Gain +1/+1, then if this card is deployed by another card effect, recover 1 dice. Strike(After): If the HP of an enemy card in this lane is equal to or less than this card's ATK, destroy it. Whenever the enemy card is destroyed by this card effect, add a Kouken support from your Deck to your hand."
+}

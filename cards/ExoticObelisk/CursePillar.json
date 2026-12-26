@@ -1,0 +1,190 @@
+{
+  "id": "curse-pillar",
+  "sequenceId": 222,
+  "name": "Curse Pillar",
+  "type": "Building",
+  "group": "Exotic Obelisk",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17385549870298434251/71A60BFF91282D4487982A9DC9B9387340938698/",
+  "abilities": [
+    {
+      "id": "curse_pillar_passive_1",
+      "type": "Passive",
+      "trigger": "StartOfBattlePhase",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": {
+            "select": "enemy_in_lane_and_adjacent",
+            "lane_filter": [
+              {
+                "kind": "distance",
+                "distanceOp": "<=",
+                "value": 1
+              }
+            ],
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit",
+                  "building"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "relative_slots",
+                "slots": {
+                  "left": true,
+                  "center": true,
+                  "right": true
+                }
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          },
+          "atk": -1,
+          "hp": -1,
+          "permanent": true
+        }
+      ],
+      "text": "At the start of the battle phase all enemy cards in same and adjacent lane of this card gain -1/-1."
+    },
+    {
+      "id": "curse_pillar_unique_2",
+      "type": "Unique",
+      "trigger": "Ignite",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "context_modifier",
+        "contextEffectFilter": "buff",
+        "contextAbilityCategory": "Passive",
+        "contextModOp": "set",
+        "contextModValue": -2
+      },
+      "text": "Ignite:The (Passive) effect of this card gains -2/-2 instead."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "xwjvn9:13",
+    "nodes": [
+      {
+        "id": "ev_p1",
+        "kind": "event",
+        "x": 32,
+        "y": 60,
+        "data": {
+          "abilityId": "curse_pillar_passive_1",
+          "category": "Passive",
+          "trigger": "StartOfBattlePhase",
+          "text": "At the start of the battle phase all enemy cards in same and adjacent lane of this card gain -1/-1."
+        }
+      },
+      {
+        "id": "t_e",
+        "kind": "target_select",
+        "x": 32,
+        "y": 240,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "left": true,
+                "center": true,
+                "right": true
+              }
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "act_b",
+        "kind": "action",
+        "x": 420,
+        "y": 60,
+        "data": {
+          "actionType": "buff",
+          "atk": -1,
+          "hp": -1
+        }
+      },
+      {
+        "id": "ev_u2",
+        "kind": "event",
+        "x": 32,
+        "y": 440,
+        "data": {
+          "abilityId": "curse_pillar_unique_2",
+          "category": "Unique",
+          "trigger": "Ignite",
+          "triggerIgniteMode": "while_ignited",
+          "text": "Ignite:The (Passive) effect of this card gains -2/-2 instead."
+        }
+      },
+      {
+        "id": "a_ctx",
+        "kind": "aura",
+        "x": 420,
+        "y": 440,
+        "data": {
+          "subMode": "context_modifier",
+          "target": "self",
+          "contextEffectFilter": "buff",
+          "contextAbilityCategory": "Passive",
+          "contextModOp": "set",
+          "contextModValue": -2
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "t_e",
+        "fp": "targetOut",
+        "to": "act_b",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ev_p1",
+        "fp": "execOut",
+        "to": "act_b",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ev_u2",
+        "fp": "execOut",
+        "to": "a_ctx",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "At the start of the battle phase all enemy cards in same and adjacent lane of this card gain -1/-1. Ignite:The (Passive) effect of this card gains -2/-2 instead."
+}

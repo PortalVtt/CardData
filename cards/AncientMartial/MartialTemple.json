@@ -1,0 +1,396 @@
+{
+  "id": "martial-temple",
+  "sequenceId": 149,
+  "name": "Martial Temple",
+  "type": "Building",
+  "group": "Ancient Martial",
+  "cost": {
+    "regular": 4
+  },
+  "stats": {
+    "hp": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12540158768953304510/8B37EE99106D18CA1D028B6000B1FE3C94A80A83/",
+  "abilities": [
+    {
+      "id": "martial_temple_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Ancient Martial"
+          },
+          "filter": "!contains(target.name, 'Martial Temple')"
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND",
+          "to_side": "self"
+        }
+      ],
+      "text": "Add an Ancient Martial card that isn't Martial Temple from your Deck to your hand."
+    },
+    {
+      "id": "martial_temple_reaction_2",
+      "type": "Reaction",
+      "trigger": "Deploy",
+      "textDisplayOnly": true,
+      "can_skip": false,
+      "run": [
+        {
+          "action": "buff",
+          "target": "deployed_card",
+          "atk": 1,
+          "hp": 1,
+          "permanent": true
+        }
+      ],
+      "text": "If an allied Ancient Martial unit is deployed in the adjacent lane of this card, it gains +1/+1.",
+      "triggerFilterType": "unit",
+      "triggerFilterSide": "ally",
+      "triggerFilterGroup": "Ancient Martial",
+      "triggerFilterLane": "adjacent",
+      "triggerExcludeSelf": true
+    },
+    {
+      "id": "martial_temple_passive_3",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "require": {
+        "all": [
+          {
+            "all": [
+              "board.ally.adjacent_has('Black Serpent')",
+              "board.ally.adjacent_has('Red Dragon')"
+            ]
+          },
+          {
+            "all": [
+              "board.ally.adjacent_has('Black Serpent')",
+              "board.ally.adjacent_has('Red Dragon')"
+            ]
+          }
+        ]
+      },
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "damage_mod",
+        "damageModKind": "reduce_all",
+        "damageModValue": 999,
+        "activeIf": {
+          "all": [
+            "board.ally.adjacent_has('Black Serpent')",
+            "board.ally.adjacent_has('Red Dragon')"
+          ]
+        }
+      },
+      "text": "Whenever you have an allied Ancient Martial \"Black Serpent\" unit and an allied Ancient Martial \"Red Dragon\" unit in the adjacent lane of this card, this card can't receive any damage."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1wivo8e:1563",
+    "nodes": [
+      {
+        "id": "event_mxx58cnb_47269",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "abilityId": "martial_temple_arrival_1",
+          "category": "Arrival",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Add an Ancient Martial card that isn't Martial Temple from your Deck to your hand."
+        }
+      },
+      {
+        "id": "action_mxx58cnc_47270",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "stealMode": "deck_top",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Ancient Martial",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxx58cnc_47272",
+        "kind": "action",
+        "x": 800,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "target": "searched_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "HAND",
+          "toSide": "self",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "event_mxx58cnc_47275",
+        "kind": "event",
+        "x": 32,
+        "y": 512,
+        "data": {
+          "abilityId": "martial_temple_reaction_2",
+          "category": "Reaction",
+          "trigger": "Deploy",
+          "triggerFilterType": "unit",
+          "triggerFilterSide": "ally",
+          "triggerFilterGroup": "Ancient Martial",
+          "triggerFilterLane": "adjacent",
+          "triggerExcludeSelf": true,
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "If an allied Ancient Martial unit is deployed in the adjacent lane of this card, it gains +1/+1.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "action_mxx58cnc_47276",
+        "kind": "action",
+        "x": 656,
+        "y": 512,
+        "data": {
+          "actionType": "buff",
+          "target": "deployed_card",
+          "atk": 1,
+          "hp": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxx58cnc_47279",
+        "kind": "event",
+        "x": 32,
+        "y": 1168,
+        "data": {
+          "abilityId": "martial_temple_passive_3",
+          "category": "Passive",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Whenever you have an allied Ancient Martial \"Black Serpent\" unit and an allied Ancient Martial \"Red Dragon\" unit in the adjacent lane of this card, this card can't receive any damage."
+        }
+      },
+      {
+        "id": "control_if_mxx58cnc_47280",
+        "kind": "control_if",
+        "x": 800,
+        "y": 1392,
+        "data": {
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_logic_mxx58cnc_47282",
+        "kind": "cond_logic",
+        "x": 416,
+        "y": 1584,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "cond_check_mxx58cnc_47284",
+        "kind": "cond_check",
+        "x": 32,
+        "y": 1504,
+        "data": {
+          "checkKind": "custom_expr",
+          "count": 1,
+          "customExpr": "board.ally.adjacent_has('Black Serpent')"
+        }
+      },
+      {
+        "id": "cond_check_mxx58cnc_47286",
+        "kind": "cond_check",
+        "x": 32,
+        "y": 1680,
+        "data": {
+          "checkKind": "custom_expr",
+          "count": 1,
+          "customExpr": "board.ally.adjacent_has('Red Dragon')"
+        }
+      },
+      {
+        "id": "aura_mxx58cnc_47288",
+        "kind": "aura",
+        "x": 1184,
+        "y": 1552,
+        "data": {
+          "subMode": "damage_mod",
+          "damageModValue": 999
+        }
+      },
+      {
+        "id": "cond_logic_mxx58cnc_47290",
+        "kind": "cond_logic",
+        "x": 800,
+        "y": 1856,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "cond_check_mxx58cnc_47292",
+        "kind": "cond_check",
+        "x": 416,
+        "y": 1776,
+        "data": {
+          "checkKind": "custom_expr",
+          "count": 1,
+          "customExpr": "board.ally.adjacent_has('Black Serpent')"
+        }
+      },
+      {
+        "id": "cond_check_mxx58cnc_47294",
+        "kind": "cond_check",
+        "x": 416,
+        "y": 1952,
+        "data": {
+          "checkKind": "custom_expr",
+          "count": 1,
+          "customExpr": "board.ally.adjacent_has('Red Dragon')"
+        }
+      },
+      {
+        "id": "filter_mxx5au75_49114",
+        "kind": "filter",
+        "x": -208,
+        "y": -144,
+        "data": {
+          "filterOp": "name",
+          "nameText": "Martial Temple",
+          "nameMode": "name_not_contains"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxx58cnb_47269",
+        "fp": "execOut",
+        "to": "action_mxx58cnc_47270",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxx58cnc_47270",
+        "fp": "execOut",
+        "to": "action_mxx58cnc_47272",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxx58cnc_47270",
+        "fp": "targetOut",
+        "to": "action_mxx58cnc_47272",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxx58cnc_47275",
+        "fp": "execOut",
+        "to": "action_mxx58cnc_47276",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxx58cnc_47279",
+        "fp": "execOut",
+        "to": "control_if_mxx58cnc_47280",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_logic_mxx58cnc_47282",
+        "fp": "boolOut",
+        "to": "control_if_mxx58cnc_47280",
+        "tp": "condIn"
+      },
+      {
+        "from": "cond_check_mxx58cnc_47284",
+        "fp": "boolOut",
+        "to": "cond_logic_mxx58cnc_47282",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_check_mxx58cnc_47286",
+        "fp": "boolOut",
+        "to": "cond_logic_mxx58cnc_47282",
+        "tp": "condIn2"
+      },
+      {
+        "from": "control_if_mxx58cnc_47280",
+        "fp": "thenOut",
+        "to": "aura_mxx58cnc_47288",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_logic_mxx58cnc_47290",
+        "fp": "boolOut",
+        "to": "aura_mxx58cnc_47288",
+        "tp": "condIn"
+      },
+      {
+        "from": "cond_check_mxx58cnc_47292",
+        "fp": "boolOut",
+        "to": "cond_logic_mxx58cnc_47290",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_check_mxx58cnc_47294",
+        "fp": "boolOut",
+        "to": "cond_logic_mxx58cnc_47290",
+        "tp": "condIn2"
+      },
+      {
+        "from": "filter_mxx5au75_49114",
+        "fp": "filterOut",
+        "to": "action_mxx58cnc_47270",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_mxx58cnc_47275",
+        "fp": "targetOut",
+        "to": "action_mxx58cnc_47276",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Add an Ancient Martial card that isn't Martial Temple from your Deck to your hand. If an allied Ancient Martial unit is deployed in the adjacent lane of this card, it gains +1/+1. Whenever you have an allied Ancient Martial \"Black Serpent\" unit and an allied Ancient Martial \"Red Dragon\" unit in the adjacent lane of this card, this card can't receive any damage."
+}

@@ -1,0 +1,240 @@
+{
+  "id": "alley-lady",
+  "sequenceId": 532,
+  "name": "Alley Lady",
+  "type": "Unit",
+  "group": "Street Painter",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13606435711682503702/105E42A5DBF6233FD59961EF278C7F794311CBE2/",
+  "abilities": [
+    {
+      "id": "alley_lady_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "board.enemy.buildings == 0",
+          "then": [
+            {
+              "action": "create_token",
+              "card_id": "Graffiti Wall",
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "deploy",
+              "target": "created_cards",
+              "to_zone": "BATTLEFIELD",
+              "to_side": "enemy",
+              "soft_deploy": false
+            }
+          ],
+          "else": [
+            {
+              "action": "draw",
+              "player": "self",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "If the enemy has no building, create a Graffiti Wall. Deploy it to an enemy side of the battlefield. Otherwise, draw a card."
+    },
+    {
+      "id": "alley_lady_reaction_2",
+      "type": "Reaction",
+      "trigger": "CardDestroyed",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 1,
+          "hp": 1,
+          "permanent": true
+        }
+      ],
+      "text": "If a building is destroyed, gain +1/+1",
+      "triggerDestroyScope": "self",
+      "triggerDestroyCause": "any"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1rzpl2z:845",
+    "nodes": [
+      {
+        "id": "event_mxgtg9ae_11611",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "alley_lady_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) If the enemy has no building, create a Graffiti Wall. Deploy it to an enemy side of the battlefield. Otherwise, draw a card. (Reaction) If a building is destroyed, gain +1/+1"
+        }
+      },
+      {
+        "id": "control_if_mxgtg9ae_11612",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "board.enemy.buildings == 0"
+        }
+      },
+      {
+        "id": "cond_compare_mxgtg9ae_11614",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "0"
+        }
+      },
+      {
+        "id": "board_data_mxgtg9ae_11616",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "board.enemy.buildings"
+        }
+      },
+      {
+        "id": "action_mxgtg9ae_11618",
+        "kind": "action",
+        "x": 1184,
+        "y": 112,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "Graffiti Wall",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgtg9ae_11620",
+        "kind": "action",
+        "x": 1568,
+        "y": 128,
+        "data": {
+          "actionType": "deploy",
+          "toSide": "enemy"
+        }
+      },
+      {
+        "id": "action_mxgtg9ae_11623",
+        "kind": "action",
+        "x": 1184,
+        "y": 464,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgtg9ae_11625",
+        "kind": "event",
+        "x": 32,
+        "y": 864,
+        "data": {
+          "abilityId": "alley_lady_reaction_2",
+          "category": "Reaction",
+          "trigger": "CardDestroyed",
+          "triggerDestroyScope": "self",
+          "text": "(Reaction) If a building is destroyed, gain +1/+1"
+        }
+      },
+      {
+        "id": "action_mxgtg9ae_11626",
+        "kind": "action",
+        "x": 416,
+        "y": 800,
+        "data": {
+          "actionType": "buff",
+          "atk": 1,
+          "hp": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgtg9ae_11611",
+        "fp": "execOut",
+        "to": "control_if_mxgtg9ae_11612",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgtg9ae_11614",
+        "fp": "boolOut",
+        "to": "control_if_mxgtg9ae_11612",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgtg9ae_11616",
+        "fp": "varOut",
+        "to": "cond_compare_mxgtg9ae_11614",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgtg9ae_11612",
+        "fp": "thenOut",
+        "to": "action_mxgtg9ae_11618",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtg9ae_11618",
+        "fp": "execOut",
+        "to": "action_mxgtg9ae_11620",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtg9ae_11618",
+        "fp": "targetOut",
+        "to": "action_mxgtg9ae_11620",
+        "tp": "targetIn"
+      },
+      {
+        "from": "control_if_mxgtg9ae_11612",
+        "fp": "elseOut",
+        "to": "action_mxgtg9ae_11623",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgtg9ae_11625",
+        "fp": "execOut",
+        "to": "action_mxgtg9ae_11626",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "If the enemy has no building, create a Graffiti Wall. Deploy it to an enemy side of the battlefield. Otherwise, draw a card. If a building is destroyed, gain +1/+1"
+}

@@ -1,0 +1,322 @@
+{
+  "id": "elemental-burst-spell",
+  "sequenceId": 1107,
+  "name": "Elemental Burst Spell",
+  "type": "Support",
+  "group": "Elementess",
+  "cost": {
+    "regular": 0
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16259574139708269920/5C9DF11FCB58E8DCE642F2B1F68814924AD028A5/",
+  "abilities": [
+    {
+      "id": "elemental_burst_spell_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": {
+        "all": [
+          "board.ally.count_name('Fire Orb') >= 1",
+          "board.ally.count_name('Ice Orb') >= 1",
+          "board.ally.count_name('Bolt Orb') >= 1"
+        ]
+      },
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "RESERVE",
+          "to_zone": "NONE",
+          "value": 3,
+          "search_pool": {
+            "group": "Elementess"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "VOID"
+        },
+        {
+          "action": "damage",
+          "target": "enemy_in_lane_and_adjacent",
+          "value": 3
+        },
+        {
+          "action": "heal",
+          "target": "all_allies",
+          "value": 3
+        },
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 2
+        }
+      ],
+      "text": "If you have 3 Elements \"Orb\" support with different names on your reserve, void them, then target a lane, deal 3 damage to all enemy cards in the lane and adjacent lane, And heal 3 HP to all allied cards in the lane and adjacent lane, then draw 2 cards."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "wzeuyg:825",
+    "nodes": [
+      {
+        "id": "event_mxgsp5f7_45896",
+        "kind": "event",
+        "x": 1184,
+        "y": 288,
+        "data": {
+          "category": "Play",
+          "text": "If you have 3 Elements \"Orb\" support with different names on your reserve, void them, then target a lane, deal 3 damage to all enemy cards in the lane and adjacent lane, And heal 3 HP to all allied cards in the lane and adjacent lane, then draw 2 cards.",
+          "abilityId": "elemental_burst_spell_play_1",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_logic_mxgsp5f7_45897",
+        "kind": "cond_logic",
+        "x": 800,
+        "y": 272,
+        "data": {
+          "logicOp": "all",
+          "pinCount": 3
+        }
+      },
+      {
+        "id": "cond_compare_mxgsp5f7_45899",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "let_var_mxgsp5f7_45901",
+        "kind": "let_var",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Fire Orb')"
+        }
+      },
+      {
+        "id": "cond_compare_mxgsp5f7_45903",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 288,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "let_var_mxgsp5f7_45905",
+        "kind": "let_var",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Ice Orb')"
+        }
+      },
+      {
+        "id": "cond_compare_mxgsp5f7_45907",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 544,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "let_var_mxgsp5f7_45909",
+        "kind": "let_var",
+        "x": 32,
+        "y": 528,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Bolt Orb')"
+        }
+      },
+      {
+        "id": "action_mxgsp5f7_45911",
+        "kind": "action",
+        "x": 1568,
+        "y": 224,
+        "data": {
+          "actionType": "search",
+          "fromZone": "RESERVE",
+          "value": 3,
+          "poolGroup": "Elementess",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsp5f7_45913",
+        "kind": "action",
+        "x": 1952,
+        "y": 240,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "RESERVE",
+          "toZone": "VOID"
+        }
+      },
+      {
+        "id": "action_mxgsp5f7_45916",
+        "kind": "action",
+        "x": 2336,
+        "y": 256,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_in_lane_and_adjacent",
+          "value": 3,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsp5f7_45918",
+        "kind": "action",
+        "x": 2720,
+        "y": 256,
+        "data": {
+          "actionType": "heal",
+          "target": "all_allies",
+          "value": 3,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsp5f7_45920",
+        "kind": "action",
+        "x": 3104,
+        "y": 272,
+        "data": {
+          "actionType": "draw",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "cond_logic_mxgsp5f7_45897",
+        "fp": "boolOut",
+        "to": "event_mxgsp5f7_45896",
+        "tp": "condIn"
+      },
+      {
+        "from": "cond_compare_mxgsp5f7_45899",
+        "fp": "boolOut",
+        "to": "cond_logic_mxgsp5f7_45897",
+        "tp": "condIn1"
+      },
+      {
+        "from": "let_var_mxgsp5f7_45901",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsp5f7_45899",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxgsp5f7_45903",
+        "fp": "boolOut",
+        "to": "cond_logic_mxgsp5f7_45897",
+        "tp": "condIn2"
+      },
+      {
+        "from": "let_var_mxgsp5f7_45905",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsp5f7_45903",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxgsp5f7_45907",
+        "fp": "boolOut",
+        "to": "cond_logic_mxgsp5f7_45897",
+        "tp": "condIn3"
+      },
+      {
+        "from": "let_var_mxgsp5f7_45909",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsp5f7_45907",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxgsp5f7_45896",
+        "fp": "execOut",
+        "to": "action_mxgsp5f7_45911",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsp5f7_45911",
+        "fp": "execOut",
+        "to": "action_mxgsp5f7_45913",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsp5f7_45911",
+        "fp": "targetOut",
+        "to": "action_mxgsp5f7_45913",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgsp5f7_45913",
+        "fp": "execOut",
+        "to": "action_mxgsp5f7_45916",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsp5f7_45916",
+        "fp": "execOut",
+        "to": "action_mxgsp5f7_45918",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsp5f7_45918",
+        "fp": "execOut",
+        "to": "action_mxgsp5f7_45920",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "If you have 3 Elements \"Orb\" support with different names on your reserve, void them, then target a lane, deal 3 damage to all enemy cards in the lane and adjacent lane, And heal 3 HP to all allied cards in the lane and adjacent lane, then draw 2 cards."
+}

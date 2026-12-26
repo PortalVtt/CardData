@@ -1,0 +1,257 @@
+{
+  "id": "lava-fall-spell",
+  "sequenceId": 1102,
+  "name": "Lava Fall Spell",
+  "type": "Support",
+  "group": "Elementess",
+  "cost": {
+    "regular": 0
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12891791083917642479/544D872025ED9D97FA23648580CCCDFD2F099673/",
+  "abilities": [
+    {
+      "id": "lava_fall_spell_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": {
+        "all": [
+          "board.ally.count_name('Fire Orb') >= 2",
+          "board.ally.count_name('Bolt Orb') >= 1"
+        ]
+      },
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "RESERVE",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "name": "Fire Orb"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "VOID"
+        },
+        {
+          "action": "create_token",
+          "card_id": "Burned Land",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "If you have 2 Fire Orb and 1 Bolt Orb on your reserve, void 1 of them, then create a Burned Land. Deploy it."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1gemgpx:633",
+    "nodes": [
+      {
+        "id": "event_mxgsp3b2_45124",
+        "kind": "event",
+        "x": 1184,
+        "y": 160,
+        "data": {
+          "abilityId": "lava_fall_spell_play_1",
+          "category": "Play",
+          "text": "If you have 2 Fire Orb and 1 Bolt Orb on your reserve, void 1 of them, then create a Burned Land. Deploy it.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_logic_mxgsp3b2_45125",
+        "kind": "cond_logic",
+        "x": 800,
+        "y": 160,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "cond_compare_mxgsp3b2_45127",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "2"
+        }
+      },
+      {
+        "id": "let_var_mxgsp3b2_45129",
+        "kind": "let_var",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Fire Orb')"
+        }
+      },
+      {
+        "id": "cond_compare_mxgsp3b2_45131",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 288,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "let_var_mxgsp3b2_45133",
+        "kind": "let_var",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Bolt Orb')"
+        }
+      },
+      {
+        "id": "action_mxgsp3b2_45135",
+        "kind": "action",
+        "x": 1568,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "RESERVE",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Fire Orb",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsp3b2_45137",
+        "kind": "action",
+        "x": 1952,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "RESERVE",
+          "toZone": "VOID"
+        }
+      },
+      {
+        "id": "action_mxgsp3b2_45140",
+        "kind": "action",
+        "x": 2336,
+        "y": 112,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "Burned Land",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsp3b2_45142",
+        "kind": "action",
+        "x": 2720,
+        "y": 128,
+        "data": {
+          "actionType": "deploy"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "cond_logic_mxgsp3b2_45125",
+        "fp": "boolOut",
+        "to": "event_mxgsp3b2_45124",
+        "tp": "condIn"
+      },
+      {
+        "from": "cond_compare_mxgsp3b2_45127",
+        "fp": "boolOut",
+        "to": "cond_logic_mxgsp3b2_45125",
+        "tp": "condIn1"
+      },
+      {
+        "from": "let_var_mxgsp3b2_45129",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsp3b2_45127",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxgsp3b2_45131",
+        "fp": "boolOut",
+        "to": "cond_logic_mxgsp3b2_45125",
+        "tp": "condIn2"
+      },
+      {
+        "from": "let_var_mxgsp3b2_45133",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsp3b2_45131",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxgsp3b2_45124",
+        "fp": "execOut",
+        "to": "action_mxgsp3b2_45135",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsp3b2_45135",
+        "fp": "execOut",
+        "to": "action_mxgsp3b2_45137",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsp3b2_45135",
+        "fp": "targetOut",
+        "to": "action_mxgsp3b2_45137",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgsp3b2_45137",
+        "fp": "execOut",
+        "to": "action_mxgsp3b2_45140",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsp3b2_45140",
+        "fp": "execOut",
+        "to": "action_mxgsp3b2_45142",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsp3b2_45140",
+        "fp": "targetOut",
+        "to": "action_mxgsp3b2_45142",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "If you have 2 Fire Orb and 1 Bolt Orb on your reserve, void 1 of them, then create a Burned Land. Deploy it."
+}

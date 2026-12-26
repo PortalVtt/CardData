@@ -1,0 +1,228 @@
+{
+  "id": "wind-blast-spell",
+  "sequenceId": 1104,
+  "name": "Wind Blast Spell",
+  "type": "Support",
+  "group": "Elementess",
+  "cost": {
+    "regular": 0
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14042348106826387328/8B3A4E90661BE9E255DEB045A5661E8AA495F061/",
+  "abilities": [
+    {
+      "id": "wind_blast_spell_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": {
+        "all": [
+          "board.ally.count_name('Ice Orb') >= 2",
+          "board.ally.count_name('Bolt Orb') >= 1"
+        ]
+      },
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "RESERVE",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "name": "Ice Orb"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "VOID"
+        },
+        {
+          "action": "move_lane",
+          "target": "any_enemy",
+          "move_mode": "move",
+          "destination": "open_adjacent"
+        }
+      ],
+      "text": "If you have 2 Ice Orb and 1 Bolt Orb on your reserve, void 1 of them, then move an enemy unit to the another lane."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1q63yol:565",
+    "nodes": [
+      {
+        "id": "event_mxgsp46v_45448",
+        "kind": "event",
+        "x": 1184,
+        "y": 160,
+        "data": {
+          "abilityId": "wind_blast_spell_play_1",
+          "category": "Play",
+          "text": "If you have 2 Ice Orb and 1 Bolt Orb on your reserve, void 1 of them, then move an enemy unit to the another lane.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_logic_mxgsp46v_45449",
+        "kind": "cond_logic",
+        "x": 800,
+        "y": 160,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "cond_compare_mxgsp46v_45451",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "2"
+        }
+      },
+      {
+        "id": "let_var_mxgsp46v_45453",
+        "kind": "let_var",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Ice Orb')"
+        }
+      },
+      {
+        "id": "cond_compare_mxgsp46w_45455",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 288,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "let_var_mxgsp46w_45457",
+        "kind": "let_var",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Bolt Orb')"
+        }
+      },
+      {
+        "id": "action_mxgsp46w_45459",
+        "kind": "action",
+        "x": 1568,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "RESERVE",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Ice Orb",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsp46w_45461",
+        "kind": "action",
+        "x": 1952,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "RESERVE",
+          "toZone": "VOID"
+        }
+      },
+      {
+        "id": "action_mxgsp46w_45464",
+        "kind": "action",
+        "x": 2336,
+        "y": 128,
+        "data": {
+          "actionType": "move_lane",
+          "target": "any_enemy",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "cond_logic_mxgsp46v_45449",
+        "fp": "boolOut",
+        "to": "event_mxgsp46v_45448",
+        "tp": "condIn"
+      },
+      {
+        "from": "cond_compare_mxgsp46v_45451",
+        "fp": "boolOut",
+        "to": "cond_logic_mxgsp46v_45449",
+        "tp": "condIn1"
+      },
+      {
+        "from": "let_var_mxgsp46v_45453",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsp46v_45451",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxgsp46w_45455",
+        "fp": "boolOut",
+        "to": "cond_logic_mxgsp46v_45449",
+        "tp": "condIn2"
+      },
+      {
+        "from": "let_var_mxgsp46w_45457",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsp46w_45455",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxgsp46v_45448",
+        "fp": "execOut",
+        "to": "action_mxgsp46w_45459",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsp46w_45459",
+        "fp": "execOut",
+        "to": "action_mxgsp46w_45461",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsp46w_45459",
+        "fp": "targetOut",
+        "to": "action_mxgsp46w_45461",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgsp46w_45461",
+        "fp": "execOut",
+        "to": "action_mxgsp46w_45464",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "If you have 2 Ice Orb and 1 Bolt Orb on your reserve, void 1 of them, then move an enemy unit to the another lane."
+}

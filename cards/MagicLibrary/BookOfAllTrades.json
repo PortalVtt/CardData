@@ -1,0 +1,273 @@
+{
+  "id": "book-of-all-trades",
+  "sequenceId": 1055,
+  "name": "Book of All Trades",
+  "type": "Support",
+  "group": "Magic Library",
+  "cost": {
+    "regular": 1
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2483255848379120526/CAB8C48F86327E1C64B88795A8A40FA75B4309A9/",
+  "abilities": [
+    {
+      "id": "book_of_all_trades_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "commander.scrapyard_count >= 1",
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "name": "Book of All Trades"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            },
+            {
+              "action": "move_zone",
+              "target": "self",
+              "to_zone": "VOID",
+              "to_side": "self"
+            }
+          ],
+          "else": [
+            {
+              "action": "draw",
+              "player": "self",
+              "value": 1
+            },
+            {
+              "action": "heal",
+              "target": "self_commander",
+              "value": 1
+            },
+            {
+              "action": "damage",
+              "target": "any_enemy",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "If you have a Book of All Trades in your SY, add it to your hand then void this card. If you don't have. Draw a card, heal 1 HP to your commander, and deal 1 damage to an enemy card."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1tsjs08:736",
+    "nodes": [
+      {
+        "id": "event_mxgt1mwd_68528",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "book_of_all_trades_play_1",
+          "category": "Play",
+          "text": "If you have a Book of All Trades in your SY, add it to your hand then void this card. \nIf you don't have. Draw a card, heal 1 HP to your commander, and deal 1 damage to an enemy card."
+        }
+      },
+      {
+        "id": "control_if_mxgt1mwd_68529",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "commander.scrapyard_count >= 1"
+        }
+      },
+      {
+        "id": "cond_compare_mxgt1mwd_68531",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgt1mwd_68533",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "commander.scrapyard_count"
+        }
+      },
+      {
+        "id": "action_mxgt1mwd_68535",
+        "kind": "action",
+        "x": 1184,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Book of All Trades",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt1mwd_68537",
+        "kind": "action",
+        "x": 1568,
+        "y": 96,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "action_mxgt1mwd_68540",
+        "kind": "action",
+        "x": 1952,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "VOID",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_mxgt1mwd_68542",
+        "kind": "action",
+        "x": 1184,
+        "y": 480,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt1mwd_68544",
+        "kind": "action",
+        "x": 1568,
+        "y": 480,
+        "data": {
+          "actionType": "heal",
+          "target": "self_commander",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt1mwd_68546",
+        "kind": "action",
+        "x": 1952,
+        "y": 480,
+        "data": {
+          "actionType": "damage",
+          "target": "any_enemy",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt1mwd_68528",
+        "fp": "execOut",
+        "to": "control_if_mxgt1mwd_68529",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgt1mwd_68531",
+        "fp": "boolOut",
+        "to": "control_if_mxgt1mwd_68529",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgt1mwd_68533",
+        "fp": "varOut",
+        "to": "cond_compare_mxgt1mwd_68531",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgt1mwd_68529",
+        "fp": "thenOut",
+        "to": "action_mxgt1mwd_68535",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1mwd_68535",
+        "fp": "execOut",
+        "to": "action_mxgt1mwd_68537",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1mwd_68535",
+        "fp": "targetOut",
+        "to": "action_mxgt1mwd_68537",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt1mwd_68537",
+        "fp": "execOut",
+        "to": "action_mxgt1mwd_68540",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxgt1mwd_68529",
+        "fp": "elseOut",
+        "to": "action_mxgt1mwd_68542",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1mwd_68542",
+        "fp": "execOut",
+        "to": "action_mxgt1mwd_68544",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1mwd_68544",
+        "fp": "execOut",
+        "to": "action_mxgt1mwd_68546",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "If you have a Book of All Trades in your SY, add it to your hand then void this card. If you don't have. Draw a card, heal 1 HP to your commander, and deal 1 damage to an enemy card."
+}

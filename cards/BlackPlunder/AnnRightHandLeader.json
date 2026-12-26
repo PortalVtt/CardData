@@ -1,0 +1,331 @@
+{
+  "id": "ann-right-hand-leader",
+  "sequenceId": 437,
+  "name": "Ann, Right-hand Leader",
+  "type": "Unit",
+  "group": "Black Plunder",
+  "cost": {
+    "regular": 4
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12316319706937288495/AE92A752DE4F43E45397F13E6387479F71509FD7/",
+  "abilities": [
+    {
+      "id": "ann_right_hand_leader_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "convert_die_gold",
+          "value": 2,
+          "convert_mode": "ally_reg_to_gold",
+          "convertMode": "ally_reg_to_gold"
+        },
+        {
+          "if": "commander.gold_dice_count >= 3",
+          "then": [
+            {
+              "action": "choice",
+              "prompt": "Choose an ability effect:",
+              "pick_count": 1,
+              "optionLabels": [
+                "Cost(1): Soft deploy Mary, Left-hand Leader",
+                "Skip"
+              ],
+              "options": [
+                {
+                  "label": "Cost(1): Soft deploy Mary, Left-hand Leader",
+                  "effects": []
+                },
+                {
+                  "label": "Skip",
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Change up to 2 of your dice from a regular cost to a gold cost. If you have at least 3 dice with a gold cost. Cost(1): Soft deploy Mary, Left-hand Leader from your hand, Deck, or SY."
+    },
+    {
+      "id": "ann_right_hand_leader_reaction_2",
+      "type": "Reaction",
+      "trigger": "Strike(Before)",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 0,
+          "hp": 2,
+          "permanent": true
+        },
+        {
+          "action": "heal",
+          "target": "self",
+          "full_heal": true,
+          "value": "full"
+        }
+      ],
+      "text": "If least 2 of your dice with a gold cost become unused dice, gain +0/+2 and fully heal HP to this card."
+    },
+    {
+      "id": "ann_right_hand_leader_passive_3",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "require": "board.ally.count_name('Mary, Left-hand Leader') >= 1",
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "damage_mod",
+        "damageModKind": "cap_damage",
+        "damageModValue": 2,
+        "activeIf": "board.ally.count_name('Mary, Left-hand Leader') >= 1"
+      },
+      "text": "Can't take more than 2 damage at a time while you have an allied Mary, Left-hand Leader."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "qpoa5b:1506",
+    "nodes": [
+      {
+        "id": "event_mxgsm83u_34910",
+        "kind": "event",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "abilityId": "ann_right_hand_leader_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Change up to 2 of your dice from a regular cost to a gold cost. If you have at least 3 dice with a gold cost. Cost(1): Soft deploy Mary, Left-hand Leader from your hand, Deck, or SY."
+        }
+      },
+      {
+        "id": "action_mxgsm83u_34911",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "convert_die_gold",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "control_if_mxgsm83u_34913",
+        "kind": "control_if",
+        "x": 800,
+        "y": 176,
+        "data": {
+          "condition": "commander.gold_dice_count >= 3"
+        }
+      },
+      {
+        "id": "cond_compare_mxgsm83u_34915",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 336,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "3"
+        }
+      },
+      {
+        "id": "board_data_mxgsm83u_34917",
+        "kind": "board_data",
+        "x": 32,
+        "y": 304,
+        "data": {
+          "field": "commander.gold_dice_count"
+        }
+      },
+      {
+        "id": "control_choice_mxgsm83u_34919",
+        "kind": "control_choice",
+        "x": 1184,
+        "y": 160,
+        "data": {
+          "pickCount": 1,
+          "prompt": "Choose an ability effect:",
+          "optionLabels": [
+            "Cost(1): Soft deploy Mary, Left-hand Leader",
+            "Skip"
+          ]
+        }
+      },
+      {
+        "id": "event_mxgsm83u_34921",
+        "kind": "event",
+        "x": 32,
+        "y": 736,
+        "data": {
+          "abilityId": "ann_right_hand_leader_reaction_2",
+          "category": "Reaction",
+          "trigger": "Strike(Before)",
+          "text": "(Reaction) If least 2 of your dice with a gold cost become unused dice, gain +0/+2 and fully heal HP to this card."
+        }
+      },
+      {
+        "id": "action_mxgsm83u_34922",
+        "kind": "action",
+        "x": 416,
+        "y": 640,
+        "data": {
+          "actionType": "buff",
+          "atk": 0,
+          "hp": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsm83u_34924",
+        "kind": "action",
+        "x": 800,
+        "y": 704,
+        "data": {
+          "actionType": "heal",
+          "target": "self",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "fullHeal": true
+        }
+      },
+      {
+        "id": "event_mxgsm83u_34926",
+        "kind": "event",
+        "x": 32,
+        "y": 1120,
+        "data": {
+          "abilityId": "ann_right_hand_leader_passive_3",
+          "category": "Passive",
+          "text": "(Passive) Can't take more than 2 damage at a time while you have an allied Mary, Left-hand Leader."
+        }
+      },
+      {
+        "id": "aura_mxgsm83u_34927",
+        "kind": "aura",
+        "x": 800,
+        "y": 1200,
+        "data": {
+          "subMode": "damage_mod",
+          "damageModKind": "cap_damage",
+          "damageModValue": 2
+        }
+      },
+      {
+        "id": "cond_compare_mxgsm83u_34929",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 1360,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "let_var_mxgsm83u_34931",
+        "kind": "let_var",
+        "x": 32,
+        "y": 1376,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Mary, Left-hand Leader')"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsm83u_34910",
+        "fp": "execOut",
+        "to": "action_mxgsm83u_34911",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsm83u_34911",
+        "fp": "execOut",
+        "to": "control_if_mxgsm83u_34913",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsm83u_34915",
+        "fp": "boolOut",
+        "to": "control_if_mxgsm83u_34913",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsm83u_34917",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsm83u_34915",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgsm83u_34913",
+        "fp": "thenOut",
+        "to": "control_choice_mxgsm83u_34919",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsm83u_34921",
+        "fp": "execOut",
+        "to": "action_mxgsm83u_34922",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsm83u_34922",
+        "fp": "execOut",
+        "to": "action_mxgsm83u_34924",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsm83u_34926",
+        "fp": "execOut",
+        "to": "aura_mxgsm83u_34927",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgsm83u_34929",
+        "fp": "boolOut",
+        "to": "aura_mxgsm83u_34927",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgsm83u_34931",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsm83u_34929",
+        "tp": "leftIn"
+      }
+    ]
+  },
+  "effect": "Change up to 2 of your dice from a regular cost to a gold cost. If you have at least 3 dice with a gold cost. Cost(1): Soft deploy Mary, Left-hand Leader from your hand, Deck, or SY. If least 2 of your dice with a gold cost become unused dice, gain +0/+2 and fully heal HP to this card. Can't take more than 2 damage at a time while you have an allied Mary, Left-hand Leader.",
+  "keywords": [
+    "Sentry"
+  ]
+}

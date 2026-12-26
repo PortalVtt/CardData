@@ -1,0 +1,356 @@
+{
+  "id": "revenge-of-the-tiny",
+  "sequenceId": 303,
+  "name": "Revenge of the Tiny",
+  "type": "Support",
+  "group": "Pocket Pup",
+  "cost": {
+    "regular": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16635978990813273404/3AD0B50E65AC7B14C02B034FA4C397CE5D59E29B/",
+  "abilities": [
+    {
+      "id": "revenge_tiny_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "reveal",
+          "reveal_source": "top_deck",
+          "pick_mode": "first",
+          "value": 1
+        },
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "snap_1",
+          "snapshot_mode": "target_stats",
+          "metric": "cost",
+          "target": "last_revealed"
+        },
+        {
+          "action": "move_zone",
+          "target": "last_revealed",
+          "to_zone": "HAND"
+        },
+        {
+          "if": "(4 - snapshot.snap_1.cost >= 0) ? (4 - snapshot.snap_1.cost) : (0) >= 01",
+          "then": [
+            {
+              "action": "damage",
+              "target": {
+                "select": "any_enemy",
+                "pick_policy": "player",
+                "target_spec": {
+                  "scope": {
+                    "side": "enemy",
+                    "kinds": [
+                      "unit",
+                      "building"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "any"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "player",
+                    "count": 1
+                  },
+                  "order": {}
+                }
+              },
+              "value": "(4 - snapshot.snap_1.cost >= 0) ? (4 - snapshot.snap_1.cost) : (0)"
+            },
+            {
+              "if": "snapshot.snap_1.cost == 01",
+              "then": [
+                {
+                  "action": "recover_die",
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Target an enemy card on the battlefield, reveal a card from the top of your Deck, add it to your hand, then deal X damage to the target. If the revealed card is a card with a cost of 1, recover 1 die. X is equal to 4 minus the cost of the revealed card. (min 0)"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1taymz6:1103",
+    "nodes": [
+      {
+        "id": "event_my3fookj_2167",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "revenge_tiny_play_1",
+          "category": "Play",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Target an enemy card on the battlefield, reveal a card from the top of your Deck, add it to your hand, then deal X damage to the target. If the revealed card is a card with a cost of 1, recover 1 die. X is equal to 4 minus the cost of the revealed card. (min 0)"
+        }
+      },
+      {
+        "id": "action_my3fookj_2168",
+        "kind": "action",
+        "x": 352,
+        "y": 32,
+        "data": {
+          "actionType": "reveal",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_my3fpl59_2174",
+        "kind": "action",
+        "x": 688,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "HAND"
+        }
+      },
+      {
+        "id": "action_my3fq12w_2177",
+        "kind": "action",
+        "x": 1040,
+        "y": 32,
+        "data": {
+          "actionType": "damage",
+          "target": "any_enemy",
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "snapshot_data_my3fqshc_2179",
+        "kind": "snapshot_data",
+        "x": 352,
+        "y": 304,
+        "data": {
+          "snapshotMode": "target_stats",
+          "metric": "cost"
+        }
+      },
+      {
+        "id": "action_my3fs9q2_2187",
+        "kind": "action",
+        "x": 1392,
+        "y": 32,
+        "data": {
+          "actionType": "recover_die",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "control_if_my3fsg8v_2189",
+        "kind": "control_if",
+        "x": 1392,
+        "y": 304
+      },
+      {
+        "id": "math_expr_my3ftezu_2193",
+        "kind": "math_expr",
+        "x": 672,
+        "y": 352,
+        "data": {
+          "mathOp": "sub",
+          "valA": "4",
+          "pinCount": 2
+        }
+      },
+      {
+        "id": "math_expr_my3fub2a_2196",
+        "kind": "math_expr",
+        "x": 992,
+        "y": 368,
+        "data": {
+          "mathOp": "ternary",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "cond_compare_my3fuxbh_2198",
+        "kind": "cond_compare",
+        "x": 672,
+        "y": 576,
+        "data": {
+          "op": ">=",
+          "right": "0"
+        }
+      },
+      {
+        "id": "cond_compare_my3fwcvk_840",
+        "kind": "cond_compare",
+        "x": 1296,
+        "y": 592,
+        "data": {
+          "op": "==",
+          "right": "01"
+        }
+      },
+      {
+        "id": "cond_compare_my3fy7vb_898",
+        "kind": "cond_compare",
+        "x": 1040,
+        "y": -224,
+        "data": {
+          "op": ">=",
+          "right": "01"
+        }
+      },
+      {
+        "id": "control_if_my3fykzn_753",
+        "kind": "control_if",
+        "x": 1360,
+        "y": -224
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_my3fookj_2167",
+        "fp": "execOut",
+        "to": "action_my3fookj_2168",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my3fookj_2168",
+        "fp": "targetOut",
+        "to": "action_my3fpl59_2174",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_my3fookj_2168",
+        "fp": "execOut",
+        "to": "snapshot_data_my3fqshc_2179",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my3fookj_2168",
+        "fp": "targetOut",
+        "to": "snapshot_data_my3fqshc_2179",
+        "tp": "targetIn"
+      },
+      {
+        "from": "snapshot_data_my3fqshc_2179",
+        "fp": "execOut",
+        "to": "action_my3fpl59_2174",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my3fq12w_2177",
+        "fp": "execOut",
+        "to": "control_if_my3fsg8v_2189",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_my3fqshc_2179",
+        "fp": "valOut",
+        "to": "math_expr_my3ftezu_2193",
+        "tp": "valIn2"
+      },
+      {
+        "from": "cond_compare_my3fuxbh_2198",
+        "fp": "boolOut",
+        "to": "math_expr_my3fub2a_2196",
+        "tp": "condIn"
+      },
+      {
+        "from": "math_expr_my3ftezu_2193",
+        "fp": "varOut",
+        "to": "cond_compare_my3fuxbh_2198",
+        "tp": "leftIn"
+      },
+      {
+        "from": "math_expr_my3ftezu_2193",
+        "fp": "varOut",
+        "to": "math_expr_my3fub2a_2196",
+        "tp": "valIn1"
+      },
+      {
+        "from": "snapshot_data_my3fqshc_2179",
+        "fp": "valOut",
+        "to": "cond_compare_my3fwcvk_840",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my3fwcvk_840",
+        "fp": "boolOut",
+        "to": "control_if_my3fsg8v_2189",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_my3fsg8v_2189",
+        "fp": "thenOut",
+        "to": "action_my3fs9q2_2187",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_my3fub2a_2196",
+        "fp": "varOut",
+        "to": "cond_compare_my3fy7vb_898",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my3fy7vb_898",
+        "fp": "boolOut",
+        "to": "control_if_my3fykzn_753",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_my3fykzn_753",
+        "fp": "thenOut",
+        "to": "action_my3fq12w_2177",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my3fpl59_2174",
+        "fp": "execOut",
+        "to": "control_if_my3fykzn_753",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_my3fub2a_2196",
+        "fp": "varOut",
+        "to": "action_my3fq12w_2177",
+        "tp": "valIn"
+      }
+    ]
+  },
+  "effect": "Target an enemy card on the battlefield, reveal a card from the top of your Deck, add it to your hand, then deal X damage to the target. If the revealed card is a card with a cost of 1, recover 1 die. X is equal to 4 minus the cost of the revealed card. (min 0)"
+}

@@ -1,0 +1,179 @@
+{
+  "id": "brick-crusher",
+  "sequenceId": 536,
+  "name": "Brick Crusher",
+  "type": "Unit",
+  "group": "Street Painter",
+  "cost": {
+    "regular": 4
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14878417143021986760/CD77BA4568BE5BA5510DAEC331F2570677A97084/",
+  "abilities": [
+    {
+      "id": "brick_crusher_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "choice",
+          "prompt": "Choose an ability effect:",
+          "pick_count": 1,
+          "optionLabels": [
+            "Add Street Painter card from Deck",
+            "Deploy Graffiti Wall to enemy"
+          ],
+          "options": [
+            {
+              "label": "Add Street Painter card from Deck",
+              "effects": []
+            },
+            {
+              "label": "Deploy Graffiti Wall to enemy",
+              "effects": []
+            }
+          ]
+        }
+      ],
+      "text": "Activate 1 of the following effects. - Add a Street Painter card that isn't Brick Crusher from your Deck to your hand. - Create a Graffiti Wall. Deploy it to an enemy side of the battlefield."
+    },
+    {
+      "id": "brick_crusher_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "destroy",
+          "target": "enemy_in_lane_and_adjacent"
+        }
+      ],
+      "text": "Destroy an enemy building in this lane or an adjacent lane of this card."
+    },
+    {
+      "id": "brick_crusher_reaction_3",
+      "type": "Reaction",
+      "trigger": "CardDestroyed",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "destroy",
+          "target": "enemy_in_lane"
+        }
+      ],
+      "text": "If a building is destroyed, destroy an enemy unit in this lane.",
+      "triggerDestroyScope": "self",
+      "triggerDestroyCause": "any"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "10wv29f:1258",
+    "nodes": [
+      {
+        "id": "event_mxgtgc57_12170",
+        "kind": "event",
+        "x": 32,
+        "y": 64,
+        "data": {
+          "abilityId": "brick_crusher_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Activate 1 of the following effects. - Add a Street Painter card that isn't Brick Crusher from your Deck to your hand. - Create a Graffiti Wall. Deploy it to an enemy side of the battlefield. (Action) Destroy an enemy building in this lane or an adjacent lane of this card. (Reaction) If a building is destroyed, destroy an enemy unit in this lane."
+        }
+      },
+      {
+        "id": "control_choice_mxgtgc57_12171",
+        "kind": "control_choice",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "pickCount": 1,
+          "prompt": "Choose an ability effect:",
+          "optionLabels": [
+            "Add Street Painter card from Deck",
+            "Deploy Graffiti Wall to enemy"
+          ]
+        }
+      },
+      {
+        "id": "event_mxgtgc57_12173",
+        "kind": "event",
+        "x": 32,
+        "y": 432,
+        "data": {
+          "abilityId": "brick_crusher_action_2",
+          "category": "Action",
+          "text": "(Action) Destroy an enemy building in this lane or an adjacent lane of this card."
+        }
+      },
+      {
+        "id": "action_mxgtgc57_12174",
+        "kind": "action",
+        "x": 416,
+        "y": 416,
+        "data": {
+          "actionType": "destroy",
+          "target": "enemy_in_lane_and_adjacent",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgtgc57_12176",
+        "kind": "event",
+        "x": 32,
+        "y": 768,
+        "data": {
+          "abilityId": "brick_crusher_reaction_3",
+          "category": "Reaction",
+          "trigger": "CardDestroyed",
+          "triggerDestroyScope": "self",
+          "text": "(Reaction) If a building is destroyed, destroy an enemy unit in this lane."
+        }
+      },
+      {
+        "id": "action_mxgtgc57_12177",
+        "kind": "action",
+        "x": 416,
+        "y": 768,
+        "data": {
+          "actionType": "destroy",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgtgc57_12170",
+        "fp": "execOut",
+        "to": "control_choice_mxgtgc57_12171",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgtgc57_12173",
+        "fp": "execOut",
+        "to": "action_mxgtgc57_12174",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgtgc57_12176",
+        "fp": "execOut",
+        "to": "action_mxgtgc57_12177",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Activate 1 of the following effects. - Add a Street Painter card that isn't Brick Crusher from your Deck to your hand. - Create a Graffiti Wall. Deploy it to an enemy side of the battlefield. Destroy an enemy building in this lane or an adjacent lane of this card. If a building is destroyed, destroy an enemy unit in this lane."
+}

@@ -1,0 +1,334 @@
+{
+  "id": "amadiana-deepsea-guardian",
+  "sequenceId": 203,
+  "name": "Amadiana Deepsea Guardian",
+  "type": "Unit",
+  "group": "Abyssguard",
+  "cost": {
+    "regular": 4
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13113262031712331460/8021854DC73E1817A1F2FB168F6837E01E8F47B0/",
+  "imageSources": [
+    "141QL13YNuLCWfwIsyC1QoTjWlpDP9xrE",
+    "https://lh3.googleusercontent.com/d/141QL13YNuLCWfwIsyC1QoTjWlpDP9xrE=w480"
+  ],
+  "keywords": [
+    "Sentry"
+  ],
+  "abilities": [
+    {
+      "id": "amadiana_deepsea_guardian_reaction_1",
+      "type": "Reaction",
+      "trigger": "BeforeDamage",
+      "textDisplayOnly": true,
+      "require": "zone_extract('self', 'RESERVE', 'count', 'type=unit') >= 1",
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "RESERVE",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "unit"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "SCRAPYARD",
+          "to_side": "self"
+        },
+        {
+          "action": "reduce_pending_damage",
+          "amount": "all"
+        }
+      ],
+      "text": "When this card takes damage, send a unit from your reserve to SY, reduce the damage to 0."
+    },
+    {
+      "id": "amadiana_deepsea_guardian_reaction_2",
+      "type": "Reaction",
+      "trigger": "ZoneTransfer",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Scrapyard"
+      },
+      "run": [
+        {
+          "action": "heal",
+          "target": {
+            "select": "any_ally",
+            "pick_policy": "player",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            }
+          },
+          "value": 2
+        },
+        {
+          "action": "buff",
+          "target": "last_target",
+          "atk": 0,
+          "hp": 1,
+          "permanent": true
+        }
+      ],
+      "text": "When this card is sent to SY from reserve, Scrapyard: heal 2 HP to an allied unit, and it gains +0/+1.",
+      "triggerZoneScope": "self",
+      "triggerFromZone": "RESERVE",
+      "triggerToZone": "SCRAPYARD"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1llyhhi:1187",
+    "nodes": [
+      {
+        "id": "event_mxvkfljr_5",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "category": "Reaction",
+          "trigger": "BeforeDamage",
+          "text": "When this card takes damage, send a unit from your reserve to SY, reduce the damage to 0.",
+          "abilityId": "amadiana_deepsea_guardian_reaction_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "control_if_mxvkfljr_6",
+        "kind": "control_if",
+        "x": 800,
+        "y": 336,
+        "data": {
+          "condition": "zone_extract('self', 'RESERVE', 'count', 'type=unit') >= 1",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxvkfljs_8",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 528,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_mxvkfljs_10",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 496,
+        "data": {
+          "zone": "RESERVE",
+          "filterType": "unit"
+        }
+      },
+      {
+        "id": "action_mxvkflju_12",
+        "kind": "action",
+        "x": 1184,
+        "y": 224,
+        "data": {
+          "actionType": "search",
+          "fromZone": "RESERVE",
+          "value": 1,
+          "poolType": "unit",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxvkflju_14",
+        "kind": "action",
+        "x": 1552,
+        "y": 224,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "searched_cards",
+          "toZone": "SCRAPYARD",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxvkflju_19",
+        "kind": "event",
+        "x": 32,
+        "y": 848,
+        "data": {
+          "category": "Reaction",
+          "trigger": "ZoneTransfer",
+          "triggerFromZone": "RESERVE",
+          "fromZone": "Scrapyard",
+          "text": "When this card is sent to SY from reserve, Scrapyard: heal 2 HP to an allied unit, and it gains +0/+1.",
+          "abilityId": "amadiana_deepsea_guardian_reaction_2",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "action_mxvkflju_20",
+        "kind": "action",
+        "x": 416,
+        "y": 960,
+        "data": {
+          "actionType": "heal",
+          "target": "any_ally",
+          "value": 2,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 2,
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "action_mxvkflju_22",
+        "kind": "action",
+        "x": 800,
+        "y": 912,
+        "data": {
+          "actionType": "buff",
+          "target": "last_target",
+          "atk": 0,
+          "hp": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_my00q9ri_657",
+        "kind": "action",
+        "x": 1920,
+        "y": 224,
+        "data": {
+          "actionType": "reduce_pending_damage"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxvkfljr_5",
+        "fp": "execOut",
+        "to": "control_if_mxvkfljr_6",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxvkfljs_8",
+        "fp": "boolOut",
+        "to": "control_if_mxvkfljr_6",
+        "tp": "condIn"
+      },
+      {
+        "from": "zone_read_mxvkfljs_10",
+        "fp": "varOut",
+        "to": "cond_compare_mxvkfljs_8",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxvkfljr_6",
+        "fp": "thenOut",
+        "to": "action_mxvkflju_12",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvkflju_12",
+        "fp": "execOut",
+        "to": "action_mxvkflju_14",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvkflju_12",
+        "fp": "targetOut",
+        "to": "action_mxvkflju_14",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxvkflju_19",
+        "fp": "execOut",
+        "to": "action_mxvkflju_20",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvkflju_20",
+        "fp": "execOut",
+        "to": "action_mxvkflju_22",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvkflju_14",
+        "fp": "execOut",
+        "to": "action_my00q9ri_657",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "When this card takes damage, send a unit from your reserve to SY, reduce the damage to 0. When this card is sent to SY from reserve, Scrapyard: heal 2 HP to an allied unit, and it gains +0/+1."
+}

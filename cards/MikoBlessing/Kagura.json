@@ -1,0 +1,255 @@
+{
+  "id": "kagura",
+  "sequenceId": 357,
+  "name": "Kagura",
+  "type": "Unit",
+  "group": "Miko Blessing",
+  "cost": {
+    "regular": 4,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 4,
+    "hp": 5
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13337998978034043926/7053A185A155D9EA96429A7904E95E0CFE3A09A1/",
+  "abilities": [
+    {
+      "id": "kagura_action_1",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "Shikigami",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "to_side": "enemy",
+          "soft_deploy": false
+        }
+      ],
+      "text": "Create a Shikigami. The enemy must deploy it. Otherwise void it."
+    },
+    {
+      "id": "kagura_reaction_2",
+      "type": "Reaction",
+      "trigger": "Deploy",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "deployed_card",
+          "value": 1
+        },
+        {
+          "action": "damage",
+          "target": "enemy_commander",
+          "value": 1
+        }
+      ],
+      "text": "Whenever a card that has an (Arrival) effect is deployed, deal 1 damage to it and the owner commander. If it has no HP, deal 3 damage to the owner commander instead."
+    },
+    {
+      "id": "kagura_passive_3",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "require": "board.ally.has_arrival_unit",
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "negate_ability",
+        "negateScope": "category",
+        "negateCategory": "All",
+        "activeIf": "board.ally.has_arrival_unit"
+      },
+      "text": "Whenever a card that has an (Arrival) effect is deployed, deal 1 damage to it and the owner commander. If it has no HP, deal 3 damage to the owner commander instead."
+    },
+    {
+      "id": "kagura_unique_4",
+      "type": "Unique",
+      "text": "While you have at least 1 allied card that has an (Arrival) effect, negate all effects of this card."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1unsq4w:1112",
+    "nodes": [
+      {
+        "id": "event_mxgt1yac_72032",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "kagura_action_1",
+          "category": "Action",
+          "text": "(Action) Create a Shikigami. The enemy must deploy it. Otherwise void it."
+        }
+      },
+      {
+        "id": "action_mxgt1yac_72033",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "Shikigami",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt1yac_72035",
+        "kind": "action",
+        "x": 800,
+        "y": 48,
+        "data": {
+          "actionType": "deploy",
+          "toSide": "enemy"
+        }
+      },
+      {
+        "id": "event_mxgt1yac_72038",
+        "kind": "event",
+        "x": 32,
+        "y": 416,
+        "data": {
+          "abilityId": "kagura_reaction_2",
+          "category": "Reaction",
+          "trigger": "Deploy",
+          "text": "(Passive) Whenever a card that has an (Arrival) effect is deployed, deal 1 damage to it and the owner commander. If it has no HP, deal 3 damage to the owner commander instead."
+        }
+      },
+      {
+        "id": "action_mxgt1yac_72039",
+        "kind": "action",
+        "x": 416,
+        "y": 448,
+        "data": {
+          "actionType": "damage",
+          "target": "deployed_card",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt1yac_72042",
+        "kind": "action",
+        "x": 800,
+        "y": 448,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_commander",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgt1yac_72044",
+        "kind": "event",
+        "x": 32,
+        "y": 848,
+        "data": {
+          "abilityId": "kagura_passive_3",
+          "category": "Passive",
+          "text": "(Unique) While you have at least 1 allied card that has  an (Arrival) effect, negate all effects of this card."
+        }
+      },
+      {
+        "id": "aura_mxgt1yac_72045",
+        "kind": "aura",
+        "x": 416,
+        "y": 928,
+        "data": {
+          "subMode": "negate_ability",
+          "target": "self",
+          "negateCategory": "All"
+        }
+      },
+      {
+        "id": "cond_check_mxgt1yac_72047",
+        "kind": "cond_check",
+        "x": 32,
+        "y": 1104,
+        "data": {
+          "checkKind": "custom_expr",
+          "count": 1,
+          "customExpr": "board.ally.has_arrival_unit"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt1yac_72032",
+        "fp": "execOut",
+        "to": "action_mxgt1yac_72033",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1yac_72033",
+        "fp": "execOut",
+        "to": "action_mxgt1yac_72035",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1yac_72033",
+        "fp": "targetOut",
+        "to": "action_mxgt1yac_72035",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgt1yac_72038",
+        "fp": "execOut",
+        "to": "action_mxgt1yac_72039",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgt1yac_72038",
+        "fp": "targetOut",
+        "to": "action_mxgt1yac_72039",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt1yac_72039",
+        "fp": "execOut",
+        "to": "action_mxgt1yac_72042",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgt1yac_72044",
+        "fp": "execOut",
+        "to": "aura_mxgt1yac_72045",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_check_mxgt1yac_72047",
+        "fp": "boolOut",
+        "to": "aura_mxgt1yac_72045",
+        "tp": "condIn"
+      }
+    ]
+  },
+  "effect": "Create a Shikigami. The enemy must deploy it. Otherwise void it. Whenever a card that has an (Arrival) effect is deployed, deal 1 damage to it and the owner commander. If it has no HP, deal 3 damage to the owner commander instead. While you have at least 1 allied card that has an (Arrival) effect, negate all effects of this card."
+}

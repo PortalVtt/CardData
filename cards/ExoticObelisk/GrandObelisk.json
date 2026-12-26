@@ -1,0 +1,301 @@
+{
+  "id": "grand-obelisk",
+  "sequenceId": 227,
+  "name": "Grand Obelisk",
+  "type": "Building",
+  "group": "Exotic Obelisk",
+  "cost": {
+    "regular": 3,
+    "gold": 1
+  },
+  "stats": {
+    "hp": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/18389108714461049509/46A8D9B62CAA2A8CC8893839AE7F6C91C509539F/",
+  "abilities": [
+    {
+      "id": "grand_obelisk_passive_1",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": {
+          "select": "all_allies",
+          "where": "target.type == 'BUILDING'",
+          "target_spec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "building"
+              ],
+              "zones": [
+                "board"
+              ]
+            },
+            "lane": {
+              "kind": "any"
+            },
+            "filter": {},
+            "pick": {
+              "policy": "all"
+            },
+            "order": {}
+          },
+          "group": "Exotic Obelisk"
+        },
+        "atk": 0,
+        "hp": 0,
+        "subMode": "ignite_continuous"
+      },
+      "text": "Continuously activates the (Unique) effect of all allied Exotic Obelisk buildings."
+    },
+    {
+      "id": "grand_obelisk_passive_2",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": {
+          "select": "all_allies",
+          "where": "target.type == 'BUILDING'",
+          "target_spec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "building"
+              ],
+              "zones": [
+                "board"
+              ]
+            },
+            "lane": {
+              "kind": "any"
+            },
+            "filter": {},
+            "pick": {
+              "policy": "all"
+            },
+            "order": {}
+          },
+          "group": "Exotic Obelisk"
+        },
+        "atk": 0,
+        "hp": 0,
+        "subMode": "damage_mod",
+        "damageModKind": "reduce_all",
+        "damageModValue": 1
+      },
+      "text": "All allied Exotic Obelisk buildings reduce damage received by 1."
+    },
+    {
+      "id": "grand_obelisk_unique_3",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "require": "source.lane != 3",
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "VOID"
+        }
+      ],
+      "text": "If this card isn't placed on the 4th lane, void this card immediately."
+    },
+    {
+      "id": "grand_obelisk_reaction_4",
+      "type": "Reaction",
+      "text": "When a allied building card(s) would be destroyed, you can destroy this card instead."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1emjon3:14",
+    "nodes": [
+      {
+        "id": "ev_p1",
+        "kind": "event",
+        "x": 32,
+        "y": 60,
+        "data": {
+          "abilityId": "grand_obelisk_passive_1",
+          "category": "Passive",
+          "text": "Continuously activates the (Unique) effect of all allied Exotic Obelisk buildings."
+        }
+      },
+      {
+        "id": "f_grp1",
+        "kind": "filter",
+        "x": 32,
+        "y": 220,
+        "data": {
+          "filterOp": "group",
+          "group": "Exotic Obelisk"
+        }
+      },
+      {
+        "id": "t_all1",
+        "kind": "target_select",
+        "x": 320,
+        "y": 220,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "a_ign",
+        "kind": "aura",
+        "x": 680,
+        "y": 60,
+        "data": {
+          "subMode": "ignite_continuous"
+        }
+      },
+      {
+        "id": "ev_p2",
+        "kind": "event",
+        "x": 32,
+        "y": 400,
+        "data": {
+          "abilityId": "grand_obelisk_passive_2",
+          "category": "Passive",
+          "text": "Reduces damage received of all allied Exotic Obelisk buildings by 1."
+        }
+      },
+      {
+        "id": "f_grp2",
+        "kind": "filter",
+        "x": 32,
+        "y": 560,
+        "data": {
+          "filterOp": "group",
+          "group": "Exotic Obelisk"
+        }
+      },
+      {
+        "id": "t_all2",
+        "kind": "target_select",
+        "x": 320,
+        "y": 560,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "a_dm",
+        "kind": "aura",
+        "x": 680,
+        "y": 400,
+        "data": {
+          "subMode": "damage_mod",
+          "damageModValue": 1
+        }
+      },
+      {
+        "id": "ev_u3",
+        "kind": "event",
+        "x": 32,
+        "y": 740,
+        "data": {
+          "abilityId": "grand_obelisk_unique_3",
+          "category": "Unique",
+          "trigger": "Arrival",
+          "useRequirePin": true,
+          "text": "If this card isn't placed on the 4th lane, void this card immediately."
+        }
+      },
+      {
+        "id": "cc_lane",
+        "kind": "cond_compare",
+        "x": 32,
+        "y": 920,
+        "data": {
+          "left": "source.lane",
+          "op": "!=",
+          "right": "3"
+        }
+      },
+      {
+        "id": "act_void",
+        "kind": "action",
+        "x": 420,
+        "y": 740,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "VOID"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "f_grp1",
+        "fp": "filterOut",
+        "to": "t_all1",
+        "tp": "filterIn"
+      },
+      {
+        "from": "t_all1",
+        "fp": "targetOut",
+        "to": "a_ign",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ev_p1",
+        "fp": "execOut",
+        "to": "a_ign",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "f_grp2",
+        "fp": "filterOut",
+        "to": "t_all2",
+        "tp": "filterIn"
+      },
+      {
+        "from": "t_all2",
+        "fp": "targetOut",
+        "to": "a_dm",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ev_p2",
+        "fp": "execOut",
+        "to": "a_dm",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cc_lane",
+        "fp": "boolOut",
+        "to": "ev_u3",
+        "tp": "condIn"
+      },
+      {
+        "from": "ev_u3",
+        "fp": "execOut",
+        "to": "act_void",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "When a allied building card(s) would be destroyed, you can destroy this card instead. Continuously activates the (Unique) effect of all allied Exotic Obelisk buildings. All allied Exotic Obelisk buildings reduce damage received by 1. If this card isn't placed on the 4th lane, void this card immediately."
+}

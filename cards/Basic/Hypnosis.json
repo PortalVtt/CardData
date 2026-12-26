@@ -1,0 +1,295 @@
+{
+  "id": "hypnosis",
+  "sequenceId": 73,
+  "name": "Hypnosis",
+  "type": "Support",
+  "group": "Basic",
+  "cost": {
+    "regular": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11081142204519669046/AF54652BE8304B711A2DE392FCE5131C5142ADF1/",
+  "imageSources": [
+    "13TqccI_ecR3bgRZzBtP6roAV1IDF21Dy",
+    "https://lh3.googleusercontent.com/d/13TqccI_ecR3bgRZzBtP6roAV1IDF21Dy=w480"
+  ],
+  "abilities": [
+    {
+      "id": "hypnosis_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": "lane_has_any('__LANE_URL:%5B%7B%22kind%22%3A%22no_ally%22%7D%2C%7B%22kind%22%3A%22has_enemy_unit%22%7D%5D') == 1",
+      "ui_steps": [
+        {
+          "id": "sec_lane",
+          "mode": "lane",
+          "title": "Select Lane",
+          "lane_filter": [
+            {
+              "kind": "no_ally"
+            },
+            {
+              "kind": "has_enemy_unit"
+            }
+          ]
+        }
+      ],
+      "run": [
+        {
+          "action": "take_control",
+          "target": {
+            "select": "any_enemy",
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            }
+          },
+          "turns": 1,
+          "lane_filter": [
+            {
+              "kind": "no_ally"
+            },
+            {
+              "kind": "has_enemy_unit"
+            },
+            {
+              "kind": "lane_index",
+              "laneIndex": "context.selected_lane - 1"
+            }
+          ]
+        },
+        {
+          "action": "add_status",
+          "target": "last_target",
+          "status": "CannotMove",
+          "statuses": [
+            "CannotMove",
+            "CannotStrike"
+          ],
+          "duration": "turn"
+        },
+        {
+          "action": "negate",
+          "target": "last_target",
+          "duration": "turn"
+        }
+      ],
+      "text": "Target a lane with no allied cards (excluding field) and 1 enemy unit. Take control of an enemy unit in that lane, and place it on your side of the battlefield in the same lane until the end of the turn. But the unit can't move, strike, and the effects are negated."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1c0avd9:1137",
+    "nodes": [
+      {
+        "id": "ev_1",
+        "kind": "event",
+        "x": 432,
+        "y": 144,
+        "data": {
+          "category": "Play",
+          "text": "Target a lane with no allied cards (excluding field) and 1 enemy unit. Take control of an enemy unit in that lane, and place it on your side of the battlefield in the same lane until the end of the turn. But the unit can't move, strike, and the effects are negated.",
+          "abilityId": "hypnosis_play_1",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "lf_1",
+        "kind": "lane_filter",
+        "x": 112,
+        "y": 592,
+        "data": {
+          "laneUiMode": "any",
+          "laneRules": [
+            {
+              "kind": "no_ally"
+            },
+            {
+              "kind": "has_enemy_unit"
+            }
+          ],
+          "showStatPins": true
+        }
+      },
+      {
+        "id": "ui_lane",
+        "kind": "ui_modal",
+        "x": 832,
+        "y": 336,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "Select Lane",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "X",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "lane",
+              "id": "sec_lane",
+              "mode": "lane"
+            }
+          ]
+        }
+      },
+      {
+        "id": "tgt_enemy",
+        "kind": "target_select",
+        "x": 1328,
+        "y": -80,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "act_ctrl",
+        "kind": "action",
+        "x": 1744,
+        "y": 256,
+        "data": {
+          "actionType": "take_control",
+          "destinationLane": "same_lane",
+          "turns": 1
+        }
+      },
+      {
+        "id": "act_status",
+        "kind": "action",
+        "x": 2064,
+        "y": 432,
+        "data": {
+          "actionType": "add_status",
+          "target": "last_target",
+          "status": "CannotMove",
+          "statuses": [
+            "CannotMove",
+            "CannotStrike"
+          ]
+        }
+      },
+      {
+        "id": "act_neg",
+        "kind": "action",
+        "x": 2448,
+        "y": 160,
+        "data": {
+          "actionType": "negate",
+          "target": "last_target",
+          "duration": "turn"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "lf_1",
+        "fp": "boolOut",
+        "to": "ev_1",
+        "tp": "condIn"
+      },
+      {
+        "from": "lf_1",
+        "fp": "laneOut",
+        "to": "ui_lane",
+        "tp": "laneIn"
+      },
+      {
+        "from": "ev_1",
+        "fp": "execOut",
+        "to": "ui_lane",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_lane",
+        "fp": "execOut",
+        "to": "act_ctrl",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "tgt_enemy",
+        "fp": "targetOut",
+        "to": "act_ctrl",
+        "tp": "targetIn"
+      },
+      {
+        "from": "act_ctrl",
+        "fp": "execOut",
+        "to": "act_status",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "act_ctrl",
+        "fp": "targetOut",
+        "to": "act_status",
+        "tp": "targetIn"
+      },
+      {
+        "from": "act_status",
+        "fp": "execOut",
+        "to": "act_neg",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "act_ctrl",
+        "fp": "targetOut",
+        "to": "act_neg",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ui_lane",
+        "fp": "laneOut",
+        "to": "act_ctrl",
+        "tp": "laneIn"
+      }
+    ]
+  },
+  "effect": "Target a lane with no allied cards (excluding field) and 1 enemy unit. Take control of an enemy unit in that lane, and place it on your side of the battlefield in the same lane until the end of the turn. But the unit can't move, strike, and the effects are negated."
+}

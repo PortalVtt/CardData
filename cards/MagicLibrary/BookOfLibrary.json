@@ -1,0 +1,250 @@
+{
+  "id": "book-of-library",
+  "sequenceId": 1050,
+  "name": "Book of Library",
+  "type": "Support",
+  "group": "Magic Library",
+  "cost": {
+    "regular": 1
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2483255848379121683/857911DFCD78BA35E5B1C1E66BDB39C4439EB2B7/",
+  "abilities": [
+    {
+      "id": "book_of_library_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "commander.scrapyard_count >= 1",
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "name": "Book of Library"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            },
+            {
+              "action": "move_zone",
+              "target": "self",
+              "to_zone": "VOID",
+              "to_side": "self"
+            }
+          ],
+          "else": [
+            {
+              "action": "search",
+              "from_zone": "DECK",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "group": "Magic Library"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            }
+          ]
+        }
+      ],
+      "text": "If you have a Book of Library in your SY, add it to your hand then void this card. If you don't have. Add a Magic Library card from your Deck to your hand."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "tlrfl9:726",
+    "nodes": [
+      {
+        "id": "event_mxgt1l2k_67794",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "book_of_library_play_1",
+          "category": "Play",
+          "text": "If you have a Book of Library in your SY, add it to your hand then void this card. \nIf you don't have. Add a Magic Library card from your Deck to your hand."
+        }
+      },
+      {
+        "id": "control_if_mxgt1l2k_67795",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "commander.scrapyard_count >= 1"
+        }
+      },
+      {
+        "id": "cond_compare_mxgt1l2k_67797",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgt1l2k_67799",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "commander.scrapyard_count"
+        }
+      },
+      {
+        "id": "action_mxgt1l2l_67801",
+        "kind": "action",
+        "x": 1184,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Book of Library",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt1l2l_67803",
+        "kind": "action",
+        "x": 1568,
+        "y": 96,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "action_mxgt1l2l_67806",
+        "kind": "action",
+        "x": 1952,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "VOID",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_mxgt1l2l_67808",
+        "kind": "action",
+        "x": 1184,
+        "y": 480,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "stealMode": "deck_top",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Magic Library",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt1l2l_67810",
+        "kind": "action",
+        "x": 1568,
+        "y": 480,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt1l2k_67794",
+        "fp": "execOut",
+        "to": "control_if_mxgt1l2k_67795",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgt1l2k_67797",
+        "fp": "boolOut",
+        "to": "control_if_mxgt1l2k_67795",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgt1l2k_67799",
+        "fp": "varOut",
+        "to": "cond_compare_mxgt1l2k_67797",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgt1l2k_67795",
+        "fp": "thenOut",
+        "to": "action_mxgt1l2l_67801",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1l2l_67801",
+        "fp": "execOut",
+        "to": "action_mxgt1l2l_67803",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1l2l_67801",
+        "fp": "targetOut",
+        "to": "action_mxgt1l2l_67803",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt1l2l_67803",
+        "fp": "execOut",
+        "to": "action_mxgt1l2l_67806",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxgt1l2k_67795",
+        "fp": "elseOut",
+        "to": "action_mxgt1l2l_67808",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1l2l_67808",
+        "fp": "execOut",
+        "to": "action_mxgt1l2l_67810",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1l2l_67808",
+        "fp": "targetOut",
+        "to": "action_mxgt1l2l_67810",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "If you have a Book of Library in your SY, add it to your hand then void this card. If you don't have. Add a Magic Library card from your Deck to your hand."
+}

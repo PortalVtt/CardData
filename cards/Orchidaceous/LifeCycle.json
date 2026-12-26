@@ -1,0 +1,196 @@
+{
+  "id": "life-cycle",
+  "sequenceId": 236,
+  "name": "Life Cycle",
+  "type": "Support",
+  "group": "Orchidaceous",
+  "cost": {
+    "regular": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15759467914169863909/B85EB59D712733AE1B36D573685F37F49C1998A7/",
+  "abilities": [
+    {
+      "id": "life_cycle_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": "zone_extract('self', 'SCRAPYARD', 'count') >= 1",
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 5
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "DECK",
+          "to_side": "self",
+          "deck_position": "bottom"
+        },
+        {
+          "action": "move_zone",
+          "from_zone": "DECK",
+          "value": "target_count('searched_cards')",
+          "to_zone": "HAND"
+        }
+      ],
+      "text": "Target up to 5 card in your SY. Send them to the bottom of your Deck, then send cards on the top of your Deck to your SY equal to the number of cards sent to the bottom of the Deck."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "9afz7x:603",
+    "nodes": [
+      {
+        "id": "event_my1k8huu_1942",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "life_cycle_play_1",
+          "category": "Play",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Target up to 5 card in your SY. Send them to the bottom of your Deck, then send cards on the top of your Deck to your SY equal to the number of cards sent to the bottom of the Deck."
+        }
+      },
+      {
+        "id": "action_my1k8huu_1943",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 5,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "fromZones": [
+            "SCRAPYARD"
+          ],
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 5
+        }
+      },
+      {
+        "id": "action_my1k8huu_1948",
+        "kind": "action",
+        "x": 784,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "target": "top_deck_1_self",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "DECK",
+          "deckPosition": "bottom",
+          "toSide": "self",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "zone_read_my1kas0b_1958",
+        "kind": "zone_read",
+        "x": -256,
+        "y": 480
+      },
+      {
+        "id": "cond_compare_my1kb3i7_1959",
+        "kind": "cond_compare",
+        "x": 64,
+        "y": 512,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "target_read_my1kc2qu_1963",
+        "kind": "target_read",
+        "x": 784,
+        "y": 272,
+        "data": {
+          "readVariant": "value"
+        }
+      },
+      {
+        "id": "action_my1kcgka_1966",
+        "kind": "action",
+        "x": 1120,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK",
+          "toZone": "HAND"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_my1k8huu_1942",
+        "fp": "execOut",
+        "to": "action_my1k8huu_1943",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "zone_read_my1kas0b_1958",
+        "fp": "varOut",
+        "to": "cond_compare_my1kb3i7_1959",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my1kb3i7_1959",
+        "fp": "boolOut",
+        "to": "event_my1k8huu_1942",
+        "tp": "condIn"
+      },
+      {
+        "from": "action_my1k8huu_1943",
+        "fp": "execOut",
+        "to": "action_my1k8huu_1948",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my1k8huu_1943",
+        "fp": "targetOut",
+        "to": "target_read_my1kc2qu_1963",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_my1k8huu_1943",
+        "fp": "targetOut",
+        "to": "action_my1k8huu_1948",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_my1k8huu_1948",
+        "fp": "execOut",
+        "to": "action_my1kcgka_1966",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_read_my1kc2qu_1963",
+        "fp": "varOut",
+        "to": "action_my1kcgka_1966",
+        "tp": "valIn"
+      }
+    ]
+  },
+  "effect": "Target up to 5 card in your SY. Send them to the bottom of your Deck, then send cards on the top of your Deck to your SY equal to the number of cards sent to the bottom of the Deck."
+}

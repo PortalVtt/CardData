@@ -1,0 +1,173 @@
+{
+  "id": "reviving-ritual",
+  "sequenceId": 57,
+  "name": "Reviving Ritual",
+  "type": "Support",
+  "group": "Basic",
+  "cost": {
+    "regular": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14769252717188764597/4FC7E8304602B02E6BCFC733F0066C9ADEEB8331/",
+  "imageSources": [
+    "1ZCJY_58tMzuV0YoHoWTGexcB6sshBv5I",
+    "https://lh3.googleusercontent.com/d/1ZCJY_58tMzuV0YoHoWTGexcB6sshBv5I=w480"
+  ],
+  "abilities": [
+    {
+      "id": "reviving_ritual_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "pay": {
+        "cost": "X",
+        "forced": true
+      },
+      "require": "zone_extract('self', 'SCRAPYARD', 'count') >= 1",
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "unit",
+            "max_cost": "X"
+          }
+        },
+        {
+          "action": "deploy",
+          "target": "searched_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false,
+          "on_full": "void"
+        }
+      ],
+      "text": "Cost(X): Deploy a unit that costs X from your SY."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1ognxi0:453",
+    "nodes": [
+      {
+        "id": "event_mxiljxdd_15519",
+        "kind": "event",
+        "x": 32,
+        "y": 112,
+        "data": {
+          "category": "Play",
+          "text": "Cost(X): Deploy a unit that costs X from your SY.",
+          "abilityId": "reviving_ritual_play_1"
+        }
+      },
+      {
+        "id": "pay_mxiljxdd_15520",
+        "kind": "pay",
+        "x": 416,
+        "y": 112,
+        "data": {
+          "costType": "cost",
+          "amount": "X"
+        }
+      },
+      {
+        "id": "action_mxiljxdd_15522",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "fromZone": "SCRAPYARD",
+          "costFilterMode": "max",
+          "value": 1,
+          "poolType": "unit",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxiljxdd_15526",
+        "kind": "action",
+        "x": 1184,
+        "y": 80,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "BATTLEFIELD",
+          "onFull": "void",
+          "target": "searched_cards",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "cond_compare_mxmtiqva_22292",
+        "kind": "cond_compare",
+        "x": -304,
+        "y": 192,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_mxmtj4bm_22294",
+        "kind": "zone_read",
+        "x": -608,
+        "y": 192
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxiljxdd_15519",
+        "fp": "execOut",
+        "to": "pay_mxiljxdd_15520",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxiljxdd_15520",
+        "fp": "execOut",
+        "to": "action_mxiljxdd_15522",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxiljxdd_15522",
+        "fp": "execOut",
+        "to": "action_mxiljxdd_15526",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxiljxdd_15522",
+        "fp": "targetOut",
+        "to": "action_mxiljxdd_15526",
+        "tp": "targetIn"
+      },
+      {
+        "from": "pay_mxiljxdd_15520",
+        "fp": "varOut",
+        "to": "action_mxiljxdd_15522",
+        "tp": "maxCostIn"
+      },
+      {
+        "from": "cond_compare_mxmtiqva_22292",
+        "fp": "boolOut",
+        "to": "event_mxiljxdd_15519",
+        "tp": "condIn"
+      },
+      {
+        "from": "zone_read_mxmtj4bm_22294",
+        "fp": "varOut",
+        "to": "cond_compare_mxmtiqva_22292",
+        "tp": "leftIn"
+      }
+    ]
+  },
+  "effect": "Cost(X): Deploy a unit that costs X from your SY."
+}

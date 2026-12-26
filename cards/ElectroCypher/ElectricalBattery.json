@@ -1,0 +1,411 @@
+{
+  "id": "electrical-battery",
+  "sequenceId": 325,
+  "name": "Electrical Battery",
+  "type": "Support",
+  "group": "Electro Cypher",
+  "cost": {
+    "regular": 0
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14694903657806858707/070A53C07DC57F5C14DB7A396C208EF83C93C719/",
+  "abilities": [
+    {
+      "id": "electrical_battery_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": "board.ally.count_name('Electrical Battery') == 0",
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "RESERVE",
+          "to_side": "self"
+        }
+      ],
+      "text": "If you have no Electrical Battery on your Reserve, place this card to your Reserve."
+    },
+    {
+      "id": "electrical_battery_action_2",
+      "type": "Action",
+      "flags": [
+        "Instant"
+      ],
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "run": [
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "ec_c",
+          "snapshot_mode": "target_stats",
+          "metric": "counters"
+        },
+        {
+          "action": "counter",
+          "target": "any_ally",
+          "value": "-snapshot.ec_c"
+        },
+        {
+          "action": "counter",
+          "target": "self",
+          "value": "snapshot.ec_c"
+        }
+      ],
+      "text": "Reserve,Instant: Target an allied Electro Cypher card, Move all counters on the target to this card."
+    },
+    {
+      "id": "electrical_battery_action_3",
+      "type": "Action",
+      "flags": [
+        "Innate"
+      ],
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Reserve",
+        "to": "Scrapyard"
+      },
+      "run": [
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "bat_c",
+          "snapshot_mode": "target_stats",
+          "metric": "counters"
+        },
+        {
+          "action": "counter",
+          "target": "any_ally",
+          "value": "snapshot.bat_c"
+        }
+      ],
+      "text": "Innate,Reserve(Scrapyard): Move all counters on this card to an allied Electro Cypher card."
+    },
+    {
+      "id": "electrical_battery_reaction_4",
+      "type": "Reaction",
+      "trigger": "CardDestroyed",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": 1
+        }
+      ],
+      "text": "Reserve: Whenever an allied Electro Cypher card is destroyed, add an X counter to this card. X is equal to half the current counter on it before destroying. (rounded up)",
+      "triggerDestroyScope": "self",
+      "triggerDestroyCause": "any"
+    },
+    {
+      "id": "electrical_battery_passive_5",
+      "type": "Passive",
+      "text": "Reserve: Whenever an allied Electro Cypher card is destroyed, add an X counter to this card. X is equal to half the current counter on it before destroying. (rounded up)"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "5ywo4:1864",
+    "nodes": [
+      {
+        "id": "event_mxgsoovt_43479",
+        "kind": "event",
+        "x": 800,
+        "y": 80,
+        "data": {
+          "abilityId": "electrical_battery_play_1",
+          "category": "Play",
+          "text": "If you have no Electrical Battery on your Reserve, place this card to your Reserve.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsoovt_43480",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 80,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "0"
+        }
+      },
+      {
+        "id": "let_var_mxgsoovt_43482",
+        "kind": "let_var",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Electrical Battery')"
+        }
+      },
+      {
+        "id": "action_mxgsoovt_43484",
+        "kind": "action",
+        "x": 1184,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "RESERVE",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "event_mxgsoovt_43486",
+        "kind": "event",
+        "x": 32,
+        "y": 448,
+        "data": {
+          "abilityId": "electrical_battery_action_2",
+          "category": "Action",
+          "flags": [
+            "Instant"
+          ],
+          "fromZone": "Reserve",
+          "text": "(Action) Reserve,Instant: Target an allied Electro Cypher card, Move all counters on the target to this card."
+        }
+      },
+      {
+        "id": "snapshot_data_mxgsoovt_43487",
+        "kind": "snapshot_data",
+        "x": 416,
+        "y": 432,
+        "data": {
+          "snapshotKey": "ec_c",
+          "snapshotMode": "target_stats",
+          "metric": "counters"
+        }
+      },
+      {
+        "id": "action_mxgsoovt_43489",
+        "kind": "action",
+        "x": 800,
+        "y": 544,
+        "data": {
+          "actionType": "counter",
+          "target": "any_ally",
+          "value": "-snapshot.ec_c",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "let_var_mxgsoovt_43491",
+        "kind": "let_var",
+        "x": 416,
+        "y": 736,
+        "data": {
+          "leftOperand": "-snapshot.ec_c",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "-snapshot.ec_c"
+        }
+      },
+      {
+        "id": "action_mxgsoovt_43493",
+        "kind": "action",
+        "x": 1184,
+        "y": 688,
+        "data": {
+          "actionType": "counter",
+          "value": "snapshot.ec_c",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgsoovt_43495",
+        "kind": "board_data",
+        "x": 800,
+        "y": 880,
+        "data": {
+          "field": "snapshot.ec_c"
+        }
+      },
+      {
+        "id": "event_mxgsoovt_43497",
+        "kind": "event",
+        "x": 32,
+        "y": 1184,
+        "data": {
+          "abilityId": "electrical_battery_action_3",
+          "category": "Action",
+          "flags": [
+            "Innate"
+          ],
+          "fromZone": "Reserve",
+          "toZone": "Scrapyard",
+          "text": "(Action) Innate,Reserve(Scrapyard): Move all counters on this card to an allied Electro Cypher card."
+        }
+      },
+      {
+        "id": "snapshot_data_mxgsoovt_43498",
+        "kind": "snapshot_data",
+        "x": 416,
+        "y": 1168,
+        "data": {
+          "snapshotKey": "bat_c",
+          "snapshotMode": "target_stats",
+          "metric": "counters"
+        }
+      },
+      {
+        "id": "action_mxgsoovt_43500",
+        "kind": "action",
+        "x": 800,
+        "y": 1280,
+        "data": {
+          "actionType": "counter",
+          "target": "any_ally",
+          "value": "snapshot.bat_c",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgsoovt_43502",
+        "kind": "board_data",
+        "x": 416,
+        "y": 1472,
+        "data": {
+          "field": "snapshot.bat_c"
+        }
+      },
+      {
+        "id": "event_mxgsoovt_43504",
+        "kind": "event",
+        "x": 32,
+        "y": 1776,
+        "data": {
+          "abilityId": "electrical_battery_reaction_4",
+          "category": "Reaction",
+          "trigger": "CardDestroyed",
+          "fromZone": "Reserve",
+          "triggerDestroyScope": "self",
+          "text": "(Passive) Reserve: Whenever an allied Electro Cypher card is destroyed, add an X counter to this card. X is equal to half the current counter on it before destroying. (rounded up)"
+        }
+      },
+      {
+        "id": "action_mxgsoovt_43505",
+        "kind": "action",
+        "x": 416,
+        "y": 1760,
+        "data": {
+          "actionType": "counter",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "cond_compare_mxgsoovt_43480",
+        "fp": "boolOut",
+        "to": "event_mxgsoovt_43479",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgsoovt_43482",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsoovt_43480",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxgsoovt_43479",
+        "fp": "execOut",
+        "to": "action_mxgsoovt_43484",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsoovt_43486",
+        "fp": "execOut",
+        "to": "snapshot_data_mxgsoovt_43487",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_mxgsoovt_43487",
+        "fp": "execOut",
+        "to": "action_mxgsoovt_43489",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "let_var_mxgsoovt_43491",
+        "fp": "varOut",
+        "to": "action_mxgsoovt_43489",
+        "tp": "valIn"
+      },
+      {
+        "from": "action_mxgsoovt_43489",
+        "fp": "execOut",
+        "to": "action_mxgsoovt_43493",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgsoovt_43495",
+        "fp": "varOut",
+        "to": "action_mxgsoovt_43493",
+        "tp": "valIn"
+      },
+      {
+        "from": "event_mxgsoovt_43497",
+        "fp": "execOut",
+        "to": "snapshot_data_mxgsoovt_43498",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_mxgsoovt_43498",
+        "fp": "execOut",
+        "to": "action_mxgsoovt_43500",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgsoovt_43502",
+        "fp": "varOut",
+        "to": "action_mxgsoovt_43500",
+        "tp": "valIn"
+      },
+      {
+        "from": "event_mxgsoovt_43504",
+        "fp": "execOut",
+        "to": "action_mxgsoovt_43505",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "If you have no Electrical Battery on your Reserve, place this card to your Reserve. Reserve,Instant: Target an allied Electro Cypher card, Move all counters on the target to this card. Innate,Reserve(Scrapyard): Move all counters on this card to an allied Electro Cypher card. Reserve: Whenever an allied Electro Cypher card is destroyed, add an X counter to this card. X is equal to half the current counter on it before destroying. (rounded up)"
+}

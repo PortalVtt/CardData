@@ -1,0 +1,158 @@
+{
+  "id": "poison-bullet",
+  "sequenceId": 1012,
+  "name": "Poison Bullet",
+  "type": "Support",
+  "group": "Nano Cylinder",
+  "cost": {
+    "regular": 0
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13783866533436118542/5AF867464D9F566ECEC2DFBF9BB229FF4572D0FA/",
+  "abilities": [
+    {
+      "id": "poison_bullet_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "RESERVE",
+          "to_side": "self"
+        },
+        {
+          "action": "extra_act"
+        }
+      ],
+      "text": "Place this card to your reserve, then perform another Act immediately."
+    },
+    {
+      "id": "poison_bullet_reaction_2",
+      "type": "Reaction",
+      "trigger": "ReserveToScrapyard",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "run": [
+        {
+          "action": "add_status",
+          "target": "any_ally",
+          "status": "Deadly"
+        }
+      ],
+      "text": "Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, It gains Deadly until the end of the next strike."
+    },
+    {
+      "id": "poison_bullet_passive_3",
+      "type": "Passive",
+      "text": "Reserve: Move this card to the leftmost as possible."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1hph20u:746",
+    "nodes": [
+      {
+        "id": "event_mxgt21xy_72629",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "poison_bullet_play_1",
+          "category": "Play",
+          "text": "Place this card to your reserve, then perform another Act immediately."
+        }
+      },
+      {
+        "id": "action_mxgt21xy_72630",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "RESERVE",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_mxgt21xy_72632",
+        "kind": "action",
+        "x": 800,
+        "y": 80,
+        "data": {
+          "actionType": "extra_act",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgt21xy_72634",
+        "kind": "event",
+        "x": 32,
+        "y": 448,
+        "data": {
+          "abilityId": "poison_bullet_reaction_2",
+          "category": "Reaction",
+          "trigger": "ReserveToScrapyard",
+          "fromZone": "Reserve",
+          "triggerSourceGroup": "Nano Cylinder",
+          "text": "Place this card to your reserve, then perform another Act immediately.\n(Passive) Reserve: Move this card to the leftmost as possible.\n(Reaction) Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, It gains Deadly until the end of the next strike."
+        }
+      },
+      {
+        "id": "action_mxgt21xy_72635",
+        "kind": "action",
+        "x": 416,
+        "y": 432,
+        "data": {
+          "actionType": "add_status",
+          "target": "any_ally",
+          "value": 1,
+          "status": "Deadly",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt21xy_72629",
+        "fp": "execOut",
+        "to": "action_mxgt21xy_72630",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt21xy_72630",
+        "fp": "execOut",
+        "to": "action_mxgt21xy_72632",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgt21xy_72634",
+        "fp": "execOut",
+        "to": "action_mxgt21xy_72635",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Place this card to your reserve, then perform another Act immediately. Reserve: Move this card to the leftmost as possible. Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, It gains Deadly until the end of the next strike."
+}

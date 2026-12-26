@@ -1,0 +1,196 @@
+{
+  "id": "cheaper",
+  "sequenceId": 456,
+  "name": "Cheaper",
+  "type": "Unit",
+  "group": "School Striker",
+  "cost": {
+    "regular": 1
+  },
+  "stats": {
+    "atk": 1,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16696817214512006674/31FEB9B235265C5548507157DA77860BD1877029/",
+  "abilities": [
+    {
+      "id": "cheaper_action_1",
+      "type": "Action",
+      "flags": [
+        "Instant"
+      ],
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Scrapyard"
+      },
+      "require": "board.ally.count_group('School Striker') >= 1",
+      "run": [
+        {
+          "action": "damage",
+          "target": "self",
+          "value": 1
+        },
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        }
+      ],
+      "text": "While you have an allied School Striker. Instant,Scrapyard: Shuffle this card into your Deck, then draw a card. For the rest of this turn, negate all (Action) effects of School Striker in your SY."
+    },
+    {
+      "id": "cheaper_demise_2",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "self",
+          "value": 1
+        }
+      ],
+      "text": "Shuffle this card into your Deck instead of sending it to SY."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "xy2kio:760",
+    "nodes": [
+      {
+        "id": "event_mxgtf1x5_4989",
+        "kind": "event",
+        "x": 800,
+        "y": 48,
+        "data": {
+          "abilityId": "cheaper_action_1",
+          "category": "Action",
+          "flags": [
+            "Instant"
+          ],
+          "fromZone": "Scrapyard",
+          "text": "(Action) While you have an allied School Striker. Instant,Scrapyard: Shuffle this card into your Deck, then draw a card. For the rest of this turn, negate all (Action) effects of School Striker in your SY. (Demise) Shuffle this card into your Deck instead of sending it to SY.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgtf1x5_4990",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 48,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "let_var_mxgtf1x5_4992",
+        "kind": "let_var",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_group('School Striker')"
+        }
+      },
+      {
+        "id": "action_mxgtf1x5_4994",
+        "kind": "action",
+        "x": 1184,
+        "y": 32,
+        "data": {
+          "actionType": "move_to_deck",
+          "target": "self",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgtf1x5_4996",
+        "kind": "action",
+        "x": 1568,
+        "y": 32,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgtf1x5_4998",
+        "kind": "event",
+        "x": 32,
+        "y": 384,
+        "data": {
+          "abilityId": "cheaper_demise_2",
+          "category": "Demise",
+          "text": "(Demise) Shuffle this card into your Deck instead of sending it to SY."
+        }
+      },
+      {
+        "id": "action_mxgtf1x5_4999",
+        "kind": "action",
+        "x": 416,
+        "y": 368,
+        "data": {
+          "actionType": "move_to_deck",
+          "target": "self",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "cond_compare_mxgtf1x5_4990",
+        "fp": "boolOut",
+        "to": "event_mxgtf1x5_4989",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgtf1x5_4992",
+        "fp": "varOut",
+        "to": "cond_compare_mxgtf1x5_4990",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxgtf1x5_4989",
+        "fp": "execOut",
+        "to": "action_mxgtf1x5_4994",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtf1x5_4994",
+        "fp": "execOut",
+        "to": "action_mxgtf1x5_4996",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgtf1x5_4998",
+        "fp": "execOut",
+        "to": "action_mxgtf1x5_4999",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "While you have an allied School Striker. Instant,Scrapyard: Shuffle this card into your Deck, then draw a card. For the rest of this turn, negate all (Action) effects of School Striker in your SY. Shuffle this card into your Deck instead of sending it to SY."
+}

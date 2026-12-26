@@ -1,0 +1,170 @@
+{
+  "id": "soul-change",
+  "sequenceId": 288,
+  "name": "Soul Change",
+  "type": "Support",
+  "group": "Cemetery Protector",
+  "cost": {
+    "regular": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/10980257573860338701/6ED9E2A0ECDD7D28C0530B50BB6E213B7AD68AF6/",
+  "abilities": [
+    {
+      "id": "soul_change_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "target_cost",
+          "snapshot_mode": "target_stats",
+          "metric": "cost"
+        },
+        {
+          "action": "search",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "unit",
+            "max_cost": "snapshot.target_cost"
+          }
+        },
+        {
+          "action": "deploy",
+          "target": "searched_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        },
+        {
+          "action": "destroy",
+          "target": "any_ally"
+        }
+      ],
+      "text": "Target an allied unit, deploy a unit costs X or less from your SY, then destroy the target. X is equal to the cost of the destroyed unit."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1vmkj09:590",
+    "nodes": [
+      {
+        "id": "event_mxgso23u_37740",
+        "kind": "event",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "category": "Play",
+          "text": "Target an allied unit, deploy a unit costs X or less from your SY, then destroy the target. X is equal to the cost of the destroyed unit.",
+          "abilityId": "soul_change_play_1"
+        }
+      },
+      {
+        "id": "snapshot_data_mxgso23u_37741",
+        "kind": "snapshot_data",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "snapshotKey": "target_cost",
+          "snapshotMode": "target_stats",
+          "metric": "cost"
+        }
+      },
+      {
+        "id": "action_mxgso23v_37743",
+        "kind": "action",
+        "x": 800,
+        "y": 112,
+        "data": {
+          "actionType": "search",
+          "fromZone": "SCRAPYARD",
+          "costFilterMode": "max",
+          "value": 1,
+          "poolType": "unit",
+          "poolMaxCost": "snapshot.target_cost",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgso23v_37745",
+        "kind": "board_data",
+        "x": 416,
+        "y": 336,
+        "data": {
+          "field": "snapshot.target_cost"
+        }
+      },
+      {
+        "id": "action_mxgso23v_37747",
+        "kind": "action",
+        "x": 1184,
+        "y": 144,
+        "data": {
+          "actionType": "deploy"
+        }
+      },
+      {
+        "id": "action_mxgso23v_37750",
+        "kind": "action",
+        "x": 1568,
+        "y": 160,
+        "data": {
+          "actionType": "destroy",
+          "target": "any_ally",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgso23u_37740",
+        "fp": "execOut",
+        "to": "snapshot_data_mxgso23u_37741",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_mxgso23u_37741",
+        "fp": "execOut",
+        "to": "action_mxgso23v_37743",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgso23v_37745",
+        "fp": "varOut",
+        "to": "action_mxgso23v_37743",
+        "tp": "maxCostIn"
+      },
+      {
+        "from": "action_mxgso23v_37743",
+        "fp": "execOut",
+        "to": "action_mxgso23v_37747",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgso23v_37743",
+        "fp": "targetOut",
+        "to": "action_mxgso23v_37747",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgso23v_37747",
+        "fp": "execOut",
+        "to": "action_mxgso23v_37750",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Target an allied unit, deploy a unit costs X or less from your SY, then destroy the target. X is equal to the cost of the destroyed unit."
+}

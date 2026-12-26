@@ -1,0 +1,806 @@
+{
+  "id": "crimson-tear-drowner",
+  "sequenceId": 291,
+  "name": "Crimson Tear Drowner",
+  "type": "Unit",
+  "group": "Altered Fate",
+  "cost": {
+    "regular": 3,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16625476266093117939/D4E82559C57BF7763F8D3B6F98A113877DBEEAF8/",
+  "abilities": [
+    {
+      "id": "crimson-tear-drowner_arrival_1",
+      "type": "Arrival",
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 1,
+          "hp": 2,
+          "permanent": true
+        },
+        {
+          "action": "search",
+          "step_id": "sec_my4d0488_0_1q9",
+          "from_zone": "RESERVE",
+          "from_zones": [
+            "RESERVE",
+            "HAND"
+          ],
+          "to_zone": "NONE",
+          "value": 3,
+          "count_mode": "range",
+          "min_count": 1,
+          "max_count": 3
+        },
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "snap_1",
+          "snapshot_mode": "value",
+          "metric": "value",
+          "value": "target_count('search_step:sec_my4d0488_0_1q9')"
+        },
+        {
+          "action": "move_zone",
+          "target": "search_step:sec_my4d0488_0_1q9",
+          "to_zone": "SCRAPYARD"
+        },
+        {
+          "action": "search",
+          "step_id": "sec_0_my4d7vpo_908",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": "snapshot.snap_1"
+        },
+        {
+          "action": "move_zone",
+          "target": "search_step:sec_0_my4d7vpo_908",
+          "to_zone": "DECK",
+          "deck_position": "shuffle"
+        },
+        {
+          "action": "move_zone",
+          "from_zone": "DECK",
+          "value": "snapshot.snap_1",
+          "to_zone": "RESERVE"
+        }
+      ],
+      "text": "Gain +1/+2, and you can send up to 3 cards from your hand or reserve to SY, then shuffle X cards from your SY into your deck, then place X cards from the top of your Deck to your reserve. X is equal to the number of cards sent to SY.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "crimson-tear-drowner_action_2",
+      "type": "Action",
+      "require": "zone_extract('self', 'RESERVE', 'count') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_0_my4dfifs_971",
+          "mode": "search",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "RESERVE"
+        }
+      ],
+      "run": [
+        {
+          "action": "search",
+          "step_id": "sec_0_my4dfifs_971",
+          "from_zone": "RESERVE",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "move_zone",
+          "target": "search_step:sec_0_my4dfifs_971",
+          "to_zone": "HAND"
+        },
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 1,
+          "hp": 0,
+          "permanent": true
+        }
+      ],
+      "text": "Gain +1/+2, and you can send up to 3 cards from your hand or reserve to SY, then shuffle X cards from your SY into your deck, then place X cards from the top of your Deck to your reserve. X is equal to the number of cards sent to SY.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "crimson-tear-drowner_action_3",
+      "type": "Action",
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "pay": {
+        "cost": 2
+      },
+      "require": "zone_extract('self', 'HAND', 'count') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_my4dr3cs_0_jh4",
+          "mode": "pay",
+          "costType": "X",
+          "amountExpr": 2
+        }
+      ],
+      "run": [
+        {
+          "action": "search",
+          "step_id": "sec_0_my4dpzrb_1361",
+          "from_zone": "HAND",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "move_zone",
+          "target": "search_step:sec_0_my4dpzrb_1361",
+          "to_zone": "RESERVE",
+          "reserve_slot_mode": "ask"
+        },
+        {
+          "action": "deploy",
+          "target": "self",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": true
+        }
+      ],
+      "text": "Gain +1/+2, and you can send up to 3 cards from your hand or reserve to SY, then shuffle X cards from your SY into your deck, then place X cards from the top of your Deck to your reserve. X is equal to the number of cards sent to SY.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "crimson-tear-drowner_demise_4",
+      "type": "Demise",
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "RESERVE",
+          "reserve_slot_mode": "ask"
+        }
+      ],
+      "text": "Gain +1/+2, and you can send up to 3 cards from your hand or reserve to SY, then shuffle X cards from your SY into your deck, then place X cards from the top of your Deck to your reserve. X is equal to the number of cards sent to SY.",
+      "textDisplayOnly": true
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "tjz7os:3094",
+    "nodes": [
+      {
+        "id": "event_my4cwx6w_853",
+        "kind": "event",
+        "x": 32,
+        "y": 208,
+        "data": {
+          "category": "Arrival",
+          "text": "Gain +1/+2, and you can send up to 3 cards from your hand or reserve to SY, then shuffle X cards from your SY into your deck, then place X cards from the top of your Deck to your reserve. X is equal to the number of cards sent to SY.",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my4czfgs_879",
+        "kind": "action",
+        "x": 416,
+        "y": 144,
+        "data": {
+          "actionType": "buff",
+          "atk": "1",
+          "hp": "2"
+        }
+      },
+      {
+        "id": "ui_modal_my4czzr8_881",
+        "kind": "ui_modal",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "3",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "RESERVE",
+              "fromZones": [
+                "RESERVE",
+                "HAND"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "search",
+              "id": "sec_my4d0488_0_1q9",
+              "mode": "search",
+              "countMode": "range",
+              "upTo": false,
+              "exactCount": false,
+              "maxCount": "3",
+              "minCount": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_my4d1psj_885",
+        "kind": "action",
+        "x": 1984,
+        "y": 224,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "snapshot_data_my4d564k_904",
+        "kind": "snapshot_data",
+        "x": 1600,
+        "y": 208,
+        "data": {
+          "snapshotMode": "value",
+          "metric": "value"
+        }
+      },
+      {
+        "id": "ui_modal_my4d7vpo_310",
+        "kind": "ui_modal",
+        "x": 2368,
+        "y": 48,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "3",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "SCRAPYARD",
+              "fromZones": [
+                "SCRAPYARD"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "search",
+              "id": "sec_0_my4d7vpo_908",
+              "mode": "search",
+              "countMode": "exact",
+              "upTo": false,
+              "exactCount": true,
+              "maxCount": "3"
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_my4d9jk6_827",
+        "kind": "action",
+        "x": 2784,
+        "y": 192,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "DECK"
+        }
+      },
+      {
+        "id": "action_my4dbfs9_828",
+        "kind": "action",
+        "x": 3168,
+        "y": 192,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK",
+          "toZone": "RESERVE"
+        }
+      },
+      {
+        "id": "event_my4dfeyc_872",
+        "kind": "event",
+        "x": 816,
+        "y": 720,
+        "data": {
+          "category": "Action",
+          "text": "Gain +1/+2, and you can send up to 3 cards from your hand or reserve to SY, then shuffle X cards from your SY into your deck, then place X cards from the top of your Deck to your reserve. X is equal to the number of cards sent to SY.",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "ui_modal_my4dfifs_564",
+        "kind": "ui_modal",
+        "x": 1200,
+        "y": 672,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "1",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "RESERVE",
+              "fromZones": [
+                "RESERVE"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "search",
+              "id": "sec_0_my4dfifs_971",
+              "mode": "search",
+              "countMode": "exact",
+              "upTo": false,
+              "exactCount": true,
+              "maxCount": "1"
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_my4dgmya_546",
+        "kind": "action",
+        "x": 1616,
+        "y": 800,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "HAND"
+        }
+      },
+      {
+        "id": "action_my4dj2bm_1004",
+        "kind": "action",
+        "x": 2000,
+        "y": 768,
+        "data": {
+          "actionType": "buff",
+          "atk": "1"
+        }
+      },
+      {
+        "id": "target_read_my4dlhs3_1144",
+        "kind": "target_read",
+        "x": 1216,
+        "y": 224,
+        "data": {
+          "readVariant": "value"
+        }
+      },
+      {
+        "id": "event_my4dmqo5_552",
+        "kind": "event",
+        "x": 816,
+        "y": 1344,
+        "data": {
+          "category": "Action",
+          "fromZone": "Reserve",
+          "text": "Gain +1/+2, and you can send up to 3 cards from your hand or reserve to SY, then shuffle X cards from your SY into your deck, then place X cards from the top of your Deck to your reserve. X is equal to the number of cards sent to SY.",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "cond_compare_my4dnlgx_1204",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 832,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_my4dns7g_1206",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 800,
+        "data": {
+          "zone": "RESERVE",
+          "zones": [
+            "RESERVE"
+          ]
+        }
+      },
+      {
+        "id": "ui_modal_my4dpzra_246",
+        "kind": "ui_modal",
+        "x": 1584,
+        "y": 1280,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "1",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "HAND",
+              "fromZones": [
+                "HAND"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "search",
+              "id": "sec_0_my4dpzrb_1361",
+              "mode": "search",
+              "countMode": "exact",
+              "upTo": false,
+              "exactCount": true,
+              "maxCount": "1"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ui_modal_my4dr11v_1363",
+        "kind": "ui_modal",
+        "x": 1200,
+        "y": 1328,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "2",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "pay",
+              "id": "sec_my4dr3cs_0_jh4",
+              "mode": "pay"
+            }
+          ]
+        }
+      },
+      {
+        "id": "cond_compare_my4drj2q_1366",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 1360,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_my4drj2q_1367",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 1328,
+        "data": {
+          "zone": "HAND",
+          "zones": [
+            "HAND"
+          ]
+        }
+      },
+      {
+        "id": "action_my4ds2iw_1370",
+        "kind": "action",
+        "x": 1968,
+        "y": 1312,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "RESERVE",
+          "reserveSlotMode": "ask"
+        }
+      },
+      {
+        "id": "event_my4dsd0y_557",
+        "kind": "event",
+        "x": 32,
+        "y": 1776,
+        "data": {
+          "category": "Demise",
+          "text": "Gain +1/+2, and you can send up to 3 cards from your hand or reserve to SY, then shuffle X cards from your SY into your deck, then place X cards from the top of your Deck to your reserve. X is equal to the number of cards sent to SY.",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my4dsnl9_1373",
+        "kind": "action",
+        "x": 416,
+        "y": 1728,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "RESERVE",
+          "reserveSlotMode": "ask"
+        }
+      },
+      {
+        "id": "action_my4dtvdn_1501",
+        "kind": "action",
+        "x": 2352,
+        "y": 1328,
+        "data": {
+          "actionType": "deploy",
+          "deploySource": "self",
+          "toZone": "BATTLEFIELD",
+          "softDeploy": true
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_my4cwx6w_853",
+        "fp": "execOut",
+        "to": "action_my4czfgs_879",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my4czfgs_879",
+        "fp": "execOut",
+        "to": "ui_modal_my4czzr8_881",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my4czzr8_881",
+        "fp": "targetOut",
+        "to": "action_my4d1psj_885",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ui_modal_my4czzr8_881",
+        "fp": "execOut",
+        "to": "snapshot_data_my4d564k_904",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my4d1psj_885",
+        "fp": "execOut",
+        "to": "ui_modal_my4d7vpo_310",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_my4d564k_904",
+        "fp": "valOut",
+        "to": "ui_modal_my4d7vpo_310",
+        "tp": "countIn"
+      },
+      {
+        "from": "ui_modal_my4d7vpo_310",
+        "fp": "execOut",
+        "to": "action_my4d9jk6_827",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my4d7vpo_310",
+        "fp": "targetOut",
+        "to": "action_my4d9jk6_827",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_my4d9jk6_827",
+        "fp": "execOut",
+        "to": "action_my4dbfs9_828",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_my4d564k_904",
+        "fp": "valOut",
+        "to": "action_my4dbfs9_828",
+        "tp": "valIn"
+      },
+      {
+        "from": "event_my4dfeyc_872",
+        "fp": "execOut",
+        "to": "ui_modal_my4dfifs_564",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my4dfifs_564",
+        "fp": "execOut",
+        "to": "action_my4dgmya_546",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my4dfifs_564",
+        "fp": "targetOut",
+        "to": "action_my4dgmya_546",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_my4dgmya_546",
+        "fp": "execOut",
+        "to": "action_my4dj2bm_1004",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my4czzr8_881",
+        "fp": "targetOut",
+        "to": "target_read_my4dlhs3_1144",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_my4dlhs3_1144",
+        "fp": "varOut",
+        "to": "snapshot_data_my4d564k_904",
+        "tp": "valIn"
+      },
+      {
+        "from": "snapshot_data_my4d564k_904",
+        "fp": "execOut",
+        "to": "action_my4d1psj_885",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my4dnlgx_1204",
+        "fp": "boolOut",
+        "to": "event_my4dfeyc_872",
+        "tp": "condIn"
+      },
+      {
+        "from": "zone_read_my4dns7g_1206",
+        "fp": "varOut",
+        "to": "cond_compare_my4dnlgx_1204",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_my4dmqo5_552",
+        "fp": "execOut",
+        "to": "ui_modal_my4dr11v_1363",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my4dr11v_1363",
+        "fp": "execOut",
+        "to": "ui_modal_my4dpzra_246",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "zone_read_my4drj2q_1367",
+        "fp": "varOut",
+        "to": "cond_compare_my4drj2q_1366",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my4drj2q_1366",
+        "fp": "boolOut",
+        "to": "event_my4dmqo5_552",
+        "tp": "condIn"
+      },
+      {
+        "from": "ui_modal_my4dpzra_246",
+        "fp": "execOut",
+        "to": "action_my4ds2iw_1370",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my4dpzra_246",
+        "fp": "targetOut",
+        "to": "action_my4ds2iw_1370",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_my4dsd0y_557",
+        "fp": "execOut",
+        "to": "action_my4dsnl9_1373",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my4ds2iw_1370",
+        "fp": "execOut",
+        "to": "action_my4dtvdn_1501",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,389 @@
+{
+  "id": "tokoyami",
+  "sequenceId": 527,
+  "name": "Tokoyami",
+  "type": "Unit",
+  "group": "Dark Rising",
+  "cost": {
+    "regular": 4
+  },
+  "stats": {
+    "atk": 1,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/18372138750670002163/3E5E1119750EFFD47F2D9EA641F1888354EB146E/",
+  "abilities": [
+    {
+      "id": "tokoyami_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "require": "self.deployed_from != 'SCRAPYARD'",
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Dark Rising",
+            "max_cost": 3
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "SCRAPYARD"
+        },
+        {
+          "action": "deploy",
+          "target": "searched_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "If this card isn't deployed from SY, send a Dark Rising with a cost of 3 or less from your Deck to your SY, then deploy it."
+    },
+    {
+      "id": "tokoyami_arrival_2",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "require": "self.deployed_from == 'SCRAPYARD'",
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 3,
+          "hp": 2,
+          "permanent": true
+        }
+      ],
+      "text": "If this card is deployed from SY, gain +3/+2 (Reaction) If another allied unit is deployed from SY, give it +0/+1 and Sentry"
+    },
+    {
+      "id": "tokoyami_reaction_3",
+      "type": "Reaction",
+      "trigger": "Deploy",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "deployed_card",
+          "atk": 0,
+          "hp": 1,
+          "permanent": true
+        },
+        {
+          "action": "add_status",
+          "target": "deployed_card",
+          "status": "Sentry"
+        }
+      ],
+      "text": "If another allied unit is deployed from SY, give it +0/+1 and Sentry",
+      "triggerFilterType": "unit",
+      "triggerFilterSide": "ally"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "3gcuux:1179",
+    "nodes": [
+      {
+        "id": "event_mxgso5gx_38768",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "tokoyami_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival)  If this card isn't deployed from SY, send a Dark Rising with a cost of 3 or less from your Deck to your SY, then deploy it."
+        }
+      },
+      {
+        "id": "control_if_mxgso5gx_38769",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "self.deployed_from != 'SCRAPYARD'",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgso5gx_38771",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": "!=",
+          "right": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "board_data_mxgso5gx_38773",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "self.deployed_from"
+        }
+      },
+      {
+        "id": "action_mxgso5gx_38775",
+        "kind": "action",
+        "x": 1184,
+        "y": 80,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "stealMode": "deck_top",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Dark Rising",
+          "costFilterMode": "max",
+          "poolMaxCost": "3",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgso5gx_38777",
+        "kind": "action",
+        "x": 1568,
+        "y": 96,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK",
+          "toZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "action_mxgso5gx_38780",
+        "kind": "action",
+        "x": 1952,
+        "y": 128,
+        "data": {
+          "actionType": "deploy",
+          "target": "searched_cards",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgso5gx_38783",
+        "kind": "event",
+        "x": 32,
+        "y": 576,
+        "data": {
+          "abilityId": "tokoyami_arrival_2",
+          "category": "Arrival",
+          "text": "(Arrival) If this card is deployed from SY, gain +3/+2"
+        }
+      },
+      {
+        "id": "control_if_mxgso5gx_38784",
+        "kind": "control_if",
+        "x": 800,
+        "y": 688,
+        "data": {
+          "condition": "self.deployed_from == 'SCRAPYARD'",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgso5gx_38786",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 816,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "board_data_mxgso5gx_38788",
+        "kind": "board_data",
+        "x": 32,
+        "y": 832,
+        "data": {
+          "field": "self.deployed_from"
+        }
+      },
+      {
+        "id": "action_mxgso5gx_38790",
+        "kind": "action",
+        "x": 1184,
+        "y": 608,
+        "data": {
+          "actionType": "buff",
+          "atk": 3,
+          "hp": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgso5gx_38792",
+        "kind": "event",
+        "x": 32,
+        "y": 1152,
+        "data": {
+          "abilityId": "tokoyami_reaction_3",
+          "category": "Reaction",
+          "trigger": "Deploy",
+          "triggerFilterType": "unit",
+          "triggerFilterSide": "ally",
+          "text": "(Reaction) If another allied unit is deployed from SY, give it +0/+1 and Sentry"
+        }
+      },
+      {
+        "id": "action_mxgso5gx_38793",
+        "kind": "action",
+        "x": 416,
+        "y": 1120,
+        "data": {
+          "actionType": "buff",
+          "target": "deployed_card",
+          "atk": 0,
+          "hp": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgso5gy_38796",
+        "kind": "action",
+        "x": 800,
+        "y": 1184,
+        "data": {
+          "actionType": "add_status",
+          "target": "deployed_card",
+          "value": 1,
+          "status": "Sentry",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgso5gx_38768",
+        "fp": "execOut",
+        "to": "control_if_mxgso5gx_38769",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgso5gx_38771",
+        "fp": "boolOut",
+        "to": "control_if_mxgso5gx_38769",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgso5gx_38773",
+        "fp": "varOut",
+        "to": "cond_compare_mxgso5gx_38771",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgso5gx_38769",
+        "fp": "thenOut",
+        "to": "action_mxgso5gx_38775",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgso5gx_38775",
+        "fp": "execOut",
+        "to": "action_mxgso5gx_38777",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgso5gx_38775",
+        "fp": "targetOut",
+        "to": "action_mxgso5gx_38777",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgso5gx_38777",
+        "fp": "execOut",
+        "to": "action_mxgso5gx_38780",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgso5gx_38775",
+        "fp": "targetOut",
+        "to": "action_mxgso5gx_38780",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgso5gx_38783",
+        "fp": "execOut",
+        "to": "control_if_mxgso5gx_38784",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgso5gx_38786",
+        "fp": "boolOut",
+        "to": "control_if_mxgso5gx_38784",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgso5gx_38788",
+        "fp": "varOut",
+        "to": "cond_compare_mxgso5gx_38786",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgso5gx_38784",
+        "fp": "thenOut",
+        "to": "action_mxgso5gx_38790",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgso5gx_38792",
+        "fp": "execOut",
+        "to": "action_mxgso5gx_38793",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgso5gx_38792",
+        "fp": "targetOut",
+        "to": "action_mxgso5gx_38793",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgso5gx_38793",
+        "fp": "execOut",
+        "to": "action_mxgso5gy_38796",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgso5gx_38792",
+        "fp": "targetOut",
+        "to": "action_mxgso5gy_38796",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "If this card isn't deployed from SY, send a Dark Rising with a cost of 3 or less from your Deck to your SY, then deploy it. If this card is deployed from SY, gain +3/+2 (Reaction) If another allied unit is deployed from SY, give it +0/+1 and Sentry"
+}

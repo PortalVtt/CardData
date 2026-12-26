@@ -1,0 +1,384 @@
+{
+  "id": "florence-spark",
+  "sequenceId": 497,
+  "name": "Florence Spark",
+  "type": "Unit",
+  "group": "Locomotive Steam",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/9422503541408752382/90B76DB5262FA458F6C0208A69B367D4F9E9046A/",
+  "abilities": [
+    {
+      "id": "florence_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "context.holding_overgold >= 1",
+          "then": [
+            {
+              "action": "create_token",
+              "create_pool": {
+                "token_mode": "tokens_only",
+                "random": true,
+                "group": "Locomotive Steam"
+              },
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "deploy",
+              "target": "created_cards",
+              "to_zone": "RESERVE",
+              "soft_deploy": false
+            }
+          ],
+          "else": [
+            {
+              "action": "create_token",
+              "create_pool": {
+                "token_mode": "tokens_only",
+                "random": true,
+                "group": "Locomotive Steam"
+              },
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "deploy",
+              "target": "created_cards",
+              "to_zone": "RESERVE",
+              "soft_deploy": false
+            }
+          ]
+        }
+      ],
+      "text": "Create a Locomotive Steam \"Platform\" support with a cost of 3 or less, place it to your reserve. Overgold(1): Create a costs 5 or less instead."
+    },
+    {
+      "id": "florence_reaction_2",
+      "type": "Reaction",
+      "trigger": "ReserveToScrapyard",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        }
+      ],
+      "text": "If a Locomotive Steam \"Platform\" support send to your SY from reserve, draw a card."
+    },
+    {
+      "id": "florence_unique_3",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "require": "board.ally.count_name('The Iron Head') == 0",
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "The Iron Head",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "RESERVE",
+          "soft_deploy": false
+        }
+      ],
+      "text": "When this card is deployed (including soft deploy), if you don't have The Iron Head in your reserve, create The Iron Head and place it to your reserve."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "16jck18:1466",
+    "nodes": [
+      {
+        "id": "event_mxgt0cn3_62355",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "florence_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Create a Locomotive Steam \"Platform\" support with a cost of 3 or less, place it to your reserve. Overgold(1): Create a costs 5 or less instead."
+        }
+      },
+      {
+        "id": "control_if_mxgt0cn3_62356",
+        "kind": "control_if",
+        "x": 416,
+        "y": 144,
+        "data": {
+          "condition": "context.holding_overgold >= 1"
+        }
+      },
+      {
+        "id": "overgold_hold_check_mxgt0cn3_62358",
+        "kind": "overgold_hold_check",
+        "x": 32,
+        "y": 288
+      },
+      {
+        "id": "action_mxgt0cn3_62360",
+        "kind": "action",
+        "x": 800,
+        "y": 112,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "createMode": "pool",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt0cn3_62362",
+        "kind": "action",
+        "x": 1184,
+        "y": 144,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "RESERVE"
+        }
+      },
+      {
+        "id": "action_mxgt0cn3_62365",
+        "kind": "action",
+        "x": 800,
+        "y": 464,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "createMode": "pool",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt0cn3_62367",
+        "kind": "action",
+        "x": 1184,
+        "y": 480,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "RESERVE"
+        }
+      },
+      {
+        "id": "event_mxgt0cn3_62370",
+        "kind": "event",
+        "x": 32,
+        "y": 864,
+        "data": {
+          "abilityId": "florence_reaction_2",
+          "category": "Reaction",
+          "trigger": "ReserveToScrapyard",
+          "text": "(Reaction) If a Locomotive Steam \"Platform\" support send to your SY from reserve, draw a card."
+        }
+      },
+      {
+        "id": "action_mxgt0cn3_62371",
+        "kind": "action",
+        "x": 416,
+        "y": 848,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgt0cn4_62373",
+        "kind": "event",
+        "x": 32,
+        "y": 1184,
+        "data": {
+          "abilityId": "florence_unique_3",
+          "category": "Unique",
+          "text": "(Unique) When this card is deployed (including soft deploy), if you don't have The Iron Head in your reserve, create The Iron Head and place it to your reserve."
+        }
+      },
+      {
+        "id": "control_if_mxgt0cn4_62374",
+        "kind": "control_if",
+        "x": 800,
+        "y": 1296,
+        "data": {
+          "condition": "board.ally.count_name('The Iron Head') == 0",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgt0cn4_62376",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 1424,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "0"
+        }
+      },
+      {
+        "id": "let_var_mxgt0cn4_62378",
+        "kind": "let_var",
+        "x": 32,
+        "y": 1440,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('The Iron Head')"
+        }
+      },
+      {
+        "id": "action_mxgt0cn4_62380",
+        "kind": "action",
+        "x": 1184,
+        "y": 1264,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "The Iron Head",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt0cn4_62382",
+        "kind": "action",
+        "x": 1568,
+        "y": 1280,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "RESERVE"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt0cn3_62355",
+        "fp": "execOut",
+        "to": "control_if_mxgt0cn3_62356",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_mxgt0cn3_62358",
+        "fp": "boolOut",
+        "to": "control_if_mxgt0cn3_62356",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxgt0cn3_62356",
+        "fp": "thenOut",
+        "to": "action_mxgt0cn3_62360",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0cn3_62360",
+        "fp": "execOut",
+        "to": "action_mxgt0cn3_62362",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0cn3_62360",
+        "fp": "targetOut",
+        "to": "action_mxgt0cn3_62362",
+        "tp": "targetIn"
+      },
+      {
+        "from": "control_if_mxgt0cn3_62356",
+        "fp": "elseOut",
+        "to": "action_mxgt0cn3_62365",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0cn3_62365",
+        "fp": "execOut",
+        "to": "action_mxgt0cn3_62367",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0cn3_62365",
+        "fp": "targetOut",
+        "to": "action_mxgt0cn3_62367",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgt0cn3_62370",
+        "fp": "execOut",
+        "to": "action_mxgt0cn3_62371",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgt0cn4_62373",
+        "fp": "execOut",
+        "to": "control_if_mxgt0cn4_62374",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgt0cn4_62376",
+        "fp": "boolOut",
+        "to": "control_if_mxgt0cn4_62374",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgt0cn4_62378",
+        "fp": "varOut",
+        "to": "cond_compare_mxgt0cn4_62376",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgt0cn4_62374",
+        "fp": "thenOut",
+        "to": "action_mxgt0cn4_62380",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0cn4_62380",
+        "fp": "execOut",
+        "to": "action_mxgt0cn4_62382",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0cn4_62380",
+        "fp": "targetOut",
+        "to": "action_mxgt0cn4_62382",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Create a Locomotive Steam \"Platform\" support with a cost of 3 or less, place it to your reserve. Overgold(1): Create a costs 5 or less instead. If a Locomotive Steam \"Platform\" support send to your SY from reserve, draw a card. When this card is deployed (including soft deploy), if you don't have The Iron Head in your reserve, create The Iron Head and place it to your reserve."
+}

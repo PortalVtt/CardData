@@ -1,0 +1,162 @@
+{
+  "id": "bloodclaw-direwolf",
+  "sequenceId": 383,
+  "name": "Bloodclaw Direwolf",
+  "type": "Unit",
+  "group": "Lycan Maid",
+  "cost": {
+    "regular": 5,
+    "gold": 3
+  },
+  "stats": {
+    "atk": 5,
+    "hp": 6
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/9379883655310015321/E56AFF5DC052B4BAC7E2D095F8B0589807774889/",
+  "abilities": [
+    {
+      "id": "bloodclaw_direwolf_reaction_1",
+      "type": "Reaction",
+      "trigger": "Strike(Before)",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "destroy",
+          "target": "enemy_in_lane"
+        }
+      ],
+      "text": "Strike(Before): If the HP of an enemy card in this lane is equal to or less than this card's ATK, destroy the enemy card in this lane instead of striking."
+    },
+    {
+      "id": "bloodclaw_direwolf_demise_2",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Lycan Maid",
+            "max_cost": 3
+          }
+        },
+        {
+          "action": "deploy",
+          "target": "searched_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": true
+        }
+      ],
+      "text": "Soft deploy a Lycan Maid with a cost of 3 or less from your SY."
+    },
+    {
+      "id": "bloodclaw_direwolf_unique_3",
+      "type": "Unique",
+      "text": "You can send an allied with a cost of 3 or higher to SY to subtract 3 from this gold cost to deploy it."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "st128k:713",
+    "nodes": [
+      {
+        "id": "event_mxgt0m61_65288",
+        "kind": "event",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "abilityId": "bloodclaw_direwolf_reaction_1",
+          "category": "Reaction",
+          "trigger": "Strike(Before)",
+          "text": "(Reaction) Strike(Before): If the HP of an enemy card in this lane is equal to or less than this card's ATK, destroy the enemy card in this lane instead of striking."
+        }
+      },
+      {
+        "id": "action_mxgt0m61_65289",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "destroy",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgt0m61_65291",
+        "kind": "event",
+        "x": 32,
+        "y": 448,
+        "data": {
+          "abilityId": "bloodclaw_direwolf_demise_2",
+          "category": "Demise",
+          "text": "(Demise) Soft deploy a Lycan Maid with a cost of 3 or less from your SY."
+        }
+      },
+      {
+        "id": "action_mxgt0m61_65292",
+        "kind": "action",
+        "x": 416,
+        "y": 384,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Lycan Maid",
+          "costFilterMode": "max",
+          "poolMaxCost": "3",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt0m61_65294",
+        "kind": "action",
+        "x": 800,
+        "y": 416,
+        "data": {
+          "actionType": "deploy",
+          "softDeploy": true
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt0m61_65288",
+        "fp": "execOut",
+        "to": "action_mxgt0m61_65289",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgt0m61_65291",
+        "fp": "execOut",
+        "to": "action_mxgt0m61_65292",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0m61_65292",
+        "fp": "execOut",
+        "to": "action_mxgt0m61_65294",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0m61_65292",
+        "fp": "targetOut",
+        "to": "action_mxgt0m61_65294",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Strike(Before): If the HP of an enemy card in this lane is equal to or less than this card's ATK, destroy the enemy card in this lane instead of striking. Soft deploy a Lycan Maid with a cost of 3 or less from your SY. You can send an allied with a cost of 3 or higher to SY to subtract 3 from this gold cost to deploy it."
+}

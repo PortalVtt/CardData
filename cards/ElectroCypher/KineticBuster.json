@@ -1,0 +1,300 @@
+{
+  "id": "kinetic-buster",
+  "sequenceId": 322,
+  "name": "Kinetic Buster",
+  "type": "Unit",
+  "group": "Electro Cypher",
+  "cost": {
+    "regular": 5
+  },
+  "stats": {
+    "atk": 4,
+    "hp": 5
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/10976849533176080438/211CFC51DEC133A6535366BDC116B0080CE17887/",
+  "abilities": [
+    {
+      "id": "kinetic_buster_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": "2 + context.holding_overgold"
+        }
+      ],
+      "text": "Add 2 counters to this card. Overgold(X): add X more counters."
+    },
+    {
+      "id": "kinetic_buster_reaction_2",
+      "type": "Reaction",
+      "trigger": "Strike(Before)",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "c_strike",
+          "snapshot_mode": "target_stats",
+          "metric": "counters"
+        },
+        {
+          "action": "counter",
+          "target": "self",
+          "value": "-self.counters"
+        },
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": "snapshot.c_strike",
+          "hp": 0,
+          "duration": "strike"
+        }
+      ],
+      "text": "Strike(Before): You can remove all counters on this card, gain +X/+0 until the end of this strike. X is equal to removed counters."
+    },
+    {
+      "id": "kinetic_buster_reaction_3",
+      "type": "Reaction",
+      "trigger": "CardDestroyed",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": 1
+        }
+      ],
+      "text": "Whenever cards are destroyed, add counters to this card equal to destroyed cards.",
+      "triggerDestroyScope": "self",
+      "triggerDestroyCause": "any"
+    },
+    {
+      "id": "kinetic_buster_passive_4",
+      "type": "Passive",
+      "text": "Strike(Clash): If this card's ATK is more than the enemy's HP, deal damage to the enemy commander equal to the difference."
+    },
+    {
+      "id": "kinetic_buster_passive_5",
+      "type": "Passive",
+      "text": "Whenever cards are destroyed, add counters to this card equal to destroyed cards."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1grhb1v:1365",
+    "nodes": [
+      {
+        "id": "event_mxgsonhc_43026",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "kinetic_buster_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Add 2 counters to this card. Overgold(X): add X more counters."
+        }
+      },
+      {
+        "id": "action_mxgsonhc_43027",
+        "kind": "action",
+        "x": 800,
+        "y": 128,
+        "data": {
+          "actionType": "counter",
+          "value": "2 + context.holding_overgold",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgsonhc_43029",
+        "kind": "math_expr",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "valA": "2",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "board_data_mxgsonhc_43031",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "context.holding_overgold"
+        }
+      },
+      {
+        "id": "event_mxgsonhc_43033",
+        "kind": "event",
+        "x": 32,
+        "y": 592,
+        "data": {
+          "abilityId": "kinetic_buster_reaction_2",
+          "category": "Reaction",
+          "trigger": "Strike(Before)",
+          "text": "(Reaction) Strike(Before): You can remove all counters on this card, gain +X/+0 until the end of this strike. X is equal to removed counters."
+        }
+      },
+      {
+        "id": "snapshot_data_mxgsonhc_43034",
+        "kind": "snapshot_data",
+        "x": 416,
+        "y": 576,
+        "data": {
+          "snapshotKey": "c_strike",
+          "snapshotMode": "target_stats",
+          "metric": "counters"
+        }
+      },
+      {
+        "id": "action_mxgsonhc_43036",
+        "kind": "action",
+        "x": 800,
+        "y": 688,
+        "data": {
+          "actionType": "counter",
+          "value": "-self.counters",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "let_var_mxgsonhc_43038",
+        "kind": "let_var",
+        "x": 416,
+        "y": 880,
+        "data": {
+          "leftOperand": "-self.counters",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "-self.counters"
+        }
+      },
+      {
+        "id": "action_mxgsonhc_43040",
+        "kind": "action",
+        "x": 1184,
+        "y": 768,
+        "data": {
+          "actionType": "buff",
+          "atk": "snapshot.c_strike",
+          "hp": 0,
+          "duration": "strike",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgsonhc_43042",
+        "kind": "board_data",
+        "x": 800,
+        "y": 1024,
+        "data": {
+          "field": "snapshot.c_strike"
+        }
+      },
+      {
+        "id": "event_mxgsonhc_43044",
+        "kind": "event",
+        "x": 32,
+        "y": 1328,
+        "data": {
+          "abilityId": "kinetic_buster_reaction_3",
+          "category": "Reaction",
+          "trigger": "CardDestroyed",
+          "triggerDestroyScope": "self",
+          "text": "(Passive) Whenever cards are destroyed, add counters to this card equal to destroyed cards."
+        }
+      },
+      {
+        "id": "action_mxgsonhc_43045",
+        "kind": "action",
+        "x": 416,
+        "y": 1312,
+        "data": {
+          "actionType": "counter",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsonhc_43026",
+        "fp": "execOut",
+        "to": "action_mxgsonhc_43027",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgsonhc_43029",
+        "fp": "varOut",
+        "to": "action_mxgsonhc_43027",
+        "tp": "valIn"
+      },
+      {
+        "from": "board_data_mxgsonhc_43031",
+        "fp": "varOut",
+        "to": "math_expr_mxgsonhc_43029",
+        "tp": "valIn2"
+      },
+      {
+        "from": "event_mxgsonhc_43033",
+        "fp": "execOut",
+        "to": "snapshot_data_mxgsonhc_43034",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_mxgsonhc_43034",
+        "fp": "execOut",
+        "to": "action_mxgsonhc_43036",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "let_var_mxgsonhc_43038",
+        "fp": "varOut",
+        "to": "action_mxgsonhc_43036",
+        "tp": "valIn"
+      },
+      {
+        "from": "action_mxgsonhc_43036",
+        "fp": "execOut",
+        "to": "action_mxgsonhc_43040",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgsonhc_43042",
+        "fp": "varOut",
+        "to": "action_mxgsonhc_43040",
+        "tp": "atkIn"
+      },
+      {
+        "from": "event_mxgsonhc_43044",
+        "fp": "execOut",
+        "to": "action_mxgsonhc_43045",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Add 2 counters to this card. Overgold(X): add X more counters. Strike(Before): You can remove all counters on this card, gain +X/+0 until the end of this strike. X is equal to removed counters. Strike(Clash): If this card's ATK is more than the enemy's HP, deal damage to the enemy commander equal to the difference. Whenever cards are destroyed, add counters to this card equal to destroyed cards."
+}

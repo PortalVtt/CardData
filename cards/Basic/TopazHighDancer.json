@@ -1,0 +1,449 @@
+{
+  "id": "topaz-high-dancer",
+  "sequenceId": 21,
+  "name": "Topaz High Dancer",
+  "type": "Unit",
+  "group": "Basic",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 1,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14551225017080606151/8D9BB097DC5624271D5B46EAD6D6969513E3E307/",
+  "imageSources": [
+    "1YbYz3k8AqCNhmFPkg5CU4X1x_rtkTWL6",
+    "https://lh3.googleusercontent.com/d/1YbYz3k8AqCNhmFPkg5CU4X1x_rtkTWL6=w480"
+  ],
+  "abilities": [
+    {
+      "id": "topaz_high_dancer_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "pay": {
+        "cost": 1,
+        "forced": true
+      },
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "unit",
+            "name": "High Dancer"
+          },
+          "filter": "contains(name, 'High Dancer') and type == 'UNIT' and name != 'Topaz High Dancer'"
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND",
+          "to_side": "self"
+        }
+      ],
+      "text": "Cost(1): Add a unit named \"High Dancer\" that isn't Topaz High Dancer from your Deck to your hand."
+    },
+    {
+      "id": "topaz_high_dancer_reaction_2",
+      "type": "Reaction",
+      "trigger": "ArrivalActivated",
+      "textDisplayOnly": true,
+      "require": "commander.arrivals_this_turn == 2",
+      "run": [
+        {
+          "action": "buff",
+          "target": "all_allies",
+          "atk": 0,
+          "hp": 1,
+          "permanent": true
+        }
+      ],
+      "text": "When your effect of (Arrival) is activated a 2nd time this turn, all allied units gain +0/+1 (Passive) When a unit named \"High Dancer\" is deployed, if you have 3 allied \"High Dancer\" units with different names on the battlefield (except High Dancer God). You can void them and then Create a High Dancer God. Deploy it."
+    },
+    {
+      "id": "topaz_high_dancer_passive_3",
+      "type": "Passive",
+      "trigger": "Deploy",
+      "textDisplayOnly": true,
+      "require": "ally_distinct_names_count('High Dancer', 'High Dancer God') >= 3",
+      "run": [
+        {
+          "for_each": {
+            "select": "all_allies",
+            "where": "contains(target.name, 'High Dancer') and target.name != 'High Dancer God'",
+            "distinct_by": "name",
+            "limit": 3
+          },
+          "run": [
+            {
+              "action": "move_zone",
+              "target": "target",
+              "to_zone": "VOID",
+              "to_side": "self"
+            }
+          ]
+        },
+        {
+          "action": "create_token",
+          "card_id": "High Dancer God",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "When a unit named \"High Dancer\" is deployed, if you have 3 allied \"High Dancer\" units with different names on the battlefield (except High Dancer God). You can void them and then Create a High Dancer God. Deploy it.",
+      "triggerFilterType": "unit"
+    },
+    {
+      "id": "topaz_high_dancer_arrival_4",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "text": "is activated a 2nd time this turn, all allied units gain +0/+1"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1n7kdjw:1772",
+    "nodes": [
+      {
+        "id": "event_mxil2lqt_7529",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "abilityId": "topaz_high_dancer_arrival_1",
+          "category": "Arrival",
+          "text": "Cost(1): Add a unit named \"High Dancer\" that isn't Topaz High Dancer from your Deck to your hand."
+        }
+      },
+      {
+        "id": "pay_mxil2lqt_7530",
+        "kind": "pay",
+        "x": 416,
+        "y": 96,
+        "data": {
+          "costType": "cost",
+          "amount": 1
+        }
+      },
+      {
+        "id": "action_mxil2lqt_7532",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "stealMode": "deck_top",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "filter": "contains(name, 'High Dancer') and type == 'UNIT' and name != 'Topaz High Dancer'",
+          "poolType": "unit",
+          "poolNameContains": "High Dancer",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxil2lqt_7534",
+        "kind": "action",
+        "x": 1184,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "target": "searched_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "event_mxil2lqt_7537",
+        "kind": "event",
+        "x": 32,
+        "y": 512,
+        "data": {
+          "abilityId": "topaz_high_dancer_reaction_2",
+          "category": "Reaction",
+          "trigger": "ArrivalActivated",
+          "text": "When your effect of",
+          "minActivationsThisTurn": 2
+        }
+      },
+      {
+        "id": "control_if_mxil2lqt_7538",
+        "kind": "control_if",
+        "x": 800,
+        "y": 752,
+        "data": {
+          "condition": "commander.arrivals_this_turn >= 2",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxil2lqt_7540",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 912,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "2"
+        }
+      },
+      {
+        "id": "board_data_mxil2lqt_7542",
+        "kind": "board_data",
+        "x": 32,
+        "y": 928,
+        "data": {
+          "field": "commander.arrivals_this_turn"
+        }
+      },
+      {
+        "id": "action_mxil2lqt_7544",
+        "kind": "action",
+        "x": 1184,
+        "y": 672,
+        "data": {
+          "actionType": "buff",
+          "target": "all_allies",
+          "atk": 0,
+          "hp": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxil2lqt_7546",
+        "kind": "event",
+        "x": 32,
+        "y": 1168,
+        "data": {
+          "abilityId": "topaz_high_dancer_passive_3",
+          "category": "Passive",
+          "trigger": "Deploy",
+          "triggerFilterType": "unit",
+          "text": "When a unit named \"High Dancer\" is deployed, if you have 3 allied \"High Dancer\" units with different names on the battlefield (except High Dancer God). You can void them and then Create a High Dancer God. Deploy it."
+        }
+      },
+      {
+        "id": "control_if_mxil2lqt_7547",
+        "kind": "control_if",
+        "x": 416,
+        "y": 1504,
+        "data": {
+          "condition": "ally_distinct_names_count('High Dancer', 'High Dancer God') >= 3",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_check_mxil2lqt_7549",
+        "kind": "cond_check",
+        "x": 32,
+        "y": 1712,
+        "data": {
+          "checkKind": "ally_distinct_names_count",
+          "param1": "High Dancer",
+          "param2": "High Dancer God",
+          "count": 3
+        }
+      },
+      {
+        "id": "control_loop_mxil2lqt_7551",
+        "kind": "control_loop",
+        "x": 800,
+        "y": 1488,
+        "data": {
+          "loopType": "for_each",
+          "countOrExpr": "1",
+          "where": "contains(target.name, 'High Dancer') and target.name != 'High Dancer God'",
+          "distinctBy": "name",
+          "limit": 3
+        }
+      },
+      {
+        "id": "action_mxil2lqt_7553",
+        "kind": "action",
+        "x": 1184,
+        "y": 1792,
+        "data": {
+          "actionType": "move_zone",
+          "target": "target",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "VOID",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_mxil2lqt_7555",
+        "kind": "action",
+        "x": 1184,
+        "y": 1456,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "High Dancer God",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxil2lqt_7557",
+        "kind": "action",
+        "x": 1568,
+        "y": 1440,
+        "data": {
+          "actionType": "deploy",
+          "target": "created_cards",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxil2lqt_7560",
+        "kind": "event",
+        "x": 32,
+        "y": 2064,
+        "data": {
+          "abilityId": "topaz_high_dancer_arrival_4",
+          "category": "Arrival",
+          "text": "is activated a 2nd time this turn, all allied units gain +0/+1"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxil2lqt_7529",
+        "fp": "execOut",
+        "to": "pay_mxil2lqt_7530",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxil2lqt_7530",
+        "fp": "execOut",
+        "to": "action_mxil2lqt_7532",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxil2lqt_7532",
+        "fp": "execOut",
+        "to": "action_mxil2lqt_7534",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxil2lqt_7532",
+        "fp": "targetOut",
+        "to": "action_mxil2lqt_7534",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxil2lqt_7537",
+        "fp": "execOut",
+        "to": "control_if_mxil2lqt_7538",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxil2lqt_7540",
+        "fp": "boolOut",
+        "to": "control_if_mxil2lqt_7538",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxil2lqt_7542",
+        "fp": "varOut",
+        "to": "cond_compare_mxil2lqt_7540",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxil2lqt_7538",
+        "fp": "thenOut",
+        "to": "action_mxil2lqt_7544",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxil2lqt_7546",
+        "fp": "execOut",
+        "to": "control_if_mxil2lqt_7547",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_check_mxil2lqt_7549",
+        "fp": "boolOut",
+        "to": "control_if_mxil2lqt_7547",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxil2lqt_7547",
+        "fp": "thenOut",
+        "to": "control_loop_mxil2lqt_7551",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_loop_mxil2lqt_7551",
+        "fp": "bodyOut",
+        "to": "action_mxil2lqt_7553",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_loop_mxil2lqt_7551",
+        "fp": "nextOut",
+        "to": "action_mxil2lqt_7555",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxil2lqt_7555",
+        "fp": "execOut",
+        "to": "action_mxil2lqt_7557",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxil2lqt_7555",
+        "fp": "targetOut",
+        "to": "action_mxil2lqt_7557",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Cost(1): Add a unit named \"High Dancer\" that isn't Topaz High Dancer from your Deck to your hand. When your effect of (Arrival) is activated a 2nd time this turn, all allied units gain +0/+1 (Passive) When a unit named \"High Dancer\" is deployed, if you have 3 allied \"High Dancer\" units with different names on the battlefield (except High Dancer God). You can void them and then Create a High Dancer God. Deploy it."
+}

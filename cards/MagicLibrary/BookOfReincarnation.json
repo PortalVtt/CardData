@@ -1,0 +1,254 @@
+{
+  "id": "book-of-reincarnation",
+  "sequenceId": 1049,
+  "name": "Book of Reincarnation",
+  "type": "Support",
+  "group": "Magic Library",
+  "cost": {
+    "regular": 1
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14331494504989657559/4238825545FE9D75E1F34810575AEA68609A63D3/",
+  "abilities": [
+    {
+      "id": "book_of_reincarnation_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "commander.scrapyard_count >= 1",
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "name": "Book of Reincarnation"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            },
+            {
+              "action": "move_zone",
+              "target": "self",
+              "to_zone": "VOID",
+              "to_side": "self"
+            }
+          ],
+          "else": [
+            {
+              "action": "search",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "type": "unit",
+                "max_cost": 4
+              }
+            },
+            {
+              "action": "deploy",
+              "target": "searched_cards",
+              "to_zone": "BATTLEFIELD",
+              "soft_deploy": false
+            }
+          ]
+        }
+      ],
+      "text": "If you have a Book of Reincarnation in your SY, add it to your hand then void this card. If you don't have. Cost(2): Deploy a unit costs 4 or less from your SY."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "rj8ll5:775",
+    "nodes": [
+      {
+        "id": "event_mxgt1kow_67623",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "book_of_reincarnation_play_1",
+          "category": "Play",
+          "text": "If you have a Book of Reincarnation in your SY, add it to your hand then void this card. \nIf you don't have. Cost(2): Deploy a unit costs 4 or less from your SY."
+        }
+      },
+      {
+        "id": "control_if_mxgt1kow_67624",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "commander.scrapyard_count >= 1"
+        }
+      },
+      {
+        "id": "cond_compare_mxgt1kow_67626",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgt1kow_67628",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "commander.scrapyard_count"
+        }
+      },
+      {
+        "id": "action_mxgt1kox_67630",
+        "kind": "action",
+        "x": 1184,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Book of Reincarnation",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt1kox_67632",
+        "kind": "action",
+        "x": 1568,
+        "y": 96,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "action_mxgt1kox_67635",
+        "kind": "action",
+        "x": 1952,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "VOID",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_mxgt1kox_67637",
+        "kind": "action",
+        "x": 1184,
+        "y": 480,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolType": "unit",
+          "costFilterMode": "max",
+          "poolMaxCost": "4",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt1kox_67639",
+        "kind": "action",
+        "x": 1568,
+        "y": 512,
+        "data": {
+          "actionType": "deploy"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt1kow_67623",
+        "fp": "execOut",
+        "to": "control_if_mxgt1kow_67624",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgt1kow_67626",
+        "fp": "boolOut",
+        "to": "control_if_mxgt1kow_67624",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgt1kow_67628",
+        "fp": "varOut",
+        "to": "cond_compare_mxgt1kow_67626",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgt1kow_67624",
+        "fp": "thenOut",
+        "to": "action_mxgt1kox_67630",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1kox_67630",
+        "fp": "execOut",
+        "to": "action_mxgt1kox_67632",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1kox_67630",
+        "fp": "targetOut",
+        "to": "action_mxgt1kox_67632",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt1kox_67632",
+        "fp": "execOut",
+        "to": "action_mxgt1kox_67635",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxgt1kow_67624",
+        "fp": "elseOut",
+        "to": "action_mxgt1kox_67637",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1kox_67637",
+        "fp": "execOut",
+        "to": "action_mxgt1kox_67639",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1kox_67637",
+        "fp": "targetOut",
+        "to": "action_mxgt1kox_67639",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "If you have a Book of Reincarnation in your SY, add it to your hand then void this card. If you don't have. Cost(2): Deploy a unit costs 4 or less from your SY."
+}

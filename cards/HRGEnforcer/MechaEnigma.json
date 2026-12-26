@@ -1,0 +1,372 @@
+{
+  "id": "mecha-enigma",
+  "sequenceId": 1001,
+  "name": "Mecha Enigma",
+  "type": "Unit",
+  "group": "HRG Enforcer",
+  "cost": {
+    "regular": 3,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 4,
+    "hp": 4
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17001048903818389712/B0C792BD0359E3FAAF39FA139E08BFFE204DE142/",
+  "abilities": [
+    {
+      "id": "mecha_enigma_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_in_lane",
+          "value": 3
+        },
+        {
+          "action": "damage",
+          "target": {
+            "select": "all_enemies",
+            "lane_filter": [
+              {
+                "kind": "adjacent"
+              }
+            ],
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit",
+                  "building"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "relative_slots",
+                "slots": {
+                  "left": true,
+                  "right": true
+                }
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          },
+          "value": 2
+        }
+      ],
+      "text": "Deal 3 damage to an enemy card in this lane and 2 damage to all enemies card in the adjacent lane"
+    },
+    {
+      "id": "mecha_enigma_unique_2",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "board.ally.count_name('Rabina the Attacker') >= 1",
+          "then": [
+            {
+              "action": "move_zone",
+              "target": {
+                "select": "any_ally",
+                "pick_policy": "player",
+                "target_spec": {
+                  "scope": {
+                    "side": "ally",
+                    "kinds": [
+                      "unit"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "any"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "player",
+                    "count": 1
+                  },
+                  "order": {}
+                }
+              },
+              "to_zone": "RESERVE",
+              "to_side": "self"
+            }
+          ],
+          "else": [
+            {
+              "action": "move_zone",
+              "target": "self",
+              "to_zone": "HAND",
+              "to_side": "self"
+            }
+          ]
+        }
+      ],
+      "text": "When this card is deployed from your hand, you must send an allied Rabina the Attacker to your reserve. If you can't, add this card to your hand."
+    },
+    {
+      "id": "mecha_enigma_unique_3",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "text": "This card can be transformed into Enigma R Machina."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "czelpw:1385",
+    "nodes": [
+      {
+        "id": "event_my1ia3rc_1779",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "mecha_enigma_arrival_1",
+          "category": "Arrival",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Deal 3 damage to an enemy card in this lane and 2 damage to all enemies card in the adjacent lane"
+        }
+      },
+      {
+        "id": "action_my1ia3rc_1780",
+        "kind": "action",
+        "x": 416,
+        "y": 64,
+        "data": {
+          "actionType": "damage",
+          "value": 3,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 3
+        }
+      },
+      {
+        "id": "action_my1ia3rc_1782",
+        "kind": "action",
+        "x": 800,
+        "y": 64,
+        "data": {
+          "actionType": "damage",
+          "target": "all_enemies",
+          "value": 2,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 2,
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "left": true,
+                "right": true
+              }
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "event_my1ia3rc_1784",
+        "kind": "event",
+        "x": 32,
+        "y": 416,
+        "data": {
+          "abilityId": "mecha_enigma_unique_2",
+          "category": "Unique",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "When this card is deployed from your hand, you must send an allied Rabina the Attacker to your reserve. If you can't, add this card to your hand."
+        }
+      },
+      {
+        "id": "control_if_my1ia3rc_1785",
+        "kind": "control_if",
+        "x": 800,
+        "y": 656,
+        "data": {
+          "condition": "board.ally.count_name('Rabina the Attacker') >= 1"
+        }
+      },
+      {
+        "id": "cond_compare_my1ia3rc_1787",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 800,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "let_var_my1ia3rc_1789",
+        "kind": "let_var",
+        "x": 32,
+        "y": 816,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Rabina the Attacker')"
+        }
+      },
+      {
+        "id": "action_my1ia3rc_1791",
+        "kind": "action",
+        "x": 1184,
+        "y": 640,
+        "data": {
+          "actionType": "move_zone",
+          "target": "any_ally",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "RESERVE",
+          "toSide": "self",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0,
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "action_my1ia3rd_1793",
+        "kind": "action",
+        "x": 1184,
+        "y": 896,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "HAND",
+          "toSide": "self",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "event_my1ia3rd_1795",
+        "kind": "event",
+        "x": 32,
+        "y": 1232,
+        "data": {
+          "abilityId": "mecha_enigma_unique_3",
+          "category": "Unique",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "When this card is transformed by an HRG Enforcer card's effect, transform this card into Enigma R Machina."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_my1ia3rc_1779",
+        "fp": "execOut",
+        "to": "action_my1ia3rc_1780",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my1ia3rc_1780",
+        "fp": "execOut",
+        "to": "action_my1ia3rc_1782",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my1ia3rc_1784",
+        "fp": "execOut",
+        "to": "control_if_my1ia3rc_1785",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my1ia3rc_1787",
+        "fp": "boolOut",
+        "to": "control_if_my1ia3rc_1785",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_my1ia3rc_1789",
+        "fp": "varOut",
+        "to": "cond_compare_my1ia3rc_1787",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_my1ia3rc_1785",
+        "fp": "thenOut",
+        "to": "action_my1ia3rc_1791",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my1ia3rc_1785",
+        "fp": "elseOut",
+        "to": "action_my1ia3rd_1793",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Deal 3 damage to an enemy card in this lane and 2 damage to all enemies card in the adjacent lane When this card is deployed from your hand, you must send an allied Rabina the Attacker to your reserve. If you can't, add this card to your hand. This card can be transformed into Enigma R Machina."
+}

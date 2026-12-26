@@ -1,0 +1,144 @@
+{
+  "id": "enhance-pillar",
+  "sequenceId": 223,
+  "name": "Enhance Pillar",
+  "type": "Building",
+  "group": "Exotic Obelisk",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12014193806211435358/0B798523E14E1F9C283AD412EA6DF81B8B26C629/",
+  "abilities": [
+    {
+      "id": "enhance_pillar_passive_1",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": {
+          "select": "all_allies",
+          "lane_filter": [
+            {
+              "kind": "adjacent"
+            }
+          ],
+          "where": "target.type == 'BUILDING'",
+          "target_spec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "building"
+              ],
+              "zones": [
+                "board"
+              ]
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "left": true,
+                "right": true
+              }
+            },
+            "filter": {},
+            "pick": {
+              "policy": "all"
+            },
+            "order": {}
+          },
+          "group": "Exotic Obelisk"
+        },
+        "atk": 0,
+        "hp": 0,
+        "subMode": "ignite_continuous"
+      },
+      "text": "Continuously activates the (Unique) effect on all allied Exotic Obelisk buildings in the lane adjacent to this card. (The activation can't be stacked.)"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1cawirj:13",
+    "nodes": [
+      {
+        "id": "ev_p1",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "enhance_pillar_passive_1",
+          "category": "Passive",
+          "text": "Continuously activates the (Unique) effect on all allied Exotic Obelisk buildings in the lane adjacent to this card. (The activation can't be stacked.)"
+        }
+      },
+      {
+        "id": "f_grp",
+        "kind": "filter",
+        "x": 32,
+        "y": 260,
+        "data": {
+          "filterOp": "group",
+          "group": "Exotic Obelisk"
+        }
+      },
+      {
+        "id": "t_adj",
+        "kind": "target_select",
+        "x": 340,
+        "y": 220,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "building"
+              ]
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "left": true,
+                "right": true
+              }
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "a_ign",
+        "kind": "aura",
+        "x": 680,
+        "y": 80,
+        "data": {
+          "subMode": "ignite_continuous"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "f_grp",
+        "fp": "filterOut",
+        "to": "t_adj",
+        "tp": "filterIn"
+      },
+      {
+        "from": "t_adj",
+        "fp": "targetOut",
+        "to": "a_ign",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ev_p1",
+        "fp": "execOut",
+        "to": "a_ign",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Continuously activates the (Unique) effect on all allied Exotic Obelisk buildings in the lane adjacent to this card. (The activation can't be stacked.)"
+}

@@ -1,0 +1,309 @@
+{
+  "id": "history-eater",
+  "sequenceId": 113,
+  "name": "History Eater",
+  "type": "Unit",
+  "group": "Append",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16155351715053130160/F41DD096B5C465E479A2FE6D7601DC9BD1D21295/",
+  "abilities": [
+    {
+      "id": "history-eater_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "ui_steps": [
+        {
+          "id": "sec_mxydpbes_0_tyy",
+          "mode": "choice",
+          "options": [
+            {
+              "index": 0,
+              "label": "Send 3 cards from the top of any Deck to the owner's SY."
+            },
+            {
+              "index": 1,
+              "label": "Transform this card into History Creator."
+            }
+          ]
+        }
+      ],
+      "run": [
+        {
+          "if": "context.choice_index == 0",
+          "then": [
+            {
+              "action": "open_ui_modal",
+              "modalId": "ui_modal_mxzbhaft_16",
+              "uiSteps": [
+                {
+                  "id": "sec_mxydr9gl_0_deck",
+                  "mode": "choice",
+                  "options": [
+                    {
+                      "index": 0,
+                      "label": "Your Deck"
+                    },
+                    {
+                      "index": 1,
+                      "label": "Enemy Deck"
+                    }
+                  ]
+                }
+              ],
+              "midChain": true
+            },
+            {
+              "if": "context.choice_index == 0",
+              "then": [
+                {
+                  "action": "move_zone",
+                  "from_zone": "DECK",
+                  "value": 3,
+                  "to_zone": "SCRAPYARD",
+                  "to_side": "self"
+                }
+              ],
+              "else": [
+                {
+                  "if": "context.choice_index == 1",
+                  "then": [
+                    {
+                      "action": "move_zone",
+                      "from_owner": "enemy",
+                      "from_zone": "DECK",
+                      "value": 3,
+                      "to_zone": "SCRAPYARD",
+                      "to_side": "enemy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "if": "context.choice_index == 1",
+              "then": [
+                {
+                  "action": "transform",
+                  "target": "self",
+                  "into_card_id": "history-creator",
+                  "deploy": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Activate 1 of the following effects. - Send 3 cards from the top of any Deck to the owner's SY. - Transform this card into History Creator."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1hxgn8s:1257",
+    "nodes": [
+      {
+        "id": "event_mxzbhafq_7",
+        "kind": "event",
+        "x": 32,
+        "y": 64,
+        "data": {
+          "abilityId": "history-eater_arrival_1",
+          "category": "Arrival",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "If context.choice_index is 0, if context.choice_index is 0, send the top 3 cards of your Deck to SY. If context.choice_index is 1, send the top 3 cards of your Deck to the enemy's SY. If context.choice_index is 1, transform this card into \"History Creator\"."
+        }
+      },
+      {
+        "id": "ui_modal_mxzbhafr_8",
+        "kind": "ui_modal",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_mxydpbes_0_tyy",
+              "mode": "choice",
+              "promptMode": "choice",
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "X",
+              "target": "any_enemy",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterToken": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Send 3 cards from the top of any Deck to the owner's SY.",
+                "Transform this card into History Creator."
+              ],
+              "pickCount": 1,
+              "predictProperty": "type"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ui_modal_mxzbhaft_16",
+        "kind": "ui_modal",
+        "x": 992,
+        "y": 48,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_mxydr9gl_0_deck",
+              "mode": "choice",
+              "promptMode": "choice",
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "X",
+              "target": "any_enemy",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterToken": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Your Deck",
+                "Enemy Deck"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type"
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_mxzbhafu_24",
+        "kind": "action",
+        "x": 1456,
+        "y": 16,
+        "data": {
+          "actionType": "move_zone",
+          "value": 3,
+          "fromZone": "DECK",
+          "stealMode": "deck_top",
+          "toZone": "SCRAPYARD",
+          "toSide": "self",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0,
+          "count": 3
+        }
+      },
+      {
+        "id": "action_mxzbhafu_32",
+        "kind": "action",
+        "x": 1456,
+        "y": 256,
+        "data": {
+          "actionType": "move_zone",
+          "value": 3,
+          "fromZone": "DECK",
+          "stealMode": "deck_top",
+          "toZone": "SCRAPYARD",
+          "toSide": "enemy",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0,
+          "count": 3
+        }
+      },
+      {
+        "id": "action_mxzbhafu_40",
+        "kind": "action",
+        "x": 960,
+        "y": 448,
+        "data": {
+          "actionType": "transform",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoCardId": "history-creator",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "deployOnTransform": true
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxzbhafq_7",
+        "fp": "execOut",
+        "to": "ui_modal_mxzbhafr_8",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxzbhafr_8",
+        "fp": "optOut1",
+        "to": "ui_modal_mxzbhaft_16",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxzbhafr_8",
+        "fp": "optOut2",
+        "to": "action_mxzbhafu_40",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxzbhaft_16",
+        "fp": "optOut2",
+        "to": "action_mxzbhafu_32",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxzbhaft_16",
+        "fp": "optOut1",
+        "to": "action_mxzbhafu_24",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Activate 1 of the following effects. - Send 3 cards from the top of any Deck to the owner's SY. - Transform this card into History Creator."
+}

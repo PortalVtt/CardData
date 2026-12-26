@@ -1,0 +1,203 @@
+{
+  "id": "nobleman",
+  "sequenceId": 24,
+  "name": "Nobleman",
+  "type": "Unit",
+  "group": "Basic",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11629481702818890016/B80980A85F423A9D94AD4B180BFF3952BC4E8237/",
+  "imageSources": [
+    "13TJBQ_DUxaqbx6Hyvb0mJ3bt7Nq6gAyn",
+    "https://lh3.googleusercontent.com/d/13TJBQ_DUxaqbx6Hyvb0mJ3bt7Nq6gAyn=w480"
+  ],
+  "abilities": [
+    {
+      "id": "nobleman_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "ui_steps": [
+        {
+          "id": "sec_mx6cnugn_0_qyb",
+          "mode": "void_coin",
+          "amountExpr": 1
+        }
+      ],
+      "run": [
+        {
+          "action": "void_die",
+          "ask": true,
+          "value": 1
+        },
+        {
+          "if": "context.overgold >= 3",
+          "then": [
+            {
+              "action": "gain_die",
+              "tier": 3,
+              "value": 1,
+              "zone": "used",
+              "temporary": false
+            }
+          ],
+          "else": [
+            {
+              "action": "gain_die",
+              "tier": 2,
+              "value": 1,
+              "zone": "used",
+              "temporary": false
+            }
+          ]
+        }
+      ],
+      "text": "Dice(1): Gain a used T2 dice. Overgold(3): Gain T3 dice instead."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "4g5c3z:464",
+    "nodes": [
+      {
+        "id": "event_mxyjlvga_7",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "nobleman_arrival_1",
+          "category": "Arrival",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Dice(1): Gain a used T2 dice. Overgold(3): Gain T3 dice instead."
+        }
+      },
+      {
+        "id": "ui_modal_mxyjlvgb_8",
+        "kind": "ui_modal",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_mx6cnugn_0_qyb",
+              "mode": "void_coin",
+              "promptMode": "void_coin",
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": 1,
+              "target": "any_enemy",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterToken": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pay_mxyjlvgd_12",
+        "kind": "pay",
+        "x": 1216,
+        "y": 48,
+        "data": {
+          "costType": "overgold",
+          "amount": 3,
+          "optional": true
+        }
+      },
+      {
+        "id": "action_mxyjlvgd_14",
+        "kind": "action",
+        "x": 1600,
+        "y": 64,
+        "data": {
+          "actionType": "gain_die",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "tier": 3,
+          "dieZone": "used",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxyjlvgd_16",
+        "kind": "action",
+        "x": 1600,
+        "y": 304,
+        "data": {
+          "actionType": "gain_die",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "tier": 2,
+          "dieZone": "used",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxyjlvga_7",
+        "fp": "execOut",
+        "to": "ui_modal_mxyjlvgb_8",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxyjlvgd_12",
+        "fp": "execOut",
+        "to": "action_mxyjlvgd_14",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxyjlvgd_12",
+        "fp": "failOut",
+        "to": "action_mxyjlvgd_16",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxyjlvgb_8",
+        "fp": "execOut",
+        "to": "pay_mxyjlvgd_12",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Dice(1): Gain a used T2 dice. Overgold(3): Gain T3 dice instead."
+}

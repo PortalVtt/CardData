@@ -1,0 +1,366 @@
+{
+  "id": "sylvia-midnight",
+  "sequenceId": 499,
+  "name": "Sylvia Midnight",
+  "type": "Unit",
+  "group": "Locomotive Steam",
+  "cost": {
+    "regular": 3,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 0,
+    "hp": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14594763278910027449/39FB58D0A085C89A7E40E903DF5E2018CE471EF5/",
+  "abilities": [
+    {
+      "id": "sylvia_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "create_pool": {
+            "token_mode": "tokens_only",
+            "random": true,
+            "group": "Locomotive Steam"
+          },
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "RESERVE",
+          "soft_deploy": false
+        }
+      ],
+      "text": "Create a Locomotive Steam \"Platform\" support that costs 5 or less, place it to your reserve."
+    },
+    {
+      "id": "sylvia_passive_2",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": "X",
+          "hp": 0,
+          "duration": "turn"
+        }
+      ],
+      "aura": {
+        "target": "self",
+        "atk": "ceil((board.ally.count_group('Locomotive Steam')) / 2)",
+        "hp": 0
+      },
+      "text": "Gain +X/+0 X is equal to half of the total cost of Locomotive Steam \"Platform\" supports in your reserve. (rounded up) (Unique) When this card is deployed (including soft deploy), if you don't have The Iron Head in your reserve, create The Iron Head and place it to your reserve."
+    },
+    {
+      "id": "sylvia_unique_3",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "require": "board.ally.count_name('The Iron Head') == 0",
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "The Iron Head",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "RESERVE",
+          "soft_deploy": false
+        }
+      ],
+      "text": "When this card is deployed (including soft deploy), if you don't have The Iron Head in your reserve, create The Iron Head and place it to your reserve."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "oerwkr:1250",
+    "nodes": [
+      {
+        "id": "event_mxgt0dh4_62938",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "sylvia_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Create a Locomotive Steam \"Platform\" support that costs 5 or less, place it to your reserve."
+        }
+      },
+      {
+        "id": "action_mxgt0dh4_62939",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "createMode": "pool",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt0dh4_62941",
+        "kind": "action",
+        "x": 800,
+        "y": 48,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "RESERVE"
+        }
+      },
+      {
+        "id": "event_mxgt0dh4_62944",
+        "kind": "event",
+        "x": 32,
+        "y": 416,
+        "data": {
+          "abilityId": "sylvia_passive_2",
+          "category": "Passive",
+          "text": "(Passive) Gain +X/+0 X is equal to half of the total cost of Locomotive Steam \"Platform\" supports in your reserve. (rounded up)"
+        }
+      },
+      {
+        "id": "aura_mxgt0dh4_62945",
+        "kind": "aura",
+        "x": 800,
+        "y": 480,
+        "data": {
+          "subMode": "stat_keyword",
+          "target": "self",
+          "atk": "ceil(board.ally.count_group('Locomotive Steam') / 2)",
+          "hp": 0
+        }
+      },
+      {
+        "id": "math_expr_mxgt0dh4_62947",
+        "kind": "math_expr",
+        "x": 416,
+        "y": 656,
+        "data": {
+          "mathOp": "ceil_div",
+          "valA": "0",
+          "valB": "2"
+        }
+      },
+      {
+        "id": "let_var_mxgt0dh4_62949",
+        "kind": "let_var",
+        "x": 32,
+        "y": 672,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_group('Locomotive Steam')"
+        }
+      },
+      {
+        "id": "action_mxgt0dh4_62951",
+        "kind": "action",
+        "x": 1184,
+        "y": 592,
+        "data": {
+          "actionType": "buff",
+          "atk": "X",
+          "hp": 0,
+          "duration": "turn",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgt0dh4_62953",
+        "kind": "board_data",
+        "x": 800,
+        "y": 848,
+        "data": {
+          "field": "X"
+        }
+      },
+      {
+        "id": "event_mxgt0dh4_62955",
+        "kind": "event",
+        "x": 32,
+        "y": 1136,
+        "data": {
+          "abilityId": "sylvia_unique_3",
+          "category": "Unique",
+          "text": "(Unique) When this card is deployed (including soft deploy), if you don't have The Iron Head in your reserve, create The Iron Head and place it to your reserve."
+        }
+      },
+      {
+        "id": "control_if_mxgt0dh4_62956",
+        "kind": "control_if",
+        "x": 800,
+        "y": 1248,
+        "data": {
+          "condition": "board.ally.count_name('The Iron Head') == 0",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgt0dh4_62958",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 1376,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "0"
+        }
+      },
+      {
+        "id": "let_var_mxgt0dh4_62960",
+        "kind": "let_var",
+        "x": 32,
+        "y": 1392,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('The Iron Head')"
+        }
+      },
+      {
+        "id": "action_mxgt0dh4_62962",
+        "kind": "action",
+        "x": 1184,
+        "y": 1216,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "The Iron Head",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt0dh4_62964",
+        "kind": "action",
+        "x": 1568,
+        "y": 1232,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "RESERVE"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt0dh4_62938",
+        "fp": "execOut",
+        "to": "action_mxgt0dh4_62939",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0dh4_62939",
+        "fp": "execOut",
+        "to": "action_mxgt0dh4_62941",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0dh4_62939",
+        "fp": "targetOut",
+        "to": "action_mxgt0dh4_62941",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgt0dh4_62944",
+        "fp": "execOut",
+        "to": "aura_mxgt0dh4_62945",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgt0dh4_62947",
+        "fp": "varOut",
+        "to": "aura_mxgt0dh4_62945",
+        "tp": "atkIn"
+      },
+      {
+        "from": "let_var_mxgt0dh4_62949",
+        "fp": "varOut",
+        "to": "math_expr_mxgt0dh4_62947",
+        "tp": "valIn1"
+      },
+      {
+        "from": "aura_mxgt0dh4_62945",
+        "fp": "execOut",
+        "to": "action_mxgt0dh4_62951",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgt0dh4_62953",
+        "fp": "varOut",
+        "to": "action_mxgt0dh4_62951",
+        "tp": "atkIn"
+      },
+      {
+        "from": "event_mxgt0dh4_62955",
+        "fp": "execOut",
+        "to": "control_if_mxgt0dh4_62956",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgt0dh4_62958",
+        "fp": "boolOut",
+        "to": "control_if_mxgt0dh4_62956",
+        "tp": "condIn"
+      },
+      {
+        "from": "let_var_mxgt0dh4_62960",
+        "fp": "varOut",
+        "to": "cond_compare_mxgt0dh4_62958",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgt0dh4_62956",
+        "fp": "thenOut",
+        "to": "action_mxgt0dh4_62962",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0dh4_62962",
+        "fp": "execOut",
+        "to": "action_mxgt0dh4_62964",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0dh4_62962",
+        "fp": "targetOut",
+        "to": "action_mxgt0dh4_62964",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Create a Locomotive Steam \"Platform\" support that costs 5 or less, place it to your reserve. Gain +X/+0 X is equal to half of the total cost of Locomotive Steam \"Platform\" supports in your reserve. (rounded up) (Unique) When this card is deployed (including soft deploy), if you don't have The Iron Head in your reserve, create The Iron Head and place it to your reserve."
+}

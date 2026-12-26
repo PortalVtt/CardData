@@ -1,0 +1,488 @@
+{
+  "id": "kinetic-synchronizer",
+  "sequenceId": 317,
+  "name": "Kinetic Synchronizer",
+  "type": "Unit",
+  "group": "Electro Cypher",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16645368480333487911/99B64DC2B1E2D848638579EF2992023E8E2C722C/",
+  "abilities": [
+    {
+      "id": "kinetic_synchronizer_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": "1 + context.holding_overgold"
+        }
+      ],
+      "text": "Add 1 counter to this card. Overgold(X): add X more counters."
+    },
+    {
+      "id": "kinetic_synchronizer_action_2",
+      "type": "Action",
+      "flags": [
+        "Innate",
+        "Repeat"
+      ],
+      "textDisplayOnly": true,
+      "require": "self.counters >= 3",
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": -3
+        },
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Electro Cypher"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
+        }
+      ],
+      "text": "Innate,Repeat: Remove 3 counters on this card, add an Electro Cypher card from your Deck to your hand."
+    },
+    {
+      "id": "kinetic_synchronizer_action_3",
+      "type": "Action",
+      "flags": [
+        "Innate",
+        "Repeat"
+      ],
+      "textDisplayOnly": true,
+      "require": "self.counters >= 2",
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": -2
+        },
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        }
+      ],
+      "text": "Innate,Repeat: Remove 2 counters on this card, draw a card."
+    },
+    {
+      "id": "kinetic_synchronizer_reaction_4",
+      "type": "Reaction",
+      "trigger": "EffectActivated",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "counter",
+          "target": {
+            "select": "any_ally",
+            "where": "target.instanceId != source.instanceId",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {
+                "exclude": {
+                  "self": true
+                }
+              },
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            }
+          },
+          "value": 1
+        }
+      ],
+      "text": "If an allied Electro Cypher unit adds counters, add 1 counter to another allied Electro Cypher unit."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "ga3xv6:1578",
+    "nodes": [
+      {
+        "id": "event_mxgsol37_41954",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "kinetic_synchronizer_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Add 1 counter to this card. Overgold(X): add X more counters."
+        }
+      },
+      {
+        "id": "action_mxgsol37_41955",
+        "kind": "action",
+        "x": 800,
+        "y": 128,
+        "data": {
+          "actionType": "counter",
+          "value": "1 + context.holding_overgold",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgsol37_41957",
+        "kind": "math_expr",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "valA": "1",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "board_data_mxgsol37_41959",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "context.holding_overgold"
+        }
+      },
+      {
+        "id": "event_mxgsol37_41961",
+        "kind": "event",
+        "x": 800,
+        "y": 640,
+        "data": {
+          "abilityId": "kinetic_synchronizer_action_2",
+          "category": "Action",
+          "flags": [
+            "Innate",
+            "Repeat"
+          ],
+          "text": "(Action) Innate,Repeat: Remove 3 counters on this card, add an Electro Cypher card from your Deck to your hand.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsol37_41962",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 640,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "3"
+        }
+      },
+      {
+        "id": "board_data_mxgsol38_41964",
+        "kind": "board_data",
+        "x": 32,
+        "y": 640,
+        "data": {
+          "field": "self.counters"
+        }
+      },
+      {
+        "id": "action_mxgsol38_41966",
+        "kind": "action",
+        "x": 1184,
+        "y": 608,
+        "data": {
+          "actionType": "counter",
+          "value": -3,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsol38_41968",
+        "kind": "action",
+        "x": 1568,
+        "y": 576,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "stealMode": "deck_top",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolGroup": "Electro Cypher",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsol38_41970",
+        "kind": "action",
+        "x": 1952,
+        "y": 576,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK"
+        }
+      },
+      {
+        "id": "event_mxgsol38_41973",
+        "kind": "event",
+        "x": 800,
+        "y": 1024,
+        "data": {
+          "abilityId": "kinetic_synchronizer_action_3",
+          "category": "Action",
+          "flags": [
+            "Innate",
+            "Repeat"
+          ],
+          "text": "(Action) Innate,Repeat: Remove 2 counters on this card, draw a card.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsol38_41974",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 1024,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "2"
+        }
+      },
+      {
+        "id": "board_data_mxgsol38_41976",
+        "kind": "board_data",
+        "x": 32,
+        "y": 1040,
+        "data": {
+          "field": "self.counters"
+        }
+      },
+      {
+        "id": "action_mxgsol38_41978",
+        "kind": "action",
+        "x": 1184,
+        "y": 992,
+        "data": {
+          "actionType": "counter",
+          "value": -2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsol38_41980",
+        "kind": "action",
+        "x": 1568,
+        "y": 1008,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsol38_41982",
+        "kind": "event",
+        "x": 32,
+        "y": 1360,
+        "data": {
+          "abilityId": "kinetic_synchronizer_reaction_4",
+          "category": "Reaction",
+          "trigger": "EffectActivated",
+          "text": "(Reaction) If an allied Electro Cypher unit adds counters, add 1 counter to another allied Electro Cypher unit.",
+          "minActivationsThisTurn": 2
+        }
+      },
+      {
+        "id": "action_mxgsol38_41983",
+        "kind": "action",
+        "x": 832,
+        "y": 1472,
+        "data": {
+          "actionType": "counter",
+          "target": "any_ally",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "target_select_mxgsol38_41985",
+        "kind": "target_select",
+        "x": 32,
+        "y": 1616,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            },
+            "filter": {
+              "exclude": {
+                "self": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_mxgsol38_41986",
+        "kind": "filter",
+        "x": 448,
+        "y": 1600,
+        "data": {
+          "filterOp": "exclude"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsol37_41954",
+        "fp": "execOut",
+        "to": "action_mxgsol37_41955",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgsol37_41957",
+        "fp": "varOut",
+        "to": "action_mxgsol37_41955",
+        "tp": "valIn"
+      },
+      {
+        "from": "board_data_mxgsol37_41959",
+        "fp": "varOut",
+        "to": "math_expr_mxgsol37_41957",
+        "tp": "valIn2"
+      },
+      {
+        "from": "cond_compare_mxgsol37_41962",
+        "fp": "boolOut",
+        "to": "event_mxgsol37_41961",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsol38_41964",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsol37_41962",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxgsol37_41961",
+        "fp": "execOut",
+        "to": "action_mxgsol38_41966",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsol38_41966",
+        "fp": "execOut",
+        "to": "action_mxgsol38_41968",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsol38_41968",
+        "fp": "execOut",
+        "to": "action_mxgsol38_41970",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsol38_41968",
+        "fp": "targetOut",
+        "to": "action_mxgsol38_41970",
+        "tp": "targetIn"
+      },
+      {
+        "from": "cond_compare_mxgsol38_41974",
+        "fp": "boolOut",
+        "to": "event_mxgsol38_41973",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsol38_41976",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsol38_41974",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxgsol38_41973",
+        "fp": "execOut",
+        "to": "action_mxgsol38_41978",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsol38_41978",
+        "fp": "execOut",
+        "to": "action_mxgsol38_41980",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsol38_41982",
+        "fp": "execOut",
+        "to": "action_mxgsol38_41983",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_mxgsol38_41985",
+        "fp": "targetOut",
+        "to": "filter_mxgsol38_41986",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxgsol38_41986",
+        "fp": "targetOut",
+        "to": "action_mxgsol38_41983",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Add 1 counter to this card. Overgold(X): add X more counters. Innate,Repeat: Remove 3 counters on this card, add an Electro Cypher card from your Deck to your hand. Innate,Repeat: Remove 2 counters on this card, draw a card. If an allied Electro Cypher unit adds counters, add 1 counter to another allied Electro Cypher unit."
+}

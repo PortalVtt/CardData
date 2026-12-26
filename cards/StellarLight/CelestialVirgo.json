@@ -1,0 +1,294 @@
+{
+  "id": "celestial-virgo",
+  "sequenceId": 258,
+  "name": "Celestial Virgo",
+  "type": "Unit",
+  "group": "Stellar Light",
+  "cost": {
+    "regular": 2,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12139056004767150139/BA0FFD3F58A678284ACDA6E85C206B69ACC00020/",
+  "abilities": [
+    {
+      "id": "celestial_virgo_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "create_pool": {
+            "token_mode": "tokens_only",
+            "random": true,
+            "group": "Stellar Light"
+          },
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "move_zone",
+          "target": "created_cards",
+          "to_zone": "HAND",
+          "to_side": "self"
+        },
+        {
+          "if": {
+            "all": [
+              "board.ally.other_units >= 1",
+              "board.ally.fields >= 2"
+            ]
+          },
+          "then": [
+            {
+              "action": "ignite",
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "text": "Create a random Stellar Light \"Fragment\". Add it to your hand, then if you have at least 1 allied unit and 2 allied fields on the battlefield (except this card), activate the (Unique) effect of this card."
+    },
+    {
+      "id": "celestial_virgo_ignite_2",
+      "type": "Reaction",
+      "trigger": "Strike(Before)",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "gain_die",
+          "tier": 1,
+          "value": 1,
+          "zone": "unused",
+          "temporary": false
+        }
+      ],
+      "text": "Create a random Stellar Light \"Fragment\". Add it to your hand, then if you have at least 1 allied unit and 2 allied fields on the battlefield (except this card), activate the (Unique) effect of this card. Ignite: Gain 1 used T1 dice."
+    },
+    {
+      "id": "celestial_virgo_unique_3",
+      "type": "Unique",
+      "text": "Ignite: Gain 1 used T1 dice."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "16kgf5r:1130",
+    "nodes": [
+      {
+        "id": "event_mxgtfnyf_8409",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "abilityId": "celestial_virgo_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Create a random Stellar Light \"Fragment\". Add it to your hand, then if you have at least 1 allied unit and 2 allied fields on the battlefield (except this card), activate the (Unique) effect of this card. (Unique) Ignite: Gain 1 used T1 dice."
+        }
+      },
+      {
+        "id": "action_mxgtfnyf_8410",
+        "kind": "action",
+        "x": 416,
+        "y": 48,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "createMode": "pool",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgtfnyf_8412",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "toSide": "self",
+          "deckPosition": "bottom"
+        }
+      },
+      {
+        "id": "control_if_mxgtfnyf_8415",
+        "kind": "control_if",
+        "x": 1184,
+        "y": 288,
+        "data": {
+          "condition": "board.ally.other_units >= 1 && board.ally.fields >= 2"
+        }
+      },
+      {
+        "id": "cond_logic_mxgtfnyg_8417",
+        "kind": "cond_logic",
+        "x": 800,
+        "y": 512,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "cond_compare_mxgtfnyg_8419",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 400,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgtfnyg_8421",
+        "kind": "board_data",
+        "x": 32,
+        "y": 352,
+        "data": {
+          "field": "board.ally.other_units"
+        }
+      },
+      {
+        "id": "cond_compare_mxgtfnyg_8423",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 656,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "2"
+        }
+      },
+      {
+        "id": "board_data_mxgtfnyg_8425",
+        "kind": "board_data",
+        "x": 32,
+        "y": 592,
+        "data": {
+          "field": "board.ally.fields"
+        }
+      },
+      {
+        "id": "action_mxgtfnyg_8427",
+        "kind": "action",
+        "x": 1568,
+        "y": 304,
+        "data": {
+          "actionType": "ignite",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgtfnyg_8429",
+        "kind": "event",
+        "x": 32,
+        "y": 976,
+        "data": {
+          "abilityId": "celestial_virgo_ignite_2",
+          "category": "Reaction",
+          "trigger": "Strike(Before)",
+          "text": "(Arrival) Create a random Stellar Light \"Fragment\". Add it to your hand, then if you have at least 1 allied unit and 2 allied fields on the battlefield (except this card), activate the (Unique) effect of this card. (Unique) Ignite: Gain 1 used T1 dice."
+        }
+      },
+      {
+        "id": "action_mxgtfnyg_8430",
+        "kind": "action",
+        "x": 416,
+        "y": 960,
+        "data": {
+          "actionType": "gain_die",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgtfnyf_8409",
+        "fp": "execOut",
+        "to": "action_mxgtfnyf_8410",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtfnyf_8410",
+        "fp": "execOut",
+        "to": "action_mxgtfnyf_8412",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtfnyf_8410",
+        "fp": "targetOut",
+        "to": "action_mxgtfnyf_8412",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgtfnyf_8412",
+        "fp": "execOut",
+        "to": "control_if_mxgtfnyf_8415",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_logic_mxgtfnyg_8417",
+        "fp": "boolOut",
+        "to": "control_if_mxgtfnyf_8415",
+        "tp": "condIn"
+      },
+      {
+        "from": "cond_compare_mxgtfnyg_8419",
+        "fp": "boolOut",
+        "to": "cond_logic_mxgtfnyg_8417",
+        "tp": "condIn1"
+      },
+      {
+        "from": "board_data_mxgtfnyg_8421",
+        "fp": "varOut",
+        "to": "cond_compare_mxgtfnyg_8419",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxgtfnyg_8423",
+        "fp": "boolOut",
+        "to": "cond_logic_mxgtfnyg_8417",
+        "tp": "condIn2"
+      },
+      {
+        "from": "board_data_mxgtfnyg_8425",
+        "fp": "varOut",
+        "to": "cond_compare_mxgtfnyg_8423",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgtfnyf_8415",
+        "fp": "thenOut",
+        "to": "action_mxgtfnyg_8427",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgtfnyg_8429",
+        "fp": "execOut",
+        "to": "action_mxgtfnyg_8430",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Create a random Stellar Light \"Fragment\". Add it to your hand, then if you have at least 1 allied unit and 2 allied fields on the battlefield (except this card), activate the (Unique) effect of this card. Ignite: Gain 1 used T1 dice."
+}

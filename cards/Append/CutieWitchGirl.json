@@ -1,0 +1,209 @@
+{
+  "id": "cutie-witch-girl",
+  "sequenceId": 107,
+  "name": "Cutie Witch Girl",
+  "type": "Unit",
+  "group": "Append",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17618697142053417745/A124962378C8F47CDBD9D06441AF6F4DE43860A9/",
+  "abilities": [
+    {
+      "id": "cutie_witch_girl_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "discard",
+          "player": "self",
+          "value": 1,
+          "to_zone": "SCRAPYARD"
+        },
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "support",
+            "max_cost": "context.discarded_cost"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND",
+          "to_side": "self"
+        }
+      ],
+      "text": "Discard 1 card, then add a Support with a cost equal to or less than X from your Deck to your hand. X is equal to the cost of the discarded card."
+    },
+    {
+      "id": "cutie_witch_girl_reaction_2",
+      "type": "Reaction",
+      "trigger": "EffectActivated",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_in_lane",
+          "value": 1
+        }
+      ],
+      "text": "When you play a support, deal 1 damage to an enemy card in this lane."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1srjb8t:796",
+    "nodes": [
+      {
+        "id": "event_mxgsgo0d_20500",
+        "kind": "event",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "abilityId": "cutie_witch_girl_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Discard 1 card, then add a Support with a cost equal to or less than X from your Deck to your hand. X is equal to the cost of the discarded card."
+        }
+      },
+      {
+        "id": "action_mxgsgo0d_20501",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "discard",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsgo0e_20503",
+        "kind": "action",
+        "x": 800,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "stealMode": "deck_top",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolType": "support",
+          "costFilterMode": "max",
+          "poolMaxCost": "context.discarded_cost",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgsgo0e_20505",
+        "kind": "board_data",
+        "x": 416,
+        "y": 320,
+        "data": {
+          "field": "context.discarded_cost"
+        }
+      },
+      {
+        "id": "action_mxgsgo0e_20507",
+        "kind": "action",
+        "x": 1184,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "target": "searched_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "event_mxgsgo0e_20510",
+        "kind": "event",
+        "x": 32,
+        "y": 640,
+        "data": {
+          "abilityId": "cutie_witch_girl_reaction_2",
+          "category": "Reaction",
+          "trigger": "EffectActivated",
+          "text": "(Reaction) When you play a support, deal 1 damage to an enemy card in this lane.",
+          "minActivationsThisTurn": 2
+        }
+      },
+      {
+        "id": "action_mxgsgo0e_20511",
+        "kind": "action",
+        "x": 416,
+        "y": 608,
+        "data": {
+          "actionType": "damage",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsgo0d_20500",
+        "fp": "execOut",
+        "to": "action_mxgsgo0d_20501",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsgo0d_20501",
+        "fp": "execOut",
+        "to": "action_mxgsgo0e_20503",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgsgo0e_20505",
+        "fp": "varOut",
+        "to": "action_mxgsgo0e_20503",
+        "tp": "maxCostIn"
+      },
+      {
+        "from": "action_mxgsgo0e_20503",
+        "fp": "execOut",
+        "to": "action_mxgsgo0e_20507",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsgo0e_20503",
+        "fp": "targetOut",
+        "to": "action_mxgsgo0e_20507",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxgsgo0e_20510",
+        "fp": "execOut",
+        "to": "action_mxgsgo0e_20511",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Discard 1 card, then add a Support with a cost equal to or less than X from your Deck to your hand. X is equal to the cost of the discarded card. When you play a support, deal 1 damage to an enemy card in this lane."
+}

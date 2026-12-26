@@ -1,0 +1,438 @@
+{
+  "id": "kinetic-zapper",
+  "sequenceId": 321,
+  "name": "Kinetic Zapper",
+  "type": "Unit",
+  "group": "Electro Cypher",
+  "cost": {
+    "regular": 4
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13871157334232472898/30D7C334645112800D75C0F47AF62A58017067F9/",
+  "abilities": [
+    {
+      "id": "kinetic_zapper_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": "2 + context.holding_overgold"
+        }
+      ],
+      "text": "Add 2 counters to this card. Overgold(X): add X more counters."
+    },
+    {
+      "id": "kinetic_zapper_action_2",
+      "type": "Action",
+      "flags": [
+        "Innate",
+        "Repeat"
+      ],
+      "textDisplayOnly": true,
+      "require": "self.counters >= 3",
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": -3
+        },
+        {
+          "action": "damage",
+          "target": "enemy_in_lane_and_adjacent",
+          "value": 2
+        }
+      ],
+      "text": "Innate,Repeat: Remove 3 counters on this card, deal 2 damage to an enemy card in this lane and adjacent lane of this card."
+    },
+    {
+      "id": "kinetic_zapper_action_3",
+      "type": "Action",
+      "flags": [
+        "Innate",
+        "Repeat"
+      ],
+      "textDisplayOnly": true,
+      "require": {
+        "all": [
+          "self.counters >= 3",
+          "board.lane_enemy_count == 0"
+        ]
+      },
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": -3
+        },
+        {
+          "action": "damage",
+          "target": "enemy_commander",
+          "value": 2
+        }
+      ],
+      "text": "Innate,Repeat: If this lane has no enemy card, remove 3 counters on this card, deal 2 damage to an enemy commander."
+    },
+    {
+      "id": "kinetic_zapper_reaction_4",
+      "type": "Reaction",
+      "trigger": "CardDamaged",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": 1
+        }
+      ],
+      "text": "If an enemy unit takes effect damage, add 1 counter to this card.",
+      "triggerDamageScope": "enemy",
+      "triggerDamageTargetType": "unit"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1x9b7u6:1358",
+    "nodes": [
+      {
+        "id": "event_mxgsomwf_42780",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "kinetic_zapper_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Add 2 counters to this card. Overgold(X): add X more counters."
+        }
+      },
+      {
+        "id": "action_mxgsomwf_42781",
+        "kind": "action",
+        "x": 800,
+        "y": 128,
+        "data": {
+          "actionType": "counter",
+          "value": "2 + context.holding_overgold",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgsomwf_42783",
+        "kind": "math_expr",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "valA": "2",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "board_data_mxgsomwf_42785",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "context.holding_overgold"
+        }
+      },
+      {
+        "id": "event_mxgsomwf_42787",
+        "kind": "event",
+        "x": 800,
+        "y": 608,
+        "data": {
+          "abilityId": "kinetic_zapper_action_2",
+          "category": "Action",
+          "flags": [
+            "Innate",
+            "Repeat"
+          ],
+          "text": "(Action) Innate,Repeat: Remove 3 counters on this card, deal 2 damage to an enemy card in this lane and adjacent lane of this card.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgsomwf_42788",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 608,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "3"
+        }
+      },
+      {
+        "id": "board_data_mxgsomwf_42790",
+        "kind": "board_data",
+        "x": 32,
+        "y": 624,
+        "data": {
+          "field": "self.counters"
+        }
+      },
+      {
+        "id": "action_mxgsomwf_42792",
+        "kind": "action",
+        "x": 1184,
+        "y": 576,
+        "data": {
+          "actionType": "counter",
+          "value": -3,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsomwf_42794",
+        "kind": "action",
+        "x": 1568,
+        "y": 576,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_in_lane_and_adjacent",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsomwf_42796",
+        "kind": "event",
+        "x": 1184,
+        "y": 1072,
+        "data": {
+          "abilityId": "kinetic_zapper_action_3",
+          "category": "Action",
+          "flags": [
+            "Innate",
+            "Repeat"
+          ],
+          "text": "(Action) Innate,Repeat: If this lane has no enemy card, remove 3 counters on this card, deal 2 damage to an enemy commander.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_logic_mxgsomwf_42797",
+        "kind": "cond_logic",
+        "x": 800,
+        "y": 1072,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "cond_compare_mxgsomwf_42799",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 944,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "3"
+        }
+      },
+      {
+        "id": "board_data_mxgsomwf_42801",
+        "kind": "board_data",
+        "x": 32,
+        "y": 960,
+        "data": {
+          "field": "self.counters"
+        }
+      },
+      {
+        "id": "cond_compare_mxgsomwf_42803",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 1200,
+        "data": {
+          "left": "0",
+          "op": "==",
+          "right": "0"
+        }
+      },
+      {
+        "id": "board_data_mxgsomwf_42805",
+        "kind": "board_data",
+        "x": 32,
+        "y": 1200,
+        "data": {
+          "field": "board.lane_enemy_count"
+        }
+      },
+      {
+        "id": "action_mxgsomwf_42807",
+        "kind": "action",
+        "x": 1568,
+        "y": 1040,
+        "data": {
+          "actionType": "counter",
+          "value": -3,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsomwf_42809",
+        "kind": "action",
+        "x": 1952,
+        "y": 1040,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_commander",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsomwg_42811",
+        "kind": "event",
+        "x": 32,
+        "y": 1504,
+        "data": {
+          "abilityId": "kinetic_zapper_reaction_4",
+          "category": "Reaction",
+          "trigger": "CardDamaged",
+          "triggerDamageScope": "enemy",
+          "triggerDamageTargetType": "unit",
+          "text": "(Reaction) If an enemy unit takes effect damage, add 1 counter to this card."
+        }
+      },
+      {
+        "id": "action_mxgsomwg_42812",
+        "kind": "action",
+        "x": 416,
+        "y": 1504,
+        "data": {
+          "actionType": "counter",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsomwf_42780",
+        "fp": "execOut",
+        "to": "action_mxgsomwf_42781",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgsomwf_42783",
+        "fp": "varOut",
+        "to": "action_mxgsomwf_42781",
+        "tp": "valIn"
+      },
+      {
+        "from": "board_data_mxgsomwf_42785",
+        "fp": "varOut",
+        "to": "math_expr_mxgsomwf_42783",
+        "tp": "valIn2"
+      },
+      {
+        "from": "cond_compare_mxgsomwf_42788",
+        "fp": "boolOut",
+        "to": "event_mxgsomwf_42787",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgsomwf_42790",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsomwf_42788",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxgsomwf_42787",
+        "fp": "execOut",
+        "to": "action_mxgsomwf_42792",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsomwf_42792",
+        "fp": "execOut",
+        "to": "action_mxgsomwf_42794",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_logic_mxgsomwf_42797",
+        "fp": "boolOut",
+        "to": "event_mxgsomwf_42796",
+        "tp": "condIn"
+      },
+      {
+        "from": "cond_compare_mxgsomwf_42799",
+        "fp": "boolOut",
+        "to": "cond_logic_mxgsomwf_42797",
+        "tp": "condIn1"
+      },
+      {
+        "from": "board_data_mxgsomwf_42801",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsomwf_42799",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxgsomwf_42803",
+        "fp": "boolOut",
+        "to": "cond_logic_mxgsomwf_42797",
+        "tp": "condIn2"
+      },
+      {
+        "from": "board_data_mxgsomwf_42805",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsomwf_42803",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxgsomwf_42796",
+        "fp": "execOut",
+        "to": "action_mxgsomwf_42807",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsomwf_42807",
+        "fp": "execOut",
+        "to": "action_mxgsomwf_42809",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsomwg_42811",
+        "fp": "execOut",
+        "to": "action_mxgsomwg_42812",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Add 2 counters to this card. Overgold(X): add X more counters. Innate,Repeat: Remove 3 counters on this card, deal 2 damage to an enemy card in this lane and adjacent lane of this card. Innate,Repeat: If this lane has no enemy card, remove 3 counters on this card, deal 2 damage to an enemy commander. If an enemy unit takes effect damage, add 1 counter to this card."
+}

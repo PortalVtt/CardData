@@ -1,0 +1,128 @@
+{
+  "id": "emergency-escape",
+  "sequenceId": 343,
+  "name": "Emergency Escape",
+  "type": "Support",
+  "group": "Mad Driver",
+  "cost": {
+    "regular": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11086292801992481255/F389B3902A42D7AE34BD7A2801BB4E0A2454D040/",
+  "abilities": [
+    {
+      "id": "emergency_escape_reaction_1",
+      "type": "Reaction",
+      "trigger": "CardDamaged",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Hand",
+        "to": "Scrapyard"
+      },
+      "pay": {
+        "cost": 1,
+        "forced": true
+      },
+      "run": [
+        {
+          "action": "pay_move",
+          "count": 1,
+          "target": "any_ally"
+        },
+        {
+          "action": "set_stat",
+          "target": "last_target",
+          "hp": 1
+        }
+      ],
+      "text": "When an allied unit would be destroyed. Hand(Scrapyard),Cost: Use 1 its move, then set its HP to 1 instead of destroyed.",
+      "triggerDamageScope": "ally"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "17snqkf:460",
+    "nodes": [
+      {
+        "id": "event_mxgt0s08_66529",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "abilityId": "emergency_escape_reaction_1",
+          "category": "Reaction",
+          "trigger": "CardDamaged",
+          "fromZone": "Hand",
+          "toZone": "Scrapyard",
+          "triggerDamageScope": "ally",
+          "text": "(Reaction) When an allied unit would be destroyed. Hand(Scrapyard),Cost: Use 1 its move, then set its HP to 1 instead of destroyed."
+        }
+      },
+      {
+        "id": "pay_mxgt0s08_66530",
+        "kind": "pay",
+        "x": 416,
+        "y": 80,
+        "data": {
+          "costType": "cost",
+          "amount": 1
+        }
+      },
+      {
+        "id": "action_mxgt0s08_66532",
+        "kind": "action",
+        "x": 800,
+        "y": 112,
+        "data": {
+          "actionType": "pay_move",
+          "target": "any_ally",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 1
+        }
+      },
+      {
+        "id": "action_mxgt0s08_66534",
+        "kind": "action",
+        "x": 1184,
+        "y": 32,
+        "data": {
+          "actionType": "set_stat",
+          "target": "last_target",
+          "hp": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt0s08_66529",
+        "fp": "execOut",
+        "to": "pay_mxgt0s08_66530",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_mxgt0s08_66530",
+        "fp": "execOut",
+        "to": "action_mxgt0s08_66532",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt0s08_66532",
+        "fp": "execOut",
+        "to": "action_mxgt0s08_66534",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "When an allied unit would be destroyed. Hand(Scrapyard),Cost: Use 1 its move, then set its HP to 1 instead of destroyed."
+}

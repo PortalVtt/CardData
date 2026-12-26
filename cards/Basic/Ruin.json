@@ -1,0 +1,235 @@
+{
+  "id": "ruin",
+  "sequenceId": 90,
+  "name": "Ruin",
+  "type": "Field",
+  "group": "Basic",
+  "cost": {
+    "regular": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2475367014621564581/B6B5EAA52EC85DBD6792D0757E0326662558CA4F/",
+  "abilities": [
+    {
+      "id": "ruin_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "require": "commander.deck_count >= 1",
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "SCRAPYARD",
+          "to_side": "self"
+        }
+      ],
+      "text": "Send 1 card from your Deck to the SY."
+    },
+    {
+      "id": "ruin_passive_2",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": {
+          "select": "all_units",
+          "lane_filter": [
+            {
+              "kind": "same_lane"
+            }
+          ],
+          "target_spec": {
+            "scope": {
+              "side": "any",
+              "kinds": [
+                "unit"
+              ],
+              "zones": [
+                "board"
+              ]
+            },
+            "lane": {
+              "kind": "same"
+            },
+            "filter": {},
+            "pick": {
+              "policy": "all"
+            },
+            "order": {}
+          }
+        },
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "cannotMove": true
+        }
+      },
+      "text": "All units in this lane, can't move to another lane on their own."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "13ymi1e:803",
+    "nodes": [
+      {
+        "id": "action_mxgskdxp_33096",
+        "kind": "action",
+        "x": 656,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "top_deck_1_self",
+          "toZone": "SCRAPYARD",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "any",
+              "kinds": [
+                "card"
+              ],
+              "zones": [
+                "deck"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "event_mxgskdxp_33098",
+        "kind": "event",
+        "x": 32,
+        "y": 384,
+        "data": {
+          "category": "Passive",
+          "text": "(Passive) All units in this lane, can't move to another lane on their own.",
+          "abilityId": "ruin_passive_2"
+        }
+      },
+      {
+        "id": "aura_mxgskdxp_33099",
+        "kind": "aura",
+        "x": 336,
+        "y": 480,
+        "data": {
+          "subMode": "restriction_immunity",
+          "target": "all_units",
+          "restrictionRule": "cannotMove",
+          "restrictions": {
+            "cannotMove": true
+          },
+          "targetSpec": {
+            "scope": {
+              "side": "any",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "lane": {
+              "kind": "same"
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "event_mxmvw4i0_69754",
+        "kind": "event",
+        "x": 48,
+        "y": 16,
+        "data": {
+          "category": "Arrival",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_compare_mxmvwqsp_69758",
+        "kind": "cond_compare",
+        "x": -320,
+        "y": 112,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxmvwvlc_69760",
+        "kind": "board_data",
+        "x": -576,
+        "y": 336,
+        "data": {
+          "field": "commander.deck_count"
+        }
+      },
+      {
+        "id": "action_mxmvzpfo_70079",
+        "kind": "action",
+        "x": 352,
+        "y": 48,
+        "data": {
+          "actionType": "search"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgskdxp_33098",
+        "fp": "execOut",
+        "to": "aura_mxgskdxp_33099",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxmvwqsp_69758",
+        "fp": "boolOut",
+        "to": "event_mxmvw4i0_69754",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxmvwvlc_69760",
+        "fp": "varOut",
+        "to": "cond_compare_mxmvwqsp_69758",
+        "tp": "leftIn"
+      },
+      {
+        "from": "action_mxmvzpfo_70079",
+        "fp": "targetOut",
+        "to": "action_mxgskdxp_33096",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxmvw4i0_69754",
+        "fp": "execOut",
+        "to": "action_mxmvzpfo_70079",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxmvzpfo_70079",
+        "fp": "execOut",
+        "to": "action_mxgskdxp_33096",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Send 1 card from your Deck to the SY. All units in this lane, can't move to another lane on their own."
+}

@@ -1,0 +1,385 @@
+{
+  "id": "black-serpent-kouyou",
+  "sequenceId": 141,
+  "name": "Black Serpent Kouyou",
+  "type": "Unit",
+  "group": "Ancient Martial",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17730975908171366187/4F0A0E83D00E0024B05FDCEAB3D6D308A41A823C/",
+  "abilities": [
+    {
+      "id": "black-serpent-kouyou_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "context.overgold >= 1",
+          "then": [
+            {
+              "action": "damage",
+              "target": "enemy_in_lane",
+              "value": "target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"group\":\"Ancient Martial\"}')"
+            }
+          ],
+          "else": [
+            {
+              "action": "damage",
+              "target": "enemy_in_lane",
+              "value": "(target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"group\":\"Ancient Martial\"}')) - 1"
+            }
+          ]
+        }
+      ],
+      "text": "Deal X damage to an enemy unit in this lane. X is equal to other allied Ancient Martial units. Overgold(1): include this card."
+    },
+    {
+      "id": "black-serpent-kouyou_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "require": {
+        "all": [
+          "enemy_in_lane != null",
+          "(target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"group\":\"Ancient Martial\"}')) - 1 >= 1",
+          "target_check('self', 'not_deployed_this_turn') >= 1"
+        ]
+      },
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_in_lane",
+          "value": "(target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"group\":\"Ancient Martial\"}')) - 1"
+        }
+      ],
+      "text": "If this card is not deployed this turn, deal X damage to an enemy unit in this lane. X is equal to other allied Ancient Martial units."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "ebxlc6:1864",
+    "nodes": [
+      {
+        "id": "event_mxx2hx7v_25",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "black-serpent-kouyou_arrival_1",
+          "category": "Arrival",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Deal X damage to an enemy unit in this lane. X is equal to other allied Ancient Martial units. Overgold(1): include this card."
+        }
+      },
+      {
+        "id": "action_mxx2hx7v_28",
+        "kind": "action",
+        "x": 1248,
+        "y": 352,
+        "data": {
+          "actionType": "damage",
+          "value": "(target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"group\":\"Ancient Martial\"}')) + 1",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": null
+        }
+      },
+      {
+        "id": "target_select_mxx2hx7w_32",
+        "kind": "target_select",
+        "x": 32,
+        "y": 352,
+        "data": {
+          "select": "all_allies",
+          "group": "Ancient Martial",
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "target_read_mxx2hx7w_33",
+        "kind": "target_read",
+        "x": 480,
+        "y": 688,
+        "data": {
+          "readVariant": "value",
+          "sourceMode": "wired"
+        }
+      },
+      {
+        "id": "action_mxx2hx7w_36",
+        "kind": "action",
+        "x": 880,
+        "y": 160,
+        "data": {
+          "actionType": "damage",
+          "value": "target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"group\":\"Ancient Martial\"}')",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": null
+        }
+      },
+      {
+        "id": "target_read_mxx2hx7w_39",
+        "kind": "target_read",
+        "x": 480,
+        "y": 464,
+        "data": {
+          "readVariant": "value",
+          "sourceMode": "wired"
+        }
+      },
+      {
+        "id": "math_expr_mxx2k380_610",
+        "kind": "math_expr",
+        "x": 784,
+        "y": 512,
+        "data": {
+          "mathOp": "sub",
+          "valB": "1"
+        }
+      },
+      {
+        "id": "board_data_mxx2l4a7_900",
+        "kind": "board_data",
+        "x": 368,
+        "y": -64,
+        "data": {
+          "field": "context.overgold"
+        }
+      },
+      {
+        "id": "cond_compare_mxx2ldmn_901",
+        "kind": "cond_compare",
+        "x": 672,
+        "y": -192,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "control_if_mxx2lk3u_903",
+        "kind": "control_if",
+        "x": 480,
+        "y": 176
+      },
+      {
+        "id": "filter_mxx2mh28_1054",
+        "kind": "filter",
+        "x": -352,
+        "y": 448,
+        "data": {
+          "filterOp": "group",
+          "group": "Ancient Martial"
+        }
+      },
+      {
+        "id": "cond_check_mxx2pct5_1928",
+        "kind": "cond_check",
+        "x": -352,
+        "y": 992,
+        "data": {
+          "checkKind": "lane_has_enemy"
+        }
+      },
+      {
+        "id": "cond_compare_mxx2s7vo_6536",
+        "kind": "cond_compare",
+        "x": -368,
+        "y": 1184,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "event_mxx2sl69_6538",
+        "kind": "event",
+        "x": 256,
+        "y": 1008,
+        "data": {
+          "category": "Action",
+          "text": "If this card is not deployed this turn, deal X damage to an enemy unit in this lane. X is equal to other allied Ancient Martial units."
+        }
+      },
+      {
+        "id": "cond_logic_mxx2soit_6540",
+        "kind": "cond_logic",
+        "x": -32,
+        "y": 1056,
+        "data": {
+          "logicOp": "all",
+          "pinCount": 3
+        }
+      },
+      {
+        "id": "target_read_mxx2t3gu_6543",
+        "kind": "target_read",
+        "x": -368,
+        "y": 1376,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "not_deployed_this_turn"
+        }
+      },
+      {
+        "id": "action_mxx2tpak_853",
+        "kind": "action",
+        "x": 944,
+        "y": 976,
+        "data": {
+          "actionType": "damage",
+          "value": "(target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"group\":\"Ancient Martial\"}')) + 1",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": null
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "target_select_mxx2hx7w_32",
+        "fp": "targetOut",
+        "to": "target_read_mxx2hx7w_33",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_select_mxx2hx7w_32",
+        "fp": "targetOut",
+        "to": "target_read_mxx2hx7w_39",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_mxx2hx7w_33",
+        "fp": "varOut",
+        "to": "action_mxx2hx7v_28",
+        "tp": "valIn"
+      },
+      {
+        "from": "target_read_mxx2hx7w_39",
+        "fp": "varOut",
+        "to": "math_expr_mxx2k380_610",
+        "tp": "valIn1"
+      },
+      {
+        "from": "math_expr_mxx2k380_610",
+        "fp": "varOut",
+        "to": "action_mxx2hx7w_36",
+        "tp": "valIn"
+      },
+      {
+        "from": "board_data_mxx2l4a7_900",
+        "fp": "varOut",
+        "to": "cond_compare_mxx2ldmn_901",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxx2ldmn_901",
+        "fp": "boolOut",
+        "to": "control_if_mxx2lk3u_903",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_mxx2hx7v_25",
+        "fp": "execOut",
+        "to": "control_if_mxx2lk3u_903",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxx2lk3u_903",
+        "fp": "thenOut",
+        "to": "action_mxx2hx7v_28",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxx2lk3u_903",
+        "fp": "elseOut",
+        "to": "action_mxx2hx7w_36",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_mxx2mh28_1054",
+        "fp": "filterOut",
+        "to": "target_select_mxx2hx7w_32",
+        "tp": "filterIn"
+      },
+      {
+        "from": "math_expr_mxx2k380_610",
+        "fp": "varOut",
+        "to": "cond_compare_mxx2s7vo_6536",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_check_mxx2pct5_1928",
+        "fp": "boolOut",
+        "to": "cond_logic_mxx2soit_6540",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_compare_mxx2s7vo_6536",
+        "fp": "boolOut",
+        "to": "cond_logic_mxx2soit_6540",
+        "tp": "condIn2"
+      },
+      {
+        "from": "target_read_mxx2t3gu_6543",
+        "fp": "boolOut",
+        "to": "cond_logic_mxx2soit_6540",
+        "tp": "condIn3"
+      },
+      {
+        "from": "cond_logic_mxx2soit_6540",
+        "fp": "boolOut",
+        "to": "event_mxx2sl69_6538",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_mxx2sl69_6538",
+        "fp": "execOut",
+        "to": "action_mxx2tpak_853",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxx2k380_610",
+        "fp": "varOut",
+        "to": "action_mxx2tpak_853",
+        "tp": "valIn"
+      }
+    ]
+  },
+  "effect": "Deal X damage to an enemy unit in this lane. X is equal to other allied Ancient Martial units. Overgold(1): include this card. If this card is not deployed this turn, deal X damage to an enemy unit in this lane. X is equal to other allied Ancient Martial units."
+}

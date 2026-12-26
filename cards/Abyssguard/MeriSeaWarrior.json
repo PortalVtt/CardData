@@ -1,0 +1,531 @@
+{
+  "id": "meri-sea-warrior",
+  "sequenceId": 200,
+  "name": "Meri Sea Warrior",
+  "type": "Unit",
+  "group": "Abyssguard",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14094309193294084223/7EBB3F7AA0483699FBD98956EBAF3B155693CBBC/",
+  "imageSources": [
+    "18IjFqSnofbj0H7BXaYbUBIr6cH7xWMnO",
+    "https://lh3.googleusercontent.com/d/18IjFqSnofbj0H7BXaYbUBIr6cH7xWMnO=w480"
+  ],
+  "abilities": [
+    {
+      "id": "meri_sea_warrior_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "require": "zone_extract('self', 'RESERVE', 'count', 'type=unit') >= 1",
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "RESERVE",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "unit"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "SCRAPYARD",
+          "to_side": "self"
+        },
+        {
+          "action": "damage",
+          "target": {
+            "select": "all_enemies",
+            "lane_filter": [
+              {
+                "kind": "same_lane"
+              }
+            ],
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit",
+                  "building"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "relative_slots",
+                "slots": {
+                  "center": true
+                }
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          },
+          "value": 3
+        }
+      ],
+      "text": "Send a unit from your reserve to SY, then deal 3 damage to an enemy card in this lane."
+    },
+    {
+      "id": "meri_sea_warrior_reaction_2",
+      "type": "Reaction",
+      "trigger": "ZoneTransfer",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Scrapyard"
+      },
+      "require": "zone_extract('enemy', 'BATTLEFIELD', 'count', 'type=unit') >= 1",
+      "ui_steps": [
+        {
+          "id": "ui_modal_mxzlgksb_978_sec_0",
+          "mode": "lane",
+          "lane_filter": [
+            {
+              "kind": "has_enemy"
+            }
+          ]
+        }
+      ],
+      "run": [
+        {
+          "action": "damage",
+          "target": {
+            "select": "all_enemies",
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit",
+                  "building"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "lane_filter": [
+              {
+                "kind": "has_enemy"
+              },
+              {
+                "kind": "lane_index",
+                "laneIndex": "context.selected_lane - 1"
+              }
+            ]
+          },
+          "value": 2
+        }
+      ],
+      "text": "When this card is sent to SY from reserve, Scrapyard: deal 2 damage to an enemy card.",
+      "triggerZoneScope": "self",
+      "triggerFromZone": "RESERVE",
+      "triggerToZone": "SCRAPYARD"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "liij66:1548",
+    "nodes": [
+      {
+        "id": "event_mxvkflk6_114",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "category": "Arrival",
+          "text": "Send a unit from your reserve to SY, then deal 3 damage to an enemy card in this lane.",
+          "abilityId": "meri_sea_warrior_arrival_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "control_if_mxvkflk6_115",
+        "kind": "control_if",
+        "x": 800,
+        "y": 224,
+        "data": {
+          "condition": "zone_extract('self', 'RESERVE', 'count', 'type=unit') >= 1",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxvkflk6_117",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 384,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_mxvkflk6_119",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 352,
+        "data": {
+          "zone": "RESERVE",
+          "filterType": "unit"
+        }
+      },
+      {
+        "id": "action_mxvkflk6_121",
+        "kind": "action",
+        "x": 1184,
+        "y": 112,
+        "data": {
+          "actionType": "search",
+          "fromZone": "RESERVE",
+          "value": 1,
+          "poolType": "unit",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxvkflk6_123",
+        "kind": "action",
+        "x": 1568,
+        "y": 224,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "searched_cards",
+          "toZone": "SCRAPYARD",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxvkflk6_128",
+        "kind": "event",
+        "x": 32,
+        "y": 704,
+        "data": {
+          "category": "Reaction",
+          "trigger": "ZoneTransfer",
+          "triggerFromZone": "RESERVE",
+          "fromZone": "Scrapyard",
+          "text": "When this card is sent to SY from reserve, Scrapyard: deal 2 damage to an enemy card.",
+          "abilityId": "meri_sea_warrior_reaction_2",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "useRequirePin": true,
+          "canSkip": true
+        }
+      },
+      {
+        "id": "action_mxvkflk6_129",
+        "kind": "action",
+        "x": 656,
+        "y": 704,
+        "data": {
+          "actionType": "damage",
+          "target": "any_enemy",
+          "value": 2,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 2,
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "zone_read_mxzl85ex_945",
+        "kind": "zone_read",
+        "x": -320,
+        "y": 704,
+        "data": {
+          "side": "enemy",
+          "zone": "BATTLEFIELD",
+          "zones": [
+            "BATTLEFIELD"
+          ]
+        }
+      },
+      {
+        "id": "filter_mxzl8omt_597",
+        "kind": "filter",
+        "x": -624,
+        "y": 816,
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "filter_mxzl967e_599",
+        "kind": "filter",
+        "x": -688,
+        "y": 1056,
+        "data": {
+          "filterOp": "type",
+          "cardType": "building"
+        }
+      },
+      {
+        "id": "cond_compare_mxzl9kyx_312",
+        "kind": "cond_compare",
+        "x": -320,
+        "y": 496,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "action_mxzlcvzd_780",
+        "kind": "action",
+        "x": 1968,
+        "y": 192,
+        "data": {
+          "actionType": "damage",
+          "value": "3"
+        }
+      },
+      {
+        "id": "target_select_mxzldnzm_782",
+        "kind": "target_select",
+        "x": 1568,
+        "y": 592,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "center": true
+              }
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "target_select_mxzlgbt4_976",
+        "kind": "target_select",
+        "x": 432,
+        "y": 1120,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "ui_modal_mxzlgksb_978",
+        "kind": "ui_modal",
+        "x": 32,
+        "y": 1280,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "",
+              "mode": "lane",
+              "title": "",
+              "prompt": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "lane_filter_mxzlh62d_982",
+        "kind": "lane_filter",
+        "x": -336,
+        "y": 1344,
+        "data": {
+          "laneUiMode": "any",
+          "relativeSlots": {
+            "left": false,
+            "center": true,
+            "right": false
+          },
+          "laneRules": [
+            {
+              "kind": "has_enemy"
+            }
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxvkflk6_114",
+        "fp": "execOut",
+        "to": "control_if_mxvkflk6_115",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxvkflk6_117",
+        "fp": "boolOut",
+        "to": "control_if_mxvkflk6_115",
+        "tp": "condIn"
+      },
+      {
+        "from": "zone_read_mxvkflk6_119",
+        "fp": "varOut",
+        "to": "cond_compare_mxvkflk6_117",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxvkflk6_115",
+        "fp": "thenOut",
+        "to": "action_mxvkflk6_121",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvkflk6_121",
+        "fp": "execOut",
+        "to": "action_mxvkflk6_123",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvkflk6_121",
+        "fp": "targetOut",
+        "to": "action_mxvkflk6_123",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxzl8omt_597",
+        "fp": "filterOut",
+        "to": "zone_read_mxzl85ex_945",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_mxzl967e_599",
+        "fp": "filterOut",
+        "to": "filter_mxzl8omt_597",
+        "tp": "filterIn"
+      },
+      {
+        "from": "zone_read_mxzl85ex_945",
+        "fp": "varOut",
+        "to": "cond_compare_mxzl9kyx_312",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxzl9kyx_312",
+        "fp": "boolOut",
+        "to": "event_mxvkflk6_128",
+        "tp": "condIn"
+      },
+      {
+        "from": "action_mxvkflk6_123",
+        "fp": "execOut",
+        "to": "action_mxzlcvzd_780",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_mxzldnzm_782",
+        "fp": "targetOut",
+        "to": "action_mxzlcvzd_780",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_select_mxzlgbt4_976",
+        "fp": "targetOut",
+        "to": "action_mxvkflk6_129",
+        "tp": "targetIn"
+      },
+      {
+        "from": "lane_filter_mxzlh62d_982",
+        "fp": "laneOut",
+        "to": "ui_modal_mxzlgksb_978",
+        "tp": "laneIn"
+      },
+      {
+        "from": "event_mxvkflk6_128",
+        "fp": "execOut",
+        "to": "ui_modal_mxzlgksb_978",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxzlgksb_978",
+        "fp": "execOut",
+        "to": "action_mxvkflk6_129",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxzlgksb_978",
+        "fp": "laneOut",
+        "to": "target_select_mxzlgbt4_976",
+        "tp": "laneIn"
+      }
+    ]
+  },
+  "effect": "Send a unit from your reserve to SY, then deal 3 damage to an enemy card in this lane. When this card is sent to SY from reserve, Scrapyard: deal 2 damage to an enemy card."
+}

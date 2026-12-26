@@ -1,0 +1,196 @@
+{
+  "id": "whispering-silence",
+  "sequenceId": 373,
+  "name": "Whispering Silence",
+  "type": "Unit",
+  "group": "Black Witch",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16696100427975744406/119D568BC756ADC1D48C2ECD21A5477AB50D28F4/",
+  "abilities": [
+    {
+      "id": "whispering_silence_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "create_pool": {
+            "token_mode": "tokens_only",
+            "random": true,
+            "group": "Black Witch"
+          },
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "move_zone",
+          "target": "created_cards",
+          "to_zone": "HAND",
+          "to_side": "enemy"
+        },
+        {
+          "action": "choice",
+          "prompt": "Choose an ability effect:",
+          "pick_count": 1,
+          "optionLabels": [
+            "Card(1): Enemy discards 1",
+            "Skip"
+          ],
+          "options": [
+            {
+              "label": "Card(1): Enemy discards 1",
+              "effects": []
+            },
+            {
+              "label": "Skip",
+              "effects": []
+            }
+          ]
+        }
+      ],
+      "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then Card(1): the enemy discards a card."
+    },
+    {
+      "id": "whispering_silence_reaction_2",
+      "type": "Reaction",
+      "trigger": "CardDiscarded",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        }
+      ],
+      "text": "When the enemy discards a card, you draw a card."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "cwld3e:876",
+    "nodes": [
+      {
+        "id": "event_mxgsmbrn_36088",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "abilityId": "whispering_silence_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then Card(1): the enemy discards a card."
+        }
+      },
+      {
+        "id": "action_mxgsmbrn_36089",
+        "kind": "action",
+        "x": 416,
+        "y": 48,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "createMode": "pool",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsmbrn_36091",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "toSide": "enemy",
+          "deckPosition": "bottom"
+        }
+      },
+      {
+        "id": "control_choice_mxgsmbrn_36094",
+        "kind": "control_choice",
+        "x": 1184,
+        "y": 48,
+        "data": {
+          "pickCount": 1,
+          "prompt": "Choose an ability effect:",
+          "optionLabels": [
+            "Card(1): Enemy discards 1",
+            "Skip"
+          ]
+        }
+      },
+      {
+        "id": "event_mxgsmbrn_36096",
+        "kind": "event",
+        "x": 32,
+        "y": 464,
+        "data": {
+          "abilityId": "whispering_silence_reaction_2",
+          "category": "Reaction",
+          "trigger": "CardDiscarded",
+          "text": "(Reaction) When the enemy discards a card, you draw a card."
+        }
+      },
+      {
+        "id": "action_mxgsmbrn_36097",
+        "kind": "action",
+        "x": 416,
+        "y": 448,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsmbrn_36088",
+        "fp": "execOut",
+        "to": "action_mxgsmbrn_36089",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsmbrn_36089",
+        "fp": "execOut",
+        "to": "action_mxgsmbrn_36091",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsmbrn_36089",
+        "fp": "targetOut",
+        "to": "action_mxgsmbrn_36091",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgsmbrn_36091",
+        "fp": "execOut",
+        "to": "control_choice_mxgsmbrn_36094",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsmbrn_36096",
+        "fp": "execOut",
+        "to": "action_mxgsmbrn_36097",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then Card(1): the enemy discards a card. When the enemy discards a card, you draw a card."
+}

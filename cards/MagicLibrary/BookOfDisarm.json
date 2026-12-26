@@ -1,0 +1,222 @@
+{
+  "id": "book-of-disarm",
+  "sequenceId": 1062,
+  "name": "Book of Disarm",
+  "type": "Support",
+  "group": "Magic Library",
+  "cost": {
+    "regular": 1
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2483255848379118761/78E98DB66364CC458FC13C6E80DD6E5D62021064/",
+  "abilities": [
+    {
+      "id": "book_of_disarm_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "commander.scrapyard_count >= 1",
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "name": "Book of Disarm"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            },
+            {
+              "action": "move_zone",
+              "target": "self",
+              "to_zone": "VOID",
+              "to_side": "self"
+            }
+          ],
+          "else": [
+            {
+              "action": "buff",
+              "target": "any_enemy",
+              "atk": -5,
+              "hp": 0,
+              "duration": "turn"
+            }
+          ]
+        }
+      ],
+      "text": "If you have a Book of Disarm in your SY, add it to your hand then void this card. If you don't have. Target an enemy unit, it gains -5/-0 until the end of this turn."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "12piwqz:635",
+    "nodes": [
+      {
+        "id": "event_mxgt1pip_69512",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "book_of_disarm_play_1",
+          "category": "Play",
+          "text": "If you have a Book of Disarm in your SY, add it to your hand then void this card. \nIf you don't have. Target an enemy unit, it gains -5/-0 until the end of this turn."
+        }
+      },
+      {
+        "id": "control_if_mxgt1pip_69513",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "commander.scrapyard_count >= 1"
+        }
+      },
+      {
+        "id": "cond_compare_mxgt1pip_69515",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgt1pip_69517",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "commander.scrapyard_count"
+        }
+      },
+      {
+        "id": "action_mxgt1pip_69519",
+        "kind": "action",
+        "x": 1184,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Book of Disarm",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt1pip_69521",
+        "kind": "action",
+        "x": 1568,
+        "y": 96,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "action_mxgt1pip_69524",
+        "kind": "action",
+        "x": 1952,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "VOID",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_mxgt1pip_69526",
+        "kind": "action",
+        "x": 1184,
+        "y": 480,
+        "data": {
+          "actionType": "buff",
+          "target": "any_enemy",
+          "atk": -5,
+          "hp": 0,
+          "duration": "turn",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt1pip_69512",
+        "fp": "execOut",
+        "to": "control_if_mxgt1pip_69513",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgt1pip_69515",
+        "fp": "boolOut",
+        "to": "control_if_mxgt1pip_69513",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgt1pip_69517",
+        "fp": "varOut",
+        "to": "cond_compare_mxgt1pip_69515",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgt1pip_69513",
+        "fp": "thenOut",
+        "to": "action_mxgt1pip_69519",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1pip_69519",
+        "fp": "execOut",
+        "to": "action_mxgt1pip_69521",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1pip_69519",
+        "fp": "targetOut",
+        "to": "action_mxgt1pip_69521",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt1pip_69521",
+        "fp": "execOut",
+        "to": "action_mxgt1pip_69524",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxgt1pip_69513",
+        "fp": "elseOut",
+        "to": "action_mxgt1pip_69526",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "If you have a Book of Disarm in your SY, add it to your hand then void this card. If you don't have. Target an enemy unit, it gains -5/-0 until the end of this turn."
+}

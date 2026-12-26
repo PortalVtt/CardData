@@ -1,0 +1,655 @@
+{
+  "id": "true-of-the-seven-sins",
+  "sequenceId": 454,
+  "name": "TRUE OF THE SEVEN SINS",
+  "type": "Support",
+  "group": "Seven Demons",
+  "cost": {
+    "regular": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14283673233180305165/C7623DA7EA477E0033B2B9921675EFD3FDC58324/",
+  "imageSources": [
+    "1wrMHAM_MbRABozZf7em4r-QPP3udOHOJ",
+    "https://lh3.googleusercontent.com/d/1wrMHAM_MbRABozZf7em4r-QPP3udOHOJ=w480"
+  ],
+  "abilities": [
+    {
+      "id": "true_of_the_seven_sins_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": {
+        "any": [
+          "zone_extract('self', 'SCRAPYARD,BATTLEFIELD', 'count', 'group=Seven Demons;type=unit') >= 1",
+          {
+            "all": [
+              "zone_extract('self', 'HAND,SCRAPYARD,BATTLEFIELD', 'count', 'group=Seven Demons;type=unit;distinct_by=name') >= 7",
+              "can_pay_overgold(1) >= 1"
+            ]
+          }
+        ]
+      },
+      "ui_steps": [
+        {
+          "id": "sec_mxxx1shf_0_7b3",
+          "mode": "choice",
+          "title": "Choose 1 of the following effects:",
+          "options": [
+            {
+              "index": 0,
+              "label": "Draw 1 & shuffle this card into Deck",
+              "condition": "zone_extract('self', 'SCRAPYARD,BATTLEFIELD', 'count', 'group=Seven Demons;type=unit') >= 1"
+            },
+            {
+              "index": 1,
+              "label": "Overgold(1): Void 7 Seven Demons & create Cost-10 Sin",
+              "condition": {
+                "all": [
+                  "zone_extract('self', 'HAND,SCRAPYARD,BATTLEFIELD', 'count', 'group=Seven Demons;type=unit;distinct_by=name') >= 7",
+                  "context.overgold >= 1"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "run": [
+        {
+          "if": "context.choice_index == 0",
+          "then": [
+            {
+              "action": "draw",
+              "player": "self",
+              "value": 1
+            },
+            {
+              "action": "move_zone",
+              "target": "self",
+              "to_zone": "DECK",
+              "deck_position": "shuffle"
+            }
+          ]
+        },
+        {
+          "if": "context.choice_index == 1",
+          "then": [
+            {
+              "if": "context.overgold >= 1",
+              "then": [
+                {
+                  "action": "search",
+                  "from_zone": "HAND",
+                  "from_zones": [
+                    "HAND",
+                    "SCRAPYARD",
+                    "BATTLEFIELD"
+                  ],
+                  "to_zone": "NONE",
+                  "value": 7,
+                  "search_pool": {
+                    "type": "unit",
+                    "group": "Seven Demons",
+                    "distinct_by": "name"
+                  }
+                },
+                {
+                  "action": "move_zone",
+                  "target": "searched_cards",
+                  "to_zone": "VOID"
+                },
+                {
+                  "action": "open_ui_modal",
+                  "modalId": "ui_modal_pay7",
+                  "uiSteps": [
+                    {
+                      "id": "ui_modal_pay7_sec_0",
+                      "mode": "pay",
+                      "canSkip": true,
+                      "costType": "X",
+                      "amountExpr": 7
+                    }
+                  ],
+                  "midChain": true
+                },
+                {
+                  "action": "pay_cost",
+                  "cost_type": "cost",
+                  "value": 7,
+                  "optional": true,
+                  "fromUiModal": true
+                },
+                {
+                  "if": "context.pay_passed >= 1",
+                  "then": [
+                    {
+                      "action": "manifest",
+                      "group": "Seven Demons",
+                      "card_type": "unit",
+                      "token_mode": "tokens_only",
+                      "exact_cost": 10,
+                      "select_count": 1,
+                      "pool_size": "all",
+                      "to_zone": "HAND",
+                      "to_side": "self",
+                      "soft": false
+                    }
+                  ],
+                  "else": [
+                    {
+                      "action": "manifest",
+                      "group": "Seven Demons",
+                      "card_type": "unit",
+                      "token_mode": "tokens_only",
+                      "exact_cost": 10,
+                      "random_pick": true,
+                      "select_count": 1,
+                      "pool_size": "all",
+                      "to_zone": "HAND",
+                      "to_side": "self",
+                      "soft": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Choose 1 of the following effects. - If you have at least 1 Seven Demons unit in the battlefield or SY, draw a card, then shuffle this card into your Deck. - Overgold(1): Void 7 Seven Demons units with a different name from your hand, SY, and/or battlefield, then create a random Seven Demons unit with a cost of 10, add it to your hand. Cost(7): You can choose instead of random."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "11y6xqf:2469",
+    "nodes": [
+      {
+        "id": "event_sins_play",
+        "kind": "event",
+        "x": 2736,
+        "y": 336,
+        "data": {
+          "category": "Play",
+          "text": "Choose 1 of the following effects. - If you have at least 1 Seven Demons unit in the battlefield or SY, draw a card, then shuffle this card into your Deck. - Overgold(1): Void 7 Seven Demons units with a different name from your hand, SY, and/or battlefield, then create a random Seven Demons unit with a cost of 10, add it to your hand. Cost(7): You can choose instead of random.",
+          "textDisplayOnly": true,
+          "abilityId": "true_of_the_seven_sins_play_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "filter_group_7d",
+        "kind": "filter",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "filterOp": "group",
+          "group": "Seven Demons"
+        }
+      },
+      {
+        "id": "filter_type_unit",
+        "kind": "filter",
+        "x": 416,
+        "y": 96,
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "filter_distinct_name",
+        "kind": "filter",
+        "x": 800,
+        "y": 80,
+        "data": {
+          "filterOp": "distinct"
+        }
+      },
+      {
+        "id": "zone_read_opt0",
+        "kind": "zone_read",
+        "x": 1568,
+        "y": 544,
+        "data": {
+          "zones": [
+            "SCRAPYARD",
+            "BATTLEFIELD"
+          ]
+        }
+      },
+      {
+        "id": "cond_opt0",
+        "kind": "cond_compare",
+        "x": 1968,
+        "y": 576,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_opt1_distinct",
+        "kind": "zone_read",
+        "x": 1184,
+        "y": 32,
+        "data": {
+          "zone": "HAND",
+          "zones": [
+            "HAND",
+            "SCRAPYARD",
+            "BATTLEFIELD"
+          ]
+        }
+      },
+      {
+        "id": "cond_opt1_7distinct",
+        "kind": "cond_compare",
+        "x": 1568,
+        "y": 320,
+        "data": {
+          "op": ">=",
+          "right": "7"
+        }
+      },
+      {
+        "id": "board_data_og",
+        "kind": "board_data",
+        "x": 1968,
+        "y": 800,
+        "data": {
+          "field": "context.overgold"
+        }
+      },
+      {
+        "id": "cond_og_paid",
+        "kind": "cond_compare",
+        "x": 2352,
+        "y": 784,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "cond_logic_opt1_modal",
+        "kind": "cond_logic",
+        "x": 2736,
+        "y": 672,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "og_check_can_afford",
+        "kind": "overgold_hold_check",
+        "x": 1568,
+        "y": 96,
+        "data": {
+          "mode": "can_afford_overgold"
+        }
+      },
+      {
+        "id": "cond_logic_req_opt1",
+        "kind": "cond_logic",
+        "x": 1968,
+        "y": 208,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "cond_logic_req_any",
+        "kind": "cond_logic",
+        "x": 2352,
+        "y": 400,
+        "data": {
+          "logicOp": "any"
+        }
+      },
+      {
+        "id": "ui_modal_choice",
+        "kind": "ui_modal",
+        "x": 3120,
+        "y": 448,
+        "data": {
+          "modalAction": "open",
+          "title": "Choose 1 of the following effects:",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "Choose 1 of the following effects:",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "X",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Draw 1 & shuffle this card into Deck",
+                "Overgold(1): Void 7 Seven Demons & create Cost-10 Sin"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "choice",
+              "id": "sec_mxxx1shf_0_7b3",
+              "mode": "choice"
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_draw_1",
+        "kind": "action",
+        "x": 3536,
+        "y": 560,
+        "data": {
+          "actionType": "draw",
+          "value": "1"
+        }
+      },
+      {
+        "id": "action_shuffle_self",
+        "kind": "action",
+        "x": 3920,
+        "y": 512,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "DECK"
+        }
+      },
+      {
+        "id": "pay_overgold_1",
+        "kind": "pay",
+        "x": 3536,
+        "y": 752,
+        "data": {
+          "costType": "overgold",
+          "amount": "1"
+        }
+      },
+      {
+        "id": "action_search_7d",
+        "kind": "action",
+        "x": 3920,
+        "y": 784,
+        "data": {
+          "actionType": "search",
+          "fromZone": "HAND",
+          "value": "7",
+          "fromZones": [
+            "HAND",
+            "SCRAPYARD",
+            "BATTLEFIELD"
+          ]
+        }
+      },
+      {
+        "id": "action_void_searched",
+        "kind": "action",
+        "x": 4304,
+        "y": 928,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "VOID"
+        }
+      },
+      {
+        "id": "ui_modal_pay7",
+        "kind": "ui_modal",
+        "x": 4688,
+        "y": 864,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "7",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "pay",
+              "id": "ui_modal_pay7_sec_0",
+              "mode": "pay"
+            }
+          ],
+          "canSkip": true
+        }
+      },
+      {
+        "id": "action_manifest_choose",
+        "kind": "action",
+        "x": 5104,
+        "y": 832,
+        "data": {
+          "actionType": "manifest",
+          "filterGroup": "Seven Demons",
+          "value": "1",
+          "poolSize": "all",
+          "toZone": "HAND",
+          "cardType": "unit",
+          "exactCost": "10"
+        }
+      },
+      {
+        "id": "action_manifest_random",
+        "kind": "action",
+        "x": 5104,
+        "y": 1248,
+        "data": {
+          "actionType": "manifest",
+          "filterGroup": "Seven Demons",
+          "value": "1",
+          "poolSize": "all",
+          "toZone": "HAND",
+          "cardType": "unit",
+          "exactCost": "10",
+          "randomPick": true
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "filter_group_7d",
+        "fp": "filterOut",
+        "to": "filter_type_unit",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_type_unit",
+        "fp": "filterOut",
+        "to": "zone_read_opt0",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_type_unit",
+        "fp": "filterOut",
+        "to": "filter_distinct_name",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_distinct_name",
+        "fp": "filterOut",
+        "to": "zone_read_opt1_distinct",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_distinct_name",
+        "fp": "filterOut",
+        "to": "action_search_7d",
+        "tp": "filterIn"
+      },
+      {
+        "from": "zone_read_opt0",
+        "fp": "varOut",
+        "to": "cond_opt0",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_opt0",
+        "fp": "boolOut",
+        "to": "ui_modal_choice",
+        "tp": "optCondIn1"
+      },
+      {
+        "from": "zone_read_opt1_distinct",
+        "fp": "varOut",
+        "to": "cond_opt1_7distinct",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_opt1_7distinct",
+        "fp": "boolOut",
+        "to": "cond_logic_opt1_modal",
+        "tp": "condIn1"
+      },
+      {
+        "from": "board_data_og",
+        "fp": "varOut",
+        "to": "cond_og_paid",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_og_paid",
+        "fp": "boolOut",
+        "to": "cond_logic_opt1_modal",
+        "tp": "condIn2"
+      },
+      {
+        "from": "cond_logic_opt1_modal",
+        "fp": "boolOut",
+        "to": "ui_modal_choice",
+        "tp": "optCondIn2"
+      },
+      {
+        "from": "cond_opt1_7distinct",
+        "fp": "boolOut",
+        "to": "cond_logic_req_opt1",
+        "tp": "condIn1"
+      },
+      {
+        "from": "og_check_can_afford",
+        "fp": "boolOut",
+        "to": "cond_logic_req_opt1",
+        "tp": "condIn2"
+      },
+      {
+        "from": "cond_opt0",
+        "fp": "boolOut",
+        "to": "cond_logic_req_any",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_logic_req_opt1",
+        "fp": "boolOut",
+        "to": "cond_logic_req_any",
+        "tp": "condIn2"
+      },
+      {
+        "from": "cond_logic_req_any",
+        "fp": "boolOut",
+        "to": "event_sins_play",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_sins_play",
+        "fp": "execOut",
+        "to": "ui_modal_choice",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_choice",
+        "fp": "optOut1",
+        "to": "action_draw_1",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_draw_1",
+        "fp": "execOut",
+        "to": "action_shuffle_self",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_choice",
+        "fp": "optOut2",
+        "to": "pay_overgold_1",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "pay_overgold_1",
+        "fp": "execOut",
+        "to": "action_search_7d",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_search_7d",
+        "fp": "execOut",
+        "to": "action_void_searched",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_search_7d",
+        "fp": "targetOut",
+        "to": "action_void_searched",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_void_searched",
+        "fp": "execOut",
+        "to": "ui_modal_pay7",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_pay7",
+        "fp": "execOut",
+        "to": "action_manifest_choose",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_pay7",
+        "fp": "skipOut",
+        "to": "action_manifest_random",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Choose 1 of the following effects. - If you have at least 1 Seven Demons unit in the battlefield or SY, draw a card, then shuffle this card into your Deck. - Overgold(1): Void 7 Seven Demons units with a different name from your hand, SY, and/or battlefield, then create a random Seven Demons unit with a cost of 10, add it to your hand. Cost(7): You can choose instead of random."
+}

@@ -1,0 +1,214 @@
+{
+  "id": "rafflesia",
+  "sequenceId": 294,
+  "name": "Rafflesia",
+  "type": "Unit",
+  "group": "Altered Fate",
+  "cost": {
+    "regular": 4
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16528118418643286658/3D3E26791A624F0E31CA9E0194F04CD51E352FDC/",
+  "abilities": [
+    {
+      "id": "rafflesia_passive_1",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "all_units",
+          "atk": -1,
+          "hp": 0,
+          "duration": "turn"
+        }
+      ],
+      "aura": {
+        "target": "all_units",
+        "atk": -1,
+        "hp": 0
+      },
+      "text": "Whenever this card is on the battlefield, all units except \"Rafflesia\" in the battlefield gain -1/-0 (Reaction) When a card(s) is sent to SY from your Deck, you can add one of them to your hand."
+    },
+    {
+      "id": "rafflesia_reaction_2",
+      "type": "Reaction",
+      "trigger": "DeckToScrapyard",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "trigger_target",
+          "to_zone": "HAND",
+          "to_side": "self"
+        }
+      ],
+      "text": "At the end of the turn, if a unit's ATK is lower than its Max HP, deal X damage to it. except \"Rafflesia\". X is equal to the different of its Max HP and ATK."
+    },
+    {
+      "id": "rafflesia_reaction_3",
+      "type": "Reaction",
+      "trigger": "EndOfTurn",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "all_units",
+          "value": 1
+        }
+      ],
+      "text": "At the end of the turn, if a unit's ATK is lower than its Max HP, deal X damage to it. except \"Rafflesia\". X is equal to the different of its Max HP and ATK."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "fbnwcc:944",
+    "nodes": [
+      {
+        "id": "event_mxgsgass_15778",
+        "kind": "event",
+        "x": 32,
+        "y": 128,
+        "data": {
+          "abilityId": "rafflesia_passive_1",
+          "category": "Passive",
+          "text": "(Passive) Whenever this card is on the battlefield, all units except \"Rafflesia\" in the battlefield gain -1/-0"
+        }
+      },
+      {
+        "id": "aura_mxgsgass_15779",
+        "kind": "aura",
+        "x": 416,
+        "y": 64,
+        "data": {
+          "subMode": "stat_keyword",
+          "target": "all_units",
+          "atk": -1,
+          "hp": 0
+        }
+      },
+      {
+        "id": "action_mxgsgass_15781",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "buff",
+          "target": "all_units",
+          "atk": -1,
+          "hp": 0,
+          "duration": "turn",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsgass_15783",
+        "kind": "event",
+        "x": 32,
+        "y": 576,
+        "data": {
+          "abilityId": "rafflesia_reaction_2",
+          "category": "Reaction",
+          "trigger": "DeckToScrapyard",
+          "text": "(Reaction) When a card(s) is sent to SY from your Deck, you can add one of them to your hand."
+        }
+      },
+      {
+        "id": "action_mxgsgass_15784",
+        "kind": "action",
+        "x": 416,
+        "y": 512,
+        "data": {
+          "actionType": "move_zone",
+          "target": "trigger_target",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "event_mxgsgass_15786",
+        "kind": "event",
+        "x": 32,
+        "y": 944,
+        "data": {
+          "abilityId": "rafflesia_reaction_3",
+          "category": "Reaction",
+          "trigger": "EndOfTurn",
+          "text": "(Reaction) At the end of the turn, if a unit's ATK is lower than its Max HP, deal X damage to it. except \"Rafflesia\". X is equal to the different of its Max HP and ATK."
+        }
+      },
+      {
+        "id": "action_mxgsgass_15787",
+        "kind": "action",
+        "x": 416,
+        "y": 928,
+        "data": {
+          "actionType": "for_each",
+          "target": "all_units",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "any",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsgass_15778",
+        "fp": "execOut",
+        "to": "aura_mxgsgass_15779",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "aura_mxgsgass_15779",
+        "fp": "execOut",
+        "to": "action_mxgsgass_15781",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsgass_15783",
+        "fp": "execOut",
+        "to": "action_mxgsgass_15784",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsgass_15786",
+        "fp": "execOut",
+        "to": "action_mxgsgass_15787",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Whenever this card is on the battlefield, all units except \"Rafflesia\" in the battlefield gain -1/-0 (Reaction) When a card(s) is sent to SY from your Deck, you can add one of them to your hand. At the end of the turn, if a unit's ATK is lower than its Max HP, deal X damage to it. except \"Rafflesia\". X is equal to the different of its Max HP and ATK."
+}

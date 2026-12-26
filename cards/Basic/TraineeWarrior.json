@@ -1,0 +1,156 @@
+{
+  "id": "trainee-warrior",
+  "sequenceId": 1,
+  "name": "Trainee Warrior",
+  "type": "Unit",
+  "group": "Basic",
+  "cost": {
+    "regular": 1
+  },
+  "stats": {
+    "atk": 1,
+    "hp": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12536209685342101441/EAC9A096BADABCCF40E8E91D9FFF83314FBDE6BB/",
+  "abilities": [
+    {
+      "id": "trainee_warrior_demise_1",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "commander.unused_gold_count + commander.used_gold_count >= 1",
+          "then": [
+            {
+              "action": "draw",
+              "player": "self",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "You can change 1 your die with a gold cost to a regular cost, then draw a card."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "dakzxp:273",
+    "nodes": [
+      {
+        "id": "event_mxikepyn_36",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "trainee_warrior_demise_1",
+          "category": "Demise",
+          "text": "If you have at least 1 dice with a gold cost, draw a card."
+        }
+      },
+      {
+        "id": "control_if_mxikepyo_37",
+        "kind": "control_if",
+        "x": 1184,
+        "y": 240,
+        "data": {
+          "condition": "commander.unused_gold_count + commander.used_gold_count >= 1"
+        }
+      },
+      {
+        "id": "cond_compare_mxikepyp_39",
+        "kind": "cond_compare",
+        "x": 800,
+        "y": 416,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "math_expr_mxikepyq_41",
+        "kind": "math_expr",
+        "x": 416,
+        "y": 416,
+        "data": {
+          "valA": "0",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "board_data_mxikepyq_43",
+        "kind": "board_data",
+        "x": 32,
+        "y": 352,
+        "data": {
+          "field": "commander.unused_gold_count"
+        }
+      },
+      {
+        "id": "board_data_mxikepyq_45",
+        "kind": "board_data",
+        "x": 32,
+        "y": 544,
+        "data": {
+          "field": "commander.used_gold_count"
+        }
+      },
+      {
+        "id": "action_mxikepyr_47",
+        "kind": "action",
+        "x": 1568,
+        "y": 256,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxikepyn_36",
+        "fp": "execOut",
+        "to": "control_if_mxikepyo_37",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxikepyp_39",
+        "fp": "boolOut",
+        "to": "control_if_mxikepyo_37",
+        "tp": "condIn"
+      },
+      {
+        "from": "math_expr_mxikepyq_41",
+        "fp": "varOut",
+        "to": "cond_compare_mxikepyp_39",
+        "tp": "leftIn"
+      },
+      {
+        "from": "board_data_mxikepyq_43",
+        "fp": "varOut",
+        "to": "math_expr_mxikepyq_41",
+        "tp": "valIn1"
+      },
+      {
+        "from": "board_data_mxikepyq_45",
+        "fp": "varOut",
+        "to": "math_expr_mxikepyq_41",
+        "tp": "valIn2"
+      },
+      {
+        "from": "control_if_mxikepyo_37",
+        "fp": "thenOut",
+        "to": "action_mxikepyr_47",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "You can change 1 your die with a gold cost to a regular cost, then draw a card."
+}

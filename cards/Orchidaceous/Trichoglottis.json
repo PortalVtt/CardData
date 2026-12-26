@@ -1,0 +1,196 @@
+{
+  "id": "trichoglottis",
+  "sequenceId": 233,
+  "name": "Trichoglottis",
+  "type": "Unit",
+  "group": "Orchidaceous",
+  "cost": {
+    "regular": 5
+  },
+  "stats": {
+    "atk": 4,
+    "hp": 5
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15788907913283964369/9B6EC5EB4B0A63AD71EB6004CF0261EE3E0102AC/",
+  "abilities": [
+    {
+      "id": "trichoglottis_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "all_enemies",
+          "value": 1
+        }
+      ],
+      "text": "Deal 1 damage to all enemy cards."
+    },
+    {
+      "id": "aerangis_reaction_2",
+      "type": "Unique",
+      "trigger": "CardDestroyed",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Scrapyard"
+      },
+      "run": [
+        {
+          "action": "move_zone",
+          "from_zone": "DECK",
+          "value": 1,
+          "to_zone": "SCRAPYARD"
+        },
+        {
+          "action": "transform",
+          "target": "self",
+          "into_card_id": "trichocentrum"
+        },
+        {
+          "action": "move_zone",
+          "target": "transformed_cards",
+          "to_zone": "DECK",
+          "deck_position": "shuffle"
+        }
+      ],
+      "text": "When this card is destroyed and sent to SY, Scrapyard: Send a card from the top of your Deck to SY, then transform this card to Trichocentrum and shuffle into the Deck.",
+      "triggerDestroyScope": "self",
+      "triggerDestroyCause": "any"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "mpdnc9:868",
+    "nodes": [
+      {
+        "id": "event_my1i9di8_1125",
+        "kind": "event",
+        "x": 160,
+        "y": 272,
+        "data": {
+          "abilityId": "trichoglottis_arrival_1",
+          "category": "Arrival",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Deal 1 damage to all enemy cards."
+        }
+      },
+      {
+        "id": "action_my1i9di8_1126",
+        "kind": "action",
+        "x": 496,
+        "y": 272,
+        "data": {
+          "actionType": "damage",
+          "target": "all_enemies",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_my1i9ksi_1136",
+        "kind": "event",
+        "x": 160,
+        "y": 592,
+        "data": {
+          "category": "Unique",
+          "trigger": "CardDestroyed",
+          "triggerDestroyScope": "self",
+          "fromZone": "Scrapyard",
+          "text": "You can send a card from your hand to the bottom of your Deck, and then draw a card. When this card is destroyed and sent to SY, Scrapyard: Send a card from the top of your Deck to SY, then transform this card to Catasetum and shuffle into the Deck.",
+          "abilityId": "aerangis_reaction_2",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my1i9ksj_1137",
+        "kind": "action",
+        "x": 784,
+        "y": 592,
+        "data": {
+          "actionType": "transform",
+          "intoMode": "card",
+          "intoCardId": "trichocentrum",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_my1i9ksj_1138",
+        "kind": "action",
+        "x": 480,
+        "y": 592,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK",
+          "toZone": "SCRAPYARD",
+          "value": "1"
+        }
+      },
+      {
+        "id": "action_my1i9ksj_1139",
+        "kind": "action",
+        "x": 1088,
+        "y": 592,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "DECK"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_my1i9di8_1125",
+        "fp": "execOut",
+        "to": "action_my1i9di8_1126",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my1i9ksi_1136",
+        "fp": "execOut",
+        "to": "action_my1i9ksj_1138",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my1i9ksj_1138",
+        "fp": "execOut",
+        "to": "action_my1i9ksj_1137",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my1i9ksj_1137",
+        "fp": "execOut",
+        "to": "action_my1i9ksj_1139",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my1i9ksj_1137",
+        "fp": "targetOut",
+        "to": "action_my1i9ksj_1139",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Deal 1 damage to all enemy cards. When this card is destroyed and sent to SY, Scrapyard: Send a card from the top of your Deck to SY, then transform this card to Trichocentrum and shuffle into the Deck."
+}

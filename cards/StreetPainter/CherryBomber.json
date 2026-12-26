@@ -1,0 +1,212 @@
+{
+  "id": "cherry-bomber",
+  "sequenceId": 534,
+  "name": "Cherry Bomber",
+  "type": "Unit",
+  "group": "Street Painter",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/9676219011819721780/74B33524E4F3ABFEA412A21599A97EC2EC16EBD6/",
+  "abilities": [
+    {
+      "id": "cherry_bomber_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "require": "context.holding_overgold >= 1",
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_in_lane",
+          "value": 2
+        }
+      ],
+      "text": "Overgold(1): Deal 2 damage to an enemy unit in this lane."
+    },
+    {
+      "id": "cherry_bomber_reaction_2",
+      "type": "Reaction",
+      "trigger": "CardDestroyed",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "Graffiti Wall",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "to_side": "enemy",
+          "soft_deploy": false
+        },
+        {
+          "action": "move_lane",
+          "target": "self",
+          "move_mode": "move",
+          "destination": "open_adjacent"
+        }
+      ],
+      "text": "If this card destroys an enemy unit in this lane, create a Graffiti Wall. Deploy it to the enemy side of the battlefield in this lane, then you can move this card to another lane.",
+      "triggerDestroyScope": "self",
+      "triggerDestroyCause": "any"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "15b682m:964",
+    "nodes": [
+      {
+        "id": "event_mxgtgawd_11909",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "cherry_bomber_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Overgold(1): Deal 2 damage to an enemy unit in this lane."
+        }
+      },
+      {
+        "id": "control_if_mxgtgawd_11910",
+        "kind": "control_if",
+        "x": 416,
+        "y": 144,
+        "data": {
+          "condition": "context.holding_overgold >= 1",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "overgold_hold_check_mxgtgawd_11912",
+        "kind": "overgold_hold_check",
+        "x": 32,
+        "y": 288
+      },
+      {
+        "id": "action_mxgtgawd_11914",
+        "kind": "action",
+        "x": 800,
+        "y": 128,
+        "data": {
+          "actionType": "damage",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgtgawd_11916",
+        "kind": "event",
+        "x": 32,
+        "y": 608,
+        "data": {
+          "abilityId": "cherry_bomber_reaction_2",
+          "category": "Reaction",
+          "trigger": "CardDestroyed",
+          "triggerDestroyScope": "self",
+          "text": "(Arrival) Overgold(1): Deal 2 damage to an enemy unit in this lane. (Reaction) If this card destroys an enemy unit in this lane, create a Graffiti Wall. Deploy it to the enemy side of the battlefield in this lane, then you can move this card to another lane."
+        }
+      },
+      {
+        "id": "action_mxgtgawe_11917",
+        "kind": "action",
+        "x": 416,
+        "y": 592,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "Graffiti Wall",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgtgawe_11919",
+        "kind": "action",
+        "x": 800,
+        "y": 608,
+        "data": {
+          "actionType": "deploy",
+          "toSide": "enemy"
+        }
+      },
+      {
+        "id": "action_mxgtgawe_11922",
+        "kind": "action",
+        "x": 1184,
+        "y": 608,
+        "data": {
+          "actionType": "move_lane",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgtgawd_11909",
+        "fp": "execOut",
+        "to": "control_if_mxgtgawd_11910",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_mxgtgawd_11912",
+        "fp": "boolOut",
+        "to": "control_if_mxgtgawd_11910",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_mxgtgawd_11910",
+        "fp": "thenOut",
+        "to": "action_mxgtgawd_11914",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgtgawd_11916",
+        "fp": "execOut",
+        "to": "action_mxgtgawe_11917",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtgawe_11917",
+        "fp": "execOut",
+        "to": "action_mxgtgawe_11919",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtgawe_11917",
+        "fp": "targetOut",
+        "to": "action_mxgtgawe_11919",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgtgawe_11919",
+        "fp": "execOut",
+        "to": "action_mxgtgawe_11922",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Overgold(1): Deal 2 damage to an enemy unit in this lane. If this card destroys an enemy unit in this lane, create a Graffiti Wall. Deploy it to the enemy side of the battlefield in this lane, then you can move this card to another lane."
+}

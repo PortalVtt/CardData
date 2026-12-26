@@ -1,0 +1,182 @@
+{
+  "id": "core-of-the-galaxy",
+  "sequenceId": 266,
+  "name": "Core of the Galaxy",
+  "type": "Building",
+  "group": "Stellar Light",
+  "cost": {
+    "regular": 1
+  },
+  "stats": {
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2478754151702580094/BDD933F6EBC6B94147104CB8523EA41F048DFA67/",
+  "abilities": [
+    {
+      "id": "core_galaxy_reaction_1",
+      "type": "Reaction",
+      "trigger": "Deploy",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        }
+      ],
+      "text": "When Stellar Light \"Fragment\" is deployed, draw a card.",
+      "triggerFilterName": "Fragment"
+    },
+    {
+      "id": "core_galaxy_arrival_2",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "require": "self.lane != 3",
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "VOID",
+          "to_side": "self"
+        }
+      ],
+      "text": "If this card isn't placed on the 4th lane, void this card immediately."
+    },
+    {
+      "id": "core_of_the_galaxy_unique_3",
+      "type": "Unique",
+      "text": "If this card isn't placed on the 4th lane, void this card immediately."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1nak5o:522",
+    "nodes": [
+      {
+        "id": "event_mxgtft6v_10022",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "core_galaxy_reaction_1",
+          "category": "Reaction",
+          "trigger": "Deploy",
+          "triggerFilterName": "Fragment",
+          "triggerFilterNameMode": "name_contains",
+          "text": "(Reaction) When Stellar Light \"Fragment\" is deployed, draw a card."
+        }
+      },
+      {
+        "id": "action_mxgtft6v_10023",
+        "kind": "action",
+        "x": 416,
+        "y": 80,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgtft6v_10025",
+        "kind": "event",
+        "x": 32,
+        "y": 464,
+        "data": {
+          "abilityId": "core_galaxy_arrival_2",
+          "category": "Arrival",
+          "text": "(Unique) If this card isn't placed on the 4th lane, void this card immediately."
+        }
+      },
+      {
+        "id": "control_if_mxgtft6v_10026",
+        "kind": "control_if",
+        "x": 800,
+        "y": 576,
+        "data": {
+          "condition": "self.lane != 3",
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "cond_compare_mxgtft6v_10028",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 704,
+        "data": {
+          "left": "0",
+          "op": "!=",
+          "right": "3"
+        }
+      },
+      {
+        "id": "board_data_mxgtft6v_10030",
+        "kind": "board_data",
+        "x": 32,
+        "y": 720,
+        "data": {
+          "field": "self.lane"
+        }
+      },
+      {
+        "id": "action_mxgtft6v_10032",
+        "kind": "action",
+        "x": 1184,
+        "y": 544,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "VOID",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgtft6v_10022",
+        "fp": "execOut",
+        "to": "action_mxgtft6v_10023",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgtft6v_10025",
+        "fp": "execOut",
+        "to": "control_if_mxgtft6v_10026",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgtft6v_10028",
+        "fp": "boolOut",
+        "to": "control_if_mxgtft6v_10026",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgtft6v_10030",
+        "fp": "varOut",
+        "to": "cond_compare_mxgtft6v_10028",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgtft6v_10026",
+        "fp": "thenOut",
+        "to": "action_mxgtft6v_10032",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "When Stellar Light \"Fragment\" is deployed, draw a card. If this card isn't placed on the 4th lane, void this card immediately."
+}

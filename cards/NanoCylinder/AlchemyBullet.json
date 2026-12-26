@@ -1,0 +1,192 @@
+{
+  "id": "alchemy-bullet",
+  "sequenceId": 1026,
+  "name": "Alchemy Bullet",
+  "type": "Support",
+  "group": "Nano Cylinder",
+  "cost": {
+    "regular": 0
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11051416688303150767/E44EACC5AE6B40F5D957AA9B5CDC31D329978F94/",
+  "abilities": [
+    {
+      "id": "alchemy_bullet_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "RESERVE",
+          "to_side": "self"
+        },
+        {
+          "action": "extra_act"
+        }
+      ],
+      "text": "Place this card to your reserve, then perform another Act immediately."
+    },
+    {
+      "id": "alchemy_bullet_reaction_2",
+      "type": "Reaction",
+      "trigger": "ReserveToScrapyard",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "run": [
+        {
+          "action": "create_token",
+          "create_pool": {
+            "token_mode": "tokens_only",
+            "random": true,
+            "group": "Nano Cylinder"
+          },
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "move_zone",
+          "target": "created_cards",
+          "to_zone": "HAND",
+          "to_side": "self"
+        }
+      ],
+      "text": "Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, give it the following effect until the end of the next strike. - (Unique) Strike(After): Create 1 of 10 different Nano Cylinder \"Bullet\". Add it to your hand."
+    },
+    {
+      "id": "alchemy_bullet_passive_3",
+      "type": "Passive",
+      "text": "Reserve: Move this card to the leftmost as possible."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "9px7xj:1014",
+    "nodes": [
+      {
+        "id": "event_mxgt279i_73734",
+        "kind": "event",
+        "x": 32,
+        "y": 80,
+        "data": {
+          "abilityId": "alchemy_bullet_play_1",
+          "category": "Play",
+          "text": "Place this card to your reserve, then perform another Act immediately."
+        }
+      },
+      {
+        "id": "action_mxgt279i_73735",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "RESERVE",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_mxgt279i_73737",
+        "kind": "action",
+        "x": 800,
+        "y": 80,
+        "data": {
+          "actionType": "extra_act",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgt279i_73739",
+        "kind": "event",
+        "x": 32,
+        "y": 496,
+        "data": {
+          "abilityId": "alchemy_bullet_reaction_2",
+          "category": "Reaction",
+          "trigger": "ReserveToScrapyard",
+          "fromZone": "Reserve",
+          "triggerSourceGroup": "Nano Cylinder",
+          "text": "Place this card to your reserve, then perform another Act immediately.\n(Passive) Reserve: Move this card to the leftmost as possible.\n(Reaction) Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, give it the following effect until the end of the next strike.\n- (Unique) Strike(After): Create 1 of 10 different Nano Cylinder \"Bullet\". Add it to your hand."
+        }
+      },
+      {
+        "id": "action_mxgt279i_73740",
+        "kind": "action",
+        "x": 416,
+        "y": 448,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "createMode": "pool",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt279i_73742",
+        "kind": "action",
+        "x": 800,
+        "y": 432,
+        "data": {
+          "actionType": "move_zone",
+          "toSide": "self",
+          "deckPosition": "bottom"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt279i_73734",
+        "fp": "execOut",
+        "to": "action_mxgt279i_73735",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt279i_73735",
+        "fp": "execOut",
+        "to": "action_mxgt279i_73737",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgt279i_73739",
+        "fp": "execOut",
+        "to": "action_mxgt279i_73740",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt279i_73740",
+        "fp": "execOut",
+        "to": "action_mxgt279i_73742",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt279i_73740",
+        "fp": "targetOut",
+        "to": "action_mxgt279i_73742",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Place this card to your reserve, then perform another Act immediately. Reserve: Move this card to the leftmost as possible. Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, give it the following effect until the end of the next strike. - (Unique) Strike(After): Create 1 of 10 different Nano Cylinder \"Bullet\". Add it to your hand."
+}

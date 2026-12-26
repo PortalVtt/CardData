@@ -1,0 +1,828 @@
+{
+  "id": "wicked-puppeteer",
+  "sequenceId": 300,
+  "name": "Wicked Puppeteer",
+  "type": "Unit",
+  "group": "Pocket Pup",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15390382045823373457/D93D9CE26C90320D2013B309B04A80936159092B/",
+  "abilities": [
+    {
+      "id": "attentive_puppeteer_arrival_1",
+      "type": "Arrival",
+      "run": [
+        {
+          "action": "create_token",
+          "create_pool": {
+            "token_mode": "tokens_only",
+            "random": true,
+            "group": "Pocket Pup",
+            "name": "Doll"
+          },
+          "pool_filter": {
+            "group": "Pocket Pup",
+            "name": "Doll"
+          },
+          "to_zone": "NONE",
+          "value": 3
+        },
+        {
+          "action": "move_zone",
+          "target": "created_cards",
+          "to_zone": "DECK",
+          "deck_position": "shuffle"
+        }
+      ],
+      "text": "Create 3 random Pocket Pup \"Doll\". Shuffle them into your Deck.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "wicked_p_action_2",
+      "type": "Action",
+      "require": {
+        "all": [
+          "zone_extract('self', 'BATTLEFIELD,HAND', 'count', 'type=unit;exact_cost=1') >= 1",
+          "target_count('json:{\"select\":\"all_enemies\",\"lane_filter\":[{\"kind\":\"same_lane\"}],\"target_spec\":{\"scope\":{\"side\":\"enemy\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"relative_slots\",\"slots\":{\"center\":true}},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1"
+        ]
+      },
+      "ui_steps": [
+        {
+          "id": "sec_my3ehj1p_0_i49",
+          "mode": "search",
+          "amountExpr": "zone_extract('self', 'BATTLEFIELD,HAND', 'count', 'type=unit;exact_cost=1')",
+          "minCount": 0,
+          "maxCount": "zone_extract('self', 'BATTLEFIELD,HAND', 'count', 'type=unit;exact_cost=1')",
+          "countMode": "up_to",
+          "upTo": true,
+          "targetSelector": {
+            "combine": "union",
+            "targets": [
+              {
+                "select": "any_ally",
+                "where": "target.type == 'UNIT'",
+                "pick_policy": "player",
+                "target_spec": {
+                  "scope": {
+                    "side": "ally",
+                    "kinds": [
+                      "unit"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "any"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "player",
+                    "count": 1
+                  },
+                  "order": {}
+                },
+                "type": "unit",
+                "rules": [
+                  {
+                    "kind": "stat",
+                    "field": "cost",
+                    "op": "==",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "select": "zone_pool",
+                "from_owner": "self",
+                "from_zones": [
+                  "HAND"
+                ],
+                "search_pool": {
+                  "type": "unit",
+                  "rules": [
+                    {
+                      "kind": "stat",
+                      "field": "cost",
+                      "op": "==",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "fromZone": "WIRED",
+          "searchPool": {
+            "type": "unit"
+          }
+        }
+      ],
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "HAND",
+          "from_zones": [
+            "HAND",
+            "BATTLEFIELD"
+          ],
+          "to_zone": "NONE",
+          "value": "zone_extract('self', 'BATTLEFIELD,HAND', 'count', 'type=unit;exact_cost=1')",
+          "count_mode": "up_to",
+          "up_to": true,
+          "search_pool": {
+            "type": "unit",
+            "rules": [
+              {
+                "kind": "stat",
+                "field": "cost",
+                "op": "==",
+                "value": 1
+              }
+            ]
+          }
+        },
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "snap_1",
+          "snapshot_mode": "value",
+          "metric": "value",
+          "value": "target_count('searched_cards')"
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "VOID"
+        },
+        {
+          "action": "damage",
+          "target": "enemy_in_lane",
+          "value": "snapshot.snap_1"
+        },
+        {
+          "action": "draw",
+          "player": "self",
+          "value": "snapshot.snap_1"
+        }
+      ],
+      "text": "Void any unit with a cost of 1 from your hand or your side of the battlefield, deal X damage to an enemy card in this lane, then draw X cards. X is equal to sent cards.",
+      "textDisplayOnly": true
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "7ngedp:2611",
+    "nodes": [
+      {
+        "id": "event_my4b22su_2208",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "attentive_puppeteer_arrival_1",
+          "category": "Arrival",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Create 3 random Pocket Pup \"Doll\". Shuffle them into your Deck."
+        }
+      },
+      {
+        "id": "action_my4b22su_2209",
+        "kind": "action",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "actionType": "create_token",
+          "value": 3,
+          "createMode": "pool",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 3
+        }
+      },
+      {
+        "id": "filter_my4b22su_2211",
+        "kind": "filter",
+        "x": 32,
+        "y": 384,
+        "data": {
+          "filterOp": "group",
+          "group": "Pocket Pup"
+        }
+      },
+      {
+        "id": "filter_my4b22su_2212",
+        "kind": "filter",
+        "x": 416,
+        "y": 352,
+        "data": {
+          "filterOp": "name",
+          "nameText": "Doll"
+        }
+      },
+      {
+        "id": "action_my4b22su_2215",
+        "kind": "action",
+        "x": 1184,
+        "y": 192,
+        "data": {
+          "actionType": "move_zone",
+          "target": "created_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "DECK",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_my4b22su_2218",
+        "kind": "event",
+        "x": 1648,
+        "y": 1024,
+        "data": {
+          "abilityId": "wicked_p_action_2",
+          "category": "Action",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Void any unit with a cost of 1 from your hand or your side of the battlefield, deal X damage to an enemy card in this lane, then draw X cards. X is equal to sent cards.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "ui_modal_my4b22su_2219",
+        "kind": "ui_modal",
+        "x": 2032,
+        "y": 1136,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my3ehj1p_0_i49",
+              "mode": "search",
+              "promptMode": "search",
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "zone_extract('self', 'BATTLEFIELD,HAND', 'count', 'type=unit;exact_cost=1')",
+              "target": "any_enemy",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "HAND",
+              "fromZones": [
+                "HAND",
+                "BATTLEFIELD"
+              ],
+              "filterType": "unit",
+              "filterGroup": "",
+              "filterToken": "",
+              "filterName": "",
+              "poolCardNames": "",
+              "poolDistinctBy": "",
+              "poolExcludeSelf": false,
+              "costFilterMode": "none",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "minCount": 0,
+              "maxCount": "zone_extract('self', 'BATTLEFIELD,HAND', 'count', 'type=unit;exact_cost=1')",
+              "exactCount": false,
+              "countMode": "up_to",
+              "upTo": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_my4b22su_2220",
+        "kind": "filter",
+        "x": 512,
+        "y": 2384,
+        "data": {
+          "filterOp": "stat",
+          "statField": "cost",
+          "statOp": "==",
+          "statValue": 1
+        }
+      },
+      {
+        "id": "filter_my4b22su_2221",
+        "kind": "filter",
+        "x": 1072,
+        "y": 2400,
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "cond_logic_my4b22su_2225",
+        "kind": "cond_logic",
+        "x": 1264,
+        "y": 1168,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "cond_compare_my4b22su_2227",
+        "kind": "cond_compare",
+        "x": 864,
+        "y": 1408,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_my4b22sv_2229",
+        "kind": "zone_read",
+        "x": 416,
+        "y": 1360,
+        "data": {
+          "zone": "BATTLEFIELD,HAND",
+          "filterType": "unit"
+        }
+      },
+      {
+        "id": "filter_my4b22sv_2230",
+        "kind": "filter",
+        "x": 32,
+        "y": 640,
+        "data": {
+          "filterOp": "stat",
+          "statField": "cost",
+          "statOp": "==",
+          "statValue": "1"
+        }
+      },
+      {
+        "id": "target_read_my4b22sv_2233",
+        "kind": "target_read",
+        "x": 864,
+        "y": 880,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "target_select_my4b22sv_2234",
+        "kind": "target_select",
+        "x": 416,
+        "y": 640,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "center": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "action_my4b22sv_2237",
+        "kind": "action",
+        "x": 2480,
+        "y": 1488,
+        "data": {
+          "actionType": "search",
+          "value": "zone_extract('self', 'BATTLEFIELD,HAND', 'count', 'type=unit;exact_cost=1')",
+          "fromZone": "HAND",
+          "stealMode": "hand_random",
+          "fromZones": [
+            "HAND",
+            "BATTLEFIELD"
+          ],
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolType": "unit",
+          "countMode": "up_to",
+          "upTo": true,
+          "recoverMode": "recover_used",
+          "count": null
+        }
+      },
+      {
+        "id": "zone_read_my4b22sv_2239",
+        "kind": "zone_read",
+        "x": 2032,
+        "y": 1968,
+        "data": {
+          "zone": "BATTLEFIELD,HAND",
+          "filterType": "unit"
+        }
+      },
+      {
+        "id": "filter_my4b22sv_2240",
+        "kind": "filter",
+        "x": 1648,
+        "y": 1712,
+        "data": {
+          "filterOp": "stat",
+          "statField": "cost",
+          "statOp": "==",
+          "statValue": "1"
+        }
+      },
+      {
+        "id": "filter_my4b22sv_2243",
+        "kind": "filter",
+        "x": 2032,
+        "y": 1728,
+        "data": {
+          "filterOp": "stat",
+          "statField": "cost",
+          "statOp": "==",
+          "statValue": 1
+        }
+      },
+      {
+        "id": "snapshot_data_my4b22sv_2245",
+        "kind": "snapshot_data",
+        "x": 2880,
+        "y": 2000,
+        "data": {
+          "snapshotMode": "value",
+          "metric": "value",
+          "value": "target_count('searched_cards')"
+        }
+      },
+      {
+        "id": "target_select_my4b22sv_2247",
+        "kind": "target_select",
+        "x": 2032,
+        "y": 2320,
+        "data": {
+          "select": "searched_cards"
+        }
+      },
+      {
+        "id": "target_read_my4b22sv_2248",
+        "kind": "target_read",
+        "x": 2480,
+        "y": 2336,
+        "data": {
+          "readVariant": "value",
+          "sourceMode": "wired"
+        }
+      },
+      {
+        "id": "action_my4b22sv_2251",
+        "kind": "action",
+        "x": 3264,
+        "y": 1840,
+        "data": {
+          "actionType": "move_zone",
+          "target": "searched_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "VOID",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_my4b22sv_2254",
+        "kind": "action",
+        "x": 3648,
+        "y": 1920,
+        "data": {
+          "actionType": "damage",
+          "value": "snapshot.snap_1",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": null
+        }
+      },
+      {
+        "id": "board_data_my4b22sv_2256",
+        "kind": "board_data",
+        "x": 3264,
+        "y": 2080,
+        "data": {
+          "field": "snapshot.snap_1"
+        }
+      },
+      {
+        "id": "action_my4b22sv_2258",
+        "kind": "action",
+        "x": 4032,
+        "y": 2080,
+        "data": {
+          "actionType": "draw",
+          "value": "snapshot.snap_1",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": null
+        }
+      },
+      {
+        "id": "board_data_my4b22sv_2260",
+        "kind": "board_data",
+        "x": 3648,
+        "y": 2208,
+        "data": {
+          "field": "snapshot.snap_1"
+        }
+      },
+      {
+        "id": "target_select_my4b2xsa_2262",
+        "kind": "target_select",
+        "x": 736,
+        "y": 1776,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "search_pool_my4b3gzp_2264",
+        "kind": "search_pool",
+        "x": 784,
+        "y": 2240,
+        "data": {
+          "fromZone": "HAND",
+          "fromZones": [
+            "HAND"
+          ]
+        }
+      },
+      {
+        "id": "wire_combine_my4b42q8_2266",
+        "kind": "wire_combine",
+        "x": 1248,
+        "y": 2032,
+        "data": {
+          "wireVariant": "target"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_my4b22su_2208",
+        "fp": "execOut",
+        "to": "action_my4b22su_2209",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my4b22su_2211",
+        "fp": "filterOut",
+        "to": "filter_my4b22su_2212",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my4b22su_2212",
+        "fp": "filterOut",
+        "to": "action_my4b22su_2209",
+        "tp": "filterIn"
+      },
+      {
+        "from": "action_my4b22su_2209",
+        "fp": "execOut",
+        "to": "action_my4b22su_2215",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my4b22su_2209",
+        "fp": "targetOut",
+        "to": "action_my4b22su_2215",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_my4b22su_2220",
+        "fp": "filterOut",
+        "to": "filter_my4b22su_2221",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_my4b22su_2218",
+        "fp": "execOut",
+        "to": "ui_modal_my4b22su_2219",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_logic_my4b22su_2225",
+        "fp": "boolOut",
+        "to": "event_my4b22su_2218",
+        "tp": "condIn"
+      },
+      {
+        "from": "cond_compare_my4b22su_2227",
+        "fp": "boolOut",
+        "to": "cond_logic_my4b22su_2225",
+        "tp": "condIn1"
+      },
+      {
+        "from": "filter_my4b22sv_2230",
+        "fp": "filterOut",
+        "to": "zone_read_my4b22sv_2229",
+        "tp": "filterIn"
+      },
+      {
+        "from": "zone_read_my4b22sv_2229",
+        "fp": "varOut",
+        "to": "cond_compare_my4b22su_2227",
+        "tp": "leftIn"
+      },
+      {
+        "from": "target_select_my4b22sv_2234",
+        "fp": "targetOut",
+        "to": "target_read_my4b22sv_2233",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_my4b22sv_2233",
+        "fp": "boolOut",
+        "to": "cond_logic_my4b22su_2225",
+        "tp": "condIn2"
+      },
+      {
+        "from": "ui_modal_my4b22su_2219",
+        "fp": "execOut",
+        "to": "action_my4b22sv_2237",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my4b22sv_2240",
+        "fp": "filterOut",
+        "to": "zone_read_my4b22sv_2239",
+        "tp": "filterIn"
+      },
+      {
+        "from": "zone_read_my4b22sv_2239",
+        "fp": "varOut",
+        "to": "action_my4b22sv_2237",
+        "tp": "valIn"
+      },
+      {
+        "from": "filter_my4b22sv_2243",
+        "fp": "filterOut",
+        "to": "action_my4b22sv_2237",
+        "tp": "filterIn"
+      },
+      {
+        "from": "action_my4b22sv_2237",
+        "fp": "execOut",
+        "to": "snapshot_data_my4b22sv_2245",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_my4b22sv_2247",
+        "fp": "targetOut",
+        "to": "target_read_my4b22sv_2248",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_my4b22sv_2248",
+        "fp": "varOut",
+        "to": "snapshot_data_my4b22sv_2245",
+        "tp": "valIn"
+      },
+      {
+        "from": "snapshot_data_my4b22sv_2245",
+        "fp": "execOut",
+        "to": "action_my4b22sv_2251",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my4b22sv_2237",
+        "fp": "targetOut",
+        "to": "action_my4b22sv_2251",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_my4b22sv_2251",
+        "fp": "execOut",
+        "to": "action_my4b22sv_2254",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_my4b22sv_2256",
+        "fp": "varOut",
+        "to": "action_my4b22sv_2254",
+        "tp": "valIn"
+      },
+      {
+        "from": "action_my4b22sv_2254",
+        "fp": "execOut",
+        "to": "action_my4b22sv_2258",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_my4b22sv_2260",
+        "fp": "varOut",
+        "to": "action_my4b22sv_2258",
+        "tp": "valIn"
+      },
+      {
+        "from": "filter_my4b22su_2221",
+        "fp": "filterOut",
+        "to": "target_select_my4b2xsa_2262",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my4b22su_2221",
+        "fp": "filterOut",
+        "to": "search_pool_my4b3gzp_2264",
+        "tp": "filterIn"
+      },
+      {
+        "from": "target_select_my4b2xsa_2262",
+        "fp": "targetOut",
+        "to": "wire_combine_my4b42q8_2266",
+        "tp": "targetIn1"
+      },
+      {
+        "from": "search_pool_my4b3gzp_2264",
+        "fp": "targetOut",
+        "to": "wire_combine_my4b42q8_2266",
+        "tp": "targetIn2"
+      },
+      {
+        "from": "wire_combine_my4b42q8_2266",
+        "fp": "targetOut",
+        "to": "ui_modal_my4b22su_2219",
+        "tp": "targetIn"
+      }
+    ]
+  }
+}

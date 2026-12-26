@@ -1,0 +1,569 @@
+{
+  "id": "destiny-draw",
+  "sequenceId": 74,
+  "name": "Destiny Draw",
+  "type": "Support",
+  "group": "Basic",
+  "cost": {
+    "regular": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17632187148911233133/6B53CBA2B97AB8BAEF8531088431E105BD2259E1/",
+  "imageSources": [
+    "1pSM9Mw3KRRHsU1UUPqz1eRnyONFX10la",
+    "https://lh3.googleusercontent.com/d/1pSM9Mw3KRRHsU1UUPqz1eRnyONFX10la=w480"
+  ],
+  "abilities": [
+    {
+      "id": "destiny_draw_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": "zone_extract('self', 'SCRAPYARD', 'count') >= 1",
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "shuffled",
+          "snapshot_mode": "target_stats",
+          "metric": "name",
+          "target": "searched_cards"
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "DECK",
+          "deck_position": "shuffle"
+        },
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        },
+        {
+          "action": "reveal",
+          "reveal_source": "wired",
+          "pick_mode": "first",
+          "value": 1,
+          "target": "drawn_cards"
+        },
+        {
+          "if": "target_name('drawn_cards') == snapshot.shuffled.name",
+          "then": [
+            {
+              "action": "open_ui_modal",
+              "modalId": "modal_same",
+              "uiSteps": [
+                {
+                  "id": "sec_tgt_cmd",
+                  "mode": "target",
+                  "title": "Select Enemy Card or Enemy Commander",
+                  "targetSelector": "any_enemy_or_commander"
+                }
+              ],
+              "midChain": true
+            },
+            {
+              "action": "damage",
+              "target": "target",
+              "value": "(target_stat('drawn_cards', 'cost', 'sum')) + (target_stat('drawn_cards', 'atk', 'sum')) + (target_stat('drawn_cards', 'hp', 'sum'))"
+            }
+          ],
+          "else": [
+            {
+              "action": "open_ui_modal",
+              "modalId": "modal_normal",
+              "uiSteps": [
+                {
+                  "id": "sec_tgt_enemy",
+                  "mode": "target",
+                  "title": "Select Enemy Card",
+                  "targetSelector": "any_enemy"
+                }
+              ],
+              "midChain": true
+            },
+            {
+              "action": "damage",
+              "target": "target",
+              "value": "(target_stat('drawn_cards', 'cost', 'sum')) + (target_stat('drawn_cards', 'atk', 'sum')) + (target_stat('drawn_cards', 'hp', 'sum'))"
+            }
+          ]
+        }
+      ],
+      "text": "Shuffle 1 card from your SY into your Deck, then draw a card and reveal it. Deal damage to an enemy card equal to the total of the cost, ATK, and HP of its. If that card has the same name as the shuffled card, you can deal damage to an enemy Commander instead."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "p4le4b:1790",
+    "nodes": [
+      {
+        "id": "ev_dd",
+        "kind": "event",
+        "x": 1216,
+        "y": 80,
+        "data": {
+          "category": "Play",
+          "text": "Shuffle 1 card from your SY into your Deck, then draw a card and reveal it. Deal damage to an enemy card equal to the total of the cost, ATK, and HP of its. If that card has the same name as the shuffled card, you can deal damage to an enemy Commander instead.",
+          "abilityId": "destiny_draw_play_1",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "zr_sy",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 128
+      },
+      {
+        "id": "cmp_sy",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 144,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "gd_sy",
+        "kind": "guard_config",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "rules": [
+            {
+              "text": "Requires at least 1 card in your Scrapyard."
+            }
+          ]
+        }
+      },
+      {
+        "id": "act_search",
+        "kind": "action",
+        "x": 1600,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "fromZone": "SCRAPYARD",
+          "value": 1
+        }
+      },
+      {
+        "id": "act_snap",
+        "kind": "snapshot_data",
+        "x": 1936,
+        "y": 160,
+        "data": {
+          "snapshotKey": "shuffled",
+          "snapshotMode": "target_stats",
+          "metric": "name"
+        }
+      },
+      {
+        "id": "act_shuffle",
+        "kind": "action",
+        "x": 2368,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "toZone": "DECK"
+        }
+      },
+      {
+        "id": "act_draw",
+        "kind": "action",
+        "x": 2752,
+        "y": 160,
+        "data": {
+          "actionType": "draw",
+          "value": 1
+        }
+      },
+      {
+        "id": "act_reveal",
+        "kind": "action",
+        "x": 3184,
+        "y": 32,
+        "data": {
+          "actionType": "reveal",
+          "revealSource": "wired"
+        }
+      },
+      {
+        "id": "tr_drawn_name",
+        "kind": "target_read",
+        "x": 3168,
+        "y": 352,
+        "data": {
+          "readVariant": "value",
+          "prop": "name",
+          "agg": "first"
+        }
+      },
+      {
+        "id": "vr_snap_name",
+        "kind": "var_read",
+        "x": 3136,
+        "y": 640,
+        "data": {
+          "varScope": "snapshot",
+          "varName": "shuffled.name"
+        }
+      },
+      {
+        "id": "cmp_same_name",
+        "kind": "cond_compare",
+        "x": 3552,
+        "y": 304,
+        "data": {
+          "op": "=="
+        }
+      },
+      {
+        "id": "if_same",
+        "kind": "control_if",
+        "x": 3904,
+        "y": 320
+      },
+      {
+        "id": "modal_same",
+        "kind": "ui_modal",
+        "x": 4288,
+        "y": 288,
+        "data": {
+          "modalAction": "open",
+          "title": "Select Enemy Card or Enemy Commander",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "Select Enemy Card or Enemy Commander",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "X",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "target",
+              "id": "sec_tgt_cmd",
+              "mode": "target",
+              "target": "any_enemy_or_commander"
+            }
+          ]
+        }
+      },
+      {
+        "id": "modal_normal",
+        "kind": "ui_modal",
+        "x": 4288,
+        "y": 576,
+        "data": {
+          "modalAction": "open",
+          "title": "Select Enemy Card",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "Select Enemy Card",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "X",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "target",
+              "id": "sec_tgt_enemy",
+              "mode": "target",
+              "target": "any_enemy"
+            }
+          ]
+        }
+      },
+      {
+        "id": "tr_cost",
+        "kind": "target_read",
+        "x": 3520,
+        "y": 720,
+        "data": {
+          "readVariant": "value",
+          "prop": "cost"
+        }
+      },
+      {
+        "id": "tr_atk",
+        "kind": "target_read",
+        "x": 3520,
+        "y": 976,
+        "data": {
+          "readVariant": "value",
+          "prop": "atk"
+        }
+      },
+      {
+        "id": "tr_hp",
+        "kind": "target_read",
+        "x": 3904,
+        "y": 560,
+        "data": {
+          "readVariant": "value",
+          "prop": "hp"
+        }
+      },
+      {
+        "id": "math_cost_atk",
+        "kind": "math_expr",
+        "x": 3904,
+        "y": 848
+      },
+      {
+        "id": "math_total",
+        "kind": "math_expr",
+        "x": 4288,
+        "y": 864
+      },
+      {
+        "id": "dmg_same",
+        "kind": "action",
+        "x": 4704,
+        "y": 560,
+        "data": {
+          "actionType": "damage",
+          "target": "target"
+        }
+      },
+      {
+        "id": "dmg_normal",
+        "kind": "action",
+        "x": 4704,
+        "y": 832,
+        "data": {
+          "actionType": "damage",
+          "target": "target"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "cmp_sy",
+        "fp": "boolOut",
+        "to": "gd_sy",
+        "tp": "condIn1"
+      },
+      {
+        "from": "gd_sy",
+        "fp": "boolOut",
+        "to": "ev_dd",
+        "tp": "condIn"
+      },
+      {
+        "from": "ev_dd",
+        "fp": "execOut",
+        "to": "act_search",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "act_search",
+        "fp": "execOut",
+        "to": "act_snap",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "act_search",
+        "fp": "targetOut",
+        "to": "act_snap",
+        "tp": "targetIn"
+      },
+      {
+        "from": "act_snap",
+        "fp": "execOut",
+        "to": "act_shuffle",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "act_search",
+        "fp": "targetOut",
+        "to": "act_shuffle",
+        "tp": "targetIn"
+      },
+      {
+        "from": "act_shuffle",
+        "fp": "execOut",
+        "to": "act_draw",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "act_draw",
+        "fp": "execOut",
+        "to": "act_reveal",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "act_draw",
+        "fp": "targetOut",
+        "to": "act_reveal",
+        "tp": "targetIn"
+      },
+      {
+        "from": "act_draw",
+        "fp": "targetOut",
+        "to": "tr_drawn_name",
+        "tp": "targetIn"
+      },
+      {
+        "from": "vr_snap_name",
+        "fp": "varOut",
+        "to": "cmp_same_name",
+        "tp": "rightIn"
+      },
+      {
+        "from": "cmp_same_name",
+        "fp": "boolOut",
+        "to": "if_same",
+        "tp": "condIn"
+      },
+      {
+        "from": "act_reveal",
+        "fp": "execOut",
+        "to": "if_same",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "if_same",
+        "fp": "thenOut",
+        "to": "modal_same",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "if_same",
+        "fp": "elseOut",
+        "to": "modal_normal",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "modal_same",
+        "fp": "execOut",
+        "to": "dmg_same",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "modal_normal",
+        "fp": "execOut",
+        "to": "dmg_normal",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "act_draw",
+        "fp": "targetOut",
+        "to": "tr_cost",
+        "tp": "targetIn"
+      },
+      {
+        "from": "act_draw",
+        "fp": "targetOut",
+        "to": "tr_atk",
+        "tp": "targetIn"
+      },
+      {
+        "from": "act_draw",
+        "fp": "targetOut",
+        "to": "tr_hp",
+        "tp": "targetIn"
+      },
+      {
+        "from": "math_cost_atk",
+        "fp": "varOut",
+        "to": "math_total",
+        "tp": "valIn1"
+      },
+      {
+        "from": "math_total",
+        "fp": "varOut",
+        "to": "dmg_same",
+        "tp": "valIn"
+      },
+      {
+        "from": "math_total",
+        "fp": "varOut",
+        "to": "dmg_normal",
+        "tp": "valIn"
+      },
+      {
+        "from": "zr_sy",
+        "fp": "varOut",
+        "to": "cmp_sy",
+        "tp": "leftIn"
+      },
+      {
+        "from": "tr_drawn_name",
+        "fp": "varOut",
+        "to": "cmp_same_name",
+        "tp": "leftIn"
+      },
+      {
+        "from": "tr_cost",
+        "fp": "varOut",
+        "to": "math_cost_atk",
+        "tp": "valIn1"
+      },
+      {
+        "from": "tr_atk",
+        "fp": "varOut",
+        "to": "math_cost_atk",
+        "tp": "valIn2"
+      },
+      {
+        "from": "tr_hp",
+        "fp": "varOut",
+        "to": "math_total",
+        "tp": "valIn2"
+      }
+    ]
+  },
+  "effect": "Shuffle 1 card from your SY into your Deck, then draw a card and reveal it. Deal damage to an enemy card equal to the total of the cost, ATK, and HP of its. If that card has the same name as the shuffled card, you can deal damage to an enemy Commander instead."
+}

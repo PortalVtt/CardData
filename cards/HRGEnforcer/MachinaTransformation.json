@@ -1,0 +1,147 @@
+{
+  "id": "machina-transformation",
+  "sequenceId": 140,
+  "name": "Machina Transformation",
+  "type": "Support",
+  "group": "HRG Enforcer",
+  "cost": {
+    "regular": 2,
+    "gold": 1
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14574350885408244677/E16BEABF76FCAB01A98B56F15B021144E5ABA095/",
+  "abilities": [
+    {
+      "id": "machina_transformation_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "derive_card_ref",
+          "mode": "ability_ref",
+          "target": {
+            "select": "any_ally",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            }
+          },
+          "outVar": "ref_machina"
+        },
+        {
+          "action": "transform",
+          "target": "last_target",
+          "into_card_id": "Enigma R Machina"
+        }
+      ],
+      "text": "Target an allied HRG Enforcer unit with a cost of 4, fully heal its HP, and transform into an HRG Enforcer unit whose name relates to its (Unique) effect."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1mmivjk:533",
+    "nodes": [
+      {
+        "id": "event_mxgsv7j1_55082",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "machina_transformation_play_1",
+          "category": "Play",
+          "text": "Target an allied at least cost 4 HRG Enforcer unit. Transform it into that card's reference unit."
+        }
+      },
+      {
+        "id": "action_mxgsv7j2_55083",
+        "kind": "action",
+        "x": 448,
+        "y": 160,
+        "data": {
+          "actionType": "derive_card_ref",
+          "target": "any_ally",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "outVar": "ref_machina"
+        }
+      },
+      {
+        "id": "target_select_mxgsv7j2_55085",
+        "kind": "target_select",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "action_mxgsv7j2_55087",
+        "kind": "action",
+        "x": 832,
+        "y": 144,
+        "data": {
+          "actionType": "transform",
+          "target": "last_target",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoCardId": "Enigma R Machina",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsv7j1_55082",
+        "fp": "execOut",
+        "to": "action_mxgsv7j2_55083",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_mxgsv7j2_55085",
+        "fp": "targetOut",
+        "to": "action_mxgsv7j2_55083",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgsv7j2_55083",
+        "fp": "execOut",
+        "to": "action_mxgsv7j2_55087",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Target an allied HRG Enforcer unit with a cost of 4, fully heal its HP, and transform into an HRG Enforcer unit whose name relates to its (Unique) effect."
+}

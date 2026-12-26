@@ -1,0 +1,168 @@
+{
+  "id": "imperial-king",
+  "sequenceId": 551,
+  "name": "Imperial King",
+  "type": "Unit",
+  "group": "Iron Cross",
+  "cost": {
+    "regular": 5,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 4,
+    "hp": 7
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13413642576083052613/E9CAFC9E615ABCFE46ADA6C92B1B9FA1285D6407/",
+  "abilities": [
+    {
+      "id": "imperial_king_action_1",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "damage",
+          "target": "any_enemy",
+          "value": 2
+        }
+      ],
+      "text": "Deal 2 damage to an enemy card. If it is a building, destroy it instead."
+    },
+    {
+      "id": "imperial_king_reaction_2",
+      "type": "Reaction",
+      "trigger": "CardDamaged",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "reduce_pending_damage",
+          "amount": 1
+        }
+      ],
+      "text": "If this card receives damage or would be destroyed, take 1 damage instead."
+    },
+    {
+      "id": "imperial_king_unique_3",
+      "type": "Unique",
+      "textDisplayOnly": true,
+      "restrict_group": "Iron Cross",
+      "aura": {
+        "target": "self_commander",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "hand_play_restriction",
+        "restrictSide": "self",
+        "restrictAction": "play_or_deploy",
+        "exceptGroups": [
+          "Iron Cross"
+        ]
+      },
+      "text": "You can't play or deploy any card from your hand except an Iron Cross card."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "spohi5:835",
+    "nodes": [
+      {
+        "id": "event_mxgsvi61_56727",
+        "kind": "event",
+        "x": 32,
+        "y": 64,
+        "data": {
+          "abilityId": "imperial_king_action_1",
+          "category": "Action",
+          "text": "(Action) Deal 2 damage to an enemy card. If it is a building, destroy it instead."
+        }
+      },
+      {
+        "id": "action_mxgsvi61_56728",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "damage",
+          "target": "any_enemy",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsvi61_56730",
+        "kind": "event",
+        "x": 32,
+        "y": 400,
+        "data": {
+          "abilityId": "imperial_king_reaction_2",
+          "category": "Reaction",
+          "trigger": "CardDamaged",
+          "text": "(Reaction) If this card receives damage or would be destroyed, take 1 damage instead."
+        }
+      },
+      {
+        "id": "action_mxgsvi61_56731",
+        "kind": "action",
+        "x": 416,
+        "y": 416,
+        "data": {
+          "actionType": "reduce_pending_damage",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsvi61_56733",
+        "kind": "event",
+        "x": 32,
+        "y": 800,
+        "data": {
+          "abilityId": "imperial_king_unique_3",
+          "category": "Unique",
+          "restrictGroup": "Iron Cross",
+          "text": "(Unique) You can't play or deploy any card from your hand except an Iron Cross card."
+        }
+      },
+      {
+        "id": "aura_mxgsvi61_56734",
+        "kind": "aura",
+        "x": 416,
+        "y": 768,
+        "data": {
+          "subMode": "hand_play_restriction",
+          "target": "self_commander",
+          "exceptGroups": "Iron Cross"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgsvi61_56727",
+        "fp": "execOut",
+        "to": "action_mxgsvi61_56728",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsvi61_56730",
+        "fp": "execOut",
+        "to": "action_mxgsvi61_56731",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsvi61_56733",
+        "fp": "execOut",
+        "to": "aura_mxgsvi61_56734",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Deal 2 damage to an enemy card. If it is a building, destroy it instead. If this card receives damage or would be destroyed, take 1 damage instead. You can't play or deploy any card from your hand except an Iron Cross card."
+}

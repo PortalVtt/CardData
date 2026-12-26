@@ -1,0 +1,389 @@
+{
+  "id": "wilda",
+  "sequenceId": 134,
+  "name": "Wilda",
+  "type": "Unit",
+  "group": "Anitopia",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 3,
+    "hp": 3
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15918276213948164191/968807B5F306A3A3E7F08B14F2F13939306EDB26/",
+  "abilities": [
+    {
+      "id": "wilda_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "grand-nature",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": true
+        }
+      ],
+      "text": "Create a Grand Nature. Soft deploy it."
+    },
+    {
+      "id": "wilda_passive_3",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "require": "target_count('json:{\"select\":\"any_ally_field\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"field\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"player\",\"count\":1},\"order\":{}},\"name\":\"Grand Nature\",\"name_mode\":\"name_exact\"}') >= 1",
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "damage_mod",
+        "damageModKind": "reduce_strike",
+        "damageModValue": 1,
+        "activeIf": "target_count('json:{\"select\":\"any_ally_field\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"field\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"player\",\"count\":1},\"order\":{}},\"name\":\"Grand Nature\",\"name_mode\":\"name_exact\"}') >= 1"
+      },
+      "text": "While you have least 1 allied Grand Nature, take 1 less damage from strikes."
+    },
+    {
+      "id": "wilda_action_2",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "require": "target_count('json:{\"select\":\"any_ally_field\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"field\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"player\",\"count\":1},\"order\":{}},\"name\":\"Grand Nature\",\"name_mode\":\"name_exact\"}') >= 1",
+      "run": [
+        {
+          "action": "destroy",
+          "target": {
+            "select": "any_ally_field",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "field"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            },
+            "name": "Grand Nature",
+            "name_mode": "name_exact"
+          }
+        },
+        {
+          "action": "add_status",
+          "target": "self",
+          "status": "Haste"
+        },
+        {
+          "action": "modify_attacks",
+          "target": "self",
+          "attack_op": "add",
+          "value": 1
+        }
+      ],
+      "text": "Destroy an allied Grand Nature, gain Haste and 1 attack."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "gl593l:2430",
+    "nodes": [
+      {
+        "id": "event_mxvdm7c4_282",
+        "kind": "event",
+        "x": 32,
+        "y": 64,
+        "data": {
+          "category": "Arrival",
+          "text": "Create a Grand Nature. Deploy it.",
+          "abilityId": "wilda_arrival_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_mxvdm7c4_283",
+        "kind": "action",
+        "x": 416,
+        "y": 48,
+        "data": {
+          "actionType": "create_token",
+          "cardId": "grand-nature",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxvdm7c4_285",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "deploy",
+          "toZone": "BATTLEFIELD",
+          "softDeploy": true,
+          "target": "created_cards",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxvdm7c4_288",
+        "kind": "event",
+        "x": 1664,
+        "y": 880,
+        "data": {
+          "category": "Action",
+          "text": "Destroy an allied Grand Nature, gain Haste and 1 attack.",
+          "abilityId": "wilda_action_2",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "guard_config_mxvdm7c4_289",
+        "kind": "guard_config",
+        "x": 1248,
+        "y": 1008,
+        "data": {
+          "rules": [
+            {
+              "text": "Requires an allied Grand Nature on the battlefield."
+            }
+          ]
+        }
+      },
+      {
+        "id": "target_read_mxvdm7c4_291",
+        "kind": "target_read",
+        "x": 864,
+        "y": 928,
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
+        }
+      },
+      {
+        "id": "action_mxvdm7c4_295",
+        "kind": "action",
+        "x": 2048,
+        "y": 960,
+        "data": {
+          "actionType": "destroy",
+          "target": "any_ally_field",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "target_select_mxvdm7c4_297",
+        "kind": "target_select",
+        "x": 32,
+        "y": 800,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "field"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_mxvdm7c4_298",
+        "kind": "filter",
+        "x": 480,
+        "y": 912,
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact",
+          "nameText": "Grand Nature"
+        }
+      },
+      {
+        "id": "action_mxvdm7c4_301",
+        "kind": "action",
+        "x": 2432,
+        "y": 944,
+        "data": {
+          "actionType": "add_status",
+          "status": "Haste",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxvdm7c4_303",
+        "kind": "action",
+        "x": 2816,
+        "y": 912,
+        "data": {
+          "actionType": "modify_attacks",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxvdm7c4_305",
+        "kind": "event",
+        "x": 32,
+        "y": 464,
+        "data": {
+          "category": "Passive",
+          "text": "While you have at least 1 allied Grand Nature, take 1 less damage from strikes.",
+          "abilityId": "wilda_passive_3",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "aura_mxvdm7c4_312",
+        "kind": "aura",
+        "x": 1248,
+        "y": 656,
+        "data": {
+          "subMode": "damage_mod",
+          "damageModKind": "reduce_strike",
+          "damageModValue": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxvdm7c4_282",
+        "fp": "execOut",
+        "to": "action_mxvdm7c4_283",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvdm7c4_283",
+        "fp": "execOut",
+        "to": "action_mxvdm7c4_285",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvdm7c4_283",
+        "fp": "targetOut",
+        "to": "action_mxvdm7c4_285",
+        "tp": "targetIn"
+      },
+      {
+        "from": "guard_config_mxvdm7c4_289",
+        "fp": "boolOut",
+        "to": "event_mxvdm7c4_288",
+        "tp": "condIn"
+      },
+      {
+        "from": "target_read_mxvdm7c4_291",
+        "fp": "boolOut",
+        "to": "guard_config_mxvdm7c4_289",
+        "tp": "condIn1"
+      },
+      {
+        "from": "event_mxvdm7c4_288",
+        "fp": "execOut",
+        "to": "action_mxvdm7c4_295",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_mxvdm7c4_297",
+        "fp": "targetOut",
+        "to": "filter_mxvdm7c4_298",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxvdm7c4_298",
+        "fp": "targetOut",
+        "to": "action_mxvdm7c4_295",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxvdm7c4_295",
+        "fp": "execOut",
+        "to": "action_mxvdm7c4_301",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxvdm7c4_301",
+        "fp": "execOut",
+        "to": "action_mxvdm7c4_303",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_mxvdm7c4_298",
+        "fp": "targetOut",
+        "to": "target_read_mxvdm7c4_291",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_mxvdm7c4_305",
+        "fp": "execOut",
+        "to": "aura_mxvdm7c4_312",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_read_mxvdm7c4_291",
+        "fp": "boolOut",
+        "to": "aura_mxvdm7c4_312",
+        "tp": "condIn"
+      }
+    ]
+  },
+  "effect": "Create a Grand Nature. Soft deploy it. Destroy an allied Grand Nature, gain Haste and 1 attack. While you have least 1 allied Grand Nature, take 1 less damage from strikes."
+}

@@ -1,0 +1,230 @@
+{
+  "id": "ice-barrier-spell",
+  "sequenceId": 1103,
+  "name": "Ice Barrier Spell",
+  "type": "Support",
+  "group": "Elementess",
+  "cost": {
+    "regular": 0
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17551355272335347033/657B0D07BE412B45BEBB3178D51E7800F8CE3B3E/",
+  "abilities": [
+    {
+      "id": "ice_barrier_spell_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "require": {
+        "all": [
+          "board.ally.count_name('Ice Orb') >= 2",
+          "board.ally.count_name('Fire Orb') >= 1"
+        ]
+      },
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "RESERVE",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "name": "Ice Orb"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "VOID"
+        },
+        {
+          "action": "modify_damage_taken",
+          "target": "any_ally",
+          "delta": -1,
+          "damageKind": "all",
+          "duration": "turn"
+        }
+      ],
+      "text": "If you have 2 Ice Orb and 1 Fire Orb on your reserve, void 1 of them, then then target an allied unit, it takes 2 less damage until the end of the turn."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1iybp7r:612",
+    "nodes": [
+      {
+        "id": "event_mxgsp3pj_45286",
+        "kind": "event",
+        "x": 1184,
+        "y": 160,
+        "data": {
+          "abilityId": "ice_barrier_spell_play_1",
+          "category": "Play",
+          "text": "If you have 2 Ice Orb and 1 Fire Orb on your reserve, void 1 of them, then then target an allied unit, it takes 1 less damage until the end of the turn.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_logic_mxgsp3pj_45287",
+        "kind": "cond_logic",
+        "x": 800,
+        "y": 160,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "cond_compare_mxgsp3pj_45289",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "2"
+        }
+      },
+      {
+        "id": "let_var_mxgsp3pj_45291",
+        "kind": "let_var",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Ice Orb')"
+        }
+      },
+      {
+        "id": "cond_compare_mxgsp3pk_45293",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 288,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "let_var_mxgsp3pk_45295",
+        "kind": "let_var",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_name('Fire Orb')"
+        }
+      },
+      {
+        "id": "action_mxgsp3pk_45297",
+        "kind": "action",
+        "x": 1568,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "RESERVE",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Ice Orb",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsp3pk_45299",
+        "kind": "action",
+        "x": 1952,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "RESERVE",
+          "toZone": "VOID"
+        }
+      },
+      {
+        "id": "action_mxgsp3pk_45302",
+        "kind": "action",
+        "x": 2336,
+        "y": 144,
+        "data": {
+          "actionType": "modify_damage_taken",
+          "target": "any_ally",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "delta": "-1"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "cond_logic_mxgsp3pj_45287",
+        "fp": "boolOut",
+        "to": "event_mxgsp3pj_45286",
+        "tp": "condIn"
+      },
+      {
+        "from": "cond_compare_mxgsp3pj_45289",
+        "fp": "boolOut",
+        "to": "cond_logic_mxgsp3pj_45287",
+        "tp": "condIn1"
+      },
+      {
+        "from": "let_var_mxgsp3pj_45291",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsp3pj_45289",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxgsp3pk_45293",
+        "fp": "boolOut",
+        "to": "cond_logic_mxgsp3pj_45287",
+        "tp": "condIn2"
+      },
+      {
+        "from": "let_var_mxgsp3pk_45295",
+        "fp": "varOut",
+        "to": "cond_compare_mxgsp3pk_45293",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxgsp3pj_45286",
+        "fp": "execOut",
+        "to": "action_mxgsp3pk_45297",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsp3pk_45297",
+        "fp": "execOut",
+        "to": "action_mxgsp3pk_45299",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsp3pk_45297",
+        "fp": "targetOut",
+        "to": "action_mxgsp3pk_45299",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgsp3pk_45299",
+        "fp": "execOut",
+        "to": "action_mxgsp3pk_45302",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "If you have 2 Ice Orb and 1 Fire Orb on your reserve, void 1 of them, then then target an allied unit, it takes 2 less damage until the end of the turn."
+}

@@ -1,0 +1,192 @@
+{
+  "id": "parcel-platform",
+  "sequenceId": 1135,
+  "name": "Parcel Platform",
+  "type": "Support",
+  "group": "Locomotive Steam",
+  "cost": {
+    "regular": 1
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/9417757490845479874/3559C47A41E2785A25909CD134C54FCFB1D3E228/",
+  "abilities": [
+    {
+      "id": "parcel_platform_unique_1",
+      "type": "Unique",
+      "trigger": "Ignite",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "HAND",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "DECK",
+          "to_side": "self",
+          "deck_position": "shuffle"
+        },
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        }
+      ],
+      "text": "Ignite: Shuffle a card from your hand into your Deck then draw a card."
+    },
+    {
+      "id": "parcel_platform_passive_2",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "leftmostReserve": true
+        }
+      },
+      "text": "Reserve: Move this card to the leftmost as possible."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "igze09:731",
+    "nodes": [
+      {
+        "id": "event_mxgue7yo_1520",
+        "kind": "event",
+        "x": 32,
+        "y": 96,
+        "data": {
+          "abilityId": "parcel_platform_unique_1",
+          "category": "Unique",
+          "trigger": "Ignite",
+          "fromZone": "Reserve",
+          "text": "(Unique) Ignite: Shuffle a card from your hand into your Deck then draw a card."
+        }
+      },
+      {
+        "id": "action_mxgue7yo_1521",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "HAND",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgue7yo_1523",
+        "kind": "action",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "actionType": "move_zone",
+          "target": "searched_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgue7yo_1526",
+        "kind": "action",
+        "x": 1184,
+        "y": 80,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgue7yo_1528",
+        "kind": "event",
+        "x": 32,
+        "y": 480,
+        "data": {
+          "abilityId": "parcel_platform_passive_2",
+          "category": "Passive",
+          "fromZone": "Reserve",
+          "text": "(Passive) Reserve: Move this card to the leftmost as possible."
+        }
+      },
+      {
+        "id": "aura_mxgue7yo_1529",
+        "kind": "aura",
+        "x": 416,
+        "y": 448,
+        "data": {
+          "subMode": "restriction_immunity",
+          "restrictionRule": "leftmostReserve",
+          "restrictions": {
+            "leftmostReserve": true
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgue7yo_1520",
+        "fp": "execOut",
+        "to": "action_mxgue7yo_1521",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgue7yo_1521",
+        "fp": "execOut",
+        "to": "action_mxgue7yo_1523",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgue7yo_1521",
+        "fp": "targetOut",
+        "to": "action_mxgue7yo_1523",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgue7yo_1523",
+        "fp": "execOut",
+        "to": "action_mxgue7yo_1526",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgue7yo_1528",
+        "fp": "execOut",
+        "to": "aura_mxgue7yo_1529",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Ignite: Shuffle a card from your hand into your Deck then draw a card. Reserve: Move this card to the leftmost as possible."
+}

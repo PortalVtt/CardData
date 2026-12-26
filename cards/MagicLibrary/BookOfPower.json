@@ -1,0 +1,221 @@
+{
+  "id": "book-of-power",
+  "sequenceId": 1064,
+  "name": "Book of Power",
+  "type": "Support",
+  "group": "Magic Library",
+  "cost": {
+    "regular": 1
+  },
+  "isToken": true,
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/18287329819115727583/5A15F7EDCEF2C4E59305FB5DF492ECAC41F3E90C/",
+  "abilities": [
+    {
+      "id": "book_of_power_play_1",
+      "type": "Play",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "if": "commander.scrapyard_count >= 1",
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "name": "Book of Power"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            },
+            {
+              "action": "move_zone",
+              "target": "self",
+              "to_zone": "VOID",
+              "to_side": "self"
+            }
+          ],
+          "else": [
+            {
+              "action": "buff",
+              "target": "any_ally",
+              "atk": 2,
+              "hp": 0,
+              "permanent": true
+            }
+          ]
+        }
+      ],
+      "text": "If you have a Book of Power in your SY, add it to your hand then void this card. If you don't have. Target an allied unit, it gains +2/+0."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "8xmc7t:603",
+    "nodes": [
+      {
+        "id": "event_mxgt1qea_69800",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "book_of_power_play_1",
+          "category": "Play",
+          "text": "If you have a Book of Power in your SY, add it to your hand then void this card. \nIf you don't have. Target an allied unit, it gains +2/+0."
+        }
+      },
+      {
+        "id": "control_if_mxgt1qea_69801",
+        "kind": "control_if",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "condition": "commander.scrapyard_count >= 1"
+        }
+      },
+      {
+        "id": "cond_compare_mxgt1qea_69803",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 272,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_mxgt1qea_69805",
+        "kind": "board_data",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "field": "commander.scrapyard_count"
+        }
+      },
+      {
+        "id": "action_mxgt1qea_69807",
+        "kind": "action",
+        "x": 1184,
+        "y": 96,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Book of Power",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgt1qea_69809",
+        "kind": "action",
+        "x": 1568,
+        "y": 96,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "action_mxgt1qea_69812",
+        "kind": "action",
+        "x": 1952,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "VOID",
+          "toSide": "self",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_mxgt1qea_69814",
+        "kind": "action",
+        "x": 1184,
+        "y": 480,
+        "data": {
+          "actionType": "buff",
+          "target": "any_ally",
+          "atk": 2,
+          "hp": 0,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgt1qea_69800",
+        "fp": "execOut",
+        "to": "control_if_mxgt1qea_69801",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxgt1qea_69803",
+        "fp": "boolOut",
+        "to": "control_if_mxgt1qea_69801",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_mxgt1qea_69805",
+        "fp": "varOut",
+        "to": "cond_compare_mxgt1qea_69803",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_mxgt1qea_69801",
+        "fp": "thenOut",
+        "to": "action_mxgt1qea_69807",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1qea_69807",
+        "fp": "execOut",
+        "to": "action_mxgt1qea_69809",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgt1qea_69807",
+        "fp": "targetOut",
+        "to": "action_mxgt1qea_69809",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxgt1qea_69809",
+        "fp": "execOut",
+        "to": "action_mxgt1qea_69812",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxgt1qea_69801",
+        "fp": "elseOut",
+        "to": "action_mxgt1qea_69814",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "If you have a Book of Power in your SY, add it to your hand then void this card. If you don't have. Target an allied unit, it gains +2/+0."
+}

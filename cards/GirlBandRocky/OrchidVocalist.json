@@ -1,0 +1,184 @@
+{
+  "id": "orchid-vocalist",
+  "sequenceId": 170,
+  "name": "Orchid Vocalist",
+  "type": "Unit",
+  "group": "Girl Band Rocky",
+  "cost": {
+    "regular": 3,
+    "gold": 1
+  },
+  "stats": {
+    "atk": 9,
+    "hp": 4
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14710242642317229418/41D69A8E17F87946053F631371B9C0385CBFD3D9/",
+  "abilities": [
+    {
+      "id": "orchid_vocalist_passive_1",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": "X",
+          "hp": 0,
+          "duration": "turn"
+        }
+      ],
+      "aura": {
+        "target": "self",
+        "atk": "board.ally.count_group('Girl Band Rocky')",
+        "hp": 0
+      },
+      "text": "Strike(Clash): If the strike damages more than the enemy's HP, deal damage to the enemy commander equal to the difference."
+    },
+    {
+      "id": "orchid_vocalist_passive_2",
+      "type": "Passive",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "damage_mod",
+        "damageModKind": "multiply_all",
+        "damageModValue": 0.5
+      },
+      "text": "The ATK of this card equals the base ATK plus the number of different allied Girl Band Rocky units on the battlefield."
+    },
+    {
+      "id": "orchid_vocalist_passive_3",
+      "type": "Passive",
+      "text": "The strike damage of this card is halved. (rounded down)"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1i5p255:639",
+    "nodes": [
+      {
+        "id": "event_mxgst6bl_49629",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "orchid_vocalist_passive_1",
+          "category": "Passive",
+          "text": "(Passive) The ATK of this card equals the base ATK plus the number of different allied Girl Band Rocky units on the battlefield."
+        }
+      },
+      {
+        "id": "aura_mxgst6bl_49630",
+        "kind": "aura",
+        "x": 416,
+        "y": 96,
+        "data": {
+          "subMode": "stat_keyword",
+          "target": "self",
+          "atk": "board.ally.count_group('Girl Band Rocky')",
+          "hp": 0
+        }
+      },
+      {
+        "id": "let_var_mxgst6bl_49632",
+        "kind": "let_var",
+        "x": 32,
+        "y": 288,
+        "data": {
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "board.ally.count_group('Girl Band Rocky')"
+        }
+      },
+      {
+        "id": "action_mxgst6bl_49634",
+        "kind": "action",
+        "x": 800,
+        "y": 208,
+        "data": {
+          "actionType": "buff",
+          "atk": "X",
+          "hp": 0,
+          "duration": "turn",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxgst6bl_49636",
+        "kind": "board_data",
+        "x": 416,
+        "y": 464,
+        "data": {
+          "field": "X"
+        }
+      },
+      {
+        "id": "event_mxgst6bl_49638",
+        "kind": "event",
+        "x": 32,
+        "y": 800,
+        "data": {
+          "abilityId": "orchid_vocalist_passive_2",
+          "category": "Passive",
+          "text": "(Passive) The strike damage of this card is halved. (rounded down)"
+        }
+      },
+      {
+        "id": "aura_mxgst6bl_49639",
+        "kind": "aura",
+        "x": 416,
+        "y": 752,
+        "data": {
+          "subMode": "damage_mod",
+          "damageModKind": "multiply_all",
+          "damageModValue": 0.5
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxgst6bl_49629",
+        "fp": "execOut",
+        "to": "aura_mxgst6bl_49630",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "let_var_mxgst6bl_49632",
+        "fp": "varOut",
+        "to": "aura_mxgst6bl_49630",
+        "tp": "atkIn"
+      },
+      {
+        "from": "aura_mxgst6bl_49630",
+        "fp": "execOut",
+        "to": "action_mxgst6bl_49634",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxgst6bl_49636",
+        "fp": "varOut",
+        "to": "action_mxgst6bl_49634",
+        "tp": "atkIn"
+      },
+      {
+        "from": "event_mxgst6bl_49638",
+        "fp": "execOut",
+        "to": "aura_mxgst6bl_49639",
+        "tp": "execIn",
+        "exec": 1
+      }
+    ]
+  },
+  "effect": "Strike(Clash): If the strike damages more than the enemy's HP, deal damage to the enemy commander equal to the difference. The ATK of this card equals the base ATK plus the number of different allied Girl Band Rocky units on the battlefield. The strike damage of this card is halved. (rounded down)"
+}

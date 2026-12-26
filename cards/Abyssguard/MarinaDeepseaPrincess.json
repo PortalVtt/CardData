@@ -1,0 +1,776 @@
+{
+  "id": "marina-deepsea-princess",
+  "sequenceId": 201,
+  "name": "Marina Deepsea Princess",
+  "type": "Unit",
+  "group": "Abyssguard",
+  "cost": {
+    "regular": 3
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11007091617769968978/7AA296EB48AA13BF1ECC5B82DE76D84847CCBD65/",
+  "imageSources": [
+    "1sczYstW-6C484s1FhuuMKlg_G6SOXGGx",
+    "https://lh3.googleusercontent.com/d/1sczYstW-6C484s1FhuuMKlg_G6SOXGGx=w480"
+  ],
+  "abilities": [
+    {
+      "id": "marina_deepsea_princess_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 1,
+          "hp": 1,
+          "permanent": true
+        },
+        {
+          "if": "zone_extract('self', 'RESERVE', 'count', 'type=unit') >= 1",
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "RESERVE",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "type": "unit"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "SCRAPYARD"
+            },
+            {
+              "action": "search",
+              "from_zone": "DECK",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "group": "Abyssguard"
+              },
+              "filter": "!contains(target.name, 'Marina Deepsea Princess')"
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            }
+          ]
+        }
+      ],
+      "text": "Gain +1/+1, then you can send a unit from your reserve to SY and add an Abyssguard card that isn't Marina Deepsea Princess from your deck to your hand."
+    },
+    {
+      "id": "marina_deepsea_princess_action_2",
+      "type": "Action",
+      "flags": [
+        "Instant"
+      ],
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Hand"
+      },
+      "require": "zone_extract('self', 'RESERVE', 'count') < 10",
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "RESERVE",
+          "to_side": "self",
+          "reserve_slot_mode": "ask"
+        }
+      ],
+      "text": "Hand,Instant: Place this card to your reserve."
+    },
+    {
+      "id": "marina_deepsea_princess_action_3",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "pay": {
+        "cost": 2,
+        "forced": true
+      },
+      "require": "zone_extract('self', 'RESERVE', 'count', 'type=unit') >= 1",
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "RESERVE",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "unit",
+            "exclude_self": true
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "SCRAPYARD"
+        },
+        {
+          "action": "deploy",
+          "target": "self",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": true
+        }
+      ],
+      "text": "Reserve,Cost(2): Send another unit in your reserve to SY, then soft deploy this card."
+    },
+    {
+      "id": "marina_deepsea_princess_reaction_4",
+      "type": "Reaction",
+      "trigger": "ZoneTransfer",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Scrapyard"
+      },
+      "ui_steps": [
+        {
+          "id": "sec_mxzm2b22_0_aex",
+          "mode": "lane",
+          "lane_filter": [
+            {
+              "kind": "has_ally_unit"
+            }
+          ]
+        }
+      ],
+      "run": [
+        {
+          "action": "buff",
+          "target": {
+            "select": "all_allies",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "lane_filter": [
+              {
+                "kind": "has_ally_unit"
+              },
+              {
+                "kind": "lane_index",
+                "laneIndex": "context.selected_lane - 1"
+              }
+            ]
+          },
+          "atk": 1,
+          "hp": 0,
+          "permanent": true
+        }
+      ],
+      "text": "When this card is sent to SY from reserve, Scrapyard: allied unit, gains +1/+0.",
+      "triggerZoneScope": "self",
+      "triggerFromZone": "RESERVE",
+      "triggerToZone": "SCRAPYARD"
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "cka8e8:2483",
+    "nodes": [
+      {
+        "id": "event_mxzloil1_1288",
+        "kind": "event",
+        "x": 32,
+        "y": 64,
+        "data": {
+          "abilityId": "marina_deepsea_princess_arrival_1",
+          "category": "Arrival",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Gain +1/+1, then you can send a unit from your reserve to SY and add an Abyssguard card that isn't Marina Deepsea Princess from your deck to your hand."
+        }
+      },
+      {
+        "id": "action_mxzloil1_1289",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "buff",
+          "atk": 1,
+          "hp": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "control_if_mxzloil1_1291",
+        "kind": "control_if",
+        "x": 800,
+        "y": 256,
+        "data": {
+          "condition": "zone_extract('self', 'RESERVE', 'count', 'type=unit') >= 1"
+        }
+      },
+      {
+        "id": "cond_compare_mxzloil1_1293",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 416,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_mxzloil1_1295",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 384,
+        "data": {
+          "zone": "RESERVE",
+          "filterType": "unit"
+        }
+      },
+      {
+        "id": "event_mxzloil2_1299",
+        "kind": "event",
+        "x": 800,
+        "y": 736,
+        "data": {
+          "abilityId": "marina_deepsea_princess_action_2",
+          "category": "Action",
+          "flags": [
+            "Instant"
+          ],
+          "fromZone": "Hand",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Hand,Instant: Place this card to your reserve.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_compare_mxzloil2_1300",
+        "kind": "cond_compare",
+        "x": 416,
+        "y": 848,
+        "data": {
+          "left": "0",
+          "op": "<",
+          "right": "10"
+        }
+      },
+      {
+        "id": "zone_read_mxzloil2_1302",
+        "kind": "zone_read",
+        "x": 32,
+        "y": 800,
+        "data": {
+          "zone": "RESERVE"
+        }
+      },
+      {
+        "id": "action_mxzloil2_1304",
+        "kind": "action",
+        "x": 1184,
+        "y": 832,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "toZone": "RESERVE",
+          "reserveSlotMode": "ask",
+          "toSide": "self",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "event_mxzloil2_1306",
+        "kind": "event",
+        "x": 1248,
+        "y": 1232,
+        "data": {
+          "abilityId": "marina_deepsea_princess_action_3",
+          "category": "Action",
+          "fromZone": "Reserve",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Reserve,Cost(2): Send another unit in your reserve to SY, then soft deploy this card.",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "pay_mxzloil2_1307",
+        "kind": "pay",
+        "x": 1632,
+        "y": 1296,
+        "data": {
+          "costType": "cost",
+          "amount": 2
+        }
+      },
+      {
+        "id": "filter_mxzloil2_1311",
+        "kind": "filter",
+        "x": 480,
+        "y": 1344,
+        "data": {
+          "filterOp": "exclude"
+        }
+      },
+      {
+        "id": "action_mxzloil2_1320",
+        "kind": "action",
+        "x": 2592,
+        "y": 1312,
+        "data": {
+          "actionType": "deploy",
+          "deploySource": "self",
+          "stealMode": "hand_random",
+          "toZone": "BATTLEFIELD",
+          "softDeploy": true,
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxzloil2_1322",
+        "kind": "event",
+        "x": 32,
+        "y": 1744,
+        "data": {
+          "abilityId": "marina_deepsea_princess_reaction_4",
+          "category": "Reaction",
+          "trigger": "ZoneTransfer",
+          "fromZone": "Scrapyard",
+          "triggerFromZone": "RESERVE",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "When this card is sent to SY from reserve, Scrapyard: allied unit, gains +1/+0."
+        }
+      },
+      {
+        "id": "action_mxzloil2_1323",
+        "kind": "action",
+        "x": 496,
+        "y": 1760,
+        "data": {
+          "actionType": "buff",
+          "target": "any_ally",
+          "atk": 1,
+          "hp": 0,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "action_mxzlouee_1325",
+        "kind": "action",
+        "x": 1152,
+        "y": 112,
+        "data": {
+          "actionType": "search",
+          "fromZone": "RESERVE",
+          "poolType": "unit",
+          "fromZones": [
+            "RESERVE"
+          ]
+        }
+      },
+      {
+        "id": "action_mxzlpllj_1327",
+        "kind": "action",
+        "x": 1792,
+        "y": 112,
+        "data": {
+          "actionType": "search"
+        }
+      },
+      {
+        "id": "action_mxzlpt51_1329",
+        "kind": "action",
+        "x": 1472,
+        "y": 128,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "filter_mxzlqojl_1333",
+        "kind": "filter",
+        "x": 1488,
+        "y": 464,
+        "data": {
+          "filterOp": "group",
+          "group": "Abyssguard"
+        }
+      },
+      {
+        "id": "filter_mxzlqs00_1335",
+        "kind": "filter",
+        "x": 1472,
+        "y": 656,
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_not_contains",
+          "nameText": "Marina Deepsea Princess"
+        }
+      },
+      {
+        "id": "action_mxzlrmx7_1337",
+        "kind": "action",
+        "x": 2176,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "HAND"
+        }
+      },
+      {
+        "id": "zone_read_mxzltz9x_777",
+        "kind": "zone_read",
+        "x": 160,
+        "y": 1232,
+        "data": {
+          "zone": "RESERVE",
+          "filterType": "unit"
+        }
+      },
+      {
+        "id": "cond_compare_mxzluc49_295",
+        "kind": "cond_compare",
+        "x": 816,
+        "y": 1280,
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "action_mxzlyxv3_1650",
+        "kind": "action",
+        "x": 1984,
+        "y": 1296,
+        "data": {
+          "actionType": "search",
+          "fromZone": "RESERVE",
+          "poolType": "unit",
+          "fromZones": [
+            "RESERVE"
+          ]
+        }
+      },
+      {
+        "id": "action_mxzm0ao6_1656",
+        "kind": "action",
+        "x": 2272,
+        "y": 1440,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "ui_modal_mxzm1x49_1770",
+        "kind": "ui_modal",
+        "x": 0,
+        "y": 2416,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_mxzm2b22_0_aex",
+              "mode": "lane",
+              "title": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "target_select_mxzm3fxd_1819",
+        "kind": "target_select",
+        "x": 448,
+        "y": 2208,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "lane_filter_mxzm3z3f_1822",
+        "kind": "lane_filter",
+        "x": -368,
+        "y": 2448,
+        "data": {
+          "laneUiMode": "any",
+          "relativeSlots": {
+            "left": false,
+            "center": true,
+            "right": false
+          },
+          "laneRules": [
+            {
+              "kind": "has_ally_unit"
+            }
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_mxzloil1_1288",
+        "fp": "execOut",
+        "to": "action_mxzloil1_1289",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxzloil1_1289",
+        "fp": "execOut",
+        "to": "control_if_mxzloil1_1291",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_mxzloil1_1293",
+        "fp": "boolOut",
+        "to": "control_if_mxzloil1_1291",
+        "tp": "condIn"
+      },
+      {
+        "from": "zone_read_mxzloil1_1295",
+        "fp": "varOut",
+        "to": "cond_compare_mxzloil1_1293",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxzloil2_1300",
+        "fp": "boolOut",
+        "to": "event_mxzloil2_1299",
+        "tp": "condIn"
+      },
+      {
+        "from": "zone_read_mxzloil2_1302",
+        "fp": "varOut",
+        "to": "cond_compare_mxzloil2_1300",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_mxzloil2_1299",
+        "fp": "execOut",
+        "to": "action_mxzloil2_1304",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxzloil2_1306",
+        "fp": "execOut",
+        "to": "pay_mxzloil2_1307",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_mxzloil1_1291",
+        "fp": "thenOut",
+        "to": "action_mxzlouee_1325",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxzlouee_1325",
+        "fp": "execOut",
+        "to": "action_mxzlpt51_1329",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxzlouee_1325",
+        "fp": "targetOut",
+        "to": "action_mxzlpt51_1329",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxzlpt51_1329",
+        "fp": "execOut",
+        "to": "action_mxzlpllj_1327",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_mxzlqojl_1333",
+        "fp": "filterOut",
+        "to": "action_mxzlpllj_1327",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_mxzlqs00_1335",
+        "fp": "filterOut",
+        "to": "filter_mxzlqojl_1333",
+        "tp": "filterIn"
+      },
+      {
+        "from": "action_mxzlpllj_1327",
+        "fp": "execOut",
+        "to": "action_mxzlrmx7_1337",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxzlpllj_1327",
+        "fp": "targetOut",
+        "to": "action_mxzlrmx7_1337",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_mxzloil2_1311",
+        "fp": "filterOut",
+        "to": "zone_read_mxzltz9x_777",
+        "tp": "filterIn"
+      },
+      {
+        "from": "zone_read_mxzltz9x_777",
+        "fp": "varOut",
+        "to": "cond_compare_mxzluc49_295",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_mxzluc49_295",
+        "fp": "boolOut",
+        "to": "event_mxzloil2_1306",
+        "tp": "condIn"
+      },
+      {
+        "from": "pay_mxzloil2_1307",
+        "fp": "execOut",
+        "to": "action_mxzlyxv3_1650",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_mxzloil2_1311",
+        "fp": "filterOut",
+        "to": "action_mxzlyxv3_1650",
+        "tp": "filterIn"
+      },
+      {
+        "from": "action_mxzlyxv3_1650",
+        "fp": "execOut",
+        "to": "action_mxzm0ao6_1656",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxzlyxv3_1650",
+        "fp": "targetOut",
+        "to": "action_mxzm0ao6_1656",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_mxzm0ao6_1656",
+        "fp": "execOut",
+        "to": "action_mxzloil2_1320",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxzloil2_1322",
+        "fp": "execOut",
+        "to": "ui_modal_mxzm1x49_1770",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxzm1x49_1770",
+        "fp": "execOut",
+        "to": "action_mxzloil2_1323",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_mxzm1x49_1770",
+        "fp": "laneOut",
+        "to": "target_select_mxzm3fxd_1819",
+        "tp": "laneIn"
+      },
+      {
+        "from": "target_select_mxzm3fxd_1819",
+        "fp": "targetOut",
+        "to": "action_mxzloil2_1323",
+        "tp": "targetIn"
+      },
+      {
+        "from": "lane_filter_mxzm3z3f_1822",
+        "fp": "laneOut",
+        "to": "ui_modal_mxzm1x49_1770",
+        "tp": "laneIn"
+      }
+    ]
+  },
+  "effect": "Gain +1/+1, then you can send a unit from your reserve to SY and add an Abyssguard card that isn't Marina Deepsea Princess from your deck to your hand. Hand,Instant: Place this card to your reserve. Reserve,Cost(2): Send another unit in your reserve to SY, then soft deploy this card. When this card is sent to SY from reserve, Scrapyard: allied unit, gains +1/+0."
+}

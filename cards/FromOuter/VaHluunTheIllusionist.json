@@ -1,0 +1,476 @@
+{
+  "id": "va-hluun-the-illusionist",
+  "sequenceId": 400,
+  "name": "Va'hluun The Illusionist",
+  "type": "Unit",
+  "group": "From Outer",
+  "cost": {
+    "regular": 2
+  },
+  "stats": {
+    "atk": 2,
+    "hp": 2
+  },
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17386626254705642547/9FDBF19CB6F400D3738DF3F6B2D77D344495E62A/",
+  "abilities": [
+    {
+      "id": "va_hluun_arrival_1",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "require": {
+        "all": [
+          "context.holding_overgold >= 1",
+          "zone_extract('self', 'DECK', 'count', 'group=From Outer;type=UNIT') >= 1"
+        ]
+      },
+      "ui_steps": [
+        {
+          "id": "ui_modal_my06hrn9_6207_sec_0",
+          "mode": "search",
+          "amountExpr": 1,
+          "fromZone": "HAND"
+        }
+      ],
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "HAND",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "VOID"
+        },
+        {
+          "action": "open_ui_modal",
+          "modalId": "ui_modal_my06l45j_6214",
+          "uiSteps": [
+            {
+              "id": "ui_modal_my06l45j_6214",
+              "mode": "composite",
+              "title": "Configure Choice",
+              "sections": [
+                {
+                  "id": "sec_my07cpdj_1_bp6",
+                  "mode": "search",
+                  "amountExpr": 1,
+                  "fromZone": "DECK",
+                  "searchPool": {
+                    "type": "unit",
+                    "group": "From Outer"
+                  }
+                },
+                {
+                  "id": "ui_modal_my06l45j_6214_sec_1",
+                  "mode": "choice",
+                  "options": [
+                    {
+                      "index": 0,
+                      "label": "To hand"
+                    },
+                    {
+                      "index": 1,
+                      "label": "To Void"
+                    }
+                  ],
+                  "pickCount": 0
+                }
+              ]
+            }
+          ],
+          "midChain": true
+        },
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "unit",
+            "group": "From Outer"
+          }
+        },
+        {
+          "if": "context.choice_index == 0",
+          "then": [
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            }
+          ],
+          "else": [
+            {
+              "if": "context.choice_index == 1",
+              "then": [
+                {
+                  "action": "move_zone",
+                  "target": "searched_cards",
+                  "to_zone": "VOID"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Overgold(1): Void a card from your hand, take a From Outer unit from your Deck, and either add it to your hand or void it."
+    },
+    {
+      "id": "va_hluun_reaction_2",
+      "type": "Reaction",
+      "trigger": "SentToVoid",
+      "textDisplayOnly": true,
+      "zone_move": {
+        "from": "Void"
+      },
+      "run": [
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        }
+      ],
+      "text": "If this card is sent to the Void. Void: Draw a card."
+    }
+  ],
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "eghqw0:1597",
+    "nodes": [
+      {
+        "id": "event_my06gr6g_6186",
+        "kind": "event",
+        "x": 32,
+        "y": 64,
+        "data": {
+          "category": "Arrival",
+          "text": "Overgold(1): Void a card from your hand, take a From Outer unit from your Deck, and either add it to your hand or void it.",
+          "abilityId": "va_hluun_arrival_1",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my06gr6g_6193",
+        "kind": "action",
+        "x": 2480,
+        "y": 416,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "searched_cards",
+          "toZone": "VOID",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_my06gr6g_6201",
+        "kind": "event",
+        "x": 32,
+        "y": 1248,
+        "data": {
+          "category": "Reaction",
+          "trigger": "SentToVoid",
+          "fromZone": "Void",
+          "text": "If this card is sent to the Void. Void: Draw a card.",
+          "abilityId": "va_hluun_reaction_2",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my06gr6g_6202",
+        "kind": "action",
+        "x": 416,
+        "y": 1360,
+        "data": {
+          "actionType": "draw",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "ui_modal_my06hrn9_6207",
+        "kind": "ui_modal",
+        "x": 800,
+        "y": 32,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "1",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "HAND",
+              "fromZones": [
+                "HAND"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "search",
+              "id": "",
+              "mode": "search"
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_my06ilfu_6209",
+        "kind": "action",
+        "x": 1216,
+        "y": 112,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "VOID"
+        }
+      },
+      {
+        "id": "ui_modal_my06l45j_6214",
+        "kind": "ui_modal",
+        "x": 2000,
+        "y": 112,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my07cpdj_1_bp6",
+              "mode": "search",
+              "title": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "amountExpr": 1,
+              "filterType": "unit",
+              "filterGroup": "From Outer"
+            },
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "X",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "To hand",
+                "To Void"
+              ],
+              "pickCount": "",
+              "predictProperty": "type",
+              "promptMode": "choice",
+              "id": "",
+              "mode": "choice"
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_my06lzd0_6",
+        "kind": "action",
+        "x": 2512,
+        "y": -16,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "searched_cards",
+          "toZone": "HAND",
+          "value": 1,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "control_if_my06nque_6458",
+        "kind": "control_if",
+        "x": 416,
+        "y": 112,
+        "data": {
+          "isRequireGate": true
+        }
+      },
+      {
+        "id": "overgold_hold_check_my06psmr_6461",
+        "kind": "overgold_hold_check",
+        "x": 2400,
+        "y": 992
+      },
+      {
+        "id": "cond_compare_my06wctx_7245",
+        "kind": "cond_compare",
+        "x": 2400,
+        "y": 768,
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "cond_logic_my06wlpy_7248",
+        "kind": "cond_logic",
+        "x": 2800,
+        "y": 864,
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "zone_read_my076obr_7461",
+        "kind": "zone_read",
+        "x": 1984,
+        "y": 768,
+        "data": {
+          "zone": "DECK",
+          "zones": [
+            "DECK"
+          ],
+          "filterGroup": "From Outer",
+          "filterType": "UNIT"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "event_my06gr6g_6201",
+        "fp": "execOut",
+        "to": "action_my06gr6g_6202",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my06hrn9_6207",
+        "fp": "execOut",
+        "to": "action_my06ilfu_6209",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my06hrn9_6207",
+        "fp": "targetOut",
+        "to": "action_my06ilfu_6209",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ui_modal_my06l45j_6214",
+        "fp": "optOut1",
+        "to": "action_my06lzd0_6",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my06l45j_6214",
+        "fp": "optOut2",
+        "to": "action_my06gr6g_6193",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my06gr6g_6186",
+        "fp": "execOut",
+        "to": "control_if_my06nque_6458",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my06nque_6458",
+        "fp": "thenOut",
+        "to": "ui_modal_my06hrn9_6207",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_my06psmr_6461",
+        "fp": "boolOut",
+        "to": "cond_logic_my06wlpy_7248",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_compare_my06wctx_7245",
+        "fp": "boolOut",
+        "to": "cond_logic_my06wlpy_7248",
+        "tp": "condIn2"
+      },
+      {
+        "from": "cond_logic_my06wlpy_7248",
+        "fp": "boolOut",
+        "to": "control_if_my06nque_6458",
+        "tp": "condIn"
+      },
+      {
+        "from": "zone_read_my076obr_7461",
+        "fp": "varOut",
+        "to": "cond_compare_my06wctx_7245",
+        "tp": "leftIn"
+      },
+      {
+        "from": "action_my06ilfu_6209",
+        "fp": "execOut",
+        "to": "ui_modal_my06l45j_6214",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my06l45j_6214",
+        "fp": "secRes_0_targetOut",
+        "to": "action_my06lzd0_6",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ui_modal_my06l45j_6214",
+        "fp": "secRes_0_targetOut",
+        "to": "action_my06gr6g_6193",
+        "tp": "targetIn"
+      }
+    ]
+  },
+  "effect": "Overgold(1): Void a card from your hand, take a From Outer unit from your Deck, and either add it to your hand or void it. If this card is sent to the Void. Void: Draw a card."
+}
