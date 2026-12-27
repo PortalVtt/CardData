@@ -15,16 +15,33 @@
     {
       "id": "sb_supply_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
+      "ui_steps": [
+        {
+          "id": "sec_search_2",
+          "mode": "search",
+          "title": "Pick Card",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "DECK",
+          "searchPool": {
+            "type": "unit",
+            "group": "Sweet & Bitter Syndrome"
+          }
+        }
+      ],
       "run": [
         {
           "action": "search",
+          "step_id": "sec_search_2",
           "from_zone": "DECK",
           "to_zone": "NONE",
           "value": 1,
           "search_pool": {
-            "group": "Sweet & Bitter Syndrome",
-            "type": "unit"
+            "type": "unit",
+            "group": "Sweet & Bitter Syndrome"
           }
         },
         {
@@ -33,149 +50,213 @@
           "to_zone": "HAND"
         }
       ],
-      "text": "Add a Sweet & Bitter Syndrome unit from your deck to your hand."
+      "text": "Add a Sweet & Bitter Syndrome unit from your deck to your hand.",
+      "textDisplayOnly": true
     },
     {
       "id": "sb_supply_action_2",
       "type": "Action",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "run": [
         {
           "action": "heal",
-          "target": "self_commander",
+          "target": "commander",
           "value": 2
         },
         {
           "action": "damage",
-          "target": "self_commander",
+          "target": "commander",
           "value": 2
         }
       ],
-      "text": "Heal 2 HP to your commander, then deal 2 damage to your commander."
+      "text": "Heal 2 HP to your commander, then deal 2 damage to your commander.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "3skpzk:627",
+    "abilitiesHash": "r1r4gt:980",
     "nodes": [
       {
-        "id": "event_mxgtglep_13247",
+        "id": "event_my6bpp4i_5799",
         "kind": "event",
-        "x": 32,
-        "y": 96,
         "data": {
+          "abilityId": "sb_supply_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Add a Sweet & Bitter Syndrome unit from your deck to your hand.",
-          "abilityId": "sb_supply_arrival_1"
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Add a Sweet & Bitter Syndrome unit from your deck to your hand."
         }
       },
       {
-        "id": "action_mxgtgleq_13248",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
+        "id": "ui_modal_my6bpp4i_5800",
+        "kind": "ui_modal",
         "data": {
-          "actionType": "search",
-          "value": 1,
-          "poolGroup": "Sweet & Bitter Syndrome",
-          "poolType": "unit",
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_search_2",
+              "mode": "search",
+              "amountExpr": 1,
+              "countMode": "exact",
+              "exactCount": true,
+              "filterType": "unit",
+              "filterGroup": "Sweet & Bitter Syndrome",
+              "costFilterMode": "none"
+            }
+          ]
         }
       },
       {
-        "id": "action_mxgtgleq_13250",
+        "id": "filter_my6bpp4j_5802",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "filter_my6bpp4j_5803",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Sweet & Bitter Syndrome"
+        }
+      },
+      {
+        "id": "action_my6bpp4j_5806",
         "kind": "action",
-        "x": 800,
-        "y": 32,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "DECK"
+          "target": "searched_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "toZone": "HAND",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "costDelta": 0
         }
       },
       {
-        "id": "event_mxgtgleq_13253",
+        "id": "event_my6bpp4j_5809",
         "kind": "event",
-        "x": 32,
-        "y": 480,
         "data": {
+          "abilityId": "sb_supply_action_2",
           "category": "Action",
-          "text": "(Action) Heal 2 HP to your commander, then deal 2 damage to your commander.",
-          "abilityId": "sb_supply_action_2"
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Heal 2 HP to your commander, then deal 2 damage to your commander."
         }
       },
       {
-        "id": "action_mxgtgleq_13254",
+        "id": "action_my6bpp4j_5810",
         "kind": "action",
-        "x": 416,
-        "y": 448,
         "data": {
           "actionType": "heal",
-          "target": "self_commander",
           "value": 2,
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "count": 2,
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "commander"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
         }
       },
       {
-        "id": "action_mxgtgleq_13256",
+        "id": "action_my6bpp4j_5812",
         "kind": "action",
-        "x": 800,
-        "y": 448,
         "data": {
           "actionType": "damage",
-          "target": "self_commander",
+          "target": "commander",
           "value": 2,
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "count": 2,
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "commander"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgtglep_13247",
+        "from": "event_my6bpp4i_5799",
         "fp": "execOut",
-        "to": "action_mxgtgleq_13248",
+        "to": "ui_modal_my6bpp4i_5800",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgtgleq_13248",
+        "from": "filter_my6bpp4j_5802",
+        "fp": "filterOut",
+        "to": "filter_my6bpp4j_5803",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my6bpp4j_5803",
+        "fp": "filterOut",
+        "to": "ui_modal_my6bpp4i_5800",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my6bpp4i_5800",
         "fp": "execOut",
-        "to": "action_mxgtgleq_13250",
+        "to": "action_my6bpp4j_5806",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgtgleq_13248",
+        "from": "ui_modal_my6bpp4i_5800",
         "fp": "targetOut",
-        "to": "action_mxgtgleq_13250",
+        "to": "action_my6bpp4j_5806",
         "tp": "targetIn"
       },
       {
-        "from": "event_mxgtgleq_13253",
+        "from": "event_my6bpp4j_5809",
         "fp": "execOut",
-        "to": "action_mxgtgleq_13254",
+        "to": "action_my6bpp4j_5810",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgtgleq_13254",
+        "from": "action_my6bpp4j_5810",
         "fp": "execOut",
-        "to": "action_mxgtgleq_13256",
+        "to": "action_my6bpp4j_5812",
         "tp": "execIn",
         "exec": 1
       }
     ]
-  },
-  "effect": "Add a Sweet & Bitter Syndrome unit from your deck to your hand. Heal 2 HP to your commander, then deal 2 damage to your commander."
+  }
 }

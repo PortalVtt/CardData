@@ -15,9 +15,91 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12475630936022707673/EE1AAD1E9688AEBF67F3EE598B72DACD495DFED2/",
   "abilities": [
     {
-      "id": "kinetic_buffer_arrival_1",
+      "id": "kinetic_buffer_action_2",
+      "type": "Action",
+      "flags": [
+        "Repeat"
+      ],
+      "require": "target_stat('json:{\"select\":\"self\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'counters', 'sum') >= 1",
+      "run": [
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "snap_1",
+          "snapshot_mode": "value",
+          "metric": "value",
+          "value": "target_stat('json:{\"select\":\"self\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'counters', 'sum')"
+        },
+        {
+          "action": "open_ui_modal",
+          "modalId": "ui_modal_my5tcod0_4030",
+          "uiSteps": [
+            {
+              "id": "sec_my5tctkc_0_ruv",
+              "mode": "target",
+              "exactCount": true,
+              "targetSelector": {
+                "select": "any_ally",
+                "where": "target.type == 'UNIT'",
+                "pick_policy": "player",
+                "target_spec": {
+                  "scope": {
+                    "side": "ally",
+                    "kinds": [
+                      "unit"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "any"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "player",
+                    "count": 1
+                  },
+                  "order": {}
+                }
+              }
+            }
+          ],
+          "midChain": true
+        },
+        {
+          "action": "counter",
+          "target": "self",
+          "value": "neg(snapshot.snap_1)"
+        },
+        {
+          "action": "buff",
+          "target": "target",
+          "atk": "floor_div(snapshot.snap_1, 2)",
+          "hp": "ceil_div(snapshot.snap_1, 2)",
+          "permanent": true
+        }
+      ],
+      "text": "(Action) Repeat: Target an allied unit, remove all counters on this card, it gain +X/+Y X is equal to half of removed counters. (rounded down) Y is equal to half of removed counters. (rounded up)",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "kinetic_buffer_reaction_3",
+      "type": "Reaction",
+      "trigger": "EffectActivated",
+      "run": [
+        {
+          "action": "counter",
+          "target": "self",
+          "value": 1
+        }
+      ],
+      "no_prompt": true,
+      "text": "(Reaction) If an allied unit gains ATK or HP, add 1 counter to this card.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "kinetic_charger_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "counter",
@@ -42,92 +124,124 @@
                 "policy": "all"
               },
               "order": {}
-            }
+            },
+            "group": "Electro Cypher"
           },
           "value": 1
         }
       ],
-      "text": "Add 1 counter to all allied Electro Cypher cards."
-    },
-    {
-      "id": "kinetic_buffer_action_2",
-      "type": "Action",
-      "flags": [
-        "Repeat"
-      ],
-      "textDisplayOnly": true,
-      "run": [
-        {
-          "action": "snapshot_data",
-          "snapshot_key": "removed",
-          "snapshot_mode": "target_stats",
-          "metric": "counters"
-        },
-        {
-          "action": "counter",
-          "target": "self",
-          "value": "-self.counters"
-        },
-        {
-          "action": "buff",
-          "target": "any_ally",
-          "atk": "floor(snapshot.removed / 2)",
-          "hp": "ceil(snapshot.removed / 2)",
-          "permanent": true
-        }
-      ],
-      "text": "Repeat: Target an allied unit, remove all counters on this card, it gain +X/+Y X is equal to half of removed counters. (rounded down) Y is equal to half of removed counters. (rounded up) (Reaction) If an allied unit gains ATK or HP, add 1 counter to this card."
-    },
-    {
-      "id": "kinetic_buffer_reaction_3",
-      "type": "Reaction",
-      "trigger": "EffectActivated",
-      "textDisplayOnly": true,
-      "run": [
-        {
-          "action": "counter",
-          "target": "self",
-          "value": 1
-        }
-      ],
-      "text": "If an allied unit gains ATK or HP, add 1 counter to this card."
+      "text": "(Arrival) Add 1 counter to all allied Electro Cypher cards.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1iv4rz4:1251",
+    "abilitiesHash": "f2yb6w:2243",
     "nodes": [
       {
-        "id": "event_mxgsomg1_42572",
+        "id": "event_mxgsomg1_42577",
         "kind": "event",
-        "x": 32,
-        "y": 32,
         "data": {
-          "abilityId": "kinetic_buffer_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Add 1 counter to all allied Electro Cypher cards."
+          "category": "Action",
+          "flags": [
+            "Repeat"
+          ],
+          "text": "(Action) Repeat: Target an allied unit, remove all counters on this card, it gain +X/+Y X is equal to half of removed counters. (rounded down) Y is equal to half of removed counters. (rounded up)",
+          "abilityId": "kinetic_buffer_action_2"
         }
       },
       {
-        "id": "action_mxgsomg1_42573",
+        "id": "action_mxgsomg1_42580",
         "kind": "action",
-        "x": 448,
-        "y": 144,
+        "data": {
+          "actionType": "counter",
+          "value": "",
+          "batchArrival": "per_card"
+        }
+      },
+      {
+        "id": "action_mxgsomg1_42584",
+        "kind": "action",
+        "data": {
+          "actionType": "buff",
+          "target": "any_ally",
+          "atk": "floor(snapshot.removed / 2)",
+          "hp": "ceil(snapshot.removed / 2)",
+          "batchArrival": "per_card"
+        }
+      },
+      {
+        "id": "math_expr_mxgsomg1_42586",
+        "kind": "math_expr",
+        "data": {
+          "mathOp": "floor_div",
+          "valA": "0",
+          "valB": "2"
+        }
+      },
+      {
+        "id": "math_expr_mxgsomg1_42590",
+        "kind": "math_expr",
+        "data": {
+          "mathOp": "ceil_div",
+          "valA": "0",
+          "valB": "2"
+        }
+      },
+      {
+        "id": "event_mxgsomg1_42594",
+        "kind": "event",
+        "data": {
+          "category": "Reaction",
+          "trigger": "EffectActivated",
+          "text": "(Reaction) If an allied unit gains ATK or HP, add 1 counter to this card.",
+          "abilityId": "kinetic_buffer_reaction_3",
+          "minActivationsThisTurn": 2,
+          "noPrompt": true
+        }
+      },
+      {
+        "id": "action_mxgsomg1_42595",
+        "kind": "action",
+        "data": {
+          "actionType": "counter",
+          "batchArrival": "per_card"
+        }
+      },
+      {
+        "id": "event_my5t4v76_3781",
+        "kind": "event",
+        "data": {
+          "category": "Arrival",
+          "text": "(Arrival) Add 1 counter to all allied Electro Cypher cards.",
+          "abilityId": "kinetic_charger_arrival_1"
+        }
+      },
+      {
+        "id": "action_my5t4v76_3782",
+        "kind": "action",
         "data": {
           "actionType": "counter",
           "target": "all_allies",
-          "stealMode": "hand_random",
+          "value": "1",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
         }
       },
       {
-        "id": "target_select_mxgsomg1_42575",
+        "id": "target_select_my5t5fwg_3788",
         "kind": "target_select",
-        "x": 32,
-        "y": 288,
         "data": {
           "targetSpec": {
             "scope": {
@@ -144,177 +258,92 @@
         }
       },
       {
-        "id": "event_mxgsomg1_42577",
-        "kind": "event",
-        "x": 32,
-        "y": 640,
+        "id": "filter_my5t5qh4_3790",
+        "kind": "filter",
         "data": {
-          "abilityId": "kinetic_buffer_action_2",
-          "category": "Action",
-          "flags": [
-            "Repeat"
-          ],
-          "text": "(Action) Repeat: Target an allied unit, remove all counters on this card, it gain +X/+Y X is equal to half of removed counters. (rounded down) Y is equal to half of removed counters. (rounded up)"
+          "filterOp": "group",
+          "group": "Electro Cypher"
         }
       },
       {
-        "id": "snapshot_data_mxgsomg1_42578",
+        "id": "snapshot_data_my5t9kqk_4018",
         "kind": "snapshot_data",
-        "x": 416,
-        "y": 624,
         "data": {
-          "snapshotKey": "removed",
-          "snapshotMode": "target_stats",
-          "metric": "counters"
+          "snapshotMode": "value",
+          "metric": "value"
         }
       },
       {
-        "id": "action_mxgsomg1_42580",
-        "kind": "action",
-        "x": 800,
-        "y": 736,
+        "id": "target_select_my5t9pwv_4020",
+        "kind": "target_select",
         "data": {
-          "actionType": "counter",
-          "value": "-self.counters",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "targetSpec": {
+            "scope": {
+              "side": "self",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
         }
       },
       {
-        "id": "let_var_mxgsomg1_42582",
-        "kind": "let_var",
-        "x": 416,
-        "y": 928,
+        "id": "target_read_my5t9pwv_4021",
+        "kind": "target_read",
         "data": {
-          "leftOperand": "-self.counters",
-          "mathOp": "none",
-          "rightOperand": "1",
-          "scaleOperand": "2",
-          "formula": "-self.counters"
+          "readVariant": "value",
+          "prop": "counters"
         }
       },
       {
-        "id": "action_mxgsomg1_42584",
-        "kind": "action",
-        "x": 1184,
-        "y": 1008,
-        "data": {
-          "actionType": "buff",
-          "target": "any_ally",
-          "atk": "floor(snapshot.removed / 2)",
-          "hp": "ceil(snapshot.removed / 2)",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "math_expr_mxgsomg1_42586",
+        "id": "math_expr_my5tbydk_4027",
         "kind": "math_expr",
-        "x": 800,
-        "y": 1136,
         "data": {
-          "mathOp": "floor_div",
-          "valA": "0",
-          "valB": "2"
+          "mathOp": "negate"
         }
       },
       {
-        "id": "board_data_mxgsomg1_42588",
-        "kind": "board_data",
-        "x": 416,
-        "y": 1168,
+        "id": "ui_modal_my5tcod0_4030",
+        "kind": "ui_modal",
         "data": {
-          "field": "snapshot.removed"
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my5tctkc_0_ruv",
+              "mode": "target",
+              "target": "any_ally",
+              "minCount": 1,
+              "maxCount": 1,
+              "exactCount": true,
+              "targetSpec": {
+                "scope": {
+                  "side": "ally",
+                  "kinds": [
+                    "unit"
+                  ]
+                },
+                "pick": {
+                  "policy": "player",
+                  "count": 1
+                }
+              }
+            }
+          ]
         }
       },
       {
-        "id": "math_expr_mxgsomg1_42590",
-        "kind": "math_expr",
-        "x": 800,
-        "y": 1392,
+        "id": "cond_compare_my620e6w_2862",
+        "kind": "cond_compare",
         "data": {
-          "mathOp": "ceil_div",
-          "valA": "0",
-          "valB": "2"
-        }
-      },
-      {
-        "id": "board_data_mxgsomg1_42592",
-        "kind": "board_data",
-        "x": 416,
-        "y": 1408,
-        "data": {
-          "field": "snapshot.removed"
-        }
-      },
-      {
-        "id": "event_mxgsomg1_42594",
-        "kind": "event",
-        "x": 32,
-        "y": 1728,
-        "data": {
-          "abilityId": "kinetic_buffer_reaction_3",
-          "category": "Reaction",
-          "trigger": "EffectActivated",
-          "text": "(Reaction) If an allied unit gains ATK or HP, add 1 counter to this card.",
-          "minActivationsThisTurn": 2
-        }
-      },
-      {
-        "id": "action_mxgsomg1_42595",
-        "kind": "action",
-        "x": 416,
-        "y": 1696,
-        "data": {
-          "actionType": "counter",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "op": ">=",
+          "right": "1"
         }
       }
     ],
     "edges": [
-      {
-        "from": "event_mxgsomg1_42572",
-        "fp": "execOut",
-        "to": "action_mxgsomg1_42573",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_mxgsomg1_42575",
-        "fp": "targetOut",
-        "to": "action_mxgsomg1_42573",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgsomg1_42577",
-        "fp": "execOut",
-        "to": "snapshot_data_mxgsomg1_42578",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "snapshot_data_mxgsomg1_42578",
-        "fp": "execOut",
-        "to": "action_mxgsomg1_42580",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "let_var_mxgsomg1_42582",
-        "fp": "varOut",
-        "to": "action_mxgsomg1_42580",
-        "tp": "valIn"
-      },
       {
         "from": "action_mxgsomg1_42580",
         "fp": "execOut",
@@ -329,22 +358,10 @@
         "tp": "atkIn"
       },
       {
-        "from": "board_data_mxgsomg1_42588",
-        "fp": "varOut",
-        "to": "math_expr_mxgsomg1_42586",
-        "tp": "valIn1"
-      },
-      {
         "from": "math_expr_mxgsomg1_42590",
         "fp": "varOut",
         "to": "action_mxgsomg1_42584",
         "tp": "hpIn"
-      },
-      {
-        "from": "board_data_mxgsomg1_42592",
-        "fp": "varOut",
-        "to": "math_expr_mxgsomg1_42590",
-        "tp": "valIn1"
       },
       {
         "from": "event_mxgsomg1_42594",
@@ -352,8 +369,101 @@
         "to": "action_mxgsomg1_42595",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "event_my5t4v76_3781",
+        "fp": "execOut",
+        "to": "action_my5t4v76_3782",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_my5t5fwg_3788",
+        "fp": "targetOut",
+        "to": "action_my5t4v76_3782",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_my5t5qh4_3790",
+        "fp": "filterOut",
+        "to": "target_select_my5t5fwg_3788",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_mxgsomg1_42577",
+        "fp": "execOut",
+        "to": "snapshot_data_my5t9kqk_4018",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_my5t9pwv_4020",
+        "fp": "targetOut",
+        "to": "target_read_my5t9pwv_4021",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_my5t9pwv_4021",
+        "fp": "varOut",
+        "to": "snapshot_data_my5t9kqk_4018",
+        "tp": "valIn"
+      },
+      {
+        "from": "snapshot_data_my5t9kqk_4018",
+        "fp": "valOut",
+        "to": "math_expr_mxgsomg1_42586",
+        "tp": "valIn1"
+      },
+      {
+        "from": "snapshot_data_my5t9kqk_4018",
+        "fp": "valOut",
+        "to": "math_expr_mxgsomg1_42590",
+        "tp": "valIn1"
+      },
+      {
+        "from": "snapshot_data_my5t9kqk_4018",
+        "fp": "valOut",
+        "to": "math_expr_my5tbydk_4027",
+        "tp": "valIn1"
+      },
+      {
+        "from": "math_expr_my5tbydk_4027",
+        "fp": "varOut",
+        "to": "action_mxgsomg1_42580",
+        "tp": "valIn"
+      },
+      {
+        "from": "ui_modal_my5tcod0_4030",
+        "fp": "targetOut",
+        "to": "action_mxgsomg1_42584",
+        "tp": "targetIn"
+      },
+      {
+        "from": "snapshot_data_my5t9kqk_4018",
+        "fp": "execOut",
+        "to": "ui_modal_my5tcod0_4030",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my5tcod0_4030",
+        "fp": "execOut",
+        "to": "action_mxgsomg1_42580",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_read_my5t9pwv_4021",
+        "fp": "varOut",
+        "to": "cond_compare_my620e6w_2862",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my620e6w_2862",
+        "fp": "boolOut",
+        "to": "event_mxgsomg1_42577",
+        "tp": "condIn"
       }
     ]
-  },
-  "effect": "Add 1 counter to all allied Electro Cypher cards. Repeat: Target an allied unit, remove all counters on this card, it gain +X/+Y X is equal to half of removed counters. (rounded down) Y is equal to half of removed counters. (rounded up) (Reaction) If an allied unit gains ATK or HP, add 1 counter to this card."
+  }
 }

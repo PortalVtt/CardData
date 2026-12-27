@@ -12,86 +12,313 @@
     {
       "id": "lets_overdose_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "run": [
         {
           "action": "damage",
-          "target": "self_commander",
+          "target": "commander",
           "value": 2
         },
         {
           "action": "damage",
-          "target": "any_enemy",
+          "target": {
+            "select": "any_enemy_or_commander",
+            "pick_policy": "player",
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit",
+                  "building",
+                  "commander"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            }
+          },
           "value": 3
+        },
+        {
+          "action": "damage",
+          "target": {
+            "select": "all_enemies",
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit",
+                  "building"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "lane_filter": [
+              {
+                "kind": "same_lane",
+                "refTarget": {
+                  "select": "all_allies",
+                  "target_spec": {
+                    "scope": {
+                      "side": "ally",
+                      "kinds": [
+                        "unit",
+                        "building"
+                      ],
+                      "zones": [
+                        "board"
+                      ]
+                    },
+                    "lane": {
+                      "kind": "any"
+                    },
+                    "filter": {},
+                    "pick": {
+                      "policy": "all"
+                    },
+                    "order": {}
+                  },
+                  "group": "Sweet & Bitter Syndrome",
+                  "rules": [
+                    {
+                      "kind": "stat",
+                      "field": "base_cost",
+                      "op": "==",
+                      "value": 5
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "value": 2
         }
       ],
-      "text": "Deal 2 damage to your commander, then deal 3 damage to an enemy. If you have allied Sweet & Bitter Syndrome with a cost of 5, deal 2 damage to all enemies in the same lane as them."
+      "text": "Deal 2 damage to your commander, then deal 3 damage to an enemy. If you have allied Sweet & Bitter Syndrome with a cost of 5, deal 2 damage to all enemies in the same lane as them.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "14j3640:373",
+    "abilitiesHash": "afvapt:1230",
     "nodes": [
       {
-        "id": "event_mxgtgksx_13184",
+        "id": "event_my6bk6bk_5591",
         "kind": "event",
-        "x": 32,
-        "y": 64,
         "data": {
           "abilityId": "lets_overdose_play_1",
           "category": "Play",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
           "text": "Deal 2 damage to your commander, then deal 3 damage to an enemy. If you have allied Sweet & Bitter Syndrome with a cost of 5, deal 2 damage to all enemies in the same lane as them."
         }
       },
       {
-        "id": "action_mxgtgksx_13185",
+        "id": "action_my6bk6bk_5592",
         "kind": "action",
-        "x": 416,
-        "y": 32,
         "data": {
           "actionType": "damage",
-          "target": "self_commander",
+          "target": "commander",
           "value": 2,
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "count": 2,
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "commander"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
         }
       },
       {
-        "id": "action_mxgtgksx_13187",
+        "id": "action_my6bk6bk_5594",
         "kind": "action",
-        "x": 800,
-        "y": 32,
         "data": {
           "actionType": "damage",
-          "target": "any_enemy",
+          "target": "any_enemy_or_commander",
           "value": 3,
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "count": 3,
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building",
+                "commander"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "action_my6bl7ix_5652",
+        "kind": "action",
+        "data": {
+          "actionType": "damage",
+          "value": "2"
+        }
+      },
+      {
+        "id": "target_select_my6blczc_5654",
+        "kind": "target_select",
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "center": true
+              }
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "target_select_my6blnri_5656",
+        "kind": "target_select",
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_my6bltcf_5658",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Sweet & Bitter Syndrome"
+        }
+      },
+      {
+        "id": "filter_my6bm0tj_5660",
+        "kind": "filter",
+        "data": {
+          "filterOp": "stat",
+          "statField": "base_cost",
+          "statOp": "==",
+          "statValue": "5"
+        }
+      },
+      {
+        "id": "lane_filter_my6bnj0b_5729",
+        "kind": "lane_filter",
+        "data": {
+          "laneUiMode": "relative"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgtgksx_13184",
+        "from": "event_my6bk6bk_5591",
         "fp": "execOut",
-        "to": "action_mxgtgksx_13185",
+        "to": "action_my6bk6bk_5592",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgtgksx_13185",
+        "from": "action_my6bk6bk_5592",
         "fp": "execOut",
-        "to": "action_mxgtgksx_13187",
+        "to": "action_my6bk6bk_5594",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "action_my6bk6bk_5594",
+        "fp": "execOut",
+        "to": "action_my6bl7ix_5652",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_my6blczc_5654",
+        "fp": "targetOut",
+        "to": "action_my6bl7ix_5652",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_my6bltcf_5658",
+        "fp": "filterOut",
+        "to": "target_select_my6blnri_5656",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my6bm0tj_5660",
+        "fp": "filterOut",
+        "to": "filter_my6bltcf_5658",
+        "tp": "filterIn"
+      },
+      {
+        "from": "lane_filter_my6bnj0b_5729",
+        "fp": "laneOut",
+        "to": "target_select_my6blczc_5654",
+        "tp": "laneIn"
+      },
+      {
+        "from": "target_select_my6blnri_5656",
+        "fp": "targetOut",
+        "to": "lane_filter_my6bnj0b_5729",
+        "tp": "anchorIn"
       }
     ]
-  },
-  "effect": "Deal 2 damage to your commander, then deal 3 damage to an enemy. If you have allied Sweet & Bitter Syndrome with a cost of 5, deal 2 damage to all enemies in the same lane as them."
+  }
 }

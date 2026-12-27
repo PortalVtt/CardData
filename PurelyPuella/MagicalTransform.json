@@ -8,7 +8,6 @@
     "regular": 0
   },
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13495723506148686555/DDB3A0D45481B4893812B3966479A9C6CBAC1C84/",
-  "effect": "Add a Purely Puella unit from your Deck to your hand, then void a Basic card whose name relates to the (Demise) effect of the added unit from your Deck, hand, or SY, and apply the following effect based on where that card was before being sent to the Void. - Deck: Shuffle a card from your hand into your Deck. - Hand: Draw a card. - SY: Send a card on top of your Deck to your SY.",
   "abilities": [
     {
       "id": "magical_transform_play_1",
@@ -133,49 +132,342 @@
     "version": 2,
     "abilitiesHash": "i9ei0r:1952",
     "nodes": [
-      {"id":"ev_mt","kind":"event","data":{"abilityId":"magical_transform_play_1","category":"Play","text":"Add a Purely Puella unit from your Deck to your hand, then void a Basic card whose name relates to the (Demise) effect of the added unit from your Deck, hand, or SY, and apply the following effect based on where that card was before being sent to the Void. - Deck: Shuffle a card from your hand into your Deck. - Hand: Draw a card. - SY: Send a card on top of your Deck to your SY."}},
-      {"id":"f_mt_puella_grp","kind":"filter","data":{"filterOp":"group","group":"Purely Puella"}},
-      {"id":"f_mt_puella_type","kind":"filter","data":{"filterOp":"type"}},
-      {"id":"m_mt_pick_puella","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_mt_puella","mode":"search","amountExpr":1,"exactCount":true,"countMode":"exact"}]}},
-      {"id":"mv_mt_to_hand","kind":"action","data":{"actionType":"move_zone","fromZone":"DECK","toZone":"HAND","toSide":"self"}},
-      {"id":"dcr_mt","kind":"action","data":{"actionType":"derive_card_ref","abilityScope":"Demise"}},
-      {"id":"if_mt_found","kind":"control_if"},
-      {"id":"f_mt_basic","kind":"filter","data":{"filterOp":"group","group":"Basic"}},
-      {"id":"f_mt_name","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact"}},
-      {"id":"m_mt_pick_basic","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_mt_basic","mode":"search","fromZones":["DECK","HAND","SCRAPYARD"],"amountExpr":1,"exactCount":true,"countMode":"exact"}]}},
-      {"id":"mv_mt_to_void","kind":"action","data":{"actionType":"move_zone","fromZone":"DECK","toZone":"VOID","toSide":"self"}},
-      {"id":"tr_mt_prev","kind":"target_read","data":{"readVariant":"value","prop":"previous_zone","agg":"first"}},
-      {"id":"sw_mt_zone","kind":"control_switch","data":{"switchMode":"string","caseCount":3,"caseOps":["exact","exact","exact"],"caseValues":["DECK","HAND","SCRAPYARD"]}},
-      {"id":"m_mt_deck_ret","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_mt_ret","mode":"search","fromZone":"HAND","fromZones":["HAND"],"amountExpr":1,"exactCount":true,"countMode":"exact"}]}},
-      {"id":"mv_mt_ret_deck","kind":"action","data":{"actionType":"move_zone","fromZone":"HAND","toZone":"DECK","toSide":"self"}},
-      {"id":"act_mt_draw","kind":"action","data":{"actionType":"draw","value":1}},
-      {"id":"mv_mt_mill","kind":"action","data":{"actionType":"move_zone","fromZone":"DECK","toZone":"SCRAPYARD","value":1,"toSide":"self"}}
+      {
+        "id": "ev_mt",
+        "kind": "event",
+        "data": {
+          "category": "Play",
+          "text": "Add a Purely Puella unit from your Deck to your hand, then void a Basic card whose name relates to the (Demise) effect of the added unit from your Deck, hand, or SY, and apply the following effect based on where that card was before being sent to the Void. - Deck: Shuffle a card from your hand into your Deck. - Hand: Draw a card. - SY: Send a card on top of your Deck to your SY.",
+          "abilityId": "magical_transform_play_1"
+        }
+      },
+      {
+        "id": "f_mt_puella_grp",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Purely Puella"
+        }
+      },
+      {
+        "id": "f_mt_puella_type",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "m_mt_pick_puella",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "amountExpr": 1,
+              "id": "sec_mt_puella",
+              "mode": "search",
+              "exactCount": true,
+              "countMode": "exact"
+            }
+          ]
+        }
+      },
+      {
+        "id": "mv_mt_to_hand",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK",
+          "toZone": "HAND",
+          "toSide": "self"
+        }
+      },
+      {
+        "id": "dcr_mt",
+        "kind": "action",
+        "data": {
+          "actionType": "derive_card_ref",
+          "abilityScope": "Demise"
+        }
+      },
+      {
+        "id": "if_mt_found",
+        "kind": "control_if"
+      },
+      {
+        "id": "f_mt_basic",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Basic"
+        }
+      },
+      {
+        "id": "f_mt_name",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact"
+        }
+      },
+      {
+        "id": "m_mt_pick_basic",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "amountExpr": 1,
+              "fromZones": [
+                "DECK",
+                "HAND",
+                "SCRAPYARD"
+              ],
+              "id": "sec_mt_basic",
+              "mode": "search",
+              "exactCount": true,
+              "countMode": "exact"
+            }
+          ]
+        }
+      },
+      {
+        "id": "mv_mt_to_void",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK",
+          "toZone": "VOID",
+          "toSide": "self"
+        }
+      },
+      {
+        "id": "tr_mt_prev",
+        "kind": "target_read",
+        "data": {
+          "readVariant": "value",
+          "prop": "previous_zone",
+          "agg": "first"
+        }
+      },
+      {
+        "id": "sw_mt_zone",
+        "kind": "control_switch",
+        "data": {
+          "switchMode": "string",
+          "caseCount": 3,
+          "caseOps": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "caseValues": [
+            "DECK",
+            "HAND",
+            "SCRAPYARD"
+          ]
+        }
+      },
+      {
+        "id": "m_mt_deck_ret",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "amountExpr": 1,
+              "fromZone": "HAND",
+              "fromZones": [
+                "HAND"
+              ],
+              "id": "sec_mt_ret",
+              "mode": "search",
+              "exactCount": true,
+              "countMode": "exact"
+            }
+          ]
+        }
+      },
+      {
+        "id": "mv_mt_ret_deck",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "HAND",
+          "toZone": "DECK",
+          "toSide": "self"
+        }
+      },
+      {
+        "id": "act_mt_draw",
+        "kind": "action",
+        "data": {
+          "actionType": "draw",
+          "value": 1
+        }
+      },
+      {
+        "id": "mv_mt_mill",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "DECK",
+          "toZone": "SCRAPYARD",
+          "toSide": "self",
+          "value": 1
+        }
+      }
     ],
     "edges": [
-      {"from":"f_mt_puella_grp","fp":"filterOut","to":"f_mt_puella_type","tp":"filterIn"},
-      {"from":"f_mt_puella_type","fp":"filterOut","to":"m_mt_pick_puella","tp":"filterIn"},
-      {"from":"ev_mt","fp":"execOut","to":"m_mt_pick_puella","tp":"execIn","exec":1},
-      {"from":"m_mt_pick_puella","fp":"execOut","to":"mv_mt_to_hand","tp":"execIn","exec":1},
-      {"from":"m_mt_pick_puella","fp":"targetOut","to":"mv_mt_to_hand","tp":"targetIn"},
-      {"from":"mv_mt_to_hand","fp":"execOut","to":"dcr_mt","tp":"execIn","exec":1},
-      {"from":"mv_mt_to_hand","fp":"targetOut","to":"dcr_mt","tp":"targetIn"},
-      {"from":"dcr_mt","fp":"execOut","to":"if_mt_found","tp":"execIn","exec":1},
-      {"from":"dcr_mt","fp":"boolOut","to":"if_mt_found","tp":"condIn"},
-      {"from":"f_mt_basic","fp":"filterOut","to":"f_mt_name","tp":"filterIn"},
-      {"from":"dcr_mt","fp":"varOut","to":"f_mt_name","tp":"valIn"},
-      {"from":"f_mt_name","fp":"filterOut","to":"m_mt_pick_basic","tp":"filterIn"},
-      {"from":"if_mt_found","fp":"thenOut","to":"m_mt_pick_basic","tp":"execIn","exec":1},
-      {"from":"m_mt_pick_basic","fp":"execOut","to":"mv_mt_to_void","tp":"execIn","exec":1},
-      {"from":"m_mt_pick_basic","fp":"targetOut","to":"mv_mt_to_void","tp":"targetIn"},
-      {"from":"mv_mt_to_void","fp":"targetOut","to":"tr_mt_prev","tp":"targetIn"},
-      {"from":"tr_mt_prev","fp":"varOut","to":"sw_mt_zone","tp":"valIn"},
-      {"from":"mv_mt_to_void","fp":"execOut","to":"sw_mt_zone","tp":"execIn","exec":1},
-      {"from":"sw_mt_zone","fp":"caseOut1","to":"m_mt_deck_ret","tp":"execIn","exec":1},
-      {"from":"m_mt_deck_ret","fp":"execOut","to":"mv_mt_ret_deck","tp":"execIn","exec":1},
-      {"from":"m_mt_deck_ret","fp":"targetOut","to":"mv_mt_ret_deck","tp":"targetIn"},
-      {"from":"sw_mt_zone","fp":"caseOut2","to":"act_mt_draw","tp":"execIn","exec":1},
-      {"from":"sw_mt_zone","fp":"caseOut3","to":"mv_mt_mill","tp":"execIn","exec":1}
+      {
+        "from": "f_mt_puella_grp",
+        "fp": "filterOut",
+        "to": "f_mt_puella_type",
+        "tp": "filterIn"
+      },
+      {
+        "from": "f_mt_puella_type",
+        "fp": "filterOut",
+        "to": "m_mt_pick_puella",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ev_mt",
+        "fp": "execOut",
+        "to": "m_mt_pick_puella",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "m_mt_pick_puella",
+        "fp": "execOut",
+        "to": "mv_mt_to_hand",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "m_mt_pick_puella",
+        "fp": "targetOut",
+        "to": "mv_mt_to_hand",
+        "tp": "targetIn"
+      },
+      {
+        "from": "mv_mt_to_hand",
+        "fp": "execOut",
+        "to": "dcr_mt",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "mv_mt_to_hand",
+        "fp": "targetOut",
+        "to": "dcr_mt",
+        "tp": "targetIn"
+      },
+      {
+        "from": "dcr_mt",
+        "fp": "execOut",
+        "to": "if_mt_found",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "dcr_mt",
+        "fp": "boolOut",
+        "to": "if_mt_found",
+        "tp": "condIn"
+      },
+      {
+        "from": "f_mt_basic",
+        "fp": "filterOut",
+        "to": "f_mt_name",
+        "tp": "filterIn"
+      },
+      {
+        "from": "dcr_mt",
+        "fp": "varOut",
+        "to": "f_mt_name",
+        "tp": "valIn"
+      },
+      {
+        "from": "f_mt_name",
+        "fp": "filterOut",
+        "to": "m_mt_pick_basic",
+        "tp": "filterIn"
+      },
+      {
+        "from": "if_mt_found",
+        "fp": "thenOut",
+        "to": "m_mt_pick_basic",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "m_mt_pick_basic",
+        "fp": "execOut",
+        "to": "mv_mt_to_void",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "m_mt_pick_basic",
+        "fp": "targetOut",
+        "to": "mv_mt_to_void",
+        "tp": "targetIn"
+      },
+      {
+        "from": "mv_mt_to_void",
+        "fp": "targetOut",
+        "to": "tr_mt_prev",
+        "tp": "targetIn"
+      },
+      {
+        "from": "tr_mt_prev",
+        "fp": "varOut",
+        "to": "sw_mt_zone",
+        "tp": "valIn"
+      },
+      {
+        "from": "mv_mt_to_void",
+        "fp": "execOut",
+        "to": "sw_mt_zone",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "sw_mt_zone",
+        "fp": "caseOut1",
+        "to": "m_mt_deck_ret",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "m_mt_deck_ret",
+        "fp": "execOut",
+        "to": "mv_mt_ret_deck",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "m_mt_deck_ret",
+        "fp": "targetOut",
+        "to": "mv_mt_ret_deck",
+        "tp": "targetIn"
+      },
+      {
+        "from": "sw_mt_zone",
+        "fp": "caseOut2",
+        "to": "act_mt_draw",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "sw_mt_zone",
+        "fp": "caseOut3",
+        "to": "mv_mt_mill",
+        "tp": "execIn",
+        "exec": 1
+      }
     ]
   }
 }
-

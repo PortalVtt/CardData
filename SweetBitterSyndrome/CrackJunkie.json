@@ -16,11 +16,13 @@
     {
       "id": "crack_junkie_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "run": [
         {
           "action": "damage",
-          "target": "self_commander",
+          "target": "commander",
           "value": 2
         },
         {
@@ -29,122 +31,145 @@
           "value": 2
         }
       ],
-      "text": "Deal 2 damage to your commander, then deal 2 damage to all enemy cards in the same lane and adjacent lane of this card."
+      "text": "Deal 2 damage to your commander, then deal 2 damage to all enemy cards in the same lane and adjacent lane of this card.",
+      "textDisplayOnly": true
     },
     {
       "id": "crack_junkie_reaction_2",
       "type": "Reaction",
       "trigger": "CommanderHeal",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "run": [
         {
           "action": "damage",
           "target": "enemy_commander",
-          "value": 2
+          "value": "context.heal_amount"
         }
       ],
-      "text": "If your commander receives heal, deal X damage to an enemy commander. X is equal to the HP healed."
+      "text": "If your commander receives heal, deal X damage to an enemy commander. X is equal to the HP healed.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1e2m2lj:868",
+    "abilitiesHash": "o3oh5u:794",
     "nodes": [
       {
-        "id": "event_mxgtgii4_12936",
+        "id": "event_my6aprdg_4611",
         "kind": "event",
-        "x": 32,
-        "y": 64,
         "data": {
           "abilityId": "crack_junkie_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Deal 2 damage to your commander, then deal 2 damage to all enemy cards in the same lane and adjacent lane of this card. (Reaction) If your commander receives heal, deal X damage to an enemy commander. X is equal to the HP healed."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Deal 2 damage to your commander, then deal 2 damage to all enemy cards in the same lane and adjacent lane of this card."
         }
       },
       {
-        "id": "action_mxgtgii4_12937",
+        "id": "action_my6aprdh_4612",
         "kind": "action",
-        "x": 416,
-        "y": 32,
         "data": {
           "actionType": "damage",
-          "target": "self_commander",
+          "target": "commander",
           "value": 2,
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "count": 2,
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "commander"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
         }
       },
       {
-        "id": "action_mxgtgii4_12939",
+        "id": "action_my6aprdh_4614",
         "kind": "action",
-        "x": 800,
-        "y": 32,
         "data": {
           "actionType": "damage",
           "target": "enemy_in_lane_and_adjacent",
           "value": 2,
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "count": 2
         }
       },
       {
-        "id": "event_mxgtgii4_12941",
+        "id": "event_my6aprdh_4616",
         "kind": "event",
-        "x": 32,
-        "y": 432,
         "data": {
           "abilityId": "crack_junkie_reaction_2",
           "category": "Reaction",
           "trigger": "CommanderHeal",
-          "text": "(Arrival) Deal 2 damage to your commander, then deal 2 damage to all enemy cards in the same lane and adjacent lane of this card. (Reaction) If your commander receives heal, deal X damage to an enemy commander. X is equal to the HP healed."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "If your commander receives heal, deal X damage to an enemy commander. X is equal to the HP healed.",
+          "triggerMinAmount": 1
         }
       },
       {
-        "id": "action_mxgtgii4_12942",
+        "id": "action_my6aprdh_4617",
         "kind": "action",
-        "x": 416,
-        "y": 400,
         "data": {
           "actionType": "damage",
           "target": "enemy_commander",
           "value": 2,
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "count": 2
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgtgii4_12936",
+        "from": "event_my6aprdg_4611",
         "fp": "execOut",
-        "to": "action_mxgtgii4_12937",
+        "to": "action_my6aprdh_4612",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgtgii4_12937",
+        "from": "action_my6aprdh_4612",
         "fp": "execOut",
-        "to": "action_mxgtgii4_12939",
+        "to": "action_my6aprdh_4614",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgtgii4_12941",
+        "from": "event_my6aprdh_4616",
         "fp": "execOut",
-        "to": "action_mxgtgii4_12942",
+        "to": "action_my6aprdh_4617",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "event_my6aprdh_4616",
+        "fp": "varOut",
+        "to": "action_my6aprdh_4617",
+        "tp": "valIn"
       }
     ]
-  },
-  "effect": "Deal 2 damage to your commander, then deal 2 damage to all enemy cards in the same lane and adjacent lane of this card. If your commander receives heal, deal X damage to an enemy commander. X is equal to the HP healed."
+  }
 }

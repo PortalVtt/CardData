@@ -15,192 +15,335 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14149935197240133612/8AF6E2FF1AF760919532FBB93126E238988E3029/",
   "abilities": [
     {
-      "id": "needy_girl_reaction_1",
-      "type": "Reaction",
+      "id": "needy-girl-over-rush_passive_1",
+      "type": "Passive",
       "trigger": "CommanderHeal",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "buff",
           "target": "self",
           "atk": 0,
-          "hp": 2,
+          "hp": "context.heal_amount",
           "permanent": true
         }
       ],
-      "text": "Whenever your commander receives heal, gain +0/+X."
+      "text": "Whenever your commander receives heal, gain +0/+X. X is equal to the HP healed.",
+      "textDisplayOnly": true
     },
     {
-      "id": "needy_girl_reaction_2",
-      "type": "Reaction",
+      "id": "needy-girl-over-rush_passive_2",
+      "type": "Passive",
       "trigger": "CommanderDamage",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "buff",
           "target": "self",
-          "atk": "damage.last_amount",
+          "atk": "context.damage_amount",
           "hp": 0,
           "permanent": true
         }
       ],
-      "text": "Whenever your commander takes damage from an effect, gain +Y/+0."
+      "text": "Whenever your commander takes damage from an effect, gain +Y/+0. Y is equal to the damage taken.",
+      "textDisplayOnly": true
     },
     {
-      "id": "needy_girl_demise_3",
+      "id": "needy-girl-over-rush_passive_3",
+      "type": "Passive",
+      "trigger": "BeforeDestroy",
+      "triggerBatchMode": "per_batch",
+      "triggerDestroyScope": "self",
+      "triggerDestroyCause": "effect",
+      "run": [
+        {
+          "if": "target_stat('json:{\"select\":\"self\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'hp', 'sum') > 3",
+          "then": [
+            {
+              "action": "prevent_pending_destroy",
+              "survive_mode": "keep_or_1"
+            },
+            {
+              "action": "damage",
+              "target": {
+                "select": "self",
+                "lane_filter": [
+                  {
+                    "kind": "same_lane"
+                  }
+                ],
+                "target_spec": {
+                  "scope": {
+                    "side": "self",
+                    "kinds": [
+                      "unit",
+                      "building"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "same"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "all"
+                  },
+                  "order": {}
+                }
+              },
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "text": "When this card would be destroyed by a card effect, deal 3 damage to this card instead.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "needy-girl-over-rush_demise_4",
       "type": "Demise",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "heal",
-          "target": "self_commander",
+          "target": "commander",
           "value": 2
         }
       ],
-      "text": "Heal 2 HP to your commander."
-    },
-    {
-      "id": "needy_girl_over_rush_passive_4",
-      "type": "Passive",
-      "text": "Whenever your commander receives heal, gain +0/+X. X is equal to the HP healed."
-    },
-    {
-      "id": "needy_girl_over_rush_passive_5",
-      "type": "Passive",
-      "text": "Whenever your commander takes damage from an effect, gain +Y/+0. Y is equal to the damage taken."
-    },
-    {
-      "id": "needy_girl_over_rush_passive_6",
-      "type": "Passive",
-      "text": "When this card would be destroyed by a card effect, deal 3 damage to this card instead."
+      "text": "Heal 2 HP to your commander.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "hpl9gb:697",
+    "abilitiesHash": "e936lz:1688",
     "nodes": [
       {
-        "id": "event_mxgtgjbs_13009",
+        "id": "event_my6auqs7_4814",
         "kind": "event",
-        "x": 32,
-        "y": 128,
         "data": {
-          "abilityId": "needy_girl_reaction_1",
-          "category": "Reaction",
+          "category": "Passive",
           "trigger": "CommanderHeal",
-          "text": "(Passive) Whenever your commander receives heal, gain +0/+X."
+          "text": "Whenever your commander receives heal, gain +0/+X. X is equal to the HP healed.",
+          "triggerTurnOwner": "any",
+          "triggerOwnerScope": "ally",
+          "triggerMinAmount": 1
         }
       },
       {
-        "id": "action_mxgtgjbs_13010",
+        "id": "action_my6avlhh_4815",
         "kind": "action",
-        "x": 416,
-        "y": 32,
         "data": {
-          "actionType": "buff",
-          "atk": 0,
-          "hp": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "actionType": "buff"
         }
       },
       {
-        "id": "event_mxgtgjbs_13012",
+        "id": "event_my6avw50_4818",
         "kind": "event",
-        "x": 32,
-        "y": 512,
         "data": {
-          "abilityId": "needy_girl_reaction_2",
-          "category": "Reaction",
+          "category": "Passive",
           "trigger": "CommanderDamage",
-          "text": "(Passive) Whenever your commander takes damage from an effect, gain +Y/+0."
+          "text": "Whenever your commander takes damage from an effect, gain +Y/+0. Y is equal to the damage taken.",
+          "triggerTurnOwner": "any",
+          "triggerOwnerScope": "ally",
+          "triggerMinAmount": 1
         }
       },
       {
-        "id": "action_mxgtgjbs_13013",
+        "id": "action_my6avw50_4819",
         "kind": "action",
-        "x": 416,
-        "y": 544,
         "data": {
-          "actionType": "buff",
-          "atk": "damage.last_amount",
-          "hp": 0,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "actionType": "buff"
         }
       },
       {
-        "id": "board_data_mxgtgjbs_13015",
-        "kind": "board_data",
-        "x": 32,
-        "y": 768,
-        "data": {
-          "field": "damage.last_amount"
-        }
-      },
-      {
-        "id": "event_mxgtgjbs_13017",
+        "id": "event_my6axd72_716",
         "kind": "event",
-        "x": 32,
-        "y": 1088,
         "data": {
-          "abilityId": "needy_girl_demise_3",
-          "category": "Demise",
-          "text": "(Demise) Heal 2 HP to your commander."
+          "category": "Passive",
+          "trigger": "BeforeDestroy",
+          "triggerDestroyScope": "self",
+          "triggerDestroyCause": "effect",
+          "triggerFilterSide": "",
+          "triggerFilterType": "",
+          "triggerExcludeSelf": false,
+          "text": "When this card would be destroyed by a card effect, deal 3 damage to this card instead.",
+          "triggerTurnOwner": "any",
+          "triggerOwnerScope": "ally",
+          "triggerMinAmount": 1
         }
       },
       {
-        "id": "action_mxgtgjbs_13018",
+        "id": "action_my6azwzm_4884",
         "kind": "action",
-        "x": 416,
-        "y": 1056,
+        "data": {
+          "actionType": "damage",
+          "target": "self",
+          "value": "3",
+          "targetSpec": {
+            "scope": {
+              "side": "self",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "lane": {
+              "kind": "same"
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "cond_compare_my6b2cg1_4952",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">",
+          "right": "3"
+        }
+      },
+      {
+        "id": "target_read_my6b2idh_4954",
+        "kind": "target_read",
+        "data": {
+          "readVariant": "value",
+          "prop": "hp"
+        }
+      },
+      {
+        "id": "target_select_my6b2o34_4956",
+        "kind": "target_select",
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "self",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "action_my6b4z6b_5028",
+        "kind": "action",
+        "data": {
+          "actionType": "prevent_pending_destroy"
+        }
+      },
+      {
+        "id": "control_if_my6b7lls_5097",
+        "kind": "control_if"
+      },
+      {
+        "id": "event_my6bcwrm_485",
+        "kind": "event",
+        "data": {
+          "category": "Demise",
+          "text": "Heal 2 HP to your commander.",
+          "triggerTurnOwner": "any",
+          "triggerOwnerScope": "ally",
+          "triggerMinAmount": 1
+        }
+      },
+      {
+        "id": "action_my6bddjm_5341",
+        "kind": "action",
         "data": {
           "actionType": "heal",
-          "target": "self_commander",
-          "value": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "value": "2",
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "commander"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgtgjbs_13009",
+        "from": "event_my6auqs7_4814",
         "fp": "execOut",
-        "to": "action_mxgtgjbs_13010",
+        "to": "action_my6avlhh_4815",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgtgjbs_13012",
-        "fp": "execOut",
-        "to": "action_mxgtgjbs_13013",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_mxgtgjbs_13015",
+        "from": "event_my6auqs7_4814",
         "fp": "varOut",
-        "to": "action_mxgtgjbs_13013",
+        "to": "action_my6avlhh_4815",
+        "tp": "hpIn"
+      },
+      {
+        "from": "event_my6avw50_4818",
+        "fp": "execOut",
+        "to": "action_my6avw50_4819",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my6avw50_4818",
+        "fp": "varOut",
+        "to": "action_my6avw50_4819",
         "tp": "atkIn"
       },
       {
-        "from": "event_mxgtgjbs_13017",
+        "from": "target_read_my6b2idh_4954",
+        "fp": "varOut",
+        "to": "cond_compare_my6b2cg1_4952",
+        "tp": "leftIn"
+      },
+      {
+        "from": "target_select_my6b2o34_4956",
+        "fp": "targetOut",
+        "to": "target_read_my6b2idh_4954",
+        "tp": "targetIn"
+      },
+      {
+        "from": "cond_compare_my6b2cg1_4952",
+        "fp": "boolOut",
+        "to": "control_if_my6b7lls_5097",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_my6axd72_716",
         "fp": "execOut",
-        "to": "action_mxgtgjbs_13018",
+        "to": "control_if_my6b7lls_5097",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my6b7lls_5097",
+        "fp": "thenOut",
+        "to": "action_my6b4z6b_5028",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my6b4z6b_5028",
+        "fp": "execOut",
+        "to": "action_my6azwzm_4884",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my6bcwrm_485",
+        "fp": "execOut",
+        "to": "action_my6bddjm_5341",
         "tp": "execIn",
         "exec": 1
       }
     ]
-  },
-  "effect": "Whenever your commander receives heal, gain +0/+X. X is equal to the HP healed. Whenever your commander takes damage from an effect, gain +Y/+0. Y is equal to the damage taken. When this card would be destroyed by a card effect, deal 3 damage to this card instead. Heal 2 HP to your commander."
+  }
 }

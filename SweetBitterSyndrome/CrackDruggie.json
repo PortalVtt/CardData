@@ -16,18 +16,44 @@
     {
       "id": "crack_druggie_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "run": [
         {
           "action": "damage",
-          "target": "self_commander",
+          "target": "commander",
           "value": 2
         },
         {
           "action": "search",
+          "step_id": "sec_search_3",
           "from_zone": "DECK",
           "to_zone": "NONE",
-          "value": 1
+          "value": 1,
+          "search_pool": {
+            "rules": [
+              {
+                "kind": "logic",
+                "op": "or",
+                "rules": [
+                  {
+                    "kind": "effect_match",
+                    "effectAction": "heal",
+                    "effectTarget": "commander",
+                    "has": true
+                  },
+                  {
+                    "kind": "effect_match",
+                    "effectAction": "damage",
+                    "effectTarget": "commander",
+                    "has": true
+                  }
+                ]
+              }
+            ]
+          },
+          "filter": "!contains(target.name, 'Crack Druggie')"
         },
         {
           "action": "move_zone",
@@ -35,23 +61,58 @@
           "to_zone": "HAND"
         }
       ],
-      "text": "Deal 2 damage to your commander, then add a card from your deck with an effect that deals damage or heals the commander that isn't Crack Druggie to your hand."
+      "text": "Deal 2 damage to your commander, then add a card from your deck with an effect that deals damage or heals the commander that isn't Crack Druggie to your hand.",
+      "textDisplayOnly": true
     },
     {
       "id": "crack_druggie_reaction_2",
       "type": "Reaction",
       "trigger": "CommanderHeal",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "pay": {
         "discard": 1,
-        "optional": true
+        "forced": true
       },
+      "ui_steps": [
+        {
+          "id": "sec_my6a350z_0_jtg",
+          "mode": "pay",
+          "costType": "discard",
+          "amountExpr": 1
+        }
+      ],
       "run": [
         {
           "action": "search",
+          "step_id": "sec_my6a6t8q_0_4bs",
           "from_zone": "SCRAPYARD",
           "to_zone": "NONE",
-          "value": 1
+          "value": 1,
+          "search_pool": {
+            "rules": [
+              {
+                "kind": "logic",
+                "op": "or",
+                "rules": [
+                  {
+                    "kind": "effect_match",
+                    "effectAction": "heal",
+                    "effectTarget": "commander",
+                    "has": true
+                  },
+                  {
+                    "kind": "effect_match",
+                    "effectAction": "damage",
+                    "effectTarget": "commander",
+                    "has": true
+                  }
+                ]
+              }
+            ]
+          },
+          "filter": "!contains(target.name, 'Crack Druggie')"
         },
         {
           "action": "move_zone",
@@ -59,171 +120,282 @@
           "to_zone": "HAND"
         }
       ],
-      "text": "If your commander receives heal, Card(1): add a card from your SY with an effect that deals damage or heals the commander that isn't Crack Druggie to your hand."
+      "text": "If your commander receives heal, Card(1): add a card from your SY with an effect that deals damage or heals the commander that isn't Crack Druggie to your hand.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "mjyspd:1252",
+    "abilitiesHash": "1ttuavm:1769",
     "nodes": [
       {
-        "id": "event_mxgtgh42_12704",
+        "id": "event_my69xu7x_3959",
         "kind": "event",
-        "x": 32,
-        "y": 96,
         "data": {
           "abilityId": "crack_druggie_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Deal 2 damage to your commander, then add a card from your deck with an effect that deals damage or heals the commander that isn't Crack Druggie to your hand. (Reaction) If your commander receives heal, Card(1): add a card from your SY with an effect that deals damage or heals the commander that isn't Crack Druggie to your hand."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Deal 2 damage to your commander, then add a card from your deck with an effect that deals damage or heals the commander that isn't Crack Druggie to your hand."
         }
       },
       {
-        "id": "action_mxgtgh42_12705",
+        "id": "action_my69xu7x_3960",
         "kind": "action",
-        "x": 416,
-        "y": 64,
         "data": {
           "actionType": "damage",
-          "target": "self_commander",
+          "target": "commander",
           "value": 2,
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "count": 2,
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "commander"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
         }
       },
       {
-        "id": "action_mxgtgh42_12707",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
+        "id": "ui_modal_my69xu7x_3962",
+        "kind": "ui_modal",
         "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_search_3",
+              "mode": "search",
+              "amountExpr": 1,
+              "countMode": "exact",
+              "exactCount": true,
+              "costFilterMode": "none"
+            }
+          ]
         }
       },
       {
-        "id": "action_mxgtgh42_12709",
+        "id": "action_my69xu7x_3964",
         "kind": "action",
-        "x": 1184,
-        "y": 32,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "DECK"
+          "target": "searched_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "toZone": "HAND",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "costDelta": 0
         }
       },
       {
-        "id": "event_mxgtgh42_12712",
+        "id": "event_my69xu7x_3967",
         "kind": "event",
-        "x": 32,
-        "y": 512,
         "data": {
           "abilityId": "crack_druggie_reaction_2",
           "category": "Reaction",
           "trigger": "CommanderHeal",
-          "text": "(Arrival) Deal 2 damage to your commander, then add a card from your deck with an effect that deals damage or heals the commander that isn't Crack Druggie to your hand. (Reaction) If your commander receives heal, Card(1): add a card from your SY with an effect that deals damage or heals the commander that isn't Crack Druggie to your hand."
+          "canSkip": true,
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "If your commander receives heal, Card(1): add a card from your SY with an effect that deals damage or heals the commander that isn't Crack Druggie to your hand.",
+          "triggerMinAmount": 1
         }
       },
       {
-        "id": "pay_mxgtgh42_12713",
-        "kind": "pay",
-        "x": 416,
-        "y": 464,
-        "data": {
-          "costType": "discard",
-          "amount": 1,
-          "optional": true
-        }
-      },
-      {
-        "id": "action_mxgtgh42_12715",
+        "id": "action_my69xu7x_3972",
         "kind": "action",
-        "x": 800,
-        "y": 448,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgtgh42_12717",
-        "kind": "action",
-        "x": 1184,
-        "y": 448,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "SCRAPYARD"
+          "target": "searched_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "toZone": "HAND",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "filter_my69ylzb_3975",
+        "kind": "filter",
+        "data": {
+          "filterOp": "keyword",
+          "propKind": "effect_match",
+          "effectTarget": "commander"
+        }
+      },
+      {
+        "id": "filter_my6a07ao_350",
+        "kind": "filter",
+        "data": {
+          "filterOp": "keyword",
+          "propKind": "effect_match",
+          "effectTarget": "commander",
+          "effectAction": "heal"
+        }
+      },
+      {
+        "id": "filter_my6a0c95_3979",
+        "kind": "filter",
+        "data": {
+          "filterOp": "logic"
+        }
+      },
+      {
+        "id": "ui_modal_my6a31r1_4050",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my6a350z_0_jtg",
+              "mode": "pay",
+              "costType": "discard",
+              "amountExpr": "1"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ui_modal_my6a6ptf_4127",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my6a6t8q_0_4bs",
+              "mode": "search",
+              "fromZone": "SCRAPYARD",
+              "fromZones": [
+                "SCRAPYARD"
+              ],
+              "amountExpr": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_my6a7w8e_4200",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_not_contains",
+          "nameText": "Crack Druggie"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgtgh42_12704",
+        "from": "event_my69xu7x_3959",
         "fp": "execOut",
-        "to": "action_mxgtgh42_12705",
+        "to": "action_my69xu7x_3960",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgtgh42_12705",
+        "from": "action_my69xu7x_3960",
         "fp": "execOut",
-        "to": "action_mxgtgh42_12707",
+        "to": "ui_modal_my69xu7x_3962",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgtgh42_12707",
+        "from": "ui_modal_my69xu7x_3962",
         "fp": "execOut",
-        "to": "action_mxgtgh42_12709",
+        "to": "action_my69xu7x_3964",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgtgh42_12707",
+        "from": "ui_modal_my69xu7x_3962",
         "fp": "targetOut",
-        "to": "action_mxgtgh42_12709",
+        "to": "action_my69xu7x_3964",
         "tp": "targetIn"
       },
       {
-        "from": "event_mxgtgh42_12712",
+        "from": "filter_my6a07ao_350",
+        "fp": "filterOut",
+        "to": "filter_my6a0c95_3979",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my6a07ao_350",
+        "fp": "filterOut",
+        "to": "filter_my6a0c95_3979",
+        "tp": "filterInA"
+      },
+      {
+        "from": "filter_my69ylzb_3975",
+        "fp": "filterOut",
+        "to": "filter_my6a0c95_3979",
+        "tp": "filterInB"
+      },
+      {
+        "from": "event_my69xu7x_3967",
         "fp": "execOut",
-        "to": "pay_mxgtgh42_12713",
+        "to": "ui_modal_my6a31r1_4050",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "pay_mxgtgh42_12713",
+        "from": "ui_modal_my6a31r1_4050",
         "fp": "execOut",
-        "to": "action_mxgtgh42_12715",
+        "to": "ui_modal_my6a6ptf_4127",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgtgh42_12715",
+        "from": "ui_modal_my6a6ptf_4127",
         "fp": "execOut",
-        "to": "action_mxgtgh42_12717",
+        "to": "action_my69xu7x_3972",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgtgh42_12715",
+        "from": "ui_modal_my6a6ptf_4127",
         "fp": "targetOut",
-        "to": "action_mxgtgh42_12717",
+        "to": "action_my69xu7x_3972",
         "tp": "targetIn"
+      },
+      {
+        "from": "filter_my6a0c95_3979",
+        "fp": "filterOut",
+        "to": "filter_my6a7w8e_4200",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my6a7w8e_4200",
+        "fp": "filterOut",
+        "to": "ui_modal_my69xu7x_3962",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my6a7w8e_4200",
+        "fp": "filterOut",
+        "to": "ui_modal_my6a6ptf_4127",
+        "tp": "filterIn"
       }
     ]
-  },
-  "effect": "Deal 2 damage to your commander, then add a card from your deck with an effect that deals damage or heals the commander that isn't Crack Druggie to your hand. If your commander receives heal, Card(1): add a card from your SY with an effect that deals damage or heals the commander that isn't Crack Druggie to your hand."
+  }
 }

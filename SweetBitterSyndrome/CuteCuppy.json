@@ -16,137 +16,165 @@
     {
       "id": "cute_cuppy_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "require": "context.holding_overgold >= 1",
       "run": [
         {
           "action": "heal",
-          "target": "self_commander",
+          "target": "commander",
           "value": 2
         }
       ],
-      "text": "Overgold(1): Heal 2 HP to your commander."
+      "text": "Overgold(1): Heal 2 HP to your commander.",
+      "textDisplayOnly": true
     },
     {
       "id": "cute_cuppy_reaction_2",
       "type": "Reaction",
       "trigger": "CommanderDamage",
-      "textDisplayOnly": true,
+      "triggerDamageSource": "effect",
       "run": [
         {
           "action": "heal",
-          "target": "self_commander",
-          "value": 1
+          "target": "commander",
+          "value": "ceil_div(context.damage_amount, 2)"
         }
       ],
-      "text": "It your commander takes damage from an effect, Heal X HP to your commander. X is equal to half of the damage taken (rounded up)"
+      "text": "It your commander takes damage from an effect, Heal X HP to your commander. X is equal to half of the damage taken (rounded up)",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1utbdte:598",
+    "abilitiesHash": "ys1t8j:581",
     "nodes": [
       {
-        "id": "event_mxgtggfo_12606",
+        "id": "event_my5nyp9w_1338",
         "kind": "event",
-        "x": 32,
-        "y": 32,
         "data": {
-          "abilityId": "cute_cuppy_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Overgold(1): Heal 2 HP to your commander."
+          "text": "Overgold(1): Heal 2 HP to your commander.",
+          "abilityId": "cute_cuppy_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "useRequirePin": true
         }
       },
       {
-        "id": "control_if_mxgtggfo_12607",
-        "kind": "control_if",
-        "x": 416,
-        "y": 144,
-        "data": {
-          "condition": "context.holding_overgold >= 1",
-          "isRequireGate": true
-        }
+        "id": "overgold_hold_check_my5nyp9w_1339",
+        "kind": "overgold_hold_check"
       },
       {
-        "id": "overgold_hold_check_mxgtggfo_12609",
-        "kind": "overgold_hold_check",
-        "x": 32,
-        "y": 288
-      },
-      {
-        "id": "action_mxgtggfo_12611",
+        "id": "action_my5nyp9w_1341",
         "kind": "action",
-        "x": 800,
-        "y": 128,
         "data": {
           "actionType": "heal",
-          "target": "self_commander",
           "value": 2,
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "count": 2,
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "commander"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
         }
       },
       {
-        "id": "event_mxgtggfo_12613",
+        "id": "event_my5nyp9w_1343",
         "kind": "event",
-        "x": 32,
-        "y": 624,
         "data": {
-          "abilityId": "cute_cuppy_reaction_2",
           "category": "Reaction",
           "trigger": "CommanderDamage",
-          "text": "(Arrival) Overgold(1): Heal 2 HP to your commander. (Reaction) It your commander takes damage from an effect, Heal X HP to your commander. X is equal to half of the damage taken (rounded up)"
+          "text": "It your commander takes damage from an effect, Heal X HP to your commander. X is equal to half of the damage taken (rounded up)",
+          "abilityId": "cute_cuppy_reaction_2",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_mxgtggfo_12614",
+        "id": "action_my5nzna9_626",
         "kind": "action",
-        "x": 416,
-        "y": 592,
         "data": {
           "actionType": "heal",
-          "target": "self_commander",
-          "value": 1,
-          "stealMode": "hand_random",
+          "value": 2,
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "count": 2,
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "commander"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "math_expr_my69toro_3638",
+        "kind": "math_expr",
+        "data": {
+          "mathOp": "ceil_div",
+          "valB": "2"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgtggfo_12606",
-        "fp": "execOut",
-        "to": "control_if_mxgtggfo_12607",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "overgold_hold_check_mxgtggfo_12609",
+        "from": "overgold_hold_check_my5nyp9w_1339",
         "fp": "boolOut",
-        "to": "control_if_mxgtggfo_12607",
+        "to": "event_my5nyp9w_1338",
         "tp": "condIn"
       },
       {
-        "from": "control_if_mxgtggfo_12607",
-        "fp": "thenOut",
-        "to": "action_mxgtggfo_12611",
+        "from": "event_my5nyp9w_1338",
+        "fp": "execOut",
+        "to": "action_my5nyp9w_1341",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgtggfo_12613",
+        "from": "event_my5nyp9w_1343",
+        "fp": "varOut",
+        "to": "math_expr_my69toro_3638",
+        "tp": "valIn1"
+      },
+      {
+        "from": "math_expr_my69toro_3638",
+        "fp": "varOut",
+        "to": "action_my5nzna9_626",
+        "tp": "valIn"
+      },
+      {
+        "from": "event_my5nyp9w_1343",
         "fp": "execOut",
-        "to": "action_mxgtggfo_12614",
+        "to": "action_my5nzna9_626",
         "tp": "execIn",
         "exec": 1
       }
     ]
-  },
-  "effect": "Overgold(1): Heal 2 HP to your commander. It your commander takes damage from an effect, Heal X HP to your commander. X is equal to half of the damage taken (rounded up)"
+  }
 }

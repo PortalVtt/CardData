@@ -16,15 +16,15 @@
     {
       "id": "kinetic_charger_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "counter",
           "target": "self",
-          "value": "1 + context.holding_overgold"
+          "value": "context.holding_overgold + 1"
         }
       ],
-      "text": "Add 1 counter to this card. Overgold(X): add X more counters."
+      "text": "(Arrival) Add 1 counter to this card. Overgold(X): add X more counters.",
+      "textDisplayOnly": true
     },
     {
       "id": "kinetic_charger_action_2",
@@ -32,23 +32,20 @@
       "flags": [
         "Instant"
       ],
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "snapshot_data",
           "snapshot_key": "c_before",
-          "snapshot_mode": "target_stats",
-          "metric": "counters"
+          "snapshot_mode": "value",
+          "metric": "value",
+          "value": "target_stat('json:{\"select\":\"self\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'counters', 'sum')"
         },
         {
-          "action": "counter",
-          "target": "self",
-          "value": "-self.counters"
-        },
-        {
-          "action": "counter",
+          "action": "search",
+          "step_id": "sec_my5p2e7o_0_i4g",
+          "from_zone": "WIRED",
           "target": {
-            "select": "any_ally",
+            "select": "all_allies",
             "target_spec": {
               "scope": {
                 "side": "ally",
@@ -65,21 +62,33 @@
               },
               "filter": {},
               "pick": {
-                "policy": "player",
-                "count": 1
+                "policy": "all"
               },
               "order": {}
-            }
+            },
+            "group": "Electro Cypher",
+            "where": "target.instanceId != source.instanceId"
           },
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "counter",
+          "target": "self",
+          "value": "neg(snapshot.c_before)"
+        },
+        {
+          "action": "counter",
+          "target": "searched_cards",
           "value": "snapshot.c_before"
         }
       ],
-      "text": "Instant: Move all counters on this card to an allied Electro Cypher card."
+      "text": "(Action) Instant: Move all counters on this card to an allied Electro Cypher card.",
+      "textDisplayOnly": true
     },
     {
       "id": "kinetic_charger_action_3",
       "type": "Action",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "counter",
@@ -87,132 +96,132 @@
           "value": 1
         }
       ],
-      "text": "Add 1 counters to this card."
+      "text": "(Action) Add 1 counters to this card.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1nc32cn:995",
+    "abilitiesHash": "8n8g8p:1501",
     "nodes": [
       {
         "id": "event_mxgsokm7_41756",
         "kind": "event",
-        "x": 32,
-        "y": 32,
         "data": {
-          "abilityId": "kinetic_charger_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Add 1 counter to this card. Overgold(X): add X more counters."
+          "text": "(Arrival) Add 1 counter to this card. Overgold(X): add X more counters.",
+          "abilityId": "kinetic_charger_arrival_1"
         }
       },
       {
         "id": "action_mxgsokm7_41757",
         "kind": "action",
-        "x": 800,
-        "y": 128,
         "data": {
           "actionType": "counter",
-          "value": "1 + context.holding_overgold",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "math_expr_mxgsokm7_41759",
-        "kind": "math_expr",
-        "x": 416,
-        "y": 272,
-        "data": {
-          "valA": "1",
-          "valB": "0"
-        }
-      },
-      {
-        "id": "board_data_mxgsokm7_41761",
-        "kind": "board_data",
-        "x": 32,
-        "y": 288,
-        "data": {
-          "field": "context.holding_overgold"
+          "value": "1",
+          "batchArrival": "per_card"
         }
       },
       {
         "id": "event_mxgsokm7_41763",
         "kind": "event",
-        "x": 32,
-        "y": 592,
         "data": {
-          "abilityId": "kinetic_charger_action_2",
           "category": "Action",
           "flags": [
             "Instant"
           ],
-          "text": "(Action) Instant: Move all counters on this card to an allied Electro Cypher card."
+          "text": "(Action) Instant: Move all counters on this card to an allied Electro Cypher card.",
+          "abilityId": "kinetic_charger_action_2"
         }
       },
       {
         "id": "snapshot_data_mxgsokm7_41764",
         "kind": "snapshot_data",
-        "x": 416,
-        "y": 576,
         "data": {
           "snapshotKey": "c_before",
-          "snapshotMode": "target_stats",
-          "metric": "counters"
+          "snapshotMode": "value",
+          "metric": "value"
         }
       },
       {
         "id": "action_mxgsokm7_41766",
         "kind": "action",
-        "x": 800,
-        "y": 688,
         "data": {
           "actionType": "counter",
-          "value": "-self.counters",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "value": "1",
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "let_var_mxgsokm7_41768",
-        "kind": "let_var",
-        "x": 416,
-        "y": 880,
+        "id": "event_mxgsokm7_41776",
+        "kind": "event",
         "data": {
-          "leftOperand": "-self.counters",
-          "mathOp": "none",
-          "rightOperand": "1",
-          "scaleOperand": "2",
-          "formula": "-self.counters"
+          "category": "Action",
+          "text": "(Action) Add 1 counters to this card.",
+          "abilityId": "kinetic_charger_action_3"
         }
       },
       {
-        "id": "action_mxgsokm7_41770",
+        "id": "action_mxgsokm7_41777",
         "kind": "action",
-        "x": 1216,
-        "y": 960,
         "data": {
           "actionType": "counter",
-          "target": "any_ally",
-          "value": "snapshot.c_before",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "target_select_mxgsokm7_41772",
+        "id": "overgold_hold_check_my5oxvzk_2665",
+        "kind": "overgold_hold_check"
+      },
+      {
+        "id": "math_expr_my5oxzwb_2666",
+        "kind": "math_expr",
+        "data": {
+          "valB": "1"
+        }
+      },
+      {
+        "id": "target_read_my5p0tbw_2939",
+        "kind": "target_read",
+        "data": {
+          "readVariant": "value",
+          "prop": "counters"
+        }
+      },
+      {
+        "id": "target_select_my5p18eb_2941",
         "kind": "target_select",
-        "x": 800,
-        "y": 1264,
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "self",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "ui_modal_my5p1m6c_2943",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "amountExpr": 1,
+              "id": "sec_my5p2e7o_0_i4g",
+              "mode": "search"
+            }
+          ]
+        }
+      },
+      {
+        "id": "target_select_my5p2nxf_2945",
+        "kind": "target_select",
         "data": {
           "targetSpec": {
             "scope": {
@@ -223,44 +232,40 @@
               ]
             },
             "pick": {
-              "policy": "player",
-              "count": 1
+              "policy": "all"
             }
           }
         }
       },
       {
-        "id": "board_data_mxgsokm7_41774",
-        "kind": "board_data",
-        "x": 800,
-        "y": 1024,
+        "id": "filter_my5p389j_2947",
+        "kind": "filter",
         "data": {
-          "field": "snapshot.c_before"
+          "filterOp": "group",
+          "group": "Electro Cypher"
         }
       },
       {
-        "id": "event_mxgsokm7_41776",
-        "kind": "event",
-        "x": 32,
-        "y": 1632,
+        "id": "filter_my5p3xrc_2949",
+        "kind": "filter",
         "data": {
-          "abilityId": "kinetic_charger_action_3",
-          "category": "Action",
-          "text": "(Action) Add 1 counters to this card."
+          "filterOp": "exclude"
         }
       },
       {
-        "id": "action_mxgsokm7_41777",
+        "id": "math_expr_my5p8lgi_3049",
+        "kind": "math_expr",
+        "data": {
+          "mathOp": "negate"
+        }
+      },
+      {
+        "id": "action_my5p8zsj_792",
         "kind": "action",
-        "x": 416,
-        "y": 1600,
         "data": {
           "actionType": "counter",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "value": "1",
+          "batchArrival": "per_card"
         }
       }
     ],
@@ -273,18 +278,6 @@
         "exec": 1
       },
       {
-        "from": "math_expr_mxgsokm7_41759",
-        "fp": "varOut",
-        "to": "action_mxgsokm7_41757",
-        "tp": "valIn"
-      },
-      {
-        "from": "board_data_mxgsokm7_41761",
-        "fp": "varOut",
-        "to": "math_expr_mxgsokm7_41759",
-        "tp": "valIn2"
-      },
-      {
         "from": "event_mxgsokm7_41763",
         "fp": "execOut",
         "to": "snapshot_data_mxgsokm7_41764",
@@ -292,45 +285,99 @@
         "exec": 1
       },
       {
-        "from": "snapshot_data_mxgsokm7_41764",
-        "fp": "execOut",
-        "to": "action_mxgsokm7_41766",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "let_var_mxgsokm7_41768",
-        "fp": "varOut",
-        "to": "action_mxgsokm7_41766",
-        "tp": "valIn"
-      },
-      {
-        "from": "action_mxgsokm7_41766",
-        "fp": "execOut",
-        "to": "action_mxgsokm7_41770",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_mxgsokm7_41772",
-        "fp": "targetOut",
-        "to": "action_mxgsokm7_41770",
-        "tp": "targetIn"
-      },
-      {
-        "from": "board_data_mxgsokm7_41774",
-        "fp": "varOut",
-        "to": "action_mxgsokm7_41770",
-        "tp": "valIn"
-      },
-      {
         "from": "event_mxgsokm7_41776",
         "fp": "execOut",
         "to": "action_mxgsokm7_41777",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_my5oxvzk_2665",
+        "fp": "varOut",
+        "to": "math_expr_my5oxzwb_2666",
+        "tp": "valIn1"
+      },
+      {
+        "from": "math_expr_my5oxzwb_2666",
+        "fp": "varOut",
+        "to": "action_mxgsokm7_41757",
+        "tp": "valIn"
+      },
+      {
+        "from": "target_read_my5p0tbw_2939",
+        "fp": "varOut",
+        "to": "snapshot_data_mxgsokm7_41764",
+        "tp": "valIn"
+      },
+      {
+        "from": "target_select_my5p18eb_2941",
+        "fp": "targetOut",
+        "to": "target_read_my5p0tbw_2939",
+        "tp": "targetIn"
+      },
+      {
+        "from": "snapshot_data_mxgsokm7_41764",
+        "fp": "execOut",
+        "to": "ui_modal_my5p1m6c_2943",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my5p389j_2947",
+        "fp": "filterOut",
+        "to": "target_select_my5p2nxf_2945",
+        "tp": "filterIn"
+      },
+      {
+        "from": "target_select_my5p2nxf_2945",
+        "fp": "targetOut",
+        "to": "filter_my5p3xrc_2949",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_my5p3xrc_2949",
+        "fp": "targetOut",
+        "to": "ui_modal_my5p1m6c_2943",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ui_modal_my5p1m6c_2943",
+        "fp": "execOut",
+        "to": "action_mxgsokm7_41766",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_mxgsokm7_41764",
+        "fp": "valOut",
+        "to": "math_expr_my5p8lgi_3049",
+        "tp": "valIn1"
+      },
+      {
+        "from": "math_expr_my5p8lgi_3049",
+        "fp": "varOut",
+        "to": "action_mxgsokm7_41766",
+        "tp": "valIn"
+      },
+      {
+        "from": "ui_modal_my5p1m6c_2943",
+        "fp": "targetOut",
+        "to": "action_my5p8zsj_792",
+        "tp": "targetIn"
+      },
+      {
+        "from": "snapshot_data_mxgsokm7_41764",
+        "fp": "valOut",
+        "to": "action_my5p8zsj_792",
+        "tp": "valIn"
+      },
+      {
+        "from": "action_mxgsokm7_41766",
+        "fp": "execOut",
+        "to": "action_my5p8zsj_792",
+        "tp": "execIn",
+        "exec": 1
       }
     ]
-  },
-  "effect": "Add 1 counter to this card. Overgold(X): add X more counters. Instant: Move all counters on this card to an allied Electro Cypher card. Add 1 counters to this card."
+  }
 }

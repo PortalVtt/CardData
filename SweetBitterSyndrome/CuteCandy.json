@@ -16,11 +16,10 @@
     {
       "id": "cute_candy_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "heal",
-          "target": "self_commander",
+          "target": "commander",
           "value": 3
         },
         {
@@ -28,203 +27,253 @@
           "then": [
             {
               "action": "heal",
-              "target": "self_commander",
+              "target": "commander",
               "value": 2
             },
             {
               "action": "damage",
-              "target": "self_commander",
+              "target": "commander",
               "value": 2
             }
           ]
         }
       ],
-      "text": "Heal 3 HP to your commander."
+      "text": "Heal 3 HP to your commander.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "cute_candy_reaction_2",
+      "type": "Arrival",
+      "require": "1 == 2",
+      "text": "Overgold(1): Heal 2 HP to your commander, then deal 2 damage to your commander.",
+      "textDisplayOnly": true
     },
     {
       "id": "cute_candy_reaction_2",
       "type": "Reaction",
       "trigger": "CommanderDamage",
-      "textDisplayOnly": true,
+      "triggerDamageSource": "effect",
       "run": [
         {
           "action": "damage",
           "target": "enemy_in_lane",
-          "value": "damage.last_amount"
+          "value": "context.damage_amount"
         }
       ],
-      "text": "Whenever your commander takes damage from an effect, deal X damage to an enemy card in this lane. X is equal to the damage taken."
-    },
-    {
-      "id": "cute_candy_arrival_3",
-      "type": "Arrival",
-      "text": "Overgold(1): Heal 2 HP to your commander, then deal 2 damage to your commander."
+      "text": "Overgold(1): Heal 2 HP to your commander, then deal 2 damage to your commander.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "3tr3sv:1033",
+    "abilitiesHash": "ingq1r:798",
     "nodes": [
       {
-        "id": "event_mxgtghqk_12832",
+        "id": "event_my6a97un_4272",
         "kind": "event",
-        "x": 32,
-        "y": 64,
         "data": {
-          "abilityId": "cute_candy_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Heal 3 HP to your commander. (Arrival) Overgold(1): Heal 2 HP to your commander, then deal 2 damage to your commander. (Reaction) Whenever your commander takes damage from an effect, deal X damage to an enemy card in this lane.  X is equal to the damage taken."
+          "text": "Heal 3 HP to your commander.",
+          "abilityId": "cute_candy_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_mxgtghqk_12833",
+        "id": "action_my6a97un_4273",
         "kind": "action",
-        "x": 416,
-        "y": 32,
         "data": {
           "actionType": "heal",
-          "target": "self_commander",
           "value": 3,
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "count": 3,
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "commander"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
         }
       },
       {
-        "id": "control_if_mxgtghql_12835",
+        "id": "control_if_my6a97un_4275",
         "kind": "control_if",
-        "x": 800,
-        "y": 192,
         "data": {
           "condition": "context.holding_overgold >= 1"
         }
       },
       {
-        "id": "overgold_hold_check_mxgtghql_12837",
-        "kind": "overgold_hold_check",
-        "x": 416,
-        "y": 368
+        "id": "overgold_hold_check_my6a97un_4277",
+        "kind": "overgold_hold_check"
       },
       {
-        "id": "action_mxgtghql_12839",
+        "id": "action_my6a97un_4279",
         "kind": "action",
-        "x": 1184,
-        "y": 176,
         "data": {
           "actionType": "heal",
-          "target": "self_commander",
           "value": 2,
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "count": 2,
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "commander"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
         }
       },
       {
-        "id": "action_mxgtghql_12841",
+        "id": "action_my6a97un_4281",
         "kind": "action",
-        "x": 1568,
-        "y": 176,
         "data": {
           "actionType": "damage",
-          "target": "self_commander",
+          "target": "commander",
           "value": 2,
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "count": 2,
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "commander"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
         }
       },
       {
-        "id": "event_mxgtghql_12843",
+        "id": "event_my6a97un_4283",
         "kind": "event",
-        "x": 32,
-        "y": 672,
         "data": {
+          "category": "Arrival",
+          "text": "Overgold(1): Heal 2 HP to your commander, then deal 2 damage to your commander.",
           "abilityId": "cute_candy_reaction_2",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "useRequirePin": true
+        }
+      },
+      {
+        "id": "cond_compare_my6ajl1p_4306",
+        "kind": "cond_compare",
+        "data": {
+          "left": "1",
+          "op": "==",
+          "right": "2"
+        }
+      },
+      {
+        "id": "event_my6am5t9_777",
+        "kind": "event",
+        "data": {
           "category": "Reaction",
           "trigger": "CommanderDamage",
-          "text": "(Arrival) Heal 3 HP to your commander. (Arrival) Overgold(1): Heal 2 HP to your commander, then deal 2 damage to your commander. (Reaction) Whenever your commander takes damage from an effect, deal X damage to an enemy card in this lane.  X is equal to the damage taken."
+          "text": "Overgold(1): Heal 2 HP to your commander, then deal 2 damage to your commander.",
+          "abilityId": "cute_candy_reaction_2",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "useRequirePin": true
         }
       },
       {
-        "id": "action_mxgtghql_12844",
+        "id": "action_my6amnnn_4503",
         "kind": "action",
-        "x": 416,
-        "y": 768,
         "data": {
-          "actionType": "damage",
-          "value": "damage.last_amount",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "board_data_mxgtghql_12846",
-        "kind": "board_data",
-        "x": 32,
-        "y": 928,
-        "data": {
-          "field": "damage.last_amount"
+          "actionType": "damage"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgtghqk_12832",
+        "from": "event_my6a97un_4272",
         "fp": "execOut",
-        "to": "action_mxgtghqk_12833",
+        "to": "action_my6a97un_4273",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgtghqk_12833",
+        "from": "action_my6a97un_4273",
         "fp": "execOut",
-        "to": "control_if_mxgtghql_12835",
+        "to": "control_if_my6a97un_4275",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "overgold_hold_check_mxgtghql_12837",
+        "from": "overgold_hold_check_my6a97un_4277",
         "fp": "boolOut",
-        "to": "control_if_mxgtghql_12835",
+        "to": "control_if_my6a97un_4275",
         "tp": "condIn"
       },
       {
-        "from": "control_if_mxgtghql_12835",
+        "from": "control_if_my6a97un_4275",
         "fp": "thenOut",
-        "to": "action_mxgtghql_12839",
+        "to": "action_my6a97un_4279",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgtghql_12839",
+        "from": "action_my6a97un_4279",
         "fp": "execOut",
-        "to": "action_mxgtghql_12841",
+        "to": "action_my6a97un_4281",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgtghql_12843",
+        "from": "cond_compare_my6ajl1p_4306",
+        "fp": "boolOut",
+        "to": "event_my6a97un_4283",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_my6am5t9_777",
         "fp": "execOut",
-        "to": "action_mxgtghql_12844",
+        "to": "action_my6amnnn_4503",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "board_data_mxgtghql_12846",
+        "from": "event_my6am5t9_777",
         "fp": "varOut",
-        "to": "action_mxgtghql_12844",
+        "to": "action_my6amnnn_4503",
         "tp": "valIn"
       }
     ]
-  },
-  "effect": "Heal 3 HP to your commander. Overgold(1): Heal 2 HP to your commander, then deal 2 damage to your commander. Whenever your commander takes damage from an effect, deal X damage to an enemy card in this lane. X is equal to the damage taken."
+  }
 }

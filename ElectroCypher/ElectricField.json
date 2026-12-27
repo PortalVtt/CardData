@@ -11,65 +11,124 @@
   "abilities": [
     {
       "id": "electric_field_reaction_1",
-      "type": "Reaction",
+      "type": "Passive",
       "trigger": "StartOfTurn",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "run": [
         {
           "action": "counter",
-          "target": "all_allies",
+          "target": {
+            "select": "all_allies",
+            "where": "target.type == 'UNIT'",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "group": "Electro Cypher"
+          },
           "value": 1
         }
       ],
-      "text": "At the start of the turn, add 1 counter to all Electro Cypher cards in this lane"
-    },
-    {
-      "id": "electric_field_passive_2",
-      "type": "Passive",
-      "text": "At the start of the turn, add 1 counter to all Electro Cypher cards in this lane"
+      "text": "At the start of the turn, add 1 counter to all Electro Cypher cards in this lane",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1t5op9z:262",
+    "abilitiesHash": "1xrjo15:549",
     "nodes": [
       {
-        "id": "event_mxgsoq5l_43809",
+        "id": "event_my69od31_3521",
         "kind": "event",
-        "x": 32,
-        "y": 64,
         "data": {
-          "category": "Reaction",
+          "abilityId": "electric_field_reaction_1",
+          "category": "Passive",
           "trigger": "StartOfTurn",
-          "text": "(Passive) At the start of the turn, add 1 counter to all Electro Cypher cards in this lane",
-          "abilityId": "electric_field_reaction_1"
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "At the start of the turn, add 1 counter to all Electro Cypher cards in this lane"
         }
       },
       {
-        "id": "action_mxgsoq5m_43810",
+        "id": "action_my69od31_3522",
         "kind": "action",
-        "x": 416,
-        "y": 32,
         "data": {
           "actionType": "counter",
           "target": "all_allies",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
+        }
+      },
+      {
+        "id": "target_select_my69p6un_3525",
+        "kind": "target_select",
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_my69pfok_3527",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Electro Cypher"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsoq5l_43809",
+        "from": "event_my69od31_3521",
         "fp": "execOut",
-        "to": "action_mxgsoq5m_43810",
+        "to": "action_my69od31_3522",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "target_select_my69p6un_3525",
+        "fp": "targetOut",
+        "to": "action_my69od31_3522",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_my69pfok_3527",
+        "fp": "filterOut",
+        "to": "target_select_my69p6un_3525",
+        "tp": "filterIn"
       }
     ]
-  },
-  "effect": "At the start of the turn, add 1 counter to all Electro Cypher cards in this lane"
+  }
 }

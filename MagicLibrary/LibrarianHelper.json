@@ -16,93 +16,243 @@
     {
       "id": "librarian_helper_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
-          "action": "create_token",
-          "create_pool": {
-            "token_mode": "tokens_only",
-            "random": true,
-            "group": "Magic Library"
-          },
-          "to_zone": "NONE",
-          "value": 1
-        },
-        {
-          "action": "move_zone",
-          "target": "created_cards",
-          "to_zone": "HAND",
-          "to_side": "self"
+          "if": "context.holding_overgold >= 1",
+          "then": [
+            {
+              "action": "create_token",
+              "selection_mode": "choose",
+              "token_mode": "tokens_only",
+              "create_pool": {
+                "token_mode": "tokens_only",
+                "random": false,
+                "group": "Magic Library",
+                "name": "Book"
+              },
+              "group": "Magic Library",
+              "subtype": "Book",
+              "pool_size": 2,
+              "select_count": 1,
+              "pool_filter": {
+                "group": "Magic Library",
+                "name": "Book"
+              },
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "move_zone",
+              "target": "created_cards",
+              "to_zone": "HAND",
+              "to_side": "self"
+            }
+          ],
+          "else": [
+            {
+              "action": "create_token",
+              "selection_mode": "random",
+              "token_mode": "tokens_only",
+              "create_pool": {
+                "token_mode": "tokens_only",
+                "random": true,
+                "group": "Magic Library",
+                "name": "Book"
+              },
+              "group": "Magic Library",
+              "subtype": "Book",
+              "pool_size": 2,
+              "select_count": 1,
+              "pool_filter": {
+                "group": "Magic Library",
+                "name": "Book"
+              },
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "move_zone",
+              "target": "created_cards",
+              "to_zone": "HAND",
+              "to_side": "self"
+            }
+          ]
         }
       ],
-      "text": "Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead."
+      "text": "Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "h2o35m:424",
+    "abilitiesHash": "1v5zi7l:1074",
     "nodes": [
       {
-        "id": "event_mxgt1rvt_70348",
+        "id": "event_my5ogfnc_1655",
         "kind": "event",
-        "x": 32,
-        "y": 96,
         "data": {
-          "abilityId": "librarian_helper_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead."
+          "text": "Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead.",
+          "abilityId": "librarian_helper_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_mxgt1rvt_70349",
+        "id": "action_my5ogfnd_1656",
         "kind": "action",
-        "x": 416,
-        "y": 48,
         "data": {
           "actionType": "create_token",
-          "value": 1,
           "createMode": "pool",
-          "stealMode": "hand_random",
+          "value": 1,
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "randomPick": true
         }
       },
       {
-        "id": "action_mxgt1rvt_70351",
+        "id": "action_my5ogfnd_1658",
         "kind": "action",
-        "x": 800,
-        "y": 32,
         "data": {
           "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "created_cards",
+          "toZone": "HAND",
           "toSide": "self",
-          "deckPosition": "bottom"
+          "costDelta": 0,
+          "value": 1,
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
+        }
+      },
+      {
+        "id": "overgold_hold_check_my5oht6j_1661",
+        "kind": "overgold_hold_check"
+      },
+      {
+        "id": "filter_my5oi8qg_1662",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameText": "Book"
+        }
+      },
+      {
+        "id": "filter_my5oim14_1664",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Magic Library"
+        }
+      },
+      {
+        "id": "control_if_my5ol9gb_1667",
+        "kind": "control_if"
+      },
+      {
+        "id": "action_my5olg8s_167",
+        "kind": "action",
+        "data": {
+          "actionType": "create_token",
+          "createMode": "pool",
+          "selectionMode": "choose",
+          "value": 1,
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card"
+        }
+      },
+      {
+        "id": "action_my5oluk7_756",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "created_cards",
+          "toZone": "HAND",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgt1rvt_70348",
+        "from": "action_my5ogfnd_1656",
         "fp": "execOut",
-        "to": "action_mxgt1rvt_70349",
+        "to": "action_my5ogfnd_1658",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1rvt_70349",
-        "fp": "execOut",
-        "to": "action_mxgt1rvt_70351",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt1rvt_70349",
+        "from": "action_my5ogfnd_1656",
         "fp": "targetOut",
-        "to": "action_mxgt1rvt_70351",
+        "to": "action_my5ogfnd_1658",
         "tp": "targetIn"
+      },
+      {
+        "from": "filter_my5oi8qg_1662",
+        "fp": "filterOut",
+        "to": "action_my5ogfnd_1656",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my5oim14_1664",
+        "fp": "filterOut",
+        "to": "filter_my5oi8qg_1662",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_my5ogfnc_1655",
+        "fp": "execOut",
+        "to": "control_if_my5ol9gb_1667",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_my5oht6j_1661",
+        "fp": "boolOut",
+        "to": "control_if_my5ol9gb_1667",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_my5ol9gb_1667",
+        "fp": "elseOut",
+        "to": "action_my5ogfnd_1656",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my5oi8qg_1662",
+        "fp": "filterOut",
+        "to": "action_my5olg8s_167",
+        "tp": "filterIn"
+      },
+      {
+        "from": "action_my5olg8s_167",
+        "fp": "execOut",
+        "to": "action_my5oluk7_756",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my5ol9gb_1667",
+        "fp": "thenOut",
+        "to": "action_my5olg8s_167",
+        "tp": "execIn",
+        "exec": 1
       }
     ]
-  },
-  "effect": "Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead."
+  }
 }

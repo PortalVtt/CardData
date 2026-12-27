@@ -16,15 +16,17 @@
     {
       "id": "librarian_sorter_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "create_token",
+          "selection_mode": "random",
+          "token_mode": "tokens_only",
           "create_pool": {
             "token_mode": "tokens_only",
             "random": true,
             "group": "Magic Library"
           },
+          "group": "Magic Library",
           "to_zone": "NONE",
           "value": 1
         },
@@ -35,15 +37,29 @@
           "to_side": "self"
         }
       ],
-      "text": "Create 1 of 2 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 2 instead."
+      "text": "Create 1 of 2 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 2 instead.",
+      "textDisplayOnly": true
     },
     {
       "id": "librarian_sorter_action_2",
       "type": "Action",
-      "textDisplayOnly": true,
+      "ui_steps": [
+        {
+          "id": "sec_search_5",
+          "mode": "search",
+          "title": "Pick Card",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "HAND",
+          "searchPool": {
+            "type": "support"
+          }
+        }
+      ],
       "run": [
         {
           "action": "search",
+          "step_id": "sec_search_5",
           "from_zone": "HAND",
           "to_zone": "NONE",
           "value": 1,
@@ -58,11 +74,14 @@
         },
         {
           "action": "create_token",
+          "selection_mode": "random",
+          "token_mode": "tokens_only",
           "create_pool": {
             "token_mode": "tokens_only",
             "random": true,
             "group": "Magic Library"
           },
+          "group": "Magic Library",
           "to_zone": "NONE",
           "value": 1
         },
@@ -73,229 +92,219 @@
           "to_side": "self"
         }
       ],
-      "text": "Void a Cost 1 support from your hand, then create a random Magic Library \"Book\". Add it to your hand."
-    },
-    {
-      "id": "librarian_sorter_reaction_3",
-      "type": "Reaction",
-      "trigger": "EffectActivated",
-      "textDisplayOnly": true,
-      "run": [
-        {
-          "action": "draw",
-          "player": "self",
-          "value": 1
-        }
-      ],
-      "text": "When you play cost 1 support and send it to SY, draw a card."
+      "text": "Void a Cost 1 support from your hand, then create a random Magic Library \"Book\". Add it to your hand.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1p28zfh:1241",
+    "abilitiesHash": "1avu4vt:1316",
     "nodes": [
       {
-        "id": "event_mxgt1s81_70424",
+        "id": "event_my5oozkq_2141",
         "kind": "event",
-        "x": 32,
-        "y": 96,
         "data": {
           "abilityId": "librarian_sorter_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Create 1 of 2 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 2 instead."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Create 1 of 2 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 2 instead."
         }
       },
       {
-        "id": "action_mxgt1s81_70425",
+        "id": "action_my5oozkq_2142",
         "kind": "action",
-        "x": 416,
-        "y": 48,
         "data": {
           "actionType": "create_token",
           "value": 1,
           "createMode": "pool",
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "intoMode": "card"
         }
       },
       {
-        "id": "action_mxgt1s81_70427",
+        "id": "action_my5oozkq_2144",
         "kind": "action",
-        "x": 800,
-        "y": 32,
         "data": {
           "actionType": "move_zone",
+          "target": "created_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "toZone": "HAND",
           "toSide": "self",
-          "deckPosition": "bottom"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "costDelta": 0
         }
       },
       {
-        "id": "event_mxgt1s81_70430",
+        "id": "event_my5oozkq_2147",
         "kind": "event",
-        "x": 32,
-        "y": 512,
         "data": {
           "abilityId": "librarian_sorter_action_2",
           "category": "Action",
-          "text": "(Action) Void a Cost 1 support from your hand, then create a random Magic Library \"Book\". Add it to your hand."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Void a Cost 1 support from your hand, then create a random Magic Library \"Book\". Add it to your hand."
         }
       },
       {
-        "id": "action_mxgt1s81_70431",
-        "kind": "action",
-        "x": 416,
-        "y": 448,
+        "id": "ui_modal_my5oozkq_2148",
+        "kind": "ui_modal",
         "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "HAND",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolType": "support",
-          "recoverMode": "recover_used"
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_search_5",
+              "mode": "search",
+              "fromZone": "HAND",
+              "fromZones": [
+                "HAND"
+              ],
+              "amountExpr": 1,
+              "countMode": "exact",
+              "exactCount": true,
+              "filterType": "support",
+              "costFilterMode": "none"
+            }
+          ]
         }
       },
       {
-        "id": "action_mxgt1s81_70433",
+        "id": "filter_my5oozkq_2150",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type",
+          "cardType": "support"
+        }
+      },
+      {
+        "id": "action_my5oozkq_2152",
         "kind": "action",
-        "x": 800,
-        "y": 464,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "HAND",
-          "toZone": "VOID"
+          "target": "searched_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "toZone": "VOID",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "costDelta": 0
         }
       },
       {
-        "id": "action_mxgt1s81_70436",
+        "id": "action_my5oozkq_2155",
         "kind": "action",
-        "x": 1184,
-        "y": 464,
         "data": {
           "actionType": "create_token",
           "value": 1,
           "createMode": "pool",
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "intoMode": "card"
         }
       },
       {
-        "id": "action_mxgt1s81_70438",
+        "id": "action_my5oozkq_2157",
         "kind": "action",
-        "x": 1568,
-        "y": 448,
         "data": {
           "actionType": "move_zone",
-          "toSide": "self",
-          "deckPosition": "bottom"
-        }
-      },
-      {
-        "id": "event_mxgt1s81_70441",
-        "kind": "event",
-        "x": 32,
-        "y": 880,
-        "data": {
-          "abilityId": "librarian_sorter_reaction_3",
-          "category": "Reaction",
-          "trigger": "EffectActivated",
-          "text": "(Reaction) When you play cost 1 support and send it to SY, draw a card.",
-          "minActivationsThisTurn": 2
-        }
-      },
-      {
-        "id": "action_mxgt1s82_70442",
-        "kind": "action",
-        "x": 416,
-        "y": 864,
-        "data": {
-          "actionType": "draw",
+          "target": "created_cards",
           "value": 1,
-          "stealMode": "hand_random",
+          "fromZone": "SCRAPYARD",
+          "toZone": "HAND",
+          "toSide": "self",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "costDelta": 0
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgt1s81_70424",
+        "from": "event_my5oozkq_2141",
         "fp": "execOut",
-        "to": "action_mxgt1s81_70425",
+        "to": "action_my5oozkq_2142",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1s81_70425",
+        "from": "action_my5oozkq_2142",
         "fp": "execOut",
-        "to": "action_mxgt1s81_70427",
+        "to": "action_my5oozkq_2144",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1s81_70425",
+        "from": "action_my5oozkq_2142",
         "fp": "targetOut",
-        "to": "action_mxgt1s81_70427",
+        "to": "action_my5oozkq_2144",
         "tp": "targetIn"
       },
       {
-        "from": "event_mxgt1s81_70430",
+        "from": "event_my5oozkq_2147",
         "fp": "execOut",
-        "to": "action_mxgt1s81_70431",
+        "to": "ui_modal_my5oozkq_2148",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1s81_70431",
+        "from": "filter_my5oozkq_2150",
+        "fp": "filterOut",
+        "to": "ui_modal_my5oozkq_2148",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my5oozkq_2148",
         "fp": "execOut",
-        "to": "action_mxgt1s81_70433",
+        "to": "action_my5oozkq_2152",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1s81_70431",
+        "from": "ui_modal_my5oozkq_2148",
         "fp": "targetOut",
-        "to": "action_mxgt1s81_70433",
+        "to": "action_my5oozkq_2152",
         "tp": "targetIn"
       },
       {
-        "from": "action_mxgt1s81_70433",
+        "from": "action_my5oozkq_2152",
         "fp": "execOut",
-        "to": "action_mxgt1s81_70436",
+        "to": "action_my5oozkq_2155",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1s81_70436",
+        "from": "action_my5oozkq_2155",
         "fp": "execOut",
-        "to": "action_mxgt1s81_70438",
+        "to": "action_my5oozkq_2157",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1s81_70436",
+        "from": "action_my5oozkq_2155",
         "fp": "targetOut",
-        "to": "action_mxgt1s81_70438",
+        "to": "action_my5oozkq_2157",
         "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgt1s81_70441",
-        "fp": "execOut",
-        "to": "action_mxgt1s82_70442",
-        "tp": "execIn",
-        "exec": 1
       }
     ]
-  },
-  "effect": "Create 1 of 2 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 2 instead. Void a Cost 1 support from your hand, then create a random Magic Library \"Book\". Add it to your hand. When you play cost 1 support and send it to SY, draw a card."
+  }
 }

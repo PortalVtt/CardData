@@ -12,70 +12,304 @@
     {
       "id": "power_charging_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
-      "run": [
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
+      "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'group=Electro Cypher') >= 1",
+      "ui_steps": [
         {
-          "action": "choice",
-          "prompt": "Choose an ability effect:",
-          "pick_count": 1,
-          "optionLabels": [
-            "Add 3 counters to an allied Electro Cypher card",
-            "Add 1 counter to all allied Electro Cypher cards"
-          ],
+          "id": "sec_my69ixnx_0_cid",
+          "mode": "choice",
           "options": [
             {
-              "label": "Add 3 counters to an allied Electro Cypher card",
-              "effects": []
+              "index": 0,
+              "label": "Target an allied Electro Cypher card, add 3 counter to it."
             },
             {
-              "label": "Add 1 counter to all allied Electro Cypher cards",
-              "effects": []
+              "index": 1,
+              "label": "Add 1 counter to all allied Electro Cypher card."
             }
           ]
         }
       ],
-      "text": "Active 1 of the following effects. - Target an allied Electro Cypher card, add 3 counter to it. - Add 1 counter to all allied Electro Cypher card."
+      "run": [
+        {
+          "if": "context.choice_index == 0",
+          "then": [
+            {
+              "action": "open_ui_modal",
+              "modalId": "ui_modal_my69lxir_3222",
+              "uiSteps": [
+                {
+                  "id": "sec_my69lzw1_0_khu",
+                  "mode": "target",
+                  "exactCount": true,
+                  "targetSelector": {
+                    "select": "all_allies",
+                    "group": "Electro Cypher"
+                  }
+                }
+              ],
+              "midChain": true
+            },
+            {
+              "action": "counter",
+              "target": "target",
+              "value": 3
+            }
+          ],
+          "else": [
+            {
+              "if": "context.choice_index == 1",
+              "then": [
+                {
+                  "action": "counter",
+                  "target": {
+                    "select": "all_allies",
+                    "target_spec": {
+                      "scope": {
+                        "side": "ally",
+                        "kinds": [
+                          "unit",
+                          "building"
+                        ],
+                        "zones": [
+                          "board"
+                        ]
+                      },
+                      "lane": {
+                        "kind": "any"
+                      },
+                      "filter": {},
+                      "pick": {
+                        "policy": "all"
+                      },
+                      "order": {}
+                    },
+                    "group": "Electro Cypher"
+                  },
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Active 1 of the following effects. - Target an allied Electro Cypher card, add 3 counter to it. - Add 1 counter to all allied Electro Cypher card.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "dvy0ft:582",
+    "abilitiesHash": "7e2jym:1234",
     "nodes": [
       {
-        "id": "event_mxgsopsi_43785",
+        "id": "event_my69ifky_3205",
         "kind": "event",
-        "x": 32,
-        "y": 64,
         "data": {
           "abilityId": "power_charging_play_1",
           "category": "Play",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
           "text": "Active 1 of the following effects. - Target an allied Electro Cypher card, add 3 counter to it. - Add 1 counter to all allied Electro Cypher card."
         }
       },
       {
-        "id": "control_choice_mxgsopsi_43786",
-        "kind": "control_choice",
-        "x": 416,
-        "y": 32,
+        "id": "ui_modal_my69itt6_3208",
+        "kind": "ui_modal",
         "data": {
-          "pickCount": 1,
-          "prompt": "Choose an ability effect:",
-          "optionLabels": [
-            "Add 3 counters to an allied Electro Cypher card",
-            "Add 1 counter to all allied Electro Cypher cards"
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my69ixnx_0_cid",
+              "mode": "choice",
+              "optionLabels": [
+                "Target an allied Electro Cypher card, add 3 counter to it.",
+                "Add 1 counter to all allied Electro Cypher card."
+              ],
+              "minPick": 1,
+              "maxPick": 1,
+              "exactCount": true,
+              "resolveOrder": "selection"
+            }
           ]
+        }
+      },
+      {
+        "id": "cond_compare_my69jp27_3210",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_my69jx5d_3212",
+        "kind": "zone_read",
+        "data": {
+          "zone": "BATTLEFIELD",
+          "zones": [
+            "BATTLEFIELD"
+          ]
+        }
+      },
+      {
+        "id": "filter_my69k6og_3214",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Electro Cypher"
+        }
+      },
+      {
+        "id": "action_my69l14h_3216",
+        "kind": "action",
+        "data": {
+          "actionType": "counter"
+        }
+      },
+      {
+        "id": "target_select_my69l4j7_3218",
+        "kind": "target_select",
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_my69l9s8_3220",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Electro Cypher"
+        }
+      },
+      {
+        "id": "ui_modal_my69lxir_3222",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my69lzw1_0_khu",
+              "mode": "target",
+              "target": "all_allies",
+              "minCount": 1,
+              "maxCount": 1,
+              "exactCount": true,
+              "targetSpec": {
+                "scope": {
+                  "side": "ally",
+                  "kinds": [
+                    "unit",
+                    "building"
+                  ]
+                },
+                "pick": {
+                  "policy": "all"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_my69miio_154",
+        "kind": "action",
+        "data": {
+          "actionType": "counter",
+          "value": "3"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsopsi_43785",
+        "from": "event_my69ifky_3205",
         "fp": "execOut",
-        "to": "control_choice_mxgsopsi_43786",
+        "to": "ui_modal_my69itt6_3208",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "cond_compare_my69jp27_3210",
+        "fp": "boolOut",
+        "to": "event_my69ifky_3205",
+        "tp": "condIn"
+      },
+      {
+        "from": "zone_read_my69jx5d_3212",
+        "fp": "varOut",
+        "to": "cond_compare_my69jp27_3210",
+        "tp": "leftIn"
+      },
+      {
+        "from": "filter_my69k6og_3214",
+        "fp": "filterOut",
+        "to": "zone_read_my69jx5d_3212",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my69itt6_3208",
+        "fp": "optOut2",
+        "to": "action_my69l14h_3216",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_my69l4j7_3218",
+        "fp": "targetOut",
+        "to": "action_my69l14h_3216",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_my69l9s8_3220",
+        "fp": "filterOut",
+        "to": "target_select_my69l4j7_3218",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my69itt6_3208",
+        "fp": "optOut1",
+        "to": "ui_modal_my69lxir_3222",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my69l9s8_3220",
+        "fp": "filterOut",
+        "to": "ui_modal_my69lxir_3222",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my69lxir_3222",
+        "fp": "execOut",
+        "to": "action_my69miio_154",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my69lxir_3222",
+        "fp": "targetOut",
+        "to": "action_my69miio_154",
+        "tp": "targetIn"
       }
     ]
-  },
-  "effect": "Active 1 of the following effects. - Target an allied Electro Cypher card, add 3 counter to it. - Add 1 counter to all allied Electro Cypher card."
+  }
 }
