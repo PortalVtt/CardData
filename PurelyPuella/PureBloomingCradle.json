@@ -34,7 +34,28 @@
       "textDisplayOnly": true
     },
     {
-      "id": "pbc_arrival_1",
+      "id": "pbg_demise_4",
+      "type": "Demise",
+      "require": "zone_extract('self', 'VOID', 'count', 'name_exact=Farmer') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_my4q4bgp_0_in5",
+          "mode": "search",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "VOID",
+          "searchPool": {
+            "cardNames": [
+              "Farmer"
+            ]
+          }
+        }
+      ],
+      "text": "Add a Farmer from your Void to your hand.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "pbc_passive_2",
       "type": "Passive",
       "trigger": "CardDestroyed",
       "triggerDestroyScope": "any",
@@ -55,7 +76,7 @@
       "textDisplayOnly": true
     },
     {
-      "id": "pbc_arrival_1",
+      "id": "pbc_passive_3",
       "type": "Passive",
       "trigger": "Deploy",
       "triggerFilter": {
@@ -70,38 +91,15 @@
       ],
       "text": "Whenever a field(s) named \"Farm\" is deployed, destroy it immediately",
       "textDisplayOnly": true
-    },
-    {
-      "id": "pbg_demise_4",
-      "type": "Demise",
-      "require": "zone_extract('self', 'VOID', 'count', 'name_exact=Farmer') >= 1",
-      "ui_steps": [
-        {
-          "id": "sec_my4q4bgp_0_in5",
-          "mode": "search",
-          "amountExpr": 1,
-          "exactCount": true,
-          "fromZone": "VOID",
-          "searchPool": {
-            "cardNames": [
-              "Farmer"
-            ]
-          }
-        }
-      ],
-      "text": "Add a Farmer from your Void to your hand.",
-      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1gjkrn4:1260",
+    "abilitiesHash": "1ow8zuv:1260",
     "nodes": [
       {
         "id": "event_my4rh0q0_65",
         "kind": "event",
-        "x": 32,
-        "y": 80,
         "data": {
           "category": "Arrival",
           "text": "Create 2 Farm Fields. deploy it.",
@@ -119,43 +117,30 @@
       {
         "id": "action_my4rh0q1_66",
         "kind": "action",
-        "x": 416,
-        "y": 96,
         "data": {
           "actionType": "create_token",
           "cardId": "Farm Fields",
           "value": 2,
-          "stealMode": "hand_random",
           "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
           "count": 2
         }
       },
       {
         "id": "action_my4rh0q1_68",
         "kind": "action",
-        "x": 816,
-        "y": 32,
         "data": {
           "actionType": "deploy",
           "toZone": "BATTLEFIELD",
           "target": "created_cards",
-          "stealMode": "hand_random",
           "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "batchArrival": "per_card"
         }
       },
       {
         "id": "event_my4rhgwz_82",
         "kind": "event",
-        "x": 1200,
-        "y": 1888,
         "data": {
           "category": "Demise",
           "text": "Add a Farmer from your Void to your hand.",
@@ -174,8 +159,6 @@
       {
         "id": "cond_compare_my4rhgwz_83",
         "kind": "cond_compare",
-        "x": 800,
-        "y": 1952,
         "data": {
           "op": ">=",
           "right": "1"
@@ -184,8 +167,6 @@
       {
         "id": "zone_read_my4rhgwz_84",
         "kind": "zone_read",
-        "x": 416,
-        "y": 1904,
         "data": {
           "zone": "VOID",
           "zones": [
@@ -196,8 +177,6 @@
       {
         "id": "filter_my4rhgwz_85",
         "kind": "filter",
-        "x": 32,
-        "y": 1936,
         "data": {
           "filterOp": "name",
           "nameMode": "name_exact",
@@ -207,37 +186,15 @@
       {
         "id": "ui_modal_my4rhgwz_86",
         "kind": "ui_modal",
-        "x": 1584,
-        "y": 1776,
         "data": {
           "modalAction": "open",
           "sections": [
             {
-              "responder": "self",
-              "title": "",
-              "prompt": "",
-              "optional": false,
-              "costType": "X",
               "amountExpr": 1,
-              "cardType": "",
-              "group": "",
-              "fromOwner": "self",
               "fromZone": "VOID",
               "fromZones": [
                 "VOID"
               ],
-              "filterType": "",
-              "filterGroup": "",
-              "filterName": "",
-              "maxCost": "",
-              "exactCost": "",
-              "optionLabels": [
-                "Mode A",
-                "Mode B"
-              ],
-              "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "search",
               "id": "sec_my4q4bgp_0_in5",
               "mode": "search"
             }
@@ -247,13 +204,11 @@
       {
         "id": "event_my4rlmca_420",
         "kind": "event",
-        "x": 416,
-        "y": 496,
         "data": {
           "category": "Passive",
           "trigger": "CardDestroyed",
           "text": "Whenever a field(s) is destroyed, gain +X/+0 X is equal to the number of destroyed fields.",
-          "abilityId": "pbc_arrival_1",
+          "abilityId": "pbc_passive_2",
           "triggerIgniteMode": "while_ignited",
           "triggerIgniteScope": "any",
           "triggerMinCount": 3,
@@ -267,8 +222,6 @@
       {
         "id": "action_my4rmfd4_229",
         "kind": "action",
-        "x": 1184,
-        "y": 1328,
         "data": {
           "actionType": "buff"
         }
@@ -276,8 +229,6 @@
       {
         "id": "filter_my4rnabd_231",
         "kind": "filter",
-        "x": 32,
-        "y": 704,
         "data": {
           "filterOp": "type",
           "cardType": "field"
@@ -286,8 +237,6 @@
       {
         "id": "target_read_my4rnm5r_233",
         "kind": "target_read",
-        "x": 800,
-        "y": 1504,
         "data": {
           "readVariant": "value"
         }
@@ -295,13 +244,11 @@
       {
         "id": "event_my4roii3_246",
         "kind": "event",
-        "x": 800,
-        "y": 928,
         "data": {
           "category": "Passive",
           "trigger": "Deploy",
           "text": "Whenever a field(s) named \"Farm\" is deployed, destroy it immediately",
-          "abilityId": "pbc_arrival_1",
+          "abilityId": "pbc_passive_3",
           "triggerIgniteMode": "while_ignited",
           "triggerIgniteScope": "any",
           "triggerMinCount": 3,
@@ -315,8 +262,6 @@
       {
         "id": "filter_my4rpjh7_515",
         "kind": "filter",
-        "x": 416,
-        "y": 1104,
         "data": {
           "filterOp": "name",
           "nameText": "Farm"
@@ -325,8 +270,6 @@
       {
         "id": "action_my4rq69i_519",
         "kind": "action",
-        "x": 1184,
-        "y": 1104,
         "data": {
           "actionType": "destroy"
         }
@@ -423,16 +366,16 @@
       },
       {
         "from": "event_my4roii3_246",
+        "fp": "targetOut",
+        "to": "action_my4rq69i_519",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_my4roii3_246",
         "fp": "execOut",
         "to": "action_my4rq69i_519",
         "tp": "execIn",
         "exec": 1
-      },
-      {
-        "from": "event_my4roii3_246",
-        "fp": "targetOut",
-        "to": "action_my4rq69i_519",
-        "tp": "targetIn"
       }
     ]
   }
