@@ -8,162 +8,174 @@
     "regular": 0
   },
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13495723506148686555/DDB3A0D45481B4893812B3966479A9C6CBAC1C84/",
+  "effect": "Add a Purely Puella unit from your Deck to your hand, then void a Basic card whose name relates to the (Demise) effect of the added unit from your Deck, hand, or SY, and apply the following effect based on where that card was before being sent to the Void. - Deck: Shuffle a card from your hand into your Deck. - Hand: Draw a card. - SY: Send a card on top of your Deck to your SY.",
   "abilities": [
     {
       "id": "magical_transform_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "ui_steps": [
+        {
+          "id": "sec_mt_puella",
+          "mode": "search",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "DECK",
+          "searchPool": {
+            "type": "unit",
+            "group": "Purely Puella"
+          }
+        }
+      ],
       "run": [
         {
           "action": "search",
+          "step_id": "sec_mt_puella",
           "from_zone": "DECK",
           "to_zone": "NONE",
           "value": 1,
           "search_pool": {
-            "group": "Purely Puella",
-            "type": "unit"
+            "type": "unit",
+            "group": "Purely Puella"
           }
         },
         {
           "action": "move_zone",
-          "target": "searched_cards",
-          "to_zone": "HAND"
+          "target": "search_step:sec_mt_puella",
+          "to_zone": "HAND",
+          "to_side": "self"
         },
         {
-          "action": "search",
-          "from_zone": "DECK",
-          "from_zones": [
-            "DECK",
-            "HAND",
-            "SCRAPYARD"
-          ],
-          "to_zone": "NONE",
-          "value": 1,
-          "search_pool": {
-            "group": "Basic"
-          }
+          "action": "derive_card_ref",
+          "mode": "ability_ref",
+          "ability_scope": "Demise",
+          "multi_mode": "first",
+          "target": "transferred_cards",
+          "outVar": "derived_card_ref"
         },
         {
-          "action": "move_zone",
-          "target": "searched_cards",
-          "to_zone": "VOID"
+          "if": "derived_card_ref_found >= 1",
+          "then": [
+            {
+              "action": "search",
+              "step_id": "sec_mt_basic",
+              "from_zone": "DECK",
+              "from_zones": [
+                "DECK",
+                "HAND",
+                "SCRAPYARD"
+              ],
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "group": "Basic",
+                "card_names": [
+                  "$expr:derived_card_ref"
+                ]
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "search_step:sec_mt_basic",
+              "to_zone": "VOID",
+              "to_side": "self"
+            },
+            {
+              "if": "target_text('transferred_cards', 'previous_zone') == 'DECK'",
+              "then": [
+                {
+                  "action": "search",
+                  "step_id": "sec_mt_ret",
+                  "from_zone": "HAND",
+                  "to_zone": "NONE",
+                  "value": 1
+                },
+                {
+                  "action": "move_zone",
+                  "target": "search_step:sec_mt_ret",
+                  "to_zone": "DECK",
+                  "to_side": "self",
+                  "deck_position": "shuffle"
+                }
+              ],
+              "elif": [
+                {
+                  "if": "target_text('transferred_cards', 'previous_zone') == 'HAND'",
+                  "then": [
+                    {
+                      "action": "draw",
+                      "player": "self",
+                      "value": 1
+                    }
+                  ]
+                },
+                {
+                  "if": "target_text('transferred_cards', 'previous_zone') == 'SCRAPYARD'",
+                  "then": [
+                    {
+                      "action": "move_zone",
+                      "from_zone": "DECK",
+                      "value": 1,
+                      "to_zone": "SCRAPYARD",
+                      "to_side": "self"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ],
-      "text": "Add a Purely Puella unit from your Deck to your hand, then void a Basic card whose name relates to the (Demise) effect of the added unit from your Deck, hand, or SY, and apply the following effect based on where that card was before being sent to the Void. - Deck: Shuffle a card from your hand into your Deck. - Hand: Draw a card. - SY: Send a card on top of your Deck to your SY."
+      "text": "Add a Purely Puella unit from your Deck to your hand, then void a Basic card whose name relates to the (Demise) effect of the added unit from your Deck, hand, or SY, and apply the following effect based on where that card was before being sent to the Void. - Deck: Shuffle a card from your hand into your Deck. - Hand: Draw a card. - SY: Send a card on top of your Deck to your SY.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "2sc8al:862",
+    "abilitiesHash": "i9ei0r:1952",
     "nodes": [
-      {
-        "id": "event_mxgtechm_2212",
-        "kind": "event",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "abilityId": "magical_transform_play_1",
-          "category": "Play",
-          "text": "Add a Purely Puella unit from your Deck to your hand, then void a Basic card whose name relates to the (Demise) effect of the added unit from your Deck, hand, or SY, and apply the following effect based on where that card was before being sent to the Void. - Deck: Shuffle a card from your hand into your Deck. - Hand: Draw a card. - SY: Send a card on top of your Deck to your SY."
-        }
-      },
-      {
-        "id": "action_mxgtechm_2213",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Purely Puella",
-          "poolType": "unit",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgtechm_2215",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "DECK"
-        }
-      },
-      {
-        "id": "action_mxgtechm_2218",
-        "kind": "action",
-        "x": 1184,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Basic",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgtechm_2220",
-        "kind": "action",
-        "x": 1568,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "DECK",
-          "toZone": "VOID"
-        }
-      }
+      {"id":"ev_mt","kind":"event","data":{"abilityId":"magical_transform_play_1","category":"Play","text":"Add a Purely Puella unit from your Deck to your hand, then void a Basic card whose name relates to the (Demise) effect of the added unit from your Deck, hand, or SY, and apply the following effect based on where that card was before being sent to the Void. - Deck: Shuffle a card from your hand into your Deck. - Hand: Draw a card. - SY: Send a card on top of your Deck to your SY."}},
+      {"id":"f_mt_puella_grp","kind":"filter","data":{"filterOp":"group","group":"Purely Puella"}},
+      {"id":"f_mt_puella_type","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"m_mt_pick_puella","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_mt_puella","mode":"search","amountExpr":1,"exactCount":true,"countMode":"exact"}]}},
+      {"id":"mv_mt_to_hand","kind":"action","data":{"actionType":"move_zone","fromZone":"DECK","toZone":"HAND","toSide":"self"}},
+      {"id":"dcr_mt","kind":"action","data":{"actionType":"derive_card_ref","abilityScope":"Demise"}},
+      {"id":"if_mt_found","kind":"control_if"},
+      {"id":"f_mt_basic","kind":"filter","data":{"filterOp":"group","group":"Basic"}},
+      {"id":"f_mt_name","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact"}},
+      {"id":"m_mt_pick_basic","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_mt_basic","mode":"search","fromZones":["DECK","HAND","SCRAPYARD"],"amountExpr":1,"exactCount":true,"countMode":"exact"}]}},
+      {"id":"mv_mt_to_void","kind":"action","data":{"actionType":"move_zone","fromZone":"DECK","toZone":"VOID","toSide":"self"}},
+      {"id":"tr_mt_prev","kind":"target_read","data":{"readVariant":"value","prop":"previous_zone","agg":"first"}},
+      {"id":"sw_mt_zone","kind":"control_switch","data":{"switchMode":"string","caseCount":3,"caseOps":["exact","exact","exact"],"caseValues":["DECK","HAND","SCRAPYARD"]}},
+      {"id":"m_mt_deck_ret","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_mt_ret","mode":"search","fromZone":"HAND","fromZones":["HAND"],"amountExpr":1,"exactCount":true,"countMode":"exact"}]}},
+      {"id":"mv_mt_ret_deck","kind":"action","data":{"actionType":"move_zone","fromZone":"HAND","toZone":"DECK","toSide":"self"}},
+      {"id":"act_mt_draw","kind":"action","data":{"actionType":"draw","value":1}},
+      {"id":"mv_mt_mill","kind":"action","data":{"actionType":"move_zone","fromZone":"DECK","toZone":"SCRAPYARD","value":1,"toSide":"self"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgtechm_2212",
-        "fp": "execOut",
-        "to": "action_mxgtechm_2213",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtechm_2213",
-        "fp": "execOut",
-        "to": "action_mxgtechm_2215",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtechm_2213",
-        "fp": "targetOut",
-        "to": "action_mxgtechm_2215",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgtechm_2215",
-        "fp": "execOut",
-        "to": "action_mxgtechm_2218",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtechm_2218",
-        "fp": "execOut",
-        "to": "action_mxgtechm_2220",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtechm_2218",
-        "fp": "targetOut",
-        "to": "action_mxgtechm_2220",
-        "tp": "targetIn"
-      }
+      {"from":"f_mt_puella_grp","fp":"filterOut","to":"f_mt_puella_type","tp":"filterIn"},
+      {"from":"f_mt_puella_type","fp":"filterOut","to":"m_mt_pick_puella","tp":"filterIn"},
+      {"from":"ev_mt","fp":"execOut","to":"m_mt_pick_puella","tp":"execIn","exec":1},
+      {"from":"m_mt_pick_puella","fp":"execOut","to":"mv_mt_to_hand","tp":"execIn","exec":1},
+      {"from":"m_mt_pick_puella","fp":"targetOut","to":"mv_mt_to_hand","tp":"targetIn"},
+      {"from":"mv_mt_to_hand","fp":"execOut","to":"dcr_mt","tp":"execIn","exec":1},
+      {"from":"mv_mt_to_hand","fp":"targetOut","to":"dcr_mt","tp":"targetIn"},
+      {"from":"dcr_mt","fp":"execOut","to":"if_mt_found","tp":"execIn","exec":1},
+      {"from":"dcr_mt","fp":"boolOut","to":"if_mt_found","tp":"condIn"},
+      {"from":"f_mt_basic","fp":"filterOut","to":"f_mt_name","tp":"filterIn"},
+      {"from":"dcr_mt","fp":"varOut","to":"f_mt_name","tp":"valIn"},
+      {"from":"f_mt_name","fp":"filterOut","to":"m_mt_pick_basic","tp":"filterIn"},
+      {"from":"if_mt_found","fp":"thenOut","to":"m_mt_pick_basic","tp":"execIn","exec":1},
+      {"from":"m_mt_pick_basic","fp":"execOut","to":"mv_mt_to_void","tp":"execIn","exec":1},
+      {"from":"m_mt_pick_basic","fp":"targetOut","to":"mv_mt_to_void","tp":"targetIn"},
+      {"from":"mv_mt_to_void","fp":"targetOut","to":"tr_mt_prev","tp":"targetIn"},
+      {"from":"tr_mt_prev","fp":"varOut","to":"sw_mt_zone","tp":"valIn"},
+      {"from":"mv_mt_to_void","fp":"execOut","to":"sw_mt_zone","tp":"execIn","exec":1},
+      {"from":"sw_mt_zone","fp":"caseOut1","to":"m_mt_deck_ret","tp":"execIn","exec":1},
+      {"from":"m_mt_deck_ret","fp":"execOut","to":"mv_mt_ret_deck","tp":"execIn","exec":1},
+      {"from":"m_mt_deck_ret","fp":"targetOut","to":"mv_mt_ret_deck","tp":"targetIn"},
+      {"from":"sw_mt_zone","fp":"caseOut2","to":"act_mt_draw","tp":"execIn","exec":1},
+      {"from":"sw_mt_zone","fp":"caseOut3","to":"mv_mt_mill","tp":"execIn","exec":1}
     ]
-  },
-  "effect": "Add a Purely Puella unit from your Deck to your hand, then void a Basic card whose name relates to the (Demise) effect of the added unit from your Deck, hand, or SY, and apply the following effect based on where that card was before being sent to the Void. - Deck: Shuffle a card from your hand into your Deck. - Hand: Draw a card. - SY: Send a card on top of your Deck to your SY."
+  }
 }
+

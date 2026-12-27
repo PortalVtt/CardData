@@ -8,157 +8,233 @@
     "regular": 0
   },
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16533086732858414124/3989A85015302E6E961E152FB2A1FD1398914940/",
+  "effect": "Void Purely Puella unit from your hand or an allied Purely Puella unit, then add a Basic card whose name relates to the (Demise) effect of it from your Deck or SY to your hand. If you void an allied unit, recover 2 dice.",
   "abilities": [
     {
       "id": "magical_detransform_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "require": "target_count('json:{\"combine\":\"union\",\"targets\":[{\"select\":\"zone_pool\",\"from_owner\":\"self\",\"from_zones\":[\"HAND\"],\"search_pool\":{\"type\":\"unit\",\"group\":\"Purely Puella\"}},{\"select\":\"all_allies\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"group\":\"Purely Puella\"}],\"target_labels\":[\"Hand\",\"Battlefield\"]}') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_md_puella",
+          "mode": "search",
+          "amountExpr": 1,
+          "exactCount": true,
+          "targetSelector": {
+            "combine": "union",
+            "targets": [
+              {
+                "select": "zone_pool",
+                "from_owner": "self",
+                "from_zones": [
+                  "HAND"
+                ],
+                "search_pool": {
+                  "type": "unit",
+                  "group": "Purely Puella"
+                }
+              },
+              {
+                "select": "all_allies",
+                "where": "target.type == 'UNIT'",
+                "target_spec": {
+                  "scope": {
+                    "side": "ally",
+                    "kinds": [
+                      "unit"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "any"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "all"
+                  },
+                  "order": {}
+                },
+                "group": "Purely Puella"
+              }
+            ],
+            "target_labels": [
+              "Hand",
+              "Battlefield"
+            ]
+          },
+          "fromZone": "WIRED"
+        }
+      ],
       "run": [
         {
+          "action": "search",
+          "step_id": "sec_md_puella",
+          "from_zone": "WIRED",
+          "target": {
+            "combine": "union",
+            "targets": [
+              {
+                "select": "zone_pool",
+                "from_owner": "self",
+                "from_zones": [
+                  "HAND"
+                ],
+                "search_pool": {
+                  "type": "unit",
+                  "group": "Purely Puella"
+                }
+              },
+              {
+                "select": "all_allies",
+                "where": "target.type == 'UNIT'",
+                "target_spec": {
+                  "scope": {
+                    "side": "ally",
+                    "kinds": [
+                      "unit"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "any"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "all"
+                  },
+                  "order": {}
+                },
+                "group": "Purely Puella"
+              }
+            ],
+            "target_labels": [
+              "Hand",
+              "Battlefield"
+            ]
+          },
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
           "action": "move_zone",
-          "target": "any_ally",
+          "target": "search_step:sec_md_puella",
           "to_zone": "VOID",
           "to_side": "self"
         },
         {
-          "action": "search",
-          "from_zone": "DECK",
-          "from_zones": [
-            "DECK",
-            "SCRAPYARD"
-          ],
-          "to_zone": "NONE",
-          "value": 1,
-          "search_pool": {
-            "group": "Basic"
-          }
+          "action": "set_var",
+          "varScope": "ability_local",
+          "varName": "voided_from_board",
+          "varOp": "set",
+          "value": "target_check('transferred_cards', 'entered_from_zone', 'BATTLEFIELD') >= 1"
         },
         {
-          "action": "move_zone",
-          "target": "searched_cards",
-          "to_zone": "HAND"
+          "action": "derive_card_ref",
+          "mode": "ability_ref",
+          "ability_scope": "Demise",
+          "multi_mode": "first",
+          "target": "transferred_cards",
+          "outVar": "derived_card_ref"
         },
         {
-          "action": "recover_die",
-          "value": 2
+          "if": "derived_card_ref_found >= 1",
+          "then": [
+            {
+              "action": "search",
+              "step_id": "sec_md_basic",
+              "from_zone": "DECK",
+              "from_zones": [
+                "DECK",
+                "SCRAPYARD"
+              ],
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "group": "Basic",
+                "card_names": [
+                  "$expr:derived_card_ref"
+                ]
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "search_step:sec_md_basic",
+              "to_zone": "HAND",
+              "to_side": "self"
+            }
+          ]
+        },
+        {
+          "if": "get_local_var(\"voided_from_board\") >= 1",
+          "then": [
+            {
+              "action": "recover_die",
+              "value": 2
+            }
+          ]
         }
       ],
-      "text": "Void Purely Puella unit from your hand or an allied Purely Puella unit, then add a Basic card whose name relates to the (Demise) effect of it from your Deck or SY to your hand. If you void an allied unit, recover 2 dice."
+      "text": "Void Purely Puella unit from your hand or an allied Purely Puella unit, then add a Basic card whose name relates to the (Demise) effect of it from your Deck or SY to your hand. If you void an allied unit, recover 2 dice.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "qvkh7v:622",
+    "abilitiesHash": "letnqf:2758",
     "nodes": [
-      {
-        "id": "event_mxgted0m_2298",
-        "kind": "event",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "abilityId": "magical_detransform_play_1",
-          "category": "Play",
-          "text": "Void Purely Puella unit from your hand or an allied Purely Puella unit, then add a Basic card whose name relates to the (Demise) effect of it from your Deck or SY to your hand. If you void an allied unit, recover 2 dice."
-        }
-      },
-      {
-        "id": "action_mxgted0m_2299",
-        "kind": "action",
-        "x": 416,
-        "y": 48,
-        "data": {
-          "actionType": "move_zone",
-          "target": "any_ally",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "VOID",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "action_mxgted0m_2301",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Basic",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgted0m_2303",
-        "kind": "action",
-        "x": 1184,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "DECK"
-        }
-      },
-      {
-        "id": "action_mxgted0m_2306",
-        "kind": "action",
-        "x": 1568,
-        "y": 64,
-        "data": {
-          "actionType": "recover_die",
-          "value": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"ev_md","kind":"event","data":{"abilityId":"magical_detransform_play_1","category":"Play","text":"Void Purely Puella unit from your hand or an allied Purely Puella unit, then add a Basic card whose name relates to the (Demise) effect of it from your Deck or SY to your hand. If you void an allied unit, recover 2 dice."}},
+      {"id":"sp_md_hand","kind":"search_pool","data":{"fromZone":"HAND","fromZones":["HAND"],"poolGroup":"Purely Puella","poolType":"unit"}},
+      {"id":"ts_md_board","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}},"group":"Purely Puella"}},
+      {"id":"f_md_puella_grp","kind":"filter","data":{"filterOp":"group","group":"Purely Puella"}},
+      {"id":"u_md_merge","kind":"wire_combine","data":{"wireVariant":"target","targetLabels":["Hand","Battlefield"]}},
+      {"id":"trb_md_guard","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
+      {"id":"m_md_pick_puella","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_md_puella","mode":"search","fromZone":"WIRED","fromZones":["WIRED"],"amountExpr":1,"exactCount":true,"countMode":"exact"}]}},
+      {"id":"mv_md_void","kind":"action","data":{"actionType":"move_zone","toZone":"VOID","toSide":"self"}},
+      {"id":"trb_md_from_bf","kind":"target_read","data":{"readVariant":"bool","boolMode":"entered_from_zone","boolParam1":"BATTLEFIELD"}},
+      {"id":"sv_md_from_bf","kind":"action","data":{"actionType":"set_var","varScope":"ability_local","varName":"voided_from_board"}},
+      {"id":"dcr_md","kind":"action","data":{"actionType":"derive_card_ref","abilityScope":"Demise"}},
+      {"id":"if_md_found","kind":"control_if"},
+      {"id":"f_md_basic","kind":"filter","data":{"filterOp":"group","group":"Basic"}},
+      {"id":"f_md_name","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact"}},
+      {"id":"m_md_pick_basic","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_md_basic","mode":"search","fromZones":["DECK","SCRAPYARD"],"amountExpr":1,"exactCount":true,"countMode":"exact"}]}},
+      {"id":"mv_md_to_hand","kind":"action","data":{"actionType":"move_zone","fromZone":"DECK","toZone":"HAND","toSide":"self"}},
+      {"id":"vr_md_from_bf","kind":"var_read","data":{"varScope":"ability_local","varName":"voided_from_board"}},
+      {"id":"cc_md_from_bf","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"if_md_rec","kind":"control_if"},
+      {"id":"act_md_rec","kind":"action","data":{"actionType":"recover_die","value":2}}
     ],
     "edges": [
-      {
-        "from": "event_mxgted0m_2298",
-        "fp": "execOut",
-        "to": "action_mxgted0m_2299",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgted0m_2299",
-        "fp": "execOut",
-        "to": "action_mxgted0m_2301",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgted0m_2301",
-        "fp": "execOut",
-        "to": "action_mxgted0m_2303",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgted0m_2301",
-        "fp": "targetOut",
-        "to": "action_mxgted0m_2303",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgted0m_2303",
-        "fp": "execOut",
-        "to": "action_mxgted0m_2306",
-        "tp": "execIn",
-        "exec": 1
-      }
+      {"from":"ts_md_board","fp":"targetOut","to":"f_md_puella_grp","tp":"targetIn"},
+      {"from":"sp_md_hand","fp":"targetOut","to":"u_md_merge","tp":"targetIn1"},
+      {"from":"f_md_puella_grp","fp":"targetOut","to":"u_md_merge","tp":"targetIn2"},
+      {"from":"u_md_merge","fp":"targetOut","to":"trb_md_guard","tp":"targetIn"},
+      {"from":"trb_md_guard","fp":"boolOut","to":"ev_md","tp":"condIn"},
+      {"from":"u_md_merge","fp":"targetOut","to":"m_md_pick_puella","tp":"targetIn"},
+      {"from":"ev_md","fp":"execOut","to":"m_md_pick_puella","tp":"execIn","exec":1},
+      {"from":"m_md_pick_puella","fp":"execOut","to":"mv_md_void","tp":"execIn","exec":1},
+      {"from":"m_md_pick_puella","fp":"targetOut","to":"mv_md_void","tp":"targetIn"},
+      {"from":"mv_md_void","fp":"targetOut","to":"trb_md_from_bf","tp":"targetIn"},
+      {"from":"mv_md_void","fp":"execOut","to":"sv_md_from_bf","tp":"execIn","exec":1},
+      {"from":"trb_md_from_bf","fp":"boolOut","to":"sv_md_from_bf","tp":"valIn"},
+      {"from":"sv_md_from_bf","fp":"execOut","to":"dcr_md","tp":"execIn","exec":1},
+      {"from":"mv_md_void","fp":"targetOut","to":"dcr_md","tp":"targetIn"},
+      {"from":"dcr_md","fp":"execOut","to":"if_md_found","tp":"execIn","exec":1},
+      {"from":"dcr_md","fp":"boolOut","to":"if_md_found","tp":"condIn"},
+      {"from":"f_md_basic","fp":"filterOut","to":"f_md_name","tp":"filterIn"},
+      {"from":"dcr_md","fp":"varOut","to":"f_md_name","tp":"valIn"},
+      {"from":"f_md_name","fp":"filterOut","to":"m_md_pick_basic","tp":"filterIn"},
+      {"from":"if_md_found","fp":"thenOut","to":"m_md_pick_basic","tp":"execIn","exec":1},
+      {"from":"m_md_pick_basic","fp":"execOut","to":"mv_md_to_hand","tp":"execIn","exec":1},
+      {"from":"m_md_pick_basic","fp":"targetOut","to":"mv_md_to_hand","tp":"targetIn"},
+      {"from":"if_md_found","fp":"nextOut","to":"if_md_rec","tp":"execIn","exec":1},
+      {"from":"vr_md_from_bf","fp":"varOut","to":"cc_md_from_bf","tp":"leftIn"},
+      {"from":"cc_md_from_bf","fp":"boolOut","to":"if_md_rec","tp":"condIn"},
+      {"from":"if_md_rec","fp":"thenOut","to":"act_md_rec","tp":"execIn","exec":1}
     ]
-  },
-  "effect": "Void Purely Puella unit from your hand or an allied Purely Puella unit, then add a Basic card whose name relates to the (Demise) effect of it from your Deck or SY to your hand. If you void an allied unit, recover 2 dice."
+  }
 }
+
