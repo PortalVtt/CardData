@@ -14,58 +14,115 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12956829183242621968/57B5CB9CAD3A4CFB923FF0CF704477E8AD55E3AB/",
   "abilities": [
     {
-      "id": "librarian_sorter_arrival_1",
+      "id": "librarian_helper_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
-          "action": "create_token",
-          "selection_mode": "random",
-          "token_mode": "tokens_only",
-          "create_pool": {
-            "token_mode": "tokens_only",
-            "random": true,
-            "group": "Magic Library"
-          },
-          "group": "Magic Library",
-          "to_zone": "NONE",
-          "value": 1
-        },
-        {
-          "action": "move_zone",
-          "target": "created_cards",
-          "to_zone": "HAND",
-          "to_side": "self"
+          "if": "context.holding_overgold >= 1",
+          "then": [
+            {
+              "action": "create_token",
+              "selection_mode": "random",
+              "token_mode": "tokens_only",
+              "create_pool": {
+                "token_mode": "tokens_only",
+                "random": true,
+                "group": "Magic Library",
+                "name": "Book"
+              },
+              "group": "Magic Library",
+              "subtype": "Book",
+              "pool_size": 2,
+              "select_count": 2,
+              "pool_filter": {
+                "group": "Magic Library",
+                "name": "Book"
+              },
+              "to_zone": "NONE",
+              "value": 2
+            },
+            {
+              "action": "move_zone",
+              "target": "created_cards",
+              "to_zone": "HAND",
+              "to_side": "self"
+            }
+          ],
+          "else": [
+            {
+              "action": "create_token",
+              "selection_mode": "choose",
+              "token_mode": "tokens_only",
+              "create_pool": {
+                "token_mode": "tokens_only",
+                "random": false,
+                "group": "Magic Library",
+                "name": "Book"
+              },
+              "group": "Magic Library",
+              "subtype": "Book",
+              "pool_size": 2,
+              "select_count": 1,
+              "pool_filter": {
+                "group": "Magic Library",
+                "name": "Book"
+              },
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "move_zone",
+              "target": "created_cards",
+              "to_zone": "HAND",
+              "to_side": "self"
+            }
+          ]
         }
       ],
-      "text": "Create 1 of 2 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 2 instead."
+      "text": "Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead.",
+      "textDisplayOnly": true
     },
     {
-      "id": "librarian_sorter_action_2",
+      "id": "librarian_helper_arrival_1",
       "type": "Action",
-      "textDisplayOnly": true,
+      "require": "zone_extract('self', 'HAND', 'count', 'pool=__POOL_URL:%7B%22type%22%3A%22support%22%2C%22rules%22%3A%5B%7B%22kind%22%3A%22stat%22%2C%22field%22%3A%22base_cost%22%2C%22op%22%3A%22%3D%3D%22%2C%22value%22%3A1%7D%5D%7D') >= 1",
       "ui_steps": [
         {
-          "id": "sec_search_5",
+          "id": "sec_my743r22_0_4jj",
           "mode": "search",
-          "title": "Pick Card",
           "amountExpr": 1,
           "exactCount": true,
           "fromZone": "HAND",
           "searchPool": {
-            "type": "support"
+            "type": "support",
+            "rules": [
+              {
+                "kind": "stat",
+                "field": "base_cost",
+                "op": "==",
+                "value": 1
+              }
+            ]
           }
         }
       ],
       "run": [
         {
           "action": "search",
-          "step_id": "sec_search_5",
+          "step_id": "sec_my743r22_0_4jj",
           "from_zone": "HAND",
           "to_zone": "NONE",
           "value": 1,
           "search_pool": {
-            "type": "support"
+            "type": "support",
+            "rules": [
+              {
+                "kind": "stat",
+                "field": "base_cost",
+                "op": "==",
+                "value": 1
+              }
+            ]
           }
         },
         {
@@ -80,9 +137,17 @@
           "create_pool": {
             "token_mode": "tokens_only",
             "random": true,
-            "group": "Magic Library"
+            "group": "Magic Library",
+            "name": "Book"
           },
           "group": "Magic Library",
+          "subtype": "Book",
+          "pool_size": 2,
+          "select_count": 1,
+          "pool_filter": {
+            "group": "Magic Library",
+            "name": "Book"
+          },
           "to_zone": "NONE",
           "value": 1
         },
@@ -93,108 +158,206 @@
           "to_side": "self"
         }
       ],
-      "text": "Void a Cost 1 support from your hand, then create a random Magic Library \"Book\". Add it to your hand."
+      "text": "Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead.",
+      "textDisplayOnly": true
     },
     {
-      "id": "librarian_sorter_reaction_3",
+      "id": "librarian_helper_arrival_1",
       "type": "Reaction",
-      "text": "When you play cost 1 support and send it to SY, draw a card."
+      "trigger": "CardPlayed",
+      "triggerFilterSide": "ally",
+      "triggerFilter": {
+        "type": "support",
+        "rules": [
+          {
+            "kind": "stat",
+            "field": "base_cost",
+            "op": "==",
+            "value": 1
+          }
+        ]
+      },
+      "can_skip": false,
+      "run": [
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        }
+      ],
+      "text": "Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1avu4vt:1316",
+    "abilitiesHash": "bgalgh:2792",
     "nodes": [
       {
-        "id": "event_my5oozkq_2141",
+        "id": "event_my7411wi_443",
         "kind": "event",
         "data": {
-          "abilityId": "librarian_sorter_arrival_1",
           "category": "Arrival",
+          "text": "Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead.",
+          "abilityId": "librarian_helper_arrival_1",
           "triggerIgniteMode": "while_ignited",
           "triggerIgniteScope": "any",
           "triggerMinCount": 3,
           "triggerOwnerScope": "any",
           "triggerTransferMethod": "any",
           "triggerTurnOwner": "any",
-          "triggerDestroyLaneScope": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Create 1 of 2 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 2 instead."
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_my5oozkq_2142",
+        "id": "action_my7411wi_444",
         "kind": "action",
         "data": {
           "actionType": "create_token",
-          "value": 1,
           "createMode": "pool",
+          "selectionMode": "choose",
+          "value": 1,
           "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card"
         }
       },
       {
-        "id": "action_my5oozkq_2144",
+        "id": "action_my7411wi_445",
         "kind": "action",
         "data": {
           "actionType": "move_zone",
-          "target": "created_cards",
-          "value": 1,
           "fromZone": "SCRAPYARD",
+          "target": "created_cards",
           "toZone": "HAND",
           "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
           "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "costDelta": 0
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "event_my5oozkq_2147",
+        "id": "overgold_hold_check_my7411wi_446",
+        "kind": "overgold_hold_check"
+      },
+      {
+        "id": "filter_my7411wi_447",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameText": "Book"
+        }
+      },
+      {
+        "id": "filter_my7411wi_448",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Magic Library"
+        }
+      },
+      {
+        "id": "control_if_my7411wi_449",
+        "kind": "control_if"
+      },
+      {
+        "id": "action_my7411wi_450",
+        "kind": "action",
+        "data": {
+          "actionType": "create_token",
+          "createMode": "pool",
+          "value": "2",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "randomPick": true
+        }
+      },
+      {
+        "id": "action_my7411wi_451",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "created_cards",
+          "toZone": "HAND",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
+        }
+      },
+      {
+        "id": "event_my741jp6_307",
         "kind": "event",
         "data": {
-          "abilityId": "librarian_sorter_action_2",
           "category": "Action",
+          "text": "Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead.",
+          "abilityId": "librarian_helper_arrival_1",
           "triggerIgniteMode": "while_ignited",
           "triggerIgniteScope": "any",
           "triggerMinCount": 3,
           "triggerOwnerScope": "any",
           "triggerTransferMethod": "any",
           "triggerTurnOwner": "any",
-          "triggerDestroyLaneScope": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Void a Cost 1 support from your hand, then create a random Magic Library \"Book\". Add it to your hand."
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "ui_modal_my5oozkq_2148",
-        "kind": "ui_modal",
+        "id": "event_my741qoz_389",
+        "kind": "event",
         "data": {
-          "modalAction": "open",
-          "title": "Pick Card",
-          "sections": [
-            {
-              "id": "sec_search_5",
-              "mode": "search",
-              "fromZone": "HAND",
-              "fromZones": [
-                "HAND"
-              ],
-              "amountExpr": 1,
-              "countMode": "exact",
-              "exactCount": true,
-              "filterType": "support",
-              "costFilterMode": "none"
-            }
+          "category": "Reaction",
+          "trigger": "CardPlayed",
+          "text": "Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead.",
+          "abilityId": "librarian_helper_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "cond_compare_my742mj9_462",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_my742u4e_464",
+        "kind": "zone_read",
+        "data": {
+          "zone": "HAND",
+          "zones": [
+            "HAND"
           ]
         }
       },
       {
-        "id": "filter_my5oozkq_2150",
+        "id": "filter_my7430pw_466",
+        "kind": "filter",
+        "data": {
+          "filterOp": "stat",
+          "statField": "base_cost",
+          "statOp": "==",
+          "statValue": "1"
+        }
+      },
+      {
+        "id": "filter_my743du2_468",
         "kind": "filter",
         "data": {
           "filterOp": "type",
@@ -202,115 +365,223 @@
         }
       },
       {
-        "id": "action_my5oozkq_2152",
-        "kind": "action",
+        "id": "ui_modal_my743nx7_470",
+        "kind": "ui_modal",
         "data": {
-          "actionType": "move_zone",
-          "target": "searched_cards",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "toZone": "VOID",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "costDelta": 0
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my743r22_0_4jj",
+              "mode": "search",
+              "fromZone": "HAND",
+              "fromZones": [
+                "HAND"
+              ],
+              "amountExpr": 1
+            }
+          ]
         }
       },
       {
-        "id": "action_my5oozkq_2155",
+        "id": "action_my744iqq_473",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "VOID"
+        }
+      },
+      {
+        "id": "action_my744suq_70",
         "kind": "action",
         "data": {
           "actionType": "create_token",
-          "value": 1,
           "createMode": "pool",
+          "value": 1,
           "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card"
+          "intoMode": "card",
+          "randomPick": true
         }
       },
       {
-        "id": "action_my5oozkq_2157",
+        "id": "action_my744w2e_869",
         "kind": "action",
         "data": {
           "actionType": "move_zone",
-          "target": "created_cards",
-          "value": 1,
           "fromZone": "SCRAPYARD",
+          "target": "created_cards",
           "toZone": "HAND",
           "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
           "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "costDelta": 0
+          "batchArrival": "per_card"
+        }
+      },
+      {
+        "id": "action_my7464xr_480",
+        "kind": "action",
+        "data": {
+          "actionType": "draw",
+          "value": "1"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_my5oozkq_2141",
+        "from": "action_my7411wi_444",
         "fp": "execOut",
-        "to": "action_my5oozkq_2142",
+        "to": "action_my7411wi_445",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_my5oozkq_2142",
-        "fp": "execOut",
-        "to": "action_my5oozkq_2144",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my5oozkq_2142",
+        "from": "action_my7411wi_444",
         "fp": "targetOut",
-        "to": "action_my5oozkq_2144",
+        "to": "action_my7411wi_445",
         "tp": "targetIn"
       },
       {
-        "from": "event_my5oozkq_2147",
-        "fp": "execOut",
-        "to": "ui_modal_my5oozkq_2148",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_my5oozkq_2150",
+        "from": "filter_my7411wi_447",
         "fp": "filterOut",
-        "to": "ui_modal_my5oozkq_2148",
+        "to": "action_my7411wi_444",
         "tp": "filterIn"
       },
       {
-        "from": "ui_modal_my5oozkq_2148",
+        "from": "filter_my7411wi_448",
+        "fp": "filterOut",
+        "to": "filter_my7411wi_447",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_my7411wi_443",
         "fp": "execOut",
-        "to": "action_my5oozkq_2152",
+        "to": "control_if_my7411wi_449",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ui_modal_my5oozkq_2148",
+        "from": "overgold_hold_check_my7411wi_446",
+        "fp": "boolOut",
+        "to": "control_if_my7411wi_449",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_my7411wi_449",
+        "fp": "elseOut",
+        "to": "action_my7411wi_444",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my7411wi_447",
+        "fp": "filterOut",
+        "to": "action_my7411wi_450",
+        "tp": "filterIn"
+      },
+      {
+        "from": "action_my7411wi_450",
+        "fp": "execOut",
+        "to": "action_my7411wi_451",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my7411wi_449",
+        "fp": "thenOut",
+        "to": "action_my7411wi_450",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my742mj9_462",
+        "fp": "boolOut",
+        "to": "event_my741jp6_307",
+        "tp": "condIn"
+      },
+      {
+        "from": "zone_read_my742u4e_464",
+        "fp": "varOut",
+        "to": "cond_compare_my742mj9_462",
+        "tp": "leftIn"
+      },
+      {
+        "from": "filter_my7430pw_466",
+        "fp": "filterOut",
+        "to": "zone_read_my742u4e_464",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my743du2_468",
+        "fp": "filterOut",
+        "to": "filter_my7430pw_466",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_my741jp6_307",
+        "fp": "execOut",
+        "to": "ui_modal_my743nx7_470",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my7430pw_466",
+        "fp": "filterOut",
+        "to": "ui_modal_my743nx7_470",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my743nx7_470",
+        "fp": "execOut",
+        "to": "action_my744iqq_473",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my743nx7_470",
         "fp": "targetOut",
-        "to": "action_my5oozkq_2152",
+        "to": "action_my744iqq_473",
         "tp": "targetIn"
       },
       {
-        "from": "action_my5oozkq_2152",
+        "from": "action_my744iqq_473",
         "fp": "execOut",
-        "to": "action_my5oozkq_2155",
+        "to": "action_my744suq_70",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_my5oozkq_2155",
+        "from": "action_my744suq_70",
         "fp": "execOut",
-        "to": "action_my5oozkq_2157",
+        "to": "action_my744w2e_869",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_my5oozkq_2155",
+        "from": "action_my744suq_70",
         "fp": "targetOut",
-        "to": "action_my5oozkq_2157",
+        "to": "action_my744w2e_869",
         "tp": "targetIn"
+      },
+      {
+        "from": "filter_my7411wi_447",
+        "fp": "filterOut",
+        "to": "action_my744suq_70",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_my741qoz_389",
+        "fp": "execOut",
+        "to": "action_my7464xr_480",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my7430pw_466",
+        "fp": "filterOut",
+        "to": "event_my741qoz_389",
+        "tp": "filterIn"
       }
     ]
-  },
-  "effect": "Create 1 of 2 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 2 instead. Void a Cost 1 support from your hand, then create a random Magic Library \"Book\". Add it to your hand. When you play cost 1 support and send it to SY, draw a card."
+  }
 }

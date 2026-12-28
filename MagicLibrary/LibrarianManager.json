@@ -14,118 +14,365 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14834172336888464689/45DD4321E2CE2DC436B79B1E7A42422DF05161EE/",
   "abilities": [
     {
-      "id": "librarian_manager_arrival_1",
+      "id": "librarian_helper_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
-          "action": "manifest",
+          "action": "create_token",
+          "selection_mode": "choose",
           "token_mode": "tokens_only",
-          "select_count": 1,
+          "create_pool": {
+            "token_mode": "tokens_only",
+            "random": false,
+            "group": "Magic Library",
+            "name": "Book"
+          },
+          "group": "Magic Library",
+          "subtype": "Book",
           "pool_size": 4,
-          "to_zone": "HAND",
-          "to_side": "self",
-          "soft": false
-        }
-      ],
-      "text": "Create 1 of 4 random Magic Library \"Book\" to your hand. Add them to your hand. Overgold(1): Add a Magic Library support from your Deck."
-    },
-    {
-      "id": "librarian_manager_reaction_2",
-      "type": "Reaction",
-      "trigger": "EffectActivated",
-      "textDisplayOnly": true,
-      "run": [
-        {
-          "action": "damage",
-          "target": "enemy_in_lane",
+          "select_count": 1,
+          "pool_filter": {
+            "group": "Magic Library",
+            "name": "Book"
+          },
+          "to_zone": "NONE",
           "value": 1
+        },
+        {
+          "action": "move_zone",
+          "target": "created_cards",
+          "to_zone": "HAND",
+          "to_side": "self"
+        },
+        {
+          "if": "context.holding_overgold >= 1",
+          "then": [
+            {
+              "action": "search",
+              "step_id": "sec_my74d7y7_0_ylh",
+              "from_zone": "DECK",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "type": "support",
+                "group": "Magic Library"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            }
+          ]
         }
       ],
-      "text": "Whenever you play a Cost 1 support with a different name from your SY, deal 1 damage to a enemy card in this lane."
+      "text": "Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead.",
+      "textDisplayOnly": true
     },
     {
       "id": "librarian_manager_passive_3",
       "type": "Passive",
-      "text": "Whenever you play a Cost 1 support with a different name from your SY, deal 1 damage to a enemy card in this lane."
+      "trigger": "CardPlayed",
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
+      "run": [
+        {
+          "if": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Atarget_name(%27triggered_card%27)%22%5D%7D') <= 0",
+          "then": [
+            {
+              "action": "damage",
+              "target": "enemy_in_lane",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "Whenever you play a Cost 1 support with a different name from your SY, deal 1 damage to a enemy card in this lane.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "2hmk5y:674",
+    "abilitiesHash": "1di1sg8:1415",
     "nodes": [
       {
-        "id": "event_mxgt1slj_70556",
-        "kind": "event",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "abilityId": "librarian_manager_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Create 1 of 4 random Magic Library \"Book\" to your hand. Add them to your hand. Overgold(1): Add a Magic Library support from your Deck."
-        }
-      },
-      {
-        "id": "action_mxgt1slk_70557",
+        "id": "action_my74bcm0_1265",
         "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "manifest",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "poolSize": "4"
-        }
-      },
-      {
-        "id": "event_mxgt1slk_70559",
-        "kind": "event",
-        "x": 32,
-        "y": 480,
-        "data": {
-          "abilityId": "librarian_manager_reaction_2",
-          "category": "Reaction",
-          "trigger": "EffectActivated",
-          "text": "(Passive) Whenever you play a Cost 1 support with a different name from your SY, deal 1 damage to a enemy card in this lane.",
-          "minActivationsThisTurn": 2
-        }
-      },
-      {
-        "id": "action_mxgt1slk_70560",
-        "kind": "action",
-        "x": 416,
-        "y": 448,
         "data": {
           "actionType": "damage",
           "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
+      },
+      {
+        "id": "event_my74bcm1_1267",
+        "kind": "event",
+        "data": {
+          "abilityId": "librarian_manager_passive_3",
+          "category": "Passive",
+          "trigger": "CardPlayed",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Whenever you play a Cost 1 support with a different name from your SY, deal 1 damage to a enemy card in this lane."
+        }
+      },
+      {
+        "id": "event_my74bnrp_1268",
+        "kind": "event",
+        "data": {
+          "category": "Arrival",
+          "text": "Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead.",
+          "abilityId": "librarian_helper_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "overgold_hold_check_my74bnrp_1271",
+        "kind": "overgold_hold_check"
+      },
+      {
+        "id": "filter_my74bnrp_1272",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameText": "Book"
+        }
+      },
+      {
+        "id": "filter_my74bnrp_1273",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Magic Library"
+        }
+      },
+      {
+        "id": "control_if_my74bnrp_1274",
+        "kind": "control_if"
+      },
+      {
+        "id": "action_my74bnrp_1275",
+        "kind": "action",
+        "data": {
+          "actionType": "create_token",
+          "createMode": "pool",
+          "selectionMode": "choose",
+          "value": 1,
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card"
+        }
+      },
+      {
+        "id": "action_my74bnrp_1276",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "created_cards",
+          "toZone": "HAND",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
+        }
+      },
+      {
+        "id": "ui_modal_my74d46f_1289",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my74d7y7_0_ylh",
+              "mode": "search",
+              "amountExpr": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_my74ddf5_1291",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type",
+          "cardType": "support"
+        }
+      },
+      {
+        "id": "action_my74dusy_1294",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "HAND"
+        }
+      },
+      {
+        "id": "target_read_my74gc8a_1570",
+        "kind": "target_read",
+        "data": {
+          "readVariant": "value",
+          "prop": "name"
+        }
+      },
+      {
+        "id": "zone_read_my74gt9i_1573",
+        "kind": "zone_read"
+      },
+      {
+        "id": "filter_my74h2nb_1574",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact"
+        }
+      },
+      {
+        "id": "cond_compare_my74hiu1_1577",
+        "kind": "cond_compare",
+        "data": {
+          "right": "0"
+        }
+      },
+      {
+        "id": "control_if_my74hsqz_1579",
+        "kind": "control_if"
       }
     ],
     "edges": [
       {
-        "from": "event_mxgt1slj_70556",
+        "from": "filter_my74bnrp_1273",
+        "fp": "filterOut",
+        "to": "filter_my74bnrp_1272",
+        "tp": "filterIn"
+      },
+      {
+        "from": "overgold_hold_check_my74bnrp_1271",
+        "fp": "boolOut",
+        "to": "control_if_my74bnrp_1274",
+        "tp": "condIn"
+      },
+      {
+        "from": "filter_my74bnrp_1272",
+        "fp": "filterOut",
+        "to": "action_my74bnrp_1275",
+        "tp": "filterIn"
+      },
+      {
+        "from": "action_my74bnrp_1275",
         "fp": "execOut",
-        "to": "action_mxgt1slk_70557",
+        "to": "action_my74bnrp_1276",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgt1slk_70559",
+        "from": "event_my74bnrp_1268",
         "fp": "execOut",
-        "to": "action_mxgt1slk_70560",
+        "to": "action_my74bnrp_1275",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my74bnrp_1276",
+        "fp": "execOut",
+        "to": "control_if_my74bnrp_1274",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my74bnrp_1274",
+        "fp": "thenOut",
+        "to": "ui_modal_my74d46f_1289",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my74ddf5_1291",
+        "fp": "filterOut",
+        "to": "ui_modal_my74d46f_1289",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my74bnrp_1273",
+        "fp": "filterOut",
+        "to": "filter_my74ddf5_1291",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my74d46f_1289",
+        "fp": "execOut",
+        "to": "action_my74dusy_1294",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my74d46f_1289",
+        "fp": "targetOut",
+        "to": "action_my74dusy_1294",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_my74bcm1_1267",
+        "fp": "targetOut",
+        "to": "target_read_my74gc8a_1570",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_my74h2nb_1574",
+        "fp": "filterOut",
+        "to": "zone_read_my74gt9i_1573",
+        "tp": "filterIn"
+      },
+      {
+        "from": "target_read_my74gc8a_1570",
+        "fp": "varOut",
+        "to": "filter_my74h2nb_1574",
+        "tp": "valIn"
+      },
+      {
+        "from": "zone_read_my74gt9i_1573",
+        "fp": "varOut",
+        "to": "cond_compare_my74hiu1_1577",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my74hiu1_1577",
+        "fp": "boolOut",
+        "to": "control_if_my74hsqz_1579",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_my74bcm1_1267",
+        "fp": "execOut",
+        "to": "control_if_my74hsqz_1579",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my74hsqz_1579",
+        "fp": "thenOut",
+        "to": "action_my74bcm0_1265",
         "tp": "execIn",
         "exec": 1
       }
     ]
-  },
-  "effect": "Create 1 of 4 random Magic Library \"Book\" to your hand. Add them to your hand. Overgold(1): Add a Magic Library support from your Deck. Whenever you play a Cost 1 support with a different name from your SY, deal 1 damage to a enemy card in this lane."
+  }
 }

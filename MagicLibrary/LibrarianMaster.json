@@ -14,98 +14,135 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/18373560245365314946/B92E705A2D0E7F734F11BD2EF7D94F75B730F735/",
   "abilities": [
     {
-      "id": "librarian_master_arrival_1",
-      "type": "Arrival",
-      "textDisplayOnly": true,
-      "run": [
-        {
-          "action": "manifest",
-          "token_mode": "tokens_only",
-          "select_count": 1,
-          "pool_size": 5,
-          "to_zone": "HAND",
-          "to_side": "self",
-          "soft": false
-        }
-      ],
-      "text": "Create 2 of 5 random Magic Library \"Book\". Add them to your hand. Overgold(1): Create 3 of 5 instead."
-    },
-    {
       "id": "librarian_master_action_2",
       "type": "Action",
-      "textDisplayOnly": true,
+      "require": "floor_div(zone_extract('self', 'SCRAPYARD', 'count', 'group=Magic Library;name_contains=Book;distinct_by=name'), 2) >= 1",
       "run": [
         {
-          "action": "damage",
-          "target": "enemy_in_lane",
-          "value": "floor(commander.scrapyard_count / 2)"
+          "if": "target_count('json:{\"select\":\"all_enemies\",\"lane_filter\":[{\"kind\":\"same_lane\"}],\"target_spec\":{\"scope\":{\"side\":\"enemy\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"relative_slots\",\"slots\":{\"center\":true}},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1",
+          "then": [
+            {
+              "action": "damage",
+              "target": "enemy_in_lane",
+              "value": "floor_div(zone_extract('self', 'SCRAPYARD', 'count', 'group=Magic Library;name_contains=Book;distinct_by=name'), 2)"
+            }
+          ],
+          "else": [
+            {
+              "action": "damage",
+              "target": "enemy_commander",
+              "value": "floor_div(zone_extract('self', 'SCRAPYARD', 'count', 'group=Magic Library;name_contains=Book;distinct_by=name'), 2)"
+            }
+          ]
         }
       ],
-      "text": "Deal X damage to an enemy card in this lane. If this lane has no enemy cards (except field), deal damage to the commander instead. X is equal to half of the different Magic Library \"Book\" in your SY. (rounded down)"
+      "text": "Deal X damage to an enemy card in this lane. If this lane has no enemy cards (except field), deal damage to the commander instead. X is equal to half of the different Magic Library \"Book\" in your SY. (rounded down)",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "librarian_helper_arrival_1",
+      "type": "Arrival",
+      "run": [
+        {
+          "if": "context.holding_overgold >= 1",
+          "then": [
+            {
+              "action": "create_token",
+              "selection_mode": "choose",
+              "token_mode": "tokens_only",
+              "create_pool": {
+                "token_mode": "tokens_only",
+                "random": false,
+                "group": "Magic Library",
+                "name": "Book"
+              },
+              "group": "Magic Library",
+              "subtype": "Book",
+              "pool_size": 3,
+              "select_count": 3,
+              "pool_filter": {
+                "group": "Magic Library",
+                "name": "Book"
+              },
+              "to_zone": "NONE",
+              "value": 3
+            },
+            {
+              "action": "move_zone",
+              "target": "created_cards",
+              "to_zone": "HAND",
+              "to_side": "self"
+            }
+          ],
+          "else": [
+            {
+              "action": "create_token",
+              "selection_mode": "choose",
+              "token_mode": "tokens_only",
+              "create_pool": {
+                "token_mode": "tokens_only",
+                "random": false,
+                "group": "Magic Library",
+                "name": "Book"
+              },
+              "group": "Magic Library",
+              "subtype": "Book",
+              "pool_size": 3,
+              "select_count": 2,
+              "pool_filter": {
+                "group": "Magic Library",
+                "name": "Book"
+              },
+              "to_zone": "NONE",
+              "value": 2
+            },
+            {
+              "action": "move_zone",
+              "target": "created_cards",
+              "to_zone": "HAND",
+              "to_side": "self"
+            }
+          ]
+        }
+      ],
+      "text": "Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "17i5o8b:744",
+    "abilitiesHash": "vslzhk:2214",
     "nodes": [
       {
-        "id": "event_mxgt1tdi_70726",
+        "id": "event_my74pdc4_2784",
         "kind": "event",
-        "x": 32,
-        "y": 96,
         "data": {
-          "abilityId": "librarian_master_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Create 2 of 5 random Magic Library \"Book\". Add them to your hand. Overgold(1): Create 3 of 5 instead."
-        }
-      },
-      {
-        "id": "action_mxgt1tdi_70727",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "manifest",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "poolSize": "5"
-        }
-      },
-      {
-        "id": "event_mxgt1tdi_70729",
-        "kind": "event",
-        "x": 32,
-        "y": 448,
-        "data": {
-          "abilityId": "librarian_master_action_2",
           "category": "Action",
-          "text": "(Action) Deal X damage to an enemy card in this lane. If this lane has no enemy cards (except field), deal damage to the commander instead. X is equal to half of the different Magic Library \"Book\" in your SY. (rounded down)"
+          "text": "Deal X damage to an enemy card in this lane. If this lane has no enemy cards (except field), deal damage to the commander instead. X is equal to half of the different Magic Library \"Book\" in your SY. (rounded down)",
+          "abilityId": "librarian_master_action_2",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_mxgt1tdi_70730",
+        "id": "action_my74pdc4_2785",
         "kind": "action",
-        "x": 800,
-        "y": 544,
         "data": {
           "actionType": "damage",
-          "value": "floor(commander.scrapyard_count / 2)",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "math_expr_mxgt1tdj_70732",
+        "id": "math_expr_my74pdc4_2787",
         "kind": "math_expr",
-        "x": 416,
-        "y": 688,
         "data": {
           "mathOp": "floor_div",
           "valA": "0",
@@ -113,43 +150,343 @@
         }
       },
       {
-        "id": "board_data_mxgt1tdj_70734",
-        "kind": "board_data",
-        "x": 32,
-        "y": 704,
+        "id": "event_my74pph5_2791",
+        "kind": "event",
         "data": {
-          "field": "commander.scrapyard_count"
+          "category": "Arrival",
+          "text": "Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead.",
+          "abilityId": "librarian_helper_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my74pph5_2792",
+        "kind": "action",
+        "data": {
+          "actionType": "create_token",
+          "createMode": "pool",
+          "selectionMode": "choose",
+          "value": "2",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card"
+        }
+      },
+      {
+        "id": "action_my74pph5_2793",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "created_cards",
+          "toZone": "HAND",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
+        }
+      },
+      {
+        "id": "overgold_hold_check_my74pph5_2794",
+        "kind": "overgold_hold_check"
+      },
+      {
+        "id": "filter_my74pph5_2795",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameText": "Book"
+        }
+      },
+      {
+        "id": "filter_my74pph5_2796",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Magic Library"
+        }
+      },
+      {
+        "id": "control_if_my74pph5_2797",
+        "kind": "control_if"
+      },
+      {
+        "id": "action_my74pph5_2798",
+        "kind": "action",
+        "data": {
+          "actionType": "create_token",
+          "createMode": "pool",
+          "selectionMode": "choose",
+          "value": "3",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card"
+        }
+      },
+      {
+        "id": "action_my74pph5_2799",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "created_cards",
+          "toZone": "HAND",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
+        }
+      },
+      {
+        "id": "cond_compare_my74r7wn_2810",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_my74rqnc_2813",
+        "kind": "zone_read"
+      },
+      {
+        "id": "filter_my74rulf_2815",
+        "kind": "filter",
+        "data": {
+          "filterOp": "distinct"
+        }
+      },
+      {
+        "id": "filter_my74s5o5_2817",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameText": "Book"
+        }
+      },
+      {
+        "id": "filter_my74slc0_2819",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Magic Library"
+        }
+      },
+      {
+        "id": "control_if_my74wpe0_3611",
+        "kind": "control_if"
+      },
+      {
+        "id": "action_my74wy5h_581",
+        "kind": "action",
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_commander",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "commander"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "target_select_my74yljk_3842",
+        "kind": "target_select",
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "center": true
+              }
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "target_read_my74yyv9_3844",
+        "kind": "target_read",
+        "data": {
+          "readVariant": "bool",
+          "boolMode": "exists"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgt1tdi_70726",
+        "from": "action_my74pph5_2792",
         "fp": "execOut",
-        "to": "action_mxgt1tdi_70727",
+        "to": "action_my74pph5_2793",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgt1tdi_70729",
+        "from": "action_my74pph5_2792",
+        "fp": "targetOut",
+        "to": "action_my74pph5_2793",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_my74pph5_2795",
+        "fp": "filterOut",
+        "to": "action_my74pph5_2792",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my74pph5_2796",
+        "fp": "filterOut",
+        "to": "filter_my74pph5_2795",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_my74pph5_2791",
         "fp": "execOut",
-        "to": "action_mxgt1tdi_70730",
+        "to": "control_if_my74pph5_2797",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "math_expr_mxgt1tdj_70732",
+        "from": "overgold_hold_check_my74pph5_2794",
+        "fp": "boolOut",
+        "to": "control_if_my74pph5_2797",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_my74pph5_2797",
+        "fp": "elseOut",
+        "to": "action_my74pph5_2792",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my74pph5_2795",
+        "fp": "filterOut",
+        "to": "action_my74pph5_2798",
+        "tp": "filterIn"
+      },
+      {
+        "from": "action_my74pph5_2798",
+        "fp": "execOut",
+        "to": "action_my74pph5_2799",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my74pph5_2797",
+        "fp": "thenOut",
+        "to": "action_my74pph5_2798",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my74r7wn_2810",
+        "fp": "boolOut",
+        "to": "event_my74pdc4_2784",
+        "tp": "condIn"
+      },
+      {
+        "from": "math_expr_my74pdc4_2787",
         "fp": "varOut",
-        "to": "action_mxgt1tdi_70730",
+        "to": "cond_compare_my74r7wn_2810",
+        "tp": "leftIn"
+      },
+      {
+        "from": "zone_read_my74rqnc_2813",
+        "fp": "varOut",
+        "to": "math_expr_my74pdc4_2787",
+        "tp": "valIn1"
+      },
+      {
+        "from": "filter_my74rulf_2815",
+        "fp": "filterOut",
+        "to": "zone_read_my74rqnc_2813",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my74s5o5_2817",
+        "fp": "filterOut",
+        "to": "filter_my74rulf_2815",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my74slc0_2819",
+        "fp": "filterOut",
+        "to": "filter_my74s5o5_2817",
+        "tp": "filterIn"
+      },
+      {
+        "from": "math_expr_my74pdc4_2787",
+        "fp": "varOut",
+        "to": "action_my74pdc4_2785",
         "tp": "valIn"
       },
       {
-        "from": "board_data_mxgt1tdj_70734",
+        "from": "math_expr_my74pdc4_2787",
         "fp": "varOut",
-        "to": "math_expr_mxgt1tdj_70732",
-        "tp": "valIn1"
+        "to": "action_my74wy5h_581",
+        "tp": "valIn"
+      },
+      {
+        "from": "target_select_my74yljk_3842",
+        "fp": "targetOut",
+        "to": "target_read_my74yyv9_3844",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_my74yyv9_3844",
+        "fp": "boolOut",
+        "to": "control_if_my74wpe0_3611",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_my74wpe0_3611",
+        "fp": "thenOut",
+        "to": "action_my74pdc4_2785",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my74wpe0_3611",
+        "fp": "elseOut",
+        "to": "action_my74wy5h_581",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my74pdc4_2784",
+        "fp": "execOut",
+        "to": "control_if_my74wpe0_3611",
+        "tp": "execIn",
+        "exec": 1
       }
     ]
-  },
-  "effect": "Create 2 of 5 random Magic Library \"Book\". Add them to your hand. Overgold(1): Create 3 of 5 instead. Deal X damage to an enemy card in this lane. If this lane has no enemy cards (except field), deal damage to the commander instead. X is equal to half of the different Magic Library \"Book\" in your SY. (rounded down)"
+  }
 }

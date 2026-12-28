@@ -17,16 +17,26 @@
   ],
   "abilities": [
     {
-      "id": "librarian_patroller_arrival_1",
+      "id": "librarian_helper_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "create_token",
+          "selection_mode": "random",
+          "token_mode": "tokens_only",
           "create_pool": {
             "token_mode": "tokens_only",
             "random": true,
-            "group": "Magic Library"
+            "group": "Magic Library",
+            "name": "Book"
+          },
+          "group": "Magic Library",
+          "subtype": "Book",
+          "pool_size": 2,
+          "select_count": 2,
+          "pool_filter": {
+            "group": "Magic Library",
+            "name": "Book"
           },
           "to_zone": "NONE",
           "value": 2
@@ -36,22 +46,67 @@
           "target": "created_cards",
           "to_zone": "HAND",
           "to_side": "self"
+        },
+        {
+          "if": "context.holding_overgold >= 1",
+          "then": [
+            {
+              "action": "search",
+              "step_id": "sec_my74k9vw_0_2ew",
+              "from_zone": "DECK",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "type": "unit",
+                "group": "Magic Library"
+              },
+              "filter": "!contains(target.name, 'Librarian Patroller')"
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            }
+          ]
         }
       ],
-      "text": "Create 2 random Magic Library \"Book\" to your hand. Add them to your hand. Overgold(1): Add a Magic Library unit that isn't Librarian Patroller from your Deck."
+      "text": "Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead.",
+      "textDisplayOnly": true
     },
     {
       "id": "librarian_patroller_reaction_2",
       "type": "Reaction",
-      "trigger": "EffectActivated",
-      "textDisplayOnly": true,
+      "trigger": "CardPlayed",
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
+      "triggerFilter": {
+        "type": "support",
+        "rules": [
+          {
+            "kind": "stat",
+            "field": "base_cost",
+            "op": "==",
+            "value": 1
+          }
+        ]
+      },
       "run": [
         {
           "action": "create_token",
+          "selection_mode": "random",
+          "token_mode": "tokens_only",
           "create_pool": {
             "token_mode": "tokens_only",
             "random": true,
-            "group": "Magic Library"
+            "group": "Magic Library",
+            "name": "Book"
+          },
+          "group": "Magic Library",
+          "subtype": "Book",
+          "pool_filter": {
+            "group": "Magic Library",
+            "name": "Book"
           },
           "to_zone": "NONE",
           "value": 1
@@ -63,134 +118,303 @@
           "to_side": "self"
         }
       ],
-      "text": "When you play a cost 1 support and send it to SY, Create a random Magic Library \"Book\". Add it to your hand."
+      "text": "When you play a cost 1 support and send it to SY, Create a random Magic Library \"Book\". Add it to your hand.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "rn6ff7:948",
+    "abilitiesHash": "g2sql8:1726",
     "nodes": [
       {
-        "id": "event_mxgt1szz_70634",
+        "id": "event_my74iqh1_1724",
         "kind": "event",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "abilityId": "librarian_patroller_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Create 2 random Magic Library \"Book\" to your hand. Add them to your hand. Overgold(1): Add a Magic Library unit that isn't Librarian Patroller from your Deck."
-        }
-      },
-      {
-        "id": "action_mxgt1szz_70635",
-        "kind": "action",
-        "x": 416,
-        "y": 48,
-        "data": {
-          "actionType": "create_token",
-          "value": 2,
-          "createMode": "pool",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt1szz_70637",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "toSide": "self",
-          "deckPosition": "bottom"
-        }
-      },
-      {
-        "id": "event_mxgt1szz_70640",
-        "kind": "event",
-        "x": 32,
-        "y": 512,
         "data": {
           "abilityId": "librarian_patroller_reaction_2",
           "category": "Reaction",
-          "trigger": "EffectActivated",
-          "text": "(Reaction) When you play a cost 1 support and send it to SY, Create a random Magic Library \"Book\". Add it to your hand.",
-          "minActivationsThisTurn": 2
+          "trigger": "CardPlayed",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "When you play a cost 1 support and send it to SY, Create a random Magic Library \"Book\". Add it to your hand."
         }
       },
       {
-        "id": "action_mxgt1szz_70641",
+        "id": "action_my74iqh1_1725",
         "kind": "action",
-        "x": 416,
-        "y": 464,
         "data": {
           "actionType": "create_token",
           "value": 1,
           "createMode": "pool",
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "intoMode": "card"
         }
       },
       {
-        "id": "action_mxgt1szz_70643",
+        "id": "action_my74iqh1_1727",
         "kind": "action",
-        "x": 800,
-        "y": 448,
         "data": {
           "actionType": "move_zone",
+          "target": "created_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "toZone": "HAND",
           "toSide": "self",
-          "deckPosition": "bottom"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "event_my74izn5_1730",
+        "kind": "event",
+        "data": {
+          "category": "Arrival",
+          "text": "Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead.",
+          "abilityId": "librarian_helper_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "overgold_hold_check_my74izn5_1733",
+        "kind": "overgold_hold_check"
+      },
+      {
+        "id": "filter_my74izn5_1734",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameText": "Book"
+        }
+      },
+      {
+        "id": "filter_my74izn5_1735",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Magic Library"
+        }
+      },
+      {
+        "id": "control_if_my74izn5_1736",
+        "kind": "control_if"
+      },
+      {
+        "id": "action_my74izn5_1737",
+        "kind": "action",
+        "data": {
+          "actionType": "create_token",
+          "createMode": "pool",
+          "value": "2",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "randomPick": true
+        }
+      },
+      {
+        "id": "action_my74izn5_1738",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "created_cards",
+          "toZone": "HAND",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
+        }
+      },
+      {
+        "id": "ui_modal_my74k2e7_1751",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my74k9vw_0_2ew",
+              "mode": "search",
+              "amountExpr": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_my74kihk_1753",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "action_my74knz8_1756",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "HAND"
+        }
+      },
+      {
+        "id": "filter_my74l973_1758",
+        "kind": "filter",
+        "data": {
+          "filterOp": "stat",
+          "statField": "base_cost",
+          "statOp": "==",
+          "statValue": "1"
+        }
+      },
+      {
+        "id": "filter_my74lkat_1760",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type",
+          "cardType": "support"
+        }
+      },
+      {
+        "id": "filter_my74nqof_2573",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_not_contains",
+          "nameText": "Librarian Patroller"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgt1szz_70634",
+        "from": "event_my74iqh1_1724",
         "fp": "execOut",
-        "to": "action_mxgt1szz_70635",
+        "to": "action_my74iqh1_1725",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1szz_70635",
+        "from": "action_my74iqh1_1725",
         "fp": "execOut",
-        "to": "action_mxgt1szz_70637",
+        "to": "action_my74iqh1_1727",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1szz_70635",
+        "from": "action_my74iqh1_1725",
         "fp": "targetOut",
-        "to": "action_mxgt1szz_70637",
+        "to": "action_my74iqh1_1727",
         "tp": "targetIn"
       },
       {
-        "from": "event_mxgt1szz_70640",
+        "from": "filter_my74izn5_1735",
+        "fp": "filterOut",
+        "to": "filter_my74izn5_1734",
+        "tp": "filterIn"
+      },
+      {
+        "from": "overgold_hold_check_my74izn5_1733",
+        "fp": "boolOut",
+        "to": "control_if_my74izn5_1736",
+        "tp": "condIn"
+      },
+      {
+        "from": "filter_my74izn5_1734",
+        "fp": "filterOut",
+        "to": "action_my74izn5_1737",
+        "tp": "filterIn"
+      },
+      {
+        "from": "action_my74izn5_1737",
         "fp": "execOut",
-        "to": "action_mxgt1szz_70641",
+        "to": "action_my74izn5_1738",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1szz_70641",
+        "from": "event_my74izn5_1730",
         "fp": "execOut",
-        "to": "action_mxgt1szz_70643",
+        "to": "action_my74izn5_1737",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1szz_70641",
+        "from": "action_my74izn5_1738",
+        "fp": "execOut",
+        "to": "control_if_my74izn5_1736",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my74izn5_1736",
+        "fp": "thenOut",
+        "to": "ui_modal_my74k2e7_1751",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my74izn5_1735",
+        "fp": "filterOut",
+        "to": "filter_my74kihk_1753",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my74k2e7_1751",
+        "fp": "execOut",
+        "to": "action_my74knz8_1756",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my74l973_1758",
+        "fp": "filterOut",
+        "to": "event_my74iqh1_1724",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my74lkat_1760",
+        "fp": "filterOut",
+        "to": "filter_my74l973_1758",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my74izn5_1734",
+        "fp": "filterOut",
+        "to": "action_my74iqh1_1725",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my74k2e7_1751",
         "fp": "targetOut",
-        "to": "action_mxgt1szz_70643",
+        "to": "action_my74knz8_1756",
         "tp": "targetIn"
+      },
+      {
+        "from": "filter_my74kihk_1753",
+        "fp": "filterOut",
+        "to": "filter_my74nqof_2573",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my74nqof_2573",
+        "fp": "filterOut",
+        "to": "ui_modal_my74k2e7_1751",
+        "tp": "filterIn"
       }
     ]
-  },
-  "effect": "Create 2 random Magic Library \"Book\" to your hand. Add them to your hand. Overgold(1): Add a Magic Library unit that isn't Librarian Patroller from your Deck. When you play a cost 1 support and send it to SY, Create a random Magic Library \"Book\". Add it to your hand."
+  }
 }
