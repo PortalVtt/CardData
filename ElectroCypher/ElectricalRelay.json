@@ -15,7 +15,9 @@
     {
       "id": "electrical_relay_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "run": [
         {
           "action": "counter",
@@ -23,15 +25,17 @@
           "value": 1
         }
       ],
-      "text": "Add 1 counters to this card."
+      "text": "Add 1 counters to this card.",
+      "textDisplayOnly": true
     },
     {
       "id": "electrical_relay_reaction_3",
       "type": "Reaction",
       "trigger": "CounterEvent",
-      "no_prompt": true,
-      "textDisplayOnly": true,
-      "require": "target_count('self') >= 1",
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
+      "triggerCounterDirection": "added",
       "run": [
         {
           "action": "counter",
@@ -40,22 +44,24 @@
         }
       ],
       "text": "When the allied Electro Cypher card in the adjacent lane of this card adds counters, add 1 counter to this card.",
-      "triggerCounterDirection": "added"
+      "textDisplayOnly": true
     },
     {
       "id": "kinetic_charger_action_2",
       "type": "Action",
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "flags": [
         "Instant"
       ],
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "snapshot_data",
           "snapshot_key": "c_before",
           "snapshot_mode": "value",
           "metric": "value",
-          "value": "target_stat('json:{\"select\":\"self\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'counters', 'sum')"
+          "value": "target_stat('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'counters', 'sum')"
         },
         {
           "action": "search",
@@ -63,6 +69,7 @@
           "from_zone": "WIRED",
           "target": {
             "select": "all_allies",
+            "where": "target.instanceId != source.instanceId",
             "target_spec": {
               "scope": {
                 "side": "ally",
@@ -77,14 +84,17 @@
               "lane": {
                 "kind": "any"
               },
-              "filter": {},
+              "filter": {
+                "exclude": {
+                  "self": true
+                }
+              },
               "pick": {
                 "policy": "all"
               },
               "order": {}
             },
-            "group": "Electro Cypher",
-            "where": "target.instanceId != source.instanceId"
+            "group": "Electro Cypher"
           },
           "to_zone": "NONE",
           "value": 1
@@ -100,95 +110,109 @@
           "value": "snapshot.c_before"
         }
       ],
-      "text": "Instant: Move all counters on this card to an allied Electro Cypher card."
+      "text": "Instant: Move all counters on this card to an allied Electro Cypher card.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1qwgb05:1645",
+    "abilitiesHash": "1sr9kwb:1795",
     "nodes": [
       {
-        "id": "event_mxgsoo0e_43186",
+        "id": "event_my7q2zjp_7",
         "kind": "event",
         "data": {
+          "abilityId": "electrical_relay_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Add 1 counters to this card.",
-          "abilityId": "electrical_relay_arrival_1"
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Add 1 counters to this card."
         }
       },
       {
-        "id": "action_mxgsoo0e_43187",
+        "id": "action_my7q2zjr_8",
         "kind": "action",
         "data": {
           "actionType": "counter",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card"
         }
       },
       {
-        "id": "event_mxgsoo0e_43200",
+        "id": "event_my7q2zjs_10",
         "kind": "event",
         "data": {
+          "abilityId": "electrical_relay_reaction_3",
           "category": "Reaction",
           "trigger": "CounterEvent",
-          "text": "(Reaction) When the allied Electro Cypher card in the adjacent lane of this card adds counters, add 1 counter to this card.",
-          "abilityId": "electrical_relay_reaction_3",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
           "triggerTurnOwner": "any",
           "triggerCounterDirection": "added",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "When the allied Electro Cypher card in the adjacent lane of this card adds counters, add 1 counter to this card.",
           "triggerMinAmount": 1,
-          "noPrompt": true,
           "useRequirePin": true
         }
       },
       {
-        "id": "action_mxgsoo0f_43201",
+        "id": "action_my7q2zjs_15",
         "kind": "action",
         "data": {
           "actionType": "counter",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card"
         }
       },
       {
-        "id": "event_my6824wp_1538",
+        "id": "event_my7q2zjt_17",
         "kind": "event",
         "data": {
+          "abilityId": "kinetic_charger_action_2",
           "category": "Action",
           "flags": [
             "Instant"
           ],
-          "text": "(Action) Instant: Move all counters on this card to an allied Electro Cypher card.",
-          "abilityId": "kinetic_charger_action_2"
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Instant: Move all counters on this card to an allied Electro Cypher card."
         }
       },
       {
-        "id": "snapshot_data_my6824wp_1539",
+        "id": "snapshot_data_my7q2zjt_18",
         "kind": "snapshot_data",
         "data": {
           "snapshotKey": "c_before",
           "snapshotMode": "value",
-          "metric": "value"
+          "metric": "value",
+          "value": "target_stat('json:{\"select\":\"self\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'counters', 'sum')"
         }
       },
       {
-        "id": "action_my6824wp_1540",
-        "kind": "action",
-        "data": {
-          "actionType": "counter",
-          "value": "1",
-          "batchArrival": "per_card"
-        }
-      },
-      {
-        "id": "target_read_my6824wp_1541",
-        "kind": "target_read",
-        "data": {
-          "readVariant": "value",
-          "prop": "counters"
-        }
-      },
-      {
-        "id": "target_select_my6824wp_1542",
+        "id": "target_select_my7q2zjt_20",
         "kind": "target_select",
         "data": {
+          "select": "self",
+          "where": "target.type == 'UNIT'",
           "targetSpec": {
             "scope": {
               "side": "self",
@@ -203,21 +227,38 @@
         }
       },
       {
-        "id": "ui_modal_my6824wp_1543",
+        "id": "target_read_my7q2zjt_21",
+        "kind": "target_read",
+        "data": {
+          "readVariant": "value",
+          "sourceMode": "wired",
+          "prop": "counters"
+        }
+      },
+      {
+        "id": "ui_modal_my7q2zjt_24",
         "kind": "ui_modal",
         "data": {
           "modalAction": "open",
+          "title": "Pick Card",
           "sections": [
             {
-              "amountExpr": 1,
               "id": "sec_my5p2e7o_0_i4g",
-              "mode": "search"
+              "mode": "search",
+              "fromZone": "WIRED",
+              "fromZones": [
+                "WIRED"
+              ],
+              "amountExpr": 1,
+              "countMode": "exact",
+              "exactCount": true,
+              "costFilterMode": "none"
             }
           ]
         }
       },
       {
-        "id": "target_select_my6824wp_1544",
+        "id": "target_select_my7q2zjt_26",
         "kind": "target_select",
         "data": {
           "targetSpec": {
@@ -230,12 +271,17 @@
             },
             "pick": {
               "policy": "all"
+            },
+            "filter": {
+              "exclude": {
+                "self": true
+              }
             }
           }
         }
       },
       {
-        "id": "filter_my6824wp_1545",
+        "id": "filter_my7q2zjt_27",
         "kind": "filter",
         "data": {
           "filterOp": "group",
@@ -243,141 +289,161 @@
         }
       },
       {
-        "id": "filter_my6824wp_1546",
+        "id": "filter_my7q2zjt_29",
         "kind": "filter",
         "data": {
-          "filterOp": "exclude"
+          "filterOp": "exclude",
+          "excludeTarget": "self"
         }
       },
       {
-        "id": "math_expr_my6824wp_1547",
-        "kind": "math_expr",
-        "data": {
-          "mathOp": "negate"
-        }
-      },
-      {
-        "id": "action_my6824wp_1548",
+        "id": "action_my7q2zjt_32",
         "kind": "action",
         "data": {
           "actionType": "counter",
-          "value": "1",
-          "batchArrival": "per_card"
+          "value": "neg(snapshot.c_before)",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "count": null
         }
       },
       {
-        "id": "target_read_my686bmy_38",
-        "kind": "target_read",
+        "id": "let_var_my7q2zju_34",
+        "kind": "let_var",
         "data": {
-          "readVariant": "bool",
-          "boolMode": "exists"
+          "builderMode": "raw",
+          "leftOperand": "source.atk",
+          "mathOp": "none",
+          "rightOperand": "1",
+          "scaleOperand": "2",
+          "formula": "neg(snapshot.c_before)"
+        }
+      },
+      {
+        "id": "action_my7q2zju_36",
+        "kind": "action",
+        "data": {
+          "actionType": "counter",
+          "target": "searched_cards",
+          "value": "snapshot.c_before",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "count": null
+        }
+      },
+      {
+        "id": "board_data_my7q2zju_39",
+        "kind": "board_data",
+        "data": {
+          "field": "snapshot.c_before"
+        }
+      },
+      {
+        "id": "lane_filter_my7q3h9a_41",
+        "kind": "lane_filter",
+        "data": {
+          "laneUiMode": "rule",
+          "laneFilterKind": "adjacent"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsoo0e_43186",
+        "from": "event_my7q2zjp_7",
         "fp": "execOut",
-        "to": "action_mxgsoo0e_43187",
+        "to": "action_my7q2zjr_8",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgsoo0e_43200",
+        "from": "event_my7q2zjs_10",
         "fp": "execOut",
-        "to": "action_mxgsoo0f_43201",
+        "to": "action_my7q2zjs_15",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_my6824wp_1538",
+        "from": "event_my7q2zjt_17",
         "fp": "execOut",
-        "to": "snapshot_data_my6824wp_1539",
+        "to": "snapshot_data_my7q2zjt_18",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "target_read_my6824wp_1541",
+        "from": "target_select_my7q2zjt_20",
+        "fp": "targetOut",
+        "to": "target_read_my7q2zjt_21",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_my7q2zjt_21",
         "fp": "varOut",
-        "to": "snapshot_data_my6824wp_1539",
+        "to": "snapshot_data_my7q2zjt_18",
         "tp": "valIn"
       },
       {
-        "from": "target_select_my6824wp_1542",
-        "fp": "targetOut",
-        "to": "target_read_my6824wp_1541",
-        "tp": "targetIn"
-      },
-      {
-        "from": "snapshot_data_my6824wp_1539",
+        "from": "snapshot_data_my7q2zjt_18",
         "fp": "execOut",
-        "to": "ui_modal_my6824wp_1543",
+        "to": "ui_modal_my7q2zjt_24",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "filter_my6824wp_1545",
-        "fp": "filterOut",
-        "to": "target_select_my6824wp_1544",
-        "tp": "filterIn"
-      },
-      {
-        "from": "target_select_my6824wp_1544",
+        "from": "target_select_my7q2zjt_26",
         "fp": "targetOut",
-        "to": "filter_my6824wp_1546",
+        "to": "filter_my7q2zjt_27",
         "tp": "targetIn"
       },
       {
-        "from": "filter_my6824wp_1546",
+        "from": "filter_my7q2zjt_27",
         "fp": "targetOut",
-        "to": "ui_modal_my6824wp_1543",
+        "to": "filter_my7q2zjt_29",
         "tp": "targetIn"
       },
       {
-        "from": "ui_modal_my6824wp_1543",
+        "from": "filter_my7q2zjt_29",
+        "fp": "targetOut",
+        "to": "ui_modal_my7q2zjt_24",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ui_modal_my7q2zjt_24",
         "fp": "execOut",
-        "to": "action_my6824wp_1540",
+        "to": "action_my7q2zjt_32",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "snapshot_data_my6824wp_1539",
-        "fp": "valOut",
-        "to": "math_expr_my6824wp_1547",
-        "tp": "valIn1"
-      },
-      {
-        "from": "math_expr_my6824wp_1547",
+        "from": "let_var_my7q2zju_34",
         "fp": "varOut",
-        "to": "action_my6824wp_1540",
+        "to": "action_my7q2zjt_32",
         "tp": "valIn"
       },
       {
-        "from": "ui_modal_my6824wp_1543",
-        "fp": "targetOut",
-        "to": "action_my6824wp_1548",
-        "tp": "targetIn"
-      },
-      {
-        "from": "snapshot_data_my6824wp_1539",
-        "fp": "valOut",
-        "to": "action_my6824wp_1548",
-        "tp": "valIn"
-      },
-      {
-        "from": "action_my6824wp_1540",
+        "from": "action_my7q2zjt_32",
         "fp": "execOut",
-        "to": "action_my6824wp_1548",
+        "to": "action_my7q2zju_36",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "target_read_my686bmy_38",
-        "fp": "boolOut",
-        "to": "event_mxgsoo0e_43200",
-        "tp": "condIn"
+        "from": "ui_modal_my7q2zjt_24",
+        "fp": "targetOut",
+        "to": "action_my7q2zju_36",
+        "tp": "targetIn"
+      },
+      {
+        "from": "board_data_my7q2zju_39",
+        "fp": "varOut",
+        "to": "action_my7q2zju_36",
+        "tp": "valIn"
+      },
+      {
+        "from": "lane_filter_my7q3h9a_41",
+        "fp": "laneOut",
+        "to": "event_my7q2zjs_10",
+        "tp": "laneIn"
       }
     ]
-  },
-  "effect": "Add 1 counters to this card. Instant: Move all counters on this card to an allied Electro Cypher card. When the allied Electro Cypher card in the adjacent lane of this card adds counters, add 1 counter to this card."
+  }
 }
