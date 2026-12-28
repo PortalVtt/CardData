@@ -11,20 +11,31 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17292995305817578636/FB9973C3219F8BA4883AFA41CAEC86B9A865316F/",
   "abilities": [
     {
-      "id": "book_of_double_play_1",
+      "id": "book-of-burning_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
+      "require": {
+        "any": [
+          "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1",
+          "zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit') >= 1"
+        ]
+      },
       "run": [
         {
-          "if": "commander.scrapyard_count >= 1",
+          "if": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1",
           "then": [
             {
               "action": "search",
+              "step_id": "sec_my78y446_0_50u",
               "from_zone": "SCRAPYARD",
               "to_zone": "NONE",
               "value": 1,
               "search_pool": {
-                "name": "Book of Double"
+                "card_names": [
+                  "$expr:source.name"
+                ]
               }
             },
             {
@@ -35,52 +46,90 @@
             {
               "action": "move_zone",
               "target": "self",
-              "to_zone": "VOID",
-              "to_side": "self"
+              "to_zone": "VOID"
             }
           ],
           "else": [
             {
+              "action": "open_ui_modal",
+              "modalId": "ui_modal_my7b5ms6_5062",
+              "uiSteps": [
+                {
+                  "id": "sec_my7b5p7e_0_exq",
+                  "mode": "target",
+                  "exactCount": true,
+                  "targetSelector": {
+                    "select": "all_allies",
+                    "where": "target.type == 'UNIT'",
+                    "target_spec": {
+                      "scope": {
+                        "side": "ally",
+                        "kinds": [
+                          "unit"
+                        ],
+                        "zones": [
+                          "board"
+                        ]
+                      },
+                      "lane": {
+                        "kind": "any"
+                      },
+                      "filter": {},
+                      "pick": {
+                        "policy": "all"
+                      },
+                      "order": {}
+                    }
+                  }
+                }
+              ],
+              "midChain": true
+            },
+            {
               "action": "modify_attacks",
-              "target": "any_ally",
+              "target": "target",
               "attack_op": "add",
               "value": 1
             }
           ]
         }
       ],
-      "text": "If you have a Book of Double in your SY, add it to your hand then void this card. If you don't have. Target an allied unit, It gain 1 attack."
+      "text": "If you have a Book of Double in your SY, add it to your hand then void this card. If you don't have. Target an allied unit, It gain 1 attack.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1hbzqkk:614",
+    "abilitiesHash": "1q5er13:1399",
     "nodes": [
       {
-        "id": "event_mxgt1nsw_68840",
+        "id": "event_my7b4v2y_5007",
         "kind": "event",
-        "x": 32,
-        "y": 32,
         "data": {
-          "abilityId": "book_of_double_play_1",
+          "abilityId": "book-of-burning_play_1",
           "category": "Play",
-          "text": "If you have a Book of Double in your SY, add it to your hand then void this card. \nIf you don't have. Target an allied unit, It gain 1 attack."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "If you have a Book of Double in your SY, add it to your hand then void this card. If you don't have. Target an allied unit, It gain 1 attack."
         }
       },
       {
-        "id": "control_if_mxgt1nsw_68841",
+        "id": "control_if_my7b548g_5031",
         "kind": "control_if",
-        "x": 800,
-        "y": 144,
         "data": {
-          "condition": "commander.scrapyard_count >= 1"
+          "condition": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1"
         }
       },
       {
-        "id": "cond_compare_mxgt1nsw_68843",
+        "id": "cond_compare_my7b548g_5032",
         "kind": "cond_compare",
-        "x": 416,
-        "y": 272,
         "data": {
           "left": "0",
           "op": ">=",
@@ -88,132 +137,258 @@
         }
       },
       {
-        "id": "board_data_mxgt1nsw_68845",
+        "id": "zone_read_my7b548g_5033",
+        "kind": "zone_read"
+      },
+      {
+        "id": "ui_modal_my7b548g_5034",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_my78y446_0_50u",
+              "mode": "search",
+              "fromZone": "SCRAPYARD",
+              "fromZones": [
+                "SCRAPYARD"
+              ],
+              "amountExpr": 1,
+              "countMode": "exact",
+              "exactCount": true,
+              "poolCardNames": "$expr:source.name",
+              "costFilterMode": "none"
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_my7b548g_5035",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact"
+        }
+      },
+      {
+        "id": "board_data_my7b548g_5036",
         "kind": "board_data",
-        "x": 32,
-        "y": 288,
         "data": {
-          "field": "commander.scrapyard_count"
+          "field": "source.name"
         }
       },
       {
-        "id": "action_mxgt1nsw_68847",
+        "id": "action_my7b548g_5037",
         "kind": "action",
-        "x": 1184,
-        "y": 96,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolNameContains": "Book of Double",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt1nsw_68849",
-        "kind": "action",
-        "x": 1568,
-        "y": 96,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "action_mxgt1nsw_68852",
-        "kind": "action",
-        "x": 1952,
-        "y": 112,
-        "data": {
-          "actionType": "move_zone",
+          "target": "searched_cards",
           "value": 1,
           "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "VOID",
-          "toSide": "self",
+          "toZone": "HAND",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
           "costDelta": 0
         }
       },
       {
-        "id": "action_mxgt1nsw_68854",
+        "id": "action_my7b548g_5038",
         "kind": "action",
-        "x": 1184,
-        "y": 480,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "toZone": "VOID",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "zone_read_my7b548g_5039",
+        "kind": "zone_read",
+        "data": {
+          "zone": "BATTLEFIELD",
+          "zones": [
+            "BATTLEFIELD"
+          ]
+        }
+      },
+      {
+        "id": "filter_my7b548g_5040",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "cond_compare_my7b548g_5042",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "cond_logic_my7b548g_5043",
+        "kind": "cond_logic",
+        "data": {
+          "logicOp": "any"
+        }
+      },
+      {
+        "id": "ui_modal_my7b5ms6_5062",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my7b5p7e_0_exq",
+              "mode": "target",
+              "target": "all_allies",
+              "minCount": 1,
+              "maxCount": 1,
+              "exactCount": true,
+              "targetSpec": {
+                "scope": {
+                  "side": "ally",
+                  "kinds": [
+                    "unit"
+                  ]
+                },
+                "pick": {
+                  "policy": "all"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_my7b6aea_5064",
+        "kind": "action",
         "data": {
           "actionType": "modify_attacks",
-          "target": "any_ally",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "value": "1"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgt1nsw_68840",
-        "fp": "execOut",
-        "to": "control_if_mxgt1nsw_68841",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgt1nsw_68843",
+        "from": "cond_compare_my7b548g_5032",
         "fp": "boolOut",
-        "to": "control_if_mxgt1nsw_68841",
+        "to": "control_if_my7b548g_5031",
         "tp": "condIn"
       },
       {
-        "from": "board_data_mxgt1nsw_68845",
+        "from": "zone_read_my7b548g_5033",
         "fp": "varOut",
-        "to": "cond_compare_mxgt1nsw_68843",
+        "to": "cond_compare_my7b548g_5032",
         "tp": "leftIn"
       },
       {
-        "from": "control_if_mxgt1nsw_68841",
+        "from": "control_if_my7b548g_5031",
         "fp": "thenOut",
-        "to": "action_mxgt1nsw_68847",
+        "to": "ui_modal_my7b548g_5034",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1nsw_68847",
+        "from": "board_data_my7b548g_5036",
+        "fp": "varOut",
+        "to": "filter_my7b548g_5035",
+        "tp": "valIn"
+      },
+      {
+        "from": "filter_my7b548g_5035",
+        "fp": "filterOut",
+        "to": "ui_modal_my7b548g_5034",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my7b548g_5034",
         "fp": "execOut",
-        "to": "action_mxgt1nsw_68849",
+        "to": "action_my7b548g_5037",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1nsw_68847",
+        "from": "ui_modal_my7b548g_5034",
         "fp": "targetOut",
-        "to": "action_mxgt1nsw_68849",
+        "to": "action_my7b548g_5037",
         "tp": "targetIn"
       },
       {
-        "from": "action_mxgt1nsw_68849",
+        "from": "action_my7b548g_5037",
         "fp": "execOut",
-        "to": "action_mxgt1nsw_68852",
+        "to": "action_my7b548g_5038",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "control_if_mxgt1nsw_68841",
-        "fp": "elseOut",
-        "to": "action_mxgt1nsw_68854",
+        "from": "filter_my7b548g_5035",
+        "fp": "filterOut",
+        "to": "zone_read_my7b548g_5033",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my7b548g_5040",
+        "fp": "filterOut",
+        "to": "zone_read_my7b548g_5039",
+        "tp": "filterIn"
+      },
+      {
+        "from": "zone_read_my7b548g_5039",
+        "fp": "varOut",
+        "to": "cond_compare_my7b548g_5042",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my7b548g_5032",
+        "fp": "boolOut",
+        "to": "cond_logic_my7b548g_5043",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_compare_my7b548g_5042",
+        "fp": "boolOut",
+        "to": "cond_logic_my7b548g_5043",
+        "tp": "condIn2"
+      },
+      {
+        "from": "event_my7b4v2y_5007",
+        "fp": "execOut",
+        "to": "control_if_my7b548g_5031",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "cond_logic_my7b548g_5043",
+        "fp": "boolOut",
+        "to": "event_my7b4v2y_5007",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_my7b548g_5031",
+        "fp": "elseOut",
+        "to": "ui_modal_my7b5ms6_5062",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my7b5ms6_5062",
+        "fp": "execOut",
+        "to": "action_my7b6aea_5064",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my7b5ms6_5062",
+        "fp": "targetOut",
+        "to": "action_my7b6aea_5064",
+        "tp": "targetIn"
       }
     ]
-  },
-  "effect": "If you have a Book of Double in your SY, add it to your hand then void this card. If you don't have. Target an allied unit, It gain 1 attack."
+  }
 }

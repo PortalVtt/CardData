@@ -13,152 +13,381 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12152999738755589125/83D2C539FAD32362A59584C271AC96905A2BF682/",
   "abilities": [
     {
-      "id": "grand_magic_library_arrival_1",
-      "type": "Arrival",
-      "textDisplayOnly": true,
-      "run": [
-        {
-          "action": "create_token",
-          "create_pool": {
-            "token_mode": "tokens_only",
-            "random": true,
-            "group": "Magic Library"
-          },
-          "to_zone": "NONE",
-          "value": 3
-        },
-        {
-          "action": "move_zone",
-          "target": "created_cards",
-          "to_zone": "HAND",
-          "to_side": "self"
-        }
-      ],
-      "text": "Create 3 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 3 of 5 instead."
-    },
-    {
       "id": "grand_magic_library_reaction_2",
       "type": "Reaction",
-      "trigger": "EffectActivated",
-      "textDisplayOnly": true,
+      "trigger": "CardPlayed",
+      "triggerFilter": {
+        "group": "Magic Library",
+        "name": "Book"
+      },
       "run": [
         {
           "action": "recover_die",
           "value": 1
         }
       ],
-      "text": "Whenever you play a Magic Library \"Book\" and send it to the void, recover 1 dice."
-    },
-    {
-      "id": "grand_magic_library_passive_3",
-      "type": "Passive",
-      "text": "Whenever you play a Magic Library \"Book\" and send it to the void, recover 1 dice."
+      "text": "Whenever you play a Magic Library \"Book\" and send it to the void, recover 1 dice.",
+      "textDisplayOnly": true
     },
     {
       "id": "grand_magic_library_unique_4",
       "type": "Unique",
-      "text": "This card can't be deploy if you have an allied Grand Magic Library."
+      "aura": {
+        "target": "all_allies",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "hand_play_restriction",
+        "restrictSide": "self",
+        "restrictAction": "deploy_only",
+        "lockMode": "only_matching",
+        "exceptGroups": [
+          "Grand Magic Library"
+        ]
+      },
+      "text": "This card can't be deploy if you have an allied Grand Magic Library.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "librarian_helper_arrival_1",
+      "type": "Arrival",
+      "run": [
+        {
+          "if": "context.holding_overgold >= 1",
+          "then": [
+            {
+              "action": "create_token",
+              "selection_mode": "choose",
+              "token_mode": "tokens_only",
+              "create_pool": {
+                "token_mode": "tokens_only",
+                "random": false,
+                "group": "Magic Library",
+                "name": "Book"
+              },
+              "group": "Magic Library",
+              "subtype": "Book",
+              "pool_size": 3,
+              "select_count": 3,
+              "pool_filter": {
+                "group": "Magic Library",
+                "name": "Book"
+              },
+              "to_zone": "NONE",
+              "value": 3
+            },
+            {
+              "action": "move_zone",
+              "target": "created_cards",
+              "to_zone": "HAND",
+              "to_side": "self"
+            }
+          ],
+          "else": [
+            {
+              "action": "create_token",
+              "selection_mode": "random",
+              "token_mode": "tokens_only",
+              "create_pool": {
+                "token_mode": "tokens_only",
+                "random": true,
+                "group": "Magic Library",
+                "name": "Book"
+              },
+              "group": "Magic Library",
+              "subtype": "Book",
+              "pool_filter": {
+                "group": "Magic Library",
+                "name": "Book"
+              },
+              "to_zone": "NONE",
+              "value": 3
+            },
+            {
+              "action": "move_zone",
+              "target": "created_cards",
+              "to_zone": "HAND",
+              "to_side": "self"
+            }
+          ]
+        }
+      ],
+      "text": "Create 3 random Magic Library \"Book\". Add it to your hand.  Overgold(1): Create 3 of 5 instead.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "iqq7wf:676",
+    "abilitiesHash": "16oswf:1687",
     "nodes": [
       {
-        "id": "event_mxgt1tt5_70823",
+        "id": "event_my77laav_13",
         "kind": "event",
-        "x": 32,
-        "y": 96,
         "data": {
-          "abilityId": "grand_magic_library_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Create 3 random Magic Library \"Book\". Add it to your hand.  Overgold(1): Create 3 of 5 instead."
-        }
-      },
-      {
-        "id": "action_mxgt1tt5_70824",
-        "kind": "action",
-        "x": 416,
-        "y": 48,
-        "data": {
-          "actionType": "create_token",
-          "value": 3,
-          "createMode": "pool",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt1tt5_70826",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "toSide": "self",
-          "deckPosition": "bottom"
-        }
-      },
-      {
-        "id": "event_mxgt1tt5_70829",
-        "kind": "event",
-        "x": 32,
-        "y": 464,
-        "data": {
-          "abilityId": "grand_magic_library_reaction_2",
           "category": "Reaction",
-          "trigger": "EffectActivated",
-          "text": "(Passive) Whenever you play a Magic Library \"Book\" and send it to the void, recover 1 dice.",
-          "minActivationsThisTurn": 2
+          "trigger": "CardPlayed",
+          "text": "Whenever you play a Magic Library \"Book\" and send it to the void, recover 1 dice.",
+          "abilityId": "grand_magic_library_reaction_2",
+          "canSkip": true,
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_mxgt1tt5_70830",
+        "id": "action_my77laav_14",
         "kind": "action",
-        "x": 416,
-        "y": 448,
         "data": {
           "actionType": "recover_die",
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
+        }
+      },
+      {
+        "id": "event_my77laaw_17",
+        "kind": "event",
+        "data": {
+          "category": "Unique",
+          "text": "This card can't be deploy if you have an allied Grand Magic Library.",
+          "abilityId": "grand_magic_library_unique_4",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "event_my77lf5k_18",
+        "kind": "event",
+        "data": {
+          "category": "Arrival",
+          "text": "Create 3 random Magic Library \"Book\". Add it to your hand.  Overgold(1): Create 3 of 5 instead.",
+          "abilityId": "librarian_helper_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my77lf5k_19",
+        "kind": "action",
+        "data": {
+          "actionType": "create_token",
+          "createMode": "pool",
+          "value": "3",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "randomPick": true
+        }
+      },
+      {
+        "id": "action_my77lf5k_20",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "created_cards",
+          "toZone": "HAND",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
+        }
+      },
+      {
+        "id": "overgold_hold_check_my77lf5k_21",
+        "kind": "overgold_hold_check"
+      },
+      {
+        "id": "filter_my77lf5k_22",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameText": "Book"
+        }
+      },
+      {
+        "id": "filter_my77lf5k_23",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Magic Library"
+        }
+      },
+      {
+        "id": "control_if_my77lf5k_24",
+        "kind": "control_if"
+      },
+      {
+        "id": "action_my77lf5k_25",
+        "kind": "action",
+        "data": {
+          "actionType": "create_token",
+          "createMode": "pool",
+          "selectionMode": "choose",
+          "value": "3",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card"
+        }
+      },
+      {
+        "id": "action_my77lf5k_26",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "created_cards",
+          "toZone": "HAND",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
+        }
+      },
+      {
+        "id": "aura_my77n8pf_37",
+        "kind": "aura",
+        "data": {
+          "subMode": "hand_play_restriction",
+          "restrictionRule": "unaffectedByField",
+          "restrictions": {
+            "unaffectedByField": true
+          },
+          "restrictSide": "self",
+          "restrictAction": "deploy_only",
+          "exceptGroups": "Grand Magic Library",
+          "lockMode": "only_matching"
+        }
+      },
+      {
+        "id": "filter_my77pe2i_39",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameText": "Book"
+        }
+      },
+      {
+        "id": "filter_my77q86d_41",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Magic Library"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgt1tt5_70823",
+        "from": "event_my77laav_13",
         "fp": "execOut",
-        "to": "action_mxgt1tt5_70824",
+        "to": "action_my77laav_14",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1tt5_70824",
+        "from": "action_my77lf5k_19",
         "fp": "execOut",
-        "to": "action_mxgt1tt5_70826",
+        "to": "action_my77lf5k_20",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1tt5_70824",
+        "from": "action_my77lf5k_19",
         "fp": "targetOut",
-        "to": "action_mxgt1tt5_70826",
+        "to": "action_my77lf5k_20",
         "tp": "targetIn"
       },
       {
-        "from": "event_mxgt1tt5_70829",
+        "from": "filter_my77lf5k_22",
+        "fp": "filterOut",
+        "to": "action_my77lf5k_19",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my77lf5k_23",
+        "fp": "filterOut",
+        "to": "filter_my77lf5k_22",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_my77lf5k_18",
         "fp": "execOut",
-        "to": "action_mxgt1tt5_70830",
+        "to": "control_if_my77lf5k_24",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "overgold_hold_check_my77lf5k_21",
+        "fp": "boolOut",
+        "to": "control_if_my77lf5k_24",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_my77lf5k_24",
+        "fp": "elseOut",
+        "to": "action_my77lf5k_19",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my77lf5k_22",
+        "fp": "filterOut",
+        "to": "action_my77lf5k_25",
+        "tp": "filterIn"
+      },
+      {
+        "from": "action_my77lf5k_25",
+        "fp": "execOut",
+        "to": "action_my77lf5k_26",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my77lf5k_24",
+        "fp": "thenOut",
+        "to": "action_my77lf5k_25",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my77laaw_17",
+        "fp": "execOut",
+        "to": "aura_my77n8pf_37",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my77pe2i_39",
+        "fp": "filterOut",
+        "to": "event_my77laav_13",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my77q86d_41",
+        "fp": "filterOut",
+        "to": "filter_my77pe2i_39",
+        "tp": "filterIn"
       }
     ]
-  },
-  "effect": "Create 3 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 3 of 5 instead. Whenever you play a Magic Library \"Book\" and send it to the void, recover 1 dice. This card can't be deploy if you have an allied Grand Magic Library."
+  }
 }

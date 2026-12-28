@@ -10,24 +10,46 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2483255848379124015/3B584507FD336C74E11573A69EB1C992F8BC7B89/",
   "abilities": [
     {
-      "id": "library_redestruct_play_1",
+      "id": "library_renew_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "require": "zone_extract('self', 'SCRAPYARD', 'count', 'group=Magic Library;name_contains=Book') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_search_3",
+          "mode": "search",
+          "title": "Pick Card",
+          "amountExpr": "zone_extract('self', 'SCRAPYARD', 'count', 'group=Magic Library;name_contains=Book')",
+          "minCount": 0,
+          "maxCount": "zone_extract('self', 'SCRAPYARD', 'count', 'group=Magic Library;name_contains=Book')",
+          "countMode": "up_to",
+          "upTo": true,
+          "fromZone": "SCRAPYARD",
+          "searchPool": {
+            "group": "Magic Library",
+            "name": "Book"
+          }
+        }
+      ],
       "run": [
         {
-          "action": "snapshot_data",
-          "snapshot_key": "sy_rd",
-          "snapshot_mode": "board_data",
-          "metric": "scrapyard_count"
-        },
-        {
           "action": "search",
+          "step_id": "sec_search_3",
           "from_zone": "SCRAPYARD",
           "to_zone": "NONE",
-          "value": 99,
+          "value": "zone_extract('self', 'SCRAPYARD', 'count', 'group=Magic Library;name_contains=Book')",
+          "count_mode": "up_to",
+          "up_to": true,
           "search_pool": {
-            "group": "Magic Library"
+            "group": "Magic Library",
+            "name": "Book"
           }
+        },
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "snap_1",
+          "snapshot_mode": "target_stats",
+          "metric": "count",
+          "target": "searched_cards"
         },
         {
           "action": "move_zone",
@@ -36,167 +58,238 @@
         },
         {
           "action": "damage",
-          "target": "any_enemy",
-          "value": "snapshot.sy_rd - commander.scrapyard_count"
+          "target": {
+            "select": "any_enemy",
+            "pick_policy": "player",
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit",
+                  "building"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            }
+          },
+          "value": "snapshot.snap_1.count"
         }
       ],
-      "text": "Send any Magic Library \"Book\" from your SY to the void, then deal damage to an enemy card equal to its sent."
+      "text": "Card(1): Add a Magic Library \"Book\" from your SY to your hand.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "aqkbgw:579",
+    "abilitiesHash": "vbcdef:1378",
     "nodes": [
       {
-        "id": "event_mxgt1vd8_71197",
+        "id": "event_my78gh3y_3102",
         "kind": "event",
-        "x": 32,
-        "y": 96,
         "data": {
           "category": "Play",
-          "text": "Send any Magic Library \"Book\" from your SY to the void, then deal damage to an enemy card equal to its sent.",
-          "abilityId": "library_redestruct_play_1"
+          "text": "Card(1): Add a Magic Library \"Book\" from your SY to your hand.",
+          "abilityId": "library_renew_play_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "snapshot_data_mxgt1vd8_71198",
-        "kind": "snapshot_data",
-        "x": 416,
-        "y": 80,
+        "id": "ui_modal_my78gh3y_3103",
+        "kind": "ui_modal",
         "data": {
-          "snapshotKey": "sy_rd",
-          "snapshotMode": "board_data",
-          "metric": "scrapyard_count"
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "amountExpr": 1,
+              "fromZone": "SCRAPYARD",
+              "fromZones": [
+                "SCRAPYARD"
+              ],
+              "filterGroup": "Magic Library",
+              "id": "sec_search_3",
+              "mode": "search",
+              "countMode": "up_to",
+              "costFilterMode": "none",
+              "upTo": true
+            }
+          ]
         }
       },
       {
-        "id": "action_mxgt1vd8_71200",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
+        "id": "filter_my78gh3y_3104",
+        "kind": "filter",
         "data": {
-          "actionType": "search",
-          "fromZone": "SCRAPYARD",
-          "value": 99,
-          "poolGroup": "Magic Library",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "filterOp": "group",
+          "group": "Magic Library"
         }
       },
       {
-        "id": "action_mxgt1vd8_71202",
+        "id": "action_my78gh3y_3105",
         "kind": "action",
-        "x": 1184,
-        "y": 48,
         "data": {
           "actionType": "move_zone",
           "fromZone": "SCRAPYARD",
-          "toZone": "VOID"
+          "target": "searched_cards",
+          "toZone": "VOID",
+          "costDelta": 0,
+          "value": 1,
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "action_mxgt1vd8_71205",
+        "id": "filter_my78gh3y_3107",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameText": "Book"
+        }
+      },
+      {
+        "id": "cond_compare_my78gh3y_3108",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_my78gh3y_3109",
+        "kind": "zone_read"
+      },
+      {
+        "id": "snapshot_data_my78id9z_3128",
+        "kind": "snapshot_data",
+        "data": {
+          "snapshotMode": "target_stats",
+          "metric": "count"
+        }
+      },
+      {
+        "id": "action_my78j0y3_3135",
         "kind": "action",
-        "x": 1568,
-        "y": 272,
         "data": {
           "actionType": "damage",
           "target": "any_enemy",
-          "value": "snapshot.sy_rd - commander.scrapyard_count",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "math_expr_mxgt1vd8_71207",
-        "kind": "math_expr",
-        "x": 1184,
-        "y": 512,
-        "data": {
-          "mathOp": "sub",
-          "valA": "0",
-          "valB": "0"
-        }
-      },
-      {
-        "id": "board_data_mxgt1vd8_71209",
-        "kind": "board_data",
-        "x": 800,
-        "y": 416,
-        "data": {
-          "field": "snapshot.sy_rd"
-        }
-      },
-      {
-        "id": "board_data_mxgt1vd8_71211",
-        "kind": "board_data",
-        "x": 800,
-        "y": 656,
-        "data": {
-          "field": "commander.scrapyard_count"
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgt1vd8_71197",
+        "from": "filter_my78gh3y_3104",
+        "fp": "filterOut",
+        "to": "filter_my78gh3y_3107",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my78gh3y_3107",
+        "fp": "filterOut",
+        "to": "ui_modal_my78gh3y_3103",
+        "tp": "filterIn"
+      },
+      {
+        "from": "zone_read_my78gh3y_3109",
+        "fp": "varOut",
+        "to": "cond_compare_my78gh3y_3108",
+        "tp": "leftIn"
+      },
+      {
+        "from": "filter_my78gh3y_3107",
+        "fp": "filterOut",
+        "to": "zone_read_my78gh3y_3109",
+        "tp": "filterIn"
+      },
+      {
+        "from": "cond_compare_my78gh3y_3108",
+        "fp": "boolOut",
+        "to": "event_my78gh3y_3102",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_my78gh3y_3102",
         "fp": "execOut",
-        "to": "snapshot_data_mxgt1vd8_71198",
+        "to": "ui_modal_my78gh3y_3103",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "snapshot_data_mxgt1vd8_71198",
+        "from": "zone_read_my78gh3y_3109",
+        "fp": "varOut",
+        "to": "ui_modal_my78gh3y_3103",
+        "tp": "countIn"
+      },
+      {
+        "from": "ui_modal_my78gh3y_3103",
         "fp": "execOut",
-        "to": "action_mxgt1vd8_71200",
+        "to": "snapshot_data_my78id9z_3128",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1vd8_71200",
-        "fp": "execOut",
-        "to": "action_mxgt1vd8_71202",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt1vd8_71200",
+        "from": "ui_modal_my78gh3y_3103",
         "fp": "targetOut",
-        "to": "action_mxgt1vd8_71202",
+        "to": "snapshot_data_my78id9z_3128",
         "tp": "targetIn"
       },
       {
-        "from": "action_mxgt1vd8_71202",
+        "from": "snapshot_data_my78id9z_3128",
         "fp": "execOut",
-        "to": "action_mxgt1vd8_71205",
+        "to": "action_my78gh3y_3105",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "math_expr_mxgt1vd8_71207",
-        "fp": "varOut",
-        "to": "action_mxgt1vd8_71205",
+        "from": "ui_modal_my78gh3y_3103",
+        "fp": "targetOut",
+        "to": "action_my78gh3y_3105",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_my78gh3y_3105",
+        "fp": "execOut",
+        "to": "action_my78j0y3_3135",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_my78id9z_3128",
+        "fp": "valOut",
+        "to": "action_my78j0y3_3135",
         "tp": "valIn"
-      },
-      {
-        "from": "board_data_mxgt1vd8_71209",
-        "fp": "varOut",
-        "to": "math_expr_mxgt1vd8_71207",
-        "tp": "valIn1"
-      },
-      {
-        "from": "board_data_mxgt1vd8_71211",
-        "fp": "varOut",
-        "to": "math_expr_mxgt1vd8_71207",
-        "tp": "valIn2"
       }
     ]
-  },
-  "effect": "Send any Magic Library \"Book\" from your SY to the void, then deal damage to an enemy card equal to its sent."
+  }
 }

@@ -12,20 +12,40 @@
     {
       "id": "library_restock_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "pay": {
-        "cost": 1,
+        "cost": "X",
         "forced": true
       },
+      "require": "zone_extract('self', 'SCRAPYARD', 'count', 'group=Magic Library;name_contains=Book') >= 2",
+      "ui_steps": [
+        {
+          "id": "sec_my7802b5_0_lzi",
+          "mode": "pay",
+          "costType": "X",
+          "amountExpr": "X"
+        }
+      ],
       "run": [
         {
           "action": "search",
+          "step_id": "sec_my781ksy_0_9vt",
           "from_zone": "SCRAPYARD",
           "to_zone": "NONE",
-          "value": "2 + board.total_paid",
+          "value": "X + 2",
           "search_pool": {
-            "group": "Magic Library"
+            "group": "Magic Library",
+            "name": "Book"
           }
+        },
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "snap_1",
+          "snapshot_mode": "target_stats",
+          "metric": "count",
+          "target": "searched_cards"
         },
         {
           "action": "move_zone",
@@ -34,216 +54,271 @@
         },
         {
           "action": "create_token",
+          "selection_mode": "random",
+          "token_mode": "tokens_only",
           "create_pool": {
             "token_mode": "tokens_only",
             "random": true,
-            "group": "Magic Library"
+            "group": "Magic Library",
+            "name": "Book"
+          },
+          "group": "Magic Library",
+          "subtype": "Book",
+          "pool_filter": {
+            "group": "Magic Library",
+            "name": "Book"
           },
           "to_zone": "NONE",
-          "value": "2 + board.total_paid"
+          "value": "snapshot.snap_1.count"
         },
         {
           "action": "move_zone",
           "target": "created_cards",
-          "to_zone": "HAND",
-          "to_side": "self"
+          "to_zone": "HAND"
         }
       ],
-      "text": "Cost(X): Send 2 plus X Magic Library \"Book\" cards from your SY to the void. Then Create random Magic Library \"Book\" equal to its sent. Add them to your hand."
+      "text": "Cost(X): Send 2 plus X Magic Library \"Book\" cards from your SY to the void. Then Create random Magic Library \"Book\" equal to its sent. Add them to your hand.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "wupven:715",
+    "abilitiesHash": "1qdyvd7:1292",
     "nodes": [
       {
-        "id": "event_mxgt1u64_70919",
+        "id": "event_my77xtfo_616",
         "kind": "event",
-        "x": 32,
-        "y": 80,
         "data": {
           "abilityId": "library_restock_play_1",
           "category": "Play",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
           "text": "Cost(X): Send 2 plus X Magic Library \"Book\" cards from your SY to the void. Then Create random Magic Library \"Book\" equal to its sent. Add them to your hand."
         }
       },
       {
-        "id": "pay_mxgt1u64_70920",
-        "kind": "pay",
-        "x": 416,
-        "y": 32,
+        "id": "cond_compare_my77ygo3_639",
+        "kind": "cond_compare",
         "data": {
-          "costType": "cost",
-          "amount": 1
+          "op": ">=",
+          "right": "2"
         }
       },
       {
-        "id": "action_mxgt1u64_70922",
+        "id": "zone_read_my77ymgz_641",
+        "kind": "zone_read"
+      },
+      {
+        "id": "filter_my77yufc_643",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameText": "Book"
+        }
+      },
+      {
+        "id": "filter_my77z50i_645",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Magic Library"
+        }
+      },
+      {
+        "id": "ui_modal_my7800cm_647",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my7802b5_0_lzi",
+              "mode": "pay"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ui_modal_my781ckp_899",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my781ksy_0_9vt",
+              "mode": "search",
+              "fromZone": "SCRAPYARD",
+              "fromZones": [
+                "SCRAPYARD"
+              ],
+              "amountExpr": 1,
+              "countMode": "exact",
+              "exactCount": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_my782ht8_903",
         "kind": "action",
-        "x": 800,
-        "y": 160,
-        "data": {
-          "actionType": "search",
-          "value": "2 + board.total_paid",
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Magic Library",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "math_expr_mxgt1u64_70924",
-        "kind": "math_expr",
-        "x": 416,
-        "y": 368,
-        "data": {
-          "valA": "2",
-          "valB": "0"
-        }
-      },
-      {
-        "id": "board_data_mxgt1u65_70926",
-        "kind": "board_data",
-        "x": 32,
-        "y": 336,
-        "data": {
-          "field": "board.total_paid"
-        }
-      },
-      {
-        "id": "action_mxgt1u65_70928",
-        "kind": "action",
-        "x": 1184,
-        "y": 176,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
           "toZone": "VOID"
         }
       },
       {
-        "id": "action_mxgt1u65_70931",
+        "id": "math_expr_my7837a2_1061",
+        "kind": "math_expr",
+        "data": {
+          "valB": "2"
+        }
+      },
+      {
+        "id": "snapshot_data_my783yhe_1221",
+        "kind": "snapshot_data",
+        "data": {
+          "snapshotMode": "target_stats",
+          "metric": "count"
+        }
+      },
+      {
+        "id": "action_my7853x3_1417",
         "kind": "action",
-        "x": 1568,
-        "y": 336,
         "data": {
           "actionType": "create_token",
-          "value": "2 + board.total_paid",
-          "createMode": "pool",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "createMode": "pool"
         }
       },
       {
-        "id": "math_expr_mxgt1u65_70933",
-        "kind": "math_expr",
-        "x": 1184,
-        "y": 544,
-        "data": {
-          "valA": "2",
-          "valB": "0"
-        }
-      },
-      {
-        "id": "board_data_mxgt1u65_70935",
-        "kind": "board_data",
-        "x": 800,
-        "y": 544,
-        "data": {
-          "field": "board.total_paid"
-        }
-      },
-      {
-        "id": "action_mxgt1u65_70937",
+        "id": "action_my785za9_1618",
         "kind": "action",
-        "x": 1952,
-        "y": 320,
         "data": {
           "actionType": "move_zone",
-          "toSide": "self",
-          "deckPosition": "bottom"
+          "toZone": "HAND"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgt1u64_70919",
-        "fp": "execOut",
-        "to": "pay_mxgt1u64_70920",
-        "tp": "execIn",
-        "exec": 1
+        "from": "cond_compare_my77ygo3_639",
+        "fp": "boolOut",
+        "to": "event_my77xtfo_616",
+        "tp": "condIn"
       },
       {
-        "from": "pay_mxgt1u64_70920",
-        "fp": "execOut",
-        "to": "action_mxgt1u64_70922",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "math_expr_mxgt1u64_70924",
+        "from": "zone_read_my77ymgz_641",
         "fp": "varOut",
-        "to": "action_mxgt1u64_70922",
-        "tp": "valIn"
+        "to": "cond_compare_my77ygo3_639",
+        "tp": "leftIn"
       },
       {
-        "from": "board_data_mxgt1u65_70926",
-        "fp": "varOut",
-        "to": "math_expr_mxgt1u64_70924",
-        "tp": "valIn2"
+        "from": "filter_my77yufc_643",
+        "fp": "filterOut",
+        "to": "zone_read_my77ymgz_641",
+        "tp": "filterIn"
       },
       {
-        "from": "action_mxgt1u64_70922",
+        "from": "filter_my77z50i_645",
+        "fp": "filterOut",
+        "to": "filter_my77yufc_643",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_my77xtfo_616",
         "fp": "execOut",
-        "to": "action_mxgt1u65_70928",
+        "to": "ui_modal_my7800cm_647",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1u64_70922",
+        "from": "ui_modal_my7800cm_647",
+        "fp": "execOut",
+        "to": "ui_modal_my781ckp_899",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my77yufc_643",
+        "fp": "filterOut",
+        "to": "ui_modal_my781ckp_899",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my7800cm_647",
+        "fp": "varOut",
+        "to": "math_expr_my7837a2_1061",
+        "tp": "valIn1"
+      },
+      {
+        "from": "math_expr_my7837a2_1061",
+        "fp": "varOut",
+        "to": "ui_modal_my781ckp_899",
+        "tp": "countIn"
+      },
+      {
+        "from": "ui_modal_my781ckp_899",
+        "fp": "execOut",
+        "to": "snapshot_data_my783yhe_1221",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my781ckp_899",
         "fp": "targetOut",
-        "to": "action_mxgt1u65_70928",
+        "to": "snapshot_data_my783yhe_1221",
         "tp": "targetIn"
       },
       {
-        "from": "action_mxgt1u65_70928",
+        "from": "snapshot_data_my783yhe_1221",
         "fp": "execOut",
-        "to": "action_mxgt1u65_70931",
+        "to": "action_my782ht8_903",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "math_expr_mxgt1u65_70933",
-        "fp": "varOut",
-        "to": "action_mxgt1u65_70931",
+        "from": "action_my782ht8_903",
+        "fp": "execOut",
+        "to": "action_my7853x3_1417",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_my783yhe_1221",
+        "fp": "valOut",
+        "to": "action_my7853x3_1417",
         "tp": "valIn"
       },
       {
-        "from": "board_data_mxgt1u65_70935",
-        "fp": "varOut",
-        "to": "math_expr_mxgt1u65_70933",
-        "tp": "valIn2"
+        "from": "filter_my77yufc_643",
+        "fp": "filterOut",
+        "to": "action_my7853x3_1417",
+        "tp": "filterIn"
       },
       {
-        "from": "action_mxgt1u65_70931",
+        "from": "action_my7853x3_1417",
         "fp": "execOut",
-        "to": "action_mxgt1u65_70937",
+        "to": "action_my785za9_1618",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1u65_70931",
+        "from": "action_my7853x3_1417",
         "fp": "targetOut",
-        "to": "action_mxgt1u65_70937",
+        "to": "action_my785za9_1618",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ui_modal_my781ckp_899",
+        "fp": "targetOut",
+        "to": "action_my782ht8_903",
         "tp": "targetIn"
       }
     ]
-  },
-  "effect": "Cost(X): Send 2 plus X Magic Library \"Book\" cards from your SY to the void. Then Create random Magic Library \"Book\" equal to its sent. Add them to your hand."
+  }
 }

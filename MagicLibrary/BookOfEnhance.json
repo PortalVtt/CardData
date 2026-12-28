@@ -11,20 +11,31 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/10635640718329661520/005CD4168BBF3F7637695D8E6BB9A7135DEACA9F/",
   "abilities": [
     {
-      "id": "book_of_enhance_play_1",
+      "id": "book-of-burning_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
+      "require": {
+        "any": [
+          "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1",
+          "zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit') >= 1"
+        ]
+      },
       "run": [
         {
-          "if": "commander.scrapyard_count >= 1",
+          "if": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1",
           "then": [
             {
               "action": "search",
+              "step_id": "sec_my78y446_0_50u",
               "from_zone": "SCRAPYARD",
               "to_zone": "NONE",
               "value": 1,
               "search_pool": {
-                "name": "Book of Enhance"
+                "card_names": [
+                  "$expr:source.name"
+                ]
               }
             },
             {
@@ -35,14 +46,37 @@
             {
               "action": "move_zone",
               "target": "self",
-              "to_zone": "VOID",
-              "to_side": "self"
+              "to_zone": "VOID"
             }
           ],
           "else": [
             {
               "action": "buff",
-              "target": "any_ally",
+              "target": {
+                "select": "any_ally",
+                "where": "target.type == 'UNIT'",
+                "pick_policy": "player",
+                "target_spec": {
+                  "scope": {
+                    "side": "ally",
+                    "kinds": [
+                      "unit"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "any"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "player",
+                    "count": 1
+                  },
+                  "order": {}
+                }
+              },
               "atk": 1,
               "hp": 1,
               "permanent": true
@@ -50,38 +84,42 @@
           ]
         }
       ],
-      "text": "If you have a Book of Enhance in your SY, add it to your hand then void this card. If you don't have. Target an allied unit, it gains +1/+1."
+      "text": "If you have a Book of Enhance in your SY, add it to your hand then void this card. If you don't have. Target an allied unit, it gains +1/+1.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1bz4seg:609",
+    "abilitiesHash": "bq94rp:1248",
     "nodes": [
       {
-        "id": "event_mxgt1qs1_69944",
+        "id": "event_my7buv0e_8111",
         "kind": "event",
-        "x": 32,
-        "y": 32,
         "data": {
-          "abilityId": "book_of_enhance_play_1",
+          "abilityId": "book-of-burning_play_1",
           "category": "Play",
-          "text": "If you have a Book of Enhance in your SY, add it to your hand then void this card. \nIf you don't have. Target an allied unit, it gains +1/+1."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "If you have a Book of Enhance in your SY, add it to your hand then void this card. If you don't have. Target an allied unit, it gains +1/+1."
         }
       },
       {
-        "id": "control_if_mxgt1qs1_69945",
+        "id": "control_if_my7bv2qg_8135",
         "kind": "control_if",
-        "x": 800,
-        "y": 144,
         "data": {
-          "condition": "commander.scrapyard_count >= 1"
+          "condition": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1"
         }
       },
       {
-        "id": "cond_compare_mxgt1qs1_69947",
+        "id": "cond_compare_my7bv2qg_8136",
         "kind": "cond_compare",
-        "x": 416,
-        "y": 272,
         "data": {
           "left": "0",
           "op": ">=",
@@ -89,133 +127,231 @@
         }
       },
       {
-        "id": "board_data_mxgt1qs1_69949",
+        "id": "zone_read_my7bv2qg_8137",
+        "kind": "zone_read"
+      },
+      {
+        "id": "ui_modal_my7bv2qg_8138",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_my78y446_0_50u",
+              "mode": "search",
+              "fromZone": "SCRAPYARD",
+              "fromZones": [
+                "SCRAPYARD"
+              ],
+              "amountExpr": 1,
+              "countMode": "exact",
+              "exactCount": true,
+              "poolCardNames": "$expr:source.name",
+              "costFilterMode": "none"
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_my7bv2qg_8139",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact"
+        }
+      },
+      {
+        "id": "board_data_my7bv2qg_8140",
         "kind": "board_data",
-        "x": 32,
-        "y": 288,
         "data": {
-          "field": "commander.scrapyard_count"
+          "field": "source.name"
         }
       },
       {
-        "id": "action_mxgt1qs1_69951",
+        "id": "action_my7bv2qg_8141",
         "kind": "action",
-        "x": 1184,
-        "y": 96,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolNameContains": "Book of Enhance",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt1qs1_69953",
-        "kind": "action",
-        "x": 1568,
-        "y": 96,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "action_mxgt1qs2_69956",
-        "kind": "action",
-        "x": 1952,
-        "y": 112,
-        "data": {
-          "actionType": "move_zone",
+          "target": "searched_cards",
           "value": 1,
           "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "VOID",
-          "toSide": "self",
+          "toZone": "HAND",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
           "costDelta": 0
         }
       },
       {
-        "id": "action_mxgt1qs2_69958",
+        "id": "action_my7bv2qg_8142",
         "kind": "action",
-        "x": 1184,
-        "y": 480,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "toZone": "VOID",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "zone_read_my7bv2qg_8143",
+        "kind": "zone_read",
+        "data": {
+          "zone": "BATTLEFIELD",
+          "zones": [
+            "BATTLEFIELD"
+          ]
+        }
+      },
+      {
+        "id": "filter_my7bv2qg_8144",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "cond_compare_my7bv2qg_8146",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "cond_logic_my7bv2qg_8147",
+        "kind": "cond_logic",
+        "data": {
+          "logicOp": "any"
+        }
+      },
+      {
+        "id": "action_my7bvl1u_8166",
+        "kind": "action",
         "data": {
           "actionType": "buff",
           "target": "any_ally",
-          "atk": 1,
-          "hp": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "atk": "1",
+          "hp": "1",
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgt1qs1_69944",
-        "fp": "execOut",
-        "to": "control_if_mxgt1qs1_69945",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgt1qs1_69947",
+        "from": "cond_compare_my7bv2qg_8136",
         "fp": "boolOut",
-        "to": "control_if_mxgt1qs1_69945",
+        "to": "control_if_my7bv2qg_8135",
         "tp": "condIn"
       },
       {
-        "from": "board_data_mxgt1qs1_69949",
+        "from": "zone_read_my7bv2qg_8137",
         "fp": "varOut",
-        "to": "cond_compare_mxgt1qs1_69947",
+        "to": "cond_compare_my7bv2qg_8136",
         "tp": "leftIn"
       },
       {
-        "from": "control_if_mxgt1qs1_69945",
+        "from": "control_if_my7bv2qg_8135",
         "fp": "thenOut",
-        "to": "action_mxgt1qs1_69951",
+        "to": "ui_modal_my7bv2qg_8138",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1qs1_69951",
+        "from": "board_data_my7bv2qg_8140",
+        "fp": "varOut",
+        "to": "filter_my7bv2qg_8139",
+        "tp": "valIn"
+      },
+      {
+        "from": "filter_my7bv2qg_8139",
+        "fp": "filterOut",
+        "to": "ui_modal_my7bv2qg_8138",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my7bv2qg_8138",
         "fp": "execOut",
-        "to": "action_mxgt1qs1_69953",
+        "to": "action_my7bv2qg_8141",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1qs1_69951",
+        "from": "ui_modal_my7bv2qg_8138",
         "fp": "targetOut",
-        "to": "action_mxgt1qs1_69953",
+        "to": "action_my7bv2qg_8141",
         "tp": "targetIn"
       },
       {
-        "from": "action_mxgt1qs1_69953",
+        "from": "action_my7bv2qg_8141",
         "fp": "execOut",
-        "to": "action_mxgt1qs2_69956",
+        "to": "action_my7bv2qg_8142",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "control_if_mxgt1qs1_69945",
+        "from": "filter_my7bv2qg_8139",
+        "fp": "filterOut",
+        "to": "zone_read_my7bv2qg_8137",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my7bv2qg_8144",
+        "fp": "filterOut",
+        "to": "zone_read_my7bv2qg_8143",
+        "tp": "filterIn"
+      },
+      {
+        "from": "zone_read_my7bv2qg_8143",
+        "fp": "varOut",
+        "to": "cond_compare_my7bv2qg_8146",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my7bv2qg_8136",
+        "fp": "boolOut",
+        "to": "cond_logic_my7bv2qg_8147",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_compare_my7bv2qg_8146",
+        "fp": "boolOut",
+        "to": "cond_logic_my7bv2qg_8147",
+        "tp": "condIn2"
+      },
+      {
+        "from": "cond_logic_my7bv2qg_8147",
+        "fp": "boolOut",
+        "to": "event_my7buv0e_8111",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_my7buv0e_8111",
+        "fp": "execOut",
+        "to": "control_if_my7bv2qg_8135",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my7bv2qg_8135",
         "fp": "elseOut",
-        "to": "action_mxgt1qs2_69958",
+        "to": "action_my7bvl1u_8166",
         "tp": "execIn",
         "exec": 1
       }
     ]
-  },
-  "effect": "If you have a Book of Enhance in your SY, add it to your hand then void this card. If you don't have. Target an allied unit, it gains +1/+1."
+  }
 }

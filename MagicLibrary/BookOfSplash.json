@@ -11,20 +11,31 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2483255848379119281/4FF24CA45B6CF5C46BFC278DCBF3957932D1BE58/",
   "abilities": [
     {
-      "id": "book_of_splash_play_1",
+      "id": "book-of-burning_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
+      "require": {
+        "any": [
+          "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1",
+          "zone_extract('enemy', 'BATTLEFIELD', 'count', 'type=unit') >= 1"
+        ]
+      },
       "run": [
         {
-          "if": "commander.scrapyard_count >= 1",
+          "if": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1",
           "then": [
             {
               "action": "search",
+              "step_id": "sec_my78y446_0_50u",
               "from_zone": "SCRAPYARD",
               "to_zone": "NONE",
               "value": 1,
               "search_pool": {
-                "name": "Book of Splash"
+                "card_names": [
+                  "$expr:source.name"
+                ]
               }
             },
             {
@@ -35,8 +46,7 @@
             {
               "action": "move_zone",
               "target": "self",
-              "to_zone": "VOID",
-              "to_side": "self"
+              "to_zone": "VOID"
             }
           ],
           "else": [
@@ -48,38 +58,42 @@
           ]
         }
       ],
-      "text": "If you have a Book of Splash in your SY, add it to your hand then void this card. If you don't have. Deal 1 damage to all enemy cards."
+      "text": "If you have a Book of Splash in your SY, add it to your hand then void this card. If you don't have. Deal 1 damage to all enemy cards.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "9iqkms:584",
+    "abilitiesHash": "ild5rc:1003",
     "nodes": [
       {
-        "id": "event_mxgt1ova_69240",
+        "id": "event_my7bf15y_5999",
         "kind": "event",
-        "x": 32,
-        "y": 32,
         "data": {
-          "abilityId": "book_of_splash_play_1",
+          "abilityId": "book-of-burning_play_1",
           "category": "Play",
-          "text": "If you have a Book of Splash in your SY, add it to your hand then void this card. \nIf you don't have. Deal 1 damage to all enemy cards."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "If you have a Book of Splash in your SY, add it to your hand then void this card. If you don't have. Deal 1 damage to all enemy cards."
         }
       },
       {
-        "id": "control_if_mxgt1ova_69241",
+        "id": "control_if_my7bfbzb_6023",
         "kind": "control_if",
-        "x": 800,
-        "y": 144,
         "data": {
-          "condition": "commander.scrapyard_count >= 1"
+          "condition": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1"
         }
       },
       {
-        "id": "cond_compare_mxgt1ova_69243",
+        "id": "cond_compare_my7bfbzb_6024",
         "kind": "cond_compare",
-        "x": 416,
-        "y": 272,
         "data": {
           "left": "0",
           "op": ">=",
@@ -87,132 +101,245 @@
         }
       },
       {
-        "id": "board_data_mxgt1ova_69245",
+        "id": "zone_read_my7bfbzb_6025",
+        "kind": "zone_read"
+      },
+      {
+        "id": "ui_modal_my7bfbzb_6026",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_my78y446_0_50u",
+              "mode": "search",
+              "fromZone": "SCRAPYARD",
+              "fromZones": [
+                "SCRAPYARD"
+              ],
+              "amountExpr": 1,
+              "countMode": "exact",
+              "exactCount": true,
+              "poolCardNames": "$expr:source.name",
+              "costFilterMode": "none"
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_my7bfbzb_6027",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact"
+        }
+      },
+      {
+        "id": "board_data_my7bfbzb_6028",
         "kind": "board_data",
-        "x": 32,
-        "y": 288,
         "data": {
-          "field": "commander.scrapyard_count"
+          "field": "source.name"
         }
       },
       {
-        "id": "action_mxgt1ova_69247",
+        "id": "action_my7bfbzb_6029",
         "kind": "action",
-        "x": 1184,
-        "y": 96,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolNameContains": "Book of Splash",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt1ova_69249",
-        "kind": "action",
-        "x": 1568,
-        "y": 96,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "action_mxgt1ova_69252",
-        "kind": "action",
-        "x": 1952,
-        "y": 112,
-        "data": {
-          "actionType": "move_zone",
+          "target": "searched_cards",
           "value": 1,
           "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "VOID",
-          "toSide": "self",
+          "toZone": "HAND",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
           "costDelta": 0
         }
       },
       {
-        "id": "action_mxgt1ova_69254",
+        "id": "action_my7bfbzb_6030",
         "kind": "action",
-        "x": 1184,
-        "y": 480,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "toZone": "VOID",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "zone_read_my7bfbzb_6031",
+        "kind": "zone_read",
+        "data": {
+          "side": "enemy",
+          "zone": "BATTLEFIELD",
+          "zones": [
+            "BATTLEFIELD"
+          ]
+        }
+      },
+      {
+        "id": "filter_my7bfbzb_6032",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "filter_my7bfbzb_6033",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type",
+          "cardType": "building"
+        }
+      },
+      {
+        "id": "cond_compare_my7bfbzb_6034",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "cond_logic_my7bfbzb_6035",
+        "kind": "cond_logic",
+        "data": {
+          "logicOp": "any"
+        }
+      },
+      {
+        "id": "action_my7bfzao_6054",
+        "kind": "action",
         "data": {
           "actionType": "damage",
           "target": "all_enemies",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "value": "1",
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgt1ova_69240",
-        "fp": "execOut",
-        "to": "control_if_mxgt1ova_69241",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgt1ova_69243",
+        "from": "cond_compare_my7bfbzb_6024",
         "fp": "boolOut",
-        "to": "control_if_mxgt1ova_69241",
+        "to": "control_if_my7bfbzb_6023",
         "tp": "condIn"
       },
       {
-        "from": "board_data_mxgt1ova_69245",
+        "from": "zone_read_my7bfbzb_6025",
         "fp": "varOut",
-        "to": "cond_compare_mxgt1ova_69243",
+        "to": "cond_compare_my7bfbzb_6024",
         "tp": "leftIn"
       },
       {
-        "from": "control_if_mxgt1ova_69241",
+        "from": "control_if_my7bfbzb_6023",
         "fp": "thenOut",
-        "to": "action_mxgt1ova_69247",
+        "to": "ui_modal_my7bfbzb_6026",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1ova_69247",
+        "from": "board_data_my7bfbzb_6028",
+        "fp": "varOut",
+        "to": "filter_my7bfbzb_6027",
+        "tp": "valIn"
+      },
+      {
+        "from": "filter_my7bfbzb_6027",
+        "fp": "filterOut",
+        "to": "ui_modal_my7bfbzb_6026",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my7bfbzb_6026",
         "fp": "execOut",
-        "to": "action_mxgt1ova_69249",
+        "to": "action_my7bfbzb_6029",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1ova_69247",
+        "from": "ui_modal_my7bfbzb_6026",
         "fp": "targetOut",
-        "to": "action_mxgt1ova_69249",
+        "to": "action_my7bfbzb_6029",
         "tp": "targetIn"
       },
       {
-        "from": "action_mxgt1ova_69249",
+        "from": "action_my7bfbzb_6029",
         "fp": "execOut",
-        "to": "action_mxgt1ova_69252",
+        "to": "action_my7bfbzb_6030",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "control_if_mxgt1ova_69241",
+        "from": "filter_my7bfbzb_6027",
+        "fp": "filterOut",
+        "to": "zone_read_my7bfbzb_6025",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my7bfbzb_6032",
+        "fp": "filterOut",
+        "to": "zone_read_my7bfbzb_6031",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my7bfbzb_6033",
+        "fp": "filterOut",
+        "to": "filter_my7bfbzb_6032",
+        "tp": "filterIn"
+      },
+      {
+        "from": "zone_read_my7bfbzb_6031",
+        "fp": "varOut",
+        "to": "cond_compare_my7bfbzb_6034",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my7bfbzb_6024",
+        "fp": "boolOut",
+        "to": "cond_logic_my7bfbzb_6035",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_compare_my7bfbzb_6034",
+        "fp": "boolOut",
+        "to": "cond_logic_my7bfbzb_6035",
+        "tp": "condIn2"
+      },
+      {
+        "from": "event_my7bf15y_5999",
+        "fp": "execOut",
+        "to": "control_if_my7bfbzb_6023",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_logic_my7bfbzb_6035",
+        "fp": "boolOut",
+        "to": "event_my7bf15y_5999",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_my7bfbzb_6023",
         "fp": "elseOut",
-        "to": "action_mxgt1ova_69254",
+        "to": "action_my7bfzao_6054",
         "tp": "execIn",
         "exec": 1
       }
     ]
-  },
-  "effect": "If you have a Book of Splash in your SY, add it to your hand then void this card. If you don't have. Deal 1 damage to all enemy cards."
+  }
 }

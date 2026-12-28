@@ -14,6 +14,25 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14834172336888464689/45DD4321E2CE2DC436B79B1E7A42422DF05161EE/",
   "abilities": [
     {
+      "id": "librarian_manager_passive_3",
+      "type": "Passive",
+      "trigger": "CardPlayed",
+      "run": [
+        {
+          "if": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Atarget_name(%27triggered_card%27)%22%5D%7D') <= 0",
+          "then": [
+            {
+              "action": "damage",
+              "target": "enemy_in_lane",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "Whenever you play a Cost 1 support with a different name from your SY, deal 1 damage to a enemy card in this lane.",
+      "textDisplayOnly": true
+    },
+    {
       "id": "librarian_helper_arrival_1",
       "type": "Arrival",
       "run": [
@@ -29,7 +48,7 @@
           },
           "group": "Magic Library",
           "subtype": "Book",
-          "pool_size": 4,
+          "pool_size": 3,
           "select_count": 1,
           "pool_filter": {
             "group": "Magic Library",
@@ -66,35 +85,13 @@
           ]
         }
       ],
-      "text": "Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead.",
-      "textDisplayOnly": true
-    },
-    {
-      "id": "librarian_manager_passive_3",
-      "type": "Passive",
-      "trigger": "CardPlayed",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
-      "run": [
-        {
-          "if": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Atarget_name(%27triggered_card%27)%22%5D%7D') <= 0",
-          "then": [
-            {
-              "action": "damage",
-              "target": "enemy_in_lane",
-              "value": 1
-            }
-          ]
-        }
-      ],
-      "text": "Whenever you play a Cost 1 support with a different name from your SY, deal 1 damage to a enemy card in this lane.",
+      "text": "Create 1 of 4 random Magic Library \"Book\" to your hand. Add them to your hand. Overgold(1): Add a Magic Library support from your Deck.",
       "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1di1sg8:1415",
+    "abilitiesHash": "142c5e6:1363",
     "nodes": [
       {
         "id": "action_my74bcm0_1265",
@@ -110,9 +107,10 @@
         "id": "event_my74bcm1_1267",
         "kind": "event",
         "data": {
-          "abilityId": "librarian_manager_passive_3",
           "category": "Passive",
           "trigger": "CardPlayed",
+          "text": "Whenever you play a Cost 1 support with a different name from your SY, deal 1 damage to a enemy card in this lane.",
+          "abilityId": "librarian_manager_passive_3",
           "triggerIgniteMode": "while_ignited",
           "triggerIgniteScope": "any",
           "triggerMinCount": 0,
@@ -121,8 +119,7 @@
           "triggerTurnOwner": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Whenever you play a Cost 1 support with a different name from your SY, deal 1 damage to a enemy card in this lane."
+          "triggerMoveSource": "any"
         }
       },
       {
@@ -130,7 +127,7 @@
         "kind": "event",
         "data": {
           "category": "Arrival",
-          "text": "Create 1 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 1 of 2 random instead.",
+          "text": "Create 1 of 4 random Magic Library \"Book\" to your hand. Add them to your hand. Overgold(1): Add a Magic Library support from your Deck. ",
           "abilityId": "librarian_helper_arrival_1",
           "triggerIgniteMode": "while_ignited",
           "triggerIgniteScope": "any",
@@ -202,9 +199,9 @@
           "modalAction": "open",
           "sections": [
             {
+              "amountExpr": 1,
               "id": "sec_my74d7y7_0_ylh",
-              "mode": "search",
-              "amountExpr": 1
+              "mode": "search"
             }
           ]
         }

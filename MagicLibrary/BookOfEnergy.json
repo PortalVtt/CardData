@@ -11,20 +11,22 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2483255848379122483/E5816185FA812DAADA5174A8BFE864CE0D177A74/",
   "abilities": [
     {
-      "id": "book_of_energy_play_1",
+      "id": "book-of-burning_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
       "run": [
         {
-          "if": "commander.scrapyard_count >= 1",
+          "if": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1",
           "then": [
             {
               "action": "search",
+              "step_id": "sec_my78y446_0_50u",
               "from_zone": "SCRAPYARD",
               "to_zone": "NONE",
               "value": 1,
               "search_pool": {
-                "name": "Book of Energy"
+                "card_names": [
+                  "$expr:source.name"
+                ]
               }
             },
             {
@@ -35,8 +37,7 @@
             {
               "action": "move_zone",
               "target": "self",
-              "to_zone": "VOID",
-              "to_side": "self"
+              "to_zone": "VOID"
             }
           ],
           "else": [
@@ -47,38 +48,42 @@
           ]
         }
       ],
-      "text": "If you have a Book of Energy in your SY, draw a card then void this card. If you don't have. Recover 2 dice."
+      "text": "If you have a Book of Energy in your SY, draw a card then void this card. If you don't have. Recover 2 dice.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "o06nd9:539",
+    "abilitiesHash": "njtots:659",
     "nodes": [
       {
-        "id": "event_mxgt1jxd_67318",
+        "id": "event_my7a6y40_1828",
         "kind": "event",
-        "x": 32,
-        "y": 32,
         "data": {
-          "abilityId": "book_of_energy_play_1",
           "category": "Play",
-          "text": "If you have a Book of Energy in your SY, draw a card then void this card.\nIf you don't have. Recover 2 dice."
+          "text": "If you have a Book of Energy in your SY, draw a card then void this card. If you don't have. Recover 2 dice.",
+          "abilityId": "book-of-burning_play_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "control_if_mxgt1jxd_67319",
+        "id": "control_if_my7a6y40_1829",
         "kind": "control_if",
-        "x": 800,
-        "y": 144,
         "data": {
-          "condition": "commander.scrapyard_count >= 1"
+          "condition": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1"
         }
       },
       {
-        "id": "cond_compare_mxgt1jxd_67321",
+        "id": "cond_compare_my7a6y40_1831",
         "kind": "cond_compare",
-        "x": 416,
-        "y": 272,
         "data": {
           "left": "0",
           "op": ">=",
@@ -86,131 +91,155 @@
         }
       },
       {
-        "id": "board_data_mxgt1jxd_67323",
+        "id": "zone_read_my7a6y40_1833",
+        "kind": "zone_read"
+      },
+      {
+        "id": "ui_modal_my7a6y40_1835",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "amountExpr": 1,
+              "fromZone": "SCRAPYARD",
+              "fromZones": [
+                "SCRAPYARD"
+              ],
+              "id": "sec_my78y446_0_50u",
+              "mode": "search",
+              "countMode": "exact",
+              "exactCount": true,
+              "poolCardNames": "$expr:source.name",
+              "costFilterMode": "none"
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_my7a6y40_1837",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact"
+        }
+      },
+      {
+        "id": "board_data_my7a6y40_1838",
         "kind": "board_data",
-        "x": 32,
-        "y": 288,
         "data": {
-          "field": "commander.scrapyard_count"
+          "field": "source.name"
         }
       },
       {
-        "id": "action_mxgt1jxd_67325",
+        "id": "action_my7a6y40_1841",
         "kind": "action",
-        "x": 1184,
-        "y": 96,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolNameContains": "Book of Energy",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt1jxd_67327",
-        "kind": "action",
-        "x": 1568,
-        "y": 96,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "SCRAPYARD"
+          "fromZone": "SCRAPYARD",
+          "target": "searched_cards",
+          "toZone": "HAND",
+          "costDelta": 0,
+          "value": 1,
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "action_mxgt1jxd_67330",
+        "id": "action_my7a6y40_1844",
         "kind": "action",
-        "x": 1952,
-        "y": 112,
         "data": {
           "actionType": "move_zone",
-          "value": 1,
           "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
           "toZone": "VOID",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
+          "costDelta": 0,
+          "value": 1,
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "action_mxgt1jxd_67332",
+        "id": "action_my7a7dgr_1851",
         "kind": "action",
-        "x": 1184,
-        "y": 480,
         "data": {
           "actionType": "recover_die",
-          "value": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "value": "2"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgt1jxd_67318",
+        "from": "event_my7a6y40_1828",
         "fp": "execOut",
-        "to": "control_if_mxgt1jxd_67319",
+        "to": "control_if_my7a6y40_1829",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "cond_compare_mxgt1jxd_67321",
+        "from": "cond_compare_my7a6y40_1831",
         "fp": "boolOut",
-        "to": "control_if_mxgt1jxd_67319",
+        "to": "control_if_my7a6y40_1829",
         "tp": "condIn"
       },
       {
-        "from": "board_data_mxgt1jxd_67323",
+        "from": "zone_read_my7a6y40_1833",
         "fp": "varOut",
-        "to": "cond_compare_mxgt1jxd_67321",
+        "to": "cond_compare_my7a6y40_1831",
         "tp": "leftIn"
       },
       {
-        "from": "control_if_mxgt1jxd_67319",
+        "from": "control_if_my7a6y40_1829",
         "fp": "thenOut",
-        "to": "action_mxgt1jxd_67325",
+        "to": "ui_modal_my7a6y40_1835",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1jxd_67325",
+        "from": "board_data_my7a6y40_1838",
+        "fp": "varOut",
+        "to": "filter_my7a6y40_1837",
+        "tp": "valIn"
+      },
+      {
+        "from": "filter_my7a6y40_1837",
+        "fp": "filterOut",
+        "to": "ui_modal_my7a6y40_1835",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my7a6y40_1835",
         "fp": "execOut",
-        "to": "action_mxgt1jxd_67327",
+        "to": "action_my7a6y40_1841",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1jxd_67325",
+        "from": "ui_modal_my7a6y40_1835",
         "fp": "targetOut",
-        "to": "action_mxgt1jxd_67327",
+        "to": "action_my7a6y40_1841",
         "tp": "targetIn"
       },
       {
-        "from": "action_mxgt1jxd_67327",
+        "from": "action_my7a6y40_1841",
         "fp": "execOut",
-        "to": "action_mxgt1jxd_67330",
+        "to": "action_my7a6y40_1844",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "control_if_mxgt1jxd_67319",
+        "from": "control_if_my7a6y40_1829",
         "fp": "elseOut",
-        "to": "action_mxgt1jxd_67332",
+        "to": "action_my7a7dgr_1851",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "filter_my7a6y40_1837",
+        "fp": "filterOut",
+        "to": "zone_read_my7a6y40_1833",
+        "tp": "filterIn"
       }
     ]
-  },
-  "effect": "If you have a Book of Energy in your SY, draw a card then void this card. If you don't have. Recover 2 dice."
+  }
 }

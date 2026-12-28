@@ -11,20 +11,31 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/18287329819115727583/5A15F7EDCEF2C4E59305FB5DF492ECAC41F3E90C/",
   "abilities": [
     {
-      "id": "book_of_power_play_1",
+      "id": "book-of-burning_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
+      "require": {
+        "any": [
+          "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1",
+          "zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit') >= 1"
+        ]
+      },
       "run": [
         {
-          "if": "commander.scrapyard_count >= 1",
+          "if": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1",
           "then": [
             {
               "action": "search",
+              "step_id": "sec_my78y446_0_50u",
               "from_zone": "SCRAPYARD",
               "to_zone": "NONE",
               "value": 1,
               "search_pool": {
-                "name": "Book of Power"
+                "card_names": [
+                  "$expr:source.name"
+                ]
               }
             },
             {
@@ -35,14 +46,37 @@
             {
               "action": "move_zone",
               "target": "self",
-              "to_zone": "VOID",
-              "to_side": "self"
+              "to_zone": "VOID"
             }
           ],
           "else": [
             {
               "action": "buff",
-              "target": "any_ally",
+              "target": {
+                "select": "any_ally",
+                "where": "target.type == 'UNIT'",
+                "pick_policy": "player",
+                "target_spec": {
+                  "scope": {
+                    "side": "ally",
+                    "kinds": [
+                      "unit"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "any"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "player",
+                    "count": 1
+                  },
+                  "order": {}
+                }
+              },
               "atk": 2,
               "hp": 0,
               "permanent": true
@@ -50,38 +84,42 @@
           ]
         }
       ],
-      "text": "If you have a Book of Power in your SY, add it to your hand then void this card. If you don't have. Target an allied unit, it gains +2/+0."
+      "text": "If you have a Book of Power in your SY, add it to your hand then void this card. If you don't have. Target an allied unit, it gains +2/+0.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "8xmc7t:603",
+    "abilitiesHash": "1rtj7ts:1246",
     "nodes": [
       {
-        "id": "event_mxgt1qea_69800",
+        "id": "event_my7bsvoy_7846",
         "kind": "event",
-        "x": 32,
-        "y": 32,
         "data": {
-          "abilityId": "book_of_power_play_1",
+          "abilityId": "book-of-burning_play_1",
           "category": "Play",
-          "text": "If you have a Book of Power in your SY, add it to your hand then void this card. \nIf you don't have. Target an allied unit, it gains +2/+0."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "If you have a Book of Power in your SY, add it to your hand then void this card. If you don't have. Target an allied unit, it gains +2/+0."
         }
       },
       {
-        "id": "control_if_mxgt1qea_69801",
+        "id": "control_if_my7bt5kf_7870",
         "kind": "control_if",
-        "x": 800,
-        "y": 144,
         "data": {
-          "condition": "commander.scrapyard_count >= 1"
+          "condition": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1"
         }
       },
       {
-        "id": "cond_compare_mxgt1qea_69803",
+        "id": "cond_compare_my7bt5kf_7871",
         "kind": "cond_compare",
-        "x": 416,
-        "y": 272,
         "data": {
           "left": "0",
           "op": ">=",
@@ -89,133 +127,231 @@
         }
       },
       {
-        "id": "board_data_mxgt1qea_69805",
+        "id": "zone_read_my7bt5kf_7872",
+        "kind": "zone_read"
+      },
+      {
+        "id": "ui_modal_my7bt5kf_7873",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_my78y446_0_50u",
+              "mode": "search",
+              "fromZone": "SCRAPYARD",
+              "fromZones": [
+                "SCRAPYARD"
+              ],
+              "amountExpr": 1,
+              "countMode": "exact",
+              "exactCount": true,
+              "poolCardNames": "$expr:source.name",
+              "costFilterMode": "none"
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_my7bt5kf_7874",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact"
+        }
+      },
+      {
+        "id": "board_data_my7bt5kf_7875",
         "kind": "board_data",
-        "x": 32,
-        "y": 288,
         "data": {
-          "field": "commander.scrapyard_count"
+          "field": "source.name"
         }
       },
       {
-        "id": "action_mxgt1qea_69807",
+        "id": "action_my7bt5kf_7876",
         "kind": "action",
-        "x": 1184,
-        "y": 96,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolNameContains": "Book of Power",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt1qea_69809",
-        "kind": "action",
-        "x": 1568,
-        "y": 96,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "action_mxgt1qea_69812",
-        "kind": "action",
-        "x": 1952,
-        "y": 112,
-        "data": {
-          "actionType": "move_zone",
+          "target": "searched_cards",
           "value": 1,
           "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "VOID",
-          "toSide": "self",
+          "toZone": "HAND",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
           "costDelta": 0
         }
       },
       {
-        "id": "action_mxgt1qea_69814",
+        "id": "action_my7bt5kf_7877",
         "kind": "action",
-        "x": 1184,
-        "y": 480,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "toZone": "VOID",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "zone_read_my7bt5kf_7878",
+        "kind": "zone_read",
+        "data": {
+          "zone": "BATTLEFIELD",
+          "zones": [
+            "BATTLEFIELD"
+          ]
+        }
+      },
+      {
+        "id": "filter_my7bt5kf_7879",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "cond_compare_my7bt5kf_7881",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "cond_logic_my7bt5kf_7882",
+        "kind": "cond_logic",
+        "data": {
+          "logicOp": "any"
+        }
+      },
+      {
+        "id": "action_my7btrrx_7901",
+        "kind": "action",
         "data": {
           "actionType": "buff",
           "target": "any_ally",
-          "atk": 2,
-          "hp": 0,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "atk": "2",
+          "hp": "0",
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgt1qea_69800",
-        "fp": "execOut",
-        "to": "control_if_mxgt1qea_69801",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgt1qea_69803",
+        "from": "cond_compare_my7bt5kf_7871",
         "fp": "boolOut",
-        "to": "control_if_mxgt1qea_69801",
+        "to": "control_if_my7bt5kf_7870",
         "tp": "condIn"
       },
       {
-        "from": "board_data_mxgt1qea_69805",
+        "from": "zone_read_my7bt5kf_7872",
         "fp": "varOut",
-        "to": "cond_compare_mxgt1qea_69803",
+        "to": "cond_compare_my7bt5kf_7871",
         "tp": "leftIn"
       },
       {
-        "from": "control_if_mxgt1qea_69801",
+        "from": "control_if_my7bt5kf_7870",
         "fp": "thenOut",
-        "to": "action_mxgt1qea_69807",
+        "to": "ui_modal_my7bt5kf_7873",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1qea_69807",
+        "from": "board_data_my7bt5kf_7875",
+        "fp": "varOut",
+        "to": "filter_my7bt5kf_7874",
+        "tp": "valIn"
+      },
+      {
+        "from": "filter_my7bt5kf_7874",
+        "fp": "filterOut",
+        "to": "ui_modal_my7bt5kf_7873",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my7bt5kf_7873",
         "fp": "execOut",
-        "to": "action_mxgt1qea_69809",
+        "to": "action_my7bt5kf_7876",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1qea_69807",
+        "from": "ui_modal_my7bt5kf_7873",
         "fp": "targetOut",
-        "to": "action_mxgt1qea_69809",
+        "to": "action_my7bt5kf_7876",
         "tp": "targetIn"
       },
       {
-        "from": "action_mxgt1qea_69809",
+        "from": "action_my7bt5kf_7876",
         "fp": "execOut",
-        "to": "action_mxgt1qea_69812",
+        "to": "action_my7bt5kf_7877",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "control_if_mxgt1qea_69801",
+        "from": "filter_my7bt5kf_7874",
+        "fp": "filterOut",
+        "to": "zone_read_my7bt5kf_7872",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my7bt5kf_7879",
+        "fp": "filterOut",
+        "to": "zone_read_my7bt5kf_7878",
+        "tp": "filterIn"
+      },
+      {
+        "from": "zone_read_my7bt5kf_7878",
+        "fp": "varOut",
+        "to": "cond_compare_my7bt5kf_7881",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my7bt5kf_7871",
+        "fp": "boolOut",
+        "to": "cond_logic_my7bt5kf_7882",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_compare_my7bt5kf_7881",
+        "fp": "boolOut",
+        "to": "cond_logic_my7bt5kf_7882",
+        "tp": "condIn2"
+      },
+      {
+        "from": "cond_logic_my7bt5kf_7882",
+        "fp": "boolOut",
+        "to": "event_my7bsvoy_7846",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_my7bsvoy_7846",
+        "fp": "execOut",
+        "to": "control_if_my7bt5kf_7870",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my7bt5kf_7870",
         "fp": "elseOut",
-        "to": "action_mxgt1qea_69814",
+        "to": "action_my7btrrx_7901",
         "tp": "execIn",
         "exec": 1
       }
     ]
-  },
-  "effect": "If you have a Book of Power in your SY, add it to your hand then void this card. If you don't have. Target an allied unit, it gains +2/+0."
+  }
 }

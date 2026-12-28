@@ -11,20 +11,31 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2483255848379123017/2F797CACBCF4A1FF74700D714FC8EDE6006A6D02/",
   "abilities": [
     {
-      "id": "book_of_fire_play_1",
+      "id": "book-of-burning_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
+      "require": {
+        "any": [
+          "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1",
+          "zone_extract('enemy', 'BATTLEFIELD', 'count', 'type=unit') >= 1"
+        ]
+      },
       "run": [
         {
-          "if": "commander.scrapyard_count >= 1",
+          "if": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1",
           "then": [
             {
               "action": "search",
+              "step_id": "sec_my78y446_0_50u",
               "from_zone": "SCRAPYARD",
               "to_zone": "NONE",
               "value": 1,
               "search_pool": {
-                "name": "Book of Fire"
+                "card_names": [
+                  "$expr:source.name"
+                ]
               }
             },
             {
@@ -35,51 +46,78 @@
             {
               "action": "move_zone",
               "target": "self",
-              "to_zone": "VOID",
-              "to_side": "self"
+              "to_zone": "VOID"
             }
           ],
           "else": [
             {
               "action": "damage",
-              "target": "any_enemy",
+              "target": {
+                "select": "any_enemy",
+                "pick_policy": "player",
+                "target_spec": {
+                  "scope": {
+                    "side": "enemy",
+                    "kinds": [
+                      "unit",
+                      "building"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "any"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "player",
+                    "count": 1
+                  },
+                  "order": {}
+                }
+              },
               "value": 3
             }
           ]
         }
       ],
-      "text": "If you have a Book of Fire in your SY, add it to your hand then void this card. If you don't have. Deal 3 damage to an enemy card."
+      "text": "If you have a Book of Fire in your SY, add it to your hand then void this card. If you don't have. Deal 3 damage to an enemy card.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "774b8z:574",
+    "abilitiesHash": "b4vsqm:1200",
     "nodes": [
       {
-        "id": "event_mxgt1j7x_67030",
+        "id": "event_my79li95_434",
         "kind": "event",
-        "x": 32,
-        "y": 32,
         "data": {
-          "abilityId": "book_of_fire_play_1",
+          "abilityId": "book-of-burning_play_1",
           "category": "Play",
-          "text": "If you have a Book of Fire in your SY, add it to your hand then void this card. \nIf you don't have. Deal 3 damage to an enemy card."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "If you have a Book of Fire in your SY, add it to your hand then void this card. If you don't have. Deal 3 damage to an enemy card."
         }
       },
       {
-        "id": "control_if_mxgt1j7x_67031",
+        "id": "control_if_my79li95_435",
         "kind": "control_if",
-        "x": 800,
-        "y": 144,
         "data": {
-          "condition": "commander.scrapyard_count >= 1"
+          "condition": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1"
         }
       },
       {
-        "id": "cond_compare_mxgt1j7x_67033",
+        "id": "cond_compare_my79li95_437",
         "kind": "cond_compare",
-        "x": 416,
-        "y": 272,
         "data": {
           "left": "0",
           "op": ">=",
@@ -87,132 +125,246 @@
         }
       },
       {
-        "id": "board_data_mxgt1j7x_67035",
+        "id": "zone_read_my79li95_439",
+        "kind": "zone_read"
+      },
+      {
+        "id": "ui_modal_my79li95_441",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_my78y446_0_50u",
+              "mode": "search",
+              "fromZone": "SCRAPYARD",
+              "fromZones": [
+                "SCRAPYARD"
+              ],
+              "amountExpr": 1,
+              "countMode": "exact",
+              "exactCount": true,
+              "poolCardNames": "$expr:source.name",
+              "costFilterMode": "none"
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_my79li95_443",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact"
+        }
+      },
+      {
+        "id": "board_data_my79li95_444",
         "kind": "board_data",
-        "x": 32,
-        "y": 288,
         "data": {
-          "field": "commander.scrapyard_count"
+          "field": "source.name"
         }
       },
       {
-        "id": "action_mxgt1j7x_67037",
+        "id": "action_my79li95_447",
         "kind": "action",
-        "x": 1184,
-        "y": 96,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolNameContains": "Book of Fire",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt1j7x_67039",
-        "kind": "action",
-        "x": 1568,
-        "y": 96,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "action_mxgt1j7x_67042",
-        "kind": "action",
-        "x": 1952,
-        "y": 112,
-        "data": {
-          "actionType": "move_zone",
+          "target": "searched_cards",
           "value": 1,
           "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "VOID",
-          "toSide": "self",
+          "toZone": "HAND",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
           "costDelta": 0
         }
       },
       {
-        "id": "action_mxgt1j7x_67044",
+        "id": "action_my79li95_450",
         "kind": "action",
-        "x": 1184,
-        "y": 480,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "toZone": "VOID",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_my79lzv3_458",
+        "kind": "action",
         "data": {
           "actionType": "damage",
           "target": "any_enemy",
-          "value": 3,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "value": "3",
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "zone_read_my79muiy_264",
+        "kind": "zone_read",
+        "data": {
+          "side": "enemy",
+          "zone": "BATTLEFIELD",
+          "zones": [
+            "BATTLEFIELD"
+          ]
+        }
+      },
+      {
+        "id": "filter_my79n56u_593",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "filter_my79n9ay_595",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type",
+          "cardType": "building"
+        }
+      },
+      {
+        "id": "cond_compare_my79nflr_597",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "cond_logic_my79po6r_735",
+        "kind": "cond_logic",
+        "data": {
+          "logicOp": "any"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgt1j7x_67030",
+        "from": "event_my79li95_434",
         "fp": "execOut",
-        "to": "control_if_mxgt1j7x_67031",
+        "to": "control_if_my79li95_435",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "cond_compare_mxgt1j7x_67033",
+        "from": "cond_compare_my79li95_437",
         "fp": "boolOut",
-        "to": "control_if_mxgt1j7x_67031",
+        "to": "control_if_my79li95_435",
         "tp": "condIn"
       },
       {
-        "from": "board_data_mxgt1j7x_67035",
+        "from": "zone_read_my79li95_439",
         "fp": "varOut",
-        "to": "cond_compare_mxgt1j7x_67033",
+        "to": "cond_compare_my79li95_437",
         "tp": "leftIn"
       },
       {
-        "from": "control_if_mxgt1j7x_67031",
+        "from": "control_if_my79li95_435",
         "fp": "thenOut",
-        "to": "action_mxgt1j7x_67037",
+        "to": "ui_modal_my79li95_441",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1j7x_67037",
+        "from": "board_data_my79li95_444",
+        "fp": "varOut",
+        "to": "filter_my79li95_443",
+        "tp": "valIn"
+      },
+      {
+        "from": "filter_my79li95_443",
+        "fp": "filterOut",
+        "to": "ui_modal_my79li95_441",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my79li95_441",
         "fp": "execOut",
-        "to": "action_mxgt1j7x_67039",
+        "to": "action_my79li95_447",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1j7x_67037",
+        "from": "ui_modal_my79li95_441",
         "fp": "targetOut",
-        "to": "action_mxgt1j7x_67039",
+        "to": "action_my79li95_447",
         "tp": "targetIn"
       },
       {
-        "from": "action_mxgt1j7x_67039",
+        "from": "action_my79li95_447",
         "fp": "execOut",
-        "to": "action_mxgt1j7x_67042",
+        "to": "action_my79li95_450",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "control_if_mxgt1j7x_67031",
+        "from": "filter_my79li95_443",
+        "fp": "filterOut",
+        "to": "zone_read_my79li95_439",
+        "tp": "filterIn"
+      },
+      {
+        "from": "control_if_my79li95_435",
         "fp": "elseOut",
-        "to": "action_mxgt1j7x_67044",
+        "to": "action_my79lzv3_458",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "filter_my79n56u_593",
+        "fp": "filterOut",
+        "to": "zone_read_my79muiy_264",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my79n9ay_595",
+        "fp": "filterOut",
+        "to": "filter_my79n56u_593",
+        "tp": "filterIn"
+      },
+      {
+        "from": "zone_read_my79muiy_264",
+        "fp": "varOut",
+        "to": "cond_compare_my79nflr_597",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my79li95_437",
+        "fp": "boolOut",
+        "to": "cond_logic_my79po6r_735",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_compare_my79nflr_597",
+        "fp": "boolOut",
+        "to": "cond_logic_my79po6r_735",
+        "tp": "condIn2"
+      },
+      {
+        "from": "cond_logic_my79po6r_735",
+        "fp": "boolOut",
+        "to": "event_my79li95_434",
+        "tp": "condIn"
       }
     ]
-  },
-  "effect": "If you have a Book of Fire in your SY, add it to your hand then void this card. If you don't have. Deal 3 damage to an enemy card."
+  }
 }

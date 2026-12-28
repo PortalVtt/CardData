@@ -11,32 +11,36 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2483255848379123255/9C36FFB775E7F4B69DD6E4ACA1CEC3025D138472/",
   "abilities": [
     {
-      "id": "book_of_resupply_play_1",
+      "id": "book-of-burning_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "run": [
         {
-          "if": "commander.scrapyard_count >= 1",
+          "if": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1",
           "then": [
             {
               "action": "search",
+              "step_id": "sec_my78y446_0_50u",
               "from_zone": "SCRAPYARD",
               "to_zone": "NONE",
               "value": 1,
               "search_pool": {
-                "name": "Book of Resupply"
+                "card_names": [
+                  "$expr:source.name"
+                ]
               }
             },
             {
               "action": "move_zone",
-              "target": "searched_cards",
+              "target": "search_step:sec_my78y446_0_50u",
               "to_zone": "HAND"
             },
             {
               "action": "move_zone",
               "target": "self",
-              "to_zone": "VOID",
-              "to_side": "self"
+              "to_zone": "VOID"
             }
           ],
           "else": [
@@ -47,50 +51,56 @@
             },
             {
               "action": "search",
+              "step_id": "sec_my79idhm_0_l3o",
               "from_zone": "HAND",
               "to_zone": "NONE",
               "value": 1
             },
             {
-              "action": "damage",
-              "target": "searched_cards",
-              "value": 1
+              "action": "move_zone",
+              "target": "search_step:sec_my79idhm_0_l3o",
+              "to_zone": "DECK",
+              "deck_position": "bottom"
             }
           ]
         }
       ],
-      "text": "If you have a Book of Resupply in your SY, add it to your hand then void this card. If you don't have. Draw 2 cards, then send a card from your hand to the bottom of your Deck."
+      "text": "If you have a Book of Resupply in your SY, add it to your hand then void this card. If you don't have. Draw 2 cards, then send a card from your hand to the bottom of your Deck.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "rc8oic:743",
+    "abilitiesHash": "14r8lrl:1042",
     "nodes": [
       {
-        "id": "event_mxgt1iug_66872",
+        "id": "event_my79ggjs_7",
         "kind": "event",
-        "x": 32,
-        "y": 32,
         "data": {
-          "abilityId": "book_of_resupply_play_1",
+          "abilityId": "book-of-burning_play_1",
           "category": "Play",
-          "text": "If you have a Book of Resupply in your SY, add it to your hand then void this card. \nIf you don't have. Draw 2 cards, then send a card from your hand to the bottom of your Deck."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "If you have a Book of Resupply in your SY, add it to your hand then void this card. If you don't have. Draw 2 cards, then send a card from your hand to the bottom of your Deck."
         }
       },
       {
-        "id": "control_if_mxgt1iug_66873",
+        "id": "control_if_my79ggju_8",
         "kind": "control_if",
-        "x": 800,
-        "y": 144,
         "data": {
-          "condition": "commander.scrapyard_count >= 1"
+          "condition": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1"
         }
       },
       {
-        "id": "cond_compare_mxgt1iug_66875",
+        "id": "cond_compare_my79ggjw_10",
         "kind": "cond_compare",
-        "x": 416,
-        "y": 272,
         "data": {
           "left": "0",
           "op": ">=",
@@ -98,183 +108,202 @@
         }
       },
       {
-        "id": "board_data_mxgt1iug_66877",
+        "id": "zone_read_my79ggjx_12",
+        "kind": "zone_read"
+      },
+      {
+        "id": "ui_modal_my79ggjz_14",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_my78y446_0_50u",
+              "mode": "search",
+              "fromZone": "SCRAPYARD",
+              "fromZones": [
+                "SCRAPYARD"
+              ],
+              "amountExpr": 1,
+              "countMode": "exact",
+              "exactCount": true,
+              "poolCardNames": "$expr:source.name",
+              "costFilterMode": "none"
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_my79ggk0_16",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact"
+        }
+      },
+      {
+        "id": "board_data_my79ggk0_17",
         "kind": "board_data",
-        "x": 32,
-        "y": 288,
         "data": {
-          "field": "commander.scrapyard_count"
+          "field": "source.name"
         }
       },
       {
-        "id": "action_mxgt1iug_66879",
+        "id": "action_my79ggk0_20",
         "kind": "action",
-        "x": 1184,
-        "y": 96,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolNameContains": "Book of Resupply",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt1iug_66881",
-        "kind": "action",
-        "x": 1568,
-        "y": 96,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "action_mxgt1iuh_66884",
-        "kind": "action",
-        "x": 1952,
-        "y": 112,
-        "data": {
-          "actionType": "move_zone",
+          "target": "searched_cards",
           "value": 1,
           "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "VOID",
-          "toSide": "self",
+          "toZone": "HAND",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
           "costDelta": 0
         }
       },
       {
-        "id": "action_mxgt1iuh_66886",
+        "id": "action_my79ggk1_23",
         "kind": "action",
-        "x": 1184,
-        "y": 480,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "toZone": "VOID",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "action_my79i26p_30",
+        "kind": "action",
         "data": {
           "actionType": "draw",
-          "value": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "value": "2"
         }
       },
       {
-        "id": "action_mxgt1iuh_66888",
-        "kind": "action",
-        "x": 1568,
-        "y": 480,
+        "id": "ui_modal_my79iasp_34",
+        "kind": "ui_modal",
         "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "HAND",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my79idhm_0_l3o",
+              "mode": "search",
+              "fromZone": "HAND",
+              "fromZones": [
+                "HAND"
+              ],
+              "amountExpr": 1
+            }
+          ]
         }
       },
       {
-        "id": "action_mxgt1iuh_66890",
+        "id": "action_my79ir8v_36",
         "kind": "action",
-        "x": 1952,
-        "y": 512,
         "data": {
-          "actionType": "move_to_deck",
-          "target": "searched_cards",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "actionType": "move_zone",
+          "toZone": "DECK",
+          "deckPosition": "bottom"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgt1iug_66872",
+        "from": "event_my79ggjs_7",
         "fp": "execOut",
-        "to": "control_if_mxgt1iug_66873",
+        "to": "control_if_my79ggju_8",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "cond_compare_mxgt1iug_66875",
+        "from": "cond_compare_my79ggjw_10",
         "fp": "boolOut",
-        "to": "control_if_mxgt1iug_66873",
+        "to": "control_if_my79ggju_8",
         "tp": "condIn"
       },
       {
-        "from": "board_data_mxgt1iug_66877",
+        "from": "zone_read_my79ggjx_12",
         "fp": "varOut",
-        "to": "cond_compare_mxgt1iug_66875",
+        "to": "cond_compare_my79ggjw_10",
         "tp": "leftIn"
       },
       {
-        "from": "control_if_mxgt1iug_66873",
+        "from": "control_if_my79ggju_8",
         "fp": "thenOut",
-        "to": "action_mxgt1iug_66879",
+        "to": "ui_modal_my79ggjz_14",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1iug_66879",
+        "from": "board_data_my79ggk0_17",
+        "fp": "varOut",
+        "to": "filter_my79ggk0_16",
+        "tp": "valIn"
+      },
+      {
+        "from": "filter_my79ggk0_16",
+        "fp": "filterOut",
+        "to": "ui_modal_my79ggjz_14",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my79ggjz_14",
         "fp": "execOut",
-        "to": "action_mxgt1iug_66881",
+        "to": "action_my79ggk0_20",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1iug_66879",
+        "from": "ui_modal_my79ggjz_14",
         "fp": "targetOut",
-        "to": "action_mxgt1iug_66881",
+        "to": "action_my79ggk0_20",
         "tp": "targetIn"
       },
       {
-        "from": "action_mxgt1iug_66881",
+        "from": "action_my79ggk0_20",
         "fp": "execOut",
-        "to": "action_mxgt1iuh_66884",
+        "to": "action_my79ggk1_23",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "control_if_mxgt1iug_66873",
+        "from": "control_if_my79ggju_8",
         "fp": "elseOut",
-        "to": "action_mxgt1iuh_66886",
+        "to": "action_my79i26p_30",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1iuh_66886",
+        "from": "action_my79i26p_30",
         "fp": "execOut",
-        "to": "action_mxgt1iuh_66888",
+        "to": "ui_modal_my79iasp_34",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1iuh_66888",
+        "from": "ui_modal_my79iasp_34",
         "fp": "execOut",
-        "to": "action_mxgt1iuh_66890",
+        "to": "action_my79ir8v_36",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1iuh_66888",
+        "from": "filter_my79ggk0_16",
+        "fp": "filterOut",
+        "to": "zone_read_my79ggjx_12",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my79iasp_34",
         "fp": "targetOut",
-        "to": "action_mxgt1iuh_66890",
+        "to": "action_my79ir8v_36",
         "tp": "targetIn"
       }
     ]
-  },
-  "effect": "If you have a Book of Resupply in your SY, add it to your hand then void this card. If you don't have. Draw 2 cards, then send a card from your hand to the bottom of your Deck."
+  }
 }

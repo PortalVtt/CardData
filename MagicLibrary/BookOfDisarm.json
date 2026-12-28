@@ -11,20 +11,31 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2483255848379118761/78E98DB66364CC458FC13C6E80DD6E5D62021064/",
   "abilities": [
     {
-      "id": "book_of_disarm_play_1",
+      "id": "book-of-burning_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
+      "require": {
+        "any": [
+          "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1",
+          "zone_extract('enemy', 'BATTLEFIELD', 'count', 'type=unit') >= 1"
+        ]
+      },
       "run": [
         {
-          "if": "commander.scrapyard_count >= 1",
+          "if": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1",
           "then": [
             {
               "action": "search",
+              "step_id": "sec_my78y446_0_50u",
               "from_zone": "SCRAPYARD",
               "to_zone": "NONE",
               "value": 1,
               "search_pool": {
-                "name": "Book of Disarm"
+                "card_names": [
+                  "$expr:source.name"
+                ]
               }
             },
             {
@@ -35,53 +46,79 @@
             {
               "action": "move_zone",
               "target": "self",
-              "to_zone": "VOID",
-              "to_side": "self"
+              "to_zone": "VOID"
             }
           ],
           "else": [
             {
               "action": "buff",
-              "target": "any_enemy",
+              "target": {
+                "select": "any_enemy",
+                "where": "target.type == 'UNIT'",
+                "pick_policy": "player",
+                "target_spec": {
+                  "scope": {
+                    "side": "enemy",
+                    "kinds": [
+                      "unit"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "any"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "player",
+                    "count": 1
+                  },
+                  "order": {}
+                }
+              },
               "atk": -5,
-              "hp": 0,
-              "duration": "turn"
+              "hp": 0
             }
           ]
         }
       ],
-      "text": "If you have a Book of Disarm in your SY, add it to your hand then void this card. If you don't have. Target an enemy unit, it gains -5/-0 until the end of this turn."
+      "text": "If you have a Book of Disarm in your SY, add it to your hand then void this card. If you don't have. Target an enemy unit, it gains -5/-0 until the end of this turn.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "12piwqz:635",
+    "abilitiesHash": "8rxdtb:1260",
     "nodes": [
       {
-        "id": "event_mxgt1pip_69512",
+        "id": "event_my7blu02_6500",
         "kind": "event",
-        "x": 32,
-        "y": 32,
         "data": {
-          "abilityId": "book_of_disarm_play_1",
+          "abilityId": "book-of-burning_play_1",
           "category": "Play",
-          "text": "If you have a Book of Disarm in your SY, add it to your hand then void this card. \nIf you don't have. Target an enemy unit, it gains -5/-0 until the end of this turn."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "If you have a Book of Disarm in your SY, add it to your hand then void this card. If you don't have. Target an enemy unit, it gains -5/-0 until the end of this turn."
         }
       },
       {
-        "id": "control_if_mxgt1pip_69513",
+        "id": "control_if_my7bm5kz_6524",
         "kind": "control_if",
-        "x": 800,
-        "y": 144,
         "data": {
-          "condition": "commander.scrapyard_count >= 1"
+          "condition": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1"
         }
       },
       {
-        "id": "cond_compare_mxgt1pip_69515",
+        "id": "cond_compare_my7bm5kz_6525",
         "kind": "cond_compare",
-        "x": 416,
-        "y": 272,
         "data": {
           "left": "0",
           "op": ">=",
@@ -89,134 +126,232 @@
         }
       },
       {
-        "id": "board_data_mxgt1pip_69517",
+        "id": "zone_read_my7bm5kz_6526",
+        "kind": "zone_read"
+      },
+      {
+        "id": "ui_modal_my7bm5kz_6527",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_my78y446_0_50u",
+              "mode": "search",
+              "fromZone": "SCRAPYARD",
+              "fromZones": [
+                "SCRAPYARD"
+              ],
+              "amountExpr": 1,
+              "countMode": "exact",
+              "exactCount": true,
+              "poolCardNames": "$expr:source.name",
+              "costFilterMode": "none"
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_my7bm5kz_6528",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact"
+        }
+      },
+      {
+        "id": "board_data_my7bm5kz_6529",
         "kind": "board_data",
-        "x": 32,
-        "y": 288,
         "data": {
-          "field": "commander.scrapyard_count"
+          "field": "source.name"
         }
       },
       {
-        "id": "action_mxgt1pip_69519",
+        "id": "action_my7bm5kz_6530",
         "kind": "action",
-        "x": 1184,
-        "y": 96,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolNameContains": "Book of Disarm",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt1pip_69521",
-        "kind": "action",
-        "x": 1568,
-        "y": 96,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "action_mxgt1pip_69524",
-        "kind": "action",
-        "x": 1952,
-        "y": 112,
-        "data": {
-          "actionType": "move_zone",
+          "target": "searched_cards",
           "value": 1,
           "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "VOID",
-          "toSide": "self",
+          "toZone": "HAND",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
           "costDelta": 0
         }
       },
       {
-        "id": "action_mxgt1pip_69526",
+        "id": "action_my7bm5kz_6531",
         "kind": "action",
-        "x": 1184,
-        "y": 480,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "toZone": "VOID",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "zone_read_my7bm5kz_6532",
+        "kind": "zone_read",
+        "data": {
+          "side": "enemy",
+          "zone": "BATTLEFIELD",
+          "zones": [
+            "BATTLEFIELD"
+          ]
+        }
+      },
+      {
+        "id": "filter_my7bm5kz_6533",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "cond_compare_my7bm5kz_6535",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "cond_logic_my7bm5kz_6536",
+        "kind": "cond_logic",
+        "data": {
+          "logicOp": "any"
+        }
+      },
+      {
+        "id": "action_my7bmpm9_6555",
+        "kind": "action",
         "data": {
           "actionType": "buff",
           "target": "any_enemy",
-          "atk": -5,
-          "hp": 0,
-          "duration": "turn",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "atk": "-5",
+          "duration": "next_turn",
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgt1pip_69512",
-        "fp": "execOut",
-        "to": "control_if_mxgt1pip_69513",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgt1pip_69515",
+        "from": "cond_compare_my7bm5kz_6525",
         "fp": "boolOut",
-        "to": "control_if_mxgt1pip_69513",
+        "to": "control_if_my7bm5kz_6524",
         "tp": "condIn"
       },
       {
-        "from": "board_data_mxgt1pip_69517",
+        "from": "zone_read_my7bm5kz_6526",
         "fp": "varOut",
-        "to": "cond_compare_mxgt1pip_69515",
+        "to": "cond_compare_my7bm5kz_6525",
         "tp": "leftIn"
       },
       {
-        "from": "control_if_mxgt1pip_69513",
+        "from": "control_if_my7bm5kz_6524",
         "fp": "thenOut",
-        "to": "action_mxgt1pip_69519",
+        "to": "ui_modal_my7bm5kz_6527",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1pip_69519",
+        "from": "board_data_my7bm5kz_6529",
+        "fp": "varOut",
+        "to": "filter_my7bm5kz_6528",
+        "tp": "valIn"
+      },
+      {
+        "from": "filter_my7bm5kz_6528",
+        "fp": "filterOut",
+        "to": "ui_modal_my7bm5kz_6527",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my7bm5kz_6527",
         "fp": "execOut",
-        "to": "action_mxgt1pip_69521",
+        "to": "action_my7bm5kz_6530",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1pip_69519",
+        "from": "ui_modal_my7bm5kz_6527",
         "fp": "targetOut",
-        "to": "action_mxgt1pip_69521",
+        "to": "action_my7bm5kz_6530",
         "tp": "targetIn"
       },
       {
-        "from": "action_mxgt1pip_69521",
+        "from": "action_my7bm5kz_6530",
         "fp": "execOut",
-        "to": "action_mxgt1pip_69524",
+        "to": "action_my7bm5kz_6531",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "control_if_mxgt1pip_69513",
+        "from": "filter_my7bm5kz_6528",
+        "fp": "filterOut",
+        "to": "zone_read_my7bm5kz_6526",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my7bm5kz_6533",
+        "fp": "filterOut",
+        "to": "zone_read_my7bm5kz_6532",
+        "tp": "filterIn"
+      },
+      {
+        "from": "zone_read_my7bm5kz_6532",
+        "fp": "varOut",
+        "to": "cond_compare_my7bm5kz_6535",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my7bm5kz_6525",
+        "fp": "boolOut",
+        "to": "cond_logic_my7bm5kz_6536",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_compare_my7bm5kz_6535",
+        "fp": "boolOut",
+        "to": "cond_logic_my7bm5kz_6536",
+        "tp": "condIn2"
+      },
+      {
+        "from": "cond_logic_my7bm5kz_6536",
+        "fp": "boolOut",
+        "to": "event_my7blu02_6500",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_my7blu02_6500",
+        "fp": "execOut",
+        "to": "control_if_my7bm5kz_6524",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my7bm5kz_6524",
         "fp": "elseOut",
-        "to": "action_mxgt1pip_69526",
+        "to": "action_my7bmpm9_6555",
         "tp": "execIn",
         "exec": 1
       }
     ]
-  },
-  "effect": "If you have a Book of Disarm in your SY, add it to your hand then void this card. If you don't have. Target an enemy unit, it gains -5/-0 until the end of this turn."
+  }
 }

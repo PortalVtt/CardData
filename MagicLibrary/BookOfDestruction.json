@@ -11,20 +11,36 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2483255848379122773/CECA9C4C40983C5B3F290C6E1AE65B39B8172477/",
   "abilities": [
     {
-      "id": "book_of_destruction_play_1",
+      "id": "book-of-burning_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
+      "require": {
+        "any": [
+          "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1",
+          {
+            "all": [
+              "zone_extract('both', 'BATTLEFIELD', 'count', 'type=unit') >= 1",
+              "commander.unused_dice_count >= 3"
+            ]
+          }
+        ]
+      },
       "run": [
         {
-          "if": "commander.scrapyard_count >= 1",
+          "if": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1",
           "then": [
             {
               "action": "search",
+              "step_id": "sec_my78y446_0_50u",
               "from_zone": "SCRAPYARD",
               "to_zone": "NONE",
               "value": 1,
               "search_pool": {
-                "name": "Book of Destruction"
+                "card_names": [
+                  "$expr:source.name"
+                ]
               }
             },
             {
@@ -35,50 +51,103 @@
             {
               "action": "move_zone",
               "target": "self",
-              "to_zone": "VOID",
-              "to_side": "self"
+              "to_zone": "VOID"
             }
           ],
           "else": [
             {
-              "action": "destroy",
-              "target": "any_board"
+              "action": "open_ui_modal",
+              "modalId": "ui_modal_my7a0z2a_1076",
+              "uiSteps": [
+                {
+                  "id": "sec_my7a1233_0_ht5",
+                  "mode": "pay",
+                  "costType": "X",
+                  "amountExpr": 2
+                }
+              ],
+              "midChain": true
+            },
+            {
+              "action": "pay_cost",
+              "cost_type": "cost",
+              "value": 2,
+              "forced": true,
+              "fromUiModal": true
+            },
+            {
+              "if": "context.pay_passed >= 1",
+              "then": [
+                {
+                  "action": "destroy",
+                  "target": {
+                    "select": "any_unit",
+                    "pick_policy": "player",
+                    "target_spec": {
+                      "scope": {
+                        "side": "any",
+                        "kinds": [
+                          "unit",
+                          "building"
+                        ],
+                        "zones": [
+                          "board"
+                        ]
+                      },
+                      "lane": {
+                        "kind": "any"
+                      },
+                      "filter": {},
+                      "pick": {
+                        "policy": "player",
+                        "count": 1
+                      },
+                      "order": {}
+                    }
+                  }
+                }
+              ],
+              "fromUiModalGate": true
             }
           ]
         }
       ],
-      "text": "If you have a Book of Destruction in your SY, add it to your hand then void this card. If you don't have. Cost(2): Destroy a card on the battlefield."
+      "text": "If you have a Book of Destruction in your SY, add it to your hand then void this card. If you don't have. Cost(2): Destroy a card on the battlefield.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1vas17j:598",
+    "abilitiesHash": "9jpa8c:1561",
     "nodes": [
       {
-        "id": "event_mxgt1jkl_67174",
+        "id": "event_my79yq17_1014",
         "kind": "event",
-        "x": 32,
-        "y": 32,
         "data": {
-          "abilityId": "book_of_destruction_play_1",
+          "abilityId": "book-of-burning_play_1",
           "category": "Play",
-          "text": "If you have a Book of Destruction in your SY, add it to your hand then void this card. \nIf you don't have. Cost(2): Destroy a card on the battlefield."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "If you have a Book of Destruction in your SY, add it to your hand then void this card. If you don't have. Cost(2): Destroy a card on the battlefield."
         }
       },
       {
-        "id": "control_if_mxgt1jkl_67175",
+        "id": "control_if_my79z2fy_1038",
         "kind": "control_if",
-        "x": 800,
-        "y": 144,
         "data": {
-          "condition": "commander.scrapyard_count >= 1"
+          "condition": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1"
         }
       },
       {
-        "id": "cond_compare_mxgt1jkl_67177",
+        "id": "cond_compare_my79z2fy_1039",
         "kind": "cond_compare",
-        "x": 416,
-        "y": 272,
         "data": {
           "left": "0",
           "op": ">=",
@@ -86,131 +155,306 @@
         }
       },
       {
-        "id": "board_data_mxgt1jkl_67179",
+        "id": "zone_read_my79z2fy_1040",
+        "kind": "zone_read"
+      },
+      {
+        "id": "ui_modal_my79z2fy_1041",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_my78y446_0_50u",
+              "mode": "search",
+              "fromZone": "SCRAPYARD",
+              "fromZones": [
+                "SCRAPYARD"
+              ],
+              "amountExpr": 1,
+              "countMode": "exact",
+              "exactCount": true,
+              "poolCardNames": "$expr:source.name",
+              "costFilterMode": "none"
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_my79z2fy_1042",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact"
+        }
+      },
+      {
+        "id": "board_data_my79z2fy_1043",
         "kind": "board_data",
-        "x": 32,
-        "y": 288,
         "data": {
-          "field": "commander.scrapyard_count"
+          "field": "source.name"
         }
       },
       {
-        "id": "action_mxgt1jkl_67181",
+        "id": "action_my79z2fy_1044",
         "kind": "action",
-        "x": 1184,
-        "y": 96,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolNameContains": "Book of Destruction",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt1jkl_67183",
-        "kind": "action",
-        "x": 1568,
-        "y": 96,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "action_mxgt1jkl_67186",
-        "kind": "action",
-        "x": 1952,
-        "y": 112,
-        "data": {
-          "actionType": "move_zone",
+          "target": "searched_cards",
           "value": 1,
           "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "VOID",
-          "toSide": "self",
+          "toZone": "HAND",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
           "costDelta": 0
         }
       },
       {
-        "id": "action_mxgt1jkl_67188",
+        "id": "action_my79z2fy_1045",
         "kind": "action",
-        "x": 1184,
-        "y": 480,
+        "data": {
+          "actionType": "move_zone",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "toZone": "VOID",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "zone_read_my79z2fy_1046",
+        "kind": "zone_read",
+        "data": {
+          "side": "both",
+          "zone": "BATTLEFIELD",
+          "zones": [
+            "BATTLEFIELD"
+          ]
+        }
+      },
+      {
+        "id": "filter_my79z2fy_1047",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "filter_my79z2fy_1048",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type",
+          "cardType": "building"
+        }
+      },
+      {
+        "id": "cond_compare_my79z2fy_1049",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "cond_logic_my79z2fy_1050",
+        "kind": "cond_logic",
+        "data": {
+          "logicOp": "any"
+        }
+      },
+      {
+        "id": "cond_logic_my79zyjw_1069",
+        "kind": "cond_logic",
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "cond_compare_my7a07vw_1072",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "3"
+        }
+      },
+      {
+        "id": "board_data_my7a0icb_1074",
+        "kind": "board_data",
+        "data": {
+          "field": "commander.unused_dice_count"
+        }
+      },
+      {
+        "id": "ui_modal_my7a0z2a_1076",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my7a1233_0_ht5",
+              "mode": "pay",
+              "amountExpr": "2"
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_my7a1jqf_1078",
+        "kind": "action",
         "data": {
           "actionType": "destroy",
-          "target": "any_board",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "target": "any_unit",
+          "targetSpec": {
+            "scope": {
+              "side": "any",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgt1jkl_67174",
-        "fp": "execOut",
-        "to": "control_if_mxgt1jkl_67175",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgt1jkl_67177",
+        "from": "cond_compare_my79z2fy_1039",
         "fp": "boolOut",
-        "to": "control_if_mxgt1jkl_67175",
+        "to": "control_if_my79z2fy_1038",
         "tp": "condIn"
       },
       {
-        "from": "board_data_mxgt1jkl_67179",
+        "from": "zone_read_my79z2fy_1040",
         "fp": "varOut",
-        "to": "cond_compare_mxgt1jkl_67177",
+        "to": "cond_compare_my79z2fy_1039",
         "tp": "leftIn"
       },
       {
-        "from": "control_if_mxgt1jkl_67175",
+        "from": "control_if_my79z2fy_1038",
         "fp": "thenOut",
-        "to": "action_mxgt1jkl_67181",
+        "to": "ui_modal_my79z2fy_1041",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1jkl_67181",
+        "from": "board_data_my79z2fy_1043",
+        "fp": "varOut",
+        "to": "filter_my79z2fy_1042",
+        "tp": "valIn"
+      },
+      {
+        "from": "filter_my79z2fy_1042",
+        "fp": "filterOut",
+        "to": "ui_modal_my79z2fy_1041",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my79z2fy_1041",
         "fp": "execOut",
-        "to": "action_mxgt1jkl_67183",
+        "to": "action_my79z2fy_1044",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt1jkl_67181",
+        "from": "ui_modal_my79z2fy_1041",
         "fp": "targetOut",
-        "to": "action_mxgt1jkl_67183",
+        "to": "action_my79z2fy_1044",
         "tp": "targetIn"
       },
       {
-        "from": "action_mxgt1jkl_67183",
+        "from": "action_my79z2fy_1044",
         "fp": "execOut",
-        "to": "action_mxgt1jkl_67186",
+        "to": "action_my79z2fy_1045",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "control_if_mxgt1jkl_67175",
+        "from": "filter_my79z2fy_1042",
+        "fp": "filterOut",
+        "to": "zone_read_my79z2fy_1040",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my79z2fy_1047",
+        "fp": "filterOut",
+        "to": "zone_read_my79z2fy_1046",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my79z2fy_1048",
+        "fp": "filterOut",
+        "to": "filter_my79z2fy_1047",
+        "tp": "filterIn"
+      },
+      {
+        "from": "zone_read_my79z2fy_1046",
+        "fp": "varOut",
+        "to": "cond_compare_my79z2fy_1049",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my79z2fy_1039",
+        "fp": "boolOut",
+        "to": "cond_logic_my79z2fy_1050",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_logic_my79z2fy_1050",
+        "fp": "boolOut",
+        "to": "event_my79yq17_1014",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_my79yq17_1014",
+        "fp": "execOut",
+        "to": "control_if_my79z2fy_1038",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my79z2fy_1049",
+        "fp": "boolOut",
+        "to": "cond_logic_my79zyjw_1069",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_logic_my79zyjw_1069",
+        "fp": "boolOut",
+        "to": "cond_logic_my79z2fy_1050",
+        "tp": "condIn2"
+      },
+      {
+        "from": "cond_compare_my7a07vw_1072",
+        "fp": "boolOut",
+        "to": "cond_logic_my79zyjw_1069",
+        "tp": "condIn2"
+      },
+      {
+        "from": "board_data_my7a0icb_1074",
+        "fp": "varOut",
+        "to": "cond_compare_my7a07vw_1072",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_my79z2fy_1038",
         "fp": "elseOut",
-        "to": "action_mxgt1jkl_67188",
+        "to": "ui_modal_my7a0z2a_1076",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my7a0z2a_1076",
+        "fp": "execOut",
+        "to": "action_my7a1jqf_1078",
         "tp": "execIn",
         "exec": 1
       }
     ]
-  },
-  "effect": "If you have a Book of Destruction in your SY, add it to your hand then void this card. If you don't have. Cost(2): Destroy a card on the battlefield."
+  }
 }
