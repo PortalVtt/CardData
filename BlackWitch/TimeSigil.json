@@ -16,150 +16,203 @@
     {
       "id": "time_sigil_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "run": [
-        {
-          "action": "destroy",
-          "target": "self"
-        },
         {
           "action": "convert_die_gold",
           "value": 1,
           "convert_mode": "ally_reg_to_gold",
           "convertMode": "ally_reg_to_gold"
+        },
+        {
+          "action": "destroy",
+          "target": "self"
         }
       ],
-      "text": "Destroy this card, then change 1 of your dice from regular cost to gold cost."
+      "text": "Destroy this card, then change 1 of your dice from regular cost to gold cost.",
+      "textDisplayOnly": true
     },
     {
       "id": "time_sigil_reaction_2",
       "type": "Reaction",
       "trigger": "CardDiscarded",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
+      "can_skip": false,
       "run": [
         {
-          "action": "choice",
-          "prompt": "Choose an ability effect:",
-          "pick_count": 1,
-          "optionLabels": [
-            "Pay 2 dice",
-            "Enemy recovers 2 dice"
+          "if": "commander.unused_dice_count >= 2",
+          "then": [
+            {
+              "action": "pay_cost",
+              "cost_type": "cost",
+              "value": 2,
+              "forced": true
+            }
           ],
-          "options": [
+          "else": [
             {
-              "label": "Pay 2 dice",
-              "effects": []
-            },
-            {
-              "label": "Enemy recovers 2 dice",
-              "effects": []
+              "action": "recover_die",
+              "value": 2,
+              "player": "enemy",
+              "target_player": "enemy"
             }
           ]
         }
       ],
-      "text": "If this card is discarded from your hand, you must pay 2 dice. Otherwise, the enemy recovers 2 dice."
-    },
-    {
-      "id": "time_sigil_unique_3",
-      "type": "Unique",
-      "text": "If this card is discarded from your hand, you must pay 2 dice. Otherwise, the enemy recovers 2 dice."
+      "text": "If this card is discarded from your hand, you must pay 2 dice. Otherwise, the enemy recovers 2 dice.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "gjq61o:766",
+    "abilitiesHash": "1l4bg5i:916",
     "nodes": [
       {
-        "id": "event_mxgsmewd_36872",
+        "id": "event_my7q39we_18379",
         "kind": "event",
-        "x": 32,
-        "y": 48,
         "data": {
+          "abilityId": "time_sigil_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Destroy this card, then change 1 of your dice from regular cost to gold cost.",
-          "abilityId": "time_sigil_arrival_1"
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Destroy this card, then change 1 of your dice from regular cost to gold cost."
         }
       },
       {
-        "id": "action_mxgsmewe_36873",
+        "id": "action_my7q39we_18380",
         "kind": "action",
-        "x": 416,
-        "y": 32,
         "data": {
           "actionType": "destroy",
           "target": "self",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "action_mxgsmewe_36875",
+        "id": "action_my7q39we_18382",
         "kind": "action",
-        "x": 800,
-        "y": 32,
         "data": {
           "actionType": "convert_die_gold",
           "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "event_mxgsmewe_36877",
+        "id": "event_my7q39we_18384",
         "kind": "event",
-        "x": 32,
-        "y": 416,
         "data": {
+          "abilityId": "time_sigil_reaction_2",
           "category": "Reaction",
           "trigger": "CardDiscarded",
-          "text": "(Unique) If this card is discarded from your hand, you must pay 2 dice. Otherwise, the enemy recovers 2 dice.",
-          "abilityId": "time_sigil_reaction_2"
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "If this card is discarded from your hand, you must pay 2 dice. Otherwise, the enemy recovers 2 dice."
         }
       },
       {
-        "id": "control_choice_mxgsmewe_36878",
-        "kind": "control_choice",
-        "x": 416,
-        "y": 384,
+        "id": "control_if_my7q3u93_18390",
+        "kind": "control_if"
+      },
+      {
+        "id": "cond_compare_my7q3zx4_18392",
+        "kind": "cond_compare",
         "data": {
-          "pickCount": 1,
-          "prompt": "Choose an ability effect:",
-          "optionLabels": [
-            "Pay 2 dice",
-            "Enemy recovers 2 dice"
-          ]
+          "op": ">=",
+          "right": "2"
+        }
+      },
+      {
+        "id": "board_data_my7q4qtu_18398",
+        "kind": "board_data",
+        "data": {
+          "field": "commander.unused_dice_count"
+        }
+      },
+      {
+        "id": "pay_my7q5iim_18402",
+        "kind": "pay",
+        "data": {
+          "costType": "cost",
+          "amount": "2"
+        }
+      },
+      {
+        "id": "action_my7q5swy_18404",
+        "kind": "action",
+        "data": {
+          "actionType": "recover_die",
+          "value": "2",
+          "player": "enemy"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsmewd_36872",
+        "from": "event_my7q39we_18379",
         "fp": "execOut",
-        "to": "action_mxgsmewe_36873",
+        "to": "action_my7q39we_18382",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsmewe_36873",
+        "from": "action_my7q39we_18382",
         "fp": "execOut",
-        "to": "action_mxgsmewe_36875",
+        "to": "action_my7q39we_18380",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgsmewe_36877",
+        "from": "event_my7q39we_18384",
         "fp": "execOut",
-        "to": "control_choice_mxgsmewe_36878",
+        "to": "control_if_my7q3u93_18390",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my7q3zx4_18392",
+        "fp": "boolOut",
+        "to": "control_if_my7q3u93_18390",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_my7q4qtu_18398",
+        "fp": "varOut",
+        "to": "cond_compare_my7q3zx4_18392",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_my7q3u93_18390",
+        "fp": "thenOut",
+        "to": "pay_my7q5iim_18402",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my7q3u93_18390",
+        "fp": "elseOut",
+        "to": "action_my7q5swy_18404",
         "tp": "execIn",
         "exec": 1
       }
     ]
-  },
-  "effect": "Destroy this card, then change 1 of your dice from regular cost to gold cost. If this card is discarded from your hand, you must pay 2 dice. Otherwise, the enemy recovers 2 dice."
+  }
 }

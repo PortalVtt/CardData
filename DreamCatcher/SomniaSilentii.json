@@ -17,7 +17,9 @@
       "id": "somnia_silentii_reaction_1",
       "type": "Reaction",
       "trigger": "EnemyPass",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "can_skip": false,
       "run": [
         {
@@ -27,6 +29,7 @@
         },
         {
           "action": "search",
+          "step_id": "sec_search_3",
           "from_zone": "HAND",
           "to_zone": "NONE",
           "value": 1
@@ -38,13 +41,18 @@
           "deck_position": "shuffle"
         }
       ],
-      "text": "When the enemy declares PASS, draw a card, then shuffle a card from your hand into your Deck."
+      "no_prompt": true,
+      "text": "When the enemy declares PASS, draw a card, then shuffle a card from your hand into your Deck.",
+      "textDisplayOnly": true
     },
     {
       "id": "somnia_silentii_passive_3",
       "type": "Passive",
       "trigger": "SimultaneousReactions",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
+      "triggerMinCount": 3,
       "run": [
         {
           "action": "draw",
@@ -53,57 +61,92 @@
         }
       ],
       "text": "When at least 3 (Reaction) effects are active at the same time, draw a card.",
-      "triggerMinCount": 3
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "dwihw6:591",
+    "abilitiesHash": "10yqbd1:911",
     "nodes": [
       {
-        "id": "event_my01acet_3024",
+        "id": "event_my7lvpw3_11358",
         "kind": "event",
-        "x": 32,
-        "y": 64,
         "data": {
           "abilityId": "somnia_silentii_reaction_1",
           "category": "Reaction",
           "trigger": "EnemyPass",
-          "triggerDestroyLaneScope": "any",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
           "triggerMoveSource": "any",
-          "text": "When the enemy declares PASS, draw a card, then shuffle a card from your hand into your Deck."
+          "text": "When the enemy declares PASS, draw a card, then shuffle a card from your hand into your Deck.",
+          "noPrompt": true
         }
       },
       {
-        "id": "action_my01acet_3025",
+        "id": "action_my7lvpw4_11359",
         "kind": "action",
-        "x": 384,
-        "y": 64,
         "data": {
           "actionType": "draw",
           "value": 1,
-          "stealMode": "hand_random",
           "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "event_my01acet_3035",
+        "id": "ui_modal_my7lvpw4_11361",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_search_3",
+              "mode": "search",
+              "fromZone": "HAND",
+              "fromZones": [
+                "HAND"
+              ],
+              "amountExpr": 1,
+              "countMode": "exact",
+              "exactCount": true,
+              "costFilterMode": "none"
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_my7lvpw4_11363",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "target": "searched_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "toZone": "DECK",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "event_my7lvpw4_11366",
         "kind": "event",
-        "x": 48,
-        "y": 816,
         "data": {
           "abilityId": "somnia_silentii_passive_3",
           "category": "Passive",
           "trigger": "SimultaneousReactions",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
           "triggerMinCount": 3,
           "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
           "triggerMoveSource": "any",
@@ -111,90 +154,51 @@
         }
       },
       {
-        "id": "action_somnia_silentii_draw_3",
+        "id": "action_my7lvpw4_11367",
         "kind": "action",
-        "x": 384,
-        "y": 816,
         "data": {
           "actionType": "draw",
-          "value": 1
-        }
-      },
-      {
-        "id": "ui_modal_my01c8k7_3036",
-        "kind": "ui_modal",
-        "x": 704,
-        "y": 64,
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "id": "",
-              "mode": "search",
-              "title": "",
-              "prompt": "",
-              "fromOwner": "self",
-              "fromZone": "HAND",
-              "fromZones": [
-                "HAND"
-              ],
-              "amountExpr": "1",
-              "filterType": "",
-              "filterGroup": "",
-              "filterName": "",
-              "maxCost": "",
-              "exactCost": ""
-            }
-          ]
-        }
-      },
-      {
-        "id": "action_my01ctei_3038",
-        "kind": "action",
-        "x": 1088,
-        "y": 64,
-        "data": {
-          "actionType": "move_zone",
-          "toZone": "DECK"
+          "value": 1,
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_my01acet_3024",
+        "from": "event_my7lvpw3_11358",
         "fp": "execOut",
-        "to": "action_my01acet_3025",
+        "to": "action_my7lvpw4_11359",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_my01acet_3025",
+        "from": "action_my7lvpw4_11359",
         "fp": "execOut",
-        "to": "ui_modal_my01c8k7_3036",
+        "to": "ui_modal_my7lvpw4_11361",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ui_modal_my01c8k7_3036",
+        "from": "ui_modal_my7lvpw4_11361",
         "fp": "execOut",
-        "to": "action_my01ctei_3038",
+        "to": "action_my7lvpw4_11363",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ui_modal_my01c8k7_3036",
+        "from": "ui_modal_my7lvpw4_11361",
         "fp": "targetOut",
-        "to": "action_my01ctei_3038",
+        "to": "action_my7lvpw4_11363",
         "tp": "targetIn"
       },
       {
-        "from": "event_my01acet_3035",
+        "from": "event_my7lvpw4_11366",
         "fp": "execOut",
-        "to": "action_somnia_silentii_draw_3",
+        "to": "action_my7lvpw4_11367",
         "tp": "execIn",
         "exec": 1
       }
     ]
-  },
-  "effect": "When the enemy declares PASS, draw a card, then shuffle a card from your hand into your Deck. When at least 3 (Reaction) effects are active at the same time, draw a card."
+  }
 }

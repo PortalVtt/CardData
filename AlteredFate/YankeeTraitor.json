@@ -16,7 +16,9 @@
     {
       "id": "yankee_traitor_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "run": [
         {
           "if": "board.ally.units >= 1",
@@ -38,61 +40,118 @@
           ]
         }
       ],
-      "text": "You must add an allied unit from the battlefield to your hand. Otherwise void this card."
+      "text": "You must add an allied unit from the battlefield to your hand. Otherwise void this card.",
+      "textDisplayOnly": true
     },
     {
       "id": "yankee_traitor_reaction_2",
       "type": "Reaction",
-      "trigger": "CardRecalled",
-      "textDisplayOnly": true,
+      "trigger": "ZoneTransfer",
+      "triggerZoneScope": "self",
+      "triggerFromZone": "BATTLEFIELD",
+      "triggerFromZones": [
+        "BATTLEFIELD",
+        "RESERVE",
+        "SCRAPYARD",
+        "VOID"
+      ],
+      "triggerToZone": "HAND",
+      "triggerBatchMode": "per_card",
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "zone_move": {
         "from": "Hand",
         "to": "Scrapyard"
       },
+      "require": {
+        "all": [
+          "zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit') >= 1",
+          "zone_extract('enemy', 'BATTLEFIELD', 'count') >= 1"
+        ]
+      },
+      "ui_steps": [
+        {
+          "id": "sec_my7iqyib_0_zst",
+          "mode": "target",
+          "exactCount": true,
+          "targetSelector": {
+            "select": "ally_cards",
+            "type": "unit"
+          }
+        }
+      ],
       "run": [
         {
           "action": "move_zone",
-          "target": "any_ally",
-          "to_zone": "SCRAPYARD",
-          "to_side": "self"
+          "target": "target",
+          "to_zone": "SCRAPYARD"
         },
         {
           "action": "destroy",
-          "target": "any_enemy"
+          "target": {
+            "select": "any_card",
+            "side": "enemy",
+            "pick_policy": "player",
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "card"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            }
+          }
         }
       ],
-      "text": "If this card added to your hand not from the Deck, Hand(Scrapyard): Send an allied card (except field) to SY then destroy an enemy card."
+      "text": "If this card added to your hand not from the Deck, Hand(Scrapyard): Send an allied card (except field) to SY then destroy an enemy card.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "hqi4od:825",
+    "abilitiesHash": "nah2wa:1606",
     "nodes": [
       {
-        "id": "event_mxgsg95a_14813",
+        "id": "event_my7iji64_3399",
         "kind": "event",
-        "x": 32,
-        "y": 32,
         "data": {
+          "abilityId": "yankee_traitor_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) You must add an allied unit from the battlefield to your hand. Otherwise void this card.",
-          "abilityId": "yankee_traitor_arrival_1"
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "You must add an allied unit from the battlefield to your hand. Otherwise void this card."
         }
       },
       {
-        "id": "control_if_mxgsg95a_14814",
+        "id": "control_if_my7iji64_3400",
         "kind": "control_if",
-        "x": 800,
-        "y": 144,
         "data": {
           "condition": "board.ally.units >= 1"
         }
       },
       {
-        "id": "cond_compare_mxgsg95a_14816",
+        "id": "cond_compare_my7iji64_3402",
         "kind": "cond_compare",
-        "x": 416,
-        "y": 272,
         "data": {
           "left": "0",
           "op": ">=",
@@ -100,130 +159,84 @@
         }
       },
       {
-        "id": "board_data_mxgsg95a_14818",
+        "id": "board_data_my7iji64_3404",
         "kind": "board_data",
-        "x": 32,
-        "y": 288,
         "data": {
           "field": "board.ally.units"
         }
       },
       {
-        "id": "action_mxgsg95a_14820",
+        "id": "action_my7iji64_3406",
         "kind": "action",
-        "x": 1184,
-        "y": 96,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
           "target": "any_ally",
-          "toSide": "self",
-          "costDelta": 0,
           "value": 1,
-          "stealMode": "hand_random",
+          "fromZone": "SCRAPYARD",
+          "toZone": "HAND",
+          "toSide": "self",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "player",
-              "count": 1
-            }
-          }
+          "costDelta": 0
         }
       },
       {
-        "id": "action_mxgsg95a_14822",
+        "id": "action_my7iji64_3408",
         "kind": "action",
-        "x": 1184,
-        "y": 480,
         "data": {
           "actionType": "move_zone",
+          "value": 1,
           "fromZone": "SCRAPYARD",
           "toZone": "VOID",
           "toSide": "self",
-          "costDelta": 0,
-          "value": 1,
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "costDelta": 0
         }
       },
       {
-        "id": "event_mxgsg95a_14824",
+        "id": "event_my7iji64_3410",
         "kind": "event",
-        "x": 32,
-        "y": 928,
         "data": {
+          "abilityId": "yankee_traitor_reaction_2",
           "category": "Reaction",
-          "trigger": "CardRecalled",
+          "trigger": "ZoneTransfer",
           "fromZone": "Hand",
           "toZone": "Scrapyard",
-          "text": "(Reaction) If this card added to your hand not from the Deck, Hand(Scrapyard): Send an allied card (except field) to SY then destroy an enemy card.",
-          "abilityId": "yankee_traitor_reaction_2"
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerFromZone": "BATTLEFIELD",
+          "triggerToZone": "HAND",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "If this card added to your hand not from the Deck, Hand(Scrapyard): Send an allied card (except field) to SY then destroy an enemy card.",
+          "triggerFromZones": [
+            "BATTLEFIELD",
+            "RESERVE",
+            "SCRAPYARD",
+            "VOID"
+          ],
+          "useRequirePin": true
         }
       },
       {
-        "id": "action_mxgsg95a_14825",
+        "id": "action_my7iji64_3413",
         "kind": "action",
-        "x": 416,
-        "y": 880,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
-          "target": "any_ally",
-          "toZone": "SCRAPYARD",
-          "toSide": "self",
-          "costDelta": 0,
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit",
-                "building"
-              ]
-            },
-            "pick": {
-              "policy": "player",
-              "count": 1
-            }
-          }
-        }
-      },
-      {
-        "id": "action_mxgsg95a_14827",
-        "kind": "action",
-        "x": 800,
-        "y": 912,
         "data": {
           "actionType": "destroy",
-          "target": "any_enemy",
-          "stealMode": "hand_random",
+          "target": "any_card",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
           "targetSpec": {
             "scope": {
               "side": "enemy",
               "kinds": [
-                "unit",
-                "building"
+                "card"
               ]
             },
             "pick": {
@@ -231,58 +244,234 @@
               "count": 1
             }
           }
+        }
+      },
+      {
+        "id": "cond_logic_my7in8xl_3415",
+        "kind": "cond_logic",
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "cond_compare_my7infsw_3417",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_my7inmtu_3419",
+        "kind": "zone_read",
+        "data": {
+          "zone": "BATTLEFIELD",
+          "zones": [
+            "BATTLEFIELD"
+          ]
+        }
+      },
+      {
+        "id": "filter_my7io2tk_3421",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "filter_my7ioi3p_3423",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type",
+          "cardType": "building"
+        }
+      },
+      {
+        "id": "cond_compare_my7iosqq_3425",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_my7iosqq_3426",
+        "kind": "zone_read",
+        "data": {
+          "side": "enemy",
+          "zone": "BATTLEFIELD",
+          "zones": [
+            "BATTLEFIELD"
+          ]
+        }
+      },
+      {
+        "id": "ui_modal_my7iqq71_3717",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my7iqyib_0_zst",
+              "mode": "target",
+              "target": "ally_cards",
+              "minCount": 1,
+              "maxCount": 1,
+              "exactCount": true,
+              "targetSpec": {
+                "scope": {
+                  "side": "ally",
+                  "kinds": [
+                    "card"
+                  ]
+                },
+                "pick": {
+                  "policy": "all"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_my7is3re_3851",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "filter_my7itd0l_4116",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "filter_my7itm6k_11",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type",
+          "cardType": "building"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsg95a_14813",
+        "from": "event_my7iji64_3399",
         "fp": "execOut",
-        "to": "control_if_mxgsg95a_14814",
+        "to": "control_if_my7iji64_3400",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "cond_compare_mxgsg95a_14816",
+        "from": "cond_compare_my7iji64_3402",
         "fp": "boolOut",
-        "to": "control_if_mxgsg95a_14814",
+        "to": "control_if_my7iji64_3400",
         "tp": "condIn"
       },
       {
-        "from": "board_data_mxgsg95a_14818",
+        "from": "board_data_my7iji64_3404",
         "fp": "varOut",
-        "to": "cond_compare_mxgsg95a_14816",
+        "to": "cond_compare_my7iji64_3402",
         "tp": "leftIn"
       },
       {
-        "from": "control_if_mxgsg95a_14814",
+        "from": "control_if_my7iji64_3400",
         "fp": "thenOut",
-        "to": "action_mxgsg95a_14820",
+        "to": "action_my7iji64_3406",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "control_if_mxgsg95a_14814",
+        "from": "control_if_my7iji64_3400",
         "fp": "elseOut",
-        "to": "action_mxgsg95a_14822",
+        "to": "action_my7iji64_3408",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgsg95a_14824",
+        "from": "cond_logic_my7in8xl_3415",
+        "fp": "boolOut",
+        "to": "event_my7iji64_3410",
+        "tp": "condIn"
+      },
+      {
+        "from": "cond_compare_my7infsw_3417",
+        "fp": "boolOut",
+        "to": "cond_logic_my7in8xl_3415",
+        "tp": "condIn1"
+      },
+      {
+        "from": "zone_read_my7inmtu_3419",
+        "fp": "varOut",
+        "to": "cond_compare_my7infsw_3417",
+        "tp": "leftIn"
+      },
+      {
+        "from": "filter_my7io2tk_3421",
+        "fp": "filterOut",
+        "to": "zone_read_my7inmtu_3419",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my7ioi3p_3423",
+        "fp": "filterOut",
+        "to": "filter_my7io2tk_3421",
+        "tp": "filterIn"
+      },
+      {
+        "from": "zone_read_my7iosqq_3426",
+        "fp": "varOut",
+        "to": "cond_compare_my7iosqq_3425",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my7iosqq_3425",
+        "fp": "boolOut",
+        "to": "cond_logic_my7in8xl_3415",
+        "tp": "condIn2"
+      },
+      {
+        "from": "event_my7iji64_3410",
         "fp": "execOut",
-        "to": "action_mxgsg95a_14825",
+        "to": "ui_modal_my7iqq71_3717",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsg95a_14825",
+        "from": "ui_modal_my7iqq71_3717",
         "fp": "execOut",
-        "to": "action_mxgsg95a_14827",
+        "to": "action_my7is3re_3851",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my7iqq71_3717",
+        "fp": "targetOut",
+        "to": "action_my7is3re_3851",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_my7itd0l_4116",
+        "fp": "filterOut",
+        "to": "ui_modal_my7iqq71_3717",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my7itm6k_11",
+        "fp": "filterOut",
+        "to": "filter_my7itd0l_4116",
+        "tp": "filterIn"
+      },
+      {
+        "from": "action_my7is3re_3851",
+        "fp": "execOut",
+        "to": "action_my7iji64_3413",
         "tp": "execIn",
         "exec": 1
       }
     ]
-  },
-  "effect": "You must add an allied unit from the battlefield to your hand. Otherwise void this card. If this card added to your hand not from the Deck, Hand(Scrapyard): Send an allied card (except field) to SY then destroy an enemy card."
+  }
 }

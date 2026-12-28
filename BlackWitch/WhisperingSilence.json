@@ -16,14 +16,22 @@
     {
       "id": "whispering_silence_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "create_token",
+          "selection_mode": "random",
+          "token_mode": "tokens_only",
           "create_pool": {
             "token_mode": "tokens_only",
             "random": true,
-            "group": "Black Witch"
+            "group": "Black Witch",
+            "name": "Sigil"
+          },
+          "group": "Black Witch",
+          "subtype": "Sigil",
+          "pool_filter": {
+            "group": "Black Witch",
+            "name": "Sigil"
           },
           "to_zone": "NONE",
           "value": 1
@@ -35,32 +43,57 @@
           "to_side": "enemy"
         },
         {
-          "action": "choice",
-          "prompt": "Choose an ability effect:",
-          "pick_count": 1,
-          "optionLabels": [
-            "Card(1): Enemy discards 1",
-            "Skip"
-          ],
-          "options": [
+          "action": "open_ui_modal",
+          "modalId": "ui_modal_my7p28gc_16012",
+          "uiSteps": [
             {
-              "label": "Card(1): Enemy discards 1",
-              "effects": []
+              "id": "sec_my7ow6gk_0_7sa",
+              "mode": "pay",
+              "canSkip": true,
+              "optional": true,
+              "costType": "discard",
+              "amountExpr": 1
+            }
+          ],
+          "midChain": true
+        },
+        {
+          "action": "pay_cost",
+          "cost_type": "discard",
+          "value": 1,
+          "optional": true,
+          "fromUiModal": true
+        },
+        {
+          "if": "context.pay_passed >= 1",
+          "then": [
+            {
+              "action": "search",
+              "step_id": "sec_my7oz0r6_0_di5",
+              "responder": "enemy",
+              "from_owner": "enemy",
+              "from_zone": "HAND",
+              "to_zone": "NONE",
+              "value": 1
             },
             {
-              "label": "Skip",
-              "effects": []
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "SCRAPYARD"
             }
-          ]
+          ],
+          "fromUiModalGate": true
         }
       ],
-      "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then Card(1): the enemy discards a card."
+      "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then Card(1): the enemy discards a card.",
+      "textDisplayOnly": true
     },
     {
       "id": "whispering_silence_reaction_2",
       "type": "Reaction",
       "trigger": "CardDiscarded",
-      "textDisplayOnly": true,
+      "triggerFilterSide": "enemy",
+      "triggerDiscardScope": "any",
       "run": [
         {
           "action": "draw",
@@ -68,129 +101,216 @@
           "value": 1
         }
       ],
-      "text": "When the enemy discards a card, you draw a card."
+      "text": "When the enemy discards a card, you draw a card.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "cwld3e:876",
+    "abilitiesHash": "1w3g0dp:1417",
     "nodes": [
       {
-        "id": "event_mxgsmbrn_36088",
+        "id": "event_my7p065c_15956",
         "kind": "event",
-        "x": 32,
-        "y": 96,
         "data": {
-          "abilityId": "whispering_silence_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then Card(1): the enemy discards a card."
+          "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then Card(1): the enemy discards a card.",
+          "abilityId": "whispering_silence_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_mxgsmbrn_36089",
-        "kind": "action",
-        "x": 416,
-        "y": 48,
-        "data": {
-          "actionType": "create_token",
-          "value": 1,
-          "createMode": "pool",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsmbrn_36091",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "toSide": "enemy",
-          "deckPosition": "bottom"
-        }
-      },
-      {
-        "id": "control_choice_mxgsmbrn_36094",
-        "kind": "control_choice",
-        "x": 1184,
-        "y": 48,
-        "data": {
-          "pickCount": 1,
-          "prompt": "Choose an ability effect:",
-          "optionLabels": [
-            "Card(1): Enemy discards 1",
-            "Skip"
-          ]
-        }
-      },
-      {
-        "id": "event_mxgsmbrn_36096",
+        "id": "event_my7p065c_15964",
         "kind": "event",
-        "x": 32,
-        "y": 464,
         "data": {
-          "abilityId": "whispering_silence_reaction_2",
           "category": "Reaction",
           "trigger": "CardDiscarded",
-          "text": "(Reaction) When the enemy discards a card, you draw a card."
+          "text": "When the enemy discards a card, you draw a card.",
+          "abilityId": "whispering_silence_reaction_2",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_mxgsmbrn_36097",
+        "id": "action_my7p065d_15965",
         "kind": "action",
-        "x": 416,
-        "y": 448,
         "data": {
           "actionType": "draw",
           "value": 1,
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
+        }
+      },
+      {
+        "id": "action_my7p28gc_16008",
+        "kind": "action",
+        "data": {
+          "actionType": "create_token",
+          "createMode": "pool",
+          "poolSize": "",
+          "value": 1,
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "intoMode": "card"
+        }
+      },
+      {
+        "id": "action_my7p28gc_16009",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "created_cards",
+          "toZone": "HAND",
+          "toSide": "enemy",
+          "costDelta": 0,
+          "value": 1,
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
+        }
+      },
+      {
+        "id": "filter_my7p28gc_16010",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameText": "Sigil"
+        }
+      },
+      {
+        "id": "filter_my7p28gc_16011",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Black Witch"
+        }
+      },
+      {
+        "id": "ui_modal_my7p28gc_16012",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "costType": "discard",
+              "amountExpr": "1",
+              "id": "sec_my7ow6gk_0_7sa",
+              "mode": "pay"
+            }
+          ],
+          "canSkip": true
+        }
+      },
+      {
+        "id": "ui_modal_my7p28gc_16013",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "amountExpr": 1,
+              "fromZone": "HAND",
+              "fromZones": [
+                "HAND"
+              ],
+              "id": "sec_my7oz0r6_0_di5",
+              "mode": "search"
+            }
+          ],
+          "responder": "enemy"
+        }
+      },
+      {
+        "id": "action_my7p28gc_16014",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "SCRAPYARD"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsmbrn_36088",
+        "from": "event_my7p065c_15964",
         "fp": "execOut",
-        "to": "action_mxgsmbrn_36089",
+        "to": "action_my7p065d_15965",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsmbrn_36089",
+        "from": "action_my7p28gc_16008",
         "fp": "execOut",
-        "to": "action_mxgsmbrn_36091",
+        "to": "action_my7p28gc_16009",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsmbrn_36089",
+        "from": "action_my7p28gc_16008",
         "fp": "targetOut",
-        "to": "action_mxgsmbrn_36091",
+        "to": "action_my7p28gc_16009",
         "tp": "targetIn"
       },
       {
-        "from": "action_mxgsmbrn_36091",
+        "from": "filter_my7p28gc_16010",
+        "fp": "filterOut",
+        "to": "action_my7p28gc_16008",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my7p28gc_16011",
+        "fp": "filterOut",
+        "to": "filter_my7p28gc_16010",
+        "tp": "filterIn"
+      },
+      {
+        "from": "action_my7p28gc_16009",
         "fp": "execOut",
-        "to": "control_choice_mxgsmbrn_36094",
+        "to": "ui_modal_my7p28gc_16012",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgsmbrn_36096",
+        "from": "ui_modal_my7p28gc_16012",
         "fp": "execOut",
-        "to": "action_mxgsmbrn_36097",
+        "to": "ui_modal_my7p28gc_16013",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my7p28gc_16013",
+        "fp": "execOut",
+        "to": "action_my7p28gc_16014",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my7p28gc_16013",
+        "fp": "targetOut",
+        "to": "action_my7p28gc_16014",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_my7p065c_15956",
+        "fp": "execOut",
+        "to": "action_my7p28gc_16008",
         "tp": "execIn",
         "exec": 1
       }
     ]
-  },
-  "effect": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then Card(1): the enemy discards a card. When the enemy discards a card, you draw a card."
+  }
 }

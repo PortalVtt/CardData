@@ -17,138 +17,170 @@
     {
       "id": "destruction_sigil_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "run": [
+        {
+          "action": "heal",
+          "target": "commander",
+          "value": 1
+        },
         {
           "action": "destroy",
           "target": "self"
-        },
-        {
-          "action": "heal",
-          "target": "self_commander",
-          "value": 1
         }
       ],
-      "text": "Destroy this card, then heal 1 HP to your commander."
+      "text": "Destroy this card, then heal 1 HP to your commander.",
+      "textDisplayOnly": true
     },
     {
       "id": "destruction_sigil_reaction_2",
-      "type": "Reaction",
+      "type": "Unique",
       "trigger": "CardDiscarded",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "run": [
         {
           "action": "damage",
-          "target": "self_commander",
+          "target": "commander",
           "value": 2
         }
       ],
-      "text": "If this card is discarded from your hand, deal 2 damage to your commander."
-    },
-    {
-      "id": "destruction_sigil_unique_3",
-      "type": "Unique",
-      "text": "If this card is discarded from your hand, deal 2 damage to your commander."
+      "text": "If this card is discarded from your hand, deal 2 damage to your commander.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1clbgdl:511",
+    "abilitiesHash": "pva4oj:652",
     "nodes": [
       {
-        "id": "event_mxgsme3r_36744",
+        "id": "event_my7psik1_17954",
         "kind": "event",
-        "x": 32,
-        "y": 64,
         "data": {
           "abilityId": "destruction_sigil_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Destroy this card, then heal 1 HP to your commander."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Destroy this card, then heal 1 HP to your commander."
         }
       },
       {
-        "id": "action_mxgsme3r_36745",
+        "id": "action_my7psik1_17955",
         "kind": "action",
-        "x": 416,
-        "y": 48,
         "data": {
           "actionType": "destroy",
           "target": "self",
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "targetSpec": {
+            "scope": {
+              "side": "self",
+              "kinds": [
+                "card"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
         }
       },
       {
-        "id": "action_mxgsme3r_36747",
+        "id": "action_my7psik1_17957",
         "kind": "action",
-        "x": 800,
-        "y": 32,
         "data": {
           "actionType": "heal",
-          "target": "self_commander",
           "value": 1,
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "commander"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
         }
       },
       {
-        "id": "event_mxgsme3r_36749",
+        "id": "event_my7psik1_17959",
         "kind": "event",
-        "x": 32,
-        "y": 432,
         "data": {
           "abilityId": "destruction_sigil_reaction_2",
-          "category": "Reaction",
+          "category": "Unique",
           "trigger": "CardDiscarded",
-          "text": "(Unique) If this card is discarded from your hand, deal 2 damage to your commander."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "If this card is discarded from your hand, deal 2 damage to your commander."
         }
       },
       {
-        "id": "action_mxgsme3r_36750",
+        "id": "action_my7psik1_17960",
         "kind": "action",
-        "x": 416,
-        "y": 400,
         "data": {
           "actionType": "damage",
-          "target": "self_commander",
+          "target": "commander",
           "value": 2,
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "count": 2,
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "commander"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsme3r_36744",
+        "from": "event_my7psik1_17959",
         "fp": "execOut",
-        "to": "action_mxgsme3r_36745",
+        "to": "action_my7psik1_17960",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsme3r_36745",
+        "from": "event_my7psik1_17954",
         "fp": "execOut",
-        "to": "action_mxgsme3r_36747",
+        "to": "action_my7psik1_17957",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgsme3r_36749",
+        "from": "action_my7psik1_17957",
         "fp": "execOut",
-        "to": "action_mxgsme3r_36750",
+        "to": "action_my7psik1_17955",
         "tp": "execIn",
         "exec": 1
       }
     ]
-  },
-  "effect": "Destroy this card, then heal 1 HP to your commander. If this card is discarded from your hand, deal 2 damage to your commander."
+  }
 }

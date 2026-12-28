@@ -16,23 +16,57 @@
     {
       "id": "sabine_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
+      "require": "zone_extract('self', 'HAND', 'count', 'pool=__POOL_URL:%7B%22type%22%3A%22unit%22%2C%22group%22%3A%22Lycan%20Maid%22%2C%22rules%22%3A%5B%7B%22kind%22%3A%22stat%22%2C%22field%22%3A%22base_cost%22%2C%22op%22%3A%22%3E%3D%22%2C%22value%22%3A5%7D%5D%7D') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_search_2",
+          "mode": "search",
+          "title": "Pick Card",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "HAND",
+          "searchPool": {
+            "type": "unit",
+            "group": "Lycan Maid",
+            "rules": [
+              {
+                "kind": "stat",
+                "field": "base_cost",
+                "op": ">=",
+                "value": 5
+              }
+            ]
+          }
+        }
+      ],
       "run": [
         {
           "action": "search",
+          "step_id": "sec_search_2",
           "from_zone": "HAND",
           "to_zone": "NONE",
           "value": 1,
           "search_pool": {
-            "group": "Lycan Maid",
             "type": "unit",
-            "min_cost": 5
+            "group": "Lycan Maid",
+            "rules": [
+              {
+                "kind": "stat",
+                "field": "base_cost",
+                "op": ">=",
+                "value": 5
+              }
+            ]
           }
         },
         {
-          "action": "damage",
+          "action": "move_zone",
           "target": "searched_cards",
-          "value": 1
+          "to_zone": "DECK",
+          "deck_position": "shuffle"
         },
         {
           "action": "draw",
@@ -40,163 +74,282 @@
           "value": 1
         }
       ],
-      "text": "You can shuffle Lycan Maid unit with a cost of 5 or higher from your hand to the Deck, then draw a card."
+      "text": "You can shuffle Lycan Maid unit with a cost of 5 or higher from your hand to the Deck, then draw a card.",
+      "textDisplayOnly": true
     },
     {
       "id": "sabine_unique_2",
       "type": "Unique",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "aura": {
-        "target": "self",
+        "target": {
+          "select": "self",
+          "target_spec": {
+            "scope": {
+              "side": "self",
+              "kinds": [
+                "card"
+              ],
+              "zones": [
+                "board"
+              ]
+            },
+            "lane": {
+              "kind": "any"
+            },
+            "filter": {},
+            "pick": {
+              "policy": "all"
+            },
+            "order": {}
+          }
+        },
         "atk": 0,
         "hp": 0,
-        "subMode": "set_exact_stat",
-        "exactStatMode": "always_cost",
-        "lockedAtk": 0
+        "subMode": "cost_tax",
+        "costTaxSide": "self",
+        "costTaxZone": "battlefield",
+        "costTaxType": "unit",
+        "costTaxArrivalFilter": "any",
+        "costTaxRegDelta": 2,
+        "costTaxGoldDelta": ""
       },
-      "text": "This card becomes a cost-3 card while it is on the battlefield."
+      "text": "This card becomes a cost-3 card while it is on the battlefield.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1vmnvu6:686",
+    "abilitiesHash": "lvwk4t:1704",
     "nodes": [
       {
-        "id": "event_mxgt0kem_64834",
+        "id": "event_my7lbakd_10042",
         "kind": "event",
-        "x": 32,
-        "y": 32,
         "data": {
           "abilityId": "sabine_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) You can shuffle Lycan Maid unit with a cost of 5 or higher from your hand to the Deck, then draw a card."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "You can shuffle Lycan Maid unit with a cost of 5 or higher from your hand to the Deck, then draw a card.",
+          "useRequirePin": true
         }
       },
       {
-        "id": "action_mxgt0kem_64835",
-        "kind": "action",
-        "x": 416,
-        "y": 112,
+        "id": "ui_modal_my7lbakd_10043",
+        "kind": "ui_modal",
         "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "HAND",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Lycan Maid",
-          "poolType": "unit",
-          "recoverMode": "recover_used"
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_search_2",
+              "mode": "search",
+              "fromZone": "HAND",
+              "fromZones": [
+                "HAND"
+              ],
+              "amountExpr": 1,
+              "countMode": "exact",
+              "exactCount": true,
+              "costFilterMode": "none"
+            }
+          ]
         }
       },
       {
-        "id": "filter_mxgt0kem_64837",
-        "kind": "filter",
-        "x": 32,
-        "y": 288,
-        "data": {
-          "filterOp": "cost",
-          "costMode": "min",
-          "costValue": 5
-        }
-      },
-      {
-        "id": "action_mxgt0kem_64839",
+        "id": "action_my7lbake_10050",
         "kind": "action",
-        "x": 800,
-        "y": 160,
-        "data": {
-          "actionType": "move_to_deck",
-          "target": "searched_cards",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt0kem_64842",
-        "kind": "action",
-        "x": 1184,
-        "y": 160,
         "data": {
           "actionType": "draw",
           "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "event_mxgt0kem_64844",
+        "id": "event_my7lbake_10052",
         "kind": "event",
-        "x": 32,
-        "y": 672,
         "data": {
           "abilityId": "sabine_unique_2",
           "category": "Unique",
-          "text": "(Unique) This card becomes a cost-3 card while it is on the battlefield."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "This card becomes a cost-3 card while it is on the battlefield."
         }
       },
       {
-        "id": "aura_mxgt0kem_64845",
-        "kind": "aura",
-        "x": 416,
-        "y": 640,
+        "id": "cond_compare_my7lch5i_10057",
+        "kind": "cond_compare",
         "data": {
-          "subMode": "set_exact_stat",
-          "exactStatMode": "always_cost",
-          "lockedAtk": 0
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_my7lch5i_10058",
+        "kind": "zone_read",
+        "data": {
+          "zone": "HAND",
+          "zones": [
+            "HAND"
+          ]
+        }
+      },
+      {
+        "id": "filter_my7lch5i_10059",
+        "kind": "filter",
+        "data": {
+          "filterOp": "stat",
+          "statValue": "5",
+          "statField": "base_cost"
+        }
+      },
+      {
+        "id": "filter_my7lcp12_554",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "filter_my7ldiff_10064",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Lycan Maid"
+        }
+      },
+      {
+        "id": "action_my7letnk_10067",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "DECK"
+        }
+      },
+      {
+        "id": "aura_my7ljvxm_10511",
+        "kind": "aura",
+        "data": {
+          "subMode": "cost_tax",
+          "costTaxSide": "self",
+          "costTaxZone": "battlefield",
+          "costTaxType": "unit",
+          "costTaxArrivalFilter": "any",
+          "costTaxRegDelta": 2
+        }
+      },
+      {
+        "id": "target_select_my7lkb2b_10513",
+        "kind": "target_select",
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "self",
+              "kinds": [
+                "card"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgt0kem_64834",
+        "from": "event_my7lbakd_10042",
         "fp": "execOut",
-        "to": "action_mxgt0kem_64835",
+        "to": "ui_modal_my7lbakd_10043",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "filter_mxgt0kem_64837",
+        "from": "zone_read_my7lch5i_10058",
+        "fp": "varOut",
+        "to": "cond_compare_my7lch5i_10057",
+        "tp": "leftIn"
+      },
+      {
+        "from": "filter_my7lch5i_10059",
         "fp": "filterOut",
-        "to": "action_mxgt0kem_64835",
+        "to": "zone_read_my7lch5i_10058",
         "tp": "filterIn"
       },
       {
-        "from": "action_mxgt0kem_64835",
+        "from": "cond_compare_my7lch5i_10057",
+        "fp": "boolOut",
+        "to": "event_my7lbakd_10042",
+        "tp": "condIn"
+      },
+      {
+        "from": "filter_my7lcp12_554",
+        "fp": "filterOut",
+        "to": "filter_my7lch5i_10059",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my7ldiff_10064",
+        "fp": "filterOut",
+        "to": "filter_my7lcp12_554",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my7lch5i_10059",
+        "fp": "filterOut",
+        "to": "ui_modal_my7lbakd_10043",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my7lbakd_10043",
         "fp": "execOut",
-        "to": "action_mxgt0kem_64839",
+        "to": "action_my7letnk_10067",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgt0kem_64835",
+        "from": "ui_modal_my7lbakd_10043",
         "fp": "targetOut",
-        "to": "action_mxgt0kem_64839",
+        "to": "action_my7letnk_10067",
         "tp": "targetIn"
       },
       {
-        "from": "action_mxgt0kem_64839",
+        "from": "action_my7letnk_10067",
         "fp": "execOut",
-        "to": "action_mxgt0kem_64842",
+        "to": "action_my7lbake_10050",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgt0kem_64844",
+        "from": "event_my7lbake_10052",
         "fp": "execOut",
-        "to": "aura_mxgt0kem_64845",
+        "to": "aura_my7ljvxm_10511",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "target_select_my7lkb2b_10513",
+        "fp": "targetOut",
+        "to": "aura_my7ljvxm_10511",
+        "tp": "targetIn"
       }
     ]
-  },
-  "effect": "You can shuffle Lycan Maid unit with a cost of 5 or higher from your hand to the Deck, then draw a card. This card becomes a cost-3 card while it is on the battlefield."
+  }
 }

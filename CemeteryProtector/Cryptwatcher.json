@@ -16,140 +16,321 @@
     {
       "id": "cryptwatcher_demise_1",
       "type": "Demise",
-      "textDisplayOnly": true,
-      "require": "commander.gold_dice_count >= 1",
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
+      "require": "zone_extract('self', 'DECK', 'count', 'type=unit;ability=Demise') >= 1",
       "run": [
         {
-          "action": "search",
-          "from_zone": "DECK",
-          "to_zone": "NONE",
-          "value": 1,
-          "search_pool": {
-            "type": "unit"
-          }
-        },
-        {
-          "action": "move_zone",
-          "target": "searched_cards",
-          "to_zone": "HAND"
+          "if": "commander.unused_gold_count + commander.used_gold_count >= 1",
+          "then": [
+            {
+              "action": "open_ui_modal",
+              "modalId": "ui_modal_my7k5gj2_8587",
+              "uiSteps": [
+                {
+                  "id": "sec_my7kbn4r_0_p9n",
+                  "mode": "coin_pick",
+                  "canSkip": true,
+                  "amountExpr": 1,
+                  "diceFilter": "gold"
+                }
+              ],
+              "midChain": true
+            },
+            {
+              "if": "context.pay_passed >= 1",
+              "then": [
+                {
+                  "action": "convert_die_gold",
+                  "value": 1,
+                  "convert_mode": "ally_gold_to_reg",
+                  "convertMode": "ally_gold_to_reg",
+                  "dice_filter": "gold"
+                },
+                {
+                  "action": "search",
+                  "step_id": "sec_search_4",
+                  "from_zone": "DECK",
+                  "to_zone": "NONE",
+                  "value": 1,
+                  "search_pool": {
+                    "type": "unit",
+                    "rules": [
+                      {
+                        "kind": "property",
+                        "prop": "ability_category",
+                        "op": "eq",
+                        "value": "Demise"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "action": "move_zone",
+                  "target": "searched_cards",
+                  "to_zone": "HAND"
+                }
+              ],
+              "fromUiModalGate": true
+            }
+          ]
         }
       ],
-      "text": "You can change 1 your die with a gold cost to a regular cost, then add a unit with (Demise) effects that isn't Cryptwatcher from your Deck to your hand."
+      "text": "You can change 1 your die with a gold cost to a regular cost, then add a unit with (Demise) effects that isn't Cryptwatcher from your Deck to your hand.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1d8jkk4:434",
+    "abilitiesHash": "u2c2wb:1139",
     "nodes": [
       {
-        "id": "event_mxgsnzja_36980",
+        "id": "event_my7k1gla_8548",
         "kind": "event",
-        "x": 32,
-        "y": 32,
         "data": {
           "abilityId": "cryptwatcher_demise_1",
           "category": "Demise",
-          "text": "(Demise) If you have at least 1 dice with a gold cost, add a unit with (Demise) effects that isn't Cryptwatcher from your Deck to your hand."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "You can change 1 your die with a gold cost to a regular cost, then add a unit with (Demise) effects that isn't Cryptwatcher from your Deck to your hand.",
+          "useRequirePin": true
         }
       },
       {
-        "id": "control_if_mxgsnzja_36981",
-        "kind": "control_if",
-        "x": 800,
-        "y": 144,
+        "id": "ui_modal_my7k1gla_8553",
+        "kind": "ui_modal",
         "data": {
-          "condition": "commander.gold_dice_count >= 1",
-          "isRequireGate": true
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_search_4",
+              "mode": "search",
+              "amountExpr": 1,
+              "countMode": "exact",
+              "exactCount": true,
+              "filterType": "unit",
+              "costFilterMode": "none"
+            }
+          ]
         }
       },
       {
-        "id": "cond_compare_mxgsnzja_36983",
+        "id": "action_my7k1gla_8557",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "target": "searched_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "toZone": "HAND",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "cond_compare_my7k1oxs_8560",
         "kind": "cond_compare",
-        "x": 416,
-        "y": 272,
         "data": {
-          "left": "0",
           "op": ">=",
           "right": "1"
         }
       },
       {
-        "id": "board_data_mxgsnzja_36985",
+        "id": "zone_read_my7k1oxs_8561",
+        "kind": "zone_read",
+        "data": {
+          "zone": "DECK",
+          "zones": [
+            "DECK"
+          ]
+        }
+      },
+      {
+        "id": "filter_my7k1oxs_8562",
+        "kind": "filter",
+        "data": {
+          "filterOp": "keyword",
+          "propKind": "ability_category",
+          "abilityCat": "Demise"
+        }
+      },
+      {
+        "id": "filter_my7k2ez9_188",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "cond_compare_my7k3sc8_8573",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_my7k42gr_8575",
         "kind": "board_data",
-        "x": 32,
-        "y": 288,
         "data": {
-          "field": "commander.gold_dice_count"
+          "field": "commander.unused_gold_count"
         }
       },
       {
-        "id": "action_mxgsnzja_36987",
-        "kind": "action",
-        "x": 1184,
-        "y": 96,
+        "id": "board_data_my7k4ang_429",
+        "kind": "board_data",
         "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolType": "unit",
-          "recoverMode": "recover_used"
+          "field": "commander.used_gold_count"
         }
       },
       {
-        "id": "action_mxgsnzja_36989",
+        "id": "math_expr_my7k4fgu_8577",
+        "kind": "math_expr"
+      },
+      {
+        "id": "action_my7k54mg_8584",
         "kind": "action",
-        "x": 1568,
-        "y": 96,
         "data": {
-          "actionType": "move_zone",
-          "fromZone": "DECK"
+          "actionType": "convert_die_gold",
+          "convertMode": "ally_gold_to_reg",
+          "value": "1"
         }
+      },
+      {
+        "id": "ui_modal_my7k5gj2_8587",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my7kbn4r_0_p9n",
+              "mode": "coin_pick",
+              "coinAction": "select",
+              "amountExpr": 1,
+              "diceZone": "any",
+              "diceFilter": "gold"
+            }
+          ],
+          "canSkip": true
+        }
+      },
+      {
+        "id": "control_if_my7kabcr_8928",
+        "kind": "control_if"
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsnzja_36980",
+        "from": "ui_modal_my7k1gla_8553",
         "fp": "execOut",
-        "to": "control_if_mxgsnzja_36981",
+        "to": "action_my7k1gla_8557",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "cond_compare_mxgsnzja_36983",
-        "fp": "boolOut",
-        "to": "control_if_mxgsnzja_36981",
-        "tp": "condIn"
+        "from": "ui_modal_my7k1gla_8553",
+        "fp": "targetOut",
+        "to": "action_my7k1gla_8557",
+        "tp": "targetIn"
       },
       {
-        "from": "board_data_mxgsnzja_36985",
+        "from": "zone_read_my7k1oxs_8561",
         "fp": "varOut",
-        "to": "cond_compare_mxgsnzja_36983",
+        "to": "cond_compare_my7k1oxs_8560",
         "tp": "leftIn"
       },
       {
-        "from": "control_if_mxgsnzja_36981",
-        "fp": "thenOut",
-        "to": "action_mxgsnzja_36987",
-        "tp": "execIn",
-        "exec": 1
+        "from": "filter_my7k1oxs_8562",
+        "fp": "filterOut",
+        "to": "zone_read_my7k1oxs_8561",
+        "tp": "filterIn"
       },
       {
-        "from": "action_mxgsnzja_36987",
+        "from": "filter_my7k2ez9_188",
+        "fp": "filterOut",
+        "to": "filter_my7k1oxs_8562",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my7k1oxs_8562",
+        "fp": "filterOut",
+        "to": "ui_modal_my7k1gla_8553",
+        "tp": "filterIn"
+      },
+      {
+        "from": "board_data_my7k42gr_8575",
+        "fp": "varOut",
+        "to": "math_expr_my7k4fgu_8577",
+        "tp": "valIn1"
+      },
+      {
+        "from": "board_data_my7k4ang_429",
+        "fp": "varOut",
+        "to": "math_expr_my7k4fgu_8577",
+        "tp": "valIn2"
+      },
+      {
+        "from": "math_expr_my7k4fgu_8577",
+        "fp": "varOut",
+        "to": "cond_compare_my7k3sc8_8573",
+        "tp": "leftIn"
+      },
+      {
+        "from": "action_my7k54mg_8584",
         "fp": "execOut",
-        "to": "action_mxgsnzja_36989",
+        "to": "ui_modal_my7k1gla_8553",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsnzja_36987",
-        "fp": "targetOut",
-        "to": "action_mxgsnzja_36989",
-        "tp": "targetIn"
+        "from": "event_my7k1gla_8548",
+        "fp": "execOut",
+        "to": "control_if_my7kabcr_8928",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my7k3sc8_8573",
+        "fp": "boolOut",
+        "to": "control_if_my7kabcr_8928",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_my7kabcr_8928",
+        "fp": "thenOut",
+        "to": "ui_modal_my7k5gj2_8587",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my7k1oxs_8560",
+        "fp": "boolOut",
+        "to": "event_my7k1gla_8548",
+        "tp": "condIn"
+      },
+      {
+        "from": "ui_modal_my7k5gj2_8587",
+        "fp": "diceOut",
+        "to": "action_my7k54mg_8584",
+        "tp": "diceIn"
+      },
+      {
+        "from": "ui_modal_my7k5gj2_8587",
+        "fp": "execOut",
+        "to": "action_my7k54mg_8584",
+        "tp": "execIn",
+        "exec": 1
       }
     ]
-  },
-  "effect": "You can change 1 your die with a gold cost to a regular cost, then add a unit with (Demise) effects that isn't Cryptwatcher from your Deck to your hand."
+  }
 }

@@ -12,70 +12,249 @@
     {
       "id": "ddo_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
+      "pay": {
+        "cost": 2,
+        "optional": true
+      },
+      "ui_steps": [
+        {
+          "id": "sec_my7i1ffw_0_ghs",
+          "mode": "pay",
+          "canSkip": true,
+          "optional": true,
+          "costType": "X",
+          "amountExpr": 2
+        }
+      ],
       "run": [
         {
-          "action": "choice",
-          "prompt": "Choose an ability effect:",
-          "pick_count": 1,
-          "optionLabels": [
-            "Create 1 Malware to enemy Reserve",
-            "Cost(1): Create 2 instead"
-          ],
-          "options": [
+          "if": "context.pay_passed >= 1",
+          "then": [
             {
-              "label": "Create 1 Malware to enemy Reserve",
-              "effects": []
+              "action": "create_token",
+              "selection_mode": "random",
+              "token_mode": "tokens_only",
+              "create_pool": {
+                "token_mode": "tokens_only",
+                "random": true,
+                "group": "TeaParty Crypter",
+                "name": "Malware"
+              },
+              "group": "TeaParty Crypter",
+              "subtype": "Malware",
+              "pool_filter": {
+                "group": "TeaParty Crypter",
+                "name": "Malware"
+              },
+              "to_zone": "NONE",
+              "value": 2
             },
             {
-              "label": "Cost(1): Create 2 instead",
-              "effects": []
+              "action": "move_zone",
+              "target": "created_cards",
+              "to_zone": "RESERVE",
+              "to_side": "enemy"
+            }
+          ],
+          "else": [
+            {
+              "action": "create_token",
+              "selection_mode": "random",
+              "token_mode": "tokens_only",
+              "create_pool": {
+                "token_mode": "tokens_only",
+                "random": true,
+                "group": "TeaParty Crypter",
+                "name": "Malware"
+              },
+              "group": "TeaParty Crypter",
+              "subtype": "Malware",
+              "pool_filter": {
+                "group": "TeaParty Crypter",
+                "name": "Malware"
+              },
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "move_zone",
+              "target": "created_cards",
+              "to_zone": "RESERVE",
+              "to_side": "enemy"
             }
           ]
         }
       ],
-      "text": "Create a random TeaParty Crypter \"Malware\" card. Place it to an enemy reserve. Cost(1): Create 2 instead."
+      "text": "Create a random TeaParty Crypter \"Malware\" card. Place it to an enemy reserve. Cost(1): Create 2 instead.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "l622i4:458",
+    "abilitiesHash": "19562da:1268",
     "nodes": [
       {
-        "id": "event_mxgtgq0w_14094",
+        "id": "event_my7i101m_833",
         "kind": "event",
-        "x": 32,
-        "y": 64,
         "data": {
           "abilityId": "ddo_play_1",
           "category": "Play",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
           "text": "Create a random TeaParty Crypter \"Malware\" card. Place it to an enemy reserve. Cost(1): Create 2 instead."
         }
       },
       {
-        "id": "control_choice_mxgtgq0w_14095",
-        "kind": "control_choice",
-        "x": 416,
-        "y": 32,
+        "id": "ui_modal_my7i1bvo_836",
+        "kind": "ui_modal",
         "data": {
-          "pickCount": 1,
-          "prompt": "Choose an ability effect:",
-          "optionLabels": [
-            "Create 1 Malware to enemy Reserve",
-            "Cost(1): Create 2 instead"
-          ]
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my7i1ffw_0_ghs",
+              "mode": "pay",
+              "amountExpr": "2"
+            }
+          ],
+          "canSkip": true
+        }
+      },
+      {
+        "id": "action_my7i1ufr_838",
+        "kind": "action",
+        "data": {
+          "actionType": "create_token",
+          "createMode": "pool",
+          "value": "2",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card"
+        }
+      },
+      {
+        "id": "filter_my7i1ufr_839",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameText": "Malware"
+        }
+      },
+      {
+        "id": "action_my7i1ufr_840",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "RESERVE",
+          "toSide": "enemy"
+        }
+      },
+      {
+        "id": "filter_my7i1ufr_841",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "nameText": "Malware",
+          "group": "TeaParty Crypter"
+        }
+      },
+      {
+        "id": "action_my7i3og3_853",
+        "kind": "action",
+        "data": {
+          "actionType": "create_token",
+          "createMode": "pool",
+          "value": 1,
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card"
+        }
+      },
+      {
+        "id": "action_my7i3og3_854",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "RESERVE",
+          "toSide": "enemy"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgtgq0w_14094",
+        "from": "event_my7i101m_833",
         "fp": "execOut",
-        "to": "control_choice_mxgtgq0w_14095",
+        "to": "ui_modal_my7i1bvo_836",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "filter_my7i1ufr_839",
+        "fp": "filterOut",
+        "to": "action_my7i1ufr_838",
+        "tp": "filterIn"
+      },
+      {
+        "from": "action_my7i1ufr_838",
+        "fp": "execOut",
+        "to": "action_my7i1ufr_840",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my7i1ufr_838",
+        "fp": "targetOut",
+        "to": "action_my7i1ufr_840",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_my7i1ufr_841",
+        "fp": "filterOut",
+        "to": "filter_my7i1ufr_839",
+        "tp": "filterIn"
+      },
+      {
+        "from": "action_my7i3og3_853",
+        "fp": "execOut",
+        "to": "action_my7i3og3_854",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my7i3og3_853",
+        "fp": "targetOut",
+        "to": "action_my7i3og3_854",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ui_modal_my7i1bvo_836",
+        "fp": "execOut",
+        "to": "action_my7i1ufr_838",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my7i1bvo_836",
+        "fp": "skipOut",
+        "to": "action_my7i3og3_853",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my7i1ufr_839",
+        "fp": "filterOut",
+        "to": "action_my7i3og3_853",
+        "tp": "filterIn"
       }
     ]
-  },
-  "effect": "Create a random TeaParty Crypter \"Malware\" card. Place it to an enemy reserve. Cost(1): Create 2 instead."
+  }
 }

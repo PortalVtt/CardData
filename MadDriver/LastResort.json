@@ -12,104 +12,328 @@
     {
       "id": "last_resort_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
+      "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_my7kmcz2_0_xzr",
+          "mode": "target",
+          "exactCount": true,
+          "targetSelector": {
+            "select": "all_allies",
+            "where": "target.type == 'UNIT'",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          }
+        }
+      ],
       "run": [
         {
+          "action": "snapshot_data",
+          "snapshot_key": "snap_1",
+          "snapshot_mode": "target_stats",
+          "metric": "atk",
+          "target": "target"
+        },
+        {
           "action": "modify_moves",
-          "target": "any_ally",
+          "target": "target",
           "move_op": "add",
           "value": 1
         },
         {
           "action": "buff",
           "target": "last_target",
-          "atk": "last_target_base_atk",
+          "atk": "snapshot.snap_1.atk",
           "hp": 0,
           "permanent": true
+        },
+        {
+          "action": "grant_ability",
+          "target": "target",
+          "duration": "perm",
+          "granted_category": "Unique",
+          "granted_trigger": "EndOfTurn",
+          "granted_ability": {
+            "id": "granted_action-my7koj59-9237_unique_1",
+            "type": "Unique",
+            "hidden": true,
+            "trigger": "EndOfTurn",
+            "run": [
+              {
+                "action": "move_zone",
+                "target": "self",
+                "to_zone": "SCRAPYARD"
+              }
+            ],
+            "text": "",
+            "textDisplayOnly": true
+          },
+          "run": [
+            {
+              "action": "move_zone",
+              "target": "self",
+              "to_zone": "SCRAPYARD"
+            }
+          ]
         }
       ],
-      "text": "Target an allied unit, it gains 1 move, gains +X/+0, and at the end of the turn send it to SY. X is equal to the target base ATK."
+      "text": "Target an allied unit, it gains 1 move, gains +X/+0, and at the end of the turn send it to SY. X is equal to the target base ATK.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "3fsr0o:379",
+    "abilitiesHash": "1iigcla:1353",
     "nodes": [
       {
-        "id": "event_mxgt0rld_66473",
+        "id": "event_my7kl87o_9211",
         "kind": "event",
-        "x": 32,
-        "y": 64,
         "data": {
           "abilityId": "last_resort_play_1",
           "category": "Play",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
           "text": "Target an allied unit, it gains 1 move, gains +X/+0, and at the end of the turn send it to SY. X is equal to the target base ATK."
         }
       },
       {
-        "id": "action_mxgt0rld_66474",
+        "id": "action_my7kl87o_9212",
         "kind": "action",
-        "x": 416,
-        "y": 32,
         "data": {
           "actionType": "modify_moves",
           "target": "any_ally",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "action_mxgt0rld_66476",
+        "id": "action_my7kl87o_9214",
         "kind": "action",
-        "x": 800,
-        "y": 112,
         "data": {
           "actionType": "buff",
           "target": "last_target",
-          "atk": "last_target_base_atk",
           "hp": 0,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "board_data_mxgt0rld_66478",
-        "kind": "board_data",
-        "x": 416,
-        "y": 368,
+        "id": "cond_compare_my7klqh2_9218",
+        "kind": "cond_compare",
         "data": {
-          "field": "last_target_base_atk"
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_my7klqh2_9219",
+        "kind": "zone_read",
+        "data": {
+          "zone": "BATTLEFIELD",
+          "zones": [
+            "BATTLEFIELD"
+          ]
+        }
+      },
+      {
+        "id": "filter_my7klqh2_9220",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "ui_modal_my7km7rd_9224",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my7kmcz2_0_xzr",
+              "mode": "target",
+              "target": "all_allies",
+              "minCount": 1,
+              "maxCount": 1,
+              "exactCount": true,
+              "targetSpec": {
+                "scope": {
+                  "side": "ally",
+                  "kinds": [
+                    "unit"
+                  ]
+                },
+                "pick": {
+                  "policy": "all"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "snapshot_data_my7kn6w7_9229",
+        "kind": "snapshot_data",
+        "data": {
+          "snapshotMode": "target_stats",
+          "metric": "atk"
+        }
+      },
+      {
+        "id": "action_my7koj59_9237",
+        "kind": "action",
+        "data": {
+          "actionType": "grant_ability",
+          "grantMode": "grant",
+          "grantedCategory": "Unique",
+          "grantedTrigger": "EndOfTurn",
+          "duration": "perm",
+          "grantedEvent": {
+            "category": "Unique",
+            "trigger": "EndOfTurn",
+            "flags": [],
+            "text": "",
+            "triggerFilterType": "",
+            "triggerFilterSide": "",
+            "triggerFilterGroup": "",
+            "triggerFilterName": "",
+            "triggerFilterNameMode": "",
+            "triggerFilterCostOp": "",
+            "triggerFilterCost": "",
+            "triggerFilterLane": "",
+            "triggerFilterArrival": "",
+            "triggerExcludeSelf": false,
+            "triggerPhases": [],
+            "triggerTurnOwner": "any",
+            "fromZone": "",
+            "toZone": "",
+            "conditionalInnateCostType": "",
+            "conditionalInnateCostAmount": 1,
+            "restrictGroup": "",
+            "hidden": true
+          }
+        }
+      },
+      {
+        "id": "action_my7kr364_9242",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "SCRAPYARD"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgt0rld_66473",
-        "fp": "execOut",
-        "to": "action_mxgt0rld_66474",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt0rld_66474",
-        "fp": "execOut",
-        "to": "action_mxgt0rld_66476",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_mxgt0rld_66478",
+        "from": "zone_read_my7klqh2_9219",
         "fp": "varOut",
-        "to": "action_mxgt0rld_66476",
+        "to": "cond_compare_my7klqh2_9218",
+        "tp": "leftIn"
+      },
+      {
+        "from": "filter_my7klqh2_9220",
+        "fp": "filterOut",
+        "to": "zone_read_my7klqh2_9219",
+        "tp": "filterIn"
+      },
+      {
+        "from": "cond_compare_my7klqh2_9218",
+        "fp": "boolOut",
+        "to": "event_my7kl87o_9211",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_my7kl87o_9211",
+        "fp": "execOut",
+        "to": "ui_modal_my7km7rd_9224",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my7km7rd_9224",
+        "fp": "targetOut",
+        "to": "action_my7kl87o_9212",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ui_modal_my7km7rd_9224",
+        "fp": "execOut",
+        "to": "snapshot_data_my7kn6w7_9229",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my7km7rd_9224",
+        "fp": "targetOut",
+        "to": "snapshot_data_my7kn6w7_9229",
+        "tp": "targetIn"
+      },
+      {
+        "from": "snapshot_data_my7kn6w7_9229",
+        "fp": "execOut",
+        "to": "action_my7kl87o_9212",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my7kl87o_9212",
+        "fp": "execOut",
+        "to": "action_my7kl87o_9214",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_my7kn6w7_9229",
+        "fp": "valOut",
+        "to": "action_my7kl87o_9214",
         "tp": "atkIn"
+      },
+      {
+        "from": "action_my7kl87o_9214",
+        "fp": "execOut",
+        "to": "action_my7koj59_9237",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my7km7rd_9224",
+        "fp": "targetOut",
+        "to": "action_my7koj59_9237",
+        "tp": "targetIn"
+      },
+      {
+        "from": "action_my7koj59_9237",
+        "fp": "grantOut",
+        "to": "action_my7kr364_9242",
+        "tp": "execIn",
+        "exec": 1
       }
     ]
-  },
-  "effect": "Target an allied unit, it gains 1 move, gains +X/+0, and at the end of the turn send it to SY. X is equal to the target base ATK."
+  }
 }

@@ -12,58 +12,179 @@
     {
       "id": "metamorphosis_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
+      "require": "zone_extract('both', 'BATTLEFIELD', 'count', 'type=unit') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_my7jzj5w_0_qoi",
+          "mode": "target",
+          "exactCount": true,
+          "targetSelector": {
+            "select": "all_units",
+            "where": "target.type == 'UNIT'",
+            "target_spec": {
+              "scope": {
+                "side": "any",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          }
+        }
+      ],
       "run": [
         {
           "action": "transform",
-          "target": "any_unit",
-          "into_card_id": "Subject H"
+          "target": "target",
+          "to_pool": {
+            "group": "Necro Biologic",
+            "tokenOnly": true
+          }
         }
       ],
-      "text": "Transform a unit on the battlefield to random Necro Biologic \"Subject\"."
+      "text": "Transform a unit on the battlefield to random Necro Biologic \"Subject\".",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1xmzo48:229",
+    "abilitiesHash": "d8cs5:705",
     "nodes": [
       {
-        "id": "event_mxgt6ltd_76304",
+        "id": "event_my7jxaqg_8469",
         "kind": "event",
-        "x": 32,
-        "y": 48,
         "data": {
           "abilityId": "metamorphosis_play_1",
           "category": "Play",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
           "text": "Transform a unit on the battlefield to random Necro Biologic \"Subject\"."
         }
       },
       {
-        "id": "action_mxgt6ltd_76305",
+        "id": "ui_modal_my7jy40i_8472",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my7jzj5w_0_qoi",
+              "mode": "target",
+              "target": "all_units",
+              "minCount": 1,
+              "maxCount": 1,
+              "exactCount": true,
+              "targetSpec": {
+                "scope": {
+                  "side": "any",
+                  "kinds": [
+                    "unit"
+                  ]
+                },
+                "pick": {
+                  "policy": "all"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "cond_compare_my7jydq6_8476",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_my7jyjte_8478",
+        "kind": "zone_read",
+        "data": {
+          "side": "both",
+          "zone": "BATTLEFIELD",
+          "zones": [
+            "BATTLEFIELD"
+          ]
+        }
+      },
+      {
+        "id": "filter_my7jyouy_8480",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "action_my7jzu1c_8483",
         "kind": "action",
-        "x": 416,
-        "y": 32,
         "data": {
           "actionType": "transform",
-          "target": "any_unit",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoCardId": "Subject H",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "intoMode": "pool",
+          "toPoolGroup": "Necro Biologic"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgt6ltd_76304",
+        "from": "event_my7jxaqg_8469",
         "fp": "execOut",
-        "to": "action_mxgt6ltd_76305",
+        "to": "ui_modal_my7jy40i_8472",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "cond_compare_my7jydq6_8476",
+        "fp": "boolOut",
+        "to": "event_my7jxaqg_8469",
+        "tp": "condIn"
+      },
+      {
+        "from": "zone_read_my7jyjte_8478",
+        "fp": "varOut",
+        "to": "cond_compare_my7jydq6_8476",
+        "tp": "leftIn"
+      },
+      {
+        "from": "filter_my7jyouy_8480",
+        "fp": "filterOut",
+        "to": "zone_read_my7jyjte_8478",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my7jy40i_8472",
+        "fp": "execOut",
+        "to": "action_my7jzu1c_8483",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my7jy40i_8472",
+        "fp": "targetOut",
+        "to": "action_my7jzu1c_8483",
+        "tp": "targetIn"
       }
     ]
-  },
-  "effect": "Transform a unit on the battlefield to random Necro Biologic \"Subject\"."
+  }
 }

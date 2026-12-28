@@ -17,9 +17,28 @@
       "id": "librarian_manager_passive_3",
       "type": "Passive",
       "trigger": "CardPlayed",
+      "triggerFilterSide": "ally",
+      "triggerFilter": {
+        "type": "support",
+        "rules": [
+          {
+            "kind": "stat",
+            "field": "base_cost",
+            "op": "==",
+            "value": 1
+          }
+        ]
+      },
       "run": [
         {
-          "if": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Atarget_name(%27triggered_card%27)%22%5D%7D') <= 0",
+          "action": "snapshot_data",
+          "snapshot_key": "snap_1",
+          "snapshot_mode": "target_stats",
+          "metric": "name",
+          "target": "triggered_card"
+        },
+        {
+          "if": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asnapshot.snap_1.name%22%5D%7D') <= 1",
           "then": [
             {
               "action": "damage",
@@ -48,7 +67,7 @@
           },
           "group": "Magic Library",
           "subtype": "Book",
-          "pool_size": 3,
+          "pool_size": 4,
           "select_count": 1,
           "pool_filter": {
             "group": "Magic Library",
@@ -91,7 +110,7 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "142c5e6:1363",
+    "abilitiesHash": "m2ukqw:1602",
     "nodes": [
       {
         "id": "action_my74bcm0_1265",
@@ -171,6 +190,7 @@
           "actionType": "create_token",
           "createMode": "pool",
           "selectionMode": "choose",
+          "poolSize": "4",
           "value": 1,
           "destinationLane": "same_lane",
           "batchArrival": "per_card",
@@ -223,14 +243,6 @@
         }
       },
       {
-        "id": "target_read_my74gc8a_1570",
-        "kind": "target_read",
-        "data": {
-          "readVariant": "value",
-          "prop": "name"
-        }
-      },
-      {
         "id": "zone_read_my74gt9i_1573",
         "kind": "zone_read"
       },
@@ -246,12 +258,38 @@
         "id": "cond_compare_my74hiu1_1577",
         "kind": "cond_compare",
         "data": {
-          "right": "0"
+          "right": "1"
         }
       },
       {
         "id": "control_if_my74hsqz_1579",
         "kind": "control_if"
+      },
+      {
+        "id": "snapshot_data_my7j5tgz_6204",
+        "kind": "snapshot_data",
+        "data": {
+          "snapshotMode": "target_stats",
+          "metric": "name"
+        }
+      },
+      {
+        "id": "filter_my7j8ssa_6985",
+        "kind": "filter",
+        "data": {
+          "filterOp": "stat",
+          "statField": "base_cost",
+          "statOp": "==",
+          "statValue": "1"
+        }
+      },
+      {
+        "id": "filter_my7j94l4_6987",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type",
+          "cardType": "support"
+        }
       }
     ],
     "edges": [
@@ -327,22 +365,10 @@
         "tp": "targetIn"
       },
       {
-        "from": "event_my74bcm1_1267",
-        "fp": "targetOut",
-        "to": "target_read_my74gc8a_1570",
-        "tp": "targetIn"
-      },
-      {
         "from": "filter_my74h2nb_1574",
         "fp": "filterOut",
         "to": "zone_read_my74gt9i_1573",
         "tp": "filterIn"
-      },
-      {
-        "from": "target_read_my74gc8a_1570",
-        "fp": "varOut",
-        "to": "filter_my74h2nb_1574",
-        "tp": "valIn"
       },
       {
         "from": "zone_read_my74gt9i_1573",
@@ -357,18 +383,49 @@
         "tp": "condIn"
       },
       {
+        "from": "control_if_my74hsqz_1579",
+        "fp": "thenOut",
+        "to": "action_my74bcm0_1265",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
         "from": "event_my74bcm1_1267",
+        "fp": "execOut",
+        "to": "snapshot_data_my7j5tgz_6204",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my74bcm1_1267",
+        "fp": "targetOut",
+        "to": "snapshot_data_my7j5tgz_6204",
+        "tp": "targetIn"
+      },
+      {
+        "from": "snapshot_data_my7j5tgz_6204",
+        "fp": "valOut",
+        "to": "filter_my74h2nb_1574",
+        "tp": "valIn"
+      },
+      {
+        "from": "snapshot_data_my7j5tgz_6204",
         "fp": "execOut",
         "to": "control_if_my74hsqz_1579",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "control_if_my74hsqz_1579",
-        "fp": "thenOut",
-        "to": "action_my74bcm0_1265",
-        "tp": "execIn",
-        "exec": 1
+        "from": "filter_my7j8ssa_6985",
+        "fp": "filterOut",
+        "to": "event_my74bcm1_1267",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my7j94l4_6987",
+        "fp": "filterOut",
+        "to": "filter_my7j8ssa_6985",
+        "tp": "filterIn"
       }
     ]
   }

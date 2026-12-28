@@ -16,7 +16,6 @@
     {
       "id": "elran_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "require": "context.holding_overgold >= 1",
       "run": [
         {
@@ -25,19 +24,52 @@
           "value": 1
         }
       ],
-      "text": "Overgold(1): Heal 1 HP to this card."
+      "text": "Overgold(1): Heal 1 HP to this card.",
+      "textDisplayOnly": true
     },
     {
       "id": "elran_reaction_2",
       "type": "Reaction",
-      "trigger": "Overhealed",
-      "textDisplayOnly": true,
+      "trigger": "CardHealed",
+      "triggerHealScope": "self",
+      "require": "context.overheal_amount >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_search_5",
+          "mode": "search",
+          "title": "Pick Card",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "DECK",
+          "searchPool": {
+            "rules": [
+              {
+                "kind": "effect_match",
+                "effectAction": "heal",
+                "has": true
+              }
+            ],
+            "expr": "!name_contains(target.name, source.name)"
+          }
+        }
+      ],
       "run": [
         {
           "action": "search",
+          "step_id": "sec_search_5",
           "from_zone": "DECK",
           "to_zone": "NONE",
-          "value": 1
+          "value": 1,
+          "search_pool": {
+            "rules": [
+              {
+                "kind": "effect_match",
+                "effectAction": "heal",
+                "has": true
+              }
+            ]
+          },
+          "filter": "!name_contains(target.name, source.name)"
         },
         {
           "action": "move_zone",
@@ -45,136 +77,198 @@
           "to_zone": "HAND"
         }
       ],
-      "text": "If this card is overhealed, add a card that has a healing effect that isn't Elran from your Deck to your hand."
+      "text": "If this card is overhealed, add a card that has a healing effect that isn't Elran from your Deck to your hand.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "go4iil:577",
+    "abilitiesHash": "byb0dq:1037",
     "nodes": [
       {
-        "id": "event_mxgtesl5_4305",
+        "id": "event_my7g8h96_7",
         "kind": "event",
-        "x": 32,
-        "y": 32,
         "data": {
-          "abilityId": "elran_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Overgold(1): Heal 1 HP to this card."
+          "text": "Overgold(1): Heal 1 HP to this card.",
+          "abilityId": "elran_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "useRequirePin": true
         }
       },
       {
-        "id": "control_if_mxgtesl5_4306",
-        "kind": "control_if",
-        "x": 416,
-        "y": 144,
-        "data": {
-          "condition": "context.holding_overgold >= 1",
-          "isRequireGate": true
-        }
+        "id": "overgold_hold_check_my7g8h98_8",
+        "kind": "overgold_hold_check"
       },
       {
-        "id": "overgold_hold_check_mxgtesl5_4308",
-        "kind": "overgold_hold_check",
-        "x": 32,
-        "y": 288
-      },
-      {
-        "id": "action_mxgtesl5_4310",
+        "id": "action_my7g8h9a_10",
         "kind": "action",
-        "x": 800,
-        "y": 128,
         "data": {
           "actionType": "heal",
           "target": "self",
           "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "event_mxgtesl5_4312",
+        "id": "event_my7g8h9b_12",
         "kind": "event",
-        "x": 32,
-        "y": 656,
         "data": {
-          "abilityId": "elran_reaction_2",
           "category": "Reaction",
-          "trigger": "Overhealed",
-          "text": "(Reaction) If this card is overhealed, add a card that has a healing effect that isn't Elran from your Deck to your hand."
+          "trigger": "CardHealed",
+          "text": "If this card is overhealed, add a card that has a healing effect that isn't Elran from your Deck to your hand.",
+          "abilityId": "elran_reaction_2",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "triggerMinAmount": 1,
+          "useRequirePin": true
         }
       },
       {
-        "id": "action_mxgtesl5_4313",
-        "kind": "action",
-        "x": 416,
-        "y": 592,
+        "id": "ui_modal_my7g8h9b_13",
+        "kind": "ui_modal",
         "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "modalAction": "open",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "amountExpr": 1,
+              "id": "sec_search_5",
+              "mode": "search",
+              "countMode": "exact",
+              "exactCount": true,
+              "costFilterMode": "none"
+            }
+          ]
         }
       },
       {
-        "id": "action_mxgtesl5_4315",
+        "id": "action_my7g8h9b_15",
         "kind": "action",
-        "x": 800,
-        "y": 592,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "DECK"
+          "fromZone": "SCRAPYARD",
+          "target": "searched_cards",
+          "toZone": "HAND",
+          "costDelta": 0,
+          "value": 1,
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
+        }
+      },
+      {
+        "id": "filter_my7g95s4_18",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_not_contains"
+        }
+      },
+      {
+        "id": "filter_my7g9jtc_20",
+        "kind": "filter",
+        "data": {
+          "filterOp": "keyword",
+          "propKind": "effect_match",
+          "effectAction": "heal"
+        }
+      },
+      {
+        "id": "board_data_my7g9pbr_22",
+        "kind": "board_data",
+        "data": {
+          "field": "source.name"
+        }
+      },
+      {
+        "id": "cond_compare_my7m8ve1_12045",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgtesl5_4305",
-        "fp": "execOut",
-        "to": "control_if_mxgtesl5_4306",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "overgold_hold_check_mxgtesl5_4308",
+        "from": "overgold_hold_check_my7g8h98_8",
         "fp": "boolOut",
-        "to": "control_if_mxgtesl5_4306",
+        "to": "event_my7g8h96_7",
         "tp": "condIn"
       },
       {
-        "from": "control_if_mxgtesl5_4306",
-        "fp": "thenOut",
-        "to": "action_mxgtesl5_4310",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgtesl5_4312",
+        "from": "event_my7g8h96_7",
         "fp": "execOut",
-        "to": "action_mxgtesl5_4313",
+        "to": "action_my7g8h9a_10",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgtesl5_4313",
+        "from": "ui_modal_my7g8h9b_13",
         "fp": "execOut",
-        "to": "action_mxgtesl5_4315",
+        "to": "action_my7g8h9b_15",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgtesl5_4313",
+        "from": "ui_modal_my7g8h9b_13",
         "fp": "targetOut",
-        "to": "action_mxgtesl5_4315",
+        "to": "action_my7g8h9b_15",
         "tp": "targetIn"
+      },
+      {
+        "from": "filter_my7g95s4_18",
+        "fp": "filterOut",
+        "to": "ui_modal_my7g8h9b_13",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my7g9jtc_20",
+        "fp": "filterOut",
+        "to": "filter_my7g95s4_18",
+        "tp": "filterIn"
+      },
+      {
+        "from": "board_data_my7g9pbr_22",
+        "fp": "varOut",
+        "to": "filter_my7g95s4_18",
+        "tp": "valIn"
+      },
+      {
+        "from": "event_my7g8h9b_12",
+        "fp": "overhealOut",
+        "to": "cond_compare_my7m8ve1_12045",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my7m8ve1_12045",
+        "fp": "boolOut",
+        "to": "event_my7g8h9b_12",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_my7g8h9b_12",
+        "fp": "execOut",
+        "to": "ui_modal_my7g8h9b_13",
+        "tp": "execIn",
+        "exec": 1
       }
     ]
-  },
-  "effect": "Overgold(1): Heal 1 HP to this card. If this card is overhealed, add a card that has a healing effect that isn't Elran from your Deck to your hand."
+  }
 }

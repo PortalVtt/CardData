@@ -16,174 +16,296 @@
     {
       "id": "bunny_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
-      "pay": {
-        "roll": 1,
-        "forced": true
-      },
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "run": [
         {
-          "action": "search",
-          "from_zone": "DECK",
-          "to_zone": "NONE",
-          "value": 1
+          "action": "roll_dice",
+          "value": 1,
+          "roll_mode": "at_least",
+          "rollMode": "at_least",
+          "min_count": 1,
+          "minCount": 1,
+          "optional": true
         },
         {
-          "action": "move_zone",
-          "target": "searched_cards",
-          "to_zone": "HAND"
+          "if": "context.roll_passed >= 1",
+          "then": [
+            {
+              "if": "context.roll_gold_count >= 1",
+              "then": [
+                {
+                  "action": "search",
+                  "step_id": "sec_my7jp4vn_0_wnq",
+                  "from_zone": "DECK",
+                  "to_zone": "NONE",
+                  "value": 1,
+                  "search_pool": {
+                    "rules": [
+                      {
+                        "kind": "property",
+                        "prop": "ability_feature",
+                        "op": "eq",
+                        "value": "has_roll"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "action": "move_zone",
+                  "target": "searched_cards",
+                  "to_zone": "HAND"
+                }
+              ]
+            }
+          ]
         }
       ],
-      "text": "Roll(1+): If the roll result is at least 1 gold, add a card with Roll(n) effect from your Deck to your hand."
+      "text": "Roll(1+): If the roll result is at least 1 gold, add a card with Roll(n) effect from your Deck to your hand.",
+      "textDisplayOnly": true
     },
     {
       "id": "bunny_demise_2",
       "type": "Demise",
-      "textDisplayOnly": true,
-      "pay": {
-        "roll": 1,
-        "forced": true
-      },
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "run": [
         {
-          "action": "draw",
-          "player": "self",
-          "value": 1
+          "action": "roll_dice",
+          "value": 1,
+          "optional": true
+        },
+        {
+          "if": "context.roll_passed >= 1",
+          "then": [
+            {
+              "if": "context.roll_gold_count >= 1",
+              "then": [
+                {
+                  "action": "draw",
+                  "player": "self",
+                  "value": 1
+                }
+              ]
+            }
+          ]
         }
       ],
-      "text": "Roll(1+): If the roll result is at least 1 gold, draw a card."
+      "text": "Roll(1+): If the roll result is at least 1 gold, draw a card.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "qx6rkh:662",
+    "abilitiesHash": "1uh2m17:1163",
     "nodes": [
       {
-        "id": "event_mxgtekpa_3574",
+        "id": "event_my7jmpx9_8254",
         "kind": "event",
-        "x": 32,
-        "y": 96,
         "data": {
           "abilityId": "bunny_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Roll(1+): If the roll result is at least 1 gold, add a card with Roll(n) effect from your Deck to your hand. (Demise) Roll(1+): If the roll result is at least 1 gold, draw a card."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Roll(1+): If the roll result is at least 1 gold, add a card with Roll(n) effect from your Deck to your hand."
         }
       },
       {
-        "id": "pay_mxgtekpa_3575",
+        "id": "pay_my7jmpx9_8255",
         "kind": "pay",
-        "x": 416,
-        "y": 32,
         "data": {
           "costType": "roll",
-          "amount": 1
+          "rollMode": "at_least",
+          "optional": true
         }
       },
       {
-        "id": "action_mxgtekpa_3577",
-        "kind": "action",
-        "x": 800,
-        "y": 48,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgtekpa_3579",
-        "kind": "action",
-        "x": 1184,
-        "y": 48,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "DECK"
-        }
-      },
-      {
-        "id": "event_mxgtekpa_3582",
+        "id": "event_my7jmpx9_8262",
         "kind": "event",
-        "x": 32,
-        "y": 544,
         "data": {
           "abilityId": "bunny_demise_2",
           "category": "Demise",
-          "text": "(Demise) Roll(1+): If the roll result is at least 1 gold, draw a card."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Roll(1+): If the roll result is at least 1 gold, draw a card."
         }
       },
       {
-        "id": "pay_mxgtekpa_3583",
+        "id": "pay_my7jmpx9_8263",
         "kind": "pay",
-        "x": 416,
-        "y": 480,
         "data": {
           "costType": "roll",
-          "amount": 1
+          "amount": 1,
+          "optional": true
         }
       },
       {
-        "id": "action_mxgtekpa_3585",
+        "id": "action_my7jmpx9_8265",
         "kind": "action",
-        "x": 800,
-        "y": 544,
         "data": {
           "actionType": "draw",
           "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
+        }
+      },
+      {
+        "id": "control_if_my7joo2j_8306",
+        "kind": "control_if"
+      },
+      {
+        "id": "ui_modal_my7jp2du_8308",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my7jp4vn_0_wnq",
+              "mode": "search",
+              "amountExpr": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_my7jpc7a_8310",
+        "kind": "filter",
+        "data": {
+          "filterOp": "keyword",
+          "propKind": "ability_feature"
+        }
+      },
+      {
+        "id": "action_my7jqcri_8312",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "HAND"
+        }
+      },
+      {
+        "id": "cond_compare_my7jqnlx_8314",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "control_if_my7jtqkg_8461",
+        "kind": "control_if"
+      },
+      {
+        "id": "cond_compare_my7jtqkg_8462",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgtekpa_3574",
+        "from": "event_my7jmpx9_8254",
         "fp": "execOut",
-        "to": "pay_mxgtekpa_3575",
+        "to": "pay_my7jmpx9_8255",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "pay_mxgtekpa_3575",
+        "from": "event_my7jmpx9_8262",
         "fp": "execOut",
-        "to": "action_mxgtekpa_3577",
+        "to": "pay_my7jmpx9_8263",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgtekpa_3577",
-        "fp": "execOut",
-        "to": "action_mxgtekpa_3579",
+        "from": "control_if_my7joo2j_8306",
+        "fp": "thenOut",
+        "to": "ui_modal_my7jp2du_8308",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgtekpa_3577",
+        "from": "filter_my7jpc7a_8310",
+        "fp": "filterOut",
+        "to": "ui_modal_my7jp2du_8308",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my7jp2du_8308",
+        "fp": "execOut",
+        "to": "action_my7jqcri_8312",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my7jqnlx_8314",
+        "fp": "boolOut",
+        "to": "control_if_my7joo2j_8306",
+        "tp": "condIn"
+      },
+      {
+        "from": "pay_my7jmpx9_8255",
+        "fp": "rollGoldOut",
+        "to": "cond_compare_my7jqnlx_8314",
+        "tp": "leftIn"
+      },
+      {
+        "from": "ui_modal_my7jp2du_8308",
         "fp": "targetOut",
-        "to": "action_mxgtekpa_3579",
+        "to": "action_my7jqcri_8312",
         "tp": "targetIn"
       },
       {
-        "from": "event_mxgtekpa_3582",
+        "from": "pay_my7jmpx9_8255",
         "fp": "execOut",
-        "to": "pay_mxgtekpa_3583",
+        "to": "control_if_my7joo2j_8306",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "pay_mxgtekpa_3583",
+        "from": "cond_compare_my7jtqkg_8462",
+        "fp": "boolOut",
+        "to": "control_if_my7jtqkg_8461",
+        "tp": "condIn"
+      },
+      {
+        "from": "pay_my7jmpx9_8263",
+        "fp": "rollGoldOut",
+        "to": "cond_compare_my7jtqkg_8462",
+        "tp": "leftIn"
+      },
+      {
+        "from": "pay_my7jmpx9_8263",
         "fp": "execOut",
-        "to": "action_mxgtekpa_3585",
+        "to": "control_if_my7jtqkg_8461",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my7jtqkg_8461",
+        "fp": "thenOut",
+        "to": "action_my7jmpx9_8265",
         "tp": "execIn",
         "exec": 1
       }
     ]
-  },
-  "effect": "Roll(1+): If the roll result is at least 1 gold, add a card with Roll(n) effect from your Deck to your hand. Roll(1+): If the roll result is at least 1 gold, draw a card."
+  }
 }

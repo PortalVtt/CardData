@@ -16,7 +16,6 @@
     {
       "id": "relia_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "require": "context.holding_overgold >= 1",
       "run": [
         {
@@ -25,143 +24,146 @@
           "value": 2
         }
       ],
-      "text": "Overgold(1): Heal 2 HP to this card."
+      "text": "Overgold(1): Heal 2 HP to this card.",
+      "textDisplayOnly": true
     },
     {
       "id": "relia_reaction_2",
       "type": "Reaction",
-      "trigger": "Overhealed",
-      "textDisplayOnly": true,
+      "trigger": "CardHealed",
+      "triggerHealScope": "self",
+      "require": "context.overheal_amount >= 1",
       "run": [
         {
           "action": "heal",
           "target": "all_allies",
-          "value": "board.overheal_amount"
+          "value": "context.overheal_amount"
         }
       ],
-      "text": "If this card is overhealed, Heal X HP to all other allied cards. X is equal to the amount of excess healing."
+      "no_prompt": true,
+      "text": "If this card is overhealed, Heal X HP to all other allied cards. X is equal to the amount of excess healing.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "s9u2x:515",
+    "abilitiesHash": "ziah6f:580",
     "nodes": [
       {
-        "id": "event_mxgtetit_4533",
+        "id": "event_my7mjiix_12560",
         "kind": "event",
-        "x": 32,
-        "y": 32,
         "data": {
-          "abilityId": "relia_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Overgold(1): Heal 2 HP to this card."
+          "text": "Overgold(1): Heal 2 HP to this card.",
+          "abilityId": "relia_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "useRequirePin": true
         }
       },
       {
-        "id": "control_if_mxgtetit_4534",
-        "kind": "control_if",
-        "x": 416,
-        "y": 144,
-        "data": {
-          "condition": "context.holding_overgold >= 1",
-          "isRequireGate": true
-        }
+        "id": "overgold_hold_check_my7mjiix_12561",
+        "kind": "overgold_hold_check"
       },
       {
-        "id": "overgold_hold_check_mxgtetit_4536",
-        "kind": "overgold_hold_check",
-        "x": 32,
-        "y": 288
-      },
-      {
-        "id": "action_mxgtetit_4538",
+        "id": "action_my7mjiix_12563",
         "kind": "action",
-        "x": 800,
-        "y": 128,
         "data": {
           "actionType": "heal",
           "target": "self",
           "value": 2,
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "count": 2
         }
       },
       {
-        "id": "event_mxgtetit_4540",
+        "id": "event_my7mjiix_12565",
         "kind": "event",
-        "x": 32,
-        "y": 592,
         "data": {
-          "abilityId": "relia_reaction_2",
           "category": "Reaction",
-          "trigger": "Overhealed",
-          "text": "(Reaction) If this card is overhealed, Heal X HP to all other allied cards. X is equal to the amount of excess healing."
+          "trigger": "CardHealed",
+          "text": "If this card is overhealed, Heal X HP to all other allied cards. X is equal to the amount of excess healing.",
+          "abilityId": "relia_reaction_2",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "triggerMinAmount": 1,
+          "noPrompt": true,
+          "useRequirePin": true
         }
       },
       {
-        "id": "action_mxgtetit_4541",
+        "id": "action_my7mjiix_12566",
         "kind": "action",
-        "x": 416,
-        "y": 688,
         "data": {
           "actionType": "heal",
           "target": "all_allies",
-          "value": "board.overheal_amount",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "board_data_mxgtetit_4543",
-        "kind": "board_data",
-        "x": 32,
-        "y": 848,
+        "id": "cond_compare_my7mlr3e_12570",
+        "kind": "cond_compare",
         "data": {
-          "field": "board.overheal_amount"
+          "op": ">=",
+          "right": "1"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgtetit_4533",
-        "fp": "execOut",
-        "to": "control_if_mxgtetit_4534",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "overgold_hold_check_mxgtetit_4536",
+        "from": "overgold_hold_check_my7mjiix_12561",
         "fp": "boolOut",
-        "to": "control_if_mxgtetit_4534",
+        "to": "event_my7mjiix_12560",
         "tp": "condIn"
       },
       {
-        "from": "control_if_mxgtetit_4534",
-        "fp": "thenOut",
-        "to": "action_mxgtetit_4538",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgtetit_4540",
+        "from": "event_my7mjiix_12560",
         "fp": "execOut",
-        "to": "action_mxgtetit_4541",
+        "to": "action_my7mjiix_12563",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "board_data_mxgtetit_4543",
-        "fp": "varOut",
-        "to": "action_mxgtetit_4541",
+        "from": "event_my7mjiix_12565",
+        "fp": "execOut",
+        "to": "action_my7mjiix_12566",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my7mjiix_12565",
+        "fp": "overhealOut",
+        "to": "cond_compare_my7mlr3e_12570",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my7mlr3e_12570",
+        "fp": "boolOut",
+        "to": "event_my7mjiix_12565",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_my7mjiix_12565",
+        "fp": "overhealOut",
+        "to": "action_my7mjiix_12566",
         "tp": "valIn"
       }
     ]
-  },
-  "effect": "Overgold(1): Heal 2 HP to this card. If this card is overhealed, Heal X HP to all other allied cards. X is equal to the amount of excess healing."
+  }
 }

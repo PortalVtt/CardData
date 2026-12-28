@@ -17,149 +17,471 @@
     {
       "id": "torment_sigil_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
-        {
-          "action": "destroy",
-          "target": "self"
-        },
         {
           "action": "draw",
           "player": "self",
           "value": 1
+        },
+        {
+          "action": "destroy",
+          "target": "self"
         }
       ],
-      "text": "Destroy this card, then draw a card."
+      "text": "Destroy this card, then draw a card.",
+      "textDisplayOnly": true
     },
     {
       "id": "torment_sigil_reaction_2",
-      "type": "Reaction",
+      "type": "Unique",
       "trigger": "CardDiscarded",
-      "textDisplayOnly": true,
+      "triggerDiscardScope": "self",
       "run": [
         {
-          "action": "choice",
-          "prompt": "Choose an ability effect:",
-          "pick_count": 1,
-          "optionLabels": [
-            "Discard a non-Sigil card",
-            "Reveal hand & enemy draws 1"
-          ],
-          "options": [
+          "if": "(zone_extract('self', 'HAND', 'count')) - (zone_extract('self', 'HAND', 'count', 'group=Black Witch;name_contains=Sigil')) >= 1",
+          "then": [
             {
-              "label": "Discard a non-Sigil card",
-              "effects": []
+              "action": "search",
+              "step_id": "sec_my7pp8y4_0_h5o",
+              "from_zone": "WIRED",
+              "target": {
+                "combine": "exclude",
+                "targets": [
+                  {
+                    "select": "all_ally_hand",
+                    "target_spec": {
+                      "scope": {
+                        "side": "ally",
+                        "kinds": [
+                          "card"
+                        ],
+                        "zones": [
+                          "hand"
+                        ]
+                      },
+                      "lane": {
+                        "kind": "any"
+                      },
+                      "filter": {},
+                      "pick": {
+                        "policy": "all"
+                      },
+                      "order": {}
+                    }
+                  },
+                  {
+                    "select": "all_ally_hand",
+                    "target_spec": {
+                      "scope": {
+                        "side": "ally",
+                        "kinds": [
+                          "card"
+                        ],
+                        "zones": [
+                          "hand"
+                        ]
+                      },
+                      "lane": {
+                        "kind": "any"
+                      },
+                      "filter": {},
+                      "pick": {
+                        "policy": "all"
+                      },
+                      "order": {}
+                    },
+                    "group": "Black Witch",
+                    "name": "Sigil"
+                  }
+                ]
+              },
+              "to_zone": "NONE",
+              "value": 1
             },
             {
-              "label": "Reveal hand & enemy draws 1",
-              "effects": []
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "SCRAPYARD"
+            }
+          ],
+          "else": [
+            {
+              "action": "reveal",
+              "reveal_source": "hand",
+              "pick_mode": "first",
+              "value": 1
+            },
+            {
+              "action": "draw",
+              "player": "enemy",
+              "value": 1
             }
           ]
         }
       ],
-      "text": "If this card is discarded from your hand, you must discard a card that isn't a Black Witch \"Sigil\" card. Otherwise, reveal your hand, then the enemy draws a card."
+      "text": "If this card is discarded from your hand, you must discard a card that isn't a Black Witch \"Sigil\" card. Otherwise, reveal your hand, then the enemy draws a card.",
+      "textDisplayOnly": true
     },
     {
       "id": "torment_sigil_unique_3",
       "type": "Unique",
-      "text": "If this card is discarded from your hand, you must discard a card that isn't a Black Witch \"Sigil\" card. Otherwise, reveal your hand, then the enemy draws a card."
+      "text": "If this card is discarded from your hand, you must discard a card that isn't a Black Witch \"Sigil\" card. Otherwise, reveal your hand, then the enemy draws a card.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1rlz00i:772",
+    "abilitiesHash": "h1n930:1626",
     "nodes": [
       {
-        "id": "event_mxgsmdr6_36680",
+        "id": "event_my7pjggp_17801",
         "kind": "event",
-        "x": 32,
-        "y": 48,
         "data": {
-          "abilityId": "torment_sigil_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Destroy this card, then draw a card."
+          "text": "Destroy this card, then draw a card.",
+          "abilityId": "torment_sigil_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_mxgsmdr6_36681",
+        "id": "action_my7pjggp_17802",
         "kind": "action",
-        "x": 416,
-        "y": 32,
         "data": {
           "actionType": "destroy",
           "target": "self",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "action_mxgsmdr6_36683",
+        "id": "action_my7pjggp_17804",
         "kind": "action",
-        "x": 800,
-        "y": 48,
         "data": {
           "actionType": "draw",
           "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "event_mxgsmdr6_36685",
+        "id": "event_my7pjggp_17806",
         "kind": "event",
-        "x": 32,
-        "y": 416,
         "data": {
-          "abilityId": "torment_sigil_reaction_2",
-          "category": "Reaction",
+          "category": "Unique",
           "trigger": "CardDiscarded",
-          "text": "(Unique) If this card is discarded from your hand, you must discard a card that isn't a Black Witch \"Sigil\" card. Otherwise, reveal your hand, then the enemy draws a card."
+          "text": "If this card is discarded from your hand, you must discard a card that isn't a Black Witch \"Sigil\" card. Otherwise, reveal your hand, then the enemy draws a card.",
+          "abilityId": "torment_sigil_reaction_2",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "control_choice_mxgsmdr6_36686",
-        "kind": "control_choice",
-        "x": 416,
-        "y": 384,
+        "id": "event_my7pjggp_17809",
+        "kind": "event",
         "data": {
-          "pickCount": 1,
-          "prompt": "Choose an ability effect:",
-          "optionLabels": [
-            "Discard a non-Sigil card",
-            "Reveal hand & enemy draws 1"
+          "category": "Unique",
+          "text": "If this card is discarded from your hand, you must discard a card that isn't a Black Witch \"Sigil\" card. Otherwise, reveal your hand, then the enemy draws a card.",
+          "abilityId": "torment_sigil_unique_3",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "control_if_my7pmg0f_17818",
+        "kind": "control_if"
+      },
+      {
+        "id": "cond_compare_my7pmwgx_17822",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_my7pmwgx_17823",
+        "kind": "zone_read",
+        "data": {
+          "zone": "HAND",
+          "zones": [
+            "HAND"
           ]
+        }
+      },
+      {
+        "id": "filter_my7pmwgx_17824",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameText": "Sigil"
+        }
+      },
+      {
+        "id": "filter_my7pnjd2_17828",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Black Witch"
+        }
+      },
+      {
+        "id": "zone_read_my7poahd_54",
+        "kind": "zone_read",
+        "data": {
+          "zone": "HAND",
+          "zones": [
+            "HAND"
+          ]
+        }
+      },
+      {
+        "id": "math_expr_my7poi9p_17830",
+        "kind": "math_expr",
+        "data": {
+          "mathOp": "sub"
+        }
+      },
+      {
+        "id": "ui_modal_my7pp5mu_17834",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "amountExpr": 1,
+              "id": "sec_my7pp8y4_0_h5o",
+              "mode": "search"
+            }
+          ]
+        }
+      },
+      {
+        "id": "wire_combine_my7pqlks_17838",
+        "kind": "wire_combine",
+        "data": {
+          "wireVariant": "target",
+          "combineOp": "exclude"
+        }
+      },
+      {
+        "id": "target_select_my7pquw7_17840",
+        "kind": "target_select",
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "card"
+              ],
+              "zones": [
+                "hand"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "target_select_my7pr5iu_274",
+        "kind": "target_select",
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "card"
+              ],
+              "zones": [
+                "hand"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "action_my7prjpj_17844",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "action_my7puvx1_18355",
+        "kind": "action",
+        "data": {
+          "actionType": "reveal",
+          "revealSource": "hand",
+          "value": "",
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "card"
+              ],
+              "zones": [
+                "hand"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          },
+          "target": "all_ally_hand"
+        }
+      },
+      {
+        "id": "action_my7pvlkf_18357",
+        "kind": "action",
+        "data": {
+          "actionType": "draw",
+          "player": "enemy"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsmdr6_36680",
+        "from": "event_my7pjggp_17801",
         "fp": "execOut",
-        "to": "action_mxgsmdr6_36681",
+        "to": "action_my7pjggp_17804",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsmdr6_36681",
+        "from": "action_my7pjggp_17804",
         "fp": "execOut",
-        "to": "action_mxgsmdr6_36683",
+        "to": "action_my7pjggp_17802",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgsmdr6_36685",
+        "from": "event_my7pjggp_17806",
         "fp": "execOut",
-        "to": "control_choice_mxgsmdr6_36686",
+        "to": "control_if_my7pmg0f_17818",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my7pmwgx_17824",
+        "fp": "filterOut",
+        "to": "zone_read_my7pmwgx_17823",
+        "tp": "filterIn"
+      },
+      {
+        "from": "cond_compare_my7pmwgx_17822",
+        "fp": "boolOut",
+        "to": "control_if_my7pmg0f_17818",
+        "tp": "condIn"
+      },
+      {
+        "from": "filter_my7pnjd2_17828",
+        "fp": "filterOut",
+        "to": "filter_my7pmwgx_17824",
+        "tp": "filterIn"
+      },
+      {
+        "from": "zone_read_my7poahd_54",
+        "fp": "varOut",
+        "to": "math_expr_my7poi9p_17830",
+        "tp": "valIn1"
+      },
+      {
+        "from": "zone_read_my7pmwgx_17823",
+        "fp": "varOut",
+        "to": "math_expr_my7poi9p_17830",
+        "tp": "valIn2"
+      },
+      {
+        "from": "math_expr_my7poi9p_17830",
+        "fp": "varOut",
+        "to": "cond_compare_my7pmwgx_17822",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_my7pmg0f_17818",
+        "fp": "thenOut",
+        "to": "ui_modal_my7pp5mu_17834",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "wire_combine_my7pqlks_17838",
+        "fp": "targetOut",
+        "to": "ui_modal_my7pp5mu_17834",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_select_my7pquw7_17840",
+        "fp": "targetOut",
+        "to": "wire_combine_my7pqlks_17838",
+        "tp": "targetIn1"
+      },
+      {
+        "from": "filter_my7pmwgx_17824",
+        "fp": "filterOut",
+        "to": "target_select_my7pr5iu_274",
+        "tp": "filterIn"
+      },
+      {
+        "from": "target_select_my7pr5iu_274",
+        "fp": "targetOut",
+        "to": "wire_combine_my7pqlks_17838",
+        "tp": "targetIn2"
+      },
+      {
+        "from": "ui_modal_my7pp5mu_17834",
+        "fp": "execOut",
+        "to": "action_my7prjpj_17844",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my7pp5mu_17834",
+        "fp": "targetOut",
+        "to": "action_my7prjpj_17844",
+        "tp": "targetIn"
+      },
+      {
+        "from": "control_if_my7pmg0f_17818",
+        "fp": "elseOut",
+        "to": "action_my7puvx1_18355",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my7puvx1_18355",
+        "fp": "execOut",
+        "to": "action_my7pvlkf_18357",
         "tp": "execIn",
         "exec": 1
       }
     ]
-  },
-  "effect": "Destroy this card, then draw a card. If this card is discarded from your hand, you must discard a card that isn't a Black Witch \"Sigil\" card. Otherwise, reveal your hand, then the enemy draws a card."
+  }
 }

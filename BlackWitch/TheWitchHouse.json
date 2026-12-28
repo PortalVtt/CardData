@@ -15,14 +15,25 @@
     {
       "id": "the_witch_house_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "run": [
         {
           "action": "create_token",
+          "selection_mode": "random",
+          "token_mode": "tokens_only",
           "create_pool": {
             "token_mode": "tokens_only",
             "random": true,
-            "group": "Black Witch"
+            "group": "Black Witch",
+            "name": "Sigil"
+          },
+          "group": "Black Witch",
+          "subtype": "Sigil",
+          "pool_filter": {
+            "group": "Black Witch",
+            "name": "Sigil"
           },
           "to_zone": "NONE",
           "value": 1
@@ -34,12 +45,16 @@
           "to_side": "enemy"
         }
       ],
-      "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand (Action) The enemy discards a card, then they draw a card."
+      "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand (Action) The enemy discards a card, then they draw a card.",
+      "textDisplayOnly": true
     },
     {
       "id": "the_witch_house_action_2",
       "type": "Action",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
+      "require": "zone_extract('enemy', 'HAND', 'count') >= 1",
       "run": [
         {
           "action": "discard",
@@ -53,20 +68,33 @@
           "value": 1
         }
       ],
-      "text": "The enemy discards a card, then they draw a card."
+      "text": "The enemy discards a card, then they draw a card.",
+      "textDisplayOnly": true
     },
     {
       "id": "the_witch_house_reaction_3",
       "type": "Reaction",
       "trigger": "Deploy",
-      "textDisplayOnly": true,
+      "triggerFilterSide": "enemy",
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "run": [
         {
           "action": "create_token",
+          "selection_mode": "random",
+          "token_mode": "tokens_only",
           "create_pool": {
             "token_mode": "tokens_only",
             "random": true,
-            "group": "Black Witch"
+            "group": "Black Witch",
+            "name": "Sigil"
+          },
+          "group": "Black Witch",
+          "subtype": "Sigil",
+          "pool_filter": {
+            "group": "Black Witch",
+            "name": "Sigil"
           },
           "to_zone": "NONE",
           "value": 1
@@ -79,190 +107,289 @@
         }
       ],
       "text": "When the enemy deploys a card, You can create a random Black Witch \"Sigil\" card, add it to the enemy hand.",
-      "triggerFilterSide": "enemy"
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "f83bft:1127",
+    "abilitiesHash": "1fnjdr8:1792",
     "nodes": [
       {
-        "id": "event_mxgsmdc2_36562",
+        "id": "event_my7pccwy_17123",
         "kind": "event",
-        "x": 32,
-        "y": 96,
         "data": {
           "abilityId": "the_witch_house_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Create a random Black Witch \"Sigil\" card, add it to the enemy hand"
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand (Action) The enemy discards a card, then they draw a card."
         }
       },
       {
-        "id": "action_mxgsmdc2_36563",
-        "kind": "action",
-        "x": 416,
-        "y": 48,
-        "data": {
-          "actionType": "create_token",
-          "value": 1,
-          "createMode": "pool",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsmdc2_36565",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "toSide": "enemy",
-          "deckPosition": "bottom"
-        }
-      },
-      {
-        "id": "event_mxgsmdc2_36568",
+        "id": "event_my7pccwz_17129",
         "kind": "event",
-        "x": 32,
-        "y": 464,
         "data": {
           "abilityId": "the_witch_house_action_2",
           "category": "Action",
-          "text": "(Action) The enemy discards a card, then they draw a card."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "The enemy discards a card, then they draw a card."
         }
       },
       {
-        "id": "action_mxgsmdc2_36569",
+        "id": "action_my7pccwz_17130",
         "kind": "action",
-        "x": 416,
-        "y": 448,
         "data": {
           "actionType": "discard",
           "player": "enemy",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "action_mxgsmdc2_36571",
+        "id": "action_my7pccwz_17132",
         "kind": "action",
-        "x": 800,
-        "y": 448,
         "data": {
           "actionType": "draw",
           "value": 1,
           "player": "enemy",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "event_mxgsmdc2_36573",
+        "id": "event_my7pccwz_17134",
         "kind": "event",
-        "x": 32,
-        "y": 784,
         "data": {
           "abilityId": "the_witch_house_reaction_3",
           "category": "Reaction",
           "trigger": "Deploy",
           "triggerFilterSide": "enemy",
-          "text": "(Reaction) When the enemy deploys a card, You can create a random Black Witch \"Sigil\" card, add it to the enemy hand."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "When the enemy deploys a card, You can create a random Black Witch \"Sigil\" card, add it to the enemy hand."
         }
       },
       {
-        "id": "action_mxgsmdc2_36574",
+        "id": "action_my7pcmct_17140",
         "kind": "action",
-        "x": 416,
-        "y": 800,
         "data": {
           "actionType": "create_token",
           "value": 1,
           "createMode": "pool",
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "poolSize": ""
         }
       },
       {
-        "id": "action_mxgsmdc2_36576",
+        "id": "action_my7pcmct_17141",
         "kind": "action",
-        "x": 800,
-        "y": 784,
         "data": {
           "actionType": "move_zone",
+          "target": "created_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "toZone": "HAND",
           "toSide": "enemy",
-          "deckPosition": "bottom"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "filter_my7pcmct_17142",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameText": "Sigil"
+        }
+      },
+      {
+        "id": "filter_my7pcmct_17143",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Black Witch"
+        }
+      },
+      {
+        "id": "cond_compare_my7pd7s7_17149",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_my7pd7s7_17150",
+        "kind": "zone_read",
+        "data": {
+          "side": "enemy",
+          "zone": "HAND",
+          "zones": [
+            "HAND"
+          ]
+        }
+      },
+      {
+        "id": "action_my7pe7a4_17173",
+        "kind": "action",
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "createMode": "pool",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "poolSize": ""
+        }
+      },
+      {
+        "id": "action_my7pe7a4_17174",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "target": "created_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "toZone": "HAND",
+          "toSide": "enemy",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "filter_my7pe7a4_17175",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameText": "Sigil"
+        }
+      },
+      {
+        "id": "filter_my7pe7a4_17176",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Black Witch"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsmdc2_36562",
+        "from": "event_my7pccwz_17129",
         "fp": "execOut",
-        "to": "action_mxgsmdc2_36563",
+        "to": "action_my7pccwz_17130",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsmdc2_36563",
+        "from": "action_my7pccwz_17130",
         "fp": "execOut",
-        "to": "action_mxgsmdc2_36565",
+        "to": "action_my7pccwz_17132",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsmdc2_36563",
+        "from": "action_my7pcmct_17140",
+        "fp": "execOut",
+        "to": "action_my7pcmct_17141",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my7pcmct_17140",
         "fp": "targetOut",
-        "to": "action_mxgsmdc2_36565",
+        "to": "action_my7pcmct_17141",
         "tp": "targetIn"
       },
       {
-        "from": "event_mxgsmdc2_36568",
+        "from": "filter_my7pcmct_17142",
+        "fp": "filterOut",
+        "to": "action_my7pcmct_17140",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my7pcmct_17143",
+        "fp": "filterOut",
+        "to": "filter_my7pcmct_17142",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_my7pccwy_17123",
         "fp": "execOut",
-        "to": "action_mxgsmdc2_36569",
+        "to": "action_my7pcmct_17140",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsmdc2_36569",
+        "from": "zone_read_my7pd7s7_17150",
+        "fp": "varOut",
+        "to": "cond_compare_my7pd7s7_17149",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my7pd7s7_17149",
+        "fp": "boolOut",
+        "to": "event_my7pccwz_17129",
+        "tp": "condIn"
+      },
+      {
+        "from": "action_my7pe7a4_17173",
         "fp": "execOut",
-        "to": "action_mxgsmdc2_36571",
+        "to": "action_my7pe7a4_17174",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgsmdc2_36573",
-        "fp": "execOut",
-        "to": "action_mxgsmdc2_36574",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsmdc2_36574",
-        "fp": "execOut",
-        "to": "action_mxgsmdc2_36576",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsmdc2_36574",
+        "from": "action_my7pe7a4_17173",
         "fp": "targetOut",
-        "to": "action_mxgsmdc2_36576",
+        "to": "action_my7pe7a4_17174",
         "tp": "targetIn"
+      },
+      {
+        "from": "filter_my7pe7a4_17175",
+        "fp": "filterOut",
+        "to": "action_my7pe7a4_17173",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my7pe7a4_17176",
+        "fp": "filterOut",
+        "to": "filter_my7pe7a4_17175",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_my7pccwz_17134",
+        "fp": "execOut",
+        "to": "action_my7pe7a4_17173",
+        "tp": "execIn",
+        "exec": 1
       }
     ]
-  },
-  "effect": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand (Action) The enemy discards a card, then they draw a card. When the enemy deploys a card, You can create a random Black Witch \"Sigil\" card, add it to the enemy hand."
+  }
 }

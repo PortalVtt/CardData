@@ -16,32 +16,39 @@
     {
       "id": "wistful_gleam_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
-          "action": "manifest",
-          "group": "Black Witch",
+          "action": "create_token",
+          "selection_mode": "random",
           "token_mode": "tokens_only",
-          "random_pick": true,
-          "select_count": 1,
-          "pool_size": "all",
-          "to_zone": "HAND",
-          "to_side": "self",
-          "soft": false
+          "create_pool": {
+            "token_mode": "tokens_only",
+            "random": true,
+            "group": "Black Witch",
+            "name": "Sigil"
+          },
+          "group": "Black Witch",
+          "subtype": "Sigil",
+          "pool_filter": {
+            "group": "Black Witch",
+            "name": "Sigil"
+          },
+          "to_zone": "NONE",
+          "value": 1
         },
         {
           "action": "move_zone",
           "target": "created_cards",
           "to_zone": "HAND",
-          "to_side": "self"
+          "to_side": "enemy"
         }
       ],
-      "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand."
+      "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand.",
+      "textDisplayOnly": true
     },
     {
       "id": "wistful_gleam_passive_2",
       "type": "Passive",
-      "textDisplayOnly": true,
       "require": "enemy_commander.hand_count > commander.hand_count",
       "aura": {
         "target": "self",
@@ -49,73 +56,45 @@
         "hp": 0,
         "activeIf": "enemy_commander.hand_count > commander.hand_count"
       },
-      "text": "Whenever the cards in the enemy hand more than you, gain +1/+0"
+      "text": "Whenever the cards in the enemy hand more than you, gain +1/+0",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "16ky7sl:725",
+    "abilitiesHash": "9zjxd2:847",
     "nodes": [
       {
         "id": "event_my1hqb1n_1335",
         "kind": "event",
-        "x": 32,
-        "y": 48,
         "data": {
-          "abilityId": "wistful_gleam_arrival_1",
           "category": "Arrival",
+          "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand.",
+          "abilityId": "wistful_gleam_arrival_1",
           "triggerMinCount": 3,
           "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand."
-        }
-      },
-      {
-        "id": "action_my1hqb1n_1338",
-        "kind": "action",
-        "x": 800,
-        "y": 80,
-        "data": {
-          "actionType": "move_zone",
-          "target": "created_cards",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "HAND",
-          "toSide": "self",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
+          "triggerMoveSource": "any"
         }
       },
       {
         "id": "event_my1hqb1n_1341",
         "kind": "event",
-        "x": 32,
-        "y": 448,
         "data": {
-          "abilityId": "wistful_gleam_passive_2",
           "category": "Passive",
+          "text": "Whenever the cards in the enemy hand more than you, gain +1/+0",
+          "abilityId": "wistful_gleam_passive_2",
           "triggerMinCount": 3,
           "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Whenever the cards in the enemy hand more than you, gain +1/+0"
+          "triggerMoveSource": "any"
         }
       },
       {
         "id": "aura_my1hqb1n_1350",
         "kind": "aura",
-        "x": 1184,
-        "y": 832,
         "data": {
           "subMode": "stat_keyword",
           "target": "self",
@@ -126,8 +105,6 @@
       {
         "id": "cond_compare_my1hqb1n_1352",
         "kind": "cond_compare",
-        "x": 800,
-        "y": 1184,
         "data": {
           "left": "0",
           "op": ">",
@@ -137,8 +114,6 @@
       {
         "id": "board_data_my1hqb1n_1354",
         "kind": "board_data",
-        "x": 416,
-        "y": 1120,
         "data": {
           "field": "enemy_commander.hand_count"
         }
@@ -146,23 +121,52 @@
       {
         "id": "board_data_my1hqb1n_1356",
         "kind": "board_data",
-        "x": 416,
-        "y": 1312,
         "data": {
           "field": "commander.hand_count"
         }
       },
       {
-        "id": "action_my1hqnth_1360",
+        "id": "action_my7onius_15391",
         "kind": "action",
-        "x": 384,
-        "y": 32,
         "data": {
-          "actionType": "manifest",
-          "filterGroup": "Black Witch",
-          "poolSize": "all",
+          "actionType": "create_token",
+          "value": 1,
+          "createMode": "pool",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "poolSize": ""
+        }
+      },
+      {
+        "id": "action_my7onius_15392",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "target": "created_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
           "toZone": "HAND",
-          "randomPick": true
+          "toSide": "enemy",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "filter_my7onius_15393",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameText": "Sigil"
+        }
+      },
+      {
+        "id": "filter_my7onius_15394",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Black Witch"
         }
       }
     ],
@@ -186,33 +190,44 @@
         "tp": "rightIn"
       },
       {
-        "from": "event_my1hqb1n_1335",
-        "fp": "execOut",
-        "to": "action_my1hqnth_1360",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my1hqnth_1360",
-        "fp": "execOut",
-        "to": "action_my1hqb1n_1338",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my1hqnth_1360",
-        "fp": "targetOut",
-        "to": "action_my1hqb1n_1338",
-        "tp": "targetIn"
-      },
-      {
         "from": "event_my1hqb1n_1341",
         "fp": "execOut",
         "to": "aura_my1hqb1n_1350",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "action_my7onius_15391",
+        "fp": "execOut",
+        "to": "action_my7onius_15392",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my7onius_15391",
+        "fp": "targetOut",
+        "to": "action_my7onius_15392",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_my7onius_15393",
+        "fp": "filterOut",
+        "to": "action_my7onius_15391",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my7onius_15394",
+        "fp": "filterOut",
+        "to": "filter_my7onius_15393",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_my1hqb1n_1335",
+        "fp": "execOut",
+        "to": "action_my7onius_15391",
+        "tp": "execIn",
+        "exec": 1
       }
     ]
-  },
-  "effect": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand. Whenever the cards in the enemy hand more than you, gain +1/+0"
+  }
 }

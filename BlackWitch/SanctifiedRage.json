@@ -16,14 +16,22 @@
     {
       "id": "sanctified_rage_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "create_token",
+          "selection_mode": "random",
+          "token_mode": "tokens_only",
           "create_pool": {
             "token_mode": "tokens_only",
             "random": true,
-            "group": "Black Witch"
+            "group": "Black Witch",
+            "name": "Sigil"
+          },
+          "group": "Black Witch",
+          "subtype": "Sigil",
+          "pool_filter": {
+            "group": "Black Witch",
+            "name": "Sigil"
           },
           "to_zone": "NONE",
           "value": 1
@@ -35,18 +43,27 @@
           "to_side": "enemy"
         },
         {
-          "action": "discard",
-          "player": "enemy",
-          "value": 1,
+          "action": "search",
+          "step_id": "sec_my7oz0r6_0_di5",
+          "responder": "enemy",
+          "from_owner": "enemy",
+          "from_zone": "HAND",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
           "to_zone": "SCRAPYARD"
         }
       ],
-      "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then the enemy discard a card."
+      "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then the enemy discard a card.",
+      "textDisplayOnly": true
     },
     {
       "id": "sanctified_rage_action_2",
       "type": "Action",
-      "textDisplayOnly": true,
+      "require": "zone_extract('enemy', 'HAND', 'count') >= 2",
       "run": [
         {
           "action": "discard",
@@ -60,234 +77,437 @@
           "value": 2
         }
       ],
-      "text": "The enemy discards 2 cards, then they draw 2 cards."
+      "text": "The enemy discards 2 cards, then they draw 2 cards.",
+      "textDisplayOnly": true
     },
     {
       "id": "sanctified_rage_reaction_3",
-      "type": "Reaction",
+      "type": "Passive",
       "trigger": "CardDiscarded",
-      "textDisplayOnly": true,
+      "triggerDiscardScope": "self",
       "run": [
         {
           "action": "damage",
-          "target": "enemy_in_lane",
-          "value": 1
-        },
-        {
-          "action": "damage",
-          "target": "enemy_commander",
-          "value": 1
+          "target": {
+            "combine": "union",
+            "targets": [
+              {
+                "select": "all_enemies",
+                "lane_filter": [
+                  {
+                    "kind": "same_lane"
+                  }
+                ],
+                "target_spec": {
+                  "scope": {
+                    "side": "enemy",
+                    "kinds": [
+                      "unit",
+                      "building"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "relative_slots",
+                    "slots": {
+                      "center": true
+                    }
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "all"
+                  },
+                  "order": {}
+                }
+              },
+              {
+                "select": "enemy_commander",
+                "target_spec": {
+                  "scope": {
+                    "side": "enemy",
+                    "kinds": [
+                      "commander"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "any"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "all"
+                  },
+                  "order": {}
+                }
+              }
+            ]
+          },
+          "value": "target_count('triggered_card')"
         }
       ],
-      "text": "Whenever the enemy discards cards, deal X damage to an enemy card in this lane and the enemy commander. X is equal to the number of discarded."
-    },
-    {
-      "id": "sanctified_rage_passive_4",
-      "type": "Passive",
-      "text": "Whenever the enemy discards cards, deal X damage to an enemy card in this lane and the enemy commander. X is equal to the number of discarded."
+      "text": "Whenever the enemy discards cards, deal X damage to an enemy card in this lane and the enemy commander. X is equal to the number of discarded.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "7pzbd1:1140",
+    "abilitiesHash": "eydmsw:1917",
     "nodes": [
       {
-        "id": "event_mxgsmc67_36201",
+        "id": "event_my7p64s9_16340",
         "kind": "event",
-        "x": 32,
-        "y": 96,
         "data": {
-          "abilityId": "sanctified_rage_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then the enemy discard a card."
+          "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then the enemy discard a card.",
+          "abilityId": "sanctified_rage_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_mxgsmc67_36202",
-        "kind": "action",
-        "x": 416,
-        "y": 48,
-        "data": {
-          "actionType": "create_token",
-          "value": 1,
-          "createMode": "pool",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsmc67_36204",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "toSide": "enemy",
-          "deckPosition": "bottom"
-        }
-      },
-      {
-        "id": "action_mxgsmc67_36207",
-        "kind": "action",
-        "x": 1184,
-        "y": 80,
-        "data": {
-          "actionType": "discard",
-          "player": "enemy",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgsmc67_36209",
+        "id": "event_my7p64s9_16348",
         "kind": "event",
-        "x": 32,
-        "y": 464,
         "data": {
-          "abilityId": "sanctified_rage_action_2",
           "category": "Action",
-          "text": "(Action) The enemy discards 2 cards, then they draw 2 cards."
+          "text": "The enemy discards 2 cards, then they draw 2 cards.",
+          "abilityId": "sanctified_rage_action_2",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_mxgsmc68_36210",
+        "id": "action_my7p64s9_16349",
         "kind": "action",
-        "x": 416,
-        "y": 448,
         "data": {
           "actionType": "discard",
-          "value": 2,
           "player": "enemy",
-          "stealMode": "hand_random",
+          "value": 2,
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "count": 2
         }
       },
       {
-        "id": "action_mxgsmc68_36212",
+        "id": "action_my7p64s9_16351",
         "kind": "action",
-        "x": 800,
-        "y": 448,
         "data": {
           "actionType": "draw",
-          "value": 2,
           "player": "enemy",
-          "stealMode": "hand_random",
+          "value": 2,
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "count": 2
         }
       },
       {
-        "id": "event_mxgsmc68_36214",
+        "id": "event_my7p64s9_16353",
         "kind": "event",
-        "x": 32,
-        "y": 816,
         "data": {
-          "abilityId": "sanctified_rage_reaction_3",
-          "category": "Reaction",
+          "category": "Passive",
           "trigger": "CardDiscarded",
-          "text": "(Passive) Whenever the enemy discards cards, deal X damage to an enemy card in this lane and the enemy commander. X is equal to the number of discarded."
+          "text": "Whenever the enemy discards cards, deal X damage to an enemy card in this lane and the enemy commander. X is equal to the number of discarded.",
+          "abilityId": "sanctified_rage_reaction_3",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_mxgsmc68_36215",
+        "id": "action_my7p64s9_16354",
         "kind": "action",
-        "x": 416,
-        "y": 784,
         "data": {
           "actionType": "damage",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "value": "1",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "action_mxgsmc68_36217",
+        "id": "action_my7p6ezc_16360",
         "kind": "action",
-        "x": 800,
-        "y": 784,
         "data": {
-          "actionType": "damage",
-          "target": "enemy_commander",
+          "actionType": "create_token",
+          "createMode": "pool",
+          "poolSize": "",
           "value": 1,
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "intoMode": "card"
+        }
+      },
+      {
+        "id": "action_my7p6ezc_16361",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "SCRAPYARD",
+          "target": "created_cards",
+          "toZone": "HAND",
+          "toSide": "enemy",
+          "costDelta": 0,
+          "value": 1,
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
+        }
+      },
+      {
+        "id": "filter_my7p6ezc_16362",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameText": "Sigil"
+        }
+      },
+      {
+        "id": "filter_my7p6ezc_16363",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Black Witch"
+        }
+      },
+      {
+        "id": "ui_modal_my7p6ezc_16365",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "amountExpr": 1,
+              "fromZone": "HAND",
+              "fromZones": [
+                "HAND"
+              ],
+              "id": "sec_my7oz0r6_0_di5",
+              "mode": "search"
+            }
+          ],
+          "responder": "enemy"
+        }
+      },
+      {
+        "id": "action_my7p6ezc_16366",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "target_read_my7p8uy5_16481",
+        "kind": "target_read",
+        "data": {
+          "readVariant": "value"
+        }
+      },
+      {
+        "id": "cond_compare_my7pf08s_17329",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "2"
+        }
+      },
+      {
+        "id": "zone_read_my7pf08s_17330",
+        "kind": "zone_read",
+        "data": {
+          "side": "enemy",
+          "zone": "HAND",
+          "zones": [
+            "HAND"
+          ]
+        }
+      },
+      {
+        "id": "wire_combine_my7phxgj_17683",
+        "kind": "wire_combine",
+        "data": {
+          "wireVariant": "target"
+        }
+      },
+      {
+        "id": "target_select_my7pi23h_17685",
+        "kind": "target_select",
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "center": true
+              }
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "target_select_my7pic2j_17687",
+        "kind": "target_select",
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "commander"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsmc67_36201",
+        "from": "event_my7p64s9_16348",
         "fp": "execOut",
-        "to": "action_mxgsmc67_36202",
+        "to": "action_my7p64s9_16349",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsmc67_36202",
+        "from": "action_my7p64s9_16349",
         "fp": "execOut",
-        "to": "action_mxgsmc67_36204",
+        "to": "action_my7p64s9_16351",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsmc67_36202",
+        "from": "action_my7p6ezc_16360",
+        "fp": "execOut",
+        "to": "action_my7p6ezc_16361",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my7p6ezc_16360",
         "fp": "targetOut",
-        "to": "action_mxgsmc67_36204",
+        "to": "action_my7p6ezc_16361",
         "tp": "targetIn"
       },
       {
-        "from": "action_mxgsmc67_36204",
+        "from": "filter_my7p6ezc_16362",
+        "fp": "filterOut",
+        "to": "action_my7p6ezc_16360",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my7p6ezc_16363",
+        "fp": "filterOut",
+        "to": "filter_my7p6ezc_16362",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my7p6ezc_16365",
         "fp": "execOut",
-        "to": "action_mxgsmc67_36207",
+        "to": "action_my7p6ezc_16366",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgsmc67_36209",
+        "from": "ui_modal_my7p6ezc_16365",
+        "fp": "targetOut",
+        "to": "action_my7p6ezc_16366",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_my7p64s9_16340",
         "fp": "execOut",
-        "to": "action_mxgsmc68_36210",
+        "to": "action_my7p6ezc_16360",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsmc68_36210",
+        "from": "action_my7p6ezc_16361",
         "fp": "execOut",
-        "to": "action_mxgsmc68_36212",
+        "to": "ui_modal_my7p6ezc_16365",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgsmc68_36214",
+        "from": "event_my7p64s9_16353",
+        "fp": "targetOut",
+        "to": "target_read_my7p8uy5_16481",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_my7p8uy5_16481",
+        "fp": "varOut",
+        "to": "action_my7p64s9_16354",
+        "tp": "valIn"
+      },
+      {
+        "from": "zone_read_my7pf08s_17330",
+        "fp": "varOut",
+        "to": "cond_compare_my7pf08s_17329",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my7pf08s_17329",
+        "fp": "boolOut",
+        "to": "event_my7p64s9_16348",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_my7p64s9_16353",
         "fp": "execOut",
-        "to": "action_mxgsmc68_36215",
+        "to": "action_my7p64s9_16354",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsmc68_36215",
-        "fp": "execOut",
-        "to": "action_mxgsmc68_36217",
-        "tp": "execIn",
-        "exec": 1
+        "from": "wire_combine_my7phxgj_17683",
+        "fp": "targetOut",
+        "to": "action_my7p64s9_16354",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_select_my7pi23h_17685",
+        "fp": "targetOut",
+        "to": "wire_combine_my7phxgj_17683",
+        "tp": "targetIn1"
+      },
+      {
+        "from": "target_select_my7pic2j_17687",
+        "fp": "targetOut",
+        "to": "wire_combine_my7phxgj_17683",
+        "tp": "targetIn2"
       }
     ]
-  },
-  "effect": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then the enemy discard a card. The enemy discards 2 cards, then they draw 2 cards. Whenever the enemy discards cards, deal X damage to an enemy card in this lane and the enemy commander. X is equal to the number of discarded."
+  }
 }

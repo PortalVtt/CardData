@@ -12,43 +12,142 @@
     {
       "id": "repeated_claw_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "require": {
+        "all": [
+          "get_card_var(\"flag\") == 0",
+          "zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit') >= 1"
+        ]
+      },
+      "ui_steps": [
+        {
+          "id": "sec_my7kv9mm_0_dcb",
+          "mode": "target",
+          "exactCount": true,
+          "targetSelector": {
+            "select": "any_ally",
+            "where": "target.type == 'UNIT'",
+            "pick_policy": "player",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            }
+          }
+        }
+      ],
       "run": [
         {
           "action": "snapshot_data",
           "snapshot_key": "rc_cost",
           "snapshot_mode": "target_stats",
-          "metric": "cost"
+          "metric": "cost",
+          "target": "target"
         },
         {
           "action": "damage",
-          "target": "enemy_in_lane",
-          "value": "snapshot.rc_cost"
+          "target": {
+            "select": "all_enemies",
+            "where": "target.type == 'UNIT'",
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "lane_filter": [
+              {
+                "kind": "same_lane",
+                "refTarget": "target"
+              }
+            ]
+          },
+          "value": "snapshot.rc_cost.cost"
+        },
+        {
+          "if": "snapshot.rc_cost.cost == 3",
+          "then": [
+            {
+              "action": "move_zone",
+              "target": "self",
+              "to_zone": "HAND"
+            },
+            {
+              "action": "set_var",
+              "varScope": "self_card",
+              "varName": "flag",
+              "varOp": "set",
+              "value": 1
+            }
+          ]
         }
       ],
-      "text": "Target an allied unit, deal damage to an enemy card in the same lane equal to the target's cost. If the target is cost-3 card, you can add this card to your hand instead of sending it to SY, but you can't use this card again for the rest of this turn."
+      "text": "Target an allied unit, deal damage to an enemy card in the same lane equal to the target's cost. If the target is cost-3 card, you can add this card to your hand instead of sending it to SY, but you can't use this card again for the rest of this turn.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "repeated_claw_play_1",
+      "type": "Unique",
+      "trigger": "EndOfTurn",
+      "zone_move": {
+        "from": "Hand"
+      },
+      "run": [
+        {
+          "action": "set_var",
+          "varScope": "self_card",
+          "varName": "flag",
+          "varOp": "set",
+          "value": 0
+        }
+      ],
+      "text": "Hand: At the end of your turn, set_var this card.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1i5v6yh:508",
+    "abilitiesHash": "10sz1s5:1673",
     "nodes": [
       {
         "id": "event_mxgt0npa_65826",
         "kind": "event",
-        "x": 32,
-        "y": 48,
         "data": {
-          "abilityId": "repeated_claw_play_1",
           "category": "Play",
-          "text": "Target an allied unit, deal damage to an enemy card in the same lane equal to the target's cost. If the target is cost-3 card, you can add this card to your hand instead of sending it to SY, but you can't use this card again for the rest of this turn."
+          "text": "Target an allied unit, deal damage to an enemy card in the same lane equal to the target's cost. If the target is cost-3 card, you can add this card to your hand instead of sending it to SY, but you can't use this card again for the rest of this turn.",
+          "abilityId": "repeated_claw_play_1"
         }
       },
       {
         "id": "snapshot_data_mxgt0npa_65827",
         "kind": "snapshot_data",
-        "x": 416,
-        "y": 32,
         "data": {
           "snapshotKey": "rc_cost",
           "snapshotMode": "target_stats",
@@ -58,36 +157,176 @@
       {
         "id": "action_mxgt0npa_65829",
         "kind": "action",
-        "x": 800,
-        "y": 144,
         "data": {
           "actionType": "damage",
-          "value": "snapshot.rc_cost",
-          "stealMode": "hand_random",
+          "target": "any_enemy",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "lane": {
+              "kind": "relative_slots"
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
         }
       },
       {
-        "id": "board_data_mxgt0npa_65831",
-        "kind": "board_data",
-        "x": 416,
-        "y": 336,
+        "id": "cond_compare_my7kutuc_9434",
+        "kind": "cond_compare",
         "data": {
-          "field": "snapshot.rc_cost"
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_my7kutuc_9435",
+        "kind": "zone_read",
+        "data": {
+          "zone": "BATTLEFIELD",
+          "zones": [
+            "BATTLEFIELD"
+          ]
+        }
+      },
+      {
+        "id": "filter_my7kutuc_9436",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "ui_modal_my7kv6r3_9440",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my7kv9mm_0_dcb",
+              "mode": "target",
+              "target": "any_ally",
+              "minCount": 1,
+              "maxCount": 1,
+              "exactCount": true,
+              "targetSpec": {
+                "scope": {
+                  "side": "ally",
+                  "kinds": [
+                    "unit"
+                  ]
+                },
+                "pick": {
+                  "policy": "player",
+                  "count": 1
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "target_select_my7kwkv5_9446",
+        "kind": "target_select",
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "lane_filter_my7kws65_9448",
+        "kind": "lane_filter",
+        "data": {
+          "laneUiMode": "relative"
+        }
+      },
+      {
+        "id": "control_if_my7kxz67_9509",
+        "kind": "control_if"
+      },
+      {
+        "id": "cond_compare_my7ky3cf_9511",
+        "kind": "cond_compare",
+        "data": {
+          "op": "==",
+          "right": "3"
+        }
+      },
+      {
+        "id": "action_my7kyf75_9514",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "HAND"
+        }
+      },
+      {
+        "id": "action_my7l86te_9950",
+        "kind": "action",
+        "data": {
+          "actionType": "set_var"
+        }
+      },
+      {
+        "id": "var_read_my7l8sfv_9952",
+        "kind": "var_read",
+        "data": {
+          "varScope": "self_card"
+        }
+      },
+      {
+        "id": "cond_compare_my7l908d_9953",
+        "kind": "cond_compare",
+        "data": {
+          "op": "==",
+          "right": "0"
+        }
+      },
+      {
+        "id": "cond_logic_my7l98r7_9955",
+        "kind": "cond_logic",
+        "data": {
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "event_my7la8ox_230",
+        "kind": "event",
+        "data": {
+          "category": "Unique",
+          "trigger": "EndOfTurn",
+          "fromZone": "Hand",
+          "abilityId": "repeated_claw_play_1",
+          "triggerTurnOwner": "any"
+        }
+      },
+      {
+        "id": "action_my7lar6b_9963",
+        "kind": "action",
+        "data": {
+          "actionType": "set_var",
+          "value": "0"
         }
       }
     ],
     "edges": [
-      {
-        "from": "event_mxgt0npa_65826",
-        "fp": "execOut",
-        "to": "snapshot_data_mxgt0npa_65827",
-        "tp": "execIn",
-        "exec": 1
-      },
       {
         "from": "snapshot_data_mxgt0npa_65827",
         "fp": "execOut",
@@ -96,12 +335,125 @@
         "exec": 1
       },
       {
-        "from": "board_data_mxgt0npa_65831",
+        "from": "zone_read_my7kutuc_9435",
         "fp": "varOut",
+        "to": "cond_compare_my7kutuc_9434",
+        "tp": "leftIn"
+      },
+      {
+        "from": "filter_my7kutuc_9436",
+        "fp": "filterOut",
+        "to": "zone_read_my7kutuc_9435",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my7kv6r3_9440",
+        "fp": "targetOut",
+        "to": "snapshot_data_mxgt0npa_65827",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ui_modal_my7kv6r3_9440",
+        "fp": "execOut",
+        "to": "snapshot_data_mxgt0npa_65827",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_mxgt0npa_65827",
+        "fp": "valOut",
         "to": "action_mxgt0npa_65829",
         "tp": "valIn"
+      },
+      {
+        "from": "target_select_my7kwkv5_9446",
+        "fp": "targetOut",
+        "to": "action_mxgt0npa_65829",
+        "tp": "targetIn"
+      },
+      {
+        "from": "lane_filter_my7kws65_9448",
+        "fp": "laneOut",
+        "to": "target_select_my7kwkv5_9446",
+        "tp": "laneIn"
+      },
+      {
+        "from": "ui_modal_my7kv6r3_9440",
+        "fp": "targetOut",
+        "to": "lane_filter_my7kws65_9448",
+        "tp": "anchorIn"
+      },
+      {
+        "from": "action_mxgt0npa_65829",
+        "fp": "execOut",
+        "to": "control_if_my7kxz67_9509",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my7ky3cf_9511",
+        "fp": "boolOut",
+        "to": "control_if_my7kxz67_9509",
+        "tp": "condIn"
+      },
+      {
+        "from": "snapshot_data_mxgt0npa_65827",
+        "fp": "valOut",
+        "to": "cond_compare_my7ky3cf_9511",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_my7kxz67_9509",
+        "fp": "thenOut",
+        "to": "action_my7kyf75_9514",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my7kyf75_9514",
+        "fp": "execOut",
+        "to": "action_my7l86te_9950",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "var_read_my7l8sfv_9952",
+        "fp": "varOut",
+        "to": "cond_compare_my7l908d_9953",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my7l908d_9953",
+        "fp": "boolOut",
+        "to": "cond_logic_my7l98r7_9955",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_compare_my7kutuc_9434",
+        "fp": "boolOut",
+        "to": "cond_logic_my7l98r7_9955",
+        "tp": "condIn2"
+      },
+      {
+        "from": "cond_logic_my7l98r7_9955",
+        "fp": "boolOut",
+        "to": "event_mxgt0npa_65826",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_mxgt0npa_65826",
+        "fp": "execOut",
+        "to": "ui_modal_my7kv6r3_9440",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_my7la8ox_230",
+        "fp": "execOut",
+        "to": "action_my7lar6b_9963",
+        "tp": "execIn",
+        "exec": 1
       }
     ]
-  },
-  "effect": "Target an allied unit, deal damage to an enemy card in the same lane equal to the target's cost. If the target is cost-3 card, you can add this card to your hand instead of sending it to SY, but you can't use this card again for the rest of this turn."
+  }
 }

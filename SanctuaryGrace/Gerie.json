@@ -16,7 +16,6 @@
     {
       "id": "gerie_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "if": "context.holding_overgold >= 1",
@@ -36,170 +35,182 @@
           ]
         }
       ],
-      "text": "Heal 1 HP to this card. Overgold(1): Heal 2 HP instead."
+      "text": "Heal 1 HP to this card. Overgold(1): Heal 2 HP instead.",
+      "textDisplayOnly": true
     },
     {
       "id": "gerie_reaction_2",
       "type": "Reaction",
-      "trigger": "Overhealed",
+      "trigger": "CardHealed",
+      "triggerHealScope": "self",
       "flags": [
         "Repeat"
       ],
-      "textDisplayOnly": true,
+      "require": "context.overheal_amount >= 1",
       "run": [
         {
           "action": "damage",
           "target": "enemy_in_lane",
-          "value": "board.overheal_amount"
+          "value": "context.overheal_amount"
         }
       ],
-      "text": "Repeat: If this card is overhealed, Deal X damage to an enemy card in this lane. X is equal to the amount of excess healing."
+      "no_prompt": true,
+      "text": "Repeat: If this card is overhealed, Deal X damage to an enemy card in this lane. X is equal to the amount of excess healing.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "h81tum:633",
+    "abilitiesHash": "14pwrsc:698",
     "nodes": [
       {
-        "id": "event_mxgtetzy_4645",
+        "id": "event_my7mu5ck_13128",
         "kind": "event",
-        "x": 32,
-        "y": 32,
         "data": {
-          "abilityId": "gerie_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Heal 1 HP to this card. Overgold(1): Heal 2 HP instead."
+          "text": "Heal 1 HP to this card. Overgold(1): Heal 2 HP instead.",
+          "abilityId": "gerie_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "control_if_mxgtetzy_4646",
+        "id": "control_if_my7mu5ck_13129",
         "kind": "control_if",
-        "x": 416,
-        "y": 144,
         "data": {
           "condition": "context.holding_overgold >= 1"
         }
       },
       {
-        "id": "overgold_hold_check_mxgtetzy_4648",
-        "kind": "overgold_hold_check",
-        "x": 32,
-        "y": 288
+        "id": "overgold_hold_check_my7mu5cl_13131",
+        "kind": "overgold_hold_check"
       },
       {
-        "id": "action_mxgtetzy_4650",
+        "id": "action_my7mu5cl_13133",
         "kind": "action",
-        "x": 800,
-        "y": 128,
         "data": {
           "actionType": "heal",
           "target": "self",
           "value": 2,
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "count": 2
         }
       },
       {
-        "id": "action_mxgtetzy_4652",
+        "id": "action_my7mu5cl_13135",
         "kind": "action",
-        "x": 800,
-        "y": 464,
         "data": {
           "actionType": "heal",
           "target": "self",
           "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "event_mxgtetzy_4654",
+        "id": "event_my7mu5cl_13137",
         "kind": "event",
-        "x": 32,
-        "y": 832,
         "data": {
-          "abilityId": "gerie_reaction_2",
           "category": "Reaction",
-          "trigger": "Overhealed",
+          "trigger": "CardHealed",
           "flags": [
             "Repeat"
           ],
-          "text": "(Reaction) Repeat: If this card is overhealed, Deal X damage to an enemy card in this lane. X is equal to the amount of excess healing."
+          "text": "Repeat: If this card is overhealed, Deal X damage to an enemy card in this lane. X is equal to the amount of excess healing.",
+          "abilityId": "gerie_reaction_2",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "triggerMinAmount": 1,
+          "noPrompt": true,
+          "useRequirePin": true
         }
       },
       {
-        "id": "action_mxgtetzy_4655",
+        "id": "action_my7mu5cl_13138",
         "kind": "action",
-        "x": 416,
-        "y": 928,
         "data": {
           "actionType": "damage",
-          "value": "board.overheal_amount",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "board_data_mxgtetzy_4657",
-        "kind": "board_data",
-        "x": 32,
-        "y": 1088,
+        "id": "cond_compare_my7muy48_13142",
+        "kind": "cond_compare",
         "data": {
-          "field": "board.overheal_amount"
+          "op": ">=",
+          "right": "1"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgtetzy_4645",
+        "from": "event_my7mu5ck_13128",
         "fp": "execOut",
-        "to": "control_if_mxgtetzy_4646",
+        "to": "control_if_my7mu5ck_13129",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "overgold_hold_check_mxgtetzy_4648",
+        "from": "overgold_hold_check_my7mu5cl_13131",
         "fp": "boolOut",
-        "to": "control_if_mxgtetzy_4646",
+        "to": "control_if_my7mu5ck_13129",
         "tp": "condIn"
       },
       {
-        "from": "control_if_mxgtetzy_4646",
+        "from": "control_if_my7mu5ck_13129",
         "fp": "thenOut",
-        "to": "action_mxgtetzy_4650",
+        "to": "action_my7mu5cl_13133",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "control_if_mxgtetzy_4646",
+        "from": "control_if_my7mu5ck_13129",
         "fp": "elseOut",
-        "to": "action_mxgtetzy_4652",
+        "to": "action_my7mu5cl_13135",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgtetzy_4654",
+        "from": "event_my7mu5cl_13137",
         "fp": "execOut",
-        "to": "action_mxgtetzy_4655",
+        "to": "action_my7mu5cl_13138",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "board_data_mxgtetzy_4657",
-        "fp": "varOut",
-        "to": "action_mxgtetzy_4655",
+        "from": "event_my7mu5cl_13137",
+        "fp": "overhealOut",
+        "to": "cond_compare_my7muy48_13142",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my7muy48_13142",
+        "fp": "boolOut",
+        "to": "event_my7mu5cl_13137",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_my7mu5cl_13137",
+        "fp": "overhealOut",
+        "to": "action_my7mu5cl_13138",
         "tp": "valIn"
       }
     ]
-  },
-  "effect": "Heal 1 HP to this card. Overgold(1): Heal 2 HP instead. Repeat: If this card is overhealed, Deal X damage to an enemy card in this lane. X is equal to the amount of excess healing."
+  }
 }

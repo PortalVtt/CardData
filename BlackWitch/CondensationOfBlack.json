@@ -12,14 +12,25 @@
     {
       "id": "condensation_of_black_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "run": [
         {
           "action": "create_token",
+          "selection_mode": "random",
+          "token_mode": "tokens_only",
           "create_pool": {
             "token_mode": "tokens_only",
             "random": true,
-            "group": "Black Witch"
+            "group": "Black Witch",
+            "name": "Sigil"
+          },
+          "group": "Black Witch",
+          "subtype": "Sigil",
+          "pool_filter": {
+            "group": "Black Witch",
+            "name": "Sigil"
           },
           "to_zone": "NONE",
           "value": 1
@@ -31,74 +42,110 @@
           "to_side": "enemy"
         }
       ],
-      "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand"
+      "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1mib1a2:377",
+    "abilitiesHash": "dd661s:624",
     "nodes": [
       {
-        "id": "event_mxgsmczc_36492",
+        "id": "event_my7olhup_15281",
         "kind": "event",
-        "x": 32,
-        "y": 96,
         "data": {
           "abilityId": "condensation_of_black_play_1",
           "category": "Play",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
           "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand"
         }
       },
       {
-        "id": "action_mxgsmczc_36493",
+        "id": "action_my7olhup_15282",
         "kind": "action",
-        "x": 416,
-        "y": 48,
         "data": {
           "actionType": "create_token",
           "value": 1,
           "createMode": "pool",
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "poolSize": ""
         }
       },
       {
-        "id": "action_mxgsmczc_36495",
+        "id": "action_my7olhuq_15284",
         "kind": "action",
-        "x": 800,
-        "y": 32,
         "data": {
           "actionType": "move_zone",
+          "target": "created_cards",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "toZone": "HAND",
           "toSide": "enemy",
-          "deckPosition": "bottom"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "costDelta": 0
+        }
+      },
+      {
+        "id": "filter_my7olt3y_15287",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameText": "Sigil"
+        }
+      },
+      {
+        "id": "filter_my7omee8_15289",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Black Witch"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsmczc_36492",
+        "from": "event_my7olhup_15281",
         "fp": "execOut",
-        "to": "action_mxgsmczc_36493",
+        "to": "action_my7olhup_15282",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsmczc_36493",
+        "from": "action_my7olhup_15282",
         "fp": "execOut",
-        "to": "action_mxgsmczc_36495",
+        "to": "action_my7olhuq_15284",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsmczc_36493",
+        "from": "action_my7olhup_15282",
         "fp": "targetOut",
-        "to": "action_mxgsmczc_36495",
+        "to": "action_my7olhuq_15284",
         "tp": "targetIn"
+      },
+      {
+        "from": "filter_my7olt3y_15287",
+        "fp": "filterOut",
+        "to": "action_my7olhup_15282",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my7omee8_15289",
+        "fp": "filterOut",
+        "to": "filter_my7olt3y_15287",
+        "tp": "filterIn"
       }
     ]
-  },
-  "effect": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand"
+  }
 }

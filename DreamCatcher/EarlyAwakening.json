@@ -12,7 +12,9 @@
     {
       "id": "early_awakening_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "run": [
         {
           "action": "move_zone",
@@ -21,13 +23,16 @@
           "to_side": "self"
         }
       ],
-      "text": "Place this card to your reserve."
+      "text": "Place this card to your reserve.",
+      "textDisplayOnly": true
     },
     {
       "id": "early_awakening_reaction_2",
       "type": "Reaction",
       "trigger": "EnemyPass",
-      "textDisplayOnly": true,
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self",
       "zone_move": {
         "from": "Reserve",
         "to": "Scrapyard"
@@ -36,118 +41,170 @@
         "cost": 2,
         "forced": true
       },
+      "ui_steps": [
+        {
+          "id": "sec_my7lt26o_0_ghv",
+          "mode": "pay",
+          "costType": "X",
+          "amountExpr": 2
+        }
+      ],
       "run": [
         {
           "action": "buff",
-          "target": "any_ally",
+          "target": {
+            "select": "any_ally",
+            "where": "target.type == 'UNIT'",
+            "pick_policy": "player",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            }
+          },
           "atk": 2,
           "hp": 0,
           "duration": "turn"
         }
       ],
-      "text": "When the enemy declares PASS. Reserve(Scrapyard),Cost(2):: Target an allied unit. Its gains +2/+0 until the end of the turn."
+      "text": "When the enemy declares PASS. Reserve(Scrapyard),Cost(2):: Target an allied unit. Its gains +2/+0 until the end of the turn.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "13grtje:598",
+    "abilitiesHash": "r4tzxy:1066",
     "nodes": [
       {
-        "id": "event_mxgsohjd_41350",
+        "id": "event_my7ls38e_11181",
         "kind": "event",
-        "x": 32,
-        "y": 80,
         "data": {
           "abilityId": "early_awakening_play_1",
           "category": "Play",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
           "text": "Place this card to your reserve."
         }
       },
       {
-        "id": "action_mxgsohjd_41351",
+        "id": "action_my7ls38e_11182",
         "kind": "action",
-        "x": 416,
-        "y": 32,
         "data": {
           "actionType": "move_zone",
           "value": 1,
           "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
           "toZone": "RESERVE",
           "toSide": "self",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
           "costDelta": 0
         }
       },
       {
-        "id": "event_mxgsohjd_41353",
+        "id": "event_my7ls38e_11184",
         "kind": "event",
-        "x": 32,
-        "y": 528,
         "data": {
           "abilityId": "early_awakening_reaction_2",
           "category": "Reaction",
           "trigger": "EnemyPass",
           "fromZone": "Reserve",
           "toZone": "Scrapyard",
-          "text": "(Reaction) When the enemy declares PASS. Reserve(Scrapyard),Cost(2):: Target an allied unit. Its gains +2/+0 until the end of the turn."
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "text": "When the enemy declares PASS. Reserve(Scrapyard),Cost(2):: Target an allied unit. Its gains +2/+0 until the end of the turn."
         }
       },
       {
-        "id": "pay_mxgsohjd_41354",
-        "kind": "pay",
-        "x": 416,
-        "y": 480,
-        "data": {
-          "costType": "cost",
-          "amount": 2
-        }
-      },
-      {
-        "id": "action_mxgsohjd_41356",
+        "id": "action_my7ls38e_11187",
         "kind": "action",
-        "x": 800,
-        "y": 432,
         "data": {
           "actionType": "buff",
           "target": "any_ally",
           "atk": 2,
           "hp": 0,
           "duration": "turn",
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "ui_modal_my7lsxo9_11189",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my7lt26o_0_ghv",
+              "mode": "pay",
+              "amountExpr": "2"
+            }
+          ]
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsohjd_41350",
+        "from": "event_my7ls38e_11181",
         "fp": "execOut",
-        "to": "action_mxgsohjd_41351",
+        "to": "action_my7ls38e_11182",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgsohjd_41353",
+        "from": "event_my7ls38e_11184",
         "fp": "execOut",
-        "to": "pay_mxgsohjd_41354",
+        "to": "ui_modal_my7lsxo9_11189",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "pay_mxgsohjd_41354",
+        "from": "ui_modal_my7lsxo9_11189",
         "fp": "execOut",
-        "to": "action_mxgsohjd_41356",
+        "to": "action_my7ls38e_11187",
         "tp": "execIn",
         "exec": 1
       }
     ]
-  },
-  "effect": "Place this card to your reserve. When the enemy declares PASS. Reserve(Scrapyard),Cost(2):: Target an allied unit. Its gains +2/+0 until the end of the turn."
+  }
 }

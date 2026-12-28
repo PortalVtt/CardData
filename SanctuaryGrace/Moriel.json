@@ -16,7 +16,6 @@
     {
       "id": "moriel_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "if": "context.holding_overgold >= 1",
@@ -29,181 +28,249 @@
           ],
           "else": [
             {
+              "action": "open_ui_modal",
+              "modalId": "ui_modal_my7mtcvh_13060",
+              "uiSteps": [
+                {
+                  "id": "sec_my7mteyz_0_3d0",
+                  "mode": "target",
+                  "exactCount": true,
+                  "targetSelector": "all_allies"
+                }
+              ],
+              "midChain": true
+            },
+            {
               "action": "heal",
-              "target": "any_ally",
+              "target": "target",
               "value": 2
             }
           ]
         }
       ],
-      "text": "Heal 2 HP to an allied card. Overgold(1): heal all allied card instead."
+      "text": "Heal 2 HP to an allied card. Overgold(1): heal all allied card instead.",
+      "textDisplayOnly": true
     },
     {
       "id": "moriel_reaction_2",
       "type": "Reaction",
-      "trigger": "Overhealed",
+      "trigger": "CardHealed",
+      "triggerHealScope": "self",
       "flags": [
         "Repeat"
       ],
-      "textDisplayOnly": true,
+      "require": "context.overheal_amount >= 1",
       "run": [
         {
           "action": "buff",
           "target": "self",
-          "atk": "board.overheal_amount",
+          "atk": "context.overheal_amount",
           "hp": 0,
           "duration": "turn"
         }
       ],
-      "text": "Repeat: Whenever this card is overhealed, gain +X/+0 until the end of the turn. X is equal to the amount of excess healing."
+      "no_prompt": true,
+      "text": "Repeat: Whenever this card is overhealed, gain +X/+0 until the end of the turn. X is equal to the amount of excess healing.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "a9tupc:672",
+    "abilitiesHash": "1s6nyio:918",
     "nodes": [
       {
-        "id": "event_mxgtet1k_4411",
+        "id": "event_my7mgjnm_12424",
         "kind": "event",
-        "x": 32,
-        "y": 32,
         "data": {
-          "abilityId": "moriel_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Heal 2 HP to an allied card. Overgold(1): heal all allied card instead."
+          "text": "Heal 2 HP to an allied card. Overgold(1): heal all allied card instead.",
+          "abilityId": "moriel_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "control_if_mxgtet1k_4412",
+        "id": "control_if_my7mgjnm_12425",
         "kind": "control_if",
-        "x": 416,
-        "y": 144,
         "data": {
           "condition": "context.holding_overgold >= 1"
         }
       },
       {
-        "id": "overgold_hold_check_mxgtet1k_4414",
-        "kind": "overgold_hold_check",
-        "x": 32,
-        "y": 288
+        "id": "overgold_hold_check_my7mgjnm_12427",
+        "kind": "overgold_hold_check"
       },
       {
-        "id": "action_mxgtet1k_4416",
+        "id": "action_my7mgjnn_12429",
         "kind": "action",
-        "x": 800,
-        "y": 128,
         "data": {
           "actionType": "heal",
           "target": "all_allies",
           "value": 2,
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "count": 2
         }
       },
       {
-        "id": "action_mxgtet1k_4418",
+        "id": "action_my7mgjnn_12431",
         "kind": "action",
-        "x": 800,
-        "y": 464,
         "data": {
           "actionType": "heal",
           "target": "any_ally",
           "value": 2,
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "count": 2
         }
       },
       {
-        "id": "event_mxgtet1k_4420",
+        "id": "event_my7mgjnn_12433",
         "kind": "event",
-        "x": 32,
-        "y": 832,
         "data": {
-          "abilityId": "moriel_reaction_2",
           "category": "Reaction",
-          "trigger": "Overhealed",
+          "trigger": "CardHealed",
           "flags": [
             "Repeat"
           ],
-          "text": "(Reaction) Repeat: Whenever this card is overhealed, gain +X/+0 until the end of the turn. X is equal to the amount of excess healing."
+          "text": "Repeat: Whenever this card is overhealed, gain +X/+0 until the end of the turn. X is equal to the amount of excess healing.",
+          "abilityId": "moriel_reaction_2",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "triggerMinAmount": 1,
+          "useRequirePin": true,
+          "noPrompt": true
         }
       },
       {
-        "id": "action_mxgtet1k_4421",
+        "id": "action_my7mgjnn_12434",
         "kind": "action",
-        "x": 416,
-        "y": 864,
         "data": {
           "actionType": "buff",
-          "atk": "board.overheal_amount",
           "hp": 0,
           "duration": "turn",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "board_data_mxgtet1k_4423",
-        "kind": "board_data",
-        "x": 32,
-        "y": 1088,
+        "id": "cond_compare_my7mh9xf_12438",
+        "kind": "cond_compare",
         "data": {
-          "field": "board.overheal_amount"
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "ui_modal_my7mtcvh_13060",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my7mteyz_0_3d0",
+              "mode": "target",
+              "target": "all_allies",
+              "minCount": 1,
+              "maxCount": 1,
+              "exactCount": true,
+              "targetSpec": {
+                "scope": {
+                  "side": "ally",
+                  "kinds": [
+                    "unit",
+                    "building"
+                  ]
+                },
+                "pick": {
+                  "policy": "all"
+                }
+              }
+            }
+          ]
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgtet1k_4411",
+        "from": "event_my7mgjnm_12424",
         "fp": "execOut",
-        "to": "control_if_mxgtet1k_4412",
+        "to": "control_if_my7mgjnm_12425",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "overgold_hold_check_mxgtet1k_4414",
+        "from": "overgold_hold_check_my7mgjnm_12427",
         "fp": "boolOut",
-        "to": "control_if_mxgtet1k_4412",
+        "to": "control_if_my7mgjnm_12425",
         "tp": "condIn"
       },
       {
-        "from": "control_if_mxgtet1k_4412",
+        "from": "control_if_my7mgjnm_12425",
         "fp": "thenOut",
-        "to": "action_mxgtet1k_4416",
+        "to": "action_my7mgjnn_12429",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "control_if_mxgtet1k_4412",
-        "fp": "elseOut",
-        "to": "action_mxgtet1k_4418",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgtet1k_4420",
+        "from": "event_my7mgjnn_12433",
         "fp": "execOut",
-        "to": "action_mxgtet1k_4421",
+        "to": "action_my7mgjnn_12434",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "board_data_mxgtet1k_4423",
-        "fp": "varOut",
-        "to": "action_mxgtet1k_4421",
+        "from": "event_my7mgjnn_12433",
+        "fp": "overhealOut",
+        "to": "cond_compare_my7mh9xf_12438",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my7mh9xf_12438",
+        "fp": "boolOut",
+        "to": "event_my7mgjnn_12433",
+        "tp": "condIn"
+      },
+      {
+        "from": "event_my7mgjnn_12433",
+        "fp": "overhealOut",
+        "to": "action_my7mgjnn_12434",
         "tp": "atkIn"
+      },
+      {
+        "from": "control_if_my7mgjnm_12425",
+        "fp": "elseOut",
+        "to": "ui_modal_my7mtcvh_13060",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my7mtcvh_13060",
+        "fp": "execOut",
+        "to": "action_my7mgjnn_12431",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my7mtcvh_13060",
+        "fp": "targetOut",
+        "to": "action_my7mgjnn_12431",
+        "tp": "targetIn"
       }
     ]
-  },
-  "effect": "Heal 2 HP to an allied card. Overgold(1): heal all allied card instead. Repeat: Whenever this card is overhealed, gain +X/+0 until the end of the turn. X is equal to the amount of excess healing."
+  }
 }

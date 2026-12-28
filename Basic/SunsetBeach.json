@@ -16,29 +16,23 @@
     {
       "id": "sunset_beach_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "heal",
           "target": {
-            "select": "all_allies",
-            "lane_filter": [
-              {
-                "kind": "same_lane"
-              }
-            ],
+            "select": "ally_cards",
             "target_spec": {
               "scope": {
                 "side": "ally",
                 "kinds": [
-                  "unit"
+                  "card"
                 ],
                 "zones": [
                   "board"
                 ]
               },
               "lane": {
-                "kind": "same"
+                "kind": "any"
               },
               "filter": {},
               "pick": {
@@ -47,69 +41,98 @@
               "order": {}
             }
           },
-          "value": 3
+          "value": 0,
+          "lane_index": "lane_stat('index', '__LANE_URL:%5B%7B%22kind%22%3A%22same_lane%22%7D%5D')"
         }
       ],
-      "text": "Heal 3 HP to an allied unit in this lane."
+      "text": "Heal 3 HP to an allied unit in this lane.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1kt7fj4:375",
+    "abilitiesHash": "74spsk:426",
     "nodes": [
       {
-        "id": "event_mxmu0l5c_25975",
+        "id": "event_my7n1tkl_13401",
         "kind": "event",
-        "x": 32,
-        "y": 32,
         "data": {
-          "abilityId": "sunset_beach_arrival_1",
           "category": "Arrival",
-          "text": "Heal 3 HP to an allied unit in this lane."
+          "text": "Heal 3 HP to an allied unit in this lane.",
+          "abilityId": "sunset_beach_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_mxmu0l5d_25976",
-        "kind": "action",
-        "x": 416,
-        "y": 48,
+        "id": "lane_read_my7n356q_13425",
+        "kind": "lane_read"
+      },
+      {
+        "id": "lane_filter_my7n3b3d_13427",
+        "kind": "lane_filter",
         "data": {
-          "actionType": "heal",
-          "target": "all_allies",
-          "value": 3,
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "count": 3,
+          "laneUiMode": "relative"
+        }
+      },
+      {
+        "id": "target_select_my7n4day_13465",
+        "kind": "target_select",
+        "data": {
           "targetSpec": {
             "scope": {
               "side": "ally",
               "kinds": [
-                "unit"
+                "card"
               ]
-            },
-            "lane": {
-              "kind": "same"
             },
             "pick": {
               "policy": "all"
             }
           }
         }
+      },
+      {
+        "id": "action_my7n5v4b_13536",
+        "kind": "action",
+        "data": {
+          "actionType": "heal"
+        }
       }
     ],
     "edges": [
       {
-        "from": "event_mxmu0l5c_25975",
+        "from": "lane_filter_my7n3b3d_13427",
+        "fp": "laneOut",
+        "to": "lane_read_my7n356q_13425",
+        "tp": "laneIn"
+      },
+      {
+        "from": "event_my7n1tkl_13401",
         "fp": "execOut",
-        "to": "action_mxmu0l5d_25976",
+        "to": "action_my7n5v4b_13536",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "lane_read_my7n356q_13425",
+        "fp": "laneIndexOut",
+        "to": "action_my7n5v4b_13536",
+        "tp": "laneIndexIn"
+      },
+      {
+        "from": "target_select_my7n4day_13465",
+        "fp": "targetOut",
+        "to": "action_my7n5v4b_13536",
+        "tp": "targetIn"
       }
     ]
-  },
-  "effect": "Heal 3 HP to an allied unit in this lane."
+  }
 }

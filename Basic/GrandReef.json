@@ -10,32 +10,27 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11387264497757604515/24DFCC213C8D7C7BCFB252B1044A98E4CDAD9A14/",
   "abilities": [
     {
-      "id": "grand_reef_arrival_1",
-      "type": "Arrival",
-      "textDisplayOnly": true,
+      "id": "grand_reef_reaction_2",
+      "type": "Passive",
+      "trigger": "EndOfTurn",
       "run": [
         {
           "action": "heal",
           "target": {
             "select": "all_allies",
-            "lane_filter": [
-              {
-                "kind": "same_lane"
-              }
-            ],
+            "where": "target.type == 'UNIT'",
             "target_spec": {
               "scope": {
                 "side": "ally",
                 "kinds": [
-                  "unit",
-                  "building"
+                  "unit"
                 ],
                 "zones": [
                   "board"
                 ]
               },
               "lane": {
-                "kind": "same"
+                "kind": "any"
               },
               "filter": {},
               "pick": {
@@ -45,40 +40,34 @@
             }
           },
           "full_heal": true,
-          "value": "full"
+          "value": "full",
+          "lane_index": "lane_stat('index', '__LANE_URL:%5B%7B%22kind%22%3A%22same_lane%22%7D%5D')"
         }
       ],
-      "text": "Fully heal HP to an allied unit in this lane."
+      "text": "At the end of the turn, Fully heal HP to an allied unit in this lane.",
+      "textDisplayOnly": true
     },
     {
       "id": "grand_reef_reaction_2",
-      "type": "Reaction",
-      "trigger": "EndOfTurn",
-      "textDisplayOnly": true,
-      "can_skip": false,
+      "type": "Arrival",
       "run": [
         {
           "action": "heal",
           "target": {
             "select": "all_allies",
-            "lane_filter": [
-              {
-                "kind": "same_lane"
-              }
-            ],
+            "where": "target.type == 'UNIT'",
             "target_spec": {
               "scope": {
                 "side": "ally",
                 "kinds": [
-                  "unit",
-                  "building"
+                  "unit"
                 ],
                 "zones": [
                   "board"
                 ]
               },
               "lane": {
-                "kind": "same"
+                "kind": "any"
               },
               "filter": {},
               "pick": {
@@ -88,123 +77,168 @@
             }
           },
           "full_heal": true,
-          "value": "full"
+          "value": "full",
+          "lane_index": "lane_stat('index', '__LANE_URL:%5B%7B%22kind%22%3A%22same_lane%22%7D%5D')"
         }
       ],
-      "text": "At the end of the turn, Fully heal HP to an allied unit in this lane."
-    },
-    {
-      "id": "grand_reef_passive_3",
-      "type": "Passive",
-      "text": "At the end of the turn, Fully heal HP to an allied unit in this lane."
+      "text": "At the end of the turn, Fully heal HP to an allied unit in this lane.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1hnrndy:904",
+    "abilitiesHash": "1flip1w:1035",
     "nodes": [
       {
-        "id": "event_mxgskbzw_32590",
+        "id": "event_my7mbjg0_12309",
         "kind": "event",
-        "x": 32,
-        "y": 32,
+        "data": {
+          "category": "Passive",
+          "trigger": "EndOfTurn",
+          "text": "At the end of the turn, Fully heal HP to an allied unit in this lane.",
+          "abilityId": "grand_reef_reaction_2",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "noPrompt": true
+        }
+      },
+      {
+        "id": "action_my7mbjg0_12310",
+        "kind": "action",
+        "data": {
+          "actionType": "heal",
+          "target": "all_allies",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "fullHeal": true,
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "center": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "target_select_my7mbx3e_12313",
+        "kind": "target_select",
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "action_my7md9lf_12341",
+        "kind": "action",
+        "data": {
+          "actionType": "heal",
+          "fullHeal": true
+        }
+      },
+      {
+        "id": "event_my7me3dk_739",
+        "kind": "event",
         "data": {
           "category": "Arrival",
-          "text": "(Arrival) Fully heal HP to an allied unit in this lane.",
-          "abilityId": "grand_reef_arrival_1"
+          "text": "At the end of the turn, Fully heal HP to an allied unit in this lane.",
+          "abilityId": "grand_reef_reaction_2",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 0,
+          "triggerOwnerScope": "ally",
+          "triggerTransferMethod": "any",
+          "triggerTurnOwner": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "noPrompt": true
         }
       },
       {
-        "id": "action_mxgskbzx_32591",
-        "kind": "action",
-        "x": 688,
-        "y": 48,
-        "data": {
-          "actionType": "heal",
-          "target": "all_allies",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "fullHeal": true,
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit",
-                "building"
-              ]
-            },
-            "lane": {
-              "kind": "same"
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
+        "id": "lane_read_my7mf113_12394",
+        "kind": "lane_read"
       },
       {
-        "id": "event_mxgskbzx_32593",
-        "kind": "event",
-        "x": 32,
-        "y": 384,
+        "id": "lane_filter_my7mf68j_12396",
+        "kind": "lane_filter",
         "data": {
-          "category": "Reaction",
-          "trigger": "EndOfTurn",
-          "text": "(Passive) At the end of the turn, Fully heal HP to an allied unit in this lane.",
-          "abilityId": "grand_reef_reaction_2"
-        }
-      },
-      {
-        "id": "action_mxgskbzx_32594",
-        "kind": "action",
-        "x": 416,
-        "y": 464,
-        "data": {
-          "actionType": "heal",
-          "target": "all_allies",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "fullHeal": true,
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit",
-                "building"
-              ]
-            },
-            "lane": {
-              "kind": "same"
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
+          "laneUiMode": "relative"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgskbzw_32590",
+        "from": "event_my7mbjg0_12309",
         "fp": "execOut",
-        "to": "action_mxgskbzx_32591",
+        "to": "action_my7mbjg0_12310",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgskbzx_32593",
+        "from": "target_select_my7mbx3e_12313",
+        "fp": "targetOut",
+        "to": "action_my7mbjg0_12310",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_select_my7mbx3e_12313",
+        "fp": "targetOut",
+        "to": "action_my7md9lf_12341",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_my7me3dk_739",
         "fp": "execOut",
-        "to": "action_mxgskbzx_32594",
+        "to": "action_my7md9lf_12341",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "lane_read_my7mf113_12394",
+        "fp": "laneIndexOut",
+        "to": "action_my7md9lf_12341",
+        "tp": "laneIndexIn"
+      },
+      {
+        "from": "lane_filter_my7mf68j_12396",
+        "fp": "laneOut",
+        "to": "lane_read_my7mf113_12394",
+        "tp": "laneIn"
+      },
+      {
+        "from": "lane_read_my7mf113_12394",
+        "fp": "laneIndexOut",
+        "to": "action_my7mbjg0_12310",
+        "tp": "laneIndexIn"
       }
     ]
-  },
-  "effect": "Fully heal HP to an allied unit in this lane. At the end of the turn, Fully heal HP to an allied unit in this lane."
+  }
 }
