@@ -7,11 +7,12 @@
   "cost": {
     "regular": 0
   },
-  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14694903657806858707/070A53C07DC57F5C14DB7A396C208EF83C93C719/",
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11003600483928048812/C5D18DF3DE8AE94CE9714601E0CF1102BFDAFE7E/",
   "abilities": [
     {
       "id": "electrical_battery_play_1",
       "type": "Play",
+      "textDisplayOnly": true,
       "require": "zone_extract('self', 'RESERVE', 'count', 'name_exact=Electrical Battery') < 1",
       "run": [
         {
@@ -21,8 +22,7 @@
           "to_side": "self"
         }
       ],
-      "text": "If you have no Electrical Battery on your Reserve, place this card to your Reserve.",
-      "textDisplayOnly": true
+      "text": "If you have no Electrical Battery on your Reserve, place this card to your Reserve."
     },
     {
       "id": "electrical_battery_action_2",
@@ -30,9 +30,11 @@
       "flags": [
         "Instant"
       ],
+      "textDisplayOnly": true,
       "zone_move": {
         "from": "Reserve"
       },
+      "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'group=Electro Cypher') >= 1",
       "ui_steps": [
         {
           "id": "sec_my68uxzg_0_jjl",
@@ -85,8 +87,7 @@
           "value": "neg(snapshot.snap_1.counters)"
         }
       ],
-      "text": "(Action) Reserve,Instant: Target an allied Electro Cypher card, Move all counters on the target to this card.",
-      "textDisplayOnly": true
+      "text": "Reserve,Instant: Target an allied Electro Cypher card, Move all counters on the target to this card."
     },
     {
       "id": "electrical_battery_action_3",
@@ -94,44 +95,16 @@
       "flags": [
         "Innate"
       ],
+      "textDisplayOnly": true,
       "zone_move": {
-        "from": "Reserve",
-        "to": "Scrapyard"
+        "from": "Reserve"
       },
-      "require": "target_stat('json:{\"select\":\"self\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'counters', 'sum') >= 1",
-      "ui_steps": [
-        {
-          "id": "sec_0_my68y3nz_1920",
-          "mode": "target",
-          "exactCount": true,
-          "targetSelector": {
-            "select": "any_ally",
-            "where": "target.type == 'UNIT'",
-            "pick_policy": "player",
-            "target_spec": {
-              "scope": {
-                "side": "ally",
-                "kinds": [
-                  "unit"
-                ],
-                "zones": [
-                  "board"
-                ]
-              },
-              "lane": {
-                "kind": "any"
-              },
-              "filter": {},
-              "pick": {
-                "policy": "player",
-                "count": 1
-              },
-              "order": {}
-            },
-            "group": "Electro Cypher"
-          }
-        }
-      ],
+      "require": {
+        "all": [
+          "target_stat('json:{\"select\":\"self\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'counters', 'sum') >= 1",
+          "zone_extract('self', 'BATTLEFIELD', 'count', 'group=Electro Cypher') >= 1"
+        ]
+      },
       "run": [
         {
           "action": "snapshot_data",
@@ -141,29 +114,61 @@
           "target": "self"
         },
         {
+          "action": "open_ui_modal",
+          "modalId": "ui_modal_my68y3ny_1919",
+          "uiSteps": [
+            {
+              "id": "sec_0_my68y3nz_1920",
+              "mode": "target",
+              "exactCount": true,
+              "targetSelector": {
+                "select": "any_ally",
+                "pick_policy": "player",
+                "target_spec": {
+                  "scope": {
+                    "side": "ally",
+                    "kinds": [
+                      "unit",
+                      "building"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "any"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "player",
+                    "count": 1
+                  },
+                  "order": {}
+                },
+                "group": "Electro Cypher"
+              }
+            }
+          ],
+          "midChain": true
+        },
+        {
           "action": "counter",
           "target": "target",
           "value": "snapshot.snap_1.counters"
         },
         {
-          "action": "counter",
-          "target": "any_ally",
-          "value": "neg(snapshot.snap_1.counters)"
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "SCRAPYARD"
         }
       ],
-      "text": "(Action) Innate,Reserve(Scrapyard): Move all counters on this card to an allied Electro Cypher card.",
-      "textDisplayOnly": true
+      "text": "Innate,Reserve(Scrapyard): Move all counters on this card to an allied Electro Cypher card."
     },
     {
       "id": "electrical_battery_reaction_4",
       "type": "Passive",
       "trigger": "BeforeDestroy",
-      "triggerBatchMode": "per_batch",
-      "triggerDestroyScope": "any",
-      "triggerDestroyCause": "any",
-      "triggerFilter": {
-        "group": "Electro Cypher"
-      },
+      "textDisplayOnly": true,
       "zone_move": {
         "from": "Reserve"
       },
@@ -174,13 +179,18 @@
           "value": "ceil_div(target_stat('batch_zone_cards', 'counters', 'sum'), 2)"
         }
       ],
-      "text": "(Passive) Reserve: Whenever an allied Electro Cypher card is destroyed, add an X counter to this card. X is equal to half the current counter on it before destroying. (rounded up)",
-      "textDisplayOnly": true
+      "text": "Reserve: Whenever an allied Electro Cypher card is destroyed, add an X counter to this card. X is equal to half the current counter on it before destroying. (rounded up)",
+      "triggerBatchMode": "per_batch",
+      "triggerDestroyScope": "any",
+      "triggerDestroyCause": "any",
+      "triggerFilter": {
+        "group": "Electro Cypher"
+      }
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1lfp53q:2976",
+    "abilitiesHash": "15040gh:3632",
     "nodes": [
       {
         "id": "event_mxgsoovt_43479",
@@ -246,7 +256,6 @@
             "Innate"
           ],
           "fromZone": "Reserve",
-          "toZone": "Scrapyard",
           "text": "(Action) Innate,Reserve(Scrapyard): Move all counters on this card to an allied Electro Cypher card.",
           "abilityId": "electrical_battery_action_3"
         }
@@ -258,11 +267,11 @@
           "category": "Passive",
           "trigger": "BeforeDestroy",
           "triggerFilterSide": "",
+          "triggerFilterType": "",
           "triggerExcludeSelf": false,
           "fromZone": "Reserve",
           "text": "(Passive) Reserve: Whenever an allied Electro Cypher card is destroyed, add an X counter to this card. X is equal to half the current counter on it before destroying. (rounded up)",
           "abilityId": "electrical_battery_reaction_4",
-          "triggerFilterType": "",
           "triggerTurnOwner": "any"
         }
       },
@@ -346,16 +355,6 @@
         }
       },
       {
-        "id": "action_my68y3ny_1917",
-        "kind": "action",
-        "data": {
-          "actionType": "counter",
-          "target": "any_ally",
-          "value": "",
-          "batchArrival": "per_card"
-        }
-      },
-      {
         "id": "action_my68y3ny_1918",
         "kind": "action",
         "data": {
@@ -381,7 +380,8 @@
                 "scope": {
                   "side": "ally",
                   "kinds": [
-                    "unit"
+                    "unit",
+                    "building"
                   ]
                 },
                 "pick": {
@@ -402,21 +402,6 @@
         }
       },
       {
-        "id": "snapshot_data_my68y3nz_1922",
-        "kind": "snapshot_data",
-        "data": {
-          "snapshotMode": "target_stats",
-          "metric": "counters"
-        }
-      },
-      {
-        "id": "math_expr_my68y3nz_1923",
-        "kind": "math_expr",
-        "data": {
-          "mathOp": "negate"
-        }
-      },
-      {
         "id": "target_select_my68ye2f_1934",
         "kind": "target_select",
         "data": {
@@ -431,14 +416,6 @@
               "policy": "all"
             }
           }
-        }
-      },
-      {
-        "id": "target_read_my68ye2f_1935",
-        "kind": "target_read",
-        "data": {
-          "readVariant": "value",
-          "prop": "counters"
         }
       },
       {
@@ -478,6 +455,70 @@
         "data": {
           "mathOp": "ceil_div",
           "valB": "2"
+        }
+      },
+      {
+        "id": "cond_compare_my70d137_1701",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_my70d79t_1703",
+        "kind": "zone_read",
+        "data": {
+          "zone": "BATTLEFIELD",
+          "zones": [
+            "BATTLEFIELD"
+          ]
+        }
+      },
+      {
+        "id": "filter_my70dhkd_1705",
+        "kind": "filter",
+        "data": {
+          "filterOp": "group",
+          "group": "Electro Cypher"
+        }
+      },
+      {
+        "id": "snapshot_data_my70e8nw_68",
+        "kind": "snapshot_data",
+        "data": {
+          "snapshotMode": "target_stats",
+          "metric": "counters"
+        }
+      },
+      {
+        "id": "action_my70hfvr_1864",
+        "kind": "action",
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "SCRAPYARD"
+        }
+      },
+      {
+        "id": "target_read_my70lo54_2189",
+        "kind": "target_read",
+        "data": {
+          "readVariant": "value",
+          "prop": "counters"
+        }
+      },
+      {
+        "id": "guard_config_my70mc0v_2196",
+        "kind": "guard_config",
+        "data": {
+          "rules": [
+            {
+              "text": "Not have counters."
+            },
+            {
+              "text": "Not have allied cards."
+            }
+          ]
         }
       }
     ],
@@ -572,73 +613,9 @@
       },
       {
         "from": "ui_modal_my68y3ny_1919",
-        "fp": "execOut",
-        "to": "snapshot_data_my68y3nz_1922",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "snapshot_data_my68y3nz_1922",
-        "fp": "execOut",
-        "to": "action_my68y3ny_1918",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "snapshot_data_my68y3nz_1922",
-        "fp": "valOut",
-        "to": "math_expr_my68y3nz_1923",
-        "tp": "valIn1"
-      },
-      {
-        "from": "math_expr_my68y3nz_1923",
-        "fp": "varOut",
-        "to": "action_my68y3ny_1917",
-        "tp": "valIn"
-      },
-      {
-        "from": "snapshot_data_my68y3nz_1922",
-        "fp": "valOut",
-        "to": "action_my68y3ny_1918",
-        "tp": "valIn"
-      },
-      {
-        "from": "event_mxgsoovt_43497",
-        "fp": "execOut",
-        "to": "ui_modal_my68y3ny_1919",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_my68ye2f_1934",
-        "fp": "targetOut",
-        "to": "target_read_my68ye2f_1935",
-        "tp": "targetIn"
-      },
-      {
-        "from": "cond_compare_my68ym7p_1937",
-        "fp": "boolOut",
-        "to": "event_mxgsoovt_43497",
-        "tp": "condIn"
-      },
-      {
-        "from": "target_read_my68ye2f_1935",
-        "fp": "varOut",
-        "to": "cond_compare_my68ym7p_1937",
-        "tp": "leftIn"
-      },
-      {
-        "from": "ui_modal_my68y3ny_1919",
         "fp": "targetOut",
         "to": "action_my68y3ny_1918",
         "tp": "targetIn"
-      },
-      {
-        "from": "action_my68y3ny_1918",
-        "fp": "execOut",
-        "to": "action_my68y3ny_1917",
-        "tp": "execIn",
-        "exec": 1
       },
       {
         "from": "action_mxgsoovt_43493",
@@ -677,7 +654,90 @@
         "fp": "varOut",
         "to": "action_my693b61_2137",
         "tp": "valIn"
+      },
+      {
+        "from": "zone_read_my70d79t_1703",
+        "fp": "varOut",
+        "to": "cond_compare_my70d137_1701",
+        "tp": "leftIn"
+      },
+      {
+        "from": "filter_my70dhkd_1705",
+        "fp": "filterOut",
+        "to": "zone_read_my70d79t_1703",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_mxgsoovt_43497",
+        "fp": "execOut",
+        "to": "snapshot_data_my70e8nw_68",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_my70e8nw_68",
+        "fp": "execOut",
+        "to": "ui_modal_my68y3ny_1919",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my68y3ny_1919",
+        "fp": "execOut",
+        "to": "action_my68y3ny_1918",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_my70e8nw_68",
+        "fp": "valOut",
+        "to": "action_my68y3ny_1918",
+        "tp": "valIn"
+      },
+      {
+        "from": "action_my68y3ny_1918",
+        "fp": "execOut",
+        "to": "action_my70hfvr_1864",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my70d137_1701",
+        "fp": "boolOut",
+        "to": "event_mxgsoovt_43486",
+        "tp": "condIn"
+      },
+      {
+        "from": "target_select_my68ye2f_1934",
+        "fp": "targetOut",
+        "to": "target_read_my70lo54_2189",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_read_my70lo54_2189",
+        "fp": "varOut",
+        "to": "cond_compare_my68ym7p_1937",
+        "tp": "leftIn"
+      },
+      {
+        "from": "guard_config_my70mc0v_2196",
+        "fp": "boolOut",
+        "to": "event_mxgsoovt_43497",
+        "tp": "condIn"
+      },
+      {
+        "from": "cond_compare_my68ym7p_1937",
+        "fp": "boolOut",
+        "to": "guard_config_my70mc0v_2196",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_compare_my70d137_1701",
+        "fp": "boolOut",
+        "to": "guard_config_my70mc0v_2196",
+        "tp": "condIn2"
       }
     ]
-  }
+  },
+  "effect": "If you have no Electrical Battery on your Reserve, place this card to your Reserve. Reserve,Instant: Target an allied Electro Cypher card, Move all counters on the target to this card. Innate,Reserve(Scrapyard): Move all counters on this card to an allied Electro Cypher card. Reserve: Whenever an allied Electro Cypher card is destroyed, add an X counter to this card. X is equal to half the current counter on it before destroying. (rounded up)"
 }

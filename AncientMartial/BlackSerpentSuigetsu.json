@@ -17,7 +17,6 @@
     {
       "id": "black_serpent_suigetsu_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "if": "context.overgold >= 1",
@@ -55,6 +54,7 @@
                   },
                   {
                     "select": "all_enemies",
+                    "where": "target.type == 'UNIT'",
                     "target_spec": {
                       "scope": {
                         "side": "enemy",
@@ -113,6 +113,7 @@
                     "kind": "same_lane",
                     "refTarget": {
                       "select": "all_allies",
+                      "where": "target.type == 'UNIT'",
                       "target_spec": {
                         "scope": {
                           "side": "ally",
@@ -194,6 +195,7 @@
                         "kind": "same_lane",
                         "refTarget": {
                           "select": "all_allies",
+                          "where": "target.type == 'UNIT'",
                           "target_spec": {
                             "scope": {
                               "side": "ally",
@@ -220,84 +222,87 @@
                   },
                   "value": 2
                 }
-              ]
-            },
-            {
-              "if": "context.choice_index == 1",
-              "then": [
+              ],
+              "else": [
                 {
-                  "action": "damage",
-                  "target": {
-                    "combine": "union",
-                    "targets": [
-                      {
-                        "select": "target_lane_enemy",
-                        "source_target": {
-                          "select": "all_allies",
-                          "where": "target.type == 'BUILDING'",
-                          "target_spec": {
-                            "scope": {
-                              "side": "ally",
-                              "kinds": [
-                                "building"
-                              ],
-                              "zones": [
-                                "board"
-                              ]
-                            },
-                            "lane": {
-                              "kind": "any"
-                            },
-                            "filter": {},
-                            "pick": {
-                              "policy": "all"
-                            },
-                            "order": {}
-                          }
-                        }
-                      },
-                      {
-                        "select": "all_enemies",
-                        "target_spec": {
-                          "scope": {
-                            "side": "enemy",
-                            "kinds": [
-                              "unit"
-                            ],
-                            "zones": [
-                              "board"
-                            ]
-                          },
-                          "lane": {
-                            "kind": "any"
-                          },
-                          "filter": {},
-                          "pick": {
-                            "policy": "all"
-                          },
-                          "order": {}
-                        },
-                        "lane_filter": [
+                  "if": "context.choice_index == 1",
+                  "then": [
+                    {
+                      "action": "damage",
+                      "target": {
+                        "combine": "union",
+                        "targets": [
                           {
-                            "kind": "no_ally"
+                            "select": "target_lane_enemy",
+                            "source_target": {
+                              "select": "all_allies",
+                              "where": "target.type == 'BUILDING'",
+                              "target_spec": {
+                                "scope": {
+                                  "side": "ally",
+                                  "kinds": [
+                                    "building"
+                                  ],
+                                  "zones": [
+                                    "board"
+                                  ]
+                                },
+                                "lane": {
+                                  "kind": "any"
+                                },
+                                "filter": {},
+                                "pick": {
+                                  "policy": "all"
+                                },
+                                "order": {}
+                              }
+                            }
+                          },
+                          {
+                            "select": "all_enemies",
+                            "where": "target.type == 'UNIT'",
+                            "target_spec": {
+                              "scope": {
+                                "side": "enemy",
+                                "kinds": [
+                                  "unit"
+                                ],
+                                "zones": [
+                                  "board"
+                                ]
+                              },
+                              "lane": {
+                                "kind": "any"
+                              },
+                              "filter": {},
+                              "pick": {
+                                "policy": "all"
+                              },
+                              "order": {}
+                            },
+                            "lane_filter": [
+                              {
+                                "kind": "no_ally"
+                              }
+                            ]
                           }
                         ]
-                      }
-                    ]
-                  },
-                  "value": 1
+                      },
+                      "value": 1
+                    }
+                  ]
                 }
               ]
             }
           ]
         }
       ],
-      "text": "Activate 1 of the following effects. Overgold(1): Activate all effects instead. - Deal 2 damage to all enemy cards in the same lane as an allied Ancient Martial unit. - Deal 1 damage to all enemy cards in the lane that don't have any allied units."
+      "text": "Activate 1 of the following effects. Overgold(1): Activate all effects instead. - Deal 2 damage to all enemy cards in the same lane as an allied Ancient Martial unit. - Deal 1 damage to all enemy cards in the lane that don't have any allied units.",
+      "textDisplayOnly": true
     },
     {
       "id": "black_serpent_suigetsu_passive_2",
       "type": "Passive",
-      "textDisplayOnly": true,
       "aura": {
         "target": "self",
         "atk": 0,
@@ -307,23 +312,21 @@
           "twoAttacksPerTurn": true
         }
       },
-      "text": "This card has 2 attacks per turn."
+      "text": "This card has 2 attacks per turn.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "p4iu55:3068",
+    "abilitiesHash": "fv60bc:3205",
     "nodes": [
       {
         "id": "event_mxx2vmx2_8802",
         "kind": "event",
-        "x": 32,
-        "y": 48,
         "data": {
           "category": "Arrival",
           "text": "Activate 1 of the following effects. Overgold(1): Activate all effects instead. - Deal 2 damage to all enemy cards in the same lane as an allied Ancient Martial unit. - Deal 1 damage to all enemy cards in the lane that don't have any allied units.",
           "abilityId": "black_serpent_suigetsu_arrival_1",
-          "triggerDestroyLaneScope": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
           "triggerMoveSource": "any"
@@ -332,13 +335,10 @@
       {
         "id": "event_mxx2vmx2_8805",
         "kind": "event",
-        "x": 32,
-        "y": 1664,
         "data": {
           "category": "Passive",
           "text": "This card has 2 attacks per turn.",
           "abilityId": "black_serpent_suigetsu_passive_2",
-          "triggerDestroyLaneScope": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
           "triggerMoveSource": "any"
@@ -347,8 +347,6 @@
       {
         "id": "aura_mxx2z9gq_8819",
         "kind": "aura",
-        "x": 416,
-        "y": 1696,
         "data": {
           "subMode": "restriction_immunity",
           "restrictionRule": "twoAttacksPerTurn",
@@ -372,8 +370,6 @@
       {
         "id": "action_mxx316c8_8823",
         "kind": "action",
-        "x": 1792,
-        "y": 1056,
         "data": {
           "actionType": "damage",
           "value": "2"
@@ -382,8 +378,6 @@
       {
         "id": "target_select_mxx31luv_8824",
         "kind": "target_select",
-        "x": 1344,
-        "y": 1072,
         "data": {
           "targetSpec": {
             "scope": {
@@ -402,8 +396,6 @@
       {
         "id": "lane_filter_mxx32ar1_8826",
         "kind": "lane_filter",
-        "x": 928,
-        "y": 1136,
         "data": {
           "laneUiMode": "relative",
           "relativeSlots": {
@@ -416,8 +408,6 @@
       {
         "id": "target_select_mxx32ts3_8828",
         "kind": "target_select",
-        "x": 480,
-        "y": 1136,
         "data": {
           "targetSpec": {
             "scope": {
@@ -435,8 +425,6 @@
       {
         "id": "filter_mxx331x5_8830",
         "kind": "filter",
-        "x": 32,
-        "y": 1088,
         "data": {
           "filterOp": "group",
           "group": "Ancient Martial"
@@ -445,8 +433,6 @@
       {
         "id": "action_mxx35ikz_763",
         "kind": "action",
-        "x": 1344,
-        "y": 640,
         "data": {
           "actionType": "damage",
           "value": "1"
@@ -455,8 +441,6 @@
       {
         "id": "target_select_mxx35x92_961",
         "kind": "target_select",
-        "x": 480,
-        "y": 352,
         "data": {
           "targetSpec": {
             "scope": {
@@ -474,8 +458,6 @@
       {
         "id": "lane_filter_mxx367fi_11125",
         "kind": "lane_filter",
-        "x": 32,
-        "y": 368,
         "data": {
           "laneUiMode": "any",
           "laneRules": [
@@ -493,37 +475,14 @@
       {
         "id": "ui_modal_mxx3bgml_11255",
         "kind": "ui_modal",
-        "x": 928,
-        "y": 32,
         "data": {
           "modalAction": "open",
           "sections": [
             {
-              "responder": "self",
-              "title": "",
-              "prompt": "",
-              "optional": false,
-              "costType": "X",
-              "amountExpr": "X",
-              "cardType": "",
-              "group": "",
-              "fromOwner": "self",
-              "fromZone": "DECK",
-              "fromZones": [
-                "DECK"
-              ],
-              "filterType": "",
-              "filterGroup": "",
-              "filterName": "",
-              "maxCost": "",
-              "exactCost": "",
               "optionLabels": [
                 "Deal 2 damage to all enemy cards in the same lane as an allied Ancient Martial unit.",
                 "Deal 1 damage to all enemy cards in the lane that don't have any allied units."
               ],
-              "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "choice",
               "id": "sec_mxx3bxit_0_ytt",
               "mode": "choice"
             }
@@ -533,8 +492,6 @@
       {
         "id": "pay_mxx3gb44_11999",
         "kind": "pay",
-        "x": 480,
-        "y": 64,
         "data": {
           "costType": "overgold",
           "optional": true
@@ -543,8 +500,6 @@
       {
         "id": "action_mxx3gmn4_720",
         "kind": "action",
-        "x": 1344,
-        "y": 368,
         "data": {
           "actionType": "damage",
           "value": "1"
@@ -553,8 +508,6 @@
       {
         "id": "action_mxx3gonj_876",
         "kind": "action",
-        "x": 1792,
-        "y": 784,
         "data": {
           "actionType": "damage",
           "value": "2"
@@ -563,8 +516,6 @@
       {
         "id": "target_select_mxx8m2jv_8822",
         "kind": "target_select",
-        "x": 32,
-        "y": 624,
         "data": {
           "targetSpec": {
             "scope": {
@@ -582,8 +533,6 @@
       {
         "id": "target_read_mxx8mj2m_8823",
         "kind": "target_read",
-        "x": 480,
-        "y": 912,
         "data": {
           "readVariant": "derive",
           "deriveTarget": "same_lane_enemy"
@@ -592,8 +541,6 @@
       {
         "id": "wire_combine_mxx8ms7b_8825",
         "kind": "wire_combine",
-        "x": 928,
-        "y": 720,
         "data": {
           "wireVariant": "target"
         }
@@ -716,6 +663,5 @@
         "tp": "targetIn"
       }
     ]
-  },
-  "effect": "Activate 1 of the following effects. Overgold(1): Activate all effects instead. - Deal 2 damage to all enemy cards in the same lane as an allied Ancient Martial unit. - Deal 1 damage to all enemy cards in the lane that don't have any allied units. This card has 2 attacks per turn."
+  }
 }

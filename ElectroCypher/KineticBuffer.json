@@ -20,6 +20,7 @@
       "flags": [
         "Repeat"
       ],
+      "textDisplayOnly": true,
       "require": "target_stat('json:{\"select\":\"self\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'counters', 'sum') >= 1",
       "run": [
         {
@@ -79,13 +80,14 @@
           "permanent": true
         }
       ],
-      "text": "(Action) Repeat: Target an allied unit, remove all counters on this card, it gain +X/+Y X is equal to half of removed counters. (rounded down) Y is equal to half of removed counters. (rounded up)",
-      "textDisplayOnly": true
+      "text": "Repeat: Target an allied unit, remove all counters on this card, it gain +X/+Y X is equal to half of removed counters. (rounded down) Y is equal to half of removed counters. (rounded up) (Reaction) If an allied unit gains ATK or HP, add 1 counter to this card."
     },
     {
       "id": "kinetic_buffer_reaction_3",
       "type": "Reaction",
-      "trigger": "EffectActivated",
+      "trigger": "StatChanged",
+      "no_prompt": true,
+      "textDisplayOnly": true,
       "run": [
         {
           "action": "counter",
@@ -93,13 +95,16 @@
           "value": 1
         }
       ],
-      "no_prompt": true,
-      "text": "(Reaction) If an allied unit gains ATK or HP, add 1 counter to this card.",
-      "textDisplayOnly": true
+      "text": "If an allied unit gains ATK or HP, add 1 counter to this card.",
+      "triggerStatScope": "ally",
+      "triggerStatKind": "any",
+      "triggerStatDirection": "gained",
+      "triggerStatSource": "any"
     },
     {
       "id": "kinetic_charger_arrival_1",
       "type": "Arrival",
+      "textDisplayOnly": true,
       "run": [
         {
           "action": "counter",
@@ -130,13 +135,12 @@
           "value": 1
         }
       ],
-      "text": "(Arrival) Add 1 counter to all allied Electro Cypher cards.",
-      "textDisplayOnly": true
+      "text": "Add 1 counter to all allied Electro Cypher cards."
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "f2yb6w:2243",
+    "abilitiesHash": "leehls:2347",
     "nodes": [
       {
         "id": "event_mxgsomg1_42577",
@@ -193,11 +197,14 @@
         "kind": "event",
         "data": {
           "category": "Reaction",
-          "trigger": "EffectActivated",
+          "trigger": "StatChanged",
           "text": "(Reaction) If an allied unit gains ATK or HP, add 1 counter to this card.",
           "abilityId": "kinetic_buffer_reaction_3",
-          "minActivationsThisTurn": 2,
-          "noPrompt": true
+          "noPrompt": true,
+          "triggerTurnOwner": "any",
+          "triggerStatScope": "ally",
+          "triggerStatKind": "any",
+          "triggerStatSource": "any"
         }
       },
       {
@@ -465,5 +472,6 @@
         "tp": "condIn"
       }
     ]
-  }
+  },
+  "effect": "Add 1 counter to all allied Electro Cypher cards. Repeat: Target an allied unit, remove all counters on this card, it gain +X/+Y X is equal to half of removed counters. (rounded down) Y is equal to half of removed counters. (rounded up) (Reaction) If an allied unit gains ATK or HP, add 1 counter to this card."
 }

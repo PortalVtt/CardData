@@ -20,6 +20,7 @@
         "Innate",
         "Repeat"
       ],
+      "textDisplayOnly": true,
       "require": "target_stat('json:{\"select\":\"self\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'counters', 'sum') >= 3",
       "run": [
         {
@@ -43,8 +44,7 @@
           "to_zone": "HAND"
         }
       ],
-      "text": "Innate,Repeat: Remove 3 counters on this card, add an Electro Cypher card from your Deck to your hand.",
-      "textDisplayOnly": true
+      "text": "Innate,Repeat: Remove 3 counters on this card, add an Electro Cypher card from your Deck to your hand."
     },
     {
       "id": "kinetic_synchronizer_action_3",
@@ -53,6 +53,7 @@
         "Innate",
         "Repeat"
       ],
+      "textDisplayOnly": true,
       "require": "target_stat('json:{\"select\":\"self\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'counters', 'sum') >= 2",
       "run": [
         {
@@ -66,17 +67,14 @@
           "value": 1
         }
       ],
-      "text": "Innate,Repeat: Remove 2 counters on this card, draw a card.",
-      "textDisplayOnly": true
+      "text": "Innate,Repeat: Remove 2 counters on this card, draw a card."
     },
     {
       "id": "kinetic_synchronizer_reaction_4",
       "type": "Reaction",
       "trigger": "CounterEvent",
-      "triggerCounterDirection": "added",
-      "triggerFilter": {
-        "exclude_self": true
-      },
+      "textDisplayOnly": true,
+      "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'pool=__POOL_URL:%7B%22type%22%3A%22unit%22%2C%22exclude_self%22%3Atrue%7D') >= 1",
       "run": [
         {
           "action": "counter",
@@ -113,11 +111,17 @@
         }
       ],
       "text": "If an allied Electro Cypher unit adds counters, add 1 counter to another allied Electro Cypher unit.",
-      "textDisplayOnly": true
+      "triggerFilterSide": "ally",
+      "triggerCounterDirection": "added",
+      "triggerFilter": {
+        "type": "unit",
+        "exclude_self": true
+      }
     },
     {
       "id": "kinetic_charger_arrival_1",
       "type": "Arrival",
+      "textDisplayOnly": true,
       "run": [
         {
           "action": "counter",
@@ -125,13 +129,12 @@
           "value": "context.holding_overgold + 1"
         }
       ],
-      "text": "(Arrival) Add 1 counter to this card. Overgold(X): add X more counters.",
-      "textDisplayOnly": true
+      "text": "Add 1 counter to this card. Overgold(X): add X more counters."
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1mnoxpb:2225",
+    "abilitiesHash": "ov3bu3:2405",
     "nodes": [
       {
         "id": "event_my5ryjey_14",
@@ -288,7 +291,8 @@
           "triggerMoveDirection": "any",
           "triggerMoveSource": "any",
           "triggerCounterDirection": "added",
-          "triggerMinAmount": 1
+          "triggerMinAmount": 1,
+          "useRequirePin": true
         }
       },
       {
@@ -417,6 +421,39 @@
           "readVariant": "value",
           "prop": "counters"
         }
+      },
+      {
+        "id": "cond_compare_my706hhh_1193",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "zone_read_my706rmu_1195",
+        "kind": "zone_read",
+        "data": {
+          "zone": "BATTLEFIELD",
+          "zones": [
+            "BATTLEFIELD"
+          ]
+        }
+      },
+      {
+        "id": "filter_my709fzb_1327",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "filter_my709n9b_1329",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type",
+          "cardType": "building"
+        }
       }
     ],
     "edges": [
@@ -499,12 +536,6 @@
         "tp": "targetIn"
       },
       {
-        "from": "filter_my5rz33z_44",
-        "fp": "filterOut",
-        "to": "event_my5ryjf1_37",
-        "tp": "filterIn"
-      },
-      {
         "from": "event_my5rzg4u_46",
         "fp": "execOut",
         "to": "action_my5rzg4u_47",
@@ -546,7 +577,44 @@
         "fp": "varOut",
         "to": "cond_compare_my5ryjf1_29",
         "tp": "leftIn"
+      },
+      {
+        "from": "filter_my5rz33z_44",
+        "fp": "filterOut",
+        "to": "event_my5ryjf1_37",
+        "tp": "filterIn"
+      },
+      {
+        "from": "cond_compare_my706hhh_1193",
+        "fp": "boolOut",
+        "to": "event_my5ryjf1_37",
+        "tp": "condIn"
+      },
+      {
+        "from": "zone_read_my706rmu_1195",
+        "fp": "varOut",
+        "to": "cond_compare_my706hhh_1193",
+        "tp": "leftIn"
+      },
+      {
+        "from": "filter_my5rz33z_44",
+        "fp": "filterOut",
+        "to": "zone_read_my706rmu_1195",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my709fzb_1327",
+        "fp": "filterOut",
+        "to": "filter_my5rz33z_44",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my709n9b_1329",
+        "fp": "filterOut",
+        "to": "filter_my709fzb_1327",
+        "tp": "filterIn"
       }
     ]
-  }
+  },
+  "effect": "Add 1 counter to this card. Overgold(X): add X more counters. Innate,Repeat: Remove 3 counters on this card, add an Electro Cypher card from your Deck to your hand. Innate,Repeat: Remove 2 counters on this card, draw a card. If an allied Electro Cypher unit adds counters, add 1 counter to another allied Electro Cypher unit."
 }

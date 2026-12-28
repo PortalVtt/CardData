@@ -24,21 +24,20 @@
           "convertMode": "ally_reg_to_gold"
         },
         {
-          "if": "commander.unused_gold_count + commander.used_gold_count >= 2",
+          "if": "commander.unused_gold_count + commander.used_gold_count >= 3",
           "then": [
             {
               "action": "search",
-              "step_id": "sec_my4p1cdf_0_174",
+              "step_id": "sec_my71ur78_0_qya",
               "from_zone": "SCRAPYARD",
               "to_zone": "NONE",
               "value": 1,
               "search_pool": {
-                "exclude_self": true,
                 "type": "unit",
                 "rules": [
                   {
                     "kind": "stat",
-                    "field": "base_cost",
+                    "field": "base_regular_cost",
                     "op": "<=",
                     "value": 2
                   }
@@ -54,302 +53,243 @@
           ]
         }
       ],
-      "text": "Change 1 of your dice from a regular cost to a gold cost. If you have at least 2 dice with a gold cost, add a Black Plunder card that isn't Tangerine-Hair Swabbie from your Deck to your hand.",
+      "text": "Change 1 of your dice from a regular cost to a gold cost. If you have at least 3 dice with a gold cost,deploy a unit that costs 2 or less from your SY.",
       "textDisplayOnly": true
     },
     {
-      "id": "tangerine_hair_swabbie_reaction_2",
+      "id": "tangerine_hair_swabbie_arrival_1",
       "type": "Reaction",
       "trigger": "GoldDieUnused",
-      "can_skip": false,
+      "triggerMinCount": 1,
       "run": [
         {
           "action": "buff",
           "target": "self",
           "atk": 1,
-          "hp": 0,
+          "hp": 1,
           "permanent": true
         }
       ],
-      "text": "If your dice with a gold cost become unused dice, draw a card.",
+      "no_prompt": true,
+      "text": "If your dice with a gold cost become unused dice, gains +1/+1",
       "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1i2ah2h:1059",
+    "abilitiesHash": "1jwu1zk:1025",
     "nodes": [
       {
-        "id": "event_my4vpj7e_139",
+        "id": "event_my71txk2_5160",
         "kind": "event",
-        "x": 528,
-        "y": 368,
         "data": {
           "category": "Arrival",
-          "text": "Change 1 of your dice from a regular cost to a gold cost. If you have at least 2 dice with a gold cost, add a Black Plunder card that isn't Tangerine-Hair Swabbie from your Deck to your hand.",
+          "text": "Change 1 of your dice from a regular cost to a gold cost. If you have at least 3 dice with a gold cost,deploy a unit that costs 2 or less from your SY.",
           "abilityId": "tangerine_hair_swabbie_arrival_1",
           "triggerIgniteMode": "while_ignited",
           "triggerIgniteScope": "any",
           "triggerMinCount": 3,
           "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
           "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_my4vpj7e_140",
+        "id": "action_my71txk2_5161",
         "kind": "action",
-        "x": 912,
-        "y": 400,
         "data": {
           "actionType": "convert_die_gold",
           "value": 1,
-          "stealMode": "hand_random",
           "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "control_if_my4vpj7e_141",
+        "id": "control_if_my71txk2_5162",
         "kind": "control_if",
-        "x": 1696,
-        "y": 608,
         "data": {
           "condition": "commander.unused_gold_count + commander.used_gold_count >= 2"
         }
       },
       {
-        "id": "cond_compare_my4vpj7e_142",
+        "id": "cond_compare_my71txk2_5163",
         "kind": "cond_compare",
-        "x": 1296,
-        "y": 768,
         "data": {
           "left": "0",
           "op": ">=",
-          "right": "2"
+          "right": "3"
         }
       },
       {
-        "id": "math_expr_my4vpj7e_143",
+        "id": "math_expr_my71txk2_5164",
         "kind": "math_expr",
-        "x": 912,
-        "y": 752,
         "data": {
           "valA": "0",
           "valB": "0"
         }
       },
       {
-        "id": "board_data_my4vpj7e_144",
+        "id": "board_data_my71txk2_5165",
         "kind": "board_data",
-        "x": 528,
-        "y": 720,
         "data": {
           "field": "commander.unused_gold_count"
         }
       },
       {
-        "id": "board_data_my4vpj7e_145",
+        "id": "board_data_my71txk2_5166",
         "kind": "board_data",
-        "x": 528,
-        "y": 912,
         "data": {
           "field": "commander.used_gold_count"
         }
       },
       {
-        "id": "event_my4vpj7e_147",
-        "kind": "event",
-        "x": 528,
-        "y": 1312,
-        "data": {
-          "category": "Reaction",
-          "trigger": "GoldDieUnused",
-          "text": "If your dice with a gold cost become unused dice, draw a card.",
-          "abilityId": "tangerine_hair_swabbie_reaction_2",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "ui_modal_my4vpj7e_149",
-        "kind": "ui_modal",
-        "x": 2080,
-        "y": 640,
-        "data": {
-          "modalAction": "open",
-          "title": "Pick Card",
-          "sections": [
-            {
-              "responder": "self",
-              "title": "",
-              "prompt": "",
-              "optional": false,
-              "costType": "X",
-              "amountExpr": 1,
-              "cardType": "",
-              "group": "",
-              "fromOwner": "self",
-              "fromZone": "SCRAPYARD",
-              "fromZones": [
-                "SCRAPYARD"
-              ],
-              "filterType": "",
-              "filterGroup": "",
-              "filterName": "",
-              "maxCost": "",
-              "exactCost": "",
-              "optionLabels": [
-                "Mode A",
-                "Mode B"
-              ],
-              "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "search",
-              "id": "sec_my4p1cdf_0_174",
-              "mode": "search",
-              "countMode": "exact",
-              "exactCount": true,
-              "filterToken": "",
-              "poolCardNames": "",
-              "poolDistinctBy": "",
-              "poolExcludeSelf": true,
-              "costFilterMode": "none"
-            }
-          ]
-        }
-      },
-      {
-        "id": "filter_my4vpj7e_150",
-        "kind": "filter",
-        "x": 1696,
-        "y": 1040,
-        "data": {
-          "filterOp": "stat",
-          "group": "Black Plunder",
-          "statField": "base_cost",
-          "statOp": "<=",
-          "statValue": "2"
-        }
-      },
-      {
-        "id": "filter_my4vpj7e_151",
-        "kind": "filter",
-        "x": 1296,
-        "y": 1024,
-        "data": {
-          "filterOp": "type",
-          "nameMode": "name_not_contains",
-          "nameText": "Tangerine-Hair Swabbie"
-        }
-      },
-      {
-        "id": "action_my4vrahm_164",
+        "id": "action_my71ub1t_5173",
         "kind": "action",
-        "x": 2464,
-        "y": 640,
         "data": {
           "actionType": "deploy",
           "toZone": "BATTLEFIELD"
         }
       },
       {
-        "id": "action_my4vtrog_415",
+        "id": "ui_modal_my71uldl_5175",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my71ur78_0_qya",
+              "mode": "search",
+              "fromZone": "SCRAPYARD",
+              "fromZones": [
+                "SCRAPYARD"
+              ],
+              "amountExpr": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_my71v2jw_5179",
+        "kind": "filter",
+        "data": {
+          "filterOp": "stat",
+          "statField": "base_regular_cost",
+          "statOp": "<=",
+          "statValue": "2"
+        }
+      },
+      {
+        "id": "filter_my71v6u8_5181",
+        "kind": "filter",
+        "data": {
+          "filterOp": "type"
+        }
+      },
+      {
+        "id": "event_my71wo09_522",
+        "kind": "event",
+        "data": {
+          "category": "Reaction",
+          "trigger": "GoldDieUnused",
+          "text": "If your dice with a gold cost become unused dice, gains +1/+1",
+          "abilityId": "tangerine_hair_swabbie_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 1,
+          "triggerOwnerScope": "ally",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "triggerTurnOwner": "any",
+          "noPrompt": true
+        }
+      },
+      {
+        "id": "action_my71xja2_5365",
         "kind": "action",
-        "x": 832,
-        "y": 1312,
         "data": {
           "actionType": "buff",
-          "atk": "1"
+          "atk": "1",
+          "hp": "1"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_my4vpj7e_139",
+        "from": "event_my71txk2_5160",
         "fp": "execOut",
-        "to": "action_my4vpj7e_140",
+        "to": "action_my71txk2_5161",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_my4vpj7e_140",
+        "from": "action_my71txk2_5161",
         "fp": "execOut",
-        "to": "control_if_my4vpj7e_141",
+        "to": "control_if_my71txk2_5162",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "cond_compare_my4vpj7e_142",
+        "from": "cond_compare_my71txk2_5163",
         "fp": "boolOut",
-        "to": "control_if_my4vpj7e_141",
+        "to": "control_if_my71txk2_5162",
         "tp": "condIn"
       },
       {
-        "from": "math_expr_my4vpj7e_143",
+        "from": "math_expr_my71txk2_5164",
         "fp": "varOut",
-        "to": "cond_compare_my4vpj7e_142",
+        "to": "cond_compare_my71txk2_5163",
         "tp": "leftIn"
       },
       {
-        "from": "board_data_my4vpj7e_144",
+        "from": "board_data_my71txk2_5165",
         "fp": "varOut",
-        "to": "math_expr_my4vpj7e_143",
+        "to": "math_expr_my71txk2_5164",
         "tp": "valIn1"
       },
       {
-        "from": "board_data_my4vpj7e_145",
+        "from": "board_data_my71txk2_5166",
         "fp": "varOut",
-        "to": "math_expr_my4vpj7e_143",
+        "to": "math_expr_my71txk2_5164",
         "tp": "valIn2"
       },
       {
-        "from": "control_if_my4vpj7e_141",
-        "fp": "thenOut",
-        "to": "ui_modal_my4vpj7e_149",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_my4vpj7e_150",
-        "fp": "filterOut",
-        "to": "ui_modal_my4vpj7e_149",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my4vpj7e_151",
-        "fp": "filterOut",
-        "to": "filter_my4vpj7e_150",
-        "tp": "filterIn"
-      },
-      {
-        "from": "ui_modal_my4vpj7e_149",
+        "from": "ui_modal_my71uldl_5175",
         "fp": "execOut",
-        "to": "action_my4vrahm_164",
+        "to": "action_my71ub1t_5173",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ui_modal_my4vpj7e_149",
+        "from": "ui_modal_my71uldl_5175",
         "fp": "targetOut",
-        "to": "action_my4vrahm_164",
+        "to": "action_my71ub1t_5173",
         "tp": "targetIn"
       },
       {
-        "from": "event_my4vpj7e_147",
+        "from": "control_if_my71txk2_5162",
+        "fp": "thenOut",
+        "to": "ui_modal_my71uldl_5175",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my71v2jw_5179",
+        "fp": "filterOut",
+        "to": "ui_modal_my71uldl_5175",
+        "tp": "filterIn"
+      },
+      {
+        "from": "filter_my71v6u8_5181",
+        "fp": "filterOut",
+        "to": "filter_my71v2jw_5179",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_my71wo09_522",
         "fp": "execOut",
-        "to": "action_my4vtrog_415",
+        "to": "action_my71xja2_5365",
         "tp": "execIn",
         "exec": 1
       }

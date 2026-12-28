@@ -15,45 +15,62 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13967298048962956182/72125B5849A153F5317A6ACBF705CCD7A66A08E3/",
   "abilities": [
     {
-      "id": "amber_eye_assault_arrival_1",
+      "id": "indigo_hair_rigger_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
-          "action": "convert_die_gold",
-          "value": 1,
-          "convert_mode": "ally_reg_to_gold",
-          "convertMode": "ally_reg_to_gold"
-        },
-        {
-          "action": "convert_die_gold",
-          "value": 1,
-          "convert_mode": "ally_reg_to_gold",
-          "convertMode": "ally_reg_to_gold"
-        },
-        {
-          "if": "commander.gold_dice_count >= 3",
+          "if": "enemy_commander.unused_gold_count + enemy_commander.used_gold_count >= 1",
           "then": [
             {
+              "action": "convert_die_gold",
+              "value": 1,
+              "convert_mode": "steal_gold_parity",
+              "convertMode": "steal_gold_parity"
+            }
+          ]
+        },
+        {
+          "if": "commander.used_gold_count + commander.unused_gold_count >= 2",
+          "then": [
+            {
+              "action": "eval_coin_filter",
+              "coin_filter": {
+                "side": "ally",
+                "kind": "regular"
+              },
+              "coinFilter": {
+                "side": "ally",
+                "kind": "regular"
+              },
+              "save_dice_as": "cf_coin_filter_my722tzk_5671",
+              "saveDiceAs": "cf_coin_filter_my722tzk_5671"
+            },
+            {
               "action": "recover_die",
-              "value": 1
+              "value": 1,
+              "dice_filter": "regular",
+              "dice_ref": "cf_coin_filter_my722tzk_5671",
+              "diceRef": "cf_coin_filter_my722tzk_5671",
+              "from_coin_pin": true
             }
           ]
         }
       ],
-      "text": "Change up to 1 of the enemy dice from gold cost to regular cost. Then, change the same number of your dice from regular cost to gold cost. If you have at least 3 dice with a gold cost, recover 1 dice with a regular cost."
+      "text": "Change up to 1 of the enemy dice from gold cost to regular cost. Then, change the same number of your dice from regular cost to gold cost. If you have at least 3 dice with a gold cost, recover 1 dice with a regular cost.",
+      "textDisplayOnly": true
     },
     {
-      "id": "amber_eye_assault_action_2",
+      "id": "indigo_hair_rigger_action_2",
       "type": "Action",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "recover_die",
-          "value": 1
+          "value": 1,
+          "recover_mode": "swap_used_unused",
+          "recoverMode": "swap_used_unused"
         },
         {
-          "if": "board.swapped_gold_count >= 1",
+          "if": "context.roll_gold_count >= 1",
           "then": [
             {
               "action": "add_status",
@@ -63,243 +80,280 @@
           ]
         }
       ],
-      "text": "Swap 1 of your used dice with your unused dice. If at least 1 dice with a gold cost that are swapped, gain Flash"
+      "text": "Swap 1 of your used dice with your unused dice.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "v8kzgi:978",
+    "abilitiesHash": "1n0867v:1319",
     "nodes": [
       {
-        "id": "event_mxgsm7re_34714",
+        "id": "event_my721dzq_5634",
         "kind": "event",
-        "x": 32,
-        "y": 48,
         "data": {
-          "abilityId": "amber_eye_assault_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) Change up to 1 of the enemy dice from gold cost to regular cost. Then, change the same number of your dice from regular cost to gold cost. If you have at least 3 dice with a gold cost, recover 1 dice with a regular cost."
+          "text": "Change up to 1 of the enemy dice from gold cost to regular cost. Then, change the same number of your dice from regular cost to gold cost. If you have at least 3 dice with a gold cost, recover 1 dice with a regular cost.",
+          "abilityId": "indigo_hair_rigger_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_mxgsm7re_34715",
+        "id": "action_my721dzq_5635",
         "kind": "action",
-        "x": 416,
-        "y": 32,
         "data": {
           "actionType": "convert_die_gold",
+          "convertMode": "steal_gold_parity",
           "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "action_mxgsm7re_34717",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "convert_die_gold",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "control_if_mxgsm7re_34719",
+        "id": "control_if_my721dzq_5636",
         "kind": "control_if",
-        "x": 1184,
-        "y": 176,
         "data": {
-          "condition": "commander.gold_dice_count >= 3"
+          "condition": "commander.gold_dice_count >= 2"
         }
       },
       {
-        "id": "cond_compare_mxgsm7re_34721",
+        "id": "cond_compare_my721dzq_5637",
         "kind": "cond_compare",
-        "x": 800,
-        "y": 336,
         "data": {
           "left": "0",
           "op": ">=",
-          "right": "3"
+          "right": "2"
         }
       },
       {
-        "id": "board_data_mxgsm7re_34723",
+        "id": "board_data_my721dzq_5638",
         "kind": "board_data",
-        "x": 416,
-        "y": 336,
         "data": {
-          "field": "commander.gold_dice_count"
+          "field": "commander.used_gold_count"
         }
       },
       {
-        "id": "action_mxgsm7re_34725",
-        "kind": "action",
-        "x": 1568,
-        "y": 176,
-        "data": {
-          "actionType": "recover_die",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgsm7re_34727",
+        "id": "event_my721dzq_5640",
         "kind": "event",
-        "x": 32,
-        "y": 656,
         "data": {
-          "abilityId": "amber_eye_assault_action_2",
           "category": "Action",
-          "text": "(Action) Swap 1 of your used dice with your unused dice. If at least 1 dice with a gold cost that are swapped, gain Flash"
+          "text": "Swap 1 of your used dice with your unused dice.",
+          "abilityId": "indigo_hair_rigger_action_2",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_mxgsm7re_34728",
-        "kind": "action",
-        "x": 416,
-        "y": 640,
+        "id": "board_data_my721dzq_5641",
+        "kind": "board_data",
         "data": {
-          "actionType": "recover_die",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "field": "commander.unused_gold_count"
         }
       },
       {
-        "id": "control_if_mxgsm7re_34730",
-        "kind": "control_if",
-        "x": 800,
-        "y": 784,
-        "data": {
-          "condition": "board.swapped_gold_count >= 1"
-        }
+        "id": "math_expr_my721dzq_5642",
+        "kind": "math_expr"
       },
       {
-        "id": "cond_compare_mxgsm7re_34732",
+        "id": "control_if_my721dzq_5646",
+        "kind": "control_if"
+      },
+      {
+        "id": "cond_compare_my721dzq_5647",
         "kind": "cond_compare",
-        "x": 416,
-        "y": 944,
         "data": {
-          "left": "0",
           "op": ">=",
           "right": "1"
         }
       },
       {
-        "id": "board_data_mxgsm7re_34734",
+        "id": "board_data_my721dzq_5648",
         "kind": "board_data",
-        "x": 32,
-        "y": 912,
         "data": {
-          "field": "board.swapped_gold_count"
+          "field": "enemy_commander.used_gold_count"
         }
       },
       {
-        "id": "action_mxgsm7re_34736",
+        "id": "board_data_my721dzq_5649",
+        "kind": "board_data",
+        "data": {
+          "field": "enemy_commander.unused_gold_count"
+        }
+      },
+      {
+        "id": "math_expr_my721dzq_5650",
+        "kind": "math_expr"
+      },
+      {
+        "id": "action_my721dzq_5651",
         "kind": "action",
-        "x": 1184,
-        "y": 784,
+        "data": {
+          "actionType": "recover_die",
+          "recoverMode": "swap_used_unused"
+        }
+      },
+      {
+        "id": "action_my722fq2_5669",
+        "kind": "action",
+        "data": {
+          "actionType": "recover_die"
+        }
+      },
+      {
+        "id": "coin_filter_my722tzk_5671",
+        "kind": "coin_filter",
+        "data": {
+          "kind": "regular"
+        }
+      },
+      {
+        "id": "control_if_my72620h_5877",
+        "kind": "control_if"
+      },
+      {
+        "id": "action_my726o6m_5882",
+        "kind": "action",
         "data": {
           "actionType": "add_status",
-          "value": 1,
-          "status": "Flash",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "status": "Flash"
+        }
+      },
+      {
+        "id": "cond_compare_my7288o6_6096",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsm7re_34714",
-        "fp": "execOut",
-        "to": "action_mxgsm7re_34715",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsm7re_34715",
-        "fp": "execOut",
-        "to": "action_mxgsm7re_34717",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsm7re_34717",
-        "fp": "execOut",
-        "to": "control_if_mxgsm7re_34719",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgsm7re_34721",
+        "from": "cond_compare_my721dzq_5637",
         "fp": "boolOut",
-        "to": "control_if_mxgsm7re_34719",
+        "to": "control_if_my721dzq_5636",
         "tp": "condIn"
       },
       {
-        "from": "board_data_mxgsm7re_34723",
+        "from": "board_data_my721dzq_5638",
         "fp": "varOut",
-        "to": "cond_compare_mxgsm7re_34721",
+        "to": "math_expr_my721dzq_5642",
+        "tp": "valIn1"
+      },
+      {
+        "from": "board_data_my721dzq_5641",
+        "fp": "varOut",
+        "to": "math_expr_my721dzq_5642",
+        "tp": "valIn2"
+      },
+      {
+        "from": "math_expr_my721dzq_5642",
+        "fp": "varOut",
+        "to": "cond_compare_my721dzq_5637",
         "tp": "leftIn"
       },
       {
-        "from": "control_if_mxgsm7re_34719",
+        "from": "event_my721dzq_5634",
+        "fp": "execOut",
+        "to": "control_if_my721dzq_5646",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my721dzq_5646",
         "fp": "thenOut",
-        "to": "action_mxgsm7re_34725",
+        "to": "action_my721dzq_5635",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgsm7re_34727",
-        "fp": "execOut",
-        "to": "action_mxgsm7re_34728",
+        "from": "control_if_my721dzq_5646",
+        "fp": "nextOut",
+        "to": "control_if_my721dzq_5636",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxgsm7re_34728",
-        "fp": "execOut",
-        "to": "control_if_mxgsm7re_34730",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgsm7re_34732",
+        "from": "cond_compare_my721dzq_5647",
         "fp": "boolOut",
-        "to": "control_if_mxgsm7re_34730",
+        "to": "control_if_my721dzq_5646",
         "tp": "condIn"
       },
       {
-        "from": "board_data_mxgsm7re_34734",
+        "from": "board_data_my721dzq_5649",
         "fp": "varOut",
-        "to": "cond_compare_mxgsm7re_34732",
+        "to": "math_expr_my721dzq_5650",
+        "tp": "valIn1"
+      },
+      {
+        "from": "board_data_my721dzq_5648",
+        "fp": "varOut",
+        "to": "math_expr_my721dzq_5650",
+        "tp": "valIn2"
+      },
+      {
+        "from": "math_expr_my721dzq_5650",
+        "fp": "varOut",
+        "to": "cond_compare_my721dzq_5647",
         "tp": "leftIn"
       },
       {
-        "from": "control_if_mxgsm7re_34730",
-        "fp": "thenOut",
-        "to": "action_mxgsm7re_34736",
+        "from": "event_my721dzq_5640",
+        "fp": "execOut",
+        "to": "action_my721dzq_5651",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "control_if_my721dzq_5636",
+        "fp": "thenOut",
+        "to": "action_my722fq2_5669",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "coin_filter_my722tzk_5671",
+        "fp": "diceOut",
+        "to": "action_my722fq2_5669",
+        "tp": "diceIn"
+      },
+      {
+        "from": "action_my721dzq_5651",
+        "fp": "execOut",
+        "to": "control_if_my72620h_5877",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my72620h_5877",
+        "fp": "thenOut",
+        "to": "action_my726o6m_5882",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my7288o6_6096",
+        "fp": "boolOut",
+        "to": "control_if_my72620h_5877",
+        "tp": "condIn"
+      },
+      {
+        "from": "action_my721dzq_5651",
+        "fp": "goldOut",
+        "to": "cond_compare_my7288o6_6096",
+        "tp": "leftIn"
       }
     ]
-  },
-  "effect": "Change up to 1 of the enemy dice from gold cost to regular cost. Then, change the same number of your dice from regular cost to gold cost. If you have at least 3 dice with a gold cost, recover 1 dice with a regular cost. Swap 1 of your used dice with your unused dice. If at least 1 dice with a gold cost that are swapped, gain Flash"
+  }
 }

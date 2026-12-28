@@ -54,7 +54,7 @@
       "id": "tangerine_hair_swabbie_reaction_2",
       "type": "Reaction",
       "trigger": "GoldDieUnused",
-      "can_skip": false,
+      "triggerMinCount": 1,
       "run": [
         {
           "action": "draw",
@@ -62,19 +62,18 @@
           "value": 1
         }
       ],
+      "no_prompt": true,
       "text": "If your dice with a gold cost become unused dice, draw a card.",
       "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "j83fme:1029",
+    "abilitiesHash": "1mn35j1:1049",
     "nodes": [
       {
         "id": "event_my4p0c85_24",
         "kind": "event",
-        "x": 32,
-        "y": 32,
         "data": {
           "category": "Arrival",
           "text": "Change 1 of your dice from a regular cost to a gold cost. If you have at least 2 dice with a gold cost, add a Black Plunder card that isn't Tangerine-Hair Swabbie from your Deck to your hand.",
@@ -83,7 +82,6 @@
           "triggerIgniteScope": "any",
           "triggerMinCount": 3,
           "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
           "triggerMoveSource": "any"
@@ -92,24 +90,16 @@
       {
         "id": "action_my4p0c88_25",
         "kind": "action",
-        "x": 416,
-        "y": 64,
         "data": {
           "actionType": "convert_die_gold",
           "value": 1,
-          "stealMode": "hand_random",
           "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "batchArrival": "per_card"
         }
       },
       {
         "id": "control_if_my4p0c89_27",
         "kind": "control_if",
-        "x": 1200,
-        "y": 272,
         "data": {
           "condition": "commander.unused_gold_count + commander.used_gold_count >= 2"
         }
@@ -117,8 +107,6 @@
       {
         "id": "cond_compare_my4p0c8b_29",
         "kind": "cond_compare",
-        "x": 800,
-        "y": 432,
         "data": {
           "left": "0",
           "op": ">=",
@@ -128,8 +116,6 @@
       {
         "id": "math_expr_my4p0c8c_31",
         "kind": "math_expr",
-        "x": 416,
-        "y": 416,
         "data": {
           "valA": "0",
           "valB": "0"
@@ -138,8 +124,6 @@
       {
         "id": "board_data_my4p0c8c_33",
         "kind": "board_data",
-        "x": 32,
-        "y": 384,
         "data": {
           "field": "commander.unused_gold_count"
         }
@@ -147,8 +131,6 @@
       {
         "id": "board_data_my4p0c8c_35",
         "kind": "board_data",
-        "x": 32,
-        "y": 576,
         "data": {
           "field": "commander.used_gold_count"
         }
@@ -156,8 +138,6 @@
       {
         "id": "action_my4p0c8c_39",
         "kind": "action",
-        "x": 2000,
-        "y": 448,
         "data": {
           "actionType": "move_zone",
           "fromZone": "SCRAPYARD",
@@ -166,19 +146,13 @@
           "toSide": "self",
           "costDelta": 0,
           "value": 1,
-          "stealMode": "hand_random",
           "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "batchArrival": "per_card"
         }
       },
       {
         "id": "event_my4p0c8c_42",
         "kind": "event",
-        "x": 32,
-        "y": 976,
         "data": {
           "category": "Reaction",
           "trigger": "GoldDieUnused",
@@ -186,72 +160,37 @@
           "abilityId": "tangerine_hair_swabbie_reaction_2",
           "triggerIgniteMode": "while_ignited",
           "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
+          "triggerMinCount": 1,
+          "triggerOwnerScope": "ally",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
+          "triggerMoveSource": "any",
+          "noPrompt": true
         }
       },
       {
         "id": "action_my4p0c8c_43",
         "kind": "action",
-        "x": 416,
-        "y": 1120,
         "data": {
           "actionType": "draw",
           "value": 1,
-          "stealMode": "hand_random",
           "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "batchArrival": "per_card"
         }
       },
       {
         "id": "modal_upg_my4p1cdf_5dg",
         "kind": "ui_modal",
-        "x": 1584,
-        "y": 304,
         "data": {
           "modalAction": "open",
           "title": "Pick Card",
           "sections": [
             {
-              "responder": "self",
-              "title": "",
-              "prompt": "",
-              "optional": false,
-              "costType": "X",
               "amountExpr": 1,
-              "cardType": "",
-              "group": "",
-              "fromOwner": "self",
-              "fromZone": "DECK",
-              "fromZones": [
-                "DECK"
-              ],
-              "filterType": "",
-              "filterGroup": "",
-              "filterName": "",
-              "maxCost": "",
-              "exactCost": "",
-              "optionLabels": [
-                "Mode A",
-                "Mode B"
-              ],
-              "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "search",
               "id": "sec_my4p1cdf_0_174",
               "mode": "search",
               "countMode": "exact",
               "exactCount": true,
-              "filterToken": "",
-              "poolCardNames": "",
-              "poolDistinctBy": "",
               "poolExcludeSelf": true,
               "costFilterMode": "none"
             }
@@ -261,8 +200,6 @@
       {
         "id": "filter_my4p1n1d_45",
         "kind": "filter",
-        "x": 1200,
-        "y": 704,
         "data": {
           "filterOp": "group",
           "group": "Black Plunder"
@@ -271,8 +208,6 @@
       {
         "id": "filter_my4p3etc_259",
         "kind": "filter",
-        "x": 800,
-        "y": 688,
         "data": {
           "filterOp": "name",
           "nameMode": "name_not_contains",

@@ -12,7 +12,6 @@
     {
       "id": "curse_of_uncertainty_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "snapshot_data",
@@ -29,49 +28,46 @@
         {
           "action": "discard",
           "player": "self",
-          "value": 99,
+          "value": "snapshot.ally_hand.hand_count",
           "to_zone": "SCRAPYARD"
         },
         {
           "action": "discard",
           "player": "enemy",
-          "value": 99,
+          "value": "snapshot.enemy_hand.enemy_hand_count",
           "to_zone": "SCRAPYARD"
         },
         {
           "action": "draw",
           "player": "self",
-          "value": "snapshot.ally_hand"
+          "value": "snapshot.ally_hand.hand_count"
         },
         {
           "action": "draw",
           "player": "enemy",
-          "value": "snapshot.enemy_hand"
+          "value": "snapshot.enemy_hand.enemy_hand_count"
         }
       ],
-      "text": "Both players discard their hand, then each player draws equal they discarded."
+      "text": "Both players discard their hand, then each player draws equal they discarded.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "12y0xxb:656",
+    "abilitiesHash": "90hsbl:749",
     "nodes": [
       {
         "id": "event_mxgsmcle_36378",
         "kind": "event",
-        "x": 32,
-        "y": 48,
         "data": {
-          "abilityId": "curse_of_uncertainty_play_1",
           "category": "Play",
-          "text": "Both players discard their hand, then each player draws equal they discarded."
+          "text": "Both players discard their hand, then each player draws equal they discarded.",
+          "abilityId": "curse_of_uncertainty_play_1"
         }
       },
       {
         "id": "snapshot_data_mxgsmcle_36379",
         "kind": "snapshot_data",
-        "x": 416,
-        "y": 32,
         "data": {
           "snapshotKey": "ally_hand",
           "snapshotMode": "board_data",
@@ -81,8 +77,6 @@
       {
         "id": "snapshot_data_mxgsmcle_36381",
         "kind": "snapshot_data",
-        "x": 800,
-        "y": 32,
         "data": {
           "snapshotKey": "enemy_hand",
           "snapshotMode": "board_data",
@@ -92,81 +86,37 @@
       {
         "id": "action_mxgsmcle_36383",
         "kind": "action",
-        "x": 1184,
-        "y": 32,
         "data": {
           "actionType": "discard",
           "value": 99,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "batchArrival": "per_card"
         }
       },
       {
         "id": "action_mxgsmcle_36385",
         "kind": "action",
-        "x": 1568,
-        "y": 32,
         "data": {
           "actionType": "discard",
-          "value": 99,
           "player": "enemy",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "value": 99,
+          "batchArrival": "per_card"
         }
       },
       {
         "id": "action_mxgsmcle_36387",
         "kind": "action",
-        "x": 1952,
-        "y": 160,
         "data": {
           "actionType": "draw",
-          "value": "snapshot.ally_hand",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "board_data_mxgsmclf_36389",
-        "kind": "board_data",
-        "x": 1568,
-        "y": 320,
-        "data": {
-          "field": "snapshot.ally_hand"
+          "batchArrival": "per_card"
         }
       },
       {
         "id": "action_mxgsmclf_36391",
         "kind": "action",
-        "x": 2336,
-        "y": 288,
         "data": {
           "actionType": "draw",
-          "value": "snapshot.enemy_hand",
           "player": "enemy",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "board_data_mxgsmclf_36393",
-        "kind": "board_data",
-        "x": 1952,
-        "y": 448,
-        "data": {
-          "field": "snapshot.enemy_hand"
+          "batchArrival": "per_card"
         }
       }
     ],
@@ -193,6 +143,30 @@
         "exec": 1
       },
       {
+        "from": "snapshot_data_mxgsmcle_36379",
+        "fp": "valOut",
+        "to": "action_mxgsmcle_36383",
+        "tp": "valIn"
+      },
+      {
+        "from": "snapshot_data_mxgsmcle_36381",
+        "fp": "valOut",
+        "to": "action_mxgsmcle_36385",
+        "tp": "valIn"
+      },
+      {
+        "from": "snapshot_data_mxgsmcle_36381",
+        "fp": "valOut",
+        "to": "action_mxgsmclf_36391",
+        "tp": "valIn"
+      },
+      {
+        "from": "snapshot_data_mxgsmcle_36379",
+        "fp": "valOut",
+        "to": "action_mxgsmcle_36387",
+        "tp": "valIn"
+      },
+      {
         "from": "action_mxgsmcle_36383",
         "fp": "execOut",
         "to": "action_mxgsmcle_36385",
@@ -207,25 +181,12 @@
         "exec": 1
       },
       {
-        "from": "board_data_mxgsmclf_36389",
-        "fp": "varOut",
-        "to": "action_mxgsmcle_36387",
-        "tp": "valIn"
-      },
-      {
         "from": "action_mxgsmcle_36387",
         "fp": "execOut",
         "to": "action_mxgsmclf_36391",
         "tp": "execIn",
         "exec": 1
-      },
-      {
-        "from": "board_data_mxgsmclf_36393",
-        "fp": "varOut",
-        "to": "action_mxgsmclf_36391",
-        "tp": "valIn"
       }
     ]
-  },
-  "effect": "Both players discard their hand, then each player draws equal they discarded."
+  }
 }

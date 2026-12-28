@@ -57,19 +57,25 @@
     {
       "id": "indigo_hair_rigger_action_2",
       "type": "Action",
+      "run": [
+        {
+          "action": "recover_die",
+          "value": 1,
+          "recover_mode": "swap_used_unused",
+          "recoverMode": "swap_used_unused"
+        }
+      ],
       "text": "Swap 1 of your used dice with your unused dice.",
       "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "9x4l1e:1039",
+    "abilitiesHash": "176qfel:1149",
     "nodes": [
       {
         "id": "event_my4p6gax_446",
         "kind": "event",
-        "x": 32,
-        "y": 32,
         "data": {
           "category": "Arrival",
           "text": "Change up to 1 of the enemy dice from gold cost to regular cost. Then, change the same number of your dice from regular cost to gold cost. If you have at least 2 dice with a gold cost, add a Black Plunder card that isn't Indigo-Hair Rigger from your SY to your hand.",
@@ -78,7 +84,6 @@
           "triggerIgniteScope": "any",
           "triggerMinCount": 3,
           "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
           "triggerMoveSource": "any"
@@ -87,25 +92,17 @@
       {
         "id": "action_my4p6gay_447",
         "kind": "action",
-        "x": 1600,
-        "y": 256,
         "data": {
           "actionType": "convert_die_gold",
           "convertMode": "steal_gold_parity",
           "value": 1,
-          "stealMode": "hand_random",
           "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "batchArrival": "per_card"
         }
       },
       {
         "id": "control_if_my4p6gay_451",
         "kind": "control_if",
-        "x": 1600,
-        "y": 528,
         "data": {
           "condition": "commander.gold_dice_count >= 2"
         }
@@ -113,8 +110,6 @@
       {
         "id": "cond_compare_my4p6gay_453",
         "kind": "cond_compare",
-        "x": 1200,
-        "y": 768,
         "data": {
           "left": "0",
           "op": ">=",
@@ -124,8 +119,6 @@
       {
         "id": "board_data_my4p6gay_455",
         "kind": "board_data",
-        "x": 416,
-        "y": 704,
         "data": {
           "field": "commander.used_gold_count"
         }
@@ -133,8 +126,6 @@
       {
         "id": "action_my4p6gay_459",
         "kind": "action",
-        "x": 2400,
-        "y": 736,
         "data": {
           "actionType": "move_zone",
           "fromZone": "SCRAPYARD",
@@ -142,19 +133,13 @@
           "toZone": "HAND",
           "costDelta": 0,
           "value": 1,
-          "stealMode": "hand_random",
           "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "batchArrival": "per_card"
         }
       },
       {
         "id": "event_my4p6gay_462",
         "kind": "event",
-        "x": 32,
-        "y": 1312,
         "data": {
           "category": "Action",
           "text": "Swap 1 of your used dice with your unused dice.",
@@ -163,7 +148,6 @@
           "triggerIgniteScope": "any",
           "triggerMinCount": 3,
           "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
           "triggerMoveSource": "any"
@@ -172,61 +156,31 @@
       {
         "id": "board_data_my4p8q4w_85",
         "kind": "board_data",
-        "x": 416,
-        "y": 896,
         "data": {
           "field": "commander.unused_gold_count"
         }
       },
       {
         "id": "math_expr_my4p8vda_494",
-        "kind": "math_expr",
-        "x": 800,
-        "y": 752
+        "kind": "math_expr"
       },
       {
         "id": "modal_upg_my4p9152_kfc",
         "kind": "ui_modal",
-        "x": 1984,
-        "y": 592,
         "data": {
           "modalAction": "open",
           "title": "Pick Card",
           "sections": [
             {
-              "responder": "self",
-              "title": "",
-              "prompt": "",
-              "optional": false,
-              "costType": "X",
               "amountExpr": 1,
-              "cardType": "",
-              "group": "",
-              "fromOwner": "self",
               "fromZone": "SCRAPYARD",
               "fromZones": [
                 "SCRAPYARD"
               ],
-              "filterType": "",
-              "filterGroup": "",
-              "filterName": "",
-              "maxCost": "",
-              "exactCost": "",
-              "optionLabels": [
-                "Mode A",
-                "Mode B"
-              ],
-              "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "search",
               "id": "sec_my4p9152_0_ml1",
               "mode": "search",
               "countMode": "exact",
               "exactCount": true,
-              "filterToken": "",
-              "poolCardNames": "",
-              "poolDistinctBy": "",
-              "poolExcludeSelf": false,
               "costFilterMode": "none"
             }
           ]
@@ -235,8 +189,6 @@
       {
         "id": "filter_my4p9wzv_498",
         "kind": "filter",
-        "x": 1600,
-        "y": 1040,
         "data": {
           "filterOp": "group",
           "group": "Black Plunder"
@@ -245,8 +197,6 @@
       {
         "id": "filter_my4padwx_500",
         "kind": "filter",
-        "x": 1200,
-        "y": 1024,
         "data": {
           "filterOp": "name",
           "nameMode": "name_not_contains",
@@ -255,15 +205,11 @@
       },
       {
         "id": "control_if_my4pe5id_581",
-        "kind": "control_if",
-        "x": 1200,
-        "y": 288
+        "kind": "control_if"
       },
       {
         "id": "cond_compare_my4pemsz_585",
         "kind": "cond_compare",
-        "x": 800,
-        "y": 448,
         "data": {
           "op": ">=",
           "right": "1"
@@ -272,8 +218,6 @@
       {
         "id": "board_data_my4pew7f_593",
         "kind": "board_data",
-        "x": 32,
-        "y": 592,
         "data": {
           "field": "enemy_commander.used_gold_count"
         }
@@ -281,17 +225,21 @@
       {
         "id": "board_data_my4pf4h7_467",
         "kind": "board_data",
-        "x": 32,
-        "y": 384,
         "data": {
           "field": "enemy_commander.unused_gold_count"
         }
       },
       {
         "id": "math_expr_my4pf98h_589",
-        "kind": "math_expr",
-        "x": 416,
-        "y": 432
+        "kind": "math_expr"
+      },
+      {
+        "id": "action_my71lif8_4520",
+        "kind": "action",
+        "data": {
+          "actionType": "recover_die",
+          "recoverMode": "swap_used_unused"
+        }
       }
     ],
     "edges": [
@@ -395,6 +343,13 @@
         "fp": "varOut",
         "to": "cond_compare_my4pemsz_585",
         "tp": "leftIn"
+      },
+      {
+        "from": "event_my4p6gay_462",
+        "fp": "execOut",
+        "to": "action_my71lif8_4520",
+        "tp": "execIn",
+        "exec": 1
       }
     ]
   }

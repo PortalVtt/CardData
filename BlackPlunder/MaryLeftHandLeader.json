@@ -18,153 +18,187 @@
   ],
   "abilities": [
     {
-      "id": "mary_left_hand_leader_arrival_1",
+      "id": "indigo_hair_rigger_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
-          "action": "convert_die_gold",
-          "value": 2,
-          "convert_mode": "ally_reg_to_gold",
-          "convertMode": "ally_reg_to_gold"
-        },
-        {
-          "action": "convert_die_gold",
-          "value": 2,
-          "convert_mode": "ally_reg_to_gold",
-          "convertMode": "ally_reg_to_gold"
-        },
-        {
-          "if": "commander.gold_dice_count >= 3",
+          "if": "enemy_commander.unused_gold_count + enemy_commander.used_gold_count >= 1",
           "then": [
             {
-              "action": "choice",
-              "prompt": "Choose an ability effect:",
-              "pick_count": 1,
-              "optionLabels": [
-                "Cost(1): Soft deploy Ann, Right-hand Leader",
-                "Skip"
-              ],
-              "options": [
+              "action": "convert_die_gold",
+              "value": 2,
+              "convert_mode": "steal_gold_parity",
+              "convertMode": "steal_gold_parity"
+            }
+          ]
+        },
+        {
+          "if": {
+            "all": [
+              "zone_extract('self', 'SCRAPYARD,HAND,DECK', 'count', 'name_exact=Ann, Right-hand Leader') >= 1",
+              "commander.used_gold_count + commander.unused_gold_count >= 3"
+            ]
+          },
+          "then": [
+            {
+              "action": "open_ui_modal",
+              "modalId": "ui_modal_my72nmsl_7492",
+              "uiSteps": [
                 {
-                  "label": "Cost(1): Soft deploy Ann, Right-hand Leader",
-                  "effects": []
-                },
-                {
-                  "label": "Skip",
-                  "effects": []
+                  "id": "ui_modal_my72nmsl_7492",
+                  "mode": "composite",
+                  "canSkip": true,
+                  "title": "Configure Choice",
+                  "sections": [
+                    {
+                      "id": "sec_my72b2x5_0_1k2",
+                      "mode": "pay",
+                      "costType": "X",
+                      "amountExpr": 1
+                    },
+                    {
+                      "id": "sec_my72btvc_1_c4h",
+                      "mode": "search",
+                      "amountExpr": 1,
+                      "exactCount": true,
+                      "fromZone": "DECK",
+                      "fromZones": [
+                        "DECK",
+                        "SCRAPYARD",
+                        "HAND"
+                      ],
+                      "searchPool": {
+                        "cardNames": [
+                          "Ann, Right-hand Leader"
+                        ]
+                      }
+                    }
+                  ]
                 }
-              ]
+              ],
+              "midChain": true
+            },
+            {
+              "action": "search",
+              "step_id": "sec_my72btvc_1_c4h",
+              "from_zone": "DECK",
+              "from_zones": [
+                "DECK",
+                "SCRAPYARD",
+                "HAND"
+              ],
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "card_names": [
+                  "Ann, Right-hand Leader"
+                ]
+              }
+            },
+            {
+              "action": "pay_cost",
+              "cost_type": "cost",
+              "value": 1,
+              "optional": true,
+              "fromUiModal": true
+            },
+            {
+              "if": "context.pay_passed >= 1",
+              "then": [
+                {
+                  "action": "deploy",
+                  "target": "searched_cards",
+                  "to_zone": "BATTLEFIELD",
+                  "soft_deploy": true
+                }
+              ],
+              "fromUiModalGate": true
             }
           ]
         }
       ],
-      "text": "Change up to 2 of the enemy dice from gold cost to regular cost. Then, change the same number of your dice from regular cost to gold cost. If you have at least 3 dice with a gold cost, Cost(1): Soft deploy Ann, Right-hand Leader from your hand, Deck, or SY."
+      "text": "Change up to 2 of the enemy dice from gold cost to regular cost. Then, change the same number of your dice from regular cost to gold cost. If you have at least 3 dice with a gold cost, Cost(1): Soft deploy Ann, Right-hand Leader from your hand, Deck, or SY.",
+      "textDisplayOnly": true
     },
     {
-      "id": "mary_left_hand_leader_action_2",
+      "id": "indigo_hair_rigger_action_2",
       "type": "Action",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "recover_die",
-          "value": 3
+          "value": 3,
+          "recover_mode": "swap_used_unused",
+          "recoverMode": "swap_used_unused"
         },
         {
-          "if": "board.swapped_gold_count >= 2",
+          "if": "context.roll_gold_count >= 1",
           "then": [
             {
               "action": "damage",
               "target": "enemy_in_lane",
-              "value": "board.swapped_gold_count * 2"
+              "value": "context.roll_gold_count * 2"
             }
           ]
         }
       ],
-      "text": "Swap up to 3 of your used dice with your unused dice. If at least 2 dice with a gold cost are swapped, deal X damage to an enemy card in this lane. X is equal to double the number of dice with a gold cost that are swapped."
+      "text": "Swap up to 3 of your used dice with your unused dice. If at least 2 dice with a gold cost are swapped, deal X damage to an enemy card in this lane. X is equal to double the number of dice with a gold cost that are swapped.",
+      "textDisplayOnly": true
     },
     {
-      "id": "mary_left_hand_leader_passive_3",
+      "id": "indigo_hair_rigger_action_2",
       "type": "Passive",
-      "textDisplayOnly": true,
-      "require": "board.ally.count_name('Ann, Right-hand Leader') >= 1",
-      "run": [
-        {
-          "action": "buff",
-          "target": "self",
-          "atk": 2,
-          "hp": 0,
-          "duration": "turn"
-        }
-      ],
+      "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'name_exact=Ann, Right-hand Leader') >= 1",
       "aura": {
         "target": "self",
         "atk": 2,
-        "hp": 0,
-        "activeIf": "board.ally.count_name('Ann, Right-hand Leader') >= 1"
+        "hp": "",
+        "activeIf": "zone_extract('self', 'BATTLEFIELD', 'count', 'name_exact=Ann, Right-hand Leader') >= 1"
       },
-      "text": "Gain +2/+0 while you have an allied Ann, Right-hand Leader."
+      "text": "Gain +2/+0 while you have an allied Ann, Right-hand Leader.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "hbqo1i:1784",
+    "abilitiesHash": "7kv4fr:2564",
     "nodes": [
       {
-        "id": "event_mxgsm8hf_35187",
+        "id": "event_my72m7ln_7384",
         "kind": "event",
-        "x": 32,
-        "y": 48,
         "data": {
           "category": "Arrival",
-          "text": "(Arrival) Change up to 2 of the enemy dice from gold cost to regular cost. Then, change the same number of your dice from regular cost to gold cost. If you have at least 3 dice with a gold cost, Cost(1): Soft deploy Ann, Right-hand Leader from your hand, Deck, or SY.",
-          "abilityId": "mary_left_hand_leader_arrival_1"
+          "text": "Change up to 2 of the enemy dice from gold cost to regular cost. Then, change the same number of your dice from regular cost to gold cost. If you have at least 3 dice with a gold cost, Cost(1): Soft deploy Ann, Right-hand Leader from your hand, Deck, or SY.",
+          "abilityId": "indigo_hair_rigger_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_mxgsm8hf_35188",
+        "id": "action_my72m7ln_7385",
         "kind": "action",
-        "x": 416,
-        "y": 32,
         "data": {
           "actionType": "convert_die_gold",
-          "value": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "convertMode": "steal_gold_parity",
+          "value": "2",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "action_mxgsm8hf_35190",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "convert_die_gold",
-          "value": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "control_if_mxgsm8hf_35192",
+        "id": "control_if_my72m7ln_7386",
         "kind": "control_if",
-        "x": 1184,
-        "y": 176,
         "data": {
-          "condition": "commander.gold_dice_count >= 3"
+          "condition": "commander.gold_dice_count >= 2"
         }
       },
       {
-        "id": "cond_compare_mxgsm8hf_35194",
+        "id": "cond_compare_my72m7ln_7387",
         "kind": "cond_compare",
-        "x": 800,
-        "y": 336,
         "data": {
           "left": "0",
           "op": ">=",
@@ -172,146 +206,125 @@
         }
       },
       {
-        "id": "board_data_mxgsm8hf_35196",
+        "id": "board_data_my72m7ln_7388",
         "kind": "board_data",
-        "x": 416,
-        "y": 336,
         "data": {
-          "field": "commander.gold_dice_count"
+          "field": "commander.used_gold_count"
         }
       },
       {
-        "id": "control_choice_mxgsm8hf_35198",
-        "kind": "control_choice",
-        "x": 1568,
-        "y": 160,
-        "data": {
-          "pickCount": 1,
-          "prompt": "Choose an ability effect:",
-          "optionLabels": [
-            "Cost(1): Soft deploy Ann, Right-hand Leader",
-            "Skip"
-          ]
-        }
-      },
-      {
-        "id": "event_mxgsm8hf_35200",
+        "id": "event_my72m7ln_7390",
         "kind": "event",
-        "x": 32,
-        "y": 656,
         "data": {
           "category": "Action",
-          "text": "(Action) Swap up to 3 of your used dice with your unused dice. If at least 2 dice with a gold cost are swapped, deal X damage to an enemy card in this lane. X is equal to double the number of dice with a gold cost that are swapped.",
-          "abilityId": "mary_left_hand_leader_action_2"
+          "text": "Swap up to 3 of your used dice with your unused dice. If at least 2 dice with a gold cost are swapped, deal X damage to an enemy card in this lane. X is equal to double the number of dice with a gold cost that are swapped.",
+          "abilityId": "indigo_hair_rigger_action_2",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_mxgsm8hg_35201",
+        "id": "board_data_my72m7ln_7391",
+        "kind": "board_data",
+        "data": {
+          "field": "commander.unused_gold_count"
+        }
+      },
+      {
+        "id": "math_expr_my72m7ln_7392",
+        "kind": "math_expr"
+      },
+      {
+        "id": "control_if_my72m7ln_7396",
+        "kind": "control_if"
+      },
+      {
+        "id": "cond_compare_my72m7ln_7397",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "board_data_my72m7ln_7398",
+        "kind": "board_data",
+        "data": {
+          "field": "enemy_commander.used_gold_count"
+        }
+      },
+      {
+        "id": "board_data_my72m7ln_7399",
+        "kind": "board_data",
+        "data": {
+          "field": "enemy_commander.unused_gold_count"
+        }
+      },
+      {
+        "id": "math_expr_my72m7ln_7400",
+        "kind": "math_expr"
+      },
+      {
+        "id": "action_my72m7ln_7401",
         "kind": "action",
-        "x": 416,
-        "y": 640,
         "data": {
           "actionType": "recover_die",
-          "recoverMode": "recover_used",
-          "value": 3,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant"
+          "recoverMode": "swap_used_unused",
+          "value": "3"
         }
       },
       {
-        "id": "control_if_mxgsm8hg_35203",
-        "kind": "control_if",
-        "x": 800,
-        "y": 784,
+        "id": "ui_modal_my72nmsl_7492",
+        "kind": "ui_modal",
         "data": {
-          "condition": "board.swapped_gold_count >= 2"
+          "modalAction": "open",
+          "sections": [
+            {
+              "amountExpr": "1",
+              "id": "sec_my72b2x5_0_1k2",
+              "mode": "pay"
+            },
+            {
+              "amountExpr": 1,
+              "fromZones": [
+                "DECK",
+                "SCRAPYARD",
+                "HAND"
+              ],
+              "id": "sec_my72btvc_1_c4h",
+              "mode": "search"
+            }
+          ],
+          "canSkip": true
         }
       },
       {
-        "id": "cond_compare_mxgsm8hg_35205",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 944,
+        "id": "filter_my72nmsl_7493",
+        "kind": "filter",
         "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "2"
+          "filterOp": "name",
+          "nameMode": "name_exact",
+          "nameText": "Ann, Right-hand Leader"
         }
       },
       {
-        "id": "board_data_mxgsm8hg_35207",
-        "kind": "board_data",
-        "x": 32,
-        "y": 912,
-        "data": {
-          "field": "board.swapped_gold_count"
-        }
-      },
-      {
-        "id": "action_mxgsm8hg_35209",
+        "id": "action_my72nmsl_7494",
         "kind": "action",
-        "x": 1184,
-        "y": 960,
         "data": {
-          "actionType": "damage",
-          "value": "board.swapped_gold_count * 2",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "actionType": "deploy",
+          "toZone": "BATTLEFIELD",
+          "softDeploy": true,
+          "soft": true
         }
       },
       {
-        "id": "math_expr_mxgsm8hg_35211",
-        "kind": "math_expr",
-        "x": 800,
-        "y": 1184,
-        "data": {
-          "mathOp": "mul",
-          "valA": "0",
-          "valB": "2"
-        }
-      },
-      {
-        "id": "board_data_mxgsm8hg_35213",
-        "kind": "board_data",
-        "x": 416,
-        "y": 1200,
-        "data": {
-          "field": "board.swapped_gold_count"
-        }
-      },
-      {
-        "id": "event_mxgsm8hg_35215",
-        "kind": "event",
-        "x": 32,
-        "y": 1488,
-        "data": {
-          "category": "Passive",
-          "text": "(Passive) Gain +2/+0 while you have an allied Ann, Right-hand Leader.",
-          "abilityId": "mary_left_hand_leader_passive_3"
-        }
-      },
-      {
-        "id": "aura_mxgsm8hg_35216",
-        "kind": "aura",
-        "x": 800,
-        "y": 1552,
-        "data": {
-          "subMode": "stat_keyword",
-          "target": "self",
-          "atk": 2,
-          "hp": 0
-        }
-      },
-      {
-        "id": "cond_compare_mxgsm8hg_35218",
+        "id": "cond_compare_my72plqe_194",
         "kind": "cond_compare",
-        "x": 416,
-        "y": 1728,
         "data": {
           "left": "0",
           "op": ">=",
@@ -319,150 +332,297 @@
         }
       },
       {
-        "id": "let_var_mxgsm8hg_35220",
-        "kind": "let_var",
-        "x": 32,
-        "y": 1744,
+        "id": "zone_read_my72pqva_7615",
+        "kind": "zone_read",
         "data": {
-          "builderMode": "raw",
-          "leftOperand": "source.atk",
-          "mathOp": "none",
-          "rightOperand": "1",
-          "scaleOperand": "2",
-          "formula": "board.ally.count_name('Ann, Right-hand Leader')"
+          "zones": [
+            "SCRAPYARD",
+            "HAND",
+            "DECK"
+          ]
         }
       },
       {
-        "id": "action_mxgsm8hg_35222",
-        "kind": "action",
-        "x": 1184,
-        "y": 1520,
+        "id": "cond_logic_my72q40u_7618",
+        "kind": "cond_logic",
         "data": {
-          "actionType": "buff",
-          "atk": 2,
-          "hp": 0,
-          "duration": "turn",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "logicOp": "all"
+        }
+      },
+      {
+        "id": "control_if_my72xodh_8623",
+        "kind": "control_if"
+      },
+      {
+        "id": "cond_compare_my72y8ll_8631",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "action_my72zo4q_8842",
+        "kind": "action",
+        "data": {
+          "actionType": "damage"
+        }
+      },
+      {
+        "id": "math_expr_my730972_8844",
+        "kind": "math_expr",
+        "data": {
+          "mathOp": "mul",
+          "valB": "2"
+        }
+      },
+      {
+        "id": "event_my731hfc_539",
+        "kind": "event",
+        "data": {
+          "category": "Passive",
+          "text": "Gain +2/+0 while you have an allied Ann, Right-hand Leader.",
+          "abilityId": "indigo_hair_rigger_action_2",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "triggerTurnOwner": "any"
+        }
+      },
+      {
+        "id": "aura_my732et3_9044",
+        "kind": "aura",
+        "data": {
+          "subMode": "stat_keyword",
+          "target": "self",
+          "atk": "2",
+          "targetSpec": {
+            "scope": {
+              "side": "self",
+              "kinds": [
+                "unit",
+                "building"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "zone_read_my732qv8_752",
+        "kind": "zone_read",
+        "data": {
+          "zone": "BATTLEFIELD",
+          "zones": [
+            "BATTLEFIELD"
+          ]
+        }
+      },
+      {
+        "id": "cond_compare_my732wwx_9046",
+        "kind": "cond_compare",
+        "data": {
+          "op": ">=",
+          "right": "1"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgsm8hf_35187",
-        "fp": "execOut",
-        "to": "action_mxgsm8hf_35188",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsm8hf_35188",
-        "fp": "execOut",
-        "to": "action_mxgsm8hf_35190",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsm8hf_35190",
-        "fp": "execOut",
-        "to": "control_if_mxgsm8hf_35192",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgsm8hf_35194",
-        "fp": "boolOut",
-        "to": "control_if_mxgsm8hf_35192",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_mxgsm8hf_35196",
+        "from": "board_data_my72m7ln_7388",
         "fp": "varOut",
-        "to": "cond_compare_mxgsm8hf_35194",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_mxgsm8hf_35192",
-        "fp": "thenOut",
-        "to": "control_choice_mxgsm8hf_35198",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgsm8hf_35200",
-        "fp": "execOut",
-        "to": "action_mxgsm8hg_35201",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsm8hg_35201",
-        "fp": "execOut",
-        "to": "control_if_mxgsm8hg_35203",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgsm8hg_35205",
-        "fp": "boolOut",
-        "to": "control_if_mxgsm8hg_35203",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_mxgsm8hg_35207",
-        "fp": "varOut",
-        "to": "cond_compare_mxgsm8hg_35205",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_mxgsm8hg_35203",
-        "fp": "thenOut",
-        "to": "action_mxgsm8hg_35209",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "math_expr_mxgsm8hg_35211",
-        "fp": "varOut",
-        "to": "action_mxgsm8hg_35209",
-        "tp": "valIn"
-      },
-      {
-        "from": "board_data_mxgsm8hg_35213",
-        "fp": "varOut",
-        "to": "math_expr_mxgsm8hg_35211",
+        "to": "math_expr_my72m7ln_7392",
         "tp": "valIn1"
       },
       {
-        "from": "event_mxgsm8hg_35215",
-        "fp": "execOut",
-        "to": "aura_mxgsm8hg_35216",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgsm8hg_35218",
-        "fp": "boolOut",
-        "to": "aura_mxgsm8hg_35216",
-        "tp": "condIn"
-      },
-      {
-        "from": "let_var_mxgsm8hg_35220",
+        "from": "board_data_my72m7ln_7391",
         "fp": "varOut",
-        "to": "cond_compare_mxgsm8hg_35218",
+        "to": "math_expr_my72m7ln_7392",
+        "tp": "valIn2"
+      },
+      {
+        "from": "math_expr_my72m7ln_7392",
+        "fp": "varOut",
+        "to": "cond_compare_my72m7ln_7387",
         "tp": "leftIn"
       },
       {
-        "from": "aura_mxgsm8hg_35216",
+        "from": "event_my72m7ln_7384",
         "fp": "execOut",
-        "to": "action_mxgsm8hg_35222",
+        "to": "control_if_my72m7ln_7396",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "control_if_my72m7ln_7396",
+        "fp": "thenOut",
+        "to": "action_my72m7ln_7385",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my72m7ln_7396",
+        "fp": "nextOut",
+        "to": "control_if_my72m7ln_7386",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my72m7ln_7397",
+        "fp": "boolOut",
+        "to": "control_if_my72m7ln_7396",
+        "tp": "condIn"
+      },
+      {
+        "from": "board_data_my72m7ln_7399",
+        "fp": "varOut",
+        "to": "math_expr_my72m7ln_7400",
+        "tp": "valIn1"
+      },
+      {
+        "from": "board_data_my72m7ln_7398",
+        "fp": "varOut",
+        "to": "math_expr_my72m7ln_7400",
+        "tp": "valIn2"
+      },
+      {
+        "from": "math_expr_my72m7ln_7400",
+        "fp": "varOut",
+        "to": "cond_compare_my72m7ln_7397",
+        "tp": "leftIn"
+      },
+      {
+        "from": "event_my72m7ln_7390",
+        "fp": "execOut",
+        "to": "action_my72m7ln_7401",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my72nmsl_7493",
+        "fp": "filterOut",
+        "to": "ui_modal_my72nmsl_7492",
+        "tp": "secFilterIn_1"
+      },
+      {
+        "from": "ui_modal_my72nmsl_7492",
+        "fp": "execOut",
+        "to": "action_my72nmsl_7494",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my72nmsl_7492",
+        "fp": "secRes_1_targetOut",
+        "to": "action_my72nmsl_7494",
+        "tp": "targetIn"
+      },
+      {
+        "from": "control_if_my72m7ln_7386",
+        "fp": "thenOut",
+        "to": "ui_modal_my72nmsl_7492",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "zone_read_my72pqva_7615",
+        "fp": "varOut",
+        "to": "cond_compare_my72plqe_194",
+        "tp": "leftIn"
+      },
+      {
+        "from": "filter_my72nmsl_7493",
+        "fp": "filterOut",
+        "to": "zone_read_my72pqva_7615",
+        "tp": "filterIn"
+      },
+      {
+        "from": "cond_compare_my72plqe_194",
+        "fp": "boolOut",
+        "to": "cond_logic_my72q40u_7618",
+        "tp": "condIn1"
+      },
+      {
+        "from": "cond_compare_my72m7ln_7387",
+        "fp": "boolOut",
+        "to": "cond_logic_my72q40u_7618",
+        "tp": "condIn2"
+      },
+      {
+        "from": "cond_logic_my72q40u_7618",
+        "fp": "boolOut",
+        "to": "control_if_my72m7ln_7386",
+        "tp": "condIn"
+      },
+      {
+        "from": "action_my72m7ln_7401",
+        "fp": "goldOut",
+        "to": "cond_compare_my72y8ll_8631",
+        "tp": "leftIn"
+      },
+      {
+        "from": "cond_compare_my72y8ll_8631",
+        "fp": "boolOut",
+        "to": "control_if_my72xodh_8623",
+        "tp": "condIn"
+      },
+      {
+        "from": "action_my72m7ln_7401",
+        "fp": "execOut",
+        "to": "control_if_my72xodh_8623",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my72xodh_8623",
+        "fp": "thenOut",
+        "to": "action_my72zo4q_8842",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my72m7ln_7401",
+        "fp": "goldOut",
+        "to": "math_expr_my730972_8844",
+        "tp": "valIn1"
+      },
+      {
+        "from": "math_expr_my730972_8844",
+        "fp": "varOut",
+        "to": "action_my72zo4q_8842",
+        "tp": "valIn"
+      },
+      {
+        "from": "event_my731hfc_539",
+        "fp": "execOut",
+        "to": "aura_my732et3_9044",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "zone_read_my732qv8_752",
+        "fp": "varOut",
+        "to": "cond_compare_my732wwx_9046",
+        "tp": "leftIn"
+      },
+      {
+        "from": "filter_my72nmsl_7493",
+        "fp": "filterOut",
+        "to": "zone_read_my732qv8_752",
+        "tp": "filterIn"
+      },
+      {
+        "from": "cond_compare_my732wwx_9046",
+        "fp": "boolOut",
+        "to": "aura_my732et3_9044",
+        "tp": "condIn"
       }
     ]
-  },
-  "effect": "Change up to 2 of the enemy dice from gold cost to regular cost. Then, change the same number of your dice from regular cost to gold cost. If you have at least 3 dice with a gold cost, Cost(1): Soft deploy Ann, Right-hand Leader from your hand, Deck, or SY. Swap up to 3 of your used dice with your unused dice. If at least 2 dice with a gold cost are swapped, deal X damage to an enemy card in this lane. X is equal to double the number of dice with a gold cost that are swapped. Gain +2/+0 while you have an allied Ann, Right-hand Leader."
+  }
 }

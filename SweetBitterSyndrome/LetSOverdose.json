@@ -12,9 +12,6 @@
     {
       "id": "lets_overdose_play_1",
       "type": "Play",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
       "run": [
         {
           "action": "damage",
@@ -22,98 +19,196 @@
           "value": 2
         },
         {
-          "action": "damage",
-          "target": {
-            "select": "any_enemy_or_commander",
-            "pick_policy": "player",
-            "target_spec": {
-              "scope": {
-                "side": "enemy",
-                "kinds": [
-                  "unit",
-                  "building",
-                  "commander"
-                ],
-                "zones": [
-                  "board"
-                ]
-              },
-              "lane": {
-                "kind": "any"
-              },
-              "filter": {},
-              "pick": {
-                "policy": "player",
-                "count": 1
-              },
-              "order": {}
+          "action": "open_ui_modal",
+          "modalId": "ui_modal_my71aq5c_3779",
+          "uiSteps": [
+            {
+              "id": "sec_my71aus3_0_zmr",
+              "mode": "choice",
+              "options": [
+                {
+                  "index": 0,
+                  "label": "Deal 3 to an enemy card."
+                },
+                {
+                  "index": 1,
+                  "label": "Deal 3 to an enemy commander."
+                }
+              ]
             }
-          },
-          "value": 3
+          ],
+          "midChain": true
         },
         {
-          "action": "damage",
-          "target": {
-            "select": "all_enemies",
-            "target_spec": {
-              "scope": {
-                "side": "enemy",
-                "kinds": [
-                  "unit",
-                  "building"
-                ],
-                "zones": [
-                  "board"
+          "if": "context.choice_index == 0",
+          "then": [
+            {
+              "action": "open_ui_modal",
+              "modalId": "ui_modal_my7181s3_3511",
+              "uiSteps": [
+                {
+                  "id": "sec_my718bme_0_02d",
+                  "mode": "target",
+                  "exactCount": true,
+                  "targetSelector": {
+                    "select": "any_enemy",
+                    "pick_policy": "player",
+                    "target_spec": {
+                      "scope": {
+                        "side": "enemy",
+                        "kinds": [
+                          "unit",
+                          "building"
+                        ],
+                        "zones": [
+                          "board"
+                        ]
+                      },
+                      "lane": {
+                        "kind": "any"
+                      },
+                      "filter": {},
+                      "pick": {
+                        "policy": "player",
+                        "count": 1
+                      },
+                      "order": {}
+                    }
+                  }
+                }
+              ],
+              "midChain": true
+            },
+            {
+              "action": "damage",
+              "target": "enemy_in_lane",
+              "value": 3
+            },
+            {
+              "action": "damage",
+              "target": {
+                "select": "all_enemies",
+                "where": "target.type == 'UNIT'",
+                "target_spec": {
+                  "scope": {
+                    "side": "enemy",
+                    "kinds": [
+                      "unit"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "any"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "all"
+                  },
+                  "order": {}
+                },
+                "lane_filter": [
+                  {
+                    "kind": "same_lane",
+                    "refTarget": {
+                      "select": "all_allies",
+                      "where": "target.type == 'UNIT'",
+                      "target_spec": {
+                        "scope": {
+                          "side": "ally",
+                          "kinds": [
+                            "unit"
+                          ],
+                          "zones": [
+                            "board"
+                          ]
+                        },
+                        "lane": {
+                          "kind": "any"
+                        },
+                        "filter": {},
+                        "pick": {
+                          "policy": "all"
+                        },
+                        "order": {}
+                      },
+                      "group": "Sweet & Bitter Syndrome"
+                    }
+                  }
                 ]
               },
-              "lane": {
-                "kind": "any"
-              },
-              "filter": {},
-              "pick": {
-                "policy": "all"
-              },
-              "order": {}
-            },
-            "lane_filter": [
-              {
-                "kind": "same_lane",
-                "refTarget": {
-                  "select": "all_allies",
-                  "target_spec": {
-                    "scope": {
-                      "side": "ally",
-                      "kinds": [
-                        "unit",
-                        "building"
-                      ],
-                      "zones": [
-                        "board"
-                      ]
+              "value": 2
+            }
+          ],
+          "else": [
+            {
+              "if": "context.choice_index == 1",
+              "then": [
+                {
+                  "action": "damage",
+                  "target": "enemy_commander",
+                  "value": 3
+                },
+                {
+                  "action": "damage",
+                  "target": {
+                    "select": "all_enemies",
+                    "where": "target.type == 'UNIT'",
+                    "target_spec": {
+                      "scope": {
+                        "side": "enemy",
+                        "kinds": [
+                          "unit"
+                        ],
+                        "zones": [
+                          "board"
+                        ]
+                      },
+                      "lane": {
+                        "kind": "any"
+                      },
+                      "filter": {},
+                      "pick": {
+                        "policy": "all"
+                      },
+                      "order": {}
                     },
-                    "lane": {
-                      "kind": "any"
-                    },
-                    "filter": {},
-                    "pick": {
-                      "policy": "all"
-                    },
-                    "order": {}
+                    "lane_filter": [
+                      {
+                        "kind": "same_lane",
+                        "refTarget": {
+                          "select": "all_allies",
+                          "where": "target.type == 'UNIT'",
+                          "target_spec": {
+                            "scope": {
+                              "side": "ally",
+                              "kinds": [
+                                "unit"
+                              ],
+                              "zones": [
+                                "board"
+                              ]
+                            },
+                            "lane": {
+                              "kind": "any"
+                            },
+                            "filter": {},
+                            "pick": {
+                              "policy": "all"
+                            },
+                            "order": {}
+                          },
+                          "group": "Sweet & Bitter Syndrome"
+                        }
+                      }
+                    ]
                   },
-                  "group": "Sweet & Bitter Syndrome",
-                  "rules": [
-                    {
-                      "kind": "stat",
-                      "field": "base_cost",
-                      "op": "==",
-                      "value": 5
-                    }
-                  ]
+                  "value": 2
                 }
-              }
-            ]
-          },
-          "value": 2
+              ]
+            }
+          ]
         }
       ],
       "text": "Deal 2 damage to your commander, then deal 3 damage to an enemy. If you have allied Sweet & Bitter Syndrome with a cost of 5, deal 2 damage to all enemies in the same lane as them.",
@@ -122,14 +217,15 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "afvapt:1230",
+    "abilitiesHash": "o0aknj:2203",
     "nodes": [
       {
         "id": "event_my6bk6bk_5591",
         "kind": "event",
         "data": {
-          "abilityId": "lets_overdose_play_1",
           "category": "Play",
+          "text": "Deal 2 damage to your commander, then deal 3 damage to an enemy. If you have allied Sweet & Bitter Syndrome with a cost of 5, deal 2 damage to all enemies in the same lane as them.",
+          "abilityId": "lets_overdose_play_1",
           "triggerIgniteMode": "while_ignited",
           "triggerIgniteScope": "any",
           "triggerMinCount": 0,
@@ -138,8 +234,7 @@
           "triggerTurnOwner": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Deal 2 damage to your commander, then deal 3 damage to an enemy. If you have allied Sweet & Bitter Syndrome with a cost of 5, deal 2 damage to all enemies in the same lane as them."
+          "triggerMoveSource": "any"
         }
       },
       {
@@ -166,32 +261,6 @@
         }
       },
       {
-        "id": "action_my6bk6bk_5594",
-        "kind": "action",
-        "data": {
-          "actionType": "damage",
-          "target": "any_enemy_or_commander",
-          "value": 3,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "count": 3,
-          "targetSpec": {
-            "scope": {
-              "side": "enemy",
-              "kinds": [
-                "unit",
-                "building",
-                "commander"
-              ]
-            },
-            "pick": {
-              "policy": "player",
-              "count": 1
-            }
-          }
-        }
-      },
-      {
         "id": "action_my6bl7ix_5652",
         "kind": "action",
         "data": {
@@ -207,15 +276,8 @@
             "scope": {
               "side": "enemy",
               "kinds": [
-                "unit",
-                "building"
+                "unit"
               ]
-            },
-            "lane": {
-              "kind": "relative_slots",
-              "slots": {
-                "center": true
-              }
             },
             "pick": {
               "policy": "all"
@@ -231,8 +293,7 @@
             "scope": {
               "side": "ally",
               "kinds": [
-                "unit",
-                "building"
+                "unit"
               ]
             },
             "pick": {
@@ -265,6 +326,93 @@
         "data": {
           "laneUiMode": "relative"
         }
+      },
+      {
+        "id": "ui_modal_my7181s3_3511",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my718bme_0_02d",
+              "mode": "target",
+              "target": "any_enemy",
+              "minCount": 1,
+              "maxCount": 1,
+              "exactCount": true,
+              "targetSpec": {
+                "scope": {
+                  "side": "enemy",
+                  "kinds": [
+                    "unit",
+                    "building"
+                  ]
+                },
+                "pick": {
+                  "policy": "player",
+                  "count": 1
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_my718ksl_3513",
+        "kind": "action",
+        "data": {
+          "actionType": "damage",
+          "value": "3"
+        }
+      },
+      {
+        "id": "ui_modal_my71aq5c_3779",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "id": "sec_my71aus3_0_zmr",
+              "mode": "choice",
+              "optionLabels": [
+                "Deal 3 to an enemy card.",
+                "Deal 3 to an enemy commander."
+              ],
+              "minPick": 1,
+              "maxPick": 1,
+              "exactCount": true,
+              "resolveOrder": "selection"
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_my71bldw_698",
+        "kind": "action",
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_commander",
+          "value": "3",
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "commander"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "action_my71f7be_123",
+        "kind": "action",
+        "data": {
+          "actionType": "damage",
+          "value": "2"
+        }
       }
     ],
     "edges": [
@@ -272,20 +420,6 @@
         "from": "event_my6bk6bk_5591",
         "fp": "execOut",
         "to": "action_my6bk6bk_5592",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my6bk6bk_5592",
-        "fp": "execOut",
-        "to": "action_my6bk6bk_5594",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my6bk6bk_5594",
-        "fp": "execOut",
-        "to": "action_my6bl7ix_5652",
         "tp": "execIn",
         "exec": 1
       },
@@ -302,12 +436,6 @@
         "tp": "filterIn"
       },
       {
-        "from": "filter_my6bm0tj_5660",
-        "fp": "filterOut",
-        "to": "filter_my6bltcf_5658",
-        "tp": "filterIn"
-      },
-      {
         "from": "lane_filter_my6bnj0b_5729",
         "fp": "laneOut",
         "to": "target_select_my6blczc_5654",
@@ -318,6 +446,54 @@
         "fp": "targetOut",
         "to": "lane_filter_my6bnj0b_5729",
         "tp": "anchorIn"
+      },
+      {
+        "from": "ui_modal_my7181s3_3511",
+        "fp": "execOut",
+        "to": "action_my718ksl_3513",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my71aq5c_3779",
+        "fp": "optOut1",
+        "to": "ui_modal_my7181s3_3511",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my71aq5c_3779",
+        "fp": "optOut2",
+        "to": "action_my71bldw_698",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my6bk6bk_5592",
+        "fp": "execOut",
+        "to": "ui_modal_my71aq5c_3779",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my718ksl_3513",
+        "fp": "execOut",
+        "to": "action_my71f7be_123",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my71bldw_698",
+        "fp": "execOut",
+        "to": "action_my6bl7ix_5652",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_my6blczc_5654",
+        "fp": "targetOut",
+        "to": "action_my71f7be_123",
+        "tp": "targetIn"
       }
     ]
   }
