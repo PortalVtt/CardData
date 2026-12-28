@@ -13,9 +13,6 @@
     {
       "id": "book-of-burning_play_1",
       "type": "Play",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
       "run": [
         {
           "if": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1",
@@ -45,29 +42,95 @@
           ],
           "else": [
             {
-              "action": "open_ui_modal",
-              "modalId": "ui_modal_my7c29xa_9126",
-              "uiSteps": [
+              "action": "roll_dice",
+              "value": 1,
+              "roll_mode": "at_least",
+              "rollMode": "at_least",
+              "min_count": 1,
+              "minCount": 1
+            },
+            {
+              "action": "snapshot_data",
+              "snapshot_key": "snap_1",
+              "snapshot_mode": "value",
+              "metric": "value",
+              "value": "context.roll_gold_count"
+            },
+            {
+              "if": "snapshot.snap_1 >= 1",
+              "then": [
                 {
-                  "id": "sec_my7c2hnn_0_754",
-                  "mode": "coin_pick",
-                  "amountExpr": 10
+                  "action": "draw",
+                  "player": "self",
+                  "value": 1
                 }
-              ],
-              "midChain": true
+              ]
             },
             {
-              "action": "reroll_dice",
-              "count": "",
-              "diceFilter": "any",
-              "diceZone": "any",
-              "target": "self",
-              "save_dice_as": "d_action_my7c1ra5_9124"
+              "if": "snapshot.snap_1 >= 2",
+              "then": [
+                {
+                  "action": "heal",
+                  "target": "commander",
+                  "value": 2
+                }
+              ]
             },
             {
-              "action": "debug_log",
-              "label": "Debug",
-              "value": "dice_stat('gold_count', 'd_action_my7c1ra5_9124')"
+              "if": "snapshot.snap_1 >= 3",
+              "then": [
+                {
+                  "action": "draw",
+                  "player": "self",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "if": "snapshot.snap_1 >= 4",
+              "then": [
+                {
+                  "action": "buff",
+                  "target": {
+                    "select": "any_ally",
+                    "where": "target.type == 'UNIT'",
+                    "pick_policy": "player",
+                    "target_spec": {
+                      "scope": {
+                        "side": "ally",
+                        "kinds": [
+                          "unit"
+                        ],
+                        "zones": [
+                          "board"
+                        ]
+                      },
+                      "lane": {
+                        "kind": "any"
+                      },
+                      "filter": {},
+                      "pick": {
+                        "policy": "player",
+                        "count": 1
+                      },
+                      "order": {}
+                    }
+                  },
+                  "atk": 1,
+                  "hp": 1,
+                  "permanent": true
+                }
+              ]
+            },
+            {
+              "if": "snapshot.snap_1 >= 5",
+              "then": [
+                {
+                  "action": "damage",
+                  "target": "enemy_commander",
+                  "value": 2
+                }
+              ]
             }
           ]
         }
@@ -78,14 +141,15 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "lcxgnj:1350",
+    "abilitiesHash": "l6hvfi:1797",
     "nodes": [
       {
         "id": "event_my7c1b4l_9100",
         "kind": "event",
         "data": {
-          "abilityId": "book-of-burning_play_1",
           "category": "Play",
+          "text": "If you have a Book of Gamble in your SY, add it to your hand then void this card. If you don't have. Roll(1+): Active the following effects based on the amount of gold in the roll result. - least 1: Draw a card. - least 2: Heal 2 to your commander. - least 3: Draw a card - least 4: Target an allied unit, it gains +1/+1. - least 5: Deal 2 damage to a enemy commander.",
+          "abilityId": "book-of-burning_play_1",
           "triggerIgniteMode": "while_ignited",
           "triggerIgniteScope": "any",
           "triggerMinCount": 0,
@@ -94,19 +158,18 @@
           "triggerTurnOwner": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "If you have a Book of Gamble in your SY, add it to your hand then void this card. If you don't have. Roll(1+): Active the following effects based on the amount of gold in the roll result. - least 1: Draw a card. - least 2: Heal 2 to your commander. - least 3: Draw a card - least 4: Target an allied unit, it gains +1/+1. - least 5: Deal 2 damage to a enemy commander."
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "control_if_my7c1b4l_9101",
+        "id": "control_if_my7r5red_334",
         "kind": "control_if",
         "data": {
           "condition": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1"
         }
       },
       {
-        "id": "cond_compare_my7c1b4l_9103",
+        "id": "cond_compare_my7r5red_335",
         "kind": "cond_compare",
         "data": {
           "left": "0",
@@ -115,24 +178,24 @@
         }
       },
       {
-        "id": "zone_read_my7c1b4l_9105",
+        "id": "zone_read_my7r5red_336",
         "kind": "zone_read"
       },
       {
-        "id": "ui_modal_my7c1b4l_9107",
+        "id": "ui_modal_my7r5red_337",
         "kind": "ui_modal",
         "data": {
           "modalAction": "open",
           "title": "Pick Card",
           "sections": [
             {
-              "id": "sec_my78y446_0_50u",
-              "mode": "search",
+              "amountExpr": 1,
               "fromZone": "SCRAPYARD",
               "fromZones": [
                 "SCRAPYARD"
               ],
-              "amountExpr": 1,
+              "id": "sec_my78y446_0_50u",
+              "mode": "search",
               "countMode": "exact",
               "exactCount": true,
               "poolCardNames": "$expr:source.name",
@@ -142,7 +205,7 @@
         }
       },
       {
-        "id": "filter_my7c1b4l_9109",
+        "id": "filter_my7r5red_338",
         "kind": "filter",
         "data": {
           "filterOp": "name",
@@ -150,182 +213,472 @@
         }
       },
       {
-        "id": "board_data_my7c1b4l_9110",
+        "id": "board_data_my7r5red_339",
         "kind": "board_data",
         "data": {
           "field": "source.name"
         }
       },
       {
-        "id": "action_my7c1b4l_9113",
+        "id": "action_my7r5red_340",
         "kind": "action",
         "data": {
           "actionType": "move_zone",
-          "target": "searched_cards",
-          "value": 1,
           "fromZone": "SCRAPYARD",
+          "target": "searched_cards",
           "toZone": "HAND",
+          "costDelta": 0,
+          "value": 1,
           "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "costDelta": 0
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "action_my7c1b4l_9116",
+        "id": "action_my7r5red_341",
         "kind": "action",
         "data": {
           "actionType": "move_zone",
-          "value": 1,
           "fromZone": "SCRAPYARD",
           "toZone": "VOID",
+          "costDelta": 0,
+          "value": 1,
           "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "costDelta": 0
+          "batchArrival": "per_card"
         }
       },
       {
-        "id": "action_my7c1ra5_9124",
-        "kind": "action",
-        "data": {
-          "actionType": "reroll_dice",
-          "count": ""
-        }
-      },
-      {
-        "id": "ui_modal_my7c29xa_9126",
+        "id": "ui_modal_my7r5ree_346",
         "kind": "ui_modal",
         "data": {
           "modalAction": "open",
           "sections": [
             {
-              "id": "sec_my7c2hnn_0_754",
-              "mode": "coin_pick",
-              "coinAction": "select",
-              "amountExpr": "10",
-              "diceZone": "any",
-              "diceFilter": "any"
+              "id": "sec_my7b5p7e_0_exq",
+              "mode": "target",
+              "target": "all_allies",
+              "minCount": 1,
+              "maxCount": 1,
+              "exactCount": true,
+              "targetSpec": {
+                "scope": {
+                  "side": "ally",
+                  "kinds": [
+                    "unit"
+                  ]
+                },
+                "pick": {
+                  "policy": "all"
+                }
+              }
             }
           ]
         }
       },
       {
-        "id": "dice_read_my7c3npw_9130",
-        "kind": "dice_read",
+        "id": "action_my7r5ree_347",
+        "kind": "action",
         "data": {
-          "prop": "gold_count"
+          "actionType": "modify_attacks",
+          "value": "1"
         }
       },
       {
-        "id": "action_my7c3vzm_9132",
+        "id": "pay_my7rat58_372",
+        "kind": "pay",
+        "data": {
+          "costType": "roll",
+          "rollMode": "at_least"
+        }
+      },
+      {
+        "id": "snapshot_data_my7rcor5_376",
+        "kind": "snapshot_data",
+        "data": {
+          "snapshotMode": "value",
+          "metric": "value"
+        }
+      },
+      {
+        "id": "control_if_my7rd2cc_379",
+        "kind": "control_if"
+      },
+      {
+        "id": "cond_compare_my7rd6c3_381",
+        "kind": "cond_compare",
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "1"
+        }
+      },
+      {
+        "id": "action_my7re7ql_386",
         "kind": "action",
         "data": {
-          "actionType": "debug_log"
+          "actionType": "draw",
+          "value": "1"
+        }
+      },
+      {
+        "id": "control_if_my7rg8b4_88",
+        "kind": "control_if"
+      },
+      {
+        "id": "cond_compare_my7rgcee_522",
+        "kind": "cond_compare",
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "2"
+        }
+      },
+      {
+        "id": "control_if_my7rglev_392",
+        "kind": "control_if"
+      },
+      {
+        "id": "cond_compare_my7rgoso_309",
+        "kind": "cond_compare",
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "3"
+        }
+      },
+      {
+        "id": "cond_compare_my7rgypg_149",
+        "kind": "cond_compare",
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "4"
+        }
+      },
+      {
+        "id": "cond_compare_my7rh23r_550",
+        "kind": "cond_compare",
+        "data": {
+          "left": "0",
+          "op": ">=",
+          "right": "5"
+        }
+      },
+      {
+        "id": "control_if_my7rh6fq_879",
+        "kind": "control_if"
+      },
+      {
+        "id": "control_if_my7rh8oo_604",
+        "kind": "control_if"
+      },
+      {
+        "id": "action_my7rjcmk_370",
+        "kind": "action",
+        "data": {
+          "actionType": "draw",
+          "value": "1"
+        }
+      },
+      {
+        "id": "action_my7rjro1_482",
+        "kind": "action",
+        "data": {
+          "actionType": "heal",
+          "value": "2",
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "commander"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "action_my7rklkm_484",
+        "kind": "action",
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_commander",
+          "value": "2",
+          "targetSpec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "commander"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "action_my7rlaxg_486",
+        "kind": "action",
+        "data": {
+          "actionType": "buff",
+          "atk": "1",
+          "hp": "1"
+        }
+      },
+      {
+        "id": "target_select_my7rm3fz_489",
+        "kind": "target_select",
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "player",
+              "count": 1
+            }
+          }
         }
       }
     ],
     "edges": [
       {
-        "from": "event_my7c1b4l_9100",
-        "fp": "execOut",
-        "to": "control_if_my7c1b4l_9101",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_my7c1b4l_9103",
+        "from": "cond_compare_my7r5red_335",
         "fp": "boolOut",
-        "to": "control_if_my7c1b4l_9101",
+        "to": "control_if_my7r5red_334",
         "tp": "condIn"
       },
       {
-        "from": "zone_read_my7c1b4l_9105",
+        "from": "zone_read_my7r5red_336",
         "fp": "varOut",
-        "to": "cond_compare_my7c1b4l_9103",
+        "to": "cond_compare_my7r5red_335",
         "tp": "leftIn"
       },
       {
-        "from": "control_if_my7c1b4l_9101",
+        "from": "control_if_my7r5red_334",
         "fp": "thenOut",
-        "to": "ui_modal_my7c1b4l_9107",
+        "to": "ui_modal_my7r5red_337",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "board_data_my7c1b4l_9110",
+        "from": "board_data_my7r5red_339",
         "fp": "varOut",
-        "to": "filter_my7c1b4l_9109",
+        "to": "filter_my7r5red_338",
         "tp": "valIn"
       },
       {
-        "from": "filter_my7c1b4l_9109",
+        "from": "filter_my7r5red_338",
         "fp": "filterOut",
-        "to": "ui_modal_my7c1b4l_9107",
+        "to": "ui_modal_my7r5red_337",
         "tp": "filterIn"
       },
       {
-        "from": "ui_modal_my7c1b4l_9107",
+        "from": "ui_modal_my7r5red_337",
         "fp": "execOut",
-        "to": "action_my7c1b4l_9113",
+        "to": "action_my7r5red_340",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ui_modal_my7c1b4l_9107",
+        "from": "ui_modal_my7r5red_337",
         "fp": "targetOut",
-        "to": "action_my7c1b4l_9113",
+        "to": "action_my7r5red_340",
         "tp": "targetIn"
       },
       {
-        "from": "action_my7c1b4l_9113",
+        "from": "action_my7r5red_340",
         "fp": "execOut",
-        "to": "action_my7c1b4l_9116",
+        "to": "action_my7r5red_341",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "filter_my7c1b4l_9109",
+        "from": "filter_my7r5red_338",
         "fp": "filterOut",
-        "to": "zone_read_my7c1b4l_9105",
+        "to": "zone_read_my7r5red_336",
         "tp": "filterIn"
       },
       {
-        "from": "control_if_my7c1b4l_9101",
+        "from": "ui_modal_my7r5ree_346",
+        "fp": "execOut",
+        "to": "action_my7r5ree_347",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my7r5ree_346",
+        "fp": "targetOut",
+        "to": "action_my7r5ree_347",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_my7c1b4l_9100",
+        "fp": "execOut",
+        "to": "control_if_my7r5red_334",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my7r5red_334",
         "fp": "elseOut",
-        "to": "ui_modal_my7c29xa_9126",
+        "to": "pay_my7rat58_372",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ui_modal_my7c29xa_9126",
+        "from": "pay_my7rat58_372",
         "fp": "execOut",
-        "to": "action_my7c1ra5_9124",
+        "to": "snapshot_data_my7rcor5_376",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ui_modal_my7c29xa_9126",
-        "fp": "diceOut",
-        "to": "action_my7c1ra5_9124",
-        "tp": "diceIn"
-      },
-      {
-        "from": "action_my7c1ra5_9124",
-        "fp": "diceOut",
-        "to": "dice_read_my7c3npw_9130",
-        "tp": "diceIn"
-      },
-      {
-        "from": "action_my7c1ra5_9124",
-        "fp": "execOut",
-        "to": "action_my7c3vzm_9132",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "dice_read_my7c3npw_9130",
-        "fp": "varOut",
-        "to": "action_my7c3vzm_9132",
+        "from": "pay_my7rat58_372",
+        "fp": "rollGoldOut",
+        "to": "snapshot_data_my7rcor5_376",
         "tp": "valIn"
+      },
+      {
+        "from": "snapshot_data_my7rcor5_376",
+        "fp": "execOut",
+        "to": "control_if_my7rd2cc_379",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my7rd6c3_381",
+        "fp": "boolOut",
+        "to": "control_if_my7rd2cc_379",
+        "tp": "condIn"
+      },
+      {
+        "from": "snapshot_data_my7rcor5_376",
+        "fp": "valOut",
+        "to": "cond_compare_my7rd6c3_381",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_my7rd2cc_379",
+        "fp": "thenOut",
+        "to": "action_my7re7ql_386",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my7rd2cc_379",
+        "fp": "nextOut",
+        "to": "control_if_my7rg8b4_88",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my7rgcee_522",
+        "fp": "boolOut",
+        "to": "control_if_my7rg8b4_88",
+        "tp": "condIn"
+      },
+      {
+        "from": "cond_compare_my7rgoso_309",
+        "fp": "boolOut",
+        "to": "control_if_my7rglev_392",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_my7rg8b4_88",
+        "fp": "nextOut",
+        "to": "control_if_my7rglev_392",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my7rgypg_149",
+        "fp": "boolOut",
+        "to": "control_if_my7rh6fq_879",
+        "tp": "condIn"
+      },
+      {
+        "from": "cond_compare_my7rh23r_550",
+        "fp": "boolOut",
+        "to": "control_if_my7rh8oo_604",
+        "tp": "condIn"
+      },
+      {
+        "from": "control_if_my7rglev_392",
+        "fp": "nextOut",
+        "to": "control_if_my7rh6fq_879",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my7rh6fq_879",
+        "fp": "nextOut",
+        "to": "control_if_my7rh8oo_604",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "snapshot_data_my7rcor5_376",
+        "fp": "valOut",
+        "to": "cond_compare_my7rgcee_522",
+        "tp": "leftIn"
+      },
+      {
+        "from": "snapshot_data_my7rcor5_376",
+        "fp": "valOut",
+        "to": "cond_compare_my7rgoso_309",
+        "tp": "leftIn"
+      },
+      {
+        "from": "snapshot_data_my7rcor5_376",
+        "fp": "valOut",
+        "to": "cond_compare_my7rgypg_149",
+        "tp": "leftIn"
+      },
+      {
+        "from": "snapshot_data_my7rcor5_376",
+        "fp": "valOut",
+        "to": "cond_compare_my7rh23r_550",
+        "tp": "leftIn"
+      },
+      {
+        "from": "control_if_my7rglev_392",
+        "fp": "thenOut",
+        "to": "action_my7rjcmk_370",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my7rg8b4_88",
+        "fp": "thenOut",
+        "to": "action_my7rjro1_482",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my7rh8oo_604",
+        "fp": "thenOut",
+        "to": "action_my7rklkm_484",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "control_if_my7rh6fq_879",
+        "fp": "thenOut",
+        "to": "action_my7rlaxg_486",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "target_select_my7rm3fz_489",
+        "fp": "targetOut",
+        "to": "action_my7rlaxg_486",
+        "tp": "targetIn"
       }
     ]
   }
