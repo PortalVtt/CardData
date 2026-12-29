@@ -21,6 +21,11 @@
           "action": "heal",
           "target": {
             "select": "ally_cards",
+            "lane_filter": [
+              {
+                "kind": "same_lane"
+              }
+            ],
             "target_spec": {
               "scope": {
                 "side": "ally",
@@ -32,7 +37,7 @@
                 ]
               },
               "lane": {
-                "kind": "any"
+                "kind": "relative_slots"
               },
               "filter": {},
               "pick": {
@@ -51,88 +56,19 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "74spsk:426",
+    "abilitiesHash": "rlj5qg:474",
     "nodes": [
-      {
-        "id": "event_my7n1tkl_13401",
-        "kind": "event",
-        "data": {
-          "category": "Arrival",
-          "text": "Heal 3 HP to an allied unit in this lane.",
-          "abilityId": "sunset_beach_arrival_1",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "lane_read_my7n356q_13425",
-        "kind": "lane_read"
-      },
-      {
-        "id": "lane_filter_my7n3b3d_13427",
-        "kind": "lane_filter",
-        "data": {
-          "laneUiMode": "relative"
-        }
-      },
-      {
-        "id": "target_select_my7n4day_13465",
-        "kind": "target_select",
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "card"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "action_my7n5v4b_13536",
-        "kind": "action",
-        "data": {
-          "actionType": "heal"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"sunset_beach_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"lane_read"},
+      {"id":"n2","kind":"lane_filter","data":{"laneUiMode":"relative"}},
+      {"id":"n3","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["card"]},"lane":{"kind":"relative_slots"},"pick":{"policy":"all"}}}},
+      {"id":"n4","kind":"action","data":{"actionType":"heal"}}
     ],
     "edges": [
-      {
-        "from": "lane_filter_my7n3b3d_13427",
-        "fp": "laneOut",
-        "to": "lane_read_my7n356q_13425",
-        "tp": "laneIn"
-      },
-      {
-        "from": "event_my7n1tkl_13401",
-        "fp": "execOut",
-        "to": "action_my7n5v4b_13536",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "lane_read_my7n356q_13425",
-        "fp": "laneIndexOut",
-        "to": "action_my7n5v4b_13536",
-        "tp": "laneIndexIn"
-      },
-      {
-        "from": "target_select_my7n4day_13465",
-        "fp": "targetOut",
-        "to": "action_my7n5v4b_13536",
-        "tp": "targetIn"
-      }
+      ["n2","laneOut","n1","laneIn"],
+      ["n0","execOut","n4","execIn",1],
+      ["n1","laneIndexOut","n4","laneIndexIn"],
+      ["n3","targetOut","n4","targetIn"]
     ]
   }
 }

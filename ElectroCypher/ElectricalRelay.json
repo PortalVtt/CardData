@@ -15,9 +15,6 @@
     {
       "id": "electrical_relay_arrival_1",
       "type": "Arrival",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
       "run": [
         {
           "action": "counter",
@@ -32,10 +29,12 @@
       "id": "electrical_relay_reaction_3",
       "type": "Reaction",
       "trigger": "CounterEvent",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
       "triggerCounterDirection": "added",
+      "triggerLaneFilter": [
+        {
+          "kind": "adjacent"
+        }
+      ],
       "run": [
         {
           "action": "counter",
@@ -43,15 +42,13 @@
           "value": 1
         }
       ],
+      "no_prompt": true,
       "text": "When the allied Electro Cypher card in the adjacent lane of this card adds counters, add 1 counter to this card.",
       "textDisplayOnly": true
     },
     {
       "id": "kinetic_charger_action_2",
       "type": "Action",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
       "flags": [
         "Instant"
       ],
@@ -116,14 +113,15 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1sr9kwb:1795",
+    "abilitiesHash": "1v11y8z:1596",
     "nodes": [
       {
         "id": "event_my7q2zjp_7",
         "kind": "event",
         "data": {
-          "abilityId": "electrical_relay_arrival_1",
           "category": "Arrival",
+          "text": "Add 1 counters to this card.",
+          "abilityId": "electrical_relay_arrival_1",
           "triggerIgniteMode": "while_ignited",
           "triggerIgniteScope": "any",
           "triggerMinCount": 0,
@@ -132,8 +130,7 @@
           "triggerTurnOwner": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Add 1 counters to this card."
+          "triggerMoveSource": "any"
         }
       },
       {
@@ -149,9 +146,10 @@
         "id": "event_my7q2zjs_10",
         "kind": "event",
         "data": {
-          "abilityId": "electrical_relay_reaction_3",
           "category": "Reaction",
           "trigger": "CounterEvent",
+          "text": "When the allied Electro Cypher card in the adjacent lane of this card adds counters, add 1 counter to this card.",
+          "abilityId": "electrical_relay_reaction_3",
           "triggerIgniteMode": "while_ignited",
           "triggerIgniteScope": "any",
           "triggerMinCount": 0,
@@ -162,9 +160,9 @@
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
           "triggerMoveSource": "any",
-          "text": "When the allied Electro Cypher card in the adjacent lane of this card adds counters, add 1 counter to this card.",
           "triggerMinAmount": 1,
-          "useRequirePin": true
+          "useRequirePin": true,
+          "noPrompt": true
         }
       },
       {
@@ -180,11 +178,12 @@
         "id": "event_my7q2zjt_17",
         "kind": "event",
         "data": {
-          "abilityId": "kinetic_charger_action_2",
           "category": "Action",
           "flags": [
             "Instant"
           ],
+          "text": "Instant: Move all counters on this card to an allied Electro Cypher card.",
+          "abilityId": "kinetic_charger_action_2",
           "triggerIgniteMode": "while_ignited",
           "triggerIgniteScope": "any",
           "triggerMinCount": 0,
@@ -193,8 +192,7 @@
           "triggerTurnOwner": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Instant: Move all counters on this card to an allied Electro Cypher card."
+          "triggerMoveSource": "any"
         }
       },
       {
@@ -211,8 +209,6 @@
         "id": "target_select_my7q2zjt_20",
         "kind": "target_select",
         "data": {
-          "select": "self",
-          "where": "target.type == 'UNIT'",
           "targetSpec": {
             "scope": {
               "side": "self",
@@ -223,7 +219,9 @@
             "pick": {
               "policy": "all"
             }
-          }
+          },
+          "select": "self",
+          "where": "target.type == 'UNIT'"
         }
       },
       {
@@ -231,8 +229,8 @@
         "kind": "target_read",
         "data": {
           "readVariant": "value",
-          "sourceMode": "wired",
-          "prop": "counters"
+          "prop": "counters",
+          "sourceMode": "wired"
         }
       },
       {
@@ -243,13 +241,13 @@
           "title": "Pick Card",
           "sections": [
             {
-              "id": "sec_my5p2e7o_0_i4g",
-              "mode": "search",
+              "amountExpr": 1,
               "fromZone": "WIRED",
               "fromZones": [
                 "WIRED"
               ],
-              "amountExpr": 1,
+              "id": "sec_my5p2e7o_0_i4g",
+              "mode": "search",
               "countMode": "exact",
               "exactCount": true,
               "costFilterMode": "none"
@@ -303,8 +301,7 @@
           "actionType": "counter",
           "value": "neg(snapshot.c_before)",
           "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "count": null
+          "batchArrival": "per_card"
         }
       },
       {
@@ -327,8 +324,7 @@
           "target": "searched_cards",
           "value": "snapshot.c_before",
           "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "count": null
+          "batchArrival": "per_card"
         }
       },
       {

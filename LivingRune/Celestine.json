@@ -14,120 +14,13 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14387163468449191085/0AE776A6230289F7D9C9B2FB30FC897170B541B1/",
   "abilities": [
     {
-      "id": "celestine_arrival_1",
-      "type": "Arrival",
-      "textDisplayOnly": true,
-      "ui_steps": [
-        {
-          "id": "arr_pick",
-          "mode": "search",
-          "canSkip": true,
-          "optional": true,
-          "title": "Place up to 1 Living Rune unit(s) into Reserve",
-          "amountExpr": 1,
-          "minCount": 0,
-          "countMode": "up_to",
-          "upTo": true,
-          "fromZone": "HAND",
-          "searchPool": {
-            "type": "unit",
-            "group": "Living Rune"
-          }
-        }
-      ],
-      "run": [
-        {
-          "action": "search",
-          "step_id": "arr_pick",
-          "from_zone": "HAND",
-          "to_zone": "NONE",
-          "value": 1,
-          "count_mode": "up_to",
-          "up_to": true,
-          "search_pool": {
-            "type": "unit",
-            "group": "Living Rune"
-          }
-        },
-        {
-          "action": "move_zone",
-          "target": "search_step:arr_pick",
-          "to_zone": "RESERVE"
-        },
-        {
-          "action": "draw",
-          "player": "self",
-          "value": 1
-        }
-      ],
-      "text": "You can place a Living Rune unit from your hand to your reserve, then draw a card."
-    },
-    {
-      "id": "celestine_passive_2",
-      "type": "Passive",
-      "trigger": "ZoneTransfer",
-      "textDisplayOnly": true,
-      "run": [
-        {
-          "action": "grant_ability",
-          "target": "action_source",
-          "duration": "until_source_leaves_zone",
-          "granted_category": "Action",
-          "granted_ability": {
-            "id": "granted_res-grant_action_1",
-            "type": "Action",
-            "flags": [
-              "Innate",
-              "Instant"
-            ],
-            "run": [
-              {
-                "action": "draw",
-                "player": "self",
-                "value": 1
-              },
-              {
-                "action": "remove_ability",
-                "target": "self",
-                "match_mode": "self",
-                "remove_self": true,
-                "remove_scope": "granted_and_auras"
-              }
-            ],
-            "text": "Draw a card, then remove this effect.",
-            "textDisplayOnly": true
-          },
-          "granted_text": "Draw a card, then remove this effect.",
-          "run": [
-            {
-              "action": "draw",
-              "player": "self",
-              "value": 1
-            },
-            {
-              "action": "remove_ability",
-              "target": "self",
-              "match_mode": "self",
-              "remove_self": true,
-              "remove_scope": "granted_and_auras"
-            }
-          ]
-        }
-      ],
-      "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Action) Innate,Instant: Draw a card, then remove this effect.",
-      "triggerZoneScope": "self",
-      "triggerFromZone": "ANY",
-      "triggerToZone": "RESERVE",
-      "triggerBatchMode": "per_batch",
-      "triggerCausedByMode": "group",
-      "triggerCausedByGroup": "Living Rune",
-      "triggerCausedByType": "unit"
-    },
-    {
       "id": "celestine_unique_3",
       "type": "Unique",
       "trigger": "ZoneTransfer",
-      "textDisplayOnly": true,
+      "triggerZoneScope": "self",
+      "triggerFromZone": "BATTLEFIELD",
+      "triggerToZone": "ANY",
+      "triggerBatchMode": "per_batch",
       "ui_steps": [
         {
           "id": "uniq_pick",
@@ -184,323 +77,196 @@
         },
         {
           "action": "move_zone",
-          "target": "search_step:uniq_pick",
+          "target": "searched_cards",
           "to_zone": "DECK",
           "deck_position": "shuffle"
         }
       ],
       "text": "When this card leaves the battlefield, you must shuffle a Living Rune unit from your reserve that was placed by this card's effect into your Deck.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "celestine_arrival_1",
+      "type": "Arrival",
+      "require": "target_count('json:\"self\"') >= 2",
+      "ui_steps": [
+        {
+          "id": "sec_my8gqda7_0_2uu",
+          "mode": "search",
+          "amountExpr": 1,
+          "exactCount": true,
+          "targetSelector": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "HAND"
+            ],
+            "search_pool": {
+              "group": "Living Rune",
+              "type": "unit",
+              "exclude_self": true
+            }
+          },
+          "fromZone": "WIRED",
+          "searchPool": {
+            "type": "unit",
+            "group": "Living Rune"
+          }
+        }
+      ],
+      "run": [
+        {
+          "action": "search",
+          "step_id": "sec_my8gqda7_0_2uu",
+          "from_zone": "WIRED",
+          "target": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "HAND"
+            ],
+            "search_pool": {
+              "group": "Living Rune",
+              "type": "unit",
+              "exclude_self": true
+            }
+          },
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "unit",
+            "group": "Living Rune"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "RESERVE",
+          "reserve_slot_mode": "ask"
+        },
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        }
+      ],
+      "text": "You can place a Living Rune unit from your hand to your reserve, then draw a card.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "celestine_passive_2",
+      "type": "Passive",
+      "trigger": "ZoneTransfer",
       "triggerZoneScope": "self",
-      "triggerFromZone": "BATTLEFIELD",
-      "triggerToZone": "ANY",
-      "triggerBatchMode": "per_batch"
+      "triggerFromZone": "ANY",
+      "triggerToZone": "RESERVE",
+      "triggerBatchMode": "per_batch",
+      "triggerCausedByMode": "group",
+      "triggerCausedByGroup": "Living Rune",
+      "triggerCausedByType": "unit",
+      "run": [
+        {
+          "action": "grant_ability",
+          "target": "action_source",
+          "duration": "until_source_leaves_zone",
+          "granted_category": "Action",
+          "granted_ability": {
+            "id": "granted_res-grant_action_1",
+            "type": "Action",
+            "flags": [
+              "Innate",
+              "Instant"
+            ],
+            "run": [
+              {
+                "action": "draw",
+                "player": "self",
+                "value": 1
+              },
+              {
+                "action": "remove_ability",
+                "target": "self",
+                "match_mode": "self",
+                "remove_self": true,
+                "ability_category": "Passive",
+                "remove_scope": "granted_and_auras"
+              }
+            ],
+            "text": "Draw a card, then remove this effect.",
+            "textDisplayOnly": true
+          },
+          "granted_text": "Draw a card, then remove this effect.",
+          "run": [
+            {
+              "action": "draw",
+              "player": "self",
+              "value": 1
+            },
+            {
+              "action": "remove_ability",
+              "target": "self",
+              "match_mode": "self",
+              "remove_self": true,
+              "ability_category": "Passive",
+              "remove_scope": "granted_and_auras"
+            }
+          ]
+        }
+      ],
+      "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Action) Innate,Instant: Draw a card, then remove this effect.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1aiytxl:3046",
+    "abilitiesHash": "ept6h1:3337",
     "nodes": [
-      {
-        "id": "arr_ev",
-        "kind": "event",
-        "x": 40,
-        "y": 40,
-        "data": {
-          "abilityId": "celestine_arrival_1",
-          "category": "Arrival",
-          "text": "You can place a Living Rune unit from your hand to your reserve, then draw a card."
-        }
-      },
-      {
-        "id": "arr_pick",
-        "kind": "ui_prompt",
-        "x": 380,
-        "y": 40,
-        "data": {
-          "promptMode": "search",
-          "fromZone": "HAND",
-          "fromZones": [
-            "HAND"
-          ],
-          "filterType": "unit",
-          "filterGroup": "Living Rune",
-          "amountExpr": "1",
-          "countMode": "up_to",
-          "upTo": true,
-          "canSkip": true,
-          "title": "Place up to 1 Living Rune unit(s) into Reserve"
-        }
-      },
-      {
-        "id": "arr_mv",
-        "kind": "action",
-        "x": 740,
-        "y": 40,
-        "data": {
-          "actionType": "move_zone",
-          "target": "searched_cards",
-          "toZone": "RESERVE"
-        }
-      },
-      {
-        "id": "arr_draw",
-        "kind": "action",
-        "x": 1080,
-        "y": 40,
-        "data": {
-          "actionType": "draw",
-          "value": 1
-        }
-      },
-      {
-        "id": "res_ev",
-        "kind": "event",
-        "x": 40,
-        "y": 420,
-        "data": {
-          "abilityId": "celestine_passive_2",
-          "category": "Passive",
-          "trigger": "ZoneTransfer",
-          "triggerToZone": "RESERVE",
-          "triggerCausedByGroup": "Living Rune",
-          "triggerCausedByType": "unit",
-          "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Action) Innate,Instant: Draw a card, then remove this effect."
-        }
-      },
-      {
-        "id": "res_grant",
-        "kind": "action",
-        "x": 380,
-        "y": 420,
-        "data": {
-          "actionType": "grant_ability",
-          "grantMode": "grant",
-          "duration": "until_source_leaves_zone",
-          "grantedCategory": "Action",
-          "grantedTrigger": ""
-        }
-      },
-      {
-        "id": "res_gev",
-        "kind": "event",
-        "x": 740,
-        "y": 420,
-        "data": {
-          "category": "Action",
-          "flags": [
-            "Innate",
-            "Instant"
-          ],
-          "text": "Draw a card, then remove this effect."
-        }
-      },
-      {
-        "id": "res_draw",
-        "kind": "action",
-        "x": 1060,
-        "y": 420,
-        "data": {
-          "actionType": "draw",
-          "value": 1
-        }
-      },
-      {
-        "id": "res_rm",
-        "kind": "action",
-        "x": 1380,
-        "y": 420,
-        "data": {
-          "actionType": "remove_ability",
-          "matchMode": "self",
-          "removeSelf": true
-        }
-      },
-      {
-        "id": "uniq_ev",
-        "kind": "event",
-        "x": 40,
-        "y": 760,
-        "data": {
-          "abilityId": "celestine_unique_3",
-          "category": "Unique",
-          "trigger": "ZoneTransfer",
-          "triggerFromZone": "BATTLEFIELD",
-          "triggerToZone": "ANY",
-          "text": "When this card leaves the battlefield, you must shuffle a Living Rune unit from your reserve that was placed by this card's effect into your Deck."
-        }
-      },
-      {
-        "id": "uniq_prov",
-        "kind": "filter",
-        "x": 40,
-        "y": 960,
-        "data": {
-          "filterOp": "provenance"
-        }
-      },
-      {
-        "id": "uniq_grp",
-        "kind": "filter",
-        "x": 320,
-        "y": 960,
-        "data": {
-          "filterOp": "group",
-          "group": "Living Rune"
-        }
-      },
-      {
-        "id": "uniq_typ",
-        "kind": "filter",
-        "x": 600,
-        "y": 960,
-        "data": {
-          "filterOp": "type"
-        }
-      },
-      {
-        "id": "uniq_pool",
-        "kind": "search_pool",
-        "x": 1160,
-        "y": 960,
-        "data": {
-          "fromZone": "RESERVE",
-          "fromZones": [
-            "RESERVE"
-          ]
-        }
-      },
-      {
-        "id": "uniq_pick",
-        "kind": "ui_prompt",
-        "x": 440,
-        "y": 760,
-        "data": {
-          "promptMode": "search",
-          "fromZone": "WIRED",
-          "amountExpr": "1",
-          "countMode": "exact",
-          "exactCount": true,
-          "title": "Shuffle 1 Living Rune into Deck"
-        }
-      },
-      {
-        "id": "uniq_act1",
-        "kind": "action",
-        "x": 860,
-        "y": 760,
-        "data": {
-          "actionType": "move_zone",
-          "toZone": "DECK"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"celestine_arrival_1","useRequirePin":true}},
+      {"id":"n1","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","toZone":"RESERVE","reserveSlotMode":"ask"}},
+      {"id":"n2","kind":"action","data":{"actionType":"draw","value":1}},
+      {"id":"n3","kind":"event","data":{"category":"Passive","trigger":"ZoneTransfer","triggerToZone":"RESERVE","abilityId":"celestine_passive_2","triggerCausedByGroup":"Living Rune","triggerCausedByType":"unit","triggerCausedByMode":"group"}},
+      {"id":"res_grant","kind":"action","data":{"actionType":"grant_ability","grantMode":"grant","grantedCategory":"Action","grantedTrigger":"","duration":"until_source_leaves_zone"}},
+      {"id":"n4","kind":"event","data":{"category":"Action","flags":["Innate","Instant"],"text":"Draw a card, then remove this effect."}},
+      {"id":"n5","kind":"action","data":{"actionType":"draw","value":1}},
+      {"id":"n6","kind":"action","data":{"actionType":"remove_ability","matchMode":"self","abilityCategory":"Passive","removeSelf":true}},
+      {"id":"n7","kind":"event","data":{"category":"Unique","trigger":"ZoneTransfer","triggerFromZone":"BATTLEFIELD","triggerToZone":"ANY","abilityId":"celestine_unique_3"}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"provenance"}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"group","group":"Living Rune"}},
+      {"id":"n10","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n11","kind":"search_pool","data":{"fromZone":"RESERVE","fromZones":["RESERVE"]}},
+      {"id":"uniq_pick","kind":"ui_prompt","data":{"promptMode":"search","fromZone":"WIRED","amountExpr":"1","countMode":"exact","exactCount":true,"title":"Shuffle 1 Living Rune into Deck"}},
+      {"id":"n12","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}},
+      {"id":"n13","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"fromZone":"HAND","fromZones":["HAND"],"filterType":"unit","filterGroup":"Living Rune","id":"sec_my8gqda7_0_2uu","mode":"search"}]}},
+      {"id":"n14","kind":"search_pool","data":{"fromZone":"HAND","fromZones":["HAND"],"poolGroup":"Living Rune"}},
+      {"id":"n15","kind":"filter","data":{"filterOp":"exclude"}},
+      {"id":"n16","kind":"cond_compare","data":{"op":">=","right":"2"}}
     ],
     "edges": [
-      {
-        "from": "arr_ev",
-        "fp": "execOut",
-        "to": "arr_pick",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "arr_pick",
-        "fp": "execOut",
-        "to": "arr_mv",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "arr_pick",
-        "fp": "targetOut",
-        "to": "arr_mv",
-        "tp": "targetIn"
-      },
-      {
-        "from": "arr_mv",
-        "fp": "execOut",
-        "to": "arr_draw",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "res_ev",
-        "fp": "execOut",
-        "to": "res_grant",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "res_ev",
-        "fp": "sourceOut",
-        "to": "res_grant",
-        "tp": "targetIn"
-      },
-      {
-        "from": "res_grant",
-        "fp": "grantOut",
-        "to": "res_gev",
-        "tp": "grantIn",
-        "exec": 1
-      },
-      {
-        "from": "res_gev",
-        "fp": "execOut",
-        "to": "res_draw",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "res_draw",
-        "fp": "execOut",
-        "to": "res_rm",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "uniq_prov",
-        "fp": "filterOut",
-        "to": "uniq_grp",
-        "tp": "filterIn"
-      },
-      {
-        "from": "uniq_grp",
-        "fp": "filterOut",
-        "to": "uniq_typ",
-        "tp": "filterIn"
-      },
-      {
-        "from": "uniq_typ",
-        "fp": "filterOut",
-        "to": "uniq_pool",
-        "tp": "filterIn"
-      },
-      {
-        "from": "uniq_ev",
-        "fp": "execOut",
-        "to": "uniq_pick",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "uniq_pool",
-        "fp": "targetOut",
-        "to": "uniq_pick",
-        "tp": "targetIn"
-      },
-      {
-        "from": "uniq_pick",
-        "fp": "execOut",
-        "to": "uniq_act1",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "uniq_pick",
-        "fp": "targetOut",
-        "to": "uniq_act1",
-        "tp": "targetIn"
-      }
+      ["n1","execOut","n2","execIn",1],
+      ["n3","execOut","res_grant","execIn",1],
+      ["n3","sourceOut","res_grant","targetIn"],
+      ["res_grant","grantOut","n4","grantIn",1],
+      ["n4","execOut","n5","execIn",1],
+      ["n5","execOut","n6","execIn",1],
+      ["n9","filterOut","n10","filterIn"],
+      ["n7","execOut","uniq_pick","execIn",1],
+      ["n11","targetOut","uniq_pick","targetIn"],
+      ["uniq_pick","execOut","n12","execIn",1],
+      ["uniq_pick","targetOut","n12","targetIn"],
+      ["n13","execOut","n1","execIn",1],
+      ["n13","targetOut","n1","targetIn"],
+      ["n10","filterOut","n8","filterIn"],
+      ["n8","filterOut","n11","filterIn"],
+      ["n15","filterOut","n14","filterIn"],
+      ["n10","filterOut","n15","filterIn"],
+      ["n16","boolOut","n0","condIn"],
+      ["n14","targetOut","n13","targetIn"],
+      ["n0","execOut","n13","execIn",1],
+      ["n14","countOut","n16","leftIn"]
     ]
   },
-  "effect": "You can place a Living Rune unit from your hand to your reserve, then draw a card. When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Action) Innate,Instant: Draw a card, then remove this effect. When this card leaves the battlefield, you must shuffle a Living Rune unit from your reserve that was placed by this card's effect into your Deck."
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Rosalie"}},"p":{"hp":20,"g":4,"h":["Rosalie","Rubina","Trainee Warrior"],"rs":["Rosalie","Rubina"],"sy":["Trainee Warrior","Berserker"],"d":["Rosalie","Rubina","Opaline","Azuria"]},"e":{"hp":25},"in":{"og":1,"ps":[0]}}
+  }
 }
