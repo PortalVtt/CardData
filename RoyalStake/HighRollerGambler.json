@@ -17,77 +17,149 @@
       "id": "hrg_action_1",
       "type": "Action",
       "textDisplayOnly": true,
-      "pay": {
-        "roll": 1,
-        "forced": true
-      },
       "run": [
         {
+          "if": "commander.unused_dice_count + commander.used_dice_count <= 8",
+          "then": [
+            {
+              "action": "gain_die",
+              "tier": 1,
+              "value": 2,
+              "zone": "used",
+              "temporary": false
+            },
+            {
+              "action": "grant_ability",
+              "target": "ally_unit",
+              "duration": "turn",
+              "granted_category": "System",
+              "steps": [
+                {
+                  "action": "void_die",
+                  "value": "context.selected_coins_count"
+                }
+              ],
+              "granted_ability": {
+                "id": "granted_action-my8kj9wu-20_system_1",
+                "type": "System",
+                "trigger": "EndOfTurn",
+                "zone_move": {
+                  "from": "Battlefield",
+                  "fromZones": [
+                    "Battlefield",
+                    "Hand",
+                    "Reserve",
+                    "Scrapyard",
+                    "Void"
+                  ]
+                },
+                "ui_steps": [
+                  {
+                    "id": "sec_0_my8jnhi7_344",
+                    "mode": "coin_pick",
+                    "title": "Choose to remove 2 dice.",
+                    "amountExpr": 2
+                  }
+                ],
+                "run": [
+                  {
+                    "action": "void_die",
+                    "value": "context.selected_coins_count"
+                  }
+                ],
+                "text": "Choose to remove 2 dice.",
+                "textDisplayOnly": true
+              },
+              "granted_trigger": "EndOfTurn",
+              "granted_text": "Choose to remove 2 dice.",
+              "run": [
+                {
+                  "action": "void_die",
+                  "value": "context.selected_coins_count"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "action": "roll_dice",
+          "value": 1,
+          "roll_mode": "at_least",
+          "rollMode": "at_least",
+          "min_count": 1,
+          "minCount": 1
+        },
+        {
           "action": "damage",
-          "target": "enemy_in_lane",
-          "value": 1
+          "target": {
+            "select": "all_enemies",
+            "lane_filter": [
+              {
+                "kind": "same_lane"
+              }
+            ],
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit",
+                  "building"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "same"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          },
+          "value": "context.roll_gold_count"
         }
       ],
       "text": "You can gain 2 used T1 dice, then at the end of this turn you must remove 2 of your dice. Roll(1+): Deals damage to an enemy card in this lane equal to gold in the roll result."
     }
   ],
+  "effect": "You can gain 2 used T1 dice, then at the end of this turn you must remove 2 of your dice. Roll(1+): Deals damage to an enemy card in this lane equal to gold in the roll result.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "ejoafy:351",
+    "abilitiesHash": "1w2vjvj:1537",
     "nodes": [
-      {
-        "id": "event_mxgtemho_3739",
-        "kind": "event",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "abilityId": "hrg_action_1",
-          "category": "Action",
-          "text": "(Action) You can gain 2 used T1 dice, then at the end of this turn you must remove 2 of your dice. Roll(1+): Deals damage to an enemy card in this lane equal to gold in the roll result."
-        }
-      },
-      {
-        "id": "pay_mxgtemho_3740",
-        "kind": "pay",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "costType": "roll",
-          "amount": 1
-        }
-      },
-      {
-        "id": "action_mxgtemho_3742",
-        "kind": "action",
-        "x": 800,
-        "y": 64,
-        "data": {
-          "actionType": "damage",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"hrg_action_1","category":"Action","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"gain_die","value":"2","dieZone":"used"}},
+      {"id":"n2","kind":"control_if"},
+      {"id":"n3","kind":"cond_compare","data":{"right":"8"}},
+      {"id":"n4","kind":"board_data","data":{"field":"commander.unused_dice_count"}},
+      {"id":"n5","kind":"board_data"},
+      {"id":"n6","kind":"math_expr"},
+      {"id":"action_my8kj9wu_20","kind":"action","data":{"actionType":"grant_ability","grantMode":"grant","grantedCategory":"System","grantedTrigger":"","grantedEvent":{"category":"System","trigger":"","flags":[],"text":"","triggerFilterType":"","triggerFilterSide":"","triggerFilterGroup":"","triggerFilterName":"","triggerFilterNameMode":"","triggerFilterCostOp":"","triggerFilterCost":"","triggerFilterLane":"","triggerFilterArrival":"","triggerExcludeSelf":false,"triggerPhases":[],"triggerTurnOwner":"any","fromZone":"","toZone":"","conditionalInnateCostType":"","conditionalInnateCostAmount":1,"restrictGroup":"","autoRemoveAfterResolve":false}}},
+      {"id":"n7","kind":"event","data":{"category":"System","trigger":"EndOfTurn","fromZone":"Battlefield","text":"Choose to remove 2 dice.","triggerTurnOwner":"any","fromZones":["Battlefield","Hand","Reserve","Scrapyard","Void"]}},
+      {"id":"n8","kind":"ui_modal","data":{"modalAction":"open","title":"Choose to remove 2 dice.","sections":[{"amountExpr":"2","id":"sec_0_my8jnhi7_344","mode":"coin_pick","coinAction":"select","diceZone":"any","diceFilter":"any"}]}},
+      {"id":"n9","kind":"action","data":{"actionType":"void_die","value":"2"}},
+      {"id":"n10","kind":"action","data":{"actionType":"damage","target":"all_enemies","targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"lane":{"kind":"same"},"pick":{"policy":"all"}}}},
+      {"id":"n11","kind":"pay","data":{"costType":"roll","rollMode":"at_least"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgtemho_3739",
-        "fp": "execOut",
-        "to": "pay_mxgtemho_3740",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgtemho_3740",
-        "fp": "execOut",
-        "to": "action_mxgtemho_3742",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n3","boolOut","n2","condIn"],
+      ["n4","varOut","n6","valIn1"],
+      ["n5","varOut","n6","valIn2"],
+      ["n6","varOut","n3","leftIn"],
+      ["n2","thenOut","n1","execIn",1],
+      ["action_my8kj9wu_20","grantOut","n7","grantIn",1],
+      ["n1","execOut","action_my8kj9wu_20","execIn",1],
+      ["n7","execOut","n8","execIn",1],
+      ["n8","execOut","n9","execIn",1],
+      ["n8","diceOut","n9","diceIn"],
+      ["n8","varOut","n9","valIn"],
+      ["n0","execOut","n2","execIn",1],
+      ["n2","nextOut","n11","execIn",1],
+      ["n11","execOut","n10","execIn",1],
+      ["n11","rollGoldOut","n10","valIn"]
     ]
-  },
-  "effect": "You can gain 2 used T1 dice, then at the end of this turn you must remove 2 of your dice. Roll(1+): Deals damage to an enemy card in this lane equal to gold in the roll result."
+  }
 }

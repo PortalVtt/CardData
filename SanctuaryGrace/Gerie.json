@@ -16,6 +16,7 @@
     {
       "id": "gerie_arrival_1",
       "type": "Arrival",
+      "textDisplayOnly": true,
       "run": [
         {
           "if": "context.holding_overgold >= 1",
@@ -35,17 +36,17 @@
           ]
         }
       ],
-      "text": "Heal 1 HP to this card. Overgold(1): Heal 2 HP instead.",
-      "textDisplayOnly": true
+      "text": "Heal 1 HP to this card. Overgold(1): Heal 2 HP instead."
     },
     {
       "id": "gerie_reaction_2",
       "type": "Reaction",
       "trigger": "CardHealed",
-      "triggerHealScope": "self",
       "flags": [
         "Repeat"
       ],
+      "no_prompt": true,
+      "textDisplayOnly": true,
       "require": "context.overheal_amount >= 1",
       "run": [
         {
@@ -54,163 +55,33 @@
           "value": "context.overheal_amount"
         }
       ],
-      "no_prompt": true,
       "text": "Repeat: If this card is overhealed, Deal X damage to an enemy card in this lane. X is equal to the amount of excess healing.",
-      "textDisplayOnly": true
+      "triggerHealScope": "self"
     }
   ],
+  "effect": "Heal 1 HP to this card. Overgold(1): Heal 2 HP instead. Repeat: If this card is overhealed, Deal X damage to an enemy card in this lane. X is equal to the amount of excess healing.",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "14pwrsc:698",
     "nodes": [
-      {
-        "id": "event_my7mu5ck_13128",
-        "kind": "event",
-        "data": {
-          "category": "Arrival",
-          "text": "Heal 1 HP to this card. Overgold(1): Heal 2 HP instead.",
-          "abilityId": "gerie_arrival_1",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "control_if_my7mu5ck_13129",
-        "kind": "control_if",
-        "data": {
-          "condition": "context.holding_overgold >= 1"
-        }
-      },
-      {
-        "id": "overgold_hold_check_my7mu5cl_13131",
-        "kind": "overgold_hold_check"
-      },
-      {
-        "id": "action_my7mu5cl_13133",
-        "kind": "action",
-        "data": {
-          "actionType": "heal",
-          "target": "self",
-          "value": 2,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "count": 2
-        }
-      },
-      {
-        "id": "action_my7mu5cl_13135",
-        "kind": "action",
-        "data": {
-          "actionType": "heal",
-          "target": "self",
-          "value": 1,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card"
-        }
-      },
-      {
-        "id": "event_my7mu5cl_13137",
-        "kind": "event",
-        "data": {
-          "category": "Reaction",
-          "trigger": "CardHealed",
-          "flags": [
-            "Repeat"
-          ],
-          "text": "Repeat: If this card is overhealed, Deal X damage to an enemy card in this lane. X is equal to the amount of excess healing.",
-          "abilityId": "gerie_reaction_2",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "triggerMinAmount": 1,
-          "noPrompt": true,
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "action_my7mu5cl_13138",
-        "kind": "action",
-        "data": {
-          "actionType": "damage",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card"
-        }
-      },
-      {
-        "id": "cond_compare_my7muy48_13142",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      }
+      {"id":"event_my7mu5ck_13128","kind":"event","data":{"category":"Arrival","text":"Heal 1 HP to this card. Overgold(1): Heal 2 HP instead.","abilityId":"gerie_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any"}},
+      {"id":"control_if_my7mu5ck_13129","kind":"control_if","data":{"condition":"context.holding_overgold >= 1"}},
+      {"id":"overgold_hold_check_my7mu5cl_13131","kind":"overgold_hold_check"},
+      {"id":"action_my7mu5cl_13133","kind":"action","data":{"actionType":"heal","target":"self","value":2,"destinationLane":"same_lane","batchArrival":"per_card","count":2}},
+      {"id":"action_my7mu5cl_13135","kind":"action","data":{"actionType":"heal","target":"self","value":1,"destinationLane":"same_lane","batchArrival":"per_card"}},
+      {"id":"event_my7mu5cl_13137","kind":"event","data":{"category":"Reaction","trigger":"CardHealed","flags":["Repeat"],"text":"Repeat: If this card is overhealed, Deal X damage to an enemy card in this lane. X is equal to the amount of excess healing.","abilityId":"gerie_reaction_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","triggerMinAmount":1,"noPrompt":true,"useRequirePin":true}},
+      {"id":"action_my7mu5cl_13138","kind":"action","data":{"actionType":"damage","destinationLane":"same_lane","batchArrival":"per_card"}},
+      {"id":"cond_compare_my7muy48_13142","kind":"cond_compare","data":{"op":">=","right":"1"}}
     ],
     "edges": [
-      {
-        "from": "event_my7mu5ck_13128",
-        "fp": "execOut",
-        "to": "control_if_my7mu5ck_13129",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "overgold_hold_check_my7mu5cl_13131",
-        "fp": "boolOut",
-        "to": "control_if_my7mu5ck_13129",
-        "tp": "condIn"
-      },
-      {
-        "from": "control_if_my7mu5ck_13129",
-        "fp": "thenOut",
-        "to": "action_my7mu5cl_13133",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "control_if_my7mu5ck_13129",
-        "fp": "elseOut",
-        "to": "action_my7mu5cl_13135",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_my7mu5cl_13137",
-        "fp": "execOut",
-        "to": "action_my7mu5cl_13138",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_my7mu5cl_13137",
-        "fp": "overhealOut",
-        "to": "cond_compare_my7muy48_13142",
-        "tp": "leftIn"
-      },
-      {
-        "from": "cond_compare_my7muy48_13142",
-        "fp": "boolOut",
-        "to": "event_my7mu5cl_13137",
-        "tp": "condIn"
-      },
-      {
-        "from": "event_my7mu5cl_13137",
-        "fp": "overhealOut",
-        "to": "action_my7mu5cl_13138",
-        "tp": "valIn"
-      }
+      {"from":"event_my7mu5ck_13128","fp":"execOut","to":"control_if_my7mu5ck_13129","tp":"execIn","exec":1},
+      {"from":"overgold_hold_check_my7mu5cl_13131","fp":"boolOut","to":"control_if_my7mu5ck_13129","tp":"condIn"},
+      {"from":"control_if_my7mu5ck_13129","fp":"thenOut","to":"action_my7mu5cl_13133","tp":"execIn","exec":1},
+      {"from":"control_if_my7mu5ck_13129","fp":"elseOut","to":"action_my7mu5cl_13135","tp":"execIn","exec":1},
+      {"from":"event_my7mu5cl_13137","fp":"execOut","to":"action_my7mu5cl_13138","tp":"execIn","exec":1},
+      {"from":"event_my7mu5cl_13137","fp":"overhealOut","to":"cond_compare_my7muy48_13142","tp":"leftIn"},
+      {"from":"cond_compare_my7muy48_13142","fp":"boolOut","to":"event_my7mu5cl_13137","tp":"condIn"},
+      {"from":"event_my7mu5cl_13137","fp":"overhealOut","to":"action_my7mu5cl_13138","tp":"valIn"}
     ]
   }
 }

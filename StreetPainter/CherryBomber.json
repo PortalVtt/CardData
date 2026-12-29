@@ -16,7 +16,6 @@
     {
       "id": "cherry_bomber_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "require": "context.holding_overgold >= 1",
       "run": [
         {
@@ -25,13 +24,17 @@
           "value": 2
         }
       ],
-      "text": "Overgold(1): Deal 2 damage to an enemy unit in this lane."
+      "text": "Overgold(1): Deal 2 damage to an enemy unit in this lane.",
+      "textDisplayOnly": true
     },
     {
       "id": "cherry_bomber_reaction_2",
       "type": "Reaction",
       "trigger": "CardDestroyed",
-      "textDisplayOnly": true,
+      "triggerDestroyScope": "any",
+      "triggerDestroyCause": "any",
+      "triggerDestroySourceSide": "self",
+      "can_skip": false,
       "run": [
         {
           "action": "create_token",
@@ -44,169 +47,76 @@
           "target": "created_cards",
           "to_zone": "BATTLEFIELD",
           "to_side": "enemy",
-          "soft_deploy": false
+          "soft_deploy": false,
+          "lane_filter": [
+            {
+              "kind": "same_lane"
+            }
+          ]
         },
         {
-          "action": "move_lane",
-          "target": "self",
-          "move_mode": "move",
-          "destination": "open_adjacent"
+          "action": "open_ui_modal",
+          "modalId": "ui_modal_my95y7tg_903",
+          "uiSteps": [
+            {
+              "id": "sec_my95y9mi_0_1cm",
+              "mode": "lane",
+              "canSkip": true
+            }
+          ],
+          "midChain": true
+        },
+        {
+          "if": "context.pay_passed >= 1",
+          "then": [
+            {
+              "action": "move_lane",
+              "target": "self",
+              "move_mode": "move",
+              "destination": "target_lane",
+              "lane_filter": [
+                {
+                  "kind": "lane_index",
+                  "laneIndex": "context.selected_lane - 1"
+                }
+              ]
+            }
+          ],
+          "fromUiModalGate": true
         }
       ],
       "text": "If this card destroys an enemy unit in this lane, create a Graffiti Wall. Deploy it to the enemy side of the battlefield in this lane, then you can move this card to another lane.",
-      "triggerDestroyScope": "self",
-      "triggerDestroyCause": "any"
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "15b682m:964",
+    "abilitiesHash": "pp0697:1249",
     "nodes": [
-      {
-        "id": "event_mxgtgawd_11909",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "abilityId": "cherry_bomber_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Overgold(1): Deal 2 damage to an enemy unit in this lane."
-        }
-      },
-      {
-        "id": "control_if_mxgtgawd_11910",
-        "kind": "control_if",
-        "x": 416,
-        "y": 144,
-        "data": {
-          "condition": "context.holding_overgold >= 1",
-          "isRequireGate": true
-        }
-      },
-      {
-        "id": "overgold_hold_check_mxgtgawd_11912",
-        "kind": "overgold_hold_check",
-        "x": 32,
-        "y": 288
-      },
-      {
-        "id": "action_mxgtgawd_11914",
-        "kind": "action",
-        "x": 800,
-        "y": 128,
-        "data": {
-          "actionType": "damage",
-          "value": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgtgawd_11916",
-        "kind": "event",
-        "x": 32,
-        "y": 608,
-        "data": {
-          "abilityId": "cherry_bomber_reaction_2",
-          "category": "Reaction",
-          "trigger": "CardDestroyed",
-          "triggerDestroyScope": "self",
-          "text": "(Arrival) Overgold(1): Deal 2 damage to an enemy unit in this lane. (Reaction) If this card destroys an enemy unit in this lane, create a Graffiti Wall. Deploy it to the enemy side of the battlefield in this lane, then you can move this card to another lane."
-        }
-      },
-      {
-        "id": "action_mxgtgawe_11917",
-        "kind": "action",
-        "x": 416,
-        "y": 592,
-        "data": {
-          "actionType": "create_token",
-          "value": 1,
-          "cardId": "Graffiti Wall",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgtgawe_11919",
-        "kind": "action",
-        "x": 800,
-        "y": 608,
-        "data": {
-          "actionType": "deploy",
-          "toSide": "enemy"
-        }
-      },
-      {
-        "id": "action_mxgtgawe_11922",
-        "kind": "action",
-        "x": 1184,
-        "y": 608,
-        "data": {
-          "actionType": "move_lane",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"cherry_bomber_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"overgold_hold_check"},
+      {"id":"n2","kind":"action","data":{"actionType":"damage","value":2,"count":2}},
+      {"id":"n3","kind":"event","data":{"category":"Reaction","trigger":"CardDestroyed","triggerDestroySourceSide":"self","abilityId":"cherry_bomber_reaction_2","canSkip":false,"triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n4","kind":"action","data":{"actionType":"create_token","cardId":"Graffiti Wall","poolSize":"","value":1,"intoMode":"card"}},
+      {"id":"n5","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","toSide":"enemy","target":"created_cards"}},
+      {"id":"n6","kind":"lane_filter","data":{"laneUiMode":"relative"}},
+      {"id":"n7","kind":"action","data":{"actionType":"move_lane","destination":"target_lane"}},
+      {"id":"ui_modal_my95y7tg_903","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my95y9mi_0_1cm","mode":"lane"}],"canSkip":true}}
     ],
     "edges": [
-      {
-        "from": "event_mxgtgawd_11909",
-        "fp": "execOut",
-        "to": "control_if_mxgtgawd_11910",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "overgold_hold_check_mxgtgawd_11912",
-        "fp": "boolOut",
-        "to": "control_if_mxgtgawd_11910",
-        "tp": "condIn"
-      },
-      {
-        "from": "control_if_mxgtgawd_11910",
-        "fp": "thenOut",
-        "to": "action_mxgtgawd_11914",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgtgawd_11916",
-        "fp": "execOut",
-        "to": "action_mxgtgawe_11917",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtgawe_11917",
-        "fp": "execOut",
-        "to": "action_mxgtgawe_11919",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtgawe_11917",
-        "fp": "targetOut",
-        "to": "action_mxgtgawe_11919",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgtgawe_11919",
-        "fp": "execOut",
-        "to": "action_mxgtgawe_11922",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n1","boolOut","n0","condIn"],
+      ["n0","execOut","n2","execIn",1],
+      ["n3","execOut","n4","execIn",1],
+      ["n4","execOut","n5","execIn",1],
+      ["n4","targetOut","n5","targetIn"],
+      ["n6","laneOut","n5","laneIn"],
+      ["n5","execOut","ui_modal_my95y7tg_903","execIn",1],
+      ["ui_modal_my95y7tg_903","execOut","n7","execIn",1],
+      ["ui_modal_my95y7tg_903","laneOut","n7","laneIn"]
     ]
   },
-  "effect": "Overgold(1): Deal 2 damage to an enemy unit in this lane. If this card destroys an enemy unit in this lane, create a Graffiti Wall. Deploy it to the enemy side of the battlefield in this lane, then you can move this card to another lane."
+  "testSuite": {
+    "v": 1,
+    "s": {"l":{"1":{"e":"Berserker","f":"Farm Fields","fd":2},"2":{"p":"Trainee Warrior","e":"Knight"},"3":{"e":"Trainee Warrior"}},"p":{"hp":20,"h":["Trainee Warrior","Knight","Lucky Coin"],"rs":["Knight"],"sy":["Trainee Warrior","Berserker"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
+  }
 }

@@ -12,9 +12,7 @@
     {
       "id": "re_draw_play_1",
       "type": "Play",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
+      "textDisplayOnly": true,
       "pay": {
         "cost": "X",
         "forced": true
@@ -49,166 +47,36 @@
         }
       ],
       "text": "Cost(X): Draw X cards, then shuffle Y cards from your hand to the Deck. Y is equal to half of X. (rounded down)",
-      "textDisplayOnly": true
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self"
     }
   ],
+  "effect": "Cost(X): Draw X cards, then shuffle Y cards from your hand to the Deck. Y is equal to half of X. (rounded down)",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "xqz0jb:692",
     "nodes": [
-      {
-        "id": "event_my7kcw0l_9105",
-        "kind": "event",
-        "data": {
-          "abilityId": "re_draw_play_1",
-          "category": "Play",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Cost(X): Draw X cards, then shuffle Y cards from your hand to the Deck. Y is equal to half of X. (rounded down)"
-        }
-      },
-      {
-        "id": "cond_compare_my7kg9q6_9121",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "board_data_my7kghdb_9123",
-        "kind": "board_data",
-        "data": {
-          "field": "commander.unused_dice_count"
-        }
-      },
-      {
-        "id": "ui_modal_my7kgy02_9125",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "id": "sec_my7kgzot_0_9fm",
-              "mode": "pay"
-            }
-          ]
-        }
-      },
-      {
-        "id": "action_my7kh723_9127",
-        "kind": "action",
-        "data": {
-          "actionType": "draw"
-        }
-      },
-      {
-        "id": "ui_modal_my7khg1v_9130",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "id": "sec_my7khi2y_0_yuy",
-              "mode": "search",
-              "fromZone": "HAND",
-              "fromZones": [
-                "HAND"
-              ],
-              "amountExpr": 1
-            }
-          ]
-        }
-      },
-      {
-        "id": "math_expr_my7khus9_9132",
-        "kind": "math_expr",
-        "data": {
-          "mathOp": "floor_div",
-          "valB": "2"
-        }
-      },
-      {
-        "id": "action_my7ki7d8_9135",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "toZone": "DECK"
-        }
-      }
+      {"id":"event_my7kcw0l_9105","kind":"event","data":{"abilityId":"re_draw_play_1","category":"Play","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"Cost(X): Draw X cards, then shuffle Y cards from your hand to the Deck. Y is equal to half of X. (rounded down)"}},
+      {"id":"cond_compare_my7kg9q6_9121","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"board_data_my7kghdb_9123","kind":"board_data","data":{"field":"commander.unused_dice_count"}},
+      {"id":"ui_modal_my7kgy02_9125","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my7kgzot_0_9fm","mode":"pay"}]}},
+      {"id":"action_my7kh723_9127","kind":"action","data":{"actionType":"draw"}},
+      {"id":"ui_modal_my7khg1v_9130","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my7khi2y_0_yuy","mode":"search","fromZone":"HAND","fromZones":["HAND"],"amountExpr":1}]}},
+      {"id":"math_expr_my7khus9_9132","kind":"math_expr","data":{"mathOp":"floor_div","valB":"2"}},
+      {"id":"action_my7ki7d8_9135","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}}
     ],
     "edges": [
-      {
-        "from": "cond_compare_my7kg9q6_9121",
-        "fp": "boolOut",
-        "to": "event_my7kcw0l_9105",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_my7kghdb_9123",
-        "fp": "varOut",
-        "to": "cond_compare_my7kg9q6_9121",
-        "tp": "leftIn"
-      },
-      {
-        "from": "event_my7kcw0l_9105",
-        "fp": "execOut",
-        "to": "ui_modal_my7kgy02_9125",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my7kgy02_9125",
-        "fp": "execOut",
-        "to": "action_my7kh723_9127",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my7kgy02_9125",
-        "fp": "varOut",
-        "to": "action_my7kh723_9127",
-        "tp": "valIn"
-      },
-      {
-        "from": "action_my7kh723_9127",
-        "fp": "execOut",
-        "to": "ui_modal_my7khg1v_9130",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my7kgy02_9125",
-        "fp": "varOut",
-        "to": "math_expr_my7khus9_9132",
-        "tp": "valIn1"
-      },
-      {
-        "from": "math_expr_my7khus9_9132",
-        "fp": "varOut",
-        "to": "ui_modal_my7khg1v_9130",
-        "tp": "countIn"
-      },
-      {
-        "from": "ui_modal_my7khg1v_9130",
-        "fp": "execOut",
-        "to": "action_my7ki7d8_9135",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my7khg1v_9130",
-        "fp": "targetOut",
-        "to": "action_my7ki7d8_9135",
-        "tp": "targetIn"
-      }
+      {"from":"cond_compare_my7kg9q6_9121","fp":"boolOut","to":"event_my7kcw0l_9105","tp":"condIn"},
+      {"from":"board_data_my7kghdb_9123","fp":"varOut","to":"cond_compare_my7kg9q6_9121","tp":"leftIn"},
+      {"from":"event_my7kcw0l_9105","fp":"execOut","to":"ui_modal_my7kgy02_9125","tp":"execIn","exec":1},
+      {"from":"ui_modal_my7kgy02_9125","fp":"execOut","to":"action_my7kh723_9127","tp":"execIn","exec":1},
+      {"from":"ui_modal_my7kgy02_9125","fp":"varOut","to":"action_my7kh723_9127","tp":"valIn"},
+      {"from":"action_my7kh723_9127","fp":"execOut","to":"ui_modal_my7khg1v_9130","tp":"execIn","exec":1},
+      {"from":"ui_modal_my7kgy02_9125","fp":"varOut","to":"math_expr_my7khus9_9132","tp":"valIn1"},
+      {"from":"math_expr_my7khus9_9132","fp":"varOut","to":"ui_modal_my7khg1v_9130","tp":"countIn"},
+      {"from":"ui_modal_my7khg1v_9130","fp":"execOut","to":"action_my7ki7d8_9135","tp":"execIn","exec":1},
+      {"from":"ui_modal_my7khg1v_9130","fp":"targetOut","to":"action_my7ki7d8_9135","tp":"targetIn"}
     ]
   }
 }

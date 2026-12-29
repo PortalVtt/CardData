@@ -12,22 +12,60 @@
     {
       "id": "soul_change_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "require": {
+        "all": [
+          "zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit') >= 1",
+          "zone_extract('self', 'SCRAPYARD', 'count', 'type=unit') >= 1"
+        ]
+      },
+      "ui_steps": [
+        {
+          "id": "sec_my8y1xjh_0_o5t",
+          "mode": "target",
+          "exactCount": true,
+          "targetSelector": {
+            "select": "all_allies",
+            "where": "target.type == 'UNIT'",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "type": "unit"
+          }
+        }
+      ],
       "run": [
         {
           "action": "snapshot_data",
-          "snapshot_key": "target_cost",
+          "snapshot_key": "snap_1",
           "snapshot_mode": "target_stats",
-          "metric": "cost"
+          "metric": "lane",
+          "target": "target"
         },
         {
           "action": "search",
+          "step_id": "sec_my8y2gda_0_iqm",
           "from_zone": "SCRAPYARD",
           "to_zone": "NONE",
           "value": 1,
           "search_pool": {
-            "type": "unit",
-            "max_cost": "snapshot.target_cost"
+            "max_cost": "target_stat('target', 'cost', 'sum')",
+            "type": "unit"
           }
         },
         {
@@ -38,133 +76,52 @@
         },
         {
           "action": "destroy",
-          "target": "any_ally"
+          "target": "all_allies",
+          "lane_index": "snapshot.snap_1.lane"
         }
       ],
-      "text": "Target an allied unit, deploy a unit costs X or less from your SY, then destroy the target. X is equal to the cost of the destroyed unit."
+      "text": "Target an allied unit, deploy a unit costs X or less from your SY, then destroy the target. X is equal to the cost of the destroyed unit.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1vmkj09:590",
+    "abilitiesHash": "onfc82:1142",
     "nodes": [
-      {
-        "id": "event_mxgso23u_37740",
-        "kind": "event",
-        "x": 32,
-        "y": 48,
-        "data": {
-          "category": "Play",
-          "text": "Target an allied unit, deploy a unit costs X or less from your SY, then destroy the target. X is equal to the cost of the destroyed unit.",
-          "abilityId": "soul_change_play_1"
-        }
-      },
-      {
-        "id": "snapshot_data_mxgso23u_37741",
-        "kind": "snapshot_data",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "snapshotKey": "target_cost",
-          "snapshotMode": "target_stats",
-          "metric": "cost"
-        }
-      },
-      {
-        "id": "action_mxgso23v_37743",
-        "kind": "action",
-        "x": 800,
-        "y": 112,
-        "data": {
-          "actionType": "search",
-          "fromZone": "SCRAPYARD",
-          "costFilterMode": "max",
-          "value": 1,
-          "poolType": "unit",
-          "poolMaxCost": "snapshot.target_cost",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "board_data_mxgso23v_37745",
-        "kind": "board_data",
-        "x": 416,
-        "y": 336,
-        "data": {
-          "field": "snapshot.target_cost"
-        }
-      },
-      {
-        "id": "action_mxgso23v_37747",
-        "kind": "action",
-        "x": 1184,
-        "y": 144,
-        "data": {
-          "actionType": "deploy"
-        }
-      },
-      {
-        "id": "action_mxgso23v_37750",
-        "kind": "action",
-        "x": 1568,
-        "y": 160,
-        "data": {
-          "actionType": "destroy",
-          "target": "any_ally",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"soul_change_play_1"}},
+      {"id":"n1","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n2","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"n3","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n4","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"n5","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n6","kind":"zone_read","data":{"zones":["SCRAPYARD"]}},
+      {"id":"n7","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my8y1xjh_0_o5t","mode":"target","target":"all_allies","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}]}},
+      {"id":"n8","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my8y2gda_0_iqm","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":1,"costFilterMode":"max"}]}},
+      {"id":"n9","kind":"target_read","data":{"readVariant":"value","prop":"cost"}},
+      {"id":"n10","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD"}},
+      {"id":"n11","kind":"action","data":{"actionType":"destroy","target":"all_allies","targetSpec":{"scope":{"side":"ally","kinds":["unit","building"]},"pick":{"policy":"all"}}}},
+      {"id":"n12","kind":"snapshot_data","data":{"snapshotMode":"target_stats","metric":"lane"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgso23u_37740",
-        "fp": "execOut",
-        "to": "snapshot_data_mxgso23u_37741",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "snapshot_data_mxgso23u_37741",
-        "fp": "execOut",
-        "to": "action_mxgso23v_37743",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_mxgso23v_37745",
-        "fp": "varOut",
-        "to": "action_mxgso23v_37743",
-        "tp": "maxCostIn"
-      },
-      {
-        "from": "action_mxgso23v_37743",
-        "fp": "execOut",
-        "to": "action_mxgso23v_37747",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso23v_37743",
-        "fp": "targetOut",
-        "to": "action_mxgso23v_37747",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgso23v_37747",
-        "fp": "execOut",
-        "to": "action_mxgso23v_37750",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n2","varOut","n1","leftIn"],
+      ["n3","filterOut","n2","filterIn"],
+      ["n4","boolOut","n0","condIn"],
+      ["n1","boolOut","n4","condIn1"],
+      ["n6","varOut","n5","leftIn"],
+      ["n5","boolOut","n4","condIn2"],
+      ["n3","filterOut","n6","filterIn"],
+      ["n0","execOut","n7","execIn",1],
+      ["n3","filterOut","n7","filterIn"],
+      ["n3","filterOut","n8","filterIn"],
+      ["n7","targetOut","n9","targetIn"],
+      ["n9","varOut","n8","maxCostIn"],
+      ["n8","execOut","n10","execIn",1],
+      ["n8","targetOut","n10","targetIn"],
+      ["n10","execOut","n11","execIn",1],
+      ["n7","execOut","n12","execIn",1],
+      ["n12","execOut","n8","execIn",1],
+      ["n7","targetOut","n12","targetIn"],
+      ["n12","valOut","n11","laneIndexIn"]
     ]
-  },
-  "effect": "Target an allied unit, deploy a unit costs X or less from your SY, then destroy the target. X is equal to the cost of the destroyed unit."
+  }
 }

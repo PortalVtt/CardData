@@ -12,70 +12,143 @@
     {
       "id": "demolish_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "pay": {
+        "cost": 3,
+        "forced": true,
+        "optional": true
+      },
+      "require": {
+        "any": [
+          "zone_extract('both', 'BATTLEFIELD', 'count', 'type=building') >= 1",
+          {
+            "all": [
+              "commander.unused_dice_count >= 6",
+              "zone_extract('both', 'BATTLEFIELD', 'count') >= 1"
+            ]
+          }
+        ]
+      },
+      "ui_steps": [
+        {
+          "id": "sec_my97rsh5_0_2ll",
+          "mode": "pay",
+          "canSkip": true,
+          "optional": true,
+          "title": "Pay for target any card.",
+          "costType": "X",
+          "amountExpr": 3
+        }
+      ],
       "run": [
         {
-          "action": "choice",
-          "prompt": "Choose an ability effect:",
-          "pick_count": 1,
-          "optionLabels": [
-            "Destroy a building",
-            "Cost(3): Destroy any card instead"
-          ],
-          "options": [
+          "if": "context.pay_passed >= 1",
+          "then": [
             {
-              "label": "Destroy a building",
-              "effects": []
+              "action": "open_ui_modal",
+              "modalId": "ui_modal_my97t6ve_2577",
+              "uiSteps": [
+                {
+                  "id": "sec_0_my97t6vf_2578",
+                  "mode": "target",
+                  "exactCount": true,
+                  "targetSelector": "enemy_cards"
+                }
+              ],
+              "midChain": true
             },
             {
-              "label": "Cost(3): Destroy any card instead",
-              "effects": []
+              "action": "destroy",
+              "target": "target_step:sec_0_my97t6vf_2578"
+            }
+          ],
+          "else": [
+            {
+              "action": "open_ui_modal",
+              "modalId": "ui_modal_my97sgfi_2571",
+              "uiSteps": [
+                {
+                  "id": "sec_my97six8_0_vct",
+                  "mode": "target",
+                  "exactCount": true,
+                  "targetSelector": {
+                    "select": "all_enemies",
+                    "where": "target.type == 'BUILDING'",
+                    "target_spec": {
+                      "scope": {
+                        "side": "enemy",
+                        "kinds": [
+                          "building"
+                        ],
+                        "zones": [
+                          "board"
+                        ]
+                      },
+                      "lane": {
+                        "kind": "any"
+                      },
+                      "filter": {},
+                      "pick": {
+                        "policy": "all"
+                      },
+                      "order": {}
+                    }
+                  }
+                }
+              ],
+              "midChain": true
+            },
+            {
+              "action": "destroy",
+              "target": "target_step:sec_my97six8_0_vct"
             }
           ]
         }
       ],
-      "text": "Destroy a building on the battlefield. Cost(3): Destroy any card instead."
+      "text": "Destroy a building on the battlefield. Cost(3): Destroy any card instead.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "8tdxkh:415",
+    "abilitiesHash": "yryk1h:1278",
     "nodes": [
-      {
-        "id": "event_mxgsk2z7_30336",
-        "kind": "event",
-        "x": 32,
-        "y": 64,
-        "data": {
-          "abilityId": "demolish_play_1",
-          "category": "Play",
-          "text": "Destroy a building on the battlefield. Cost(3): Destroy any card instead."
-        }
-      },
-      {
-        "id": "control_choice_mxgsk2z7_30337",
-        "kind": "control_choice",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "pickCount": 1,
-          "prompt": "Choose an ability effect:",
-          "optionLabels": [
-            "Destroy a building",
-            "Cost(3): Destroy any card instead"
-          ]
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"demolish_play_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Pay for target any card.","sections":[{"amountExpr":"3","id":"sec_my97rsh5_0_2ll","mode":"pay"}],"canSkip":true}},
+      {"id":"ui_modal_my97sgfi_2571","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my97six8_0_vct","mode":"target","target":"all_enemies","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"enemy","kinds":["building"]},"pick":{"policy":"all"}}}]}},
+      {"id":"n2","kind":"action","data":{"actionType":"destroy"}},
+      {"id":"ui_modal_my97t6ve_2577","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_0_my97t6vf_2578","mode":"target","target":"enemy_cards","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"enemy","kinds":["card"]},"pick":{"policy":"all"}}}]}},
+      {"id":"n3","kind":"action","data":{"actionType":"destroy"}},
+      {"id":"n4","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n5","kind":"zone_read","data":{"side":"both","zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"type","cardType":"building"}},
+      {"id":"n7","kind":"cond_logic","data":{"logicOp":"any"}},
+      {"id":"n8","kind":"cond_compare","data":{"op":">=","right":"6"}},
+      {"id":"n9","kind":"board_data","data":{"field":"commander.unused_dice_count"}},
+      {"id":"n10","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"n11","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n12","kind":"zone_read","data":{"side":"both","zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}}
     ],
     "edges": [
-      {
-        "from": "event_mxgsk2z7_30336",
-        "fp": "execOut",
-        "to": "control_choice_mxgsk2z7_30337",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["ui_modal_my97sgfi_2571","execOut","n2","execIn",1],
+      ["ui_modal_my97sgfi_2571","targetOut","n2","targetIn"],
+      ["n1","skipOut","ui_modal_my97sgfi_2571","execIn",1],
+      ["ui_modal_my97t6ve_2577","execOut","n3","execIn",1],
+      ["ui_modal_my97t6ve_2577","targetOut","n3","targetIn"],
+      ["n1","execOut","ui_modal_my97t6ve_2577","execIn",1],
+      ["n5","varOut","n4","leftIn"],
+      ["n6","filterOut","n5","filterIn"],
+      ["n4","boolOut","n7","condIn1"],
+      ["n7","boolOut","n0","condIn"],
+      ["n9","varOut","n8","leftIn"],
+      ["n8","boolOut","n10","condIn1"],
+      ["n10","boolOut","n7","condIn2"],
+      ["n12","varOut","n11","leftIn"],
+      ["n11","boolOut","n10","condIn2"],
+      ["n0","execOut","n1","execIn",1]
     ]
   },
-  "effect": "Destroy a building on the battlefield. Cost(3): Destroy any card instead."
+  "testSuite": {
+    "v": 1,
+    "s": {"sz":"hand","p":{"hp":20,"h":["Trainee Warrior","Knight","Lucky Coin"],"rs":["Knight"],"sy":["Trainee Warrior","Berserker"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
+  }
 }

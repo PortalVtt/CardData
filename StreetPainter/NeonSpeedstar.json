@@ -17,7 +17,6 @@
     {
       "id": "neon_speedstar_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "create_token",
@@ -30,185 +29,125 @@
           "target": "created_cards",
           "to_zone": "BATTLEFIELD",
           "to_side": "enemy",
-          "soft_deploy": false
+          "soft_deploy": false,
+          "lane_filter": [
+            {
+              "kind": "same_lane"
+            }
+          ]
         }
       ],
-      "text": "Create a Graffiti Wall. Deploy it to an enemy side of the battlefield in this lane."
+      "text": "Create a Graffiti Wall. Deploy it to an enemy side of the battlefield in this lane.",
+      "textDisplayOnly": true
     },
     {
       "id": "neon_speedstar_passive_2",
       "type": "Passive",
-      "textDisplayOnly": true,
-      "run": [
-        {
-          "action": "buff",
-          "target": "self",
-          "atk": "X",
-          "hp": 0,
-          "duration": "turn"
-        }
-      ],
       "aura": {
-        "target": "self",
-        "atk": "board.enemy.buildings",
-        "hp": 0
+        "target": {
+          "select": "all_enemies",
+          "where": "target.type == 'BUILDING'",
+          "target_spec": {
+            "scope": {
+              "side": "enemy",
+              "kinds": [
+                "building"
+              ],
+              "zones": [
+                "board"
+              ]
+            },
+            "lane": {
+              "kind": "any"
+            },
+            "filter": {},
+            "pick": {
+              "policy": "all"
+            },
+            "order": {}
+          },
+          "lane_filter": [
+            {
+              "kind": "same_lane"
+            }
+          ]
+        },
+        "atk": 0,
+        "hp": 0,
+        "subMode": "grant_ability",
+        "grantMode": "grant",
+        "grantedCategory": "Unique",
+        "granted_ability": {
+          "id": "granted_aura-my976qda-1027_unique_1",
+          "type": "Unique",
+          "hidden": true,
+          "aura": {
+            "target": "self",
+            "atk": 0,
+            "hp": 0,
+            "subMode": "restriction_immunity",
+            "restrictions": {
+              "cannotBeStruck": true
+            }
+          },
+          "text": "",
+          "textDisplayOnly": true
+        },
+        "granted_aura": {
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
+          "subMode": "restriction_immunity",
+          "restrictions": {
+            "cannotBeStruck": true
+          }
+        }
       },
-      "text": "While this lane has an enemy building, this card strikes the enemy commander instead."
+      "text": "While this lane has an enemy building, this card strikes the enemy commander instead.",
+      "textDisplayOnly": true
     },
     {
       "id": "neon_speedstar_passive_3",
       "type": "Passive",
-      "text": "Gain +X/+0 X is equal to the number of enemy buildings."
+      "aura": {
+        "target": "self",
+        "atk": "board.enemy.buildings",
+        "hp": ""
+      },
+      "text": "Gain +X/+0 X is equal to the number of enemy buildings.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "ttsh00:660",
+    "abilitiesHash": "zi2wci:1481",
     "nodes": [
-      {
-        "id": "event_mxgtgcvz_12260",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "neon_speedstar_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Create a Graffiti Wall. Deploy it to an enemy side of the battlefield in this lane."
-        }
-      },
-      {
-        "id": "action_mxgtgcvz_12261",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "create_token",
-          "value": 1,
-          "cardId": "Graffiti Wall",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgtgcvz_12263",
-        "kind": "action",
-        "x": 800,
-        "y": 48,
-        "data": {
-          "actionType": "deploy",
-          "toSide": "enemy"
-        }
-      },
-      {
-        "id": "event_mxgtgcvz_12266",
-        "kind": "event",
-        "x": 32,
-        "y": 416,
-        "data": {
-          "abilityId": "neon_speedstar_passive_2",
-          "category": "Passive",
-          "text": "(Passive) Gain +X/+0 X is equal to the number of enemy buildings."
-        }
-      },
-      {
-        "id": "aura_mxgtgcvz_12267",
-        "kind": "aura",
-        "x": 416,
-        "y": 480,
-        "data": {
-          "subMode": "stat_keyword",
-          "target": "self",
-          "atk": "board.enemy.buildings",
-          "hp": 0
-        }
-      },
-      {
-        "id": "board_data_mxgtgcvz_12269",
-        "kind": "board_data",
-        "x": 32,
-        "y": 672,
-        "data": {
-          "field": "board.enemy.buildings"
-        }
-      },
-      {
-        "id": "action_mxgtgcvz_12271",
-        "kind": "action",
-        "x": 800,
-        "y": 592,
-        "data": {
-          "actionType": "buff",
-          "atk": "X",
-          "hp": 0,
-          "duration": "turn",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "board_data_mxgtgcvz_12273",
-        "kind": "board_data",
-        "x": 416,
-        "y": 848,
-        "data": {
-          "field": "X"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"neon_speedstar_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"create_token","value":1,"cardId":"Graffiti Wall","intoMode":"card","poolSize":""}},
+      {"id":"n2","kind":"action","data":{"actionType":"deploy","target":"created_cards","toZone":"BATTLEFIELD","toSide":"enemy"}},
+      {"id":"n3","kind":"event","data":{"abilityId":"neon_speedstar_passive_2","category":"Passive","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n4","kind":"event","data":{"abilityId":"neon_speedstar_passive_3","category":"Passive","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n5","kind":"lane_filter","data":{"laneUiMode":"relative"}},
+      {"id":"n6","kind":"aura","data":{"subMode":"stat_keyword","target":"self","targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n7","kind":"board_data","data":{"field":"board.enemy.buildings"}},
+      {"id":"aura_my976qda_1027","kind":"aura","data":{"subMode":"grant_ability","negateScope":"category","negateCategory":"Unique","grantMode":"grant","grantedCategory":"Unique","copySourceTarget":"ally_in_lane","grantedEvent":{"category":"Unique","trigger":"","flags":[],"text":"","triggerFilterType":"","triggerFilterSide":"","triggerFilterGroup":"","triggerFilterName":"","triggerFilterNameMode":"","triggerFilterCostOp":"","triggerFilterCost":"","triggerFilterLane":"","triggerFilterArrival":"","triggerExcludeSelf":false,"triggerPhases":[],"triggerTurnOwner":"any","fromZone":"","toZone":"","conditionalInnateCostType":"","conditionalInnateCostAmount":1,"restrictGroup":""},"targetSpec":{"scope":{"side":"ally","kinds":["unit","building"]},"pick":{"policy":"all"}}}},
+      {"id":"n8","kind":"target_select","data":{"targetSpec":{"scope":{"side":"enemy","kinds":["building"]},"pick":{"policy":"all"}}}},
+      {"id":"n9","kind":"lane_filter","data":{"laneUiMode":"relative","relativeSlots":{"center":true}}},
+      {"id":"n10","kind":"event","data":{"category":"Unique","triggerTurnOwner":"any","hidden":true}},
+      {"id":"n11","kind":"aura","data":{"subMode":"restriction_immunity","target":"self","restrictionRule":"cannotBeStruck","restrictions":{"cannotBeStruck":true},"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}}
     ],
     "edges": [
-      {
-        "from": "event_mxgtgcvz_12260",
-        "fp": "execOut",
-        "to": "action_mxgtgcvz_12261",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtgcvz_12261",
-        "fp": "execOut",
-        "to": "action_mxgtgcvz_12263",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtgcvz_12261",
-        "fp": "targetOut",
-        "to": "action_mxgtgcvz_12263",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgtgcvz_12266",
-        "fp": "execOut",
-        "to": "aura_mxgtgcvz_12267",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_mxgtgcvz_12269",
-        "fp": "varOut",
-        "to": "aura_mxgtgcvz_12267",
-        "tp": "atkIn"
-      },
-      {
-        "from": "aura_mxgtgcvz_12267",
-        "fp": "execOut",
-        "to": "action_mxgtgcvz_12271",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_mxgtgcvz_12273",
-        "fp": "varOut",
-        "to": "action_mxgtgcvz_12271",
-        "tp": "atkIn"
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n1","execOut","n2","execIn",1],
+      ["n1","targetOut","n2","targetIn"],
+      ["n5","laneOut","n2","laneIn"],
+      ["n4","execOut","n6","execIn",1],
+      ["n7","varOut","n6","atkIn"],
+      ["n3","execOut","aura_my976qda_1027","execIn",1],
+      ["n8","targetOut","aura_my976qda_1027","targetIn"],
+      ["n9","laneOut","n8","laneIn"],
+      ["aura_my976qda_1027","grantOut","n10","grantIn",1],
+      ["n10","execOut","n11","execIn",1]
     ]
-  },
-  "effect": "Create a Graffiti Wall. Deploy it to an enemy side of the battlefield in this lane. While this lane has an enemy building, this card strikes the enemy commander instead. Gain +X/+0 X is equal to the number of enemy buildings."
+  }
 }

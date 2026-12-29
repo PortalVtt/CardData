@@ -16,17 +16,59 @@
     {
       "id": "mourning_warden_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
+      "require": "zone_extract('self', 'DECK', 'count', 'pool=__POOL_URL:%7B%22type%22%3A%22unit%22%2C%22rules%22%3A%5B%7B%22kind%22%3A%22property%22%2C%22prop%22%3A%22name%22%2C%22op%22%3A%22not_contains%22%2C%22value%22%3A%22%24expr%3Asource.name%22%7D%2C%7B%22kind%22%3A%22property%22%2C%22prop%22%3A%22ability_category%22%2C%22op%22%3A%22eq%22%2C%22value%22%3A%22Demise%22%7D%2C%7B%22kind%22%3A%22stat%22%2C%22field%22%3A%22base_cost%22%2C%22op%22%3A%22%3C%3D%22%2C%22value%22%3A3%7D%5D%7D') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_my8x0lnx_0_n73",
+          "mode": "search",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "DECK",
+          "searchPool": {
+            "type": "unit",
+            "rules": [
+              {
+                "kind": "property",
+                "prop": "ability_category",
+                "op": "eq",
+                "value": "Demise"
+              },
+              {
+                "kind": "stat",
+                "field": "base_cost",
+                "op": "<=",
+                "value": 3
+              }
+            ],
+            "expr": "!name_contains(target.name, source.name)"
+          }
+        }
+      ],
       "run": [
         {
           "action": "search",
+          "step_id": "sec_my8x0lnx_0_n73",
           "from_zone": "DECK",
           "to_zone": "NONE",
           "value": 1,
           "search_pool": {
             "type": "unit",
-            "max_cost": 3
-          }
+            "rules": [
+              {
+                "kind": "property",
+                "prop": "ability_category",
+                "op": "eq",
+                "value": "Demise"
+              },
+              {
+                "kind": "stat",
+                "field": "base_cost",
+                "op": "<=",
+                "value": 3
+              }
+            ]
+          },
+          "filter": "!name_contains(target.name, source.name)"
         },
         {
           "action": "move_zone",
@@ -34,17 +76,18 @@
           "to_zone": "SCRAPYARD"
         },
         {
-          "action": "damage",
-          "target": "searched_cards",
-          "value": 1
+          "action": "activate_arrival",
+          "target": "transferred_cards",
+          "ability_category": "Demise",
+          "lane_mode": "source_lane"
         }
       ],
-      "text": "Send a unit with a cost of 3 or less that has (Demise) effects that isn't Mourning Warden from your Deck to SY, then activate its (Demise) effects."
+      "text": "Send a unit with a cost of 3 or less that has (Demise) effects that isn't Mourning Warden from your Deck to SY, then activate its (Demise) effects.",
+      "textDisplayOnly": true
     },
     {
       "id": "mourning_warden_demise_2",
       "type": "Demise",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "damage",
@@ -52,139 +95,43 @@
           "value": 2
         }
       ],
-      "text": "Deal 2 damage to all enemy cards in the same lane and the adjacent lane as this card."
+      "text": "Deal 2 damage to all enemy cards in the same lane and the adjacent lane as this card.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1300s90:740",
+    "abilitiesHash": "1mz3cfa:1808",
     "nodes": [
-      {
-        "id": "event_mxgso081_37172",
-        "kind": "event",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "abilityId": "mourning_warden_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Send a unit with a cost of 3 or less that has (Demise) effects that isn't Mourning Warden from your Deck to SY, then activate its (Demise) effects."
-        }
-      },
-      {
-        "id": "action_mxgso082_37173",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolType": "unit",
-          "costFilterMode": "max",
-          "poolMaxCost": "3",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgso082_37175",
-        "kind": "action",
-        "x": 800,
-        "y": 48,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "DECK",
-          "toZone": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "action_mxgso082_37178",
-        "kind": "action",
-        "x": 1184,
-        "y": 96,
-        "data": {
-          "actionType": "activate_demise",
-          "target": "searched_cards",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgso082_37181",
-        "kind": "event",
-        "x": 32,
-        "y": 512,
-        "data": {
-          "abilityId": "mourning_warden_demise_2",
-          "category": "Demise",
-          "text": "(Demise) Deal 2 damage to all enemy cards in the same lane and the adjacent lane as this card."
-        }
-      },
-      {
-        "id": "action_mxgso082_37182",
-        "kind": "action",
-        "x": 416,
-        "y": 480,
-        "data": {
-          "actionType": "damage",
-          "target": "enemy_in_lane_and_adjacent",
-          "value": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"mourning_warden_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"SCRAPYARD","costDelta":0,"value":1}},
+      {"id":"n2","kind":"event","data":{"category":"Demise","abilityId":"mourning_warden_demise_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n3","kind":"action","data":{"actionType":"damage","target":"enemy_in_lane_and_adjacent","value":2,"count":2}},
+      {"id":"n4","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n5","kind":"zone_read","data":{"zone":"DECK","zones":["DECK"]}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n7","kind":"filter","data":{"filterOp":"stat","statField":"base_cost","statOp":"<=","statValue":"3"}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"name","nameMode":"name_not_contains"}},
+      {"id":"n9","kind":"board_data","data":{"field":"source.name"}},
+      {"id":"n10","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"id":"sec_my8x0lnx_0_n73","mode":"search"}]}},
+      {"id":"n11","kind":"action","data":{"actionType":"activate_arrival","abilityCategory":"Demise","laneMode":"source_lane"}},
+      {"id":"n12","kind":"filter","data":{"filterOp":"keyword","nameMode":"name_not_contains","propKind":"ability_category","abilityCat":"Demise"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgso081_37172",
-        "fp": "execOut",
-        "to": "action_mxgso082_37173",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso082_37173",
-        "fp": "execOut",
-        "to": "action_mxgso082_37175",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso082_37173",
-        "fp": "targetOut",
-        "to": "action_mxgso082_37175",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgso082_37175",
-        "fp": "execOut",
-        "to": "action_mxgso082_37178",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso082_37173",
-        "fp": "targetOut",
-        "to": "action_mxgso082_37178",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgso082_37181",
-        "fp": "execOut",
-        "to": "action_mxgso082_37182",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n2","execOut","n3","execIn",1],
+      ["n5","varOut","n4","leftIn"],
+      ["n6","filterOut","n5","filterIn"],
+      ["n4","boolOut","n0","condIn"],
+      ["n7","filterOut","n6","filterIn"],
+      ["n8","filterOut","n7","filterIn"],
+      ["n9","varOut","n8","valIn"],
+      ["n0","execOut","n10","execIn",1],
+      ["n6","filterOut","n10","filterIn"],
+      ["n10","execOut","n1","execIn",1],
+      ["n10","targetOut","n1","targetIn"],
+      ["n1","execOut","n11","execIn",1],
+      ["n1","targetOut","n11","targetIn"],
+      ["n12","filterOut","n8","filterIn"]
     ]
-  },
-  "effect": "Send a unit with a cost of 3 or less that has (Demise) effects that isn't Mourning Warden from your Deck to SY, then activate its (Demise) effects. Deal 2 damage to all enemy cards in the same lane and the adjacent lane as this card."
+  }
 }

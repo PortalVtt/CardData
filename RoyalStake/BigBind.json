@@ -11,110 +11,70 @@
   "abilities": [
     {
       "id": "big_bind_reaction_1",
-      "type": "Reaction",
-      "trigger": "Strike(Before)",
+      "type": "Play",
+      "hidden": true,
       "textDisplayOnly": true,
-      "pay": {
-        "cost": 1,
-        "forced": true
-      },
+      "require": "1 == 2"
+    },
+    {
+      "id": "big_bind_reaction_1",
+      "type": "Reaction",
+      "trigger": "BeforeRoll",
+      "textDisplayOnly": true,
       "run": [
         {
-          "action": "search",
-          "from_zone": "DECK",
-          "to_zone": "NONE",
-          "value": 1
-        },
-        {
-          "action": "move_zone",
-          "target": "searched_cards",
-          "to_zone": "HAND"
+          "if": "context.roll_gold_count >= 2",
+          "then": [
+            {
+              "action": "search",
+              "step_id": "sec_my8w336r_0_1mz",
+              "from_zone": "DECK",
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            }
+          ],
+          "else": [
+            {
+              "action": "draw",
+              "player": "self",
+              "value": 1
+            }
+          ]
         }
       ],
       "text": "When you active the Roll(n) effect (before roll). Cost: After roll if the roll result is at least 2 gold, you can add 1 any card from your Deck to your hand. Otherwise draw a card."
     }
   ],
+  "effect": "When you active the Roll(n) effect (before roll). Cost: After roll if the roll result is at least 2 gold, you can add 1 any card from your Deck to your hand. Otherwise draw a card.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1emhf67:470",
+    "abilitiesHash": "uzcojp:750",
     "nodes": [
-      {
-        "id": "event_mxgteq8h_4113",
-        "kind": "event",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "abilityId": "big_bind_reaction_1",
-          "category": "Reaction",
-          "trigger": "Strike(Before)",
-          "text": "(Reaction) When you active the Roll(n) effect (before roll). Cost: After roll if the roll result is at least 2 gold, you can add 1 any card from your Deck to your hand. Otherwise draw a card."
-        }
-      },
-      {
-        "id": "pay_mxgteq8h_4114",
-        "kind": "pay",
-        "x": 416,
-        "y": 48,
-        "data": {
-          "costType": "cost",
-          "amount": 1
-        }
-      },
-      {
-        "id": "action_mxgteq8h_4116",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgteq8h_4118",
-        "kind": "action",
-        "x": 1184,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "DECK"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"big_bind_reaction_1","category":"Reaction","trigger":"BeforeRoll","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"draw","value":"1","count":2}},
+      {"id":"n2","kind":"control_if"},
+      {"id":"n3","kind":"cond_compare","data":{"op":">=","right":"2"}},
+      {"id":"n4","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"id":"sec_my8w336r_0_1mz","mode":"search"}],"canSkip":true}},
+      {"id":"n5","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}},
+      {"id":"n6","kind":"event","data":{"abilityId":"big_bind_reaction_1","category":"Play","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","text":"Can't be play normally.","hidden":true}},
+      {"id":"n7","kind":"cond_compare","data":{"left":"1","op":"==","right":"2"}},
+      {"id":"n8","kind":"guard_config","data":{"rules":[{"text":"Can't be play normally."}]}}
     ],
     "edges": [
-      {
-        "from": "event_mxgteq8h_4113",
-        "fp": "execOut",
-        "to": "pay_mxgteq8h_4114",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgteq8h_4114",
-        "fp": "execOut",
-        "to": "action_mxgteq8h_4116",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgteq8h_4116",
-        "fp": "execOut",
-        "to": "action_mxgteq8h_4118",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgteq8h_4116",
-        "fp": "targetOut",
-        "to": "action_mxgteq8h_4118",
-        "tp": "targetIn"
-      }
+      ["n3","boolOut","n2","condIn"],
+      ["n4","execOut","n5","execIn",1],
+      ["n4","targetOut","n5","targetIn"],
+      ["n0","execOut","n2","execIn",1],
+      ["n0","rollGoldOut","n3","leftIn"],
+      ["n2","elseOut","n1","execIn",1],
+      ["n2","thenOut","n4","execIn",1],
+      ["n7","boolOut","n8","condIn1"],
+      ["n8","boolOut","n6","condIn"]
     ]
-  },
-  "effect": "When you active the Roll(n) effect (before roll). Cost: After roll if the roll result is at least 2 gold, you can add 1 any card from your Deck to your hand. Otherwise draw a card."
+  }
 }

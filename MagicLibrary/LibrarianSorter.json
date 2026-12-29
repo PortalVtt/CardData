@@ -16,6 +16,7 @@
     {
       "id": "librarian_helper_arrival_1",
       "type": "Arrival",
+      "textDisplayOnly": true,
       "run": [
         {
           "if": "context.holding_overgold >= 1",
@@ -79,13 +80,22 @@
           ]
         }
       ],
-      "text": "Create 1 of 2 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 2 instead.",
-      "textDisplayOnly": true
+      "text": "Create 1 of 2 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 2 instead."
     },
     {
       "id": "librarian_helper_arrival_1",
       "type": "Reaction",
       "trigger": "CardPlayed",
+      "no_prompt": true,
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        }
+      ],
+      "text": "When you play cost 1 support and send it to SY, draw a card.",
       "triggerFilter": {
         "type": "support",
         "rules": [
@@ -96,21 +106,12 @@
             "value": 1
           }
         ]
-      },
-      "run": [
-        {
-          "action": "draw",
-          "player": "self",
-          "value": 1
-        }
-      ],
-      "no_prompt": true,
-      "text": "When you play cost 1 support and send it to SY, draw a card.",
-      "textDisplayOnly": true
+      }
     },
     {
       "id": "librarian_helper_arrival_1",
       "type": "Action",
+      "textDisplayOnly": true,
       "require": "zone_extract('self', 'HAND', 'count', 'pool=__POOL_URL:%7B%22type%22%3A%22support%22%2C%22rules%22%3A%5B%7B%22kind%22%3A%22stat%22%2C%22field%22%3A%22base_cost%22%2C%22op%22%3A%22%3D%3D%22%2C%22value%22%3A1%7D%5D%7D') >= 1",
       "ui_steps": [
         {
@@ -184,409 +185,60 @@
           "to_side": "self"
         }
       ],
-      "text": "Void a Cost 1 support from your hand, then create a random Magic Library \"Book\". Add it to your hand.",
-      "textDisplayOnly": true
+      "text": "Void a Cost 1 support from your hand, then create a random Magic Library \"Book\". Add it to your hand."
     }
   ],
+  "effect": "Create 1 of 2 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 2 instead. Void a Cost 1 support from your hand, then create a random Magic Library \"Book\". Add it to your hand. When you play cost 1 support and send it to SY, draw a card.",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "1qa1i52:2715",
     "nodes": [
-      {
-        "id": "event_my7411wi_443",
-        "kind": "event",
-        "data": {
-          "category": "Arrival",
-          "text": "Create 1 of 2 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 2 instead.",
-          "abilityId": "librarian_helper_arrival_1",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "action_my7411wi_444",
-        "kind": "action",
-        "data": {
-          "actionType": "create_token",
-          "createMode": "pool",
-          "selectionMode": "choose",
-          "poolSize": "2",
-          "value": 1,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card"
-        }
-      },
-      {
-        "id": "action_my7411wi_445",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
-          "target": "created_cards",
-          "toZone": "HAND",
-          "toSide": "self",
-          "costDelta": 0,
-          "value": 1,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card"
-        }
-      },
-      {
-        "id": "overgold_hold_check_my7411wi_446",
-        "kind": "overgold_hold_check"
-      },
-      {
-        "id": "filter_my7411wi_447",
-        "kind": "filter",
-        "data": {
-          "filterOp": "name",
-          "nameText": "Book"
-        }
-      },
-      {
-        "id": "filter_my7411wi_448",
-        "kind": "filter",
-        "data": {
-          "filterOp": "group",
-          "group": "Magic Library"
-        }
-      },
-      {
-        "id": "control_if_my7411wi_449",
-        "kind": "control_if"
-      },
-      {
-        "id": "action_my7411wi_450",
-        "kind": "action",
-        "data": {
-          "actionType": "create_token",
-          "createMode": "pool",
-          "value": "2",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "randomPick": true
-        }
-      },
-      {
-        "id": "action_my7411wi_451",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
-          "target": "created_cards",
-          "toZone": "HAND",
-          "toSide": "self",
-          "costDelta": 0,
-          "value": 1,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card"
-        }
-      },
-      {
-        "id": "event_my741jp6_307",
-        "kind": "event",
-        "data": {
-          "category": "Action",
-          "text": "Void a Cost 1 support from your hand, then create a random Magic Library \"Book\". Add it to your hand.",
-          "abilityId": "librarian_helper_arrival_1",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "event_my741qoz_389",
-        "kind": "event",
-        "data": {
-          "category": "Reaction",
-          "trigger": "CardPlayed",
-          "text": "When you play cost 1 support and send it to SY, draw a card.",
-          "abilityId": "librarian_helper_arrival_1",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "triggerPlayedToZone": "SCRAPYARD",
-          "triggerPlayedToZones": [
-            "SCRAPYARD"
-          ],
-          "noPrompt": true
-        }
-      },
-      {
-        "id": "cond_compare_my742mj9_462",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "zone_read_my742u4e_464",
-        "kind": "zone_read",
-        "data": {
-          "zone": "HAND",
-          "zones": [
-            "HAND"
-          ]
-        }
-      },
-      {
-        "id": "filter_my7430pw_466",
-        "kind": "filter",
-        "data": {
-          "filterOp": "stat",
-          "statField": "base_cost",
-          "statOp": "==",
-          "statValue": "1"
-        }
-      },
-      {
-        "id": "filter_my743du2_468",
-        "kind": "filter",
-        "data": {
-          "filterOp": "type",
-          "cardType": "support"
-        }
-      },
-      {
-        "id": "ui_modal_my743nx7_470",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "amountExpr": 1,
-              "fromZone": "HAND",
-              "fromZones": [
-                "HAND"
-              ],
-              "id": "sec_my743r22_0_4jj",
-              "mode": "search"
-            }
-          ]
-        }
-      },
-      {
-        "id": "action_my744iqq_473",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "toZone": "VOID"
-        }
-      },
-      {
-        "id": "action_my744suq_70",
-        "kind": "action",
-        "data": {
-          "actionType": "create_token",
-          "createMode": "pool",
-          "value": 1,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "randomPick": true
-        }
-      },
-      {
-        "id": "action_my744w2e_869",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
-          "target": "created_cards",
-          "toZone": "HAND",
-          "toSide": "self",
-          "costDelta": 0,
-          "value": 1,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card"
-        }
-      },
-      {
-        "id": "action_my7464xr_480",
-        "kind": "action",
-        "data": {
-          "actionType": "draw",
-          "value": "1"
-        }
-      }
+      {"id":"event_my7411wi_443","kind":"event","data":{"category":"Arrival","text":"Create 1 of 2 random Magic Library \"Book\". Add it to your hand. Overgold(1): Create 2 instead.","abilityId":"librarian_helper_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":3,"triggerOwnerScope":"any","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any"}},
+      {"id":"action_my7411wi_444","kind":"action","data":{"actionType":"create_token","createMode":"pool","selectionMode":"choose","poolSize":"2","value":1,"destinationLane":"same_lane","batchArrival":"per_card","intoMode":"card"}},
+      {"id":"action_my7411wi_445","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"created_cards","toZone":"HAND","toSide":"self","costDelta":0,"value":1,"destinationLane":"same_lane","batchArrival":"per_card"}},
+      {"id":"overgold_hold_check_my7411wi_446","kind":"overgold_hold_check"},
+      {"id":"filter_my7411wi_447","kind":"filter","data":{"filterOp":"name","nameText":"Book"}},
+      {"id":"filter_my7411wi_448","kind":"filter","data":{"filterOp":"group","group":"Magic Library"}},
+      {"id":"control_if_my7411wi_449","kind":"control_if"},
+      {"id":"action_my7411wi_450","kind":"action","data":{"actionType":"create_token","createMode":"pool","value":"2","destinationLane":"same_lane","batchArrival":"per_card","intoMode":"card","randomPick":true}},
+      {"id":"action_my7411wi_451","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"created_cards","toZone":"HAND","toSide":"self","costDelta":0,"value":1,"destinationLane":"same_lane","batchArrival":"per_card"}},
+      {"id":"event_my741jp6_307","kind":"event","data":{"category":"Action","text":"Void a Cost 1 support from your hand, then create a random Magic Library \"Book\". Add it to your hand.","abilityId":"librarian_helper_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":3,"triggerOwnerScope":"any","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any"}},
+      {"id":"event_my741qoz_389","kind":"event","data":{"category":"Reaction","trigger":"CardPlayed","text":"When you play cost 1 support and send it to SY, draw a card.","abilityId":"librarian_helper_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":3,"triggerOwnerScope":"any","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","triggerPlayedToZone":"SCRAPYARD","triggerPlayedToZones":["SCRAPYARD"],"noPrompt":true}},
+      {"id":"cond_compare_my742mj9_462","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"zone_read_my742u4e_464","kind":"zone_read","data":{"zone":"HAND","zones":["HAND"]}},
+      {"id":"filter_my7430pw_466","kind":"filter","data":{"filterOp":"stat","statField":"base_cost","statOp":"==","statValue":"1"}},
+      {"id":"filter_my743du2_468","kind":"filter","data":{"filterOp":"type","cardType":"support"}},
+      {"id":"ui_modal_my743nx7_470","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"fromZone":"HAND","fromZones":["HAND"],"id":"sec_my743r22_0_4jj","mode":"search"}]}},
+      {"id":"action_my744iqq_473","kind":"action","data":{"actionType":"move_zone","toZone":"VOID"}},
+      {"id":"action_my744suq_70","kind":"action","data":{"actionType":"create_token","createMode":"pool","value":1,"destinationLane":"same_lane","batchArrival":"per_card","intoMode":"card","randomPick":true}},
+      {"id":"action_my744w2e_869","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"created_cards","toZone":"HAND","toSide":"self","costDelta":0,"value":1,"destinationLane":"same_lane","batchArrival":"per_card"}},
+      {"id":"action_my7464xr_480","kind":"action","data":{"actionType":"draw","value":"1"}}
     ],
     "edges": [
-      {
-        "from": "action_my7411wi_444",
-        "fp": "execOut",
-        "to": "action_my7411wi_445",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my7411wi_444",
-        "fp": "targetOut",
-        "to": "action_my7411wi_445",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_my7411wi_447",
-        "fp": "filterOut",
-        "to": "action_my7411wi_444",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my7411wi_448",
-        "fp": "filterOut",
-        "to": "filter_my7411wi_447",
-        "tp": "filterIn"
-      },
-      {
-        "from": "event_my7411wi_443",
-        "fp": "execOut",
-        "to": "control_if_my7411wi_449",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "overgold_hold_check_my7411wi_446",
-        "fp": "boolOut",
-        "to": "control_if_my7411wi_449",
-        "tp": "condIn"
-      },
-      {
-        "from": "control_if_my7411wi_449",
-        "fp": "elseOut",
-        "to": "action_my7411wi_444",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_my7411wi_447",
-        "fp": "filterOut",
-        "to": "action_my7411wi_450",
-        "tp": "filterIn"
-      },
-      {
-        "from": "action_my7411wi_450",
-        "fp": "execOut",
-        "to": "action_my7411wi_451",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "control_if_my7411wi_449",
-        "fp": "thenOut",
-        "to": "action_my7411wi_450",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_my742mj9_462",
-        "fp": "boolOut",
-        "to": "event_my741jp6_307",
-        "tp": "condIn"
-      },
-      {
-        "from": "zone_read_my742u4e_464",
-        "fp": "varOut",
-        "to": "cond_compare_my742mj9_462",
-        "tp": "leftIn"
-      },
-      {
-        "from": "filter_my7430pw_466",
-        "fp": "filterOut",
-        "to": "zone_read_my742u4e_464",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my743du2_468",
-        "fp": "filterOut",
-        "to": "filter_my7430pw_466",
-        "tp": "filterIn"
-      },
-      {
-        "from": "event_my741jp6_307",
-        "fp": "execOut",
-        "to": "ui_modal_my743nx7_470",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_my7430pw_466",
-        "fp": "filterOut",
-        "to": "ui_modal_my743nx7_470",
-        "tp": "filterIn"
-      },
-      {
-        "from": "ui_modal_my743nx7_470",
-        "fp": "execOut",
-        "to": "action_my744iqq_473",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my743nx7_470",
-        "fp": "targetOut",
-        "to": "action_my744iqq_473",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_my744iqq_473",
-        "fp": "execOut",
-        "to": "action_my744suq_70",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my744suq_70",
-        "fp": "execOut",
-        "to": "action_my744w2e_869",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my744suq_70",
-        "fp": "targetOut",
-        "to": "action_my744w2e_869",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_my7411wi_447",
-        "fp": "filterOut",
-        "to": "action_my744suq_70",
-        "tp": "filterIn"
-      },
-      {
-        "from": "event_my741qoz_389",
-        "fp": "execOut",
-        "to": "action_my7464xr_480",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_my7430pw_466",
-        "fp": "filterOut",
-        "to": "event_my741qoz_389",
-        "tp": "filterIn"
-      }
+      {"from":"action_my7411wi_444","fp":"execOut","to":"action_my7411wi_445","tp":"execIn","exec":1},
+      {"from":"action_my7411wi_444","fp":"targetOut","to":"action_my7411wi_445","tp":"targetIn"},
+      {"from":"filter_my7411wi_447","fp":"filterOut","to":"action_my7411wi_444","tp":"filterIn"},
+      {"from":"filter_my7411wi_448","fp":"filterOut","to":"filter_my7411wi_447","tp":"filterIn"},
+      {"from":"event_my7411wi_443","fp":"execOut","to":"control_if_my7411wi_449","tp":"execIn","exec":1},
+      {"from":"overgold_hold_check_my7411wi_446","fp":"boolOut","to":"control_if_my7411wi_449","tp":"condIn"},
+      {"from":"control_if_my7411wi_449","fp":"elseOut","to":"action_my7411wi_444","tp":"execIn","exec":1},
+      {"from":"filter_my7411wi_447","fp":"filterOut","to":"action_my7411wi_450","tp":"filterIn"},
+      {"from":"action_my7411wi_450","fp":"execOut","to":"action_my7411wi_451","tp":"execIn","exec":1},
+      {"from":"control_if_my7411wi_449","fp":"thenOut","to":"action_my7411wi_450","tp":"execIn","exec":1},
+      {"from":"cond_compare_my742mj9_462","fp":"boolOut","to":"event_my741jp6_307","tp":"condIn"},
+      {"from":"zone_read_my742u4e_464","fp":"varOut","to":"cond_compare_my742mj9_462","tp":"leftIn"},
+      {"from":"filter_my7430pw_466","fp":"filterOut","to":"zone_read_my742u4e_464","tp":"filterIn"},
+      {"from":"filter_my743du2_468","fp":"filterOut","to":"filter_my7430pw_466","tp":"filterIn"},
+      {"from":"event_my741jp6_307","fp":"execOut","to":"ui_modal_my743nx7_470","tp":"execIn","exec":1},
+      {"from":"filter_my7430pw_466","fp":"filterOut","to":"ui_modal_my743nx7_470","tp":"filterIn"},
+      {"from":"ui_modal_my743nx7_470","fp":"execOut","to":"action_my744iqq_473","tp":"execIn","exec":1},
+      {"from":"ui_modal_my743nx7_470","fp":"targetOut","to":"action_my744iqq_473","tp":"targetIn"},
+      {"from":"action_my744iqq_473","fp":"execOut","to":"action_my744suq_70","tp":"execIn","exec":1},
+      {"from":"action_my744suq_70","fp":"execOut","to":"action_my744w2e_869","tp":"execIn","exec":1},
+      {"from":"action_my744suq_70","fp":"targetOut","to":"action_my744w2e_869","tp":"targetIn"},
+      {"from":"filter_my7411wi_447","fp":"filterOut","to":"action_my744suq_70","tp":"filterIn"},
+      {"from":"event_my741qoz_389","fp":"execOut","to":"action_my7464xr_480","tp":"execIn","exec":1},
+      {"from":"filter_my7430pw_466","fp":"filterOut","to":"event_my741qoz_389","tp":"filterIn"}
     ]
   }
 }

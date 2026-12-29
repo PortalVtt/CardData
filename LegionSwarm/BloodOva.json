@@ -19,20 +19,19 @@
       "flags": [
         "Instant"
       ],
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "destroy",
           "target": "self"
         }
       ],
-      "text": "Instant: Destroy this card."
+      "text": "Instant: Destroy this card.",
+      "textDisplayOnly": true
     },
     {
       "id": "blood_ova_reaction_2",
-      "type": "Reaction",
+      "type": "Passive",
       "trigger": "EndOfTurn",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "counter",
@@ -40,283 +39,98 @@
           "value": 1
         }
       ],
-      "text": "At the end of the turn, add 1 counter to this card."
+      "text": "At the end of the turn, add 1 counter to this card.",
+      "textDisplayOnly": true
     },
     {
       "id": "blood_ova_demise_3",
       "type": "Demise",
-      "textDisplayOnly": true,
-      "require": "self.counters >= 1",
+      "text": "If the counter of this card is equal to 1 or more, transform this card to Blood Critter with X/Y stat, then soft deploy it to the same lane as the destroyed card. X is equal to half of its counter. (rounded down) Y is equal to half of its counter. (rounded up)",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "blood_ova_demise_3",
+      "type": "Passive",
+      "trigger": "BeforeDestroy",
+      "triggerBatchMode": "per_batch",
+      "triggerDestroyScope": "self",
+      "triggerDestroyCause": "any",
+      "require": "source.counters >= 1",
       "run": [
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "snap_1",
+          "snapshot_mode": "target_stats",
+          "metric": "counters",
+          "target": "self"
+        },
+        {
+          "action": "counter",
+          "target": "self",
+          "value": "neg(snapshot.snap_1.counters)"
+        },
         {
           "action": "transform",
           "target": "self",
           "into_card_id": "Blood Critter",
           "deploy": true,
-          "deploy_lane_mode": "same_lane"
+          "deploy_lane_mode": "same_lane",
+          "reset_damage": true,
+          "reset_buffs": true,
+          "skip_arrival": true
         },
         {
           "action": "set_stat",
-          "target": "self",
-          "atk": "floor(self.counters / 2)",
-          "hp": "ceil(self.counters / 2)"
+          "target": "transformed_cards",
+          "atk": "floor_div(snapshot.snap_1.counters, 2)",
+          "hp": "ceil_div(snapshot.snap_1.counters, 2)",
+          "set_as_base": true
         }
       ],
-      "text": "If the counter of this card is equal to 1 or more, transform this card to Blood Critter with X/Y stat, then soft deploy it to the same lane as the destroyed card. X is equal to half of its counter. (rounded down) Y is equal to half of its counter. (rounded up)"
-    },
-    {
-      "id": "blood_ova_passive_4",
-      "type": "Passive",
-      "text": "At the end of the turn, add 1 counter to this card."
+      "hidden": true,
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1sf20zs:1002",
+    "abilitiesHash": "19zq6uv:1483",
     "nodes": [
-      {
-        "id": "event_mxgt0amg_61947",
-        "kind": "event",
-        "x": 32,
-        "y": 48,
-        "data": {
-          "category": "Action",
-          "flags": [
-            "Instant"
-          ],
-          "text": "(Action) Instant: Destroy this card.",
-          "abilityId": "blood_ova_action_1"
-        }
-      },
-      {
-        "id": "action_mxgt0amg_61948",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "destroy",
-          "target": "self",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgt0amg_61950",
-        "kind": "event",
-        "x": 32,
-        "y": 416,
-        "data": {
-          "category": "Reaction",
-          "trigger": "EndOfTurn",
-          "text": "(Passive) At the end of the turn, add 1 counter to this card.",
-          "abilityId": "blood_ova_reaction_2"
-        }
-      },
-      {
-        "id": "action_mxgt0amg_61951",
-        "kind": "action",
-        "x": 416,
-        "y": 384,
-        "data": {
-          "actionType": "counter",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgt0amg_61953",
-        "kind": "event",
-        "x": 32,
-        "y": 752,
-        "data": {
-          "category": "Demise",
-          "text": "(Demise) If the counter of this card is equal to 1 or more, transform this card to Blood Critter with X/Y stat, then soft deploy it to the same lane as the destroyed card.\nX is equal to half of its counter. (rounded down)\nY is equal to half of its counter. (rounded up)",
-          "abilityId": "blood_ova_demise_3"
-        }
-      },
-      {
-        "id": "control_if_mxgt0amg_61954",
-        "kind": "control_if",
-        "x": 800,
-        "y": 864,
-        "data": {
-          "condition": "self.counters >= 1",
-          "isRequireGate": true
-        }
-      },
-      {
-        "id": "cond_compare_mxgt0amg_61956",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 992,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "board_data_mxgt0amg_61958",
-        "kind": "board_data",
-        "x": 32,
-        "y": 1008,
-        "data": {
-          "field": "self.counters"
-        }
-      },
-      {
-        "id": "action_mxgt0amg_61960",
-        "kind": "action",
-        "x": 1184,
-        "y": 848,
-        "data": {
-          "actionType": "transform",
-          "intoMode": "card",
-          "intoCardId": "Blood Critter",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "deployOnTransform": true,
-          "deployLaneMode": "same_lane"
-        }
-      },
-      {
-        "id": "action_mxgt0amg_61962",
-        "kind": "action",
-        "x": 1568,
-        "y": 1056,
-        "data": {
-          "actionType": "set_stat",
-          "atk": "floor(self.counters / 2)",
-          "hp": "ceil(self.counters / 2)",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "math_expr_mxgt0amg_61964",
-        "kind": "math_expr",
-        "x": 1184,
-        "y": 1152,
-        "data": {
-          "mathOp": "floor_div",
-          "valA": "0",
-          "valB": "2"
-        }
-      },
-      {
-        "id": "board_data_mxgt0amg_61966",
-        "kind": "board_data",
-        "x": 800,
-        "y": 1152,
-        "data": {
-          "field": "self.counters"
-        }
-      },
-      {
-        "id": "math_expr_mxgt0amg_61968",
-        "kind": "math_expr",
-        "x": 1184,
-        "y": 1408,
-        "data": {
-          "mathOp": "ceil_div",
-          "valA": "0",
-          "valB": "2"
-        }
-      },
-      {
-        "id": "board_data_mxgt0amg_61970",
-        "kind": "board_data",
-        "x": 800,
-        "y": 1392,
-        "data": {
-          "field": "self.counters"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Action","flags":["Instant"],"abilityId":"blood_ova_action_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"destroy","target":"self"}},
+      {"id":"n2","kind":"event","data":{"category":"Passive","trigger":"EndOfTurn","abilityId":"blood_ova_reaction_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n3","kind":"action","data":{"actionType":"counter","value":"1"}},
+      {"id":"n4","kind":"event","data":{"category":"Demise","abilityId":"blood_ova_demise_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n5","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"n6","kind":"board_data","data":{"field":"source.counters"}},
+      {"id":"n7","kind":"action","data":{"actionType":"transform","intoCardId":"Blood Critter","resetDamage":true,"resetBuffs":true,"skipArrival":true,"deployLaneMode":"same_lane","deployOnTransform":true}},
+      {"id":"n8","kind":"action","data":{"actionType":"set_stat","atk":"floor(self.counters / 2)","hp":"ceil(self.counters / 2)","setAsBase":true}},
+      {"id":"n9","kind":"math_expr","data":{"mathOp":"floor_div","valA":"0","valB":"2"}},
+      {"id":"n10","kind":"math_expr","data":{"mathOp":"ceil_div","valA":"0","valB":"2"}},
+      {"id":"n11","kind":"event","data":{"category":"Passive","trigger":"BeforeDestroy","triggerDestroyScope":"self","triggerFilterSide":"","triggerFilterType":"","triggerExcludeSelf":false,"abilityId":"blood_ova_demise_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true,"hidden":true}},
+      {"id":"n12","kind":"cond_compare","data":{"left":"1","op":"==","right":"2"}},
+      {"id":"n13","kind":"snapshot_data","data":{"snapshotMode":"target_stats","metric":"counters"}},
+      {"id":"n14","kind":"control_if"},
+      {"id":"n15","kind":"action","data":{"actionType":"counter"}},
+      {"id":"n16","kind":"math_expr","data":{"mathOp":"negate"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgt0amg_61947",
-        "fp": "execOut",
-        "to": "action_mxgt0amg_61948",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt0amg_61950",
-        "fp": "execOut",
-        "to": "action_mxgt0amg_61951",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt0amg_61953",
-        "fp": "execOut",
-        "to": "control_if_mxgt0amg_61954",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgt0amg_61956",
-        "fp": "boolOut",
-        "to": "control_if_mxgt0amg_61954",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_mxgt0amg_61958",
-        "fp": "varOut",
-        "to": "cond_compare_mxgt0amg_61956",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_mxgt0amg_61954",
-        "fp": "thenOut",
-        "to": "action_mxgt0amg_61960",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt0amg_61960",
-        "fp": "execOut",
-        "to": "action_mxgt0amg_61962",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "math_expr_mxgt0amg_61964",
-        "fp": "varOut",
-        "to": "action_mxgt0amg_61962",
-        "tp": "atkIn"
-      },
-      {
-        "from": "board_data_mxgt0amg_61966",
-        "fp": "varOut",
-        "to": "math_expr_mxgt0amg_61964",
-        "tp": "valIn1"
-      },
-      {
-        "from": "math_expr_mxgt0amg_61968",
-        "fp": "varOut",
-        "to": "action_mxgt0amg_61962",
-        "tp": "hpIn"
-      },
-      {
-        "from": "board_data_mxgt0amg_61970",
-        "fp": "varOut",
-        "to": "math_expr_mxgt0amg_61968",
-        "tp": "valIn1"
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n2","execOut","n3","execIn",1],
+      ["n6","varOut","n5","leftIn"],
+      ["n9","varOut","n8","atkIn"],
+      ["n10","varOut","n8","hpIn"],
+      ["n7","targetOut","n8","targetIn"],
+      ["n5","boolOut","n11","condIn"],
+      ["n11","execOut","n13","execIn",1],
+      ["n13","valOut","n10","valIn1"],
+      ["n13","valOut","n9","valIn1"],
+      ["n7","execOut","n8","execIn",1],
+      ["n4","execOut","n14","execIn",1],
+      ["n12","boolOut","n14","condIn"],
+      ["n13","execOut","n15","execIn",1],
+      ["n13","valOut","n16","valIn1"],
+      ["n16","varOut","n15","valIn"],
+      ["n15","execOut","n7","execIn",1]
     ]
-  },
-  "effect": "Instant: Destroy this card. At the end of the turn, add 1 counter to this card. If the counter of this card is equal to 1 or more, transform this card to Blood Critter with X/Y stat, then soft deploy it to the same lane as the destroyed card. X is equal to half of its counter. (rounded down) Y is equal to half of its counter. (rounded up)"
+  }
 }

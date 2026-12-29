@@ -16,7 +16,6 @@
     {
       "id": "urban_mist_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "draw",
@@ -24,251 +23,128 @@
           "value": "board.enemy.buildings"
         },
         {
-          "action": "search",
-          "from_zone": "HAND",
-          "to_zone": "NONE",
-          "value": "max(0, board.enemy.buildings - 1)"
-        },
-        {
-          "action": "damage",
-          "target": "searched_cards",
-          "value": 1
+          "if": "max(0, board.enemy.buildings - 1) >= 1",
+          "then": [
+            {
+              "action": "search",
+              "step_id": "sec_search_4",
+              "from_zone": "HAND",
+              "to_zone": "NONE",
+              "value": "max(0, board.enemy.buildings - 1)"
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "DECK",
+              "deck_position": "shuffle"
+            }
+          ]
         }
       ],
-      "text": "Draw X cards, then shuffle Y cards from your hand into your Deck. X is equal to the number of enemy buildings. Y is equal to the number of enemy buildings minus 1."
+      "text": "Draw X cards, then shuffle Y cards from your hand into your Deck. X is equal to the number of enemy buildings. Y is equal to the number of enemy buildings minus 1.",
+      "textDisplayOnly": true
     },
     {
       "id": "urban_mist_passive_2",
       "type": "Passive",
-      "textDisplayOnly": true,
-      "run": [
-        {
-          "action": "buff",
-          "target": "all_enemies",
-          "atk": -1,
-          "hp": 0,
-          "duration": "turn"
-        }
-      ],
       "aura": {
         "target": "all_enemies",
         "atk": -1,
-        "hp": 0
+        "hp": 0,
+        "lane_filter": [
+          {
+            "kind": "adjacent",
+            "refTarget": {
+              "select": "all_enemies",
+              "where": "target.type == 'BUILDING'",
+              "target_spec": {
+                "scope": {
+                  "side": "enemy",
+                  "kinds": [
+                    "building"
+                  ],
+                  "zones": [
+                    "board"
+                  ]
+                },
+                "lane": {
+                  "kind": "any"
+                },
+                "filter": {},
+                "pick": {
+                  "policy": "all"
+                },
+                "order": {}
+              }
+            }
+          }
+        ],
+        "laneFilter": [
+          {
+            "kind": "adjacent",
+            "refTarget": {
+              "select": "all_enemies",
+              "where": "target.type == 'BUILDING'",
+              "target_spec": {
+                "scope": {
+                  "side": "enemy",
+                  "kinds": [
+                    "building"
+                  ],
+                  "zones": [
+                    "board"
+                  ]
+                },
+                "lane": {
+                  "kind": "any"
+                },
+                "filter": {},
+                "pick": {
+                  "policy": "all"
+                },
+                "order": {}
+              }
+            }
+          }
+        ]
       },
-      "text": "All enemy units in an adjacent lane to their building gain -1/-0"
+      "text": "All enemy units in an adjacent lane to their building gain -1/-0",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1kz0an9:844",
+    "abilitiesHash": "1917kbh:1299",
     "nodes": [
-      {
-        "id": "event_mxgtga3k_11759",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "abilityId": "urban_mist_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Draw X cards, then shuffle Y cards from your hand into your Deck. X is equal to the number of enemy buildings. Y is equal to the number of enemy buildings minus 1. (Passive) All enemy units in an adjacent lane to their building gain -1/-0"
-        }
-      },
-      {
-        "id": "action_mxgtga3k_11760",
-        "kind": "action",
-        "x": 416,
-        "y": 144,
-        "data": {
-          "actionType": "draw",
-          "value": "board.enemy.buildings",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "board_data_mxgtga3k_11762",
-        "kind": "board_data",
-        "x": 32,
-        "y": 288,
-        "data": {
-          "field": "board.enemy.buildings"
-        }
-      },
-      {
-        "id": "action_mxgtga3k_11764",
-        "kind": "action",
-        "x": 1184,
-        "y": 272,
-        "data": {
-          "actionType": "search",
-          "value": "max(0, board.enemy.buildings - 1)",
-          "fromZone": "HAND",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "math_expr_mxgtga3k_11766",
-        "kind": "math_expr",
-        "x": 800,
-        "y": 512,
-        "data": {
-          "mathOp": "max",
-          "valA": "0",
-          "valB": "0"
-        }
-      },
-      {
-        "id": "math_expr_mxgtga3k_11768",
-        "kind": "math_expr",
-        "x": 416,
-        "y": 512,
-        "data": {
-          "mathOp": "sub",
-          "valA": "0",
-          "valB": "1"
-        }
-      },
-      {
-        "id": "board_data_mxgtga3k_11770",
-        "kind": "board_data",
-        "x": 32,
-        "y": 528,
-        "data": {
-          "field": "board.enemy.buildings"
-        }
-      },
-      {
-        "id": "action_mxgtga3k_11772",
-        "kind": "action",
-        "x": 1568,
-        "y": 320,
-        "data": {
-          "actionType": "move_to_deck",
-          "target": "searched_cards",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgtga3k_11775",
-        "kind": "event",
-        "x": 32,
-        "y": 912,
-        "data": {
-          "abilityId": "urban_mist_passive_2",
-          "category": "Passive",
-          "text": "(Passive) All enemy units in an adjacent lane to their building gain -1/-0"
-        }
-      },
-      {
-        "id": "aura_mxgtga3k_11776",
-        "kind": "aura",
-        "x": 416,
-        "y": 848,
-        "data": {
-          "subMode": "stat_keyword",
-          "target": "all_enemies",
-          "atk": -1,
-          "hp": 0
-        }
-      },
-      {
-        "id": "action_mxgtga3k_11778",
-        "kind": "action",
-        "x": 800,
-        "y": 816,
-        "data": {
-          "actionType": "buff",
-          "target": "all_enemies",
-          "atk": -1,
-          "hp": 0,
-          "duration": "turn",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"urban_mist_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"draw","value":"board.enemy.buildings","count":"board.enemy.buildings"}},
+      {"id":"n2","kind":"board_data","data":{"field":"board.enemy.buildings"}},
+      {"id":"n3","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_4","mode":"search","fromZone":"HAND","fromZones":["HAND"],"amountExpr":"max(0, board.enemy.buildings - 1)","countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"n4","kind":"math_expr","data":{"mathOp":"max","valA":"0","valB":"0"}},
+      {"id":"n5","kind":"math_expr","data":{"mathOp":"sub","valA":"0","valB":"1"}},
+      {"id":"n6","kind":"board_data","data":{"field":"board.enemy.buildings"}},
+      {"id":"n7","kind":"event","data":{"abilityId":"urban_mist_passive_2","category":"Passive","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n8","kind":"aura","data":{"subMode":"stat_keyword","target":"all_enemies","atk":-1,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","value":1}},
+      {"id":"n9","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}},
+      {"id":"n10","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n11","kind":"control_if"},
+      {"id":"n12","kind":"lane_filter","data":{"laneUiMode":"relative","relativeSlots":{"center":false,"left":true,"right":true}}},
+      {"id":"n13","kind":"target_select","data":{"targetSpec":{"scope":{"side":"enemy","kinds":["building"]},"pick":{"policy":"all"}}}}
     ],
     "edges": [
-      {
-        "from": "event_mxgtga3k_11759",
-        "fp": "execOut",
-        "to": "action_mxgtga3k_11760",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_mxgtga3k_11762",
-        "fp": "varOut",
-        "to": "action_mxgtga3k_11760",
-        "tp": "valIn"
-      },
-      {
-        "from": "action_mxgtga3k_11760",
-        "fp": "execOut",
-        "to": "action_mxgtga3k_11764",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "math_expr_mxgtga3k_11766",
-        "fp": "varOut",
-        "to": "action_mxgtga3k_11764",
-        "tp": "valIn"
-      },
-      {
-        "from": "math_expr_mxgtga3k_11768",
-        "fp": "varOut",
-        "to": "math_expr_mxgtga3k_11766",
-        "tp": "valIn2"
-      },
-      {
-        "from": "board_data_mxgtga3k_11770",
-        "fp": "varOut",
-        "to": "math_expr_mxgtga3k_11768",
-        "tp": "valIn1"
-      },
-      {
-        "from": "action_mxgtga3k_11764",
-        "fp": "execOut",
-        "to": "action_mxgtga3k_11772",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtga3k_11764",
-        "fp": "targetOut",
-        "to": "action_mxgtga3k_11772",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgtga3k_11775",
-        "fp": "execOut",
-        "to": "aura_mxgtga3k_11776",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "aura_mxgtga3k_11776",
-        "fp": "execOut",
-        "to": "action_mxgtga3k_11778",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n2","varOut","n1","valIn"],
+      ["n5","varOut","n4","valIn2"],
+      ["n6","varOut","n5","valIn1"],
+      ["n7","execOut","n8","execIn",1],
+      ["n3","execOut","n9","execIn",1],
+      ["n3","targetOut","n9","targetIn"],
+      ["n4","varOut","n10","leftIn"],
+      ["n10","boolOut","n11","condIn"],
+      ["n1","execOut","n11","execIn",1],
+      ["n11","thenOut","n3","execIn",1],
+      ["n12","laneOut","n8","laneIn"],
+      ["n13","targetOut","n12","anchorIn"]
     ]
-  },
-  "effect": "Draw X cards, then shuffle Y cards from your hand into your Deck. X is equal to the number of enemy buildings. Y is equal to the number of enemy buildings minus 1. All enemy units in an adjacent lane to their building gain -1/-0"
+  }
 }

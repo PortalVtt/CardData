@@ -16,9 +16,7 @@
     {
       "id": "thousand_mind_action_1",
       "type": "Action",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
+      "textDisplayOnly": true,
       "require": "zone_extract('self', 'SCRAPYARD', 'count', 'group=Black Witch;name_contains=Sigil') >= 1",
       "ui_steps": [
         {
@@ -69,14 +67,14 @@
         }
       ],
       "text": "Void a Black Witch \"Sigil\" card from your SY, then add a Black Witch card from your Deck isn't Thousand Mind to your hand.",
-      "textDisplayOnly": true
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self"
     },
     {
       "id": "thousand_mind_demise_2",
       "type": "Demise",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
+      "textDisplayOnly": true,
       "run": [
         {
           "action": "create_token",
@@ -105,332 +103,53 @@
         }
       ],
       "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand.",
-      "textDisplayOnly": true
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self"
     }
   ],
+  "effect": "Void a Black Witch \"Sigil\" card from your SY, then add a Black Witch card from your Deck isn't Thousand Mind to your hand. Create a random Black Witch \"Sigil\" card, add it to the enemy hand.",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "g7lbp5:1682",
     "nodes": [
-      {
-        "id": "event_my7oom98_15556",
-        "kind": "event",
-        "data": {
-          "abilityId": "thousand_mind_action_1",
-          "category": "Action",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Void a Black Witch \"Sigil\" card from your SY, then add a Black Witch card from your Deck isn't Thousand Mind to your hand."
-        }
-      },
-      {
-        "id": "ui_modal_my7oom99_15557",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "title": "Pick Card",
-          "sections": [
-            {
-              "id": "sec_search_2",
-              "mode": "search",
-              "fromZone": "SCRAPYARD",
-              "fromZones": [
-                "SCRAPYARD"
-              ],
-              "amountExpr": 1,
-              "countMode": "exact",
-              "exactCount": true,
-              "costFilterMode": "none"
-            }
-          ]
-        }
-      },
-      {
-        "id": "filter_my7oom99_15559",
-        "kind": "filter",
-        "data": {
-          "filterOp": "group",
-          "group": "Black Witch"
-        }
-      },
-      {
-        "id": "action_my7oom99_15561",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "target": "searched_cards",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "toZone": "VOID",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "ui_modal_my7oom99_15564",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "title": "Pick Card",
-          "sections": [
-            {
-              "id": "sec_search_5",
-              "mode": "search",
-              "amountExpr": 1,
-              "countMode": "exact",
-              "exactCount": true,
-              "filterGroup": "Black Witch",
-              "costFilterMode": "none"
-            }
-          ]
-        }
-      },
-      {
-        "id": "action_my7oom99_15568",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "target": "searched_cards",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "toZone": "HAND",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "event_my7oom99_15571",
-        "kind": "event",
-        "data": {
-          "abilityId": "thousand_mind_demise_2",
-          "category": "Demise",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand."
-        }
-      },
-      {
-        "id": "action_my7oov3t_15577",
-        "kind": "action",
-        "data": {
-          "actionType": "create_token",
-          "value": 1,
-          "createMode": "pool",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "poolSize": ""
-        }
-      },
-      {
-        "id": "action_my7oov3t_15578",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "target": "created_cards",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "toZone": "HAND",
-          "toSide": "enemy",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "filter_my7oov3t_15579",
-        "kind": "filter",
-        "data": {
-          "filterOp": "name",
-          "nameText": "Sigil"
-        }
-      },
-      {
-        "id": "filter_my7oov3t_15580",
-        "kind": "filter",
-        "data": {
-          "filterOp": "group",
-          "group": "Black Witch"
-        }
-      },
-      {
-        "id": "filter_my7opg24_15586",
-        "kind": "filter",
-        "data": {
-          "filterOp": "name",
-          "nameMode": "name_not_contains"
-        }
-      },
-      {
-        "id": "board_data_my7opswd_15588",
-        "kind": "board_data",
-        "data": {
-          "field": "source.name"
-        }
-      },
-      {
-        "id": "filter_my7oqwb9_15592",
-        "kind": "filter",
-        "data": {
-          "filterOp": "name",
-          "nameText": "Sigil"
-        }
-      },
-      {
-        "id": "cond_compare_my7orfwe_15595",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "zone_read_my7orfwe_15596",
-        "kind": "zone_read",
-        "data": {
-          "zones": [
-            "SCRAPYARD"
-          ]
-        }
-      }
+      {"id":"event_my7oom98_15556","kind":"event","data":{"abilityId":"thousand_mind_action_1","category":"Action","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"Void a Black Witch \"Sigil\" card from your SY, then add a Black Witch card from your Deck isn't Thousand Mind to your hand."}},
+      {"id":"ui_modal_my7oom99_15557","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_2","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":1,"countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"filter_my7oom99_15559","kind":"filter","data":{"filterOp":"group","group":"Black Witch"}},
+      {"id":"action_my7oom99_15561","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"VOID","destinationLane":"same_lane","batchArrival":"per_card","costDelta":0}},
+      {"id":"ui_modal_my7oom99_15564","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_5","mode":"search","amountExpr":1,"countMode":"exact","exactCount":true,"filterGroup":"Black Witch","costFilterMode":"none"}]}},
+      {"id":"action_my7oom99_15568","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","destinationLane":"same_lane","batchArrival":"per_card","costDelta":0}},
+      {"id":"event_my7oom99_15571","kind":"event","data":{"abilityId":"thousand_mind_demise_2","category":"Demise","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"Create a random Black Witch \"Sigil\" card, add it to the enemy hand."}},
+      {"id":"action_my7oov3t_15577","kind":"action","data":{"actionType":"create_token","value":1,"createMode":"pool","destinationLane":"same_lane","batchArrival":"per_card","intoMode":"card","poolSize":""}},
+      {"id":"action_my7oov3t_15578","kind":"action","data":{"actionType":"move_zone","target":"created_cards","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","toSide":"enemy","destinationLane":"same_lane","batchArrival":"per_card","costDelta":0}},
+      {"id":"filter_my7oov3t_15579","kind":"filter","data":{"filterOp":"name","nameText":"Sigil"}},
+      {"id":"filter_my7oov3t_15580","kind":"filter","data":{"filterOp":"group","group":"Black Witch"}},
+      {"id":"filter_my7opg24_15586","kind":"filter","data":{"filterOp":"name","nameMode":"name_not_contains"}},
+      {"id":"board_data_my7opswd_15588","kind":"board_data","data":{"field":"source.name"}},
+      {"id":"filter_my7oqwb9_15592","kind":"filter","data":{"filterOp":"name","nameText":"Sigil"}},
+      {"id":"cond_compare_my7orfwe_15595","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"zone_read_my7orfwe_15596","kind":"zone_read","data":{"zones":["SCRAPYARD"]}}
     ],
     "edges": [
-      {
-        "from": "event_my7oom98_15556",
-        "fp": "execOut",
-        "to": "ui_modal_my7oom99_15557",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my7oom99_15557",
-        "fp": "execOut",
-        "to": "action_my7oom99_15561",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my7oom99_15557",
-        "fp": "targetOut",
-        "to": "action_my7oom99_15561",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_my7oom99_15561",
-        "fp": "execOut",
-        "to": "ui_modal_my7oom99_15564",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my7oom99_15564",
-        "fp": "execOut",
-        "to": "action_my7oom99_15568",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my7oom99_15564",
-        "fp": "targetOut",
-        "to": "action_my7oom99_15568",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_my7oov3t_15577",
-        "fp": "execOut",
-        "to": "action_my7oov3t_15578",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my7oov3t_15577",
-        "fp": "targetOut",
-        "to": "action_my7oov3t_15578",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_my7oov3t_15579",
-        "fp": "filterOut",
-        "to": "action_my7oov3t_15577",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my7oov3t_15580",
-        "fp": "filterOut",
-        "to": "filter_my7oov3t_15579",
-        "tp": "filterIn"
-      },
-      {
-        "from": "event_my7oom99_15571",
-        "fp": "execOut",
-        "to": "action_my7oov3t_15577",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_my7opswd_15588",
-        "fp": "varOut",
-        "to": "filter_my7opg24_15586",
-        "tp": "valIn"
-      },
-      {
-        "from": "filter_my7oom99_15559",
-        "fp": "filterOut",
-        "to": "filter_my7opg24_15586",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my7opg24_15586",
-        "fp": "filterOut",
-        "to": "ui_modal_my7oom99_15564",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my7oom99_15559",
-        "fp": "filterOut",
-        "to": "filter_my7oqwb9_15592",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my7oqwb9_15592",
-        "fp": "filterOut",
-        "to": "ui_modal_my7oom99_15557",
-        "tp": "filterIn"
-      },
-      {
-        "from": "zone_read_my7orfwe_15596",
-        "fp": "varOut",
-        "to": "cond_compare_my7orfwe_15595",
-        "tp": "leftIn"
-      },
-      {
-        "from": "cond_compare_my7orfwe_15595",
-        "fp": "boolOut",
-        "to": "event_my7oom98_15556",
-        "tp": "condIn"
-      },
-      {
-        "from": "filter_my7oqwb9_15592",
-        "fp": "filterOut",
-        "to": "zone_read_my7orfwe_15596",
-        "tp": "filterIn"
-      }
+      {"from":"event_my7oom98_15556","fp":"execOut","to":"ui_modal_my7oom99_15557","tp":"execIn","exec":1},
+      {"from":"ui_modal_my7oom99_15557","fp":"execOut","to":"action_my7oom99_15561","tp":"execIn","exec":1},
+      {"from":"ui_modal_my7oom99_15557","fp":"targetOut","to":"action_my7oom99_15561","tp":"targetIn"},
+      {"from":"action_my7oom99_15561","fp":"execOut","to":"ui_modal_my7oom99_15564","tp":"execIn","exec":1},
+      {"from":"ui_modal_my7oom99_15564","fp":"execOut","to":"action_my7oom99_15568","tp":"execIn","exec":1},
+      {"from":"ui_modal_my7oom99_15564","fp":"targetOut","to":"action_my7oom99_15568","tp":"targetIn"},
+      {"from":"action_my7oov3t_15577","fp":"execOut","to":"action_my7oov3t_15578","tp":"execIn","exec":1},
+      {"from":"action_my7oov3t_15577","fp":"targetOut","to":"action_my7oov3t_15578","tp":"targetIn"},
+      {"from":"filter_my7oov3t_15579","fp":"filterOut","to":"action_my7oov3t_15577","tp":"filterIn"},
+      {"from":"filter_my7oov3t_15580","fp":"filterOut","to":"filter_my7oov3t_15579","tp":"filterIn"},
+      {"from":"event_my7oom99_15571","fp":"execOut","to":"action_my7oov3t_15577","tp":"execIn","exec":1},
+      {"from":"board_data_my7opswd_15588","fp":"varOut","to":"filter_my7opg24_15586","tp":"valIn"},
+      {"from":"filter_my7oom99_15559","fp":"filterOut","to":"filter_my7opg24_15586","tp":"filterIn"},
+      {"from":"filter_my7opg24_15586","fp":"filterOut","to":"ui_modal_my7oom99_15564","tp":"filterIn"},
+      {"from":"filter_my7oom99_15559","fp":"filterOut","to":"filter_my7oqwb9_15592","tp":"filterIn"},
+      {"from":"filter_my7oqwb9_15592","fp":"filterOut","to":"ui_modal_my7oom99_15557","tp":"filterIn"},
+      {"from":"zone_read_my7orfwe_15596","fp":"varOut","to":"cond_compare_my7orfwe_15595","tp":"leftIn"},
+      {"from":"cond_compare_my7orfwe_15595","fp":"boolOut","to":"event_my7oom98_15556","tp":"condIn"},
+      {"from":"filter_my7oqwb9_15592","fp":"filterOut","to":"zone_read_my7orfwe_15596","tp":"filterIn"}
     ]
   }
 }

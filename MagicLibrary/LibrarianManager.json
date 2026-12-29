@@ -17,18 +17,7 @@
       "id": "librarian_manager_passive_3",
       "type": "Passive",
       "trigger": "CardPlayed",
-      "triggerFilterSide": "ally",
-      "triggerFilter": {
-        "type": "support",
-        "rules": [
-          {
-            "kind": "stat",
-            "field": "base_cost",
-            "op": "==",
-            "value": 1
-          }
-        ]
-      },
+      "textDisplayOnly": true,
       "run": [
         {
           "action": "snapshot_data",
@@ -49,11 +38,23 @@
         }
       ],
       "text": "Whenever you play a Cost 1 support with a different name from your SY, deal 1 damage to a enemy card in this lane.",
-      "textDisplayOnly": true
+      "triggerFilterSide": "ally",
+      "triggerFilter": {
+        "type": "support",
+        "rules": [
+          {
+            "kind": "stat",
+            "field": "base_cost",
+            "op": "==",
+            "value": 1
+          }
+        ]
+      }
     },
     {
       "id": "librarian_helper_arrival_1",
       "type": "Arrival",
+      "textDisplayOnly": true,
       "run": [
         {
           "action": "create_token",
@@ -104,329 +105,56 @@
           ]
         }
       ],
-      "text": "Create 1 of 4 random Magic Library \"Book\" to your hand. Add them to your hand. Overgold(1): Add a Magic Library support from your Deck.",
-      "textDisplayOnly": true
+      "text": "Create 1 of 4 random Magic Library \"Book\" to your hand. Add them to your hand. Overgold(1): Add a Magic Library support from your Deck."
     }
   ],
+  "effect": "Create 1 of 4 random Magic Library \"Book\" to your hand. Add them to your hand. Overgold(1): Add a Magic Library support from your Deck. Whenever you play a Cost 1 support with a different name from your SY, deal 1 damage to a enemy card in this lane.",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "m2ukqw:1602",
     "nodes": [
-      {
-        "id": "action_my74bcm0_1265",
-        "kind": "action",
-        "data": {
-          "actionType": "damage",
-          "value": 1,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card"
-        }
-      },
-      {
-        "id": "event_my74bcm1_1267",
-        "kind": "event",
-        "data": {
-          "category": "Passive",
-          "trigger": "CardPlayed",
-          "text": "Whenever you play a Cost 1 support with a different name from your SY, deal 1 damage to a enemy card in this lane.",
-          "abilityId": "librarian_manager_passive_3",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "event_my74bnrp_1268",
-        "kind": "event",
-        "data": {
-          "category": "Arrival",
-          "text": "Create 1 of 4 random Magic Library \"Book\" to your hand. Add them to your hand. Overgold(1): Add a Magic Library support from your Deck. ",
-          "abilityId": "librarian_helper_arrival_1",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "overgold_hold_check_my74bnrp_1271",
-        "kind": "overgold_hold_check"
-      },
-      {
-        "id": "filter_my74bnrp_1272",
-        "kind": "filter",
-        "data": {
-          "filterOp": "name",
-          "nameText": "Book"
-        }
-      },
-      {
-        "id": "filter_my74bnrp_1273",
-        "kind": "filter",
-        "data": {
-          "filterOp": "group",
-          "group": "Magic Library"
-        }
-      },
-      {
-        "id": "control_if_my74bnrp_1274",
-        "kind": "control_if"
-      },
-      {
-        "id": "action_my74bnrp_1275",
-        "kind": "action",
-        "data": {
-          "actionType": "create_token",
-          "createMode": "pool",
-          "selectionMode": "choose",
-          "poolSize": "4",
-          "value": 1,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card"
-        }
-      },
-      {
-        "id": "action_my74bnrp_1276",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
-          "target": "created_cards",
-          "toZone": "HAND",
-          "toSide": "self",
-          "costDelta": 0,
-          "value": 1,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card"
-        }
-      },
-      {
-        "id": "ui_modal_my74d46f_1289",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "amountExpr": 1,
-              "id": "sec_my74d7y7_0_ylh",
-              "mode": "search"
-            }
-          ]
-        }
-      },
-      {
-        "id": "filter_my74ddf5_1291",
-        "kind": "filter",
-        "data": {
-          "filterOp": "type",
-          "cardType": "support"
-        }
-      },
-      {
-        "id": "action_my74dusy_1294",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "toZone": "HAND"
-        }
-      },
-      {
-        "id": "zone_read_my74gt9i_1573",
-        "kind": "zone_read"
-      },
-      {
-        "id": "filter_my74h2nb_1574",
-        "kind": "filter",
-        "data": {
-          "filterOp": "name",
-          "nameMode": "name_exact"
-        }
-      },
-      {
-        "id": "cond_compare_my74hiu1_1577",
-        "kind": "cond_compare",
-        "data": {
-          "right": "1"
-        }
-      },
-      {
-        "id": "control_if_my74hsqz_1579",
-        "kind": "control_if"
-      },
-      {
-        "id": "snapshot_data_my7j5tgz_6204",
-        "kind": "snapshot_data",
-        "data": {
-          "snapshotMode": "target_stats",
-          "metric": "name"
-        }
-      },
-      {
-        "id": "filter_my7j8ssa_6985",
-        "kind": "filter",
-        "data": {
-          "filterOp": "stat",
-          "statField": "base_cost",
-          "statOp": "==",
-          "statValue": "1"
-        }
-      },
-      {
-        "id": "filter_my7j94l4_6987",
-        "kind": "filter",
-        "data": {
-          "filterOp": "type",
-          "cardType": "support"
-        }
-      }
+      {"id":"action_my74bcm0_1265","kind":"action","data":{"actionType":"damage","value":1,"destinationLane":"same_lane","batchArrival":"per_card"}},
+      {"id":"event_my74bcm1_1267","kind":"event","data":{"category":"Passive","trigger":"CardPlayed","text":"Whenever you play a Cost 1 support with a different name from your SY, deal 1 damage to a enemy card in this lane.","abilityId":"librarian_manager_passive_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any"}},
+      {"id":"event_my74bnrp_1268","kind":"event","data":{"category":"Arrival","text":"Create 1 of 4 random Magic Library \"Book\" to your hand. Add them to your hand. Overgold(1): Add a Magic Library support from your Deck. ","abilityId":"librarian_helper_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":3,"triggerOwnerScope":"any","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any"}},
+      {"id":"overgold_hold_check_my74bnrp_1271","kind":"overgold_hold_check"},
+      {"id":"filter_my74bnrp_1272","kind":"filter","data":{"filterOp":"name","nameText":"Book"}},
+      {"id":"filter_my74bnrp_1273","kind":"filter","data":{"filterOp":"group","group":"Magic Library"}},
+      {"id":"control_if_my74bnrp_1274","kind":"control_if"},
+      {"id":"action_my74bnrp_1275","kind":"action","data":{"actionType":"create_token","createMode":"pool","selectionMode":"choose","poolSize":"4","value":1,"destinationLane":"same_lane","batchArrival":"per_card","intoMode":"card"}},
+      {"id":"action_my74bnrp_1276","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"created_cards","toZone":"HAND","toSide":"self","costDelta":0,"value":1,"destinationLane":"same_lane","batchArrival":"per_card"}},
+      {"id":"ui_modal_my74d46f_1289","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"id":"sec_my74d7y7_0_ylh","mode":"search"}]}},
+      {"id":"filter_my74ddf5_1291","kind":"filter","data":{"filterOp":"type","cardType":"support"}},
+      {"id":"action_my74dusy_1294","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}},
+      {"id":"zone_read_my74gt9i_1573","kind":"zone_read"},
+      {"id":"filter_my74h2nb_1574","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact"}},
+      {"id":"cond_compare_my74hiu1_1577","kind":"cond_compare","data":{"right":"1"}},
+      {"id":"control_if_my74hsqz_1579","kind":"control_if"},
+      {"id":"snapshot_data_my7j5tgz_6204","kind":"snapshot_data","data":{"snapshotMode":"target_stats","metric":"name"}},
+      {"id":"filter_my7j8ssa_6985","kind":"filter","data":{"filterOp":"stat","statField":"base_cost","statOp":"==","statValue":"1"}},
+      {"id":"filter_my7j94l4_6987","kind":"filter","data":{"filterOp":"type","cardType":"support"}}
     ],
     "edges": [
-      {
-        "from": "filter_my74bnrp_1273",
-        "fp": "filterOut",
-        "to": "filter_my74bnrp_1272",
-        "tp": "filterIn"
-      },
-      {
-        "from": "overgold_hold_check_my74bnrp_1271",
-        "fp": "boolOut",
-        "to": "control_if_my74bnrp_1274",
-        "tp": "condIn"
-      },
-      {
-        "from": "filter_my74bnrp_1272",
-        "fp": "filterOut",
-        "to": "action_my74bnrp_1275",
-        "tp": "filterIn"
-      },
-      {
-        "from": "action_my74bnrp_1275",
-        "fp": "execOut",
-        "to": "action_my74bnrp_1276",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_my74bnrp_1268",
-        "fp": "execOut",
-        "to": "action_my74bnrp_1275",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my74bnrp_1276",
-        "fp": "execOut",
-        "to": "control_if_my74bnrp_1274",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "control_if_my74bnrp_1274",
-        "fp": "thenOut",
-        "to": "ui_modal_my74d46f_1289",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_my74ddf5_1291",
-        "fp": "filterOut",
-        "to": "ui_modal_my74d46f_1289",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my74bnrp_1273",
-        "fp": "filterOut",
-        "to": "filter_my74ddf5_1291",
-        "tp": "filterIn"
-      },
-      {
-        "from": "ui_modal_my74d46f_1289",
-        "fp": "execOut",
-        "to": "action_my74dusy_1294",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my74d46f_1289",
-        "fp": "targetOut",
-        "to": "action_my74dusy_1294",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_my74h2nb_1574",
-        "fp": "filterOut",
-        "to": "zone_read_my74gt9i_1573",
-        "tp": "filterIn"
-      },
-      {
-        "from": "zone_read_my74gt9i_1573",
-        "fp": "varOut",
-        "to": "cond_compare_my74hiu1_1577",
-        "tp": "leftIn"
-      },
-      {
-        "from": "cond_compare_my74hiu1_1577",
-        "fp": "boolOut",
-        "to": "control_if_my74hsqz_1579",
-        "tp": "condIn"
-      },
-      {
-        "from": "control_if_my74hsqz_1579",
-        "fp": "thenOut",
-        "to": "action_my74bcm0_1265",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_my74bcm1_1267",
-        "fp": "execOut",
-        "to": "snapshot_data_my7j5tgz_6204",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_my74bcm1_1267",
-        "fp": "targetOut",
-        "to": "snapshot_data_my7j5tgz_6204",
-        "tp": "targetIn"
-      },
-      {
-        "from": "snapshot_data_my7j5tgz_6204",
-        "fp": "valOut",
-        "to": "filter_my74h2nb_1574",
-        "tp": "valIn"
-      },
-      {
-        "from": "snapshot_data_my7j5tgz_6204",
-        "fp": "execOut",
-        "to": "control_if_my74hsqz_1579",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_my7j8ssa_6985",
-        "fp": "filterOut",
-        "to": "event_my74bcm1_1267",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my7j94l4_6987",
-        "fp": "filterOut",
-        "to": "filter_my7j8ssa_6985",
-        "tp": "filterIn"
-      }
+      {"from":"filter_my74bnrp_1273","fp":"filterOut","to":"filter_my74bnrp_1272","tp":"filterIn"},
+      {"from":"overgold_hold_check_my74bnrp_1271","fp":"boolOut","to":"control_if_my74bnrp_1274","tp":"condIn"},
+      {"from":"filter_my74bnrp_1272","fp":"filterOut","to":"action_my74bnrp_1275","tp":"filterIn"},
+      {"from":"action_my74bnrp_1275","fp":"execOut","to":"action_my74bnrp_1276","tp":"execIn","exec":1},
+      {"from":"event_my74bnrp_1268","fp":"execOut","to":"action_my74bnrp_1275","tp":"execIn","exec":1},
+      {"from":"action_my74bnrp_1276","fp":"execOut","to":"control_if_my74bnrp_1274","tp":"execIn","exec":1},
+      {"from":"control_if_my74bnrp_1274","fp":"thenOut","to":"ui_modal_my74d46f_1289","tp":"execIn","exec":1},
+      {"from":"filter_my74ddf5_1291","fp":"filterOut","to":"ui_modal_my74d46f_1289","tp":"filterIn"},
+      {"from":"filter_my74bnrp_1273","fp":"filterOut","to":"filter_my74ddf5_1291","tp":"filterIn"},
+      {"from":"ui_modal_my74d46f_1289","fp":"execOut","to":"action_my74dusy_1294","tp":"execIn","exec":1},
+      {"from":"ui_modal_my74d46f_1289","fp":"targetOut","to":"action_my74dusy_1294","tp":"targetIn"},
+      {"from":"filter_my74h2nb_1574","fp":"filterOut","to":"zone_read_my74gt9i_1573","tp":"filterIn"},
+      {"from":"zone_read_my74gt9i_1573","fp":"varOut","to":"cond_compare_my74hiu1_1577","tp":"leftIn"},
+      {"from":"cond_compare_my74hiu1_1577","fp":"boolOut","to":"control_if_my74hsqz_1579","tp":"condIn"},
+      {"from":"control_if_my74hsqz_1579","fp":"thenOut","to":"action_my74bcm0_1265","tp":"execIn","exec":1},
+      {"from":"event_my74bcm1_1267","fp":"execOut","to":"snapshot_data_my7j5tgz_6204","tp":"execIn","exec":1},
+      {"from":"event_my74bcm1_1267","fp":"targetOut","to":"snapshot_data_my7j5tgz_6204","tp":"targetIn"},
+      {"from":"snapshot_data_my7j5tgz_6204","fp":"valOut","to":"filter_my74h2nb_1574","tp":"valIn"},
+      {"from":"snapshot_data_my7j5tgz_6204","fp":"execOut","to":"control_if_my74hsqz_1579","tp":"execIn","exec":1},
+      {"from":"filter_my7j8ssa_6985","fp":"filterOut","to":"event_my74bcm1_1267","tp":"filterIn"},
+      {"from":"filter_my7j94l4_6987","fp":"filterOut","to":"filter_my7j8ssa_6985","tp":"filterIn"}
     ]
   }
 }

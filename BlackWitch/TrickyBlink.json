@@ -16,6 +16,7 @@
     {
       "id": "tricky_blink_arrival_1",
       "type": "Arrival",
+      "textDisplayOnly": true,
       "run": [
         {
           "action": "create_token",
@@ -85,12 +86,12 @@
           "fromUiModalGate": true
         }
       ],
-      "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then Card(1): the enemy discards a card.",
-      "textDisplayOnly": true
+      "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then Card(1): the enemy discards a card."
     },
     {
       "id": "tricky_blink_action_2",
       "type": "Action",
+      "textDisplayOnly": true,
       "run": [
         {
           "action": "damage",
@@ -98,256 +99,42 @@
           "value": "abs(commander.hand_count - enemy_commander.hand_count)"
         }
       ],
-      "text": "Deal X damage to an enemy card in this lane. X is equal to the number of different cards from your hand and the enemy hand.",
-      "textDisplayOnly": true
+      "text": "Deal X damage to an enemy card in this lane. X is equal to the number of different cards from your hand and the enemy hand."
     }
   ],
+  "effect": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then Card(1): the enemy discards a card. Deal X damage to an enemy card in this lane. X is equal to the number of different cards from your hand and the enemy hand.",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "1hb5rd9:1460",
     "nodes": [
-      {
-        "id": "event_my7ouwa3_15714",
-        "kind": "event",
-        "data": {
-          "category": "Arrival",
-          "text": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then Card(1): the enemy discards a card.",
-          "abilityId": "tricky_blink_arrival_1",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "event_my7ouwa4_15722",
-        "kind": "event",
-        "data": {
-          "category": "Action",
-          "text": "Deal X damage to an enemy card in this lane. X is equal to the number of different cards from your hand and the enemy hand.",
-          "abilityId": "tricky_blink_action_2",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "action_my7ouwa4_15723",
-        "kind": "action",
-        "data": {
-          "actionType": "damage",
-          "value": "abs(commander.hand_count - enemy_commander.hand_count)",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card"
-        }
-      },
-      {
-        "id": "math_expr_my7ouwa4_15725",
-        "kind": "math_expr",
-        "data": {
-          "mathOp": "abs_diff",
-          "valA": "0",
-          "valB": "0"
-        }
-      },
-      {
-        "id": "board_data_my7ouwa4_15727",
-        "kind": "board_data",
-        "data": {
-          "field": "commander.hand_count"
-        }
-      },
-      {
-        "id": "board_data_my7ouwa4_15729",
-        "kind": "board_data",
-        "data": {
-          "field": "enemy_commander.hand_count"
-        }
-      },
-      {
-        "id": "action_my7ovq75_15731",
-        "kind": "action",
-        "data": {
-          "actionType": "create_token",
-          "createMode": "pool",
-          "poolSize": "",
-          "value": 1,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card"
-        }
-      },
-      {
-        "id": "action_my7ovq75_15732",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
-          "target": "created_cards",
-          "toZone": "HAND",
-          "toSide": "enemy",
-          "costDelta": 0,
-          "value": 1,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card"
-        }
-      },
-      {
-        "id": "filter_my7ovq75_15733",
-        "kind": "filter",
-        "data": {
-          "filterOp": "name",
-          "nameText": "Sigil"
-        }
-      },
-      {
-        "id": "filter_my7ovq75_15734",
-        "kind": "filter",
-        "data": {
-          "filterOp": "group",
-          "group": "Black Witch"
-        }
-      },
-      {
-        "id": "ui_modal_my7ow2u4_15740",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "costType": "discard",
-              "amountExpr": "1",
-              "id": "sec_my7ow6gk_0_7sa",
-              "mode": "pay"
-            }
-          ],
-          "canSkip": true
-        }
-      },
-      {
-        "id": "ui_modal_my7oypjq_15885",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "id": "sec_my7oz0r6_0_di5",
-              "mode": "search",
-              "fromZone": "HAND",
-              "fromZones": [
-                "HAND"
-              ],
-              "amountExpr": 1
-            }
-          ],
-          "responder": "enemy"
-        }
-      },
-      {
-        "id": "action_my7ozdm4_15887",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "toZone": "SCRAPYARD"
-        }
-      }
+      {"id":"event_my7ouwa3_15714","kind":"event","data":{"category":"Arrival","text":"Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then Card(1): the enemy discards a card.","abilityId":"tricky_blink_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any"}},
+      {"id":"event_my7ouwa4_15722","kind":"event","data":{"category":"Action","text":"Deal X damage to an enemy card in this lane. X is equal to the number of different cards from your hand and the enemy hand.","abilityId":"tricky_blink_action_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any"}},
+      {"id":"action_my7ouwa4_15723","kind":"action","data":{"actionType":"damage","value":"abs(commander.hand_count - enemy_commander.hand_count)","destinationLane":"same_lane","batchArrival":"per_card"}},
+      {"id":"math_expr_my7ouwa4_15725","kind":"math_expr","data":{"mathOp":"abs_diff","valA":"0","valB":"0"}},
+      {"id":"board_data_my7ouwa4_15727","kind":"board_data","data":{"field":"commander.hand_count"}},
+      {"id":"board_data_my7ouwa4_15729","kind":"board_data","data":{"field":"enemy_commander.hand_count"}},
+      {"id":"action_my7ovq75_15731","kind":"action","data":{"actionType":"create_token","createMode":"pool","poolSize":"","value":1,"destinationLane":"same_lane","batchArrival":"per_card","intoMode":"card"}},
+      {"id":"action_my7ovq75_15732","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"created_cards","toZone":"HAND","toSide":"enemy","costDelta":0,"value":1,"destinationLane":"same_lane","batchArrival":"per_card"}},
+      {"id":"filter_my7ovq75_15733","kind":"filter","data":{"filterOp":"name","nameText":"Sigil"}},
+      {"id":"filter_my7ovq75_15734","kind":"filter","data":{"filterOp":"group","group":"Black Witch"}},
+      {"id":"ui_modal_my7ow2u4_15740","kind":"ui_modal","data":{"modalAction":"open","sections":[{"costType":"discard","amountExpr":"1","id":"sec_my7ow6gk_0_7sa","mode":"pay"}],"canSkip":true}},
+      {"id":"ui_modal_my7oypjq_15885","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my7oz0r6_0_di5","mode":"search","fromZone":"HAND","fromZones":["HAND"],"amountExpr":1}],"responder":"enemy"}},
+      {"id":"action_my7ozdm4_15887","kind":"action","data":{"actionType":"move_zone","toZone":"SCRAPYARD"}}
     ],
     "edges": [
-      {
-        "from": "event_my7ouwa4_15722",
-        "fp": "execOut",
-        "to": "action_my7ouwa4_15723",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "math_expr_my7ouwa4_15725",
-        "fp": "varOut",
-        "to": "action_my7ouwa4_15723",
-        "tp": "valIn"
-      },
-      {
-        "from": "board_data_my7ouwa4_15727",
-        "fp": "varOut",
-        "to": "math_expr_my7ouwa4_15725",
-        "tp": "valIn1"
-      },
-      {
-        "from": "board_data_my7ouwa4_15729",
-        "fp": "varOut",
-        "to": "math_expr_my7ouwa4_15725",
-        "tp": "valIn2"
-      },
-      {
-        "from": "action_my7ovq75_15731",
-        "fp": "execOut",
-        "to": "action_my7ovq75_15732",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my7ovq75_15731",
-        "fp": "targetOut",
-        "to": "action_my7ovq75_15732",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_my7ovq75_15733",
-        "fp": "filterOut",
-        "to": "action_my7ovq75_15731",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my7ovq75_15734",
-        "fp": "filterOut",
-        "to": "filter_my7ovq75_15733",
-        "tp": "filterIn"
-      },
-      {
-        "from": "event_my7ouwa3_15714",
-        "fp": "execOut",
-        "to": "action_my7ovq75_15731",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my7ovq75_15732",
-        "fp": "execOut",
-        "to": "ui_modal_my7ow2u4_15740",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my7ow2u4_15740",
-        "fp": "execOut",
-        "to": "ui_modal_my7oypjq_15885",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my7oypjq_15885",
-        "fp": "execOut",
-        "to": "action_my7ozdm4_15887",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my7oypjq_15885",
-        "fp": "targetOut",
-        "to": "action_my7ozdm4_15887",
-        "tp": "targetIn"
-      }
+      {"from":"event_my7ouwa4_15722","fp":"execOut","to":"action_my7ouwa4_15723","tp":"execIn","exec":1},
+      {"from":"math_expr_my7ouwa4_15725","fp":"varOut","to":"action_my7ouwa4_15723","tp":"valIn"},
+      {"from":"board_data_my7ouwa4_15727","fp":"varOut","to":"math_expr_my7ouwa4_15725","tp":"valIn1"},
+      {"from":"board_data_my7ouwa4_15729","fp":"varOut","to":"math_expr_my7ouwa4_15725","tp":"valIn2"},
+      {"from":"action_my7ovq75_15731","fp":"execOut","to":"action_my7ovq75_15732","tp":"execIn","exec":1},
+      {"from":"action_my7ovq75_15731","fp":"targetOut","to":"action_my7ovq75_15732","tp":"targetIn"},
+      {"from":"filter_my7ovq75_15733","fp":"filterOut","to":"action_my7ovq75_15731","tp":"filterIn"},
+      {"from":"filter_my7ovq75_15734","fp":"filterOut","to":"filter_my7ovq75_15733","tp":"filterIn"},
+      {"from":"event_my7ouwa3_15714","fp":"execOut","to":"action_my7ovq75_15731","tp":"execIn","exec":1},
+      {"from":"action_my7ovq75_15732","fp":"execOut","to":"ui_modal_my7ow2u4_15740","tp":"execIn","exec":1},
+      {"from":"ui_modal_my7ow2u4_15740","fp":"execOut","to":"ui_modal_my7oypjq_15885","tp":"execIn","exec":1},
+      {"from":"ui_modal_my7oypjq_15885","fp":"execOut","to":"action_my7ozdm4_15887","tp":"execIn","exec":1},
+      {"from":"ui_modal_my7oypjq_15885","fp":"targetOut","to":"action_my7ozdm4_15887","tp":"targetIn"}
     ]
   }
 }

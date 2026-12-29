@@ -13,9 +13,7 @@
     {
       "id": "book-of-burning_play_1",
       "type": "Play",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
+      "textDisplayOnly": true,
       "require": {
         "any": [
           "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1",
@@ -109,372 +107,62 @@
         }
       ],
       "text": "If you have a Book of Reincarnation in your SY, add it to your hand then void this card. If you don't have. Cost(2): Deploy a unit costs 4 or less from your SY.",
-      "textDisplayOnly": true
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self"
     }
   ],
+  "effect": "If you have a Book of Reincarnation in your SY, add it to your hand then void this card. If you don't have. Cost(2): Deploy a unit costs 4 or less from your SY.",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "5zm926:1812",
     "nodes": [
-      {
-        "id": "event_my7ab0hh_2583",
-        "kind": "event",
-        "data": {
-          "abilityId": "book-of-burning_play_1",
-          "category": "Play",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "If you have a Book of Reincarnation in your SY, add it to your hand then void this card. If you don't have. Cost(2): Deploy a unit costs 4 or less from your SY."
-        }
-      },
-      {
-        "id": "control_if_my7abeqn_2607",
-        "kind": "control_if",
-        "data": {
-          "condition": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1"
-        }
-      },
-      {
-        "id": "cond_compare_my7abeqn_2608",
-        "kind": "cond_compare",
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "zone_read_my7abeqn_2609",
-        "kind": "zone_read"
-      },
-      {
-        "id": "ui_modal_my7abeqn_2610",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "title": "Pick Card",
-          "sections": [
-            {
-              "id": "sec_my78y446_0_50u",
-              "mode": "search",
-              "fromZone": "SCRAPYARD",
-              "fromZones": [
-                "SCRAPYARD"
-              ],
-              "amountExpr": 1,
-              "countMode": "exact",
-              "exactCount": true,
-              "poolCardNames": "$expr:source.name",
-              "costFilterMode": "none"
-            }
-          ]
-        }
-      },
-      {
-        "id": "filter_my7abeqn_2611",
-        "kind": "filter",
-        "data": {
-          "filterOp": "name",
-          "nameMode": "name_exact"
-        }
-      },
-      {
-        "id": "board_data_my7abeqn_2612",
-        "kind": "board_data",
-        "data": {
-          "field": "source.name"
-        }
-      },
-      {
-        "id": "action_my7abeqn_2613",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "target": "searched_cards",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "toZone": "HAND",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "action_my7abeqn_2614",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "toZone": "VOID",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "zone_read_my7abeqn_2615",
-        "kind": "zone_read",
-        "data": {
-          "zones": [
-            "SCRAPYARD"
-          ]
-        }
-      },
-      {
-        "id": "filter_my7abeqn_2616",
-        "kind": "filter",
-        "data": {
-          "filterOp": "stat",
-          "statField": "base_cost",
-          "statOp": "<=",
-          "statValue": "4"
-        }
-      },
-      {
-        "id": "filter_my7abeqn_2617",
-        "kind": "filter",
-        "data": {
-          "filterOp": "type"
-        }
-      },
-      {
-        "id": "cond_compare_my7abeqn_2618",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "cond_logic_my7abeqn_2619",
-        "kind": "cond_logic",
-        "data": {
-          "logicOp": "any"
-        }
-      },
-      {
-        "id": "ui_modal_my7acpjq_2638",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "id": "sec_my7acsa2_0_ddf",
-              "mode": "search",
-              "fromZone": "SCRAPYARD",
-              "fromZones": [
-                "SCRAPYARD"
-              ],
-              "amountExpr": 1
-            }
-          ]
-        }
-      },
-      {
-        "id": "action_my7ad6cz_2641",
-        "kind": "action",
-        "data": {
-          "actionType": "deploy",
-          "toZone": "BATTLEFIELD"
-        }
-      },
-      {
-        "id": "ui_modal_my7afvai_3045",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "id": "sec_my7afy1k_0_u0t",
-              "mode": "pay",
-              "amountExpr": "2"
-            }
-          ]
-        }
-      },
-      {
-        "id": "cond_logic_my7ag88j_3048",
-        "kind": "cond_logic",
-        "data": {
-          "logicOp": "all"
-        }
-      },
-      {
-        "id": "cond_compare_my7agj0g_3051",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "3"
-        }
-      },
-      {
-        "id": "board_data_my7agrke_3053",
-        "kind": "board_data",
-        "data": {
-          "field": "commander.unused_dice_count"
-        }
-      }
+      {"id":"event_my7ab0hh_2583","kind":"event","data":{"abilityId":"book-of-burning_play_1","category":"Play","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"If you have a Book of Reincarnation in your SY, add it to your hand then void this card. If you don't have. Cost(2): Deploy a unit costs 4 or less from your SY."}},
+      {"id":"control_if_my7abeqn_2607","kind":"control_if","data":{"condition":"zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1"}},
+      {"id":"cond_compare_my7abeqn_2608","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"zone_read_my7abeqn_2609","kind":"zone_read"},
+      {"id":"ui_modal_my7abeqn_2610","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_my78y446_0_50u","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":1,"countMode":"exact","exactCount":true,"poolCardNames":"$expr:source.name","costFilterMode":"none"}]}},
+      {"id":"filter_my7abeqn_2611","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact"}},
+      {"id":"board_data_my7abeqn_2612","kind":"board_data","data":{"field":"source.name"}},
+      {"id":"action_my7abeqn_2613","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","destinationLane":"same_lane","batchArrival":"per_card","costDelta":0}},
+      {"id":"action_my7abeqn_2614","kind":"action","data":{"actionType":"move_zone","value":1,"fromZone":"SCRAPYARD","toZone":"VOID","destinationLane":"same_lane","batchArrival":"per_card","costDelta":0}},
+      {"id":"zone_read_my7abeqn_2615","kind":"zone_read","data":{"zones":["SCRAPYARD"]}},
+      {"id":"filter_my7abeqn_2616","kind":"filter","data":{"filterOp":"stat","statField":"base_cost","statOp":"<=","statValue":"4"}},
+      {"id":"filter_my7abeqn_2617","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"cond_compare_my7abeqn_2618","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"cond_logic_my7abeqn_2619","kind":"cond_logic","data":{"logicOp":"any"}},
+      {"id":"ui_modal_my7acpjq_2638","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my7acsa2_0_ddf","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":1}]}},
+      {"id":"action_my7ad6cz_2641","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD"}},
+      {"id":"ui_modal_my7afvai_3045","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my7afy1k_0_u0t","mode":"pay","amountExpr":"2"}]}},
+      {"id":"cond_logic_my7ag88j_3048","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"cond_compare_my7agj0g_3051","kind":"cond_compare","data":{"op":">=","right":"3"}},
+      {"id":"board_data_my7agrke_3053","kind":"board_data","data":{"field":"commander.unused_dice_count"}}
     ],
     "edges": [
-      {
-        "from": "cond_compare_my7abeqn_2608",
-        "fp": "boolOut",
-        "to": "control_if_my7abeqn_2607",
-        "tp": "condIn"
-      },
-      {
-        "from": "zone_read_my7abeqn_2609",
-        "fp": "varOut",
-        "to": "cond_compare_my7abeqn_2608",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_my7abeqn_2607",
-        "fp": "thenOut",
-        "to": "ui_modal_my7abeqn_2610",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_my7abeqn_2612",
-        "fp": "varOut",
-        "to": "filter_my7abeqn_2611",
-        "tp": "valIn"
-      },
-      {
-        "from": "filter_my7abeqn_2611",
-        "fp": "filterOut",
-        "to": "ui_modal_my7abeqn_2610",
-        "tp": "filterIn"
-      },
-      {
-        "from": "ui_modal_my7abeqn_2610",
-        "fp": "execOut",
-        "to": "action_my7abeqn_2613",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my7abeqn_2610",
-        "fp": "targetOut",
-        "to": "action_my7abeqn_2613",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_my7abeqn_2613",
-        "fp": "execOut",
-        "to": "action_my7abeqn_2614",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_my7abeqn_2611",
-        "fp": "filterOut",
-        "to": "zone_read_my7abeqn_2609",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my7abeqn_2616",
-        "fp": "filterOut",
-        "to": "zone_read_my7abeqn_2615",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my7abeqn_2617",
-        "fp": "filterOut",
-        "to": "filter_my7abeqn_2616",
-        "tp": "filterIn"
-      },
-      {
-        "from": "zone_read_my7abeqn_2615",
-        "fp": "varOut",
-        "to": "cond_compare_my7abeqn_2618",
-        "tp": "leftIn"
-      },
-      {
-        "from": "cond_compare_my7abeqn_2608",
-        "fp": "boolOut",
-        "to": "cond_logic_my7abeqn_2619",
-        "tp": "condIn1"
-      },
-      {
-        "from": "cond_logic_my7abeqn_2619",
-        "fp": "boolOut",
-        "to": "event_my7ab0hh_2583",
-        "tp": "condIn"
-      },
-      {
-        "from": "event_my7ab0hh_2583",
-        "fp": "execOut",
-        "to": "control_if_my7abeqn_2607",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_my7abeqn_2616",
-        "fp": "filterOut",
-        "to": "ui_modal_my7acpjq_2638",
-        "tp": "filterIn"
-      },
-      {
-        "from": "ui_modal_my7acpjq_2638",
-        "fp": "execOut",
-        "to": "action_my7ad6cz_2641",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my7acpjq_2638",
-        "fp": "targetOut",
-        "to": "action_my7ad6cz_2641",
-        "tp": "targetIn"
-      },
-      {
-        "from": "control_if_my7abeqn_2607",
-        "fp": "elseOut",
-        "to": "ui_modal_my7afvai_3045",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my7afvai_3045",
-        "fp": "execOut",
-        "to": "ui_modal_my7acpjq_2638",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_my7abeqn_2618",
-        "fp": "boolOut",
-        "to": "cond_logic_my7ag88j_3048",
-        "tp": "condIn1"
-      },
-      {
-        "from": "cond_logic_my7ag88j_3048",
-        "fp": "boolOut",
-        "to": "cond_logic_my7abeqn_2619",
-        "tp": "condIn2"
-      },
-      {
-        "from": "cond_compare_my7agj0g_3051",
-        "fp": "boolOut",
-        "to": "cond_logic_my7ag88j_3048",
-        "tp": "condIn2"
-      },
-      {
-        "from": "board_data_my7agrke_3053",
-        "fp": "varOut",
-        "to": "cond_compare_my7agj0g_3051",
-        "tp": "leftIn"
-      }
+      {"from":"cond_compare_my7abeqn_2608","fp":"boolOut","to":"control_if_my7abeqn_2607","tp":"condIn"},
+      {"from":"zone_read_my7abeqn_2609","fp":"varOut","to":"cond_compare_my7abeqn_2608","tp":"leftIn"},
+      {"from":"control_if_my7abeqn_2607","fp":"thenOut","to":"ui_modal_my7abeqn_2610","tp":"execIn","exec":1},
+      {"from":"board_data_my7abeqn_2612","fp":"varOut","to":"filter_my7abeqn_2611","tp":"valIn"},
+      {"from":"filter_my7abeqn_2611","fp":"filterOut","to":"ui_modal_my7abeqn_2610","tp":"filterIn"},
+      {"from":"ui_modal_my7abeqn_2610","fp":"execOut","to":"action_my7abeqn_2613","tp":"execIn","exec":1},
+      {"from":"ui_modal_my7abeqn_2610","fp":"targetOut","to":"action_my7abeqn_2613","tp":"targetIn"},
+      {"from":"action_my7abeqn_2613","fp":"execOut","to":"action_my7abeqn_2614","tp":"execIn","exec":1},
+      {"from":"filter_my7abeqn_2611","fp":"filterOut","to":"zone_read_my7abeqn_2609","tp":"filterIn"},
+      {"from":"filter_my7abeqn_2616","fp":"filterOut","to":"zone_read_my7abeqn_2615","tp":"filterIn"},
+      {"from":"filter_my7abeqn_2617","fp":"filterOut","to":"filter_my7abeqn_2616","tp":"filterIn"},
+      {"from":"zone_read_my7abeqn_2615","fp":"varOut","to":"cond_compare_my7abeqn_2618","tp":"leftIn"},
+      {"from":"cond_compare_my7abeqn_2608","fp":"boolOut","to":"cond_logic_my7abeqn_2619","tp":"condIn1"},
+      {"from":"cond_logic_my7abeqn_2619","fp":"boolOut","to":"event_my7ab0hh_2583","tp":"condIn"},
+      {"from":"event_my7ab0hh_2583","fp":"execOut","to":"control_if_my7abeqn_2607","tp":"execIn","exec":1},
+      {"from":"filter_my7abeqn_2616","fp":"filterOut","to":"ui_modal_my7acpjq_2638","tp":"filterIn"},
+      {"from":"ui_modal_my7acpjq_2638","fp":"execOut","to":"action_my7ad6cz_2641","tp":"execIn","exec":1},
+      {"from":"ui_modal_my7acpjq_2638","fp":"targetOut","to":"action_my7ad6cz_2641","tp":"targetIn"},
+      {"from":"control_if_my7abeqn_2607","fp":"elseOut","to":"ui_modal_my7afvai_3045","tp":"execIn","exec":1},
+      {"from":"ui_modal_my7afvai_3045","fp":"execOut","to":"ui_modal_my7acpjq_2638","tp":"execIn","exec":1},
+      {"from":"cond_compare_my7abeqn_2618","fp":"boolOut","to":"cond_logic_my7ag88j_3048","tp":"condIn1"},
+      {"from":"cond_logic_my7ag88j_3048","fp":"boolOut","to":"cond_logic_my7abeqn_2619","tp":"condIn2"},
+      {"from":"cond_compare_my7agj0g_3051","fp":"boolOut","to":"cond_logic_my7ag88j_3048","tp":"condIn2"},
+      {"from":"board_data_my7agrke_3053","fp":"varOut","to":"cond_compare_my7agj0g_3051","tp":"leftIn"}
     ]
   }
 }

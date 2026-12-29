@@ -13,9 +13,7 @@
     {
       "id": "book-of-burning_play_1",
       "type": "Play",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
+      "textDisplayOnly": true,
       "run": [
         {
           "if": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1",
@@ -120,335 +118,56 @@
           ]
         }
       ],
-      "text": "If you have a Book of Horticulture in your SY, add it to your hand then void this card.  If you don't have. Active one of the following effects. - Create a Farm Field. Soft deploy it. - Destroy all allied Farm Fields.",
-      "textDisplayOnly": true
+      "text": "If you have a Book of Horticulture in your SY, add it to your hand then void this card. If you don't have. Active one of the following effects. - Create a Farm Field. Soft deploy it. - Destroy all allied Farm Fields.",
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self"
     }
   ],
+  "effect": "If you have a Book of Horticulture in your SY, add it to your hand then void this card. If you don't have. Active one of the following effects. - Create a Farm Field. Soft deploy it. - Destroy all allied Farm Fields.",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "4vtvbx:1882",
     "nodes": [
-      {
-        "id": "event_my7bh45i_6310",
-        "kind": "event",
-        "data": {
-          "abilityId": "book-of-burning_play_1",
-          "category": "Play",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "If you have a Book of Horticulture in your SY, add it to your hand then void this card.  If you don't have. Active one of the following effects. - Create a Farm Field. Soft deploy it. - Destroy all allied Farm Fields."
-        }
-      },
-      {
-        "id": "control_if_my7bh45i_6311",
-        "kind": "control_if",
-        "data": {
-          "condition": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1"
-        }
-      },
-      {
-        "id": "cond_compare_my7bh45j_6313",
-        "kind": "cond_compare",
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "zone_read_my7bh45j_6315",
-        "kind": "zone_read"
-      },
-      {
-        "id": "ui_modal_my7bh45j_6317",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "title": "Pick Card",
-          "sections": [
-            {
-              "id": "sec_my78y446_0_50u",
-              "mode": "search",
-              "fromZone": "SCRAPYARD",
-              "fromZones": [
-                "SCRAPYARD"
-              ],
-              "amountExpr": 1,
-              "countMode": "exact",
-              "exactCount": true,
-              "poolCardNames": "$expr:source.name",
-              "costFilterMode": "none"
-            }
-          ]
-        }
-      },
-      {
-        "id": "filter_my7bh45j_6319",
-        "kind": "filter",
-        "data": {
-          "filterOp": "name",
-          "nameMode": "name_exact"
-        }
-      },
-      {
-        "id": "board_data_my7bh45j_6320",
-        "kind": "board_data",
-        "data": {
-          "field": "source.name"
-        }
-      },
-      {
-        "id": "action_my7bh45j_6323",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "target": "searched_cards",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "toZone": "HAND",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "action_my7bh45j_6326",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "toZone": "VOID",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "ui_modal_my7bitrl_6334",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "id": "sec_my7bivw4_0_f16",
-              "mode": "choice",
-              "optionLabels": [
-                "Create a Farm Field. Soft deploy it.",
-                "Destroy all allied Farm Fields."
-              ],
-              "minPick": 1,
-              "maxPick": 1,
-              "exactCount": true,
-              "resolveOrder": "selection"
-            }
-          ]
-        }
-      },
-      {
-        "id": "action_my7bjni8_6336",
-        "kind": "action",
-        "data": {
-          "actionType": "create_token",
-          "cardId": "farm-fields",
-          "value": "1"
-        }
-      },
-      {
-        "id": "action_my7bjv6e_6338",
-        "kind": "action",
-        "data": {
-          "actionType": "deploy",
-          "toZone": "BATTLEFIELD",
-          "softDeploy": true,
-          "soft": true
-        }
-      },
-      {
-        "id": "action_my7bka5g_6341",
-        "kind": "action",
-        "data": {
-          "actionType": "destroy"
-        }
-      },
-      {
-        "id": "target_select_my7bkeot_6343",
-        "kind": "target_select",
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "card"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "filter_my7bkm2m_6345",
-        "kind": "filter",
-        "data": {
-          "filterOp": "name",
-          "nameMode": "name_exact",
-          "nameText": "Farm Fields"
-        }
-      },
-      {
-        "id": "target_read_my7bl3fw_6347",
-        "kind": "target_read",
-        "data": {
-          "readVariant": "value"
-        }
-      },
-      {
-        "id": "cond_compare_my7bl7gy_6349",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      }
+      {"id":"event_my7bh45i_6310","kind":"event","data":{"abilityId":"book-of-burning_play_1","category":"Play","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"If you have a Book of Horticulture in your SY, add it to your hand then void this card.  If you don't have. Active one of the following effects. - Create a Farm Field. Soft deploy it. - Destroy all allied Farm Fields."}},
+      {"id":"control_if_my7bh45i_6311","kind":"control_if","data":{"condition":"zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1"}},
+      {"id":"cond_compare_my7bh45j_6313","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"zone_read_my7bh45j_6315","kind":"zone_read"},
+      {"id":"ui_modal_my7bh45j_6317","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_my78y446_0_50u","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":1,"countMode":"exact","exactCount":true,"poolCardNames":"$expr:source.name","costFilterMode":"none"}]}},
+      {"id":"filter_my7bh45j_6319","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact"}},
+      {"id":"board_data_my7bh45j_6320","kind":"board_data","data":{"field":"source.name"}},
+      {"id":"action_my7bh45j_6323","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","destinationLane":"same_lane","batchArrival":"per_card","costDelta":0}},
+      {"id":"action_my7bh45j_6326","kind":"action","data":{"actionType":"move_zone","value":1,"fromZone":"SCRAPYARD","toZone":"VOID","destinationLane":"same_lane","batchArrival":"per_card","costDelta":0}},
+      {"id":"ui_modal_my7bitrl_6334","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my7bivw4_0_f16","mode":"choice","optionLabels":["Create a Farm Field. Soft deploy it.","Destroy all allied Farm Fields."],"minPick":1,"maxPick":1,"exactCount":true,"resolveOrder":"selection"}]}},
+      {"id":"action_my7bjni8_6336","kind":"action","data":{"actionType":"create_token","cardId":"farm-fields","value":"1"}},
+      {"id":"action_my7bjv6e_6338","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","softDeploy":true,"soft":true}},
+      {"id":"action_my7bka5g_6341","kind":"action","data":{"actionType":"destroy"}},
+      {"id":"target_select_my7bkeot_6343","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"filter_my7bkm2m_6345","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact","nameText":"Farm Fields"}},
+      {"id":"target_read_my7bl3fw_6347","kind":"target_read","data":{"readVariant":"value"}},
+      {"id":"cond_compare_my7bl7gy_6349","kind":"cond_compare","data":{"op":">=","right":"1"}}
     ],
     "edges": [
-      {
-        "from": "event_my7bh45i_6310",
-        "fp": "execOut",
-        "to": "control_if_my7bh45i_6311",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_my7bh45j_6313",
-        "fp": "boolOut",
-        "to": "control_if_my7bh45i_6311",
-        "tp": "condIn"
-      },
-      {
-        "from": "zone_read_my7bh45j_6315",
-        "fp": "varOut",
-        "to": "cond_compare_my7bh45j_6313",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_my7bh45i_6311",
-        "fp": "thenOut",
-        "to": "ui_modal_my7bh45j_6317",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_my7bh45j_6320",
-        "fp": "varOut",
-        "to": "filter_my7bh45j_6319",
-        "tp": "valIn"
-      },
-      {
-        "from": "filter_my7bh45j_6319",
-        "fp": "filterOut",
-        "to": "ui_modal_my7bh45j_6317",
-        "tp": "filterIn"
-      },
-      {
-        "from": "ui_modal_my7bh45j_6317",
-        "fp": "execOut",
-        "to": "action_my7bh45j_6323",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my7bh45j_6317",
-        "fp": "targetOut",
-        "to": "action_my7bh45j_6323",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_my7bh45j_6323",
-        "fp": "execOut",
-        "to": "action_my7bh45j_6326",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_my7bh45j_6319",
-        "fp": "filterOut",
-        "to": "zone_read_my7bh45j_6315",
-        "tp": "filterIn"
-      },
-      {
-        "from": "control_if_my7bh45i_6311",
-        "fp": "elseOut",
-        "to": "ui_modal_my7bitrl_6334",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my7bitrl_6334",
-        "fp": "optOut1",
-        "to": "action_my7bjni8_6336",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my7bjni8_6336",
-        "fp": "execOut",
-        "to": "action_my7bjv6e_6338",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my7bjni8_6336",
-        "fp": "targetOut",
-        "to": "action_my7bjv6e_6338",
-        "tp": "targetIn"
-      },
-      {
-        "from": "ui_modal_my7bitrl_6334",
-        "fp": "optOut2",
-        "to": "action_my7bka5g_6341",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_my7bkeot_6343",
-        "fp": "targetOut",
-        "to": "action_my7bka5g_6341",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_my7bkm2m_6345",
-        "fp": "filterOut",
-        "to": "target_select_my7bkeot_6343",
-        "tp": "filterIn"
-      },
-      {
-        "from": "target_select_my7bkeot_6343",
-        "fp": "targetOut",
-        "to": "target_read_my7bl3fw_6347",
-        "tp": "targetIn"
-      },
-      {
-        "from": "target_read_my7bl3fw_6347",
-        "fp": "varOut",
-        "to": "cond_compare_my7bl7gy_6349",
-        "tp": "leftIn"
-      },
-      {
-        "from": "cond_compare_my7bl7gy_6349",
-        "fp": "boolOut",
-        "to": "ui_modal_my7bitrl_6334",
-        "tp": "optCondIn2"
-      }
+      {"from":"event_my7bh45i_6310","fp":"execOut","to":"control_if_my7bh45i_6311","tp":"execIn","exec":1},
+      {"from":"cond_compare_my7bh45j_6313","fp":"boolOut","to":"control_if_my7bh45i_6311","tp":"condIn"},
+      {"from":"zone_read_my7bh45j_6315","fp":"varOut","to":"cond_compare_my7bh45j_6313","tp":"leftIn"},
+      {"from":"control_if_my7bh45i_6311","fp":"thenOut","to":"ui_modal_my7bh45j_6317","tp":"execIn","exec":1},
+      {"from":"board_data_my7bh45j_6320","fp":"varOut","to":"filter_my7bh45j_6319","tp":"valIn"},
+      {"from":"filter_my7bh45j_6319","fp":"filterOut","to":"ui_modal_my7bh45j_6317","tp":"filterIn"},
+      {"from":"ui_modal_my7bh45j_6317","fp":"execOut","to":"action_my7bh45j_6323","tp":"execIn","exec":1},
+      {"from":"ui_modal_my7bh45j_6317","fp":"targetOut","to":"action_my7bh45j_6323","tp":"targetIn"},
+      {"from":"action_my7bh45j_6323","fp":"execOut","to":"action_my7bh45j_6326","tp":"execIn","exec":1},
+      {"from":"filter_my7bh45j_6319","fp":"filterOut","to":"zone_read_my7bh45j_6315","tp":"filterIn"},
+      {"from":"control_if_my7bh45i_6311","fp":"elseOut","to":"ui_modal_my7bitrl_6334","tp":"execIn","exec":1},
+      {"from":"ui_modal_my7bitrl_6334","fp":"optOut1","to":"action_my7bjni8_6336","tp":"execIn","exec":1},
+      {"from":"action_my7bjni8_6336","fp":"execOut","to":"action_my7bjv6e_6338","tp":"execIn","exec":1},
+      {"from":"action_my7bjni8_6336","fp":"targetOut","to":"action_my7bjv6e_6338","tp":"targetIn"},
+      {"from":"ui_modal_my7bitrl_6334","fp":"optOut2","to":"action_my7bka5g_6341","tp":"execIn","exec":1},
+      {"from":"target_select_my7bkeot_6343","fp":"targetOut","to":"action_my7bka5g_6341","tp":"targetIn"},
+      {"from":"filter_my7bkm2m_6345","fp":"filterOut","to":"target_select_my7bkeot_6343","tp":"filterIn"},
+      {"from":"target_select_my7bkeot_6343","fp":"targetOut","to":"target_read_my7bl3fw_6347","tp":"targetIn"},
+      {"from":"target_read_my7bl3fw_6347","fp":"varOut","to":"cond_compare_my7bl7gy_6349","tp":"leftIn"},
+      {"from":"cond_compare_my7bl7gy_6349","fp":"boolOut","to":"ui_modal_my7bitrl_6334","tp":"optCondIn2"}
     ]
   }
 }

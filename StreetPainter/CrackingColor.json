@@ -12,84 +12,92 @@
     {
       "id": "cracking_color_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
-      "run": [
+      "require": "zone_extract('enemy', 'BATTLEFIELD', 'count', 'type=building') >= 1",
+      "ui_steps": [
         {
-          "action": "destroy",
-          "target": "any_board"
-        },
-        {
-          "action": "damage",
-          "target": "enemy_in_lane_and_adjacent",
-          "value": 3
+          "id": "sec_my97g1gz_0_uey",
+          "mode": "target",
+          "exactCount": true,
+          "targetSelector": {
+            "select": "ally_cards",
+            "type": "building"
+          }
         }
       ],
-      "text": "Destroy a building on the battlefield, then deal 3 damage to all enemy cards in the adjacent lane of the destroyed building."
+      "run": [
+        {
+          "action": "damage",
+          "target": {
+            "select": "all_enemies",
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit",
+                  "building"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "lane_filter": [
+              {
+                "kind": "adjacent",
+                "refTarget": "target"
+              }
+            ]
+          },
+          "value": 3
+        },
+        {
+          "action": "destroy",
+          "target": "target"
+        }
+      ],
+      "text": "Destroy a building on the battlefield, then deal 3 damage to all enemy cards in the adjacent lane of the destroyed building.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1nfx8pa:321",
+    "abilitiesHash": "76id17:741",
     "nodes": [
-      {
-        "id": "event_mxgtgdox_12350",
-        "kind": "event",
-        "x": 32,
-        "y": 64,
-        "data": {
-          "abilityId": "cracking_color_play_1",
-          "category": "Play",
-          "text": "Destroy a building on the battlefield, then deal 3 damage to all enemy cards in the adjacent lane of the destroyed building."
-        }
-      },
-      {
-        "id": "action_mxgtgdox_12351",
-        "kind": "action",
-        "x": 416,
-        "y": 48,
-        "data": {
-          "actionType": "destroy",
-          "target": "any_board",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgtgdox_12353",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "damage",
-          "target": "enemy_in_lane_and_adjacent",
-          "value": 3,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"cracking_color_play_1","category":"Play","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"damage","target":"enemy_in_lane_and_adjacent","value":3,"count":3}},
+      {"id":"n2","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my97g1gz_0_uey","mode":"target","target":"ally_cards","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"ally","kinds":["card"]},"pick":{"policy":"all"}}}]}},
+      {"id":"n3","kind":"filter","data":{"filterOp":"type","cardType":"building"}},
+      {"id":"n4","kind":"lane_filter","data":{"laneUiMode":"relative","relativeSlots":{"center":false,"left":true,"right":true}}},
+      {"id":"n5","kind":"target_select","data":{"targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"pick":{"policy":"all"}}}},
+      {"id":"n6","kind":"action","data":{"actionType":"destroy"}},
+      {"id":"n7","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n8","kind":"zone_read","data":{"side":"enemy","zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"type","cardType":"building"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgtgdox_12350",
-        "fp": "execOut",
-        "to": "action_mxgtgdox_12351",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtgdox_12351",
-        "fp": "execOut",
-        "to": "action_mxgtgdox_12353",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n0","execOut","n2","execIn",1],
+      ["n3","filterOut","n2","filterIn"],
+      ["n2","targetOut","n4","anchorIn"],
+      ["n5","targetOut","n1","targetIn"],
+      ["n4","laneOut","n5","laneIn"],
+      ["n2","execOut","n1","execIn",1],
+      ["n1","execOut","n6","execIn",1],
+      ["n2","targetOut","n6","targetIn"],
+      ["n8","varOut","n7","leftIn"],
+      ["n7","boolOut","n0","condIn"],
+      ["n9","filterOut","n8","filterIn"]
     ]
   },
-  "effect": "Destroy a building on the battlefield, then deal 3 damage to all enemy cards in the adjacent lane of the destroyed building."
+  "testSuite": {
+    "v": 1,
+    "s": {"l":{"1":{"e":"Berserker","f":"Farm Fields","fd":2},"2":{"p":"Trainee Warrior"}},"p":{"hp":20,"h":["Trainee Warrior","Knight","Lucky Coin"],"rs":["Knight"],"sy":["Trainee Warrior","Berserker"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
+  }
 }

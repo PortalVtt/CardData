@@ -17,14 +17,34 @@
       "id": "royal_casino_arrival_1",
       "type": "Arrival",
       "textDisplayOnly": true,
+      "ui_steps": [
+        {
+          "id": "sec_search_2",
+          "mode": "search",
+          "title": "Pick Card",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "DECK",
+          "searchPool": {
+            "group": "Royal Stake",
+            "cardNames": [
+              "$expr:source.name"
+            ]
+          }
+        }
+      ],
       "run": [
         {
           "action": "search",
+          "step_id": "sec_search_2",
           "from_zone": "DECK",
           "to_zone": "NONE",
           "value": 1,
           "search_pool": {
-            "group": "Royal Stake"
+            "group": "Royal Stake",
+            "card_names": [
+              "$expr:source.name"
+            ]
           }
         },
         {
@@ -39,25 +59,44 @@
       "id": "royal_casino_action_2",
       "type": "Action",
       "textDisplayOnly": true,
-      "pay": {
-        "roll": 1,
-        "forced": true
-      },
+      "require": "zone_extract('self', 'HAND', 'count', 'type=unit') >= 1",
       "run": [
         {
-          "action": "search",
-          "from_zone": "HAND",
-          "to_zone": "NONE",
+          "action": "roll_dice",
           "value": 1,
-          "search_pool": {
-            "type": "unit"
-          }
+          "roll_mode": "at_least",
+          "rollMode": "at_least",
+          "min_count": 1,
+          "minCount": 1
         },
         {
-          "action": "deploy",
-          "target": "searched_cards",
-          "to_zone": "BATTLEFIELD",
-          "soft_deploy": false
+          "if": "zone_extract('self', 'HAND', 'count', 'pool=__POOL_URL:%7B%22type%22%3A%22unit%22%2C%22rules%22%3A%5B%7B%22kind%22%3A%22stat%22%2C%22field%22%3A%22base_cost%22%2C%22op%22%3A%22%3C%3D%22%2C%22value%22%3A%22context.roll_gold_count%22%7D%5D%7D') >= 1",
+          "then": [
+            {
+              "action": "search",
+              "step_id": "sec_search_7",
+              "from_zone": "HAND",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "type": "unit",
+                "rules": [
+                  {
+                    "kind": "stat",
+                    "field": "base_cost",
+                    "op": "<=",
+                    "value": "context.roll_gold_count"
+                  }
+                ]
+              }
+            },
+            {
+              "action": "deploy",
+              "target": "searched_cards",
+              "to_zone": "BATTLEFIELD",
+              "soft_deploy": false
+            }
+          ]
         }
       ],
       "text": "Roll(1+): You can deploy a unit with a cost equal to or less than the gold in the resulting roll from your hand."
@@ -65,147 +104,115 @@
     {
       "id": "royal_casino_passive_3",
       "type": "Passive",
+      "trigger": "RollEvent",
+      "textDisplayOnly": true,
+      "require": "context.roll_gold_count >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_my8vwzrp_0_5aq",
+          "mode": "search",
+          "canSkip": true,
+          "amountExpr": "context.roll_gold_count",
+          "minCount": 0,
+          "maxCount": "context.roll_gold_count",
+          "countMode": "up_to",
+          "upTo": true,
+          "fromZone": "HAND"
+        }
+      ],
+      "run": [
+        {
+          "action": "search",
+          "step_id": "sec_my8vwzrp_0_5aq",
+          "from_zone": "HAND",
+          "to_zone": "NONE",
+          "value": "context.roll_gold_count",
+          "count_mode": "up_to",
+          "up_to": true
+        },
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "snap_1",
+          "snapshot_mode": "target_stats",
+          "metric": "count",
+          "target": "searched_cards"
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "DECK",
+          "deck_position": "shuffle"
+        },
+        {
+          "action": "draw",
+          "player": "self",
+          "value": "snapshot.snap_1.count"
+        }
+      ],
       "text": "Whenever you roll dice by Roll(n) effect, you can send up to X cards from hand to the bottom of the Deck, then draw equal to sent. X equal to gold in the roll result."
     }
   ],
+  "effect": "Add a Royal Stake card from your Deck to your hand. Roll(1+): You can deploy a unit with a cost equal to or less than the gold in the resulting roll from your hand. Whenever you roll dice by Roll(n) effect, you can send up to X cards from hand to the bottom of the Deck, then draw equal to sent. X equal to gold in the roll result.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "t59y6b:748",
+    "abilitiesHash": "1qtc9xm:2473",
     "nodes": [
-      {
-        "id": "event_mxgteoo0_3941",
-        "kind": "event",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "abilityId": "royal_casino_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Add a Royal Stake card from your Deck to your hand."
-        }
-      },
-      {
-        "id": "action_mxgteoo0_3942",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Royal Stake",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgteoo0_3944",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "DECK"
-        }
-      },
-      {
-        "id": "event_mxgteoo0_3947",
-        "kind": "event",
-        "x": 32,
-        "y": 512,
-        "data": {
-          "abilityId": "royal_casino_action_2",
-          "category": "Action",
-          "text": "(Action) Roll(1+): You can deploy a unit with a cost equal to or less than the gold in the resulting roll from your hand."
-        }
-      },
-      {
-        "id": "pay_mxgteoo0_3948",
-        "kind": "pay",
-        "x": 416,
-        "y": 448,
-        "data": {
-          "costType": "roll",
-          "amount": 1
-        }
-      },
-      {
-        "id": "action_mxgteoo0_3950",
-        "kind": "action",
-        "x": 800,
-        "y": 464,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "HAND",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolType": "unit",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgteoo0_3952",
-        "kind": "action",
-        "x": 1184,
-        "y": 480,
-        "data": {
-          "actionType": "deploy"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"royal_casino_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_2","mode":"search","amountExpr":1,"countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"n2","kind":"filter","data":{"filterOp":"group","group":"Royal Stake"}},
+      {"id":"n3","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","costDelta":0}},
+      {"id":"n4","kind":"event","data":{"abilityId":"royal_casino_action_2","category":"Action","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n5","kind":"pay","data":{"costType":"roll","rollMode":"at_least"}},
+      {"id":"n6","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_7","mode":"search","fromZone":"HAND","fromZones":["HAND"],"amountExpr":1,"countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"n7","kind":"filter","data":{"filterOp":"stat","statField":"base_cost","statOp":"<="}},
+      {"id":"n8","kind":"action","data":{"actionType":"deploy","target":"searched_cards","toZone":"BATTLEFIELD"}},
+      {"id":"n9","kind":"event","data":{"abilityId":"royal_casino_passive_3","category":"Passive","trigger":"RollEvent","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n10","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact"}},
+      {"id":"n11","kind":"board_data","data":{"field":"source.name"}},
+      {"id":"n12","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n13","kind":"zone_read","data":{"zone":"HAND","zones":["HAND"]}},
+      {"id":"n14","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n15","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n16","kind":"control_if"},
+      {"id":"n17","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"n18","kind":"zone_read","data":{"zone":"HAND","zones":["HAND"]}},
+      {"id":"n19","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n20","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my8vwzrp_0_5aq","mode":"search","fromZone":"HAND","fromZones":["HAND"],"amountExpr":1,"countMode":"up_to","upTo":true}],"canSkip":true}},
+      {"id":"n21","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}},
+      {"id":"n22","kind":"snapshot_data","data":{"snapshotMode":"target_stats","metric":"count"}},
+      {"id":"n23","kind":"action","data":{"actionType":"draw"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgteoo0_3941",
-        "fp": "execOut",
-        "to": "action_mxgteoo0_3942",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgteoo0_3942",
-        "fp": "execOut",
-        "to": "action_mxgteoo0_3944",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgteoo0_3942",
-        "fp": "targetOut",
-        "to": "action_mxgteoo0_3944",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgteoo0_3947",
-        "fp": "execOut",
-        "to": "pay_mxgteoo0_3948",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgteoo0_3948",
-        "fp": "execOut",
-        "to": "action_mxgteoo0_3950",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgteoo0_3950",
-        "fp": "execOut",
-        "to": "action_mxgteoo0_3952",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgteoo0_3950",
-        "fp": "targetOut",
-        "to": "action_mxgteoo0_3952",
-        "tp": "targetIn"
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n2","filterOut","n1","filterIn"],
+      ["n1","execOut","n3","execIn",1],
+      ["n1","targetOut","n3","targetIn"],
+      ["n4","execOut","n5","execIn",1],
+      ["n7","filterOut","n6","filterIn"],
+      ["n6","execOut","n8","execIn",1],
+      ["n6","targetOut","n8","targetIn"],
+      ["n10","filterOut","n2","filterIn"],
+      ["n11","varOut","n10","valIn"],
+      ["n13","varOut","n12","leftIn"],
+      ["n14","filterOut","n13","filterIn"],
+      ["n12","boolOut","n4","condIn"],
+      ["n15","filterOut","n7","filterIn"],
+      ["n5","rollGoldOut","n7","valIn"],
+      ["n5","execOut","n16","execIn",1],
+      ["n16","thenOut","n6","execIn",1],
+      ["n17","boolOut","n16","condIn"],
+      ["n7","filterOut","n18","filterIn"],
+      ["n18","varOut","n17","leftIn"],
+      ["n9","rollGoldOut","n19","leftIn"],
+      ["n19","boolOut","n9","condIn"],
+      ["n9","execOut","n20","execIn",1],
+      ["n9","rollGoldOut","n20","countIn"],
+      ["n20","targetOut","n21","targetIn"],
+      ["n20","execOut","n22","execIn",1],
+      ["n20","targetOut","n22","targetIn"],
+      ["n22","execOut","n21","execIn",1],
+      ["n21","execOut","n23","execIn",1],
+      ["n22","valOut","n23","valIn"]
     ]
-  },
-  "effect": "Add a Royal Stake card from your Deck to your hand. Roll(1+): You can deploy a unit with a cost equal to or less than the gold in the resulting roll from your hand. Whenever you roll dice by Roll(n) effect, you can send up to X cards from hand to the bottom of the Deck, then draw equal to sent. X equal to gold in the roll result."
+  }
 }

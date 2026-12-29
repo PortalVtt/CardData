@@ -17,7 +17,6 @@
     {
       "id": "arachna_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "create_token",
@@ -37,7 +36,8 @@
           "value": 3
         }
       ],
-      "text": "Create 2 Blood Ovas. Deploy them, then add 3 counters to them."
+      "text": "Create 2 Blood Ovas. Deploy them, then add 3 counters to them.",
+      "textDisplayOnly": true
     },
     {
       "id": "arachna_action_2",
@@ -45,7 +45,6 @@
       "flags": [
         "Instant"
       ],
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "create_token",
@@ -65,270 +64,137 @@
           "value": 3
         }
       ],
-      "text": "Instant: Create 1 Blood Ovas. Deploy them, then add 3 counters to them."
+      "text": "Instant: Create 1 Blood Ovas. Deploy them, then add 3 counters to them.",
+      "textDisplayOnly": true
     },
     {
       "id": "arachna_action_3",
       "type": "Action",
-      "textDisplayOnly": true,
+      "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'name_exact=Blood Critter') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_my9aa6zc_0_8ft",
+          "mode": "target",
+          "exactCount": true,
+          "targetSelector": {
+            "select": "all_allies",
+            "where": "target.type == 'UNIT'",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "name": "Blood Critter",
+            "name_mode": "name_exact"
+          }
+        }
+      ],
       "run": [
         {
           "action": "add_status",
-          "target": "any_ally",
+          "target": "target",
           "status": "Haste"
         }
       ],
-      "text": "Target an allied Blood Critter, Give it Haste (Passive) While this card is on the battlefield, all allied Blood Critters gain Deadly"
+      "text": "Target an allied Blood Critter, Give it Haste.",
+      "textDisplayOnly": true
     },
     {
       "id": "arachna_passive_4",
       "type": "Passive",
-      "textDisplayOnly": true,
       "aura": {
-        "target": "all_allies",
+        "target": {
+          "select": "all_allies",
+          "where": "target.type == 'UNIT'",
+          "target_spec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ],
+              "zones": [
+                "board"
+              ]
+            },
+            "lane": {
+              "kind": "any"
+            },
+            "filter": {},
+            "pick": {
+              "policy": "all"
+            },
+            "order": {}
+          },
+          "name": "Blood Critter",
+          "name_mode": "name_exact"
+        },
         "atk": 0,
         "hp": 0,
         "keywords": [
           "Deadly"
         ]
       },
-      "text": "While this card is on the battlefield, all allied Blood Critters gain Deadly"
+      "text": "While this card is on the battlefield, all allied Blood Critters gain Deadly",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1ntq2pd:1212",
+    "abilitiesHash": "1yk7pc6:1838",
     "nodes": [
-      {
-        "id": "event_mxgt09dk_61633",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "arachna_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Create 2 Blood Ovas. Deploy them, then add 3 counters to them."
-        }
-      },
-      {
-        "id": "action_mxgt09dk_61634",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "create_token",
-          "value": 2,
-          "cardId": "Blood Ova",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt09dk_61636",
-        "kind": "action",
-        "x": 800,
-        "y": 48,
-        "data": {
-          "actionType": "deploy"
-        }
-      },
-      {
-        "id": "action_mxgt09dk_61639",
-        "kind": "action",
-        "x": 1184,
-        "y": 48,
-        "data": {
-          "actionType": "counter",
-          "target": "__createdCards",
-          "value": 3,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgt09dk_61641",
-        "kind": "event",
-        "x": 32,
-        "y": 464,
-        "data": {
-          "abilityId": "arachna_action_2",
-          "category": "Action",
-          "flags": [
-            "Instant"
-          ],
-          "text": "(Action) Instant: Create 1 Blood Ovas. Deploy them, then add 3 counters to them."
-        }
-      },
-      {
-        "id": "action_mxgt09dk_61642",
-        "kind": "action",
-        "x": 416,
-        "y": 416,
-        "data": {
-          "actionType": "create_token",
-          "value": 1,
-          "cardId": "Blood Ova",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt09dk_61644",
-        "kind": "action",
-        "x": 800,
-        "y": 432,
-        "data": {
-          "actionType": "deploy"
-        }
-      },
-      {
-        "id": "action_mxgt09dk_61647",
-        "kind": "action",
-        "x": 1184,
-        "y": 432,
-        "data": {
-          "actionType": "counter",
-          "target": "__createdCards",
-          "value": 3,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgt09dk_61649",
-        "kind": "event",
-        "x": 32,
-        "y": 816,
-        "data": {
-          "abilityId": "arachna_action_3",
-          "category": "Action",
-          "text": "(Action) Target an allied Blood Critter, Give it Haste"
-        }
-      },
-      {
-        "id": "action_mxgt09dk_61650",
-        "kind": "action",
-        "x": 416,
-        "y": 800,
-        "data": {
-          "actionType": "add_status",
-          "target": "any_ally",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgt09dk_61652",
-        "kind": "event",
-        "x": 32,
-        "y": 1216,
-        "data": {
-          "abilityId": "arachna_passive_4",
-          "category": "Passive",
-          "text": "(Passive) While this card is on the battlefield, all allied Blood Critters gain Deadly"
-        }
-      },
-      {
-        "id": "aura_mxgt09dk_61653",
-        "kind": "aura",
-        "x": 416,
-        "y": 1152,
-        "data": {
-          "subMode": "stat_keyword",
-          "atk": 0,
-          "hp": 0,
-          "keywords": [
-            "Deadly"
-          ]
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"arachna_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"event","data":{"category":"Action","flags":["Instant"],"abilityId":"arachna_action_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n2","kind":"action","data":{"actionType":"create_token","cardId":"Blood Ova","poolSize":"","value":1,"intoMode":"card"}},
+      {"id":"n3","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","target":"created_cards"}},
+      {"id":"n4","kind":"action","data":{"actionType":"counter","target":"__createdCards","value":3,"count":3}},
+      {"id":"n5","kind":"event","data":{"category":"Action","abilityId":"arachna_action_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n6","kind":"action","data":{"actionType":"add_status","target":"any_ally","status":"Haste","value":1}},
+      {"id":"n7","kind":"event","data":{"category":"Passive","abilityId":"arachna_passive_4","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n8","kind":"aura","data":{"subMode":"stat_keyword","atk":0,"hp":0,"keywords":["Deadly"],"damageModKind":"reduce_all","damageModValue":1,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","value":1}},
+      {"id":"n9","kind":"action","data":{"actionType":"create_token","cardId":"Blood Ova","poolSize":"","value":"2","intoMode":"card"}},
+      {"id":"n10","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","target":"created_cards"}},
+      {"id":"n11","kind":"action","data":{"actionType":"counter","target":"__createdCards","value":"3"}},
+      {"id":"n12","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my9aa6zc_0_8ft","mode":"target","target":"all_allies","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}]}},
+      {"id":"n13","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact","nameText":"Blood Critter"}},
+      {"id":"n14","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n15","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"n16","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}}
     ],
     "edges": [
-      {
-        "from": "event_mxgt09dk_61633",
-        "fp": "execOut",
-        "to": "action_mxgt09dk_61634",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt09dk_61634",
-        "fp": "execOut",
-        "to": "action_mxgt09dk_61636",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt09dk_61634",
-        "fp": "targetOut",
-        "to": "action_mxgt09dk_61636",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgt09dk_61636",
-        "fp": "execOut",
-        "to": "action_mxgt09dk_61639",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt09dk_61641",
-        "fp": "execOut",
-        "to": "action_mxgt09dk_61642",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt09dk_61642",
-        "fp": "execOut",
-        "to": "action_mxgt09dk_61644",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt09dk_61642",
-        "fp": "targetOut",
-        "to": "action_mxgt09dk_61644",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgt09dk_61644",
-        "fp": "execOut",
-        "to": "action_mxgt09dk_61647",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt09dk_61649",
-        "fp": "execOut",
-        "to": "action_mxgt09dk_61650",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt09dk_61652",
-        "fp": "execOut",
-        "to": "aura_mxgt09dk_61653",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n1","execOut","n2","execIn",1],
+      ["n2","execOut","n3","execIn",1],
+      ["n2","targetOut","n3","targetIn"],
+      ["n3","execOut","n4","execIn",1],
+      ["n7","execOut","n8","execIn",1],
+      ["n9","execOut","n10","execIn",1],
+      ["n9","targetOut","n10","targetIn"],
+      ["n10","targetOut","n11","targetIn"],
+      ["n10","execOut","n11","execIn",1],
+      ["n0","execOut","n9","execIn",1],
+      ["n3","targetOut","n4","targetIn"],
+      ["n5","execOut","n12","execIn",1],
+      ["n13","filterOut","n12","filterIn"],
+      ["n12","execOut","n6","execIn",1],
+      ["n12","targetOut","n6","targetIn"],
+      ["n15","varOut","n14","leftIn"],
+      ["n14","boolOut","n5","condIn"],
+      ["n13","filterOut","n15","filterIn"],
+      ["n16","targetOut","n8","targetIn"],
+      ["n13","filterOut","n16","filterIn"]
     ]
-  },
-  "effect": "Create 2 Blood Ovas. Deploy them, then add 3 counters to them. Instant: Create 1 Blood Ovas. Deploy them, then add 3 counters to them. Target an allied Blood Critter, Give it Haste (Passive) While this card is on the battlefield, all allied Blood Critters gain Deadly"
+  }
 }

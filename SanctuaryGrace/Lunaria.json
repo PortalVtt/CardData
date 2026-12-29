@@ -16,9 +16,7 @@
     {
       "id": "lunaria_arrival_1",
       "type": "Action",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
+      "textDisplayOnly": true,
       "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'pool=__POOL_URL:%7B%22exclude_self%22%3Atrue%7D') >= 1",
       "run": [
         {
@@ -53,15 +51,16 @@
         }
       ],
       "text": "Heal 3 to another allied card.",
-      "textDisplayOnly": true
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self"
     },
     {
       "id": "lunaria_reaction_2",
       "type": "Reaction",
       "trigger": "CardHealed",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
+      "no_prompt": true,
+      "textDisplayOnly": true,
       "require": "context.overheal_amount >= 1",
       "run": [
         {
@@ -70,217 +69,46 @@
           "value": "min(context.overheal_amount, 3)"
         }
       ],
-      "no_prompt": true,
       "text": "If this card is overhealed, Draw X card. X is equal to the amount of excess healing. (Max 3)",
-      "textDisplayOnly": true
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self"
+    },
+    {
+      "id": "lunaria_arrival_3",
+      "type": "Arrival",
+      "text": "Heal 3 to another allied card."
     }
   ],
+  "effect": "Heal 3 to another allied card. If this card is overhealed, Draw X card. X is equal to the amount of excess healing. (Max 3)",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "1o1r9qh:1035",
     "nodes": [
-      {
-        "id": "event_my7naix3_13705",
-        "kind": "event",
-        "data": {
-          "abilityId": "lunaria_arrival_1",
-          "category": "Action",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Heal 3 to another allied card."
-        }
-      },
-      {
-        "id": "action_my7naix3_13706",
-        "kind": "action",
-        "data": {
-          "actionType": "heal",
-          "target": "any_ally",
-          "value": 3,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "count": 3
-        }
-      },
-      {
-        "id": "event_my7naix3_13708",
-        "kind": "event",
-        "data": {
-          "abilityId": "lunaria_reaction_2",
-          "category": "Reaction",
-          "trigger": "CardHealed",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "If this card is overhealed, Draw X card. X is equal to the amount of excess healing. (Max 3)",
-          "triggerMinAmount": 1,
-          "useRequirePin": true,
-          "noPrompt": true
-        }
-      },
-      {
-        "id": "action_my7naix3_13709",
-        "kind": "action",
-        "data": {
-          "actionType": "draw",
-          "value": "min(3, board.overheal_amount)",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "count": null
-        }
-      },
-      {
-        "id": "math_expr_my7naix3_13711",
-        "kind": "math_expr",
-        "data": {
-          "mathOp": "min",
-          "valA": "3",
-          "valB": "3"
-        }
-      },
-      {
-        "id": "target_select_my7nb1pk_13715",
-        "kind": "target_select",
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit",
-                "building"
-              ]
-            },
-            "pick": {
-              "policy": "player",
-              "count": 1
-            }
-          }
-        }
-      },
-      {
-        "id": "filter_my7nbc9z_13717",
-        "kind": "filter",
-        "data": {
-          "filterOp": "exclude",
-          "excludeTarget": "self"
-        }
-      },
-      {
-        "id": "cond_compare_my7nbxfg_13721",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "zone_read_my7nbxfg_13722",
-        "kind": "zone_read",
-        "data": {
-          "zone": "BATTLEFIELD",
-          "zones": [
-            "BATTLEFIELD"
-          ]
-        }
-      },
-      {
-        "id": "filter_my7nbxfg_13723",
-        "kind": "filter",
-        "data": {
-          "filterOp": "exclude"
-        }
-      },
-      {
-        "id": "cond_compare_my7nctc9_13727",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      }
+      {"id":"event_my7naix3_13705","kind":"event","data":{"abilityId":"lunaria_arrival_1","category":"Action","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"Heal 3 to another allied card."}},
+      {"id":"action_my7naix3_13706","kind":"action","data":{"actionType":"heal","target":"any_ally","value":3,"destinationLane":"same_lane","batchArrival":"per_card","count":3}},
+      {"id":"event_my7naix3_13708","kind":"event","data":{"abilityId":"lunaria_reaction_2","category":"Reaction","trigger":"CardHealed","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"If this card is overhealed, Draw X card. X is equal to the amount of excess healing. (Max 3)","triggerMinAmount":1,"useRequirePin":true,"noPrompt":true}},
+      {"id":"action_my7naix3_13709","kind":"action","data":{"actionType":"draw","value":"min(3, board.overheal_amount)","destinationLane":"same_lane","batchArrival":"per_card","count":null}},
+      {"id":"math_expr_my7naix3_13711","kind":"math_expr","data":{"mathOp":"min","valA":"3","valB":"3"}},
+      {"id":"target_select_my7nb1pk_13715","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["unit","building"]},"pick":{"policy":"player","count":1}}}},
+      {"id":"filter_my7nbc9z_13717","kind":"filter","data":{"filterOp":"exclude","excludeTarget":"self"}},
+      {"id":"cond_compare_my7nbxfg_13721","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"zone_read_my7nbxfg_13722","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"filter_my7nbxfg_13723","kind":"filter","data":{"filterOp":"exclude"}},
+      {"id":"cond_compare_my7nctc9_13727","kind":"cond_compare","data":{"op":">=","right":"1"}}
     ],
     "edges": [
-      {
-        "from": "event_my7naix3_13705",
-        "fp": "execOut",
-        "to": "action_my7naix3_13706",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_my7naix3_13708",
-        "fp": "execOut",
-        "to": "action_my7naix3_13709",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "math_expr_my7naix3_13711",
-        "fp": "varOut",
-        "to": "action_my7naix3_13709",
-        "tp": "valIn"
-      },
-      {
-        "from": "target_select_my7nb1pk_13715",
-        "fp": "targetOut",
-        "to": "filter_my7nbc9z_13717",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_my7nbc9z_13717",
-        "fp": "targetOut",
-        "to": "action_my7naix3_13706",
-        "tp": "targetIn"
-      },
-      {
-        "from": "zone_read_my7nbxfg_13722",
-        "fp": "varOut",
-        "to": "cond_compare_my7nbxfg_13721",
-        "tp": "leftIn"
-      },
-      {
-        "from": "filter_my7nbxfg_13723",
-        "fp": "filterOut",
-        "to": "zone_read_my7nbxfg_13722",
-        "tp": "filterIn"
-      },
-      {
-        "from": "cond_compare_my7nbxfg_13721",
-        "fp": "boolOut",
-        "to": "event_my7naix3_13705",
-        "tp": "condIn"
-      },
-      {
-        "from": "event_my7naix3_13708",
-        "fp": "overhealOut",
-        "to": "cond_compare_my7nctc9_13727",
-        "tp": "leftIn"
-      },
-      {
-        "from": "cond_compare_my7nctc9_13727",
-        "fp": "boolOut",
-        "to": "event_my7naix3_13708",
-        "tp": "condIn"
-      },
-      {
-        "from": "event_my7naix3_13708",
-        "fp": "overhealOut",
-        "to": "math_expr_my7naix3_13711",
-        "tp": "valIn1"
-      }
+      {"from":"event_my7naix3_13705","fp":"execOut","to":"action_my7naix3_13706","tp":"execIn","exec":1},
+      {"from":"event_my7naix3_13708","fp":"execOut","to":"action_my7naix3_13709","tp":"execIn","exec":1},
+      {"from":"math_expr_my7naix3_13711","fp":"varOut","to":"action_my7naix3_13709","tp":"valIn"},
+      {"from":"target_select_my7nb1pk_13715","fp":"targetOut","to":"filter_my7nbc9z_13717","tp":"targetIn"},
+      {"from":"filter_my7nbc9z_13717","fp":"targetOut","to":"action_my7naix3_13706","tp":"targetIn"},
+      {"from":"zone_read_my7nbxfg_13722","fp":"varOut","to":"cond_compare_my7nbxfg_13721","tp":"leftIn"},
+      {"from":"filter_my7nbxfg_13723","fp":"filterOut","to":"zone_read_my7nbxfg_13722","tp":"filterIn"},
+      {"from":"cond_compare_my7nbxfg_13721","fp":"boolOut","to":"event_my7naix3_13705","tp":"condIn"},
+      {"from":"event_my7naix3_13708","fp":"overhealOut","to":"cond_compare_my7nctc9_13727","tp":"leftIn"},
+      {"from":"cond_compare_my7nctc9_13727","fp":"boolOut","to":"event_my7naix3_13708","tp":"condIn"},
+      {"from":"event_my7naix3_13708","fp":"overhealOut","to":"math_expr_my7naix3_13711","tp":"valIn1"}
     ]
   }
 }

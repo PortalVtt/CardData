@@ -16,30 +16,40 @@
     {
       "id": "peach_vixen_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
-      "require": "board.enemy.buildings >= 1",
       "run": [
         {
-          "action": "search",
-          "from_zone": "SCRAPYARD",
-          "to_zone": "NONE",
-          "value": 1,
-          "search_pool": {
-            "group": "Street Painter"
-          }
-        },
-        {
-          "action": "move_zone",
-          "target": "searched_cards",
-          "to_zone": "HAND"
+          "if": {
+            "all": [
+              "board.enemy.buildings >= 1",
+              "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22group%22%3A%22Street%20Painter%22%2C%22rules%22%3A%5B%7B%22kind%22%3A%22property%22%2C%22prop%22%3A%22name%22%2C%22op%22%3A%22not_contains%22%2C%22value%22%3A%22%24expr%3Asource.name%22%7D%5D%7D') >= 1"
+            ]
+          },
+          "then": [
+            {
+              "action": "search",
+              "step_id": "sec_search_4",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "group": "Street Painter"
+              },
+              "filter": "!name_contains(target.name, source.name)"
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            }
+          ]
         }
       ],
-      "text": "If the enemy has at least 1 building, add a Street Painter card that isn't Peach Vixen from your SY to your hand."
+      "text": "If the enemy has at least 1 building, add a Street Painter card that isn't Peach Vixen from your SY to your hand.",
+      "textDisplayOnly": true
     },
     {
       "id": "peach_vixen_demise_2",
       "type": "Demise",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "create_token",
@@ -55,180 +65,51 @@
           "soft_deploy": false
         }
       ],
-      "text": "Create a Graffiti Wall. Deploy it to an enemy side of the battlefield."
+      "text": "Create a Graffiti Wall. Deploy it to an enemy side of the battlefield.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1qbob3h:862",
+    "abilitiesHash": "191fodf:1126",
     "nodes": [
-      {
-        "id": "event_mxgtgbi4_12035",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "abilityId": "peach_vixen_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) If the enemy has at least 1 building, add a Street Painter card that isn't Peach Vixen from your SY to your hand. (Demise) Create a Graffiti Wall. Deploy it to an enemy side of the battlefield."
-        }
-      },
-      {
-        "id": "control_if_mxgtgbi4_12036",
-        "kind": "control_if",
-        "x": 800,
-        "y": 144,
-        "data": {
-          "condition": "board.enemy.buildings >= 1",
-          "isRequireGate": true
-        }
-      },
-      {
-        "id": "cond_compare_mxgtgbi4_12038",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 272,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "board_data_mxgtgbi4_12040",
-        "kind": "board_data",
-        "x": 32,
-        "y": 288,
-        "data": {
-          "field": "board.enemy.buildings"
-        }
-      },
-      {
-        "id": "action_mxgtgbi4_12042",
-        "kind": "action",
-        "x": 1184,
-        "y": 96,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Street Painter",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgtgbi4_12044",
-        "kind": "action",
-        "x": 1568,
-        "y": 96,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "event_mxgtgbi4_12047",
-        "kind": "event",
-        "x": 32,
-        "y": 624,
-        "data": {
-          "abilityId": "peach_vixen_demise_2",
-          "category": "Demise",
-          "text": "(Demise) Create a Graffiti Wall. Deploy it to an enemy side of the battlefield."
-        }
-      },
-      {
-        "id": "action_mxgtgbi4_12048",
-        "kind": "action",
-        "x": 416,
-        "y": 576,
-        "data": {
-          "actionType": "create_token",
-          "value": 1,
-          "cardId": "Graffiti Wall",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgtgbi4_12050",
-        "kind": "action",
-        "x": 800,
-        "y": 592,
-        "data": {
-          "actionType": "deploy",
-          "toSide": "enemy"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"peach_vixen_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"n2","kind":"board_data","data":{"field":"board.enemy.buildings"}},
+      {"id":"n3","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"id":"sec_search_4","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"n4","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"HAND","costDelta":0,"value":1}},
+      {"id":"n5","kind":"event","data":{"category":"Demise","abilityId":"peach_vixen_demise_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n6","kind":"action","data":{"actionType":"create_token","cardId":"Graffiti Wall","poolSize":"","value":1,"intoMode":"card"}},
+      {"id":"n7","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","toSide":"enemy","target":"created_cards"}},
+      {"id":"n8","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"group","group":"Street Painter"}},
+      {"id":"n10","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n11","kind":"zone_read","data":{"zones":["SCRAPYARD"]}},
+      {"id":"n12","kind":"filter","data":{"filterOp":"name","nameMode":"name_not_contains"}},
+      {"id":"n13","kind":"board_data","data":{"field":"source.name"}},
+      {"id":"n14","kind":"control_if"}
     ],
     "edges": [
-      {
-        "from": "event_mxgtgbi4_12035",
-        "fp": "execOut",
-        "to": "control_if_mxgtgbi4_12036",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgtgbi4_12038",
-        "fp": "boolOut",
-        "to": "control_if_mxgtgbi4_12036",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_mxgtgbi4_12040",
-        "fp": "varOut",
-        "to": "cond_compare_mxgtgbi4_12038",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_mxgtgbi4_12036",
-        "fp": "thenOut",
-        "to": "action_mxgtgbi4_12042",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtgbi4_12042",
-        "fp": "execOut",
-        "to": "action_mxgtgbi4_12044",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtgbi4_12042",
-        "fp": "targetOut",
-        "to": "action_mxgtgbi4_12044",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgtgbi4_12047",
-        "fp": "execOut",
-        "to": "action_mxgtgbi4_12048",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtgbi4_12048",
-        "fp": "execOut",
-        "to": "action_mxgtgbi4_12050",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtgbi4_12048",
-        "fp": "targetOut",
-        "to": "action_mxgtgbi4_12050",
-        "tp": "targetIn"
-      }
+      ["n2","varOut","n1","leftIn"],
+      ["n3","execOut","n4","execIn",1],
+      ["n3","targetOut","n4","targetIn"],
+      ["n5","execOut","n6","execIn",1],
+      ["n6","execOut","n7","execIn",1],
+      ["n6","targetOut","n7","targetIn"],
+      ["n1","boolOut","n8","condIn1"],
+      ["n11","varOut","n10","leftIn"],
+      ["n13","varOut","n12","valIn"],
+      ["n9","filterOut","n11","filterIn"],
+      ["n10","boolOut","n8","condIn2"],
+      ["n12","filterOut","n9","filterIn"],
+      ["n9","filterOut","n3","filterIn"],
+      ["n0","execOut","n14","execIn",1],
+      ["n8","boolOut","n14","condIn"],
+      ["n14","thenOut","n3","execIn",1]
     ]
   },
-  "effect": "If the enemy has at least 1 building, add a Street Painter card that isn't Peach Vixen from your SY to your hand. Create a Graffiti Wall. Deploy it to an enemy side of the battlefield."
+  "testSuite": {
+    "v": 1,
+    "s": {"l":{"1":{"e":"Berserker","f":"Farm Fields","fd":2},"2":{"p":"Trainee Warrior","e":"Knight"}},"p":{"hp":20,"h":["Trainee Warrior","Knight","Lucky Coin"],"rs":["Knight"],"sy":["Trainee Warrior","Berserker","Cherry Bomber","Urban Mist","Peach Vixen","Alley Lady","Alley Lady"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
+  }
 }

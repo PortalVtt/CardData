@@ -13,9 +13,7 @@
     {
       "id": "book-of-burning_play_1",
       "type": "Play",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
+      "textDisplayOnly": true,
       "require": {
         "any": [
           "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1",
@@ -83,288 +81,50 @@
         }
       ],
       "text": "If you have a Book of Fire in your SY, add it to your hand then void this card. If you don't have. Deal 3 damage to an enemy card.",
-      "textDisplayOnly": true
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self"
     }
   ],
+  "effect": "If you have a Book of Fire in your SY, add it to your hand then void this card. If you don't have. Deal 3 damage to an enemy card.",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "b4vsqm:1200",
     "nodes": [
-      {
-        "id": "event_my79li95_434",
-        "kind": "event",
-        "data": {
-          "abilityId": "book-of-burning_play_1",
-          "category": "Play",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "If you have a Book of Fire in your SY, add it to your hand then void this card. If you don't have. Deal 3 damage to an enemy card."
-        }
-      },
-      {
-        "id": "control_if_my79li95_435",
-        "kind": "control_if",
-        "data": {
-          "condition": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1"
-        }
-      },
-      {
-        "id": "cond_compare_my79li95_437",
-        "kind": "cond_compare",
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "zone_read_my79li95_439",
-        "kind": "zone_read"
-      },
-      {
-        "id": "ui_modal_my79li95_441",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "title": "Pick Card",
-          "sections": [
-            {
-              "id": "sec_my78y446_0_50u",
-              "mode": "search",
-              "fromZone": "SCRAPYARD",
-              "fromZones": [
-                "SCRAPYARD"
-              ],
-              "amountExpr": 1,
-              "countMode": "exact",
-              "exactCount": true,
-              "poolCardNames": "$expr:source.name",
-              "costFilterMode": "none"
-            }
-          ]
-        }
-      },
-      {
-        "id": "filter_my79li95_443",
-        "kind": "filter",
-        "data": {
-          "filterOp": "name",
-          "nameMode": "name_exact"
-        }
-      },
-      {
-        "id": "board_data_my79li95_444",
-        "kind": "board_data",
-        "data": {
-          "field": "source.name"
-        }
-      },
-      {
-        "id": "action_my79li95_447",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "target": "searched_cards",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "toZone": "HAND",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "action_my79li95_450",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "toZone": "VOID",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "action_my79lzv3_458",
-        "kind": "action",
-        "data": {
-          "actionType": "damage",
-          "target": "any_enemy",
-          "value": "3",
-          "targetSpec": {
-            "scope": {
-              "side": "enemy",
-              "kinds": [
-                "unit",
-                "building"
-              ]
-            },
-            "pick": {
-              "policy": "player",
-              "count": 1
-            }
-          }
-        }
-      },
-      {
-        "id": "zone_read_my79muiy_264",
-        "kind": "zone_read",
-        "data": {
-          "side": "enemy",
-          "zone": "BATTLEFIELD",
-          "zones": [
-            "BATTLEFIELD"
-          ]
-        }
-      },
-      {
-        "id": "filter_my79n56u_593",
-        "kind": "filter",
-        "data": {
-          "filterOp": "type"
-        }
-      },
-      {
-        "id": "filter_my79n9ay_595",
-        "kind": "filter",
-        "data": {
-          "filterOp": "type",
-          "cardType": "building"
-        }
-      },
-      {
-        "id": "cond_compare_my79nflr_597",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "cond_logic_my79po6r_735",
-        "kind": "cond_logic",
-        "data": {
-          "logicOp": "any"
-        }
-      }
+      {"id":"event_my79li95_434","kind":"event","data":{"abilityId":"book-of-burning_play_1","category":"Play","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"If you have a Book of Fire in your SY, add it to your hand then void this card. If you don't have. Deal 3 damage to an enemy card."}},
+      {"id":"control_if_my79li95_435","kind":"control_if","data":{"condition":"zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1"}},
+      {"id":"cond_compare_my79li95_437","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"zone_read_my79li95_439","kind":"zone_read"},
+      {"id":"ui_modal_my79li95_441","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_my78y446_0_50u","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":1,"countMode":"exact","exactCount":true,"poolCardNames":"$expr:source.name","costFilterMode":"none"}]}},
+      {"id":"filter_my79li95_443","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact"}},
+      {"id":"board_data_my79li95_444","kind":"board_data","data":{"field":"source.name"}},
+      {"id":"action_my79li95_447","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","destinationLane":"same_lane","batchArrival":"per_card","costDelta":0}},
+      {"id":"action_my79li95_450","kind":"action","data":{"actionType":"move_zone","value":1,"fromZone":"SCRAPYARD","toZone":"VOID","destinationLane":"same_lane","batchArrival":"per_card","costDelta":0}},
+      {"id":"action_my79lzv3_458","kind":"action","data":{"actionType":"damage","target":"any_enemy","value":"3","targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"pick":{"policy":"player","count":1}}}},
+      {"id":"zone_read_my79muiy_264","kind":"zone_read","data":{"side":"enemy","zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"filter_my79n56u_593","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"filter_my79n9ay_595","kind":"filter","data":{"filterOp":"type","cardType":"building"}},
+      {"id":"cond_compare_my79nflr_597","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"cond_logic_my79po6r_735","kind":"cond_logic","data":{"logicOp":"any"}}
     ],
     "edges": [
-      {
-        "from": "event_my79li95_434",
-        "fp": "execOut",
-        "to": "control_if_my79li95_435",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_my79li95_437",
-        "fp": "boolOut",
-        "to": "control_if_my79li95_435",
-        "tp": "condIn"
-      },
-      {
-        "from": "zone_read_my79li95_439",
-        "fp": "varOut",
-        "to": "cond_compare_my79li95_437",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_my79li95_435",
-        "fp": "thenOut",
-        "to": "ui_modal_my79li95_441",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_my79li95_444",
-        "fp": "varOut",
-        "to": "filter_my79li95_443",
-        "tp": "valIn"
-      },
-      {
-        "from": "filter_my79li95_443",
-        "fp": "filterOut",
-        "to": "ui_modal_my79li95_441",
-        "tp": "filterIn"
-      },
-      {
-        "from": "ui_modal_my79li95_441",
-        "fp": "execOut",
-        "to": "action_my79li95_447",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my79li95_441",
-        "fp": "targetOut",
-        "to": "action_my79li95_447",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_my79li95_447",
-        "fp": "execOut",
-        "to": "action_my79li95_450",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_my79li95_443",
-        "fp": "filterOut",
-        "to": "zone_read_my79li95_439",
-        "tp": "filterIn"
-      },
-      {
-        "from": "control_if_my79li95_435",
-        "fp": "elseOut",
-        "to": "action_my79lzv3_458",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_my79n56u_593",
-        "fp": "filterOut",
-        "to": "zone_read_my79muiy_264",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my79n9ay_595",
-        "fp": "filterOut",
-        "to": "filter_my79n56u_593",
-        "tp": "filterIn"
-      },
-      {
-        "from": "zone_read_my79muiy_264",
-        "fp": "varOut",
-        "to": "cond_compare_my79nflr_597",
-        "tp": "leftIn"
-      },
-      {
-        "from": "cond_compare_my79li95_437",
-        "fp": "boolOut",
-        "to": "cond_logic_my79po6r_735",
-        "tp": "condIn1"
-      },
-      {
-        "from": "cond_compare_my79nflr_597",
-        "fp": "boolOut",
-        "to": "cond_logic_my79po6r_735",
-        "tp": "condIn2"
-      },
-      {
-        "from": "cond_logic_my79po6r_735",
-        "fp": "boolOut",
-        "to": "event_my79li95_434",
-        "tp": "condIn"
-      }
+      {"from":"event_my79li95_434","fp":"execOut","to":"control_if_my79li95_435","tp":"execIn","exec":1},
+      {"from":"cond_compare_my79li95_437","fp":"boolOut","to":"control_if_my79li95_435","tp":"condIn"},
+      {"from":"zone_read_my79li95_439","fp":"varOut","to":"cond_compare_my79li95_437","tp":"leftIn"},
+      {"from":"control_if_my79li95_435","fp":"thenOut","to":"ui_modal_my79li95_441","tp":"execIn","exec":1},
+      {"from":"board_data_my79li95_444","fp":"varOut","to":"filter_my79li95_443","tp":"valIn"},
+      {"from":"filter_my79li95_443","fp":"filterOut","to":"ui_modal_my79li95_441","tp":"filterIn"},
+      {"from":"ui_modal_my79li95_441","fp":"execOut","to":"action_my79li95_447","tp":"execIn","exec":1},
+      {"from":"ui_modal_my79li95_441","fp":"targetOut","to":"action_my79li95_447","tp":"targetIn"},
+      {"from":"action_my79li95_447","fp":"execOut","to":"action_my79li95_450","tp":"execIn","exec":1},
+      {"from":"filter_my79li95_443","fp":"filterOut","to":"zone_read_my79li95_439","tp":"filterIn"},
+      {"from":"control_if_my79li95_435","fp":"elseOut","to":"action_my79lzv3_458","tp":"execIn","exec":1},
+      {"from":"filter_my79n56u_593","fp":"filterOut","to":"zone_read_my79muiy_264","tp":"filterIn"},
+      {"from":"filter_my79n9ay_595","fp":"filterOut","to":"filter_my79n56u_593","tp":"filterIn"},
+      {"from":"zone_read_my79muiy_264","fp":"varOut","to":"cond_compare_my79nflr_597","tp":"leftIn"},
+      {"from":"cond_compare_my79li95_437","fp":"boolOut","to":"cond_logic_my79po6r_735","tp":"condIn1"},
+      {"from":"cond_compare_my79nflr_597","fp":"boolOut","to":"cond_logic_my79po6r_735","tp":"condIn2"},
+      {"from":"cond_logic_my79po6r_735","fp":"boolOut","to":"event_my79li95_434","tp":"condIn"}
     ]
   }
 }

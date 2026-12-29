@@ -20,80 +20,144 @@
       "id": "casino_guard_arrival_1",
       "type": "Arrival",
       "textDisplayOnly": true,
-      "pay": {
-        "roll": 3,
-        "forced": true
-      },
       "run": [
         {
-          "action": "buff",
-          "target": "self",
-          "atk": 0,
-          "hp": 2,
-          "permanent": true
+          "if": "commander.unused_dice_count + commander.used_dice_count <= 9",
+          "then": [
+            {
+              "action": "gain_die",
+              "tier": 1,
+              "value": 1,
+              "zone": "used",
+              "temporary": false
+            },
+            {
+              "action": "grant_ability",
+              "target": "ally_unit",
+              "duration": "turn",
+              "granted_category": "System",
+              "steps": [
+                {
+                  "action": "void_die",
+                  "value": "context.selected_coins_count"
+                }
+              ],
+              "granted_ability": {
+                "id": "granted_action-my8k3mwr-584_system_1",
+                "type": "System",
+                "trigger": "EndOfTurn",
+                "zone_move": {
+                  "from": "Battlefield",
+                  "fromZones": [
+                    "Battlefield",
+                    "Hand",
+                    "Reserve",
+                    "Scrapyard",
+                    "Void"
+                  ]
+                },
+                "ui_steps": [
+                  {
+                    "id": "sec_0_my8jnhi7_344",
+                    "mode": "coin_pick",
+                    "title": "Choose to remove 1 die.",
+                    "amountExpr": 1
+                  }
+                ],
+                "run": [
+                  {
+                    "action": "void_die",
+                    "value": "context.selected_coins_count"
+                  }
+                ],
+                "text": "Choose to remove 1 die.",
+                "textDisplayOnly": true
+              },
+              "granted_trigger": "EndOfTurn",
+              "granted_text": "Choose to remove 1 die.",
+              "run": [
+                {
+                  "action": "void_die",
+                  "value": "context.selected_coins_count"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "action": "roll_dice",
+          "value": 3
+        },
+        {
+          "if": "context.roll_gold_count >= 3",
+          "then": [
+            {
+              "action": "buff",
+              "target": "self",
+              "atk": 1,
+              "hp": 3,
+              "permanent": true
+            }
+          ],
+          "elif": [
+            {
+              "if": "context.roll_gold_count >= 1",
+              "then": [
+                {
+                  "action": "buff",
+                  "target": "self",
+                  "atk": 0,
+                  "hp": "context.roll_gold_count",
+                  "permanent": true
+                }
+              ]
+            }
+          ]
         }
       ],
       "text": "You can gain 1 used T1 dice, then at the end of this turn you must remove 1 of your dice. Roll(3): Gain +0/+X. If X is equal to 3, gain +1/+3 instead. X is equal to gold in the roll result."
     }
   ],
+  "effect": "You can gain 1 used T1 dice, then at the end of this turn you must remove 1 of your dice. Roll(3): Gain +0/+X. If X is equal to 3, gain +1/+3 instead. X is equal to gold in the roll result.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "ekavhq:394",
+    "abilitiesHash": "1xllre1:1464",
     "nodes": [
-      {
-        "id": "event_mxgtelxu_3694",
-        "kind": "event",
-        "x": 32,
-        "y": 128,
-        "data": {
-          "abilityId": "casino_guard_arrival_1",
-          "category": "Arrival",
-          "text": "Sentry (Arrival) You can gain 1 used T1 dice, then at the end of this turn you must remove 1 of your dice. Roll(3): Gain +0/+X. If X is equal to 3, gain +1/+3 instead. X is equal to gold in the roll result."
-        }
-      },
-      {
-        "id": "pay_mxgtelxu_3695",
-        "kind": "pay",
-        "x": 416,
-        "y": 48,
-        "data": {
-          "costType": "roll",
-          "amount": 3
-        }
-      },
-      {
-        "id": "action_mxgtelxu_3697",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "buff",
-          "atk": 0,
-          "hp": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"casino_guard_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"pay","data":{"costType":"roll","amount":"3"}},
+      {"id":"n2","kind":"action","data":{"actionType":"gain_die","value":"1","dieZone":"used"}},
+      {"id":"n3","kind":"control_switch","data":{"switchMode":"math","caseOps":[">=",">="],"caseValues":["3","1"],"caseValues2":["",""],"caseLabels":["",""]}},
+      {"id":"n4","kind":"control_if"},
+      {"id":"n5","kind":"cond_compare","data":{"right":"9"}},
+      {"id":"n6","kind":"board_data","data":{"field":"commander.unused_dice_count"}},
+      {"id":"n7","kind":"board_data"},
+      {"id":"n8","kind":"math_expr"},
+      {"id":"action_my8k3mwr_584","kind":"action","data":{"actionType":"grant_ability","grantMode":"grant","grantedCategory":"System","grantedTrigger":"","grantedEvent":{"category":"System","trigger":"","flags":[],"text":"","triggerFilterType":"","triggerFilterSide":"","triggerFilterGroup":"","triggerFilterName":"","triggerFilterNameMode":"","triggerFilterCostOp":"","triggerFilterCost":"","triggerFilterLane":"","triggerFilterArrival":"","triggerExcludeSelf":false,"triggerPhases":[],"triggerTurnOwner":"any","fromZone":"","toZone":"","conditionalInnateCostType":"","conditionalInnateCostAmount":1,"restrictGroup":"","autoRemoveAfterResolve":false}}},
+      {"id":"n9","kind":"event","data":{"category":"System","trigger":"EndOfTurn","fromZone":"Battlefield","text":"Choose to remove 1 die.","triggerTurnOwner":"any","fromZones":["Battlefield","Hand","Reserve","Scrapyard","Void"]}},
+      {"id":"n10","kind":"ui_modal","data":{"modalAction":"open","title":"Choose to remove 1 die.","sections":[{"amountExpr":"1","id":"sec_0_my8jnhi7_344","mode":"coin_pick","coinAction":"select","diceZone":"any","diceFilter":"any"}]}},
+      {"id":"n11","kind":"action","data":{"actionType":"void_die","value":"2"}},
+      {"id":"n12","kind":"action","data":{"actionType":"buff"}},
+      {"id":"n13","kind":"action","data":{"actionType":"buff","atk":"1","hp":"3"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgtelxu_3694",
-        "fp": "execOut",
-        "to": "pay_mxgtelxu_3695",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgtelxu_3695",
-        "fp": "execOut",
-        "to": "action_mxgtelxu_3697",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n1","execOut","n3","execIn",1],
+      ["n1","rollGoldOut","n3","valIn"],
+      ["n5","boolOut","n4","condIn"],
+      ["n6","varOut","n8","valIn1"],
+      ["n7","varOut","n8","valIn2"],
+      ["n8","varOut","n5","leftIn"],
+      ["n4","thenOut","n2","execIn",1],
+      ["n4","nextOut","n1","execIn",1],
+      ["action_my8k3mwr_584","grantOut","n9","grantIn",1],
+      ["n2","execOut","action_my8k3mwr_584","execIn",1],
+      ["n9","execOut","n10","execIn",1],
+      ["n10","execOut","n11","execIn",1],
+      ["n10","diceOut","n11","diceIn"],
+      ["n10","varOut","n11","valIn"],
+      ["n0","execOut","n4","execIn",1],
+      ["n3","caseOut2","n12","execIn",1],
+      ["n1","rollGoldOut","n12","hpIn"],
+      ["n3","caseOut1","n13","execIn",1]
     ]
-  },
-  "effect": "You can gain 1 used T1 dice, then at the end of this turn you must remove 1 of your dice. Roll(3): Gain +0/+X. If X is equal to 3, gain +1/+3 instead. X is equal to gold in the roll result."
+  }
 }

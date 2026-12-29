@@ -16,9 +16,7 @@
     {
       "id": "yankee_traitor_arrival_1",
       "type": "Arrival",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
+      "textDisplayOnly": true,
       "run": [
         {
           "if": "board.ally.units >= 1",
@@ -41,25 +39,15 @@
         }
       ],
       "text": "You must add an allied unit from the battlefield to your hand. Otherwise void this card.",
-      "textDisplayOnly": true
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self"
     },
     {
       "id": "yankee_traitor_reaction_2",
       "type": "Reaction",
       "trigger": "ZoneTransfer",
-      "triggerZoneScope": "self",
-      "triggerFromZone": "BATTLEFIELD",
-      "triggerFromZones": [
-        "BATTLEFIELD",
-        "RESERVE",
-        "SCRAPYARD",
-        "VOID"
-      ],
-      "triggerToZone": "HAND",
-      "triggerBatchMode": "per_card",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
+      "textDisplayOnly": true,
       "zone_move": {
         "from": "Hand",
         "to": "Scrapyard"
@@ -117,361 +105,65 @@
         }
       ],
       "text": "If this card added to your hand not from the Deck, Hand(Scrapyard): Send an allied card (except field) to SY then destroy an enemy card.",
-      "textDisplayOnly": true
+      "triggerZoneScope": "self",
+      "triggerFromZone": "BATTLEFIELD",
+      "triggerFromZones": [
+        "BATTLEFIELD",
+        "RESERVE",
+        "SCRAPYARD",
+        "VOID"
+      ],
+      "triggerToZone": "HAND",
+      "triggerBatchMode": "per_card",
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self"
     }
   ],
+  "effect": "You must add an allied unit from the battlefield to your hand. Otherwise void this card. If this card added to your hand not from the Deck, Hand(Scrapyard): Send an allied card (except field) to SY then destroy an enemy card.",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "nah2wa:1606",
     "nodes": [
-      {
-        "id": "event_my7iji64_3399",
-        "kind": "event",
-        "data": {
-          "abilityId": "yankee_traitor_arrival_1",
-          "category": "Arrival",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "You must add an allied unit from the battlefield to your hand. Otherwise void this card."
-        }
-      },
-      {
-        "id": "control_if_my7iji64_3400",
-        "kind": "control_if",
-        "data": {
-          "condition": "board.ally.units >= 1"
-        }
-      },
-      {
-        "id": "cond_compare_my7iji64_3402",
-        "kind": "cond_compare",
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "board_data_my7iji64_3404",
-        "kind": "board_data",
-        "data": {
-          "field": "board.ally.units"
-        }
-      },
-      {
-        "id": "action_my7iji64_3406",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "target": "any_ally",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "toZone": "HAND",
-          "toSide": "self",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "action_my7iji64_3408",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "toZone": "VOID",
-          "toSide": "self",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "event_my7iji64_3410",
-        "kind": "event",
-        "data": {
-          "abilityId": "yankee_traitor_reaction_2",
-          "category": "Reaction",
-          "trigger": "ZoneTransfer",
-          "fromZone": "Hand",
-          "toZone": "Scrapyard",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerFromZone": "BATTLEFIELD",
-          "triggerToZone": "HAND",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "If this card added to your hand not from the Deck, Hand(Scrapyard): Send an allied card (except field) to SY then destroy an enemy card.",
-          "triggerFromZones": [
-            "BATTLEFIELD",
-            "RESERVE",
-            "SCRAPYARD",
-            "VOID"
-          ],
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "action_my7iji64_3413",
-        "kind": "action",
-        "data": {
-          "actionType": "destroy",
-          "target": "any_card",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "targetSpec": {
-            "scope": {
-              "side": "enemy",
-              "kinds": [
-                "card"
-              ]
-            },
-            "pick": {
-              "policy": "player",
-              "count": 1
-            }
-          }
-        }
-      },
-      {
-        "id": "cond_logic_my7in8xl_3415",
-        "kind": "cond_logic",
-        "data": {
-          "logicOp": "all"
-        }
-      },
-      {
-        "id": "cond_compare_my7infsw_3417",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "zone_read_my7inmtu_3419",
-        "kind": "zone_read",
-        "data": {
-          "zone": "BATTLEFIELD",
-          "zones": [
-            "BATTLEFIELD"
-          ]
-        }
-      },
-      {
-        "id": "filter_my7io2tk_3421",
-        "kind": "filter",
-        "data": {
-          "filterOp": "type"
-        }
-      },
-      {
-        "id": "filter_my7ioi3p_3423",
-        "kind": "filter",
-        "data": {
-          "filterOp": "type",
-          "cardType": "building"
-        }
-      },
-      {
-        "id": "cond_compare_my7iosqq_3425",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "zone_read_my7iosqq_3426",
-        "kind": "zone_read",
-        "data": {
-          "side": "enemy",
-          "zone": "BATTLEFIELD",
-          "zones": [
-            "BATTLEFIELD"
-          ]
-        }
-      },
-      {
-        "id": "ui_modal_my7iqq71_3717",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "id": "sec_my7iqyib_0_zst",
-              "mode": "target",
-              "target": "ally_cards",
-              "minCount": 1,
-              "maxCount": 1,
-              "exactCount": true,
-              "targetSpec": {
-                "scope": {
-                  "side": "ally",
-                  "kinds": [
-                    "card"
-                  ]
-                },
-                "pick": {
-                  "policy": "all"
-                }
-              }
-            }
-          ]
-        }
-      },
-      {
-        "id": "action_my7is3re_3851",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "toZone": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "filter_my7itd0l_4116",
-        "kind": "filter",
-        "data": {
-          "filterOp": "type"
-        }
-      },
-      {
-        "id": "filter_my7itm6k_11",
-        "kind": "filter",
-        "data": {
-          "filterOp": "type",
-          "cardType": "building"
-        }
-      }
+      {"id":"event_my7iji64_3399","kind":"event","data":{"abilityId":"yankee_traitor_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"You must add an allied unit from the battlefield to your hand. Otherwise void this card."}},
+      {"id":"control_if_my7iji64_3400","kind":"control_if","data":{"condition":"board.ally.units >= 1"}},
+      {"id":"cond_compare_my7iji64_3402","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"board_data_my7iji64_3404","kind":"board_data","data":{"field":"board.ally.units"}},
+      {"id":"action_my7iji64_3406","kind":"action","data":{"actionType":"move_zone","target":"any_ally","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","toSide":"self","destinationLane":"same_lane","batchArrival":"per_card","costDelta":0}},
+      {"id":"action_my7iji64_3408","kind":"action","data":{"actionType":"move_zone","value":1,"fromZone":"SCRAPYARD","toZone":"VOID","toSide":"self","destinationLane":"same_lane","batchArrival":"per_card","costDelta":0}},
+      {"id":"event_my7iji64_3410","kind":"event","data":{"abilityId":"yankee_traitor_reaction_2","category":"Reaction","trigger":"ZoneTransfer","fromZone":"Hand","toZone":"Scrapyard","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerFromZone":"BATTLEFIELD","triggerToZone":"HAND","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"If this card added to your hand not from the Deck, Hand(Scrapyard): Send an allied card (except field) to SY then destroy an enemy card.","triggerFromZones":["BATTLEFIELD","RESERVE","SCRAPYARD","VOID"],"useRequirePin":true}},
+      {"id":"action_my7iji64_3413","kind":"action","data":{"actionType":"destroy","target":"any_card","destinationLane":"same_lane","batchArrival":"per_card","targetSpec":{"scope":{"side":"enemy","kinds":["card"]},"pick":{"policy":"player","count":1}}}},
+      {"id":"cond_logic_my7in8xl_3415","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"cond_compare_my7infsw_3417","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"zone_read_my7inmtu_3419","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"filter_my7io2tk_3421","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"filter_my7ioi3p_3423","kind":"filter","data":{"filterOp":"type","cardType":"building"}},
+      {"id":"cond_compare_my7iosqq_3425","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"zone_read_my7iosqq_3426","kind":"zone_read","data":{"side":"enemy","zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"ui_modal_my7iqq71_3717","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my7iqyib_0_zst","mode":"target","target":"ally_cards","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"ally","kinds":["card"]},"pick":{"policy":"all"}}}]}},
+      {"id":"action_my7is3re_3851","kind":"action","data":{"actionType":"move_zone","toZone":"SCRAPYARD"}},
+      {"id":"filter_my7itd0l_4116","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"filter_my7itm6k_11","kind":"filter","data":{"filterOp":"type","cardType":"building"}}
     ],
     "edges": [
-      {
-        "from": "event_my7iji64_3399",
-        "fp": "execOut",
-        "to": "control_if_my7iji64_3400",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_my7iji64_3402",
-        "fp": "boolOut",
-        "to": "control_if_my7iji64_3400",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_my7iji64_3404",
-        "fp": "varOut",
-        "to": "cond_compare_my7iji64_3402",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_my7iji64_3400",
-        "fp": "thenOut",
-        "to": "action_my7iji64_3406",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "control_if_my7iji64_3400",
-        "fp": "elseOut",
-        "to": "action_my7iji64_3408",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_logic_my7in8xl_3415",
-        "fp": "boolOut",
-        "to": "event_my7iji64_3410",
-        "tp": "condIn"
-      },
-      {
-        "from": "cond_compare_my7infsw_3417",
-        "fp": "boolOut",
-        "to": "cond_logic_my7in8xl_3415",
-        "tp": "condIn1"
-      },
-      {
-        "from": "zone_read_my7inmtu_3419",
-        "fp": "varOut",
-        "to": "cond_compare_my7infsw_3417",
-        "tp": "leftIn"
-      },
-      {
-        "from": "filter_my7io2tk_3421",
-        "fp": "filterOut",
-        "to": "zone_read_my7inmtu_3419",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my7ioi3p_3423",
-        "fp": "filterOut",
-        "to": "filter_my7io2tk_3421",
-        "tp": "filterIn"
-      },
-      {
-        "from": "zone_read_my7iosqq_3426",
-        "fp": "varOut",
-        "to": "cond_compare_my7iosqq_3425",
-        "tp": "leftIn"
-      },
-      {
-        "from": "cond_compare_my7iosqq_3425",
-        "fp": "boolOut",
-        "to": "cond_logic_my7in8xl_3415",
-        "tp": "condIn2"
-      },
-      {
-        "from": "event_my7iji64_3410",
-        "fp": "execOut",
-        "to": "ui_modal_my7iqq71_3717",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my7iqq71_3717",
-        "fp": "execOut",
-        "to": "action_my7is3re_3851",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my7iqq71_3717",
-        "fp": "targetOut",
-        "to": "action_my7is3re_3851",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_my7itd0l_4116",
-        "fp": "filterOut",
-        "to": "ui_modal_my7iqq71_3717",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my7itm6k_11",
-        "fp": "filterOut",
-        "to": "filter_my7itd0l_4116",
-        "tp": "filterIn"
-      },
-      {
-        "from": "action_my7is3re_3851",
-        "fp": "execOut",
-        "to": "action_my7iji64_3413",
-        "tp": "execIn",
-        "exec": 1
-      }
+      {"from":"event_my7iji64_3399","fp":"execOut","to":"control_if_my7iji64_3400","tp":"execIn","exec":1},
+      {"from":"cond_compare_my7iji64_3402","fp":"boolOut","to":"control_if_my7iji64_3400","tp":"condIn"},
+      {"from":"board_data_my7iji64_3404","fp":"varOut","to":"cond_compare_my7iji64_3402","tp":"leftIn"},
+      {"from":"control_if_my7iji64_3400","fp":"thenOut","to":"action_my7iji64_3406","tp":"execIn","exec":1},
+      {"from":"control_if_my7iji64_3400","fp":"elseOut","to":"action_my7iji64_3408","tp":"execIn","exec":1},
+      {"from":"cond_logic_my7in8xl_3415","fp":"boolOut","to":"event_my7iji64_3410","tp":"condIn"},
+      {"from":"cond_compare_my7infsw_3417","fp":"boolOut","to":"cond_logic_my7in8xl_3415","tp":"condIn1"},
+      {"from":"zone_read_my7inmtu_3419","fp":"varOut","to":"cond_compare_my7infsw_3417","tp":"leftIn"},
+      {"from":"filter_my7io2tk_3421","fp":"filterOut","to":"zone_read_my7inmtu_3419","tp":"filterIn"},
+      {"from":"filter_my7ioi3p_3423","fp":"filterOut","to":"filter_my7io2tk_3421","tp":"filterIn"},
+      {"from":"zone_read_my7iosqq_3426","fp":"varOut","to":"cond_compare_my7iosqq_3425","tp":"leftIn"},
+      {"from":"cond_compare_my7iosqq_3425","fp":"boolOut","to":"cond_logic_my7in8xl_3415","tp":"condIn2"},
+      {"from":"event_my7iji64_3410","fp":"execOut","to":"ui_modal_my7iqq71_3717","tp":"execIn","exec":1},
+      {"from":"ui_modal_my7iqq71_3717","fp":"execOut","to":"action_my7is3re_3851","tp":"execIn","exec":1},
+      {"from":"ui_modal_my7iqq71_3717","fp":"targetOut","to":"action_my7is3re_3851","tp":"targetIn"},
+      {"from":"filter_my7itd0l_4116","fp":"filterOut","to":"ui_modal_my7iqq71_3717","tp":"filterIn"},
+      {"from":"filter_my7itm6k_11","fp":"filterOut","to":"filter_my7itd0l_4116","tp":"filterIn"},
+      {"from":"action_my7is3re_3851","fp":"execOut","to":"action_my7iji64_3413","tp":"execIn","exec":1}
     ]
   }
 }

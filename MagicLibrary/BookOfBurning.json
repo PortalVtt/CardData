@@ -13,6 +13,7 @@
     {
       "id": "book-of-burning_play_1",
       "type": "Play",
+      "textDisplayOnly": true,
       "run": [
         {
           "if": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1",
@@ -56,191 +57,40 @@
           ]
         }
       ],
-      "text": "If you have a Book of Burning in your SY, add it to your hand then void this card.  If you don't have. Create a Burned Land. Deploy it.",
-      "textDisplayOnly": true
+      "text": "If you have a Book of Burning in your SY, add it to your hand then void this card. If you don't have. Create a Burned Land. Deploy it."
     }
   ],
+  "effect": "If you have a Book of Burning in your SY, add it to your hand then void this card. If you don't have. Create a Burned Land. Deploy it.",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "jgc4tr:817",
     "nodes": [
-      {
-        "id": "event_my78uf6u_3527",
-        "kind": "event",
-        "data": {
-          "category": "Play",
-          "text": "If you have a Book of Burning in your SY, add it to your hand then void this card.  If you don't have. Create a Burned Land. Deploy it.",
-          "triggerTurnOwner": "any"
-        }
-      },
-      {
-        "id": "control_if_my78uvhs_3528",
-        "kind": "control_if"
-      },
-      {
-        "id": "cond_compare_my78v3m9_3530",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "zone_read_my78vaq0_3532",
-        "kind": "zone_read"
-      },
-      {
-        "id": "filter_my78vejm_3534",
-        "kind": "filter",
-        "data": {
-          "filterOp": "name",
-          "nameMode": "name_exact"
-        }
-      },
-      {
-        "id": "ui_modal_my78y1a1_3542",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "id": "sec_my78y446_0_50u",
-              "mode": "search",
-              "fromZone": "SCRAPYARD",
-              "fromZones": [
-                "SCRAPYARD"
-              ],
-              "amountExpr": 1
-            }
-          ]
-        }
-      },
-      {
-        "id": "action_my78zi62_3545",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "toZone": "HAND"
-        }
-      },
-      {
-        "id": "action_my78zz0s_3548",
-        "kind": "action",
-        "data": {
-          "actionType": "create_token",
-          "cardId": "burned-land",
-          "value": "1"
-        }
-      },
-      {
-        "id": "action_my790cp9_3550",
-        "kind": "action",
-        "data": {
-          "actionType": "deploy",
-          "toZone": "BATTLEFIELD"
-        }
-      },
-      {
-        "id": "action_my7920m3_3554",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "toZone": "VOID"
-        }
-      },
-      {
-        "id": "board_data_my795id2_4006",
-        "kind": "board_data",
-        "data": {
-          "field": "source.name"
-        }
-      }
+      {"id":"event_my78uf6u_3527","kind":"event","data":{"category":"Play","text":"If you have a Book of Burning in your SY, add it to your hand then void this card.  If you don't have. Create a Burned Land. Deploy it.","triggerTurnOwner":"any"}},
+      {"id":"control_if_my78uvhs_3528","kind":"control_if"},
+      {"id":"cond_compare_my78v3m9_3530","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"zone_read_my78vaq0_3532","kind":"zone_read"},
+      {"id":"filter_my78vejm_3534","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact"}},
+      {"id":"ui_modal_my78y1a1_3542","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my78y446_0_50u","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":1}]}},
+      {"id":"action_my78zi62_3545","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}},
+      {"id":"action_my78zz0s_3548","kind":"action","data":{"actionType":"create_token","cardId":"burned-land","value":"1"}},
+      {"id":"action_my790cp9_3550","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD"}},
+      {"id":"action_my7920m3_3554","kind":"action","data":{"actionType":"move_zone","toZone":"VOID"}},
+      {"id":"board_data_my795id2_4006","kind":"board_data","data":{"field":"source.name"}}
     ],
     "edges": [
-      {
-        "from": "cond_compare_my78v3m9_3530",
-        "fp": "boolOut",
-        "to": "control_if_my78uvhs_3528",
-        "tp": "condIn"
-      },
-      {
-        "from": "zone_read_my78vaq0_3532",
-        "fp": "varOut",
-        "to": "cond_compare_my78v3m9_3530",
-        "tp": "leftIn"
-      },
-      {
-        "from": "filter_my78vejm_3534",
-        "fp": "filterOut",
-        "to": "zone_read_my78vaq0_3532",
-        "tp": "filterIn"
-      },
-      {
-        "from": "control_if_my78uvhs_3528",
-        "fp": "thenOut",
-        "to": "ui_modal_my78y1a1_3542",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_my78vejm_3534",
-        "fp": "filterOut",
-        "to": "ui_modal_my78y1a1_3542",
-        "tp": "filterIn"
-      },
-      {
-        "from": "ui_modal_my78y1a1_3542",
-        "fp": "execOut",
-        "to": "action_my78zi62_3545",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my78y1a1_3542",
-        "fp": "targetOut",
-        "to": "action_my78zi62_3545",
-        "tp": "targetIn"
-      },
-      {
-        "from": "control_if_my78uvhs_3528",
-        "fp": "elseOut",
-        "to": "action_my78zz0s_3548",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my78zz0s_3548",
-        "fp": "execOut",
-        "to": "action_my790cp9_3550",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my78zz0s_3548",
-        "fp": "targetOut",
-        "to": "action_my790cp9_3550",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_my78zi62_3545",
-        "fp": "execOut",
-        "to": "action_my7920m3_3554",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_my78uf6u_3527",
-        "fp": "execOut",
-        "to": "control_if_my78uvhs_3528",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_my795id2_4006",
-        "fp": "varOut",
-        "to": "filter_my78vejm_3534",
-        "tp": "valIn"
-      }
+      {"from":"cond_compare_my78v3m9_3530","fp":"boolOut","to":"control_if_my78uvhs_3528","tp":"condIn"},
+      {"from":"zone_read_my78vaq0_3532","fp":"varOut","to":"cond_compare_my78v3m9_3530","tp":"leftIn"},
+      {"from":"filter_my78vejm_3534","fp":"filterOut","to":"zone_read_my78vaq0_3532","tp":"filterIn"},
+      {"from":"control_if_my78uvhs_3528","fp":"thenOut","to":"ui_modal_my78y1a1_3542","tp":"execIn","exec":1},
+      {"from":"filter_my78vejm_3534","fp":"filterOut","to":"ui_modal_my78y1a1_3542","tp":"filterIn"},
+      {"from":"ui_modal_my78y1a1_3542","fp":"execOut","to":"action_my78zi62_3545","tp":"execIn","exec":1},
+      {"from":"ui_modal_my78y1a1_3542","fp":"targetOut","to":"action_my78zi62_3545","tp":"targetIn"},
+      {"from":"control_if_my78uvhs_3528","fp":"elseOut","to":"action_my78zz0s_3548","tp":"execIn","exec":1},
+      {"from":"action_my78zz0s_3548","fp":"execOut","to":"action_my790cp9_3550","tp":"execIn","exec":1},
+      {"from":"action_my78zz0s_3548","fp":"targetOut","to":"action_my790cp9_3550","tp":"targetIn"},
+      {"from":"action_my78zi62_3545","fp":"execOut","to":"action_my7920m3_3554","tp":"execIn","exec":1},
+      {"from":"event_my78uf6u_3527","fp":"execOut","to":"control_if_my78uvhs_3528","tp":"execIn","exec":1},
+      {"from":"board_data_my795id2_4006","fp":"varOut","to":"filter_my78vejm_3534","tp":"valIn"}
     ]
   }
 }

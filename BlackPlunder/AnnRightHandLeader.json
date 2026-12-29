@@ -19,6 +19,7 @@
     {
       "id": "tangerine_hair_swabbie_arrival_1",
       "type": "Arrival",
+      "textDisplayOnly": true,
       "run": [
         {
           "action": "convert_die_gold",
@@ -111,12 +112,12 @@
           ]
         }
       ],
-      "text": "Change up to 2 of your dice from a regular cost to a gold cost. If you have at least 3 dice with a gold cost. Cost(1): Soft deploy Mary, Left-hand Leader from your hand, Deck, or SY.",
-      "textDisplayOnly": true
+      "text": "Change up to 2 of your dice from a regular cost to a gold cost. If you have at least 3 dice with a gold cost. Cost(1): Soft deploy Mary, Left-hand Leader from your hand, Deck, or SY."
     },
     {
       "id": "tangerine_hair_swabbie_arrival_1",
       "type": "Passive",
+      "textDisplayOnly": true,
       "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'name_exact=Mary, Left-hand Leader') >= 1",
       "aura": {
         "target": "all_allies",
@@ -127,14 +128,14 @@
         "damageModValue": 2,
         "activeIf": "zone_extract('self', 'BATTLEFIELD', 'count', 'name_exact=Mary, Left-hand Leader') >= 1"
       },
-      "text": "Can't take more than 2 damage at a time while you have an allied Mary, Left-hand Leader.",
-      "textDisplayOnly": true
+      "text": "Can't take more than 2 damage at a time while you have an allied Mary, Left-hand Leader."
     },
     {
       "id": "tangerine_hair_swabbie_arrival_1",
       "type": "Reaction",
       "trigger": "GoldDieUnused",
-      "triggerMinCount": 2,
+      "no_prompt": true,
+      "textDisplayOnly": true,
       "run": [
         {
           "action": "buff",
@@ -172,370 +173,57 @@
           "value": "full"
         }
       ],
-      "no_prompt": true,
       "text": "If least 2 of your dice with a gold cost become unused dice, gain +0/+2 and fully heal HP to this card.",
-      "textDisplayOnly": true
+      "triggerMinCount": 2
     }
   ],
+  "effect": "Change up to 2 of your dice from a regular cost to a gold cost. If you have at least 3 dice with a gold cost. Cost(1): Soft deploy Mary, Left-hand Leader from your hand, Deck, or SY. If least 2 of your dice with a gold cost become unused dice, gain +0/+2 and fully heal HP to this card. Can't take more than 2 damage at a time while you have an allied Mary, Left-hand Leader.",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "1yiscob:2546",
     "nodes": [
-      {
-        "id": "event_my72ake8_6344",
-        "kind": "event",
-        "data": {
-          "category": "Arrival",
-          "text": "Change up to 2 of your dice from a regular cost to a gold cost. If you have at least 3 dice with a gold cost. Cost(1): Soft deploy Mary, Left-hand Leader from your hand, Deck, or SY.",
-          "abilityId": "tangerine_hair_swabbie_arrival_1",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "action_my72ake8_6345",
-        "kind": "action",
-        "data": {
-          "actionType": "convert_die_gold",
-          "value": "2",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card"
-        }
-      },
-      {
-        "id": "control_if_my72ake8_6346",
-        "kind": "control_if",
-        "data": {
-          "condition": "commander.unused_gold_count + commander.used_gold_count >= 2"
-        }
-      },
-      {
-        "id": "cond_compare_my72ake8_6347",
-        "kind": "cond_compare",
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "3"
-        }
-      },
-      {
-        "id": "math_expr_my72ake8_6348",
-        "kind": "math_expr",
-        "data": {
-          "valA": "0",
-          "valB": "0"
-        }
-      },
-      {
-        "id": "board_data_my72ake8_6349",
-        "kind": "board_data",
-        "data": {
-          "field": "commander.unused_gold_count"
-        }
-      },
-      {
-        "id": "board_data_my72ake8_6350",
-        "kind": "board_data",
-        "data": {
-          "field": "commander.used_gold_count"
-        }
-      },
-      {
-        "id": "ui_modal_my72b0nv_6357",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "amountExpr": "1",
-              "id": "sec_my72b2x5_0_1k2",
-              "mode": "pay"
-            },
-            {
-              "amountExpr": 1,
-              "fromZones": [
-                "DECK",
-                "SCRAPYARD",
-                "HAND"
-              ],
-              "id": "sec_my72btvc_1_c4h",
-              "mode": "search"
-            }
-          ],
-          "canSkip": true
-        }
-      },
-      {
-        "id": "filter_my72c38v_6359",
-        "kind": "filter",
-        "data": {
-          "filterOp": "name",
-          "nameMode": "name_exact",
-          "nameText": "Mary, Left-hand Leader"
-        }
-      },
-      {
-        "id": "action_my72ckhu_6361",
-        "kind": "action",
-        "data": {
-          "actionType": "deploy",
-          "toZone": "BATTLEFIELD",
-          "softDeploy": true,
-          "soft": true
-        }
-      },
-      {
-        "id": "event_my72fohy_722",
-        "kind": "event",
-        "data": {
-          "category": "Reaction",
-          "trigger": "GoldDieUnused",
-          "text": "If least 2 of your dice with a gold cost become unused dice, gain +0/+2 and fully heal HP to this card.",
-          "abilityId": "tangerine_hair_swabbie_arrival_1",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 2,
-          "triggerOwnerScope": "ally",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "triggerTurnOwner": "any",
-          "noPrompt": true
-        }
-      },
-      {
-        "id": "action_my72he6s_6961",
-        "kind": "action",
-        "data": {
-          "actionType": "buff",
-          "hp": "2"
-        }
-      },
-      {
-        "id": "action_my72hmfm_6963",
-        "kind": "action",
-        "data": {
-          "actionType": "heal",
-          "target": "self",
-          "targetSpec": {
-            "scope": {
-              "side": "self",
-              "kinds": [
-                "commander"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          },
-          "fullHeal": true
-        }
-      },
-      {
-        "id": "event_my72i8qc_786",
-        "kind": "event",
-        "data": {
-          "category": "Passive",
-          "text": "Can't take more than 2 damage at a time while you have an allied Mary, Left-hand Leader.",
-          "abilityId": "tangerine_hair_swabbie_arrival_1",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 2,
-          "triggerOwnerScope": "ally",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "triggerTurnOwner": "any",
-          "noPrompt": true
-        }
-      },
-      {
-        "id": "aura_my72j0lo_6967",
-        "kind": "aura",
-        "data": {
-          "subMode": "damage_mod",
-          "damageModKind": "damage_cap",
-          "damageModValue": 2
-        }
-      },
-      {
-        "id": "cond_compare_my72ji07_6969",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "zone_read_my72k8nf_6975",
-        "kind": "zone_read",
-        "data": {
-          "zone": "BATTLEFIELD",
-          "zones": [
-            "BATTLEFIELD"
-          ]
-        }
-      },
-      {
-        "id": "cond_logic_my7358qq_9335",
-        "kind": "cond_logic",
-        "data": {
-          "logicOp": "all"
-        }
-      },
-      {
-        "id": "cond_compare_my735dqo_9338",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "zone_read_my735k0h_9340",
-        "kind": "zone_read",
-        "data": {
-          "zones": [
-            "SCRAPYARD",
-            "HAND",
-            "DECK"
-          ]
-        }
-      }
+      {"id":"event_my72ake8_6344","kind":"event","data":{"category":"Arrival","text":"Change up to 2 of your dice from a regular cost to a gold cost. If you have at least 3 dice with a gold cost. Cost(1): Soft deploy Mary, Left-hand Leader from your hand, Deck, or SY.","abilityId":"tangerine_hair_swabbie_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":3,"triggerOwnerScope":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any"}},
+      {"id":"action_my72ake8_6345","kind":"action","data":{"actionType":"convert_die_gold","value":"2","destinationLane":"same_lane","batchArrival":"per_card"}},
+      {"id":"control_if_my72ake8_6346","kind":"control_if","data":{"condition":"commander.unused_gold_count + commander.used_gold_count >= 2"}},
+      {"id":"cond_compare_my72ake8_6347","kind":"cond_compare","data":{"left":"0","op":">=","right":"3"}},
+      {"id":"math_expr_my72ake8_6348","kind":"math_expr","data":{"valA":"0","valB":"0"}},
+      {"id":"board_data_my72ake8_6349","kind":"board_data","data":{"field":"commander.unused_gold_count"}},
+      {"id":"board_data_my72ake8_6350","kind":"board_data","data":{"field":"commander.used_gold_count"}},
+      {"id":"ui_modal_my72b0nv_6357","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":"1","id":"sec_my72b2x5_0_1k2","mode":"pay"},{"amountExpr":1,"fromZones":["DECK","SCRAPYARD","HAND"],"id":"sec_my72btvc_1_c4h","mode":"search"}],"canSkip":true}},
+      {"id":"filter_my72c38v_6359","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact","nameText":"Mary, Left-hand Leader"}},
+      {"id":"action_my72ckhu_6361","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","softDeploy":true,"soft":true}},
+      {"id":"event_my72fohy_722","kind":"event","data":{"category":"Reaction","trigger":"GoldDieUnused","text":"If least 2 of your dice with a gold cost become unused dice, gain +0/+2 and fully heal HP to this card.","abilityId":"tangerine_hair_swabbie_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":2,"triggerOwnerScope":"ally","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","triggerTurnOwner":"any","noPrompt":true}},
+      {"id":"action_my72he6s_6961","kind":"action","data":{"actionType":"buff","hp":"2"}},
+      {"id":"action_my72hmfm_6963","kind":"action","data":{"actionType":"heal","target":"self","targetSpec":{"scope":{"side":"self","kinds":["commander"]},"pick":{"policy":"all"}},"fullHeal":true}},
+      {"id":"event_my72i8qc_786","kind":"event","data":{"category":"Passive","text":"Can't take more than 2 damage at a time while you have an allied Mary, Left-hand Leader.","abilityId":"tangerine_hair_swabbie_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":2,"triggerOwnerScope":"ally","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","triggerTurnOwner":"any","noPrompt":true}},
+      {"id":"aura_my72j0lo_6967","kind":"aura","data":{"subMode":"damage_mod","damageModKind":"damage_cap","damageModValue":2}},
+      {"id":"cond_compare_my72ji07_6969","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"zone_read_my72k8nf_6975","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"cond_logic_my7358qq_9335","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"cond_compare_my735dqo_9338","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"zone_read_my735k0h_9340","kind":"zone_read","data":{"zones":["SCRAPYARD","HAND","DECK"]}}
     ],
     "edges": [
-      {
-        "from": "event_my72ake8_6344",
-        "fp": "execOut",
-        "to": "action_my72ake8_6345",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my72ake8_6345",
-        "fp": "execOut",
-        "to": "control_if_my72ake8_6346",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "math_expr_my72ake8_6348",
-        "fp": "varOut",
-        "to": "cond_compare_my72ake8_6347",
-        "tp": "leftIn"
-      },
-      {
-        "from": "board_data_my72ake8_6349",
-        "fp": "varOut",
-        "to": "math_expr_my72ake8_6348",
-        "tp": "valIn1"
-      },
-      {
-        "from": "board_data_my72ake8_6350",
-        "fp": "varOut",
-        "to": "math_expr_my72ake8_6348",
-        "tp": "valIn2"
-      },
-      {
-        "from": "control_if_my72ake8_6346",
-        "fp": "thenOut",
-        "to": "ui_modal_my72b0nv_6357",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_my72c38v_6359",
-        "fp": "filterOut",
-        "to": "ui_modal_my72b0nv_6357",
-        "tp": "secFilterIn_1"
-      },
-      {
-        "from": "ui_modal_my72b0nv_6357",
-        "fp": "execOut",
-        "to": "action_my72ckhu_6361",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my72b0nv_6357",
-        "fp": "secRes_1_targetOut",
-        "to": "action_my72ckhu_6361",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_my72fohy_722",
-        "fp": "execOut",
-        "to": "action_my72he6s_6961",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my72he6s_6961",
-        "fp": "execOut",
-        "to": "action_my72hmfm_6963",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_my72i8qc_786",
-        "fp": "execOut",
-        "to": "aura_my72j0lo_6967",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_my72ji07_6969",
-        "fp": "boolOut",
-        "to": "aura_my72j0lo_6967",
-        "tp": "condIn"
-      },
-      {
-        "from": "zone_read_my72k8nf_6975",
-        "fp": "varOut",
-        "to": "cond_compare_my72ji07_6969",
-        "tp": "leftIn"
-      },
-      {
-        "from": "cond_logic_my7358qq_9335",
-        "fp": "boolOut",
-        "to": "control_if_my72ake8_6346",
-        "tp": "condIn"
-      },
-      {
-        "from": "cond_compare_my72ake8_6347",
-        "fp": "boolOut",
-        "to": "cond_logic_my7358qq_9335",
-        "tp": "condIn1"
-      },
-      {
-        "from": "cond_compare_my735dqo_9338",
-        "fp": "boolOut",
-        "to": "cond_logic_my7358qq_9335",
-        "tp": "condIn2"
-      },
-      {
-        "from": "zone_read_my735k0h_9340",
-        "fp": "varOut",
-        "to": "cond_compare_my735dqo_9338",
-        "tp": "leftIn"
-      },
-      {
-        "from": "filter_my72c38v_6359",
-        "fp": "filterOut",
-        "to": "zone_read_my735k0h_9340",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my72c38v_6359",
-        "fp": "filterOut",
-        "to": "zone_read_my72k8nf_6975",
-        "tp": "filterIn"
-      }
+      {"from":"event_my72ake8_6344","fp":"execOut","to":"action_my72ake8_6345","tp":"execIn","exec":1},
+      {"from":"action_my72ake8_6345","fp":"execOut","to":"control_if_my72ake8_6346","tp":"execIn","exec":1},
+      {"from":"math_expr_my72ake8_6348","fp":"varOut","to":"cond_compare_my72ake8_6347","tp":"leftIn"},
+      {"from":"board_data_my72ake8_6349","fp":"varOut","to":"math_expr_my72ake8_6348","tp":"valIn1"},
+      {"from":"board_data_my72ake8_6350","fp":"varOut","to":"math_expr_my72ake8_6348","tp":"valIn2"},
+      {"from":"control_if_my72ake8_6346","fp":"thenOut","to":"ui_modal_my72b0nv_6357","tp":"execIn","exec":1},
+      {"from":"filter_my72c38v_6359","fp":"filterOut","to":"ui_modal_my72b0nv_6357","tp":"secFilterIn_1"},
+      {"from":"ui_modal_my72b0nv_6357","fp":"execOut","to":"action_my72ckhu_6361","tp":"execIn","exec":1},
+      {"from":"ui_modal_my72b0nv_6357","fp":"secRes_1_targetOut","to":"action_my72ckhu_6361","tp":"targetIn"},
+      {"from":"event_my72fohy_722","fp":"execOut","to":"action_my72he6s_6961","tp":"execIn","exec":1},
+      {"from":"action_my72he6s_6961","fp":"execOut","to":"action_my72hmfm_6963","tp":"execIn","exec":1},
+      {"from":"event_my72i8qc_786","fp":"execOut","to":"aura_my72j0lo_6967","tp":"execIn","exec":1},
+      {"from":"cond_compare_my72ji07_6969","fp":"boolOut","to":"aura_my72j0lo_6967","tp":"condIn"},
+      {"from":"zone_read_my72k8nf_6975","fp":"varOut","to":"cond_compare_my72ji07_6969","tp":"leftIn"},
+      {"from":"cond_logic_my7358qq_9335","fp":"boolOut","to":"control_if_my72ake8_6346","tp":"condIn"},
+      {"from":"cond_compare_my72ake8_6347","fp":"boolOut","to":"cond_logic_my7358qq_9335","tp":"condIn1"},
+      {"from":"cond_compare_my735dqo_9338","fp":"boolOut","to":"cond_logic_my7358qq_9335","tp":"condIn2"},
+      {"from":"zone_read_my735k0h_9340","fp":"varOut","to":"cond_compare_my735dqo_9338","tp":"leftIn"},
+      {"from":"filter_my72c38v_6359","fp":"filterOut","to":"zone_read_my735k0h_9340","tp":"filterIn"},
+      {"from":"filter_my72c38v_6359","fp":"filterOut","to":"zone_read_my72k8nf_6975","tp":"filterIn"}
     ]
   }
 }

@@ -17,7 +17,7 @@
       "id": "jeanne_reaction_2",
       "type": "Passive",
       "trigger": "CardHealed",
-      "triggerHealScope": "self",
+      "textDisplayOnly": true,
       "require": "context.overheal_amount >= 1",
       "run": [
         {
@@ -187,12 +187,13 @@
           ]
         }
       ],
-      "text": "Heal 3 to all other allied cards. Activate the following effects based on the amount of excess healing during this turn until the end of the turn. - least 1: Gain +2/+0. - least 2: Heal 2 HP to all other allied cards. - least 3: Gain +2/+0. - least 4: Deal 3 damage to all enemy cards. - least 5: Strike(Clash): If this card's ATK is more than the enemy's HP, deal damage to the enemy commander equal to the difference.",
-      "textDisplayOnly": true
+      "text": "Activate the following effects based on the amount of excess healing during this turn until the end of the turn. - least 1: Gain +2/+0. - least 2: Heal 2 HP to all other allied cards. - least 3: Gain +2/+0. - least 4: Deal 3 damage to all enemy cards. - least 5:",
+      "triggerHealScope": "self"
     },
     {
       "id": "jeanne_arrival_1",
       "type": "Action",
+      "textDisplayOnly": true,
       "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'pool=__POOL_URL:%7B%22exclude_self%22%3Atrue%7D') >= 1",
       "run": [
         {
@@ -224,13 +225,14 @@
           "value": 3
         }
       ],
-      "text": "Heal 3 to all other allied cards.",
-      "textDisplayOnly": true
+      "text": "Heal 3 to all other allied cards."
     },
     {
       "id": "jeanne_reaction_2",
       "type": "Unique",
       "trigger": "EndOfTurn",
+      "hidden": true,
+      "textDisplayOnly": true,
       "run": [
         {
           "action": "set_var",
@@ -274,907 +276,145 @@
           "varOp": "set",
           "value": 0
         }
-      ],
-      "hidden": true,
-      "textDisplayOnly": true
+      ]
+    },
+    {
+      "id": "jeanne_arrival_4",
+      "type": "Arrival",
+      "text": "Heal 3 to all other allied cards."
+    },
+    {
+      "id": "jeanne_passive_5",
+      "type": "Passive",
+      "text": "Strike(Clash): If this card's ATK is more than the enemy's HP, deal damage to the enemy commander equal to the difference."
     }
   ],
+  "effect": "Heal 3 to all other allied cards. Activate the following effects based on the amount of excess healing during this turn until the end of the turn. - least 1: Gain +2/+0. - least 2: Heal 2 HP to all other allied cards. - least 3: Gain +2/+0. - least 4: Deal 3 damage to all enemy cards. - least 5: Strike(Clash): If this card's ATK is more than the enemy's HP, deal damage to the enemy commander equal to the difference.",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "1t6nbdw:3320",
     "nodes": [
-      {
-        "id": "event_my7nej1l_13975",
-        "kind": "event",
-        "data": {
-          "category": "Action",
-          "text": "Heal 3 to all other allied cards.",
-          "abilityId": "jeanne_arrival_1",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "action_my7nej1l_13976",
-        "kind": "action",
-        "data": {
-          "actionType": "heal",
-          "target": "all_allies",
-          "value": 3,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "count": 3
-        }
-      },
-      {
-        "id": "event_my7nej1l_13978",
-        "kind": "event",
-        "data": {
-          "category": "Passive",
-          "trigger": "CardHealed",
-          "text": "Heal 3 to all other allied cards. Activate the following effects based on the amount of excess healing during this turn until the end of the turn. - least 1: Gain +2/+0. - least 2: Heal 2 HP to all other allied cards. - least 3: Gain +2/+0. - least 4: Deal 3 damage to all enemy cards. - least 5: Strike(Clash): If this card's ATK is more than the enemy's HP, deal damage to the enemy commander equal to the difference.",
-          "abilityId": "jeanne_reaction_2",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "triggerMinAmount": 1,
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "cond_compare_my7nfd2l_13987",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "zone_read_my7nfd2l_13988",
-        "kind": "zone_read",
-        "data": {
-          "zone": "BATTLEFIELD",
-          "zones": [
-            "BATTLEFIELD"
-          ]
-        }
-      },
-      {
-        "id": "filter_my7nfd2l_13989",
-        "kind": "filter",
-        "data": {
-          "filterOp": "exclude"
-        }
-      },
-      {
-        "id": "target_select_my7nfsh1_13993",
-        "kind": "target_select",
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit",
-                "building"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "cond_compare_my7nh06j_13996",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "action_my7nk85g_14002",
-        "kind": "action",
-        "data": {
-          "actionType": "set_var",
-          "varName": "OH",
-          "varOp": "add"
-        }
-      },
-      {
-        "id": "event_my7nk9m9_28",
-        "kind": "event",
-        "data": {
-          "category": "Unique",
-          "trigger": "EndOfTurn",
-          "text": "Heal 3 to all other allied cards. Activate the following effects based on the amount of excess healing during this turn until the end of the turn. - least 1: Gain +2/+0. - least 2: Heal 2 HP to all other allied cards. - least 3: Gain +2/+0. - least 4: Deal 3 damage to all enemy cards. - least 5: Strike(Clash): If this card's ATK is more than the enemy's HP, deal damage to the enemy commander equal to the difference.",
-          "abilityId": "jeanne_reaction_2",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "triggerMinAmount": 1,
-          "useRequirePin": true,
-          "hidden": true
-        }
-      },
-      {
-        "id": "action_my7nklsg_978",
-        "kind": "action",
-        "data": {
-          "actionType": "set_var",
-          "varName": "OH",
-          "value": "0"
-        }
-      },
-      {
-        "id": "control_if_my7nlmbz_14006",
-        "kind": "control_if"
-      },
-      {
-        "id": "var_read_my7nm5sl_14009",
-        "kind": "var_read",
-        "data": {
-          "varScope": "self_card",
-          "varName": "Rs1"
-        }
-      },
-      {
-        "id": "cond_compare_my7nms0a_14010",
-        "kind": "cond_compare",
-        "data": {
-          "right": "0"
-        }
-      },
-      {
-        "id": "action_my7nnj89_575",
-        "kind": "action",
-        "data": {
-          "actionType": "set_var",
-          "varName": "Rs1",
-          "varOp": "add"
-        }
-      },
-      {
-        "id": "action_my7noyzq_14014",
-        "kind": "action",
-        "data": {
-          "actionType": "buff",
-          "atk": "2",
-          "duration": "turn"
-        }
-      },
-      {
-        "id": "control_if_my7nphmz_14016",
-        "kind": "control_if"
-      },
-      {
-        "id": "var_read_my7nphmz_14017",
-        "kind": "var_read",
-        "data": {
-          "varScope": "self_card",
-          "varName": "Rs2"
-        }
-      },
-      {
-        "id": "cond_compare_my7nphmz_14018",
-        "kind": "cond_compare",
-        "data": {
-          "right": "0"
-        }
-      },
-      {
-        "id": "action_my7nphmz_14019",
-        "kind": "action",
-        "data": {
-          "actionType": "set_var",
-          "varName": "Rs2",
-          "varOp": "add"
-        }
-      },
-      {
-        "id": "control_if_my7npky4_14023",
-        "kind": "control_if"
-      },
-      {
-        "id": "var_read_my7npky4_14024",
-        "kind": "var_read",
-        "data": {
-          "varScope": "self_card",
-          "varName": "Rs3"
-        }
-      },
-      {
-        "id": "cond_compare_my7npky4_14025",
-        "kind": "cond_compare",
-        "data": {
-          "right": "0"
-        }
-      },
-      {
-        "id": "action_my7npky4_14026",
-        "kind": "action",
-        "data": {
-          "actionType": "set_var",
-          "varName": "Rs3",
-          "varOp": "add"
-        }
-      },
-      {
-        "id": "control_if_my7npnjn_14030",
-        "kind": "control_if"
-      },
-      {
-        "id": "var_read_my7npnjn_14031",
-        "kind": "var_read",
-        "data": {
-          "varScope": "self_card",
-          "varName": "Rs4"
-        }
-      },
-      {
-        "id": "cond_compare_my7npnjn_14032",
-        "kind": "cond_compare",
-        "data": {
-          "right": "0"
-        }
-      },
-      {
-        "id": "action_my7npnjn_14033",
-        "kind": "action",
-        "data": {
-          "actionType": "set_var",
-          "varName": "Rs4",
-          "varOp": "add"
-        }
-      },
-      {
-        "id": "control_if_my7npqyy_14037",
-        "kind": "control_if"
-      },
-      {
-        "id": "var_read_my7npqyy_14038",
-        "kind": "var_read",
-        "data": {
-          "varScope": "self_card",
-          "varName": "Rs5"
-        }
-      },
-      {
-        "id": "cond_compare_my7npqyy_14039",
-        "kind": "cond_compare",
-        "data": {
-          "right": "0"
-        }
-      },
-      {
-        "id": "action_my7npqyy_14040",
-        "kind": "action",
-        "data": {
-          "actionType": "set_var",
-          "varName": "Rs5",
-          "varOp": "add"
-        }
-      },
-      {
-        "id": "action_my7nria5_428",
-        "kind": "action",
-        "data": {
-          "actionType": "heal",
-          "target": "all_allies",
-          "value": 3,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "count": 3
-        }
-      },
-      {
-        "id": "action_my7nrzst_283",
-        "kind": "action",
-        "data": {
-          "actionType": "buff",
-          "atk": "3",
-          "duration": "turn"
-        }
-      },
-      {
-        "id": "cond_logic_my7ntw1t_14049",
-        "kind": "cond_logic",
-        "data": {
-          "logicOp": "all"
-        }
-      },
-      {
-        "id": "var_read_my7nu3cn_714",
-        "kind": "var_read",
-        "data": {
-          "varScope": "self_card",
-          "varName": "OH"
-        }
-      },
-      {
-        "id": "cond_compare_my7nucfd_901",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "var_read_my7nvg4y_14054",
-        "kind": "var_read",
-        "data": {
-          "varScope": "self_card",
-          "varName": "OH"
-        }
-      },
-      {
-        "id": "cond_compare_my7nvg4z_14055",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "2"
-        }
-      },
-      {
-        "id": "var_read_my7nvgfn_14057",
-        "kind": "var_read",
-        "data": {
-          "varScope": "self_card",
-          "varName": "OH"
-        }
-      },
-      {
-        "id": "cond_compare_my7nvgfn_14058",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "3"
-        }
-      },
-      {
-        "id": "var_read_my7nvgmr_14060",
-        "kind": "var_read",
-        "data": {
-          "varScope": "self_card",
-          "varName": "OH"
-        }
-      },
-      {
-        "id": "cond_compare_my7nvgmr_14061",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "4"
-        }
-      },
-      {
-        "id": "var_read_my7nvh76_14063",
-        "kind": "var_read",
-        "data": {
-          "varScope": "self_card",
-          "varName": "OH"
-        }
-      },
-      {
-        "id": "cond_compare_my7nvh76_14064",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "5"
-        }
-      },
-      {
-        "id": "cond_logic_my7nvsnd_963",
-        "kind": "cond_logic",
-        "data": {
-          "logicOp": "all"
-        }
-      },
-      {
-        "id": "cond_logic_my7nvssy_535",
-        "kind": "cond_logic",
-        "data": {
-          "logicOp": "all"
-        }
-      },
-      {
-        "id": "cond_logic_my7nvsye_128",
-        "kind": "cond_logic",
-        "data": {
-          "logicOp": "all"
-        }
-      },
-      {
-        "id": "cond_logic_my7nvtll_564",
-        "kind": "cond_logic",
-        "data": {
-          "logicOp": "all"
-        }
-      },
-      {
-        "id": "action_my7nzybh_14080",
-        "kind": "action",
-        "data": {
-          "actionType": "damage",
-          "target": "all_enemies",
-          "value": "2",
-          "targetSpec": {
-            "scope": {
-              "side": "enemy",
-              "kinds": [
-                "unit",
-                "building"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "action_my7o0i4o_14082",
-        "kind": "action",
-        "data": {
-          "actionType": "add_status",
-          "status": "Flash"
-        }
-      },
-      {
-        "id": "action_my7o0w0r_257",
-        "kind": "action",
-        "data": {
-          "actionType": "set_var",
-          "varName": "Rs1",
-          "value": "0"
-        }
-      },
-      {
-        "id": "action_my7o14tm_858",
-        "kind": "action",
-        "data": {
-          "actionType": "set_var",
-          "varName": "Rs2",
-          "value": "0"
-        }
-      },
-      {
-        "id": "action_my7o15s7_209",
-        "kind": "action",
-        "data": {
-          "actionType": "set_var",
-          "varName": "Rs3",
-          "value": "0"
-        }
-      },
-      {
-        "id": "action_my7o171i_638",
-        "kind": "action",
-        "data": {
-          "actionType": "set_var",
-          "varName": "Rs5",
-          "value": "0"
-        }
-      },
-      {
-        "id": "action_my7o185w_153",
-        "kind": "action",
-        "data": {
-          "actionType": "set_var",
-          "varName": "Rs4",
-          "value": "0"
-        }
-      },
-      {
-        "id": "target_select_my7o656y_14246",
-        "kind": "target_select",
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "enemy",
-              "kinds": [
-                "unit",
-                "building"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Action","abilityId":"jeanne_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"heal","target":"all_allies","value":3,"count":3}},
+      {"id":"n2","kind":"event","data":{"category":"Passive","trigger":"CardHealed","abilityId":"jeanne_reaction_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMinAmount":1,"useRequirePin":true}},
+      {"id":"n3","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n4","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"n5","kind":"filter","data":{"filterOp":"exclude"}},
+      {"id":"n6","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["unit","building"]},"pick":{"policy":"all"}}}},
+      {"id":"n7","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n8","kind":"action","data":{"actionType":"set_var","varName":"OH","varOp":"add"}},
+      {"id":"n9","kind":"event","data":{"category":"Unique","trigger":"EndOfTurn","abilityId":"jeanne_reaction_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMinAmount":1,"useRequirePin":true,"hidden":true}},
+      {"id":"n10","kind":"action","data":{"actionType":"set_var","varName":"OH","value":"0"}},
+      {"id":"n11","kind":"control_if"},
+      {"id":"n12","kind":"var_read","data":{"varScope":"self_card","varName":"Rs1"}},
+      {"id":"n13","kind":"cond_compare","data":{"right":"0"}},
+      {"id":"n14","kind":"action","data":{"actionType":"set_var","varName":"Rs1","varOp":"add"}},
+      {"id":"n15","kind":"action","data":{"actionType":"buff","atk":"2","duration":"turn"}},
+      {"id":"n16","kind":"control_if"},
+      {"id":"n17","kind":"var_read","data":{"varScope":"self_card","varName":"Rs2"}},
+      {"id":"n18","kind":"cond_compare","data":{"right":"0"}},
+      {"id":"n19","kind":"action","data":{"actionType":"set_var","varName":"Rs2","varOp":"add"}},
+      {"id":"n20","kind":"control_if"},
+      {"id":"n21","kind":"var_read","data":{"varScope":"self_card","varName":"Rs3"}},
+      {"id":"n22","kind":"cond_compare","data":{"right":"0"}},
+      {"id":"n23","kind":"action","data":{"actionType":"set_var","varName":"Rs3","varOp":"add"}},
+      {"id":"n24","kind":"control_if"},
+      {"id":"n25","kind":"var_read","data":{"varScope":"self_card","varName":"Rs4"}},
+      {"id":"n26","kind":"cond_compare","data":{"right":"0"}},
+      {"id":"n27","kind":"action","data":{"actionType":"set_var","varName":"Rs4","varOp":"add"}},
+      {"id":"n28","kind":"control_if"},
+      {"id":"n29","kind":"var_read","data":{"varScope":"self_card","varName":"Rs5"}},
+      {"id":"n30","kind":"cond_compare","data":{"right":"0"}},
+      {"id":"n31","kind":"action","data":{"actionType":"set_var","varName":"Rs5","varOp":"add"}},
+      {"id":"n32","kind":"action","data":{"actionType":"heal","target":"all_allies","value":3,"count":3}},
+      {"id":"n33","kind":"action","data":{"actionType":"buff","atk":"3","duration":"turn"}},
+      {"id":"n34","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"n35","kind":"var_read","data":{"varScope":"self_card","varName":"OH"}},
+      {"id":"n36","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n37","kind":"var_read","data":{"varScope":"self_card","varName":"OH"}},
+      {"id":"n38","kind":"cond_compare","data":{"op":">=","right":"2"}},
+      {"id":"n39","kind":"var_read","data":{"varScope":"self_card","varName":"OH"}},
+      {"id":"n40","kind":"cond_compare","data":{"op":">=","right":"3"}},
+      {"id":"n41","kind":"var_read","data":{"varScope":"self_card","varName":"OH"}},
+      {"id":"n42","kind":"cond_compare","data":{"op":">=","right":"4"}},
+      {"id":"n43","kind":"var_read","data":{"varScope":"self_card","varName":"OH"}},
+      {"id":"n44","kind":"cond_compare","data":{"op":">=","right":"5"}},
+      {"id":"n45","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"n46","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"n47","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"n48","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"n49","kind":"action","data":{"actionType":"damage","target":"all_enemies","value":"2","targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"pick":{"policy":"all"}}}},
+      {"id":"n50","kind":"action","data":{"actionType":"add_status","status":"Flash"}},
+      {"id":"n51","kind":"action","data":{"actionType":"set_var","varName":"Rs1","value":"0"}},
+      {"id":"n52","kind":"action","data":{"actionType":"set_var","varName":"Rs2","value":"0"}},
+      {"id":"n53","kind":"action","data":{"actionType":"set_var","varName":"Rs3","value":"0"}},
+      {"id":"n54","kind":"action","data":{"actionType":"set_var","varName":"Rs5","value":"0"}},
+      {"id":"n55","kind":"action","data":{"actionType":"set_var","varName":"Rs4","value":"0"}},
+      {"id":"n56","kind":"target_select","data":{"targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"pick":{"policy":"all"}}}}
     ],
     "edges": [
-      {
-        "from": "event_my7nej1l_13975",
-        "fp": "execOut",
-        "to": "action_my7nej1l_13976",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "zone_read_my7nfd2l_13988",
-        "fp": "varOut",
-        "to": "cond_compare_my7nfd2l_13987",
-        "tp": "leftIn"
-      },
-      {
-        "from": "filter_my7nfd2l_13989",
-        "fp": "filterOut",
-        "to": "zone_read_my7nfd2l_13988",
-        "tp": "filterIn"
-      },
-      {
-        "from": "cond_compare_my7nfd2l_13987",
-        "fp": "boolOut",
-        "to": "event_my7nej1l_13975",
-        "tp": "condIn"
-      },
-      {
-        "from": "target_select_my7nfsh1_13993",
-        "fp": "targetOut",
-        "to": "action_my7nej1l_13976",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_my7nfd2l_13989",
-        "fp": "filterOut",
-        "to": "target_select_my7nfsh1_13993",
-        "tp": "filterIn"
-      },
-      {
-        "from": "event_my7nej1l_13978",
-        "fp": "overhealOut",
-        "to": "cond_compare_my7nh06j_13996",
-        "tp": "leftIn"
-      },
-      {
-        "from": "cond_compare_my7nh06j_13996",
-        "fp": "boolOut",
-        "to": "event_my7nej1l_13978",
-        "tp": "condIn"
-      },
-      {
-        "from": "event_my7nej1l_13978",
-        "fp": "execOut",
-        "to": "action_my7nk85g_14002",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_my7nk9m9_28",
-        "fp": "execOut",
-        "to": "action_my7nklsg_978",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_my7nej1l_13978",
-        "fp": "overhealOut",
-        "to": "action_my7nk85g_14002",
-        "tp": "valIn"
-      },
-      {
-        "from": "action_my7nk85g_14002",
-        "fp": "execOut",
-        "to": "control_if_my7nlmbz_14006",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "var_read_my7nm5sl_14009",
-        "fp": "varOut",
-        "to": "cond_compare_my7nms0a_14010",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_my7nlmbz_14006",
-        "fp": "thenOut",
-        "to": "action_my7nnj89_575",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my7nnj89_575",
-        "fp": "execOut",
-        "to": "action_my7noyzq_14014",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "var_read_my7nphmz_14017",
-        "fp": "varOut",
-        "to": "cond_compare_my7nphmz_14018",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_my7nphmz_14016",
-        "fp": "thenOut",
-        "to": "action_my7nphmz_14019",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "var_read_my7npky4_14024",
-        "fp": "varOut",
-        "to": "cond_compare_my7npky4_14025",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_my7npky4_14023",
-        "fp": "thenOut",
-        "to": "action_my7npky4_14026",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "var_read_my7npnjn_14031",
-        "fp": "varOut",
-        "to": "cond_compare_my7npnjn_14032",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_my7npnjn_14030",
-        "fp": "thenOut",
-        "to": "action_my7npnjn_14033",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "var_read_my7npqyy_14038",
-        "fp": "varOut",
-        "to": "cond_compare_my7npqyy_14039",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_my7npqyy_14037",
-        "fp": "thenOut",
-        "to": "action_my7npqyy_14040",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "control_if_my7nlmbz_14006",
-        "fp": "nextOut",
-        "to": "control_if_my7nphmz_14016",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "control_if_my7nphmz_14016",
-        "fp": "nextOut",
-        "to": "control_if_my7npky4_14023",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "control_if_my7npky4_14023",
-        "fp": "nextOut",
-        "to": "control_if_my7npnjn_14030",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "control_if_my7npnjn_14030",
-        "fp": "nextOut",
-        "to": "control_if_my7npqyy_14037",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_my7nfsh1_13993",
-        "fp": "targetOut",
-        "to": "action_my7nria5_428",
-        "tp": "targetIn"
-      },
-      {
-        "from": "cond_compare_my7nms0a_14010",
-        "fp": "boolOut",
-        "to": "cond_logic_my7ntw1t_14049",
-        "tp": "condIn1"
-      },
-      {
-        "from": "var_read_my7nu3cn_714",
-        "fp": "varOut",
-        "to": "cond_compare_my7nucfd_901",
-        "tp": "leftIn"
-      },
-      {
-        "from": "cond_compare_my7nucfd_901",
-        "fp": "boolOut",
-        "to": "cond_logic_my7ntw1t_14049",
-        "tp": "condIn2"
-      },
-      {
-        "from": "cond_logic_my7ntw1t_14049",
-        "fp": "boolOut",
-        "to": "control_if_my7nlmbz_14006",
-        "tp": "condIn"
-      },
-      {
-        "from": "var_read_my7nvg4y_14054",
-        "fp": "varOut",
-        "to": "cond_compare_my7nvg4z_14055",
-        "tp": "leftIn"
-      },
-      {
-        "from": "var_read_my7nvgfn_14057",
-        "fp": "varOut",
-        "to": "cond_compare_my7nvgfn_14058",
-        "tp": "leftIn"
-      },
-      {
-        "from": "var_read_my7nvgmr_14060",
-        "fp": "varOut",
-        "to": "cond_compare_my7nvgmr_14061",
-        "tp": "leftIn"
-      },
-      {
-        "from": "var_read_my7nvh76_14063",
-        "fp": "varOut",
-        "to": "cond_compare_my7nvh76_14064",
-        "tp": "leftIn"
-      },
-      {
-        "from": "cond_logic_my7nvtll_564",
-        "fp": "boolOut",
-        "to": "control_if_my7nphmz_14016",
-        "tp": "condIn"
-      },
-      {
-        "from": "cond_logic_my7nvsye_128",
-        "fp": "boolOut",
-        "to": "control_if_my7npky4_14023",
-        "tp": "condIn"
-      },
-      {
-        "from": "cond_logic_my7nvssy_535",
-        "fp": "boolOut",
-        "to": "control_if_my7npnjn_14030",
-        "tp": "condIn"
-      },
-      {
-        "from": "cond_logic_my7nvsnd_963",
-        "fp": "boolOut",
-        "to": "control_if_my7npqyy_14037",
-        "tp": "condIn"
-      },
-      {
-        "from": "cond_compare_my7nvg4z_14055",
-        "fp": "boolOut",
-        "to": "cond_logic_my7nvtll_564",
-        "tp": "condIn1"
-      },
-      {
-        "from": "cond_compare_my7npky4_14025",
-        "fp": "boolOut",
-        "to": "cond_logic_my7nvsye_128",
-        "tp": "condIn1"
-      },
-      {
-        "from": "cond_compare_my7nvgfn_14058",
-        "fp": "boolOut",
-        "to": "cond_logic_my7nvsye_128",
-        "tp": "condIn2"
-      },
-      {
-        "from": "cond_compare_my7nvgmr_14061",
-        "fp": "boolOut",
-        "to": "cond_logic_my7nvssy_535",
-        "tp": "condIn2"
-      },
-      {
-        "from": "cond_compare_my7npnjn_14032",
-        "fp": "boolOut",
-        "to": "cond_logic_my7nvssy_535",
-        "tp": "condIn1"
-      },
-      {
-        "from": "cond_compare_my7npqyy_14039",
-        "fp": "boolOut",
-        "to": "cond_logic_my7nvsnd_963",
-        "tp": "condIn1"
-      },
-      {
-        "from": "cond_compare_my7nvh76_14064",
-        "fp": "boolOut",
-        "to": "cond_logic_my7nvsnd_963",
-        "tp": "condIn2"
-      },
-      {
-        "from": "action_my7npnjn_14033",
-        "fp": "execOut",
-        "to": "action_my7nzybh_14080",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my7npqyy_14040",
-        "fp": "execOut",
-        "to": "action_my7o0i4o_14082",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my7nklsg_978",
-        "fp": "execOut",
-        "to": "action_my7o0w0r_257",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my7o0w0r_257",
-        "fp": "execOut",
-        "to": "action_my7o14tm_858",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my7o14tm_858",
-        "fp": "execOut",
-        "to": "action_my7o15s7_209",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my7o15s7_209",
-        "fp": "execOut",
-        "to": "action_my7o185w_153",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my7o185w_153",
-        "fp": "execOut",
-        "to": "action_my7o171i_638",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_my7o656y_14246",
-        "fp": "targetOut",
-        "to": "action_my7nzybh_14080",
-        "tp": "targetIn"
-      },
-      {
-        "from": "cond_compare_my7nphmz_14018",
-        "fp": "boolOut",
-        "to": "cond_logic_my7nvtll_564",
-        "tp": "condIn2"
-      },
-      {
-        "from": "action_my7npky4_14026",
-        "fp": "execOut",
-        "to": "action_my7nrzst_283",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my7nphmz_14019",
-        "fp": "execOut",
-        "to": "action_my7nria5_428",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n4","varOut","n3","leftIn"],
+      ["n5","filterOut","n4","filterIn"],
+      ["n3","boolOut","n0","condIn"],
+      ["n6","targetOut","n1","targetIn"],
+      ["n5","filterOut","n6","filterIn"],
+      ["n2","overhealOut","n7","leftIn"],
+      ["n7","boolOut","n2","condIn"],
+      ["n2","execOut","n8","execIn",1],
+      ["n9","execOut","n10","execIn",1],
+      ["n2","overhealOut","n8","valIn"],
+      ["n8","execOut","n11","execIn",1],
+      ["n12","varOut","n13","leftIn"],
+      ["n11","thenOut","n14","execIn",1],
+      ["n14","execOut","n15","execIn",1],
+      ["n17","varOut","n18","leftIn"],
+      ["n16","thenOut","n19","execIn",1],
+      ["n21","varOut","n22","leftIn"],
+      ["n20","thenOut","n23","execIn",1],
+      ["n25","varOut","n26","leftIn"],
+      ["n24","thenOut","n27","execIn",1],
+      ["n29","varOut","n30","leftIn"],
+      ["n28","thenOut","n31","execIn",1],
+      ["n11","nextOut","n16","execIn",1],
+      ["n16","nextOut","n20","execIn",1],
+      ["n20","nextOut","n24","execIn",1],
+      ["n24","nextOut","n28","execIn",1],
+      ["n6","targetOut","n32","targetIn"],
+      ["n13","boolOut","n34","condIn1"],
+      ["n35","varOut","n36","leftIn"],
+      ["n36","boolOut","n34","condIn2"],
+      ["n34","boolOut","n11","condIn"],
+      ["n37","varOut","n38","leftIn"],
+      ["n39","varOut","n40","leftIn"],
+      ["n41","varOut","n42","leftIn"],
+      ["n43","varOut","n44","leftIn"],
+      ["n48","boolOut","n16","condIn"],
+      ["n47","boolOut","n20","condIn"],
+      ["n46","boolOut","n24","condIn"],
+      ["n45","boolOut","n28","condIn"],
+      ["n38","boolOut","n48","condIn1"],
+      ["n22","boolOut","n47","condIn1"],
+      ["n40","boolOut","n47","condIn2"],
+      ["n42","boolOut","n46","condIn2"],
+      ["n26","boolOut","n46","condIn1"],
+      ["n30","boolOut","n45","condIn1"],
+      ["n44","boolOut","n45","condIn2"],
+      ["n27","execOut","n49","execIn",1],
+      ["n31","execOut","n50","execIn",1],
+      ["n10","execOut","n51","execIn",1],
+      ["n51","execOut","n52","execIn",1],
+      ["n52","execOut","n53","execIn",1],
+      ["n53","execOut","n55","execIn",1],
+      ["n55","execOut","n54","execIn",1],
+      ["n56","targetOut","n49","targetIn"],
+      ["n18","boolOut","n48","condIn2"],
+      ["n23","execOut","n33","execIn",1],
+      ["n19","execOut","n32","execIn",1]
     ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"l":{"1":{"f":"Farm Fields","fd":2},"2":{"p":"Trainee Warrior"}},"p":{"hp":20,"h":["Trainee Warrior","Knight","Lucky Coin"],"rs":["Knight"],"sy":["Trainee Warrior","Berserker"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
   }
 }

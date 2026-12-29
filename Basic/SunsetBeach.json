@@ -20,12 +20,13 @@
         {
           "action": "heal",
           "target": {
-            "select": "ally_cards",
+            "select": "all_allies",
+            "where": "target.type == 'UNIT'",
             "target_spec": {
               "scope": {
                 "side": "ally",
                 "kinds": [
-                  "card"
+                  "unit"
                 ],
                 "zones": [
                   "board"
@@ -41,8 +42,7 @@
               "order": {}
             }
           },
-          "value": 0,
-          "lane_index": "lane_stat('index', '__LANE_URL:%5B%7B%22kind%22%3A%22same_lane%22%7D%5D')"
+          "value": 3
         }
       ],
       "text": "Heal 3 HP to an allied unit in this lane.",
@@ -51,88 +51,17 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "74spsk:426",
+    "abilitiesHash": "8j37pa:369",
     "nodes": [
-      {
-        "id": "event_my7n1tkl_13401",
-        "kind": "event",
-        "data": {
-          "category": "Arrival",
-          "text": "Heal 3 HP to an allied unit in this lane.",
-          "abilityId": "sunset_beach_arrival_1",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "lane_read_my7n356q_13425",
-        "kind": "lane_read"
-      },
-      {
-        "id": "lane_filter_my7n3b3d_13427",
-        "kind": "lane_filter",
-        "data": {
-          "laneUiMode": "relative"
-        }
-      },
-      {
-        "id": "target_select_my7n4day_13465",
-        "kind": "target_select",
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "card"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "action_my7n5v4b_13536",
-        "kind": "action",
-        "data": {
-          "actionType": "heal"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"sunset_beach_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"heal","target":"all_allies","value":"3","targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}}
     ],
     "edges": [
-      {
-        "from": "lane_filter_my7n3b3d_13427",
-        "fp": "laneOut",
-        "to": "lane_read_my7n356q_13425",
-        "tp": "laneIn"
-      },
-      {
-        "from": "event_my7n1tkl_13401",
-        "fp": "execOut",
-        "to": "action_my7n5v4b_13536",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "lane_read_my7n356q_13425",
-        "fp": "laneIndexOut",
-        "to": "action_my7n5v4b_13536",
-        "tp": "laneIndexIn"
-      },
-      {
-        "from": "target_select_my7n4day_13465",
-        "fp": "targetOut",
-        "to": "action_my7n5v4b_13536",
-        "tp": "targetIn"
-      }
+      ["n0","execOut","n1","execIn",1]
     ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"l":{"1":{"e":"Berserker","f":"Farm Fields","fd":2},"2":{"p":"Trainee Warrior","e":"Knight"},"3":{"e":"Trainee Warrior"}},"p":{"hp":20,"h":["Trainee Warrior","Knight","Lucky Coin"],"rs":["Knight"],"sy":["Trainee Warrior","Berserker"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
   }
 }

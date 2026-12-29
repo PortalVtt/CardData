@@ -13,9 +13,7 @@
     {
       "id": "book-of-burning_play_1",
       "type": "Play",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
+      "textDisplayOnly": true,
       "run": [
         {
           "if": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1",
@@ -60,216 +58,42 @@
         }
       ],
       "text": "If you have a Book of Gold in your SY, add it to your hand then void this card. If you don't have. Recover 1 dice, then change it to gold cost.",
-      "textDisplayOnly": true
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self"
     }
   ],
+  "effect": "If you have a Book of Gold in your SY, add it to your hand then void this card. If you don't have. Recover 1 dice, then change it to gold cost.",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "1ko9lga:929",
     "nodes": [
-      {
-        "id": "event_my7as57u_3777",
-        "kind": "event",
-        "data": {
-          "abilityId": "book-of-burning_play_1",
-          "category": "Play",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "If you have a Book of Gold in your SY, add it to your hand then void this card. If you don't have. Recover 1 dice, then change it to gold cost."
-        }
-      },
-      {
-        "id": "control_if_my7as57u_3778",
-        "kind": "control_if",
-        "data": {
-          "condition": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1"
-        }
-      },
-      {
-        "id": "cond_compare_my7as57v_3780",
-        "kind": "cond_compare",
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "zone_read_my7as57v_3782",
-        "kind": "zone_read"
-      },
-      {
-        "id": "ui_modal_my7as57v_3784",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "title": "Pick Card",
-          "sections": [
-            {
-              "id": "sec_my78y446_0_50u",
-              "mode": "search",
-              "fromZone": "SCRAPYARD",
-              "fromZones": [
-                "SCRAPYARD"
-              ],
-              "amountExpr": 1,
-              "countMode": "exact",
-              "exactCount": true,
-              "poolCardNames": "$expr:source.name",
-              "costFilterMode": "none"
-            }
-          ]
-        }
-      },
-      {
-        "id": "filter_my7as57v_3786",
-        "kind": "filter",
-        "data": {
-          "filterOp": "name",
-          "nameMode": "name_exact"
-        }
-      },
-      {
-        "id": "board_data_my7as57v_3787",
-        "kind": "board_data",
-        "data": {
-          "field": "source.name"
-        }
-      },
-      {
-        "id": "action_my7as57v_3790",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "target": "searched_cards",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "toZone": "HAND",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "action_my7as57v_3793",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "toZone": "VOID",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "action_my7asp5c_3801",
-        "kind": "action",
-        "data": {
-          "actionType": "recover_die"
-        }
-      },
-      {
-        "id": "action_my7at1py_3803",
-        "kind": "action",
-        "data": {
-          "actionType": "convert_die_gold"
-        }
-      }
+      {"id":"event_my7as57u_3777","kind":"event","data":{"abilityId":"book-of-burning_play_1","category":"Play","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"If you have a Book of Gold in your SY, add it to your hand then void this card. If you don't have. Recover 1 dice, then change it to gold cost."}},
+      {"id":"control_if_my7as57u_3778","kind":"control_if","data":{"condition":"zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22card_names%22%3A%5B%22%24expr%3Asource.name%22%5D%7D') >= 1"}},
+      {"id":"cond_compare_my7as57v_3780","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"zone_read_my7as57v_3782","kind":"zone_read"},
+      {"id":"ui_modal_my7as57v_3784","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_my78y446_0_50u","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":1,"countMode":"exact","exactCount":true,"poolCardNames":"$expr:source.name","costFilterMode":"none"}]}},
+      {"id":"filter_my7as57v_3786","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact"}},
+      {"id":"board_data_my7as57v_3787","kind":"board_data","data":{"field":"source.name"}},
+      {"id":"action_my7as57v_3790","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","destinationLane":"same_lane","batchArrival":"per_card","costDelta":0}},
+      {"id":"action_my7as57v_3793","kind":"action","data":{"actionType":"move_zone","value":1,"fromZone":"SCRAPYARD","toZone":"VOID","destinationLane":"same_lane","batchArrival":"per_card","costDelta":0}},
+      {"id":"action_my7asp5c_3801","kind":"action","data":{"actionType":"recover_die"}},
+      {"id":"action_my7at1py_3803","kind":"action","data":{"actionType":"convert_die_gold"}}
     ],
     "edges": [
-      {
-        "from": "event_my7as57u_3777",
-        "fp": "execOut",
-        "to": "control_if_my7as57u_3778",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_my7as57v_3780",
-        "fp": "boolOut",
-        "to": "control_if_my7as57u_3778",
-        "tp": "condIn"
-      },
-      {
-        "from": "zone_read_my7as57v_3782",
-        "fp": "varOut",
-        "to": "cond_compare_my7as57v_3780",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_my7as57u_3778",
-        "fp": "thenOut",
-        "to": "ui_modal_my7as57v_3784",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_my7as57v_3787",
-        "fp": "varOut",
-        "to": "filter_my7as57v_3786",
-        "tp": "valIn"
-      },
-      {
-        "from": "filter_my7as57v_3786",
-        "fp": "filterOut",
-        "to": "ui_modal_my7as57v_3784",
-        "tp": "filterIn"
-      },
-      {
-        "from": "ui_modal_my7as57v_3784",
-        "fp": "execOut",
-        "to": "action_my7as57v_3790",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my7as57v_3784",
-        "fp": "targetOut",
-        "to": "action_my7as57v_3790",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_my7as57v_3790",
-        "fp": "execOut",
-        "to": "action_my7as57v_3793",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_my7as57v_3786",
-        "fp": "filterOut",
-        "to": "zone_read_my7as57v_3782",
-        "tp": "filterIn"
-      },
-      {
-        "from": "control_if_my7as57u_3778",
-        "fp": "elseOut",
-        "to": "action_my7asp5c_3801",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my7asp5c_3801",
-        "fp": "diceOut",
-        "to": "action_my7at1py_3803",
-        "tp": "diceIn"
-      },
-      {
-        "from": "action_my7asp5c_3801",
-        "fp": "execOut",
-        "to": "action_my7at1py_3803",
-        "tp": "execIn",
-        "exec": 1
-      }
+      {"from":"event_my7as57u_3777","fp":"execOut","to":"control_if_my7as57u_3778","tp":"execIn","exec":1},
+      {"from":"cond_compare_my7as57v_3780","fp":"boolOut","to":"control_if_my7as57u_3778","tp":"condIn"},
+      {"from":"zone_read_my7as57v_3782","fp":"varOut","to":"cond_compare_my7as57v_3780","tp":"leftIn"},
+      {"from":"control_if_my7as57u_3778","fp":"thenOut","to":"ui_modal_my7as57v_3784","tp":"execIn","exec":1},
+      {"from":"board_data_my7as57v_3787","fp":"varOut","to":"filter_my7as57v_3786","tp":"valIn"},
+      {"from":"filter_my7as57v_3786","fp":"filterOut","to":"ui_modal_my7as57v_3784","tp":"filterIn"},
+      {"from":"ui_modal_my7as57v_3784","fp":"execOut","to":"action_my7as57v_3790","tp":"execIn","exec":1},
+      {"from":"ui_modal_my7as57v_3784","fp":"targetOut","to":"action_my7as57v_3790","tp":"targetIn"},
+      {"from":"action_my7as57v_3790","fp":"execOut","to":"action_my7as57v_3793","tp":"execIn","exec":1},
+      {"from":"filter_my7as57v_3786","fp":"filterOut","to":"zone_read_my7as57v_3782","tp":"filterIn"},
+      {"from":"control_if_my7as57u_3778","fp":"elseOut","to":"action_my7asp5c_3801","tp":"execIn","exec":1},
+      {"from":"action_my7asp5c_3801","fp":"diceOut","to":"action_my7at1py_3803","tp":"diceIn"},
+      {"from":"action_my7asp5c_3801","fp":"execOut","to":"action_my7at1py_3803","tp":"execIn","exec":1}
     ]
   }
 }

@@ -16,130 +16,312 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15347447880317893077/22E43A38A4C800E6C249007C1F1E63486C4049C4/",
   "abilities": [
     {
-      "id": "subject_f_reaction_1",
+      "id": "subject_h_reaction_1",
       "type": "Reaction",
       "trigger": "StartOfBattlePhase",
-      "textDisplayOnly": true,
+      "can_skip": false,
       "run": [
         {
-          "action": "choice",
-          "prompt": "Choose an ability effect:",
-          "pick_count": 1,
-          "optionLabels": [
-            "Send an allied non-Necro card to SY",
-            "Deal 2 damage to your commander"
+          "if": "0 >= 1",
+          "then": [
+            {
+              "action": "discard",
+              "player": "self",
+              "value": 1,
+              "to_zone": "SCRAPYARD"
+            }
           ],
-          "options": [
+          "else": [
             {
-              "label": "Send an allied non-Necro card to SY",
-              "effects": []
-            },
-            {
-              "label": "Deal 2 damage to your commander",
-              "effects": []
+              "action": "damage",
+              "target": "commander",
+              "value": 3
             }
           ]
         }
       ],
-      "text": "At the start of the battle phase, you must send another allied card that isn't a Necro Biologic unit on the battlefield to SY (except field), if you can't, deal 2 damage to your commander."
+      "text": "At the start of the battle phase, you must send another allied card that isn't a Necro Biologic unit on the battlefield to SY (except field), if you can't, deal 2 damage to your commander.",
+      "textDisplayOnly": true
     },
     {
-      "id": "subject_f_reaction_2",
-      "type": "Reaction",
+      "id": "subject_h_unique_2",
+      "type": "Unique",
       "trigger": "Strike(Clash)",
-      "textDisplayOnly": true,
       "run": [
         {
-          "action": "add_status",
-          "target": "enemy_in_lane",
-          "status": "Decay",
-          "value": 2
+          "if": {
+            "all": [
+              "target_count('json:{\"select\":\"triggered_card\",\"type\":\"unit\"}') >= 1",
+              {
+                "not": "target_count('json:{\"select\":\"triggered_card\",\"type\":\"unit\",\"group\":\"Necro Biologic\"}') >= 1"
+              }
+            ]
+          },
+          "then": [
+            {
+              "action": "add_status",
+              "target": "triggered_card",
+              "status": "Decay",
+              "value": 2
+            },
+            {
+              "action": "grant_ability",
+              "target": "triggered_card",
+              "duration": "until_source_leaves_zone",
+              "granted_category": "Passive",
+              "granted_trigger": "CardHealed",
+              "steps": [
+                {
+                  "action": "remove_status",
+                  "target": "self",
+                  "status": "Decay",
+                  "remove_all": true
+                },
+                {
+                  "action": "remove_ability",
+                  "target": "self",
+                  "match_mode": "category_tag",
+                  "ability_category": "Passive",
+                  "ability_tags": [
+                    "zom2"
+                  ],
+                  "ability_id": "zom2",
+                  "remove_scope": "granted"
+                },
+                {
+                  "action": "remove_ability",
+                  "target": "self",
+                  "match_mode": "category_tag",
+                  "ability_category": "Passive",
+                  "ability_tags": [
+                    "zom1"
+                  ],
+                  "ability_id": "zom1",
+                  "remove_scope": "granted"
+                }
+              ],
+              "granted_ability": {
+                "id": "granted_action-my8zyn3u-1334_passive_1",
+                "type": "Passive",
+                "tags": [
+                  "zom1"
+                ],
+                "trigger": "CardHealed",
+                "triggerHealScope": "self",
+                "run": [
+                  {
+                    "action": "remove_status",
+                    "target": "self",
+                    "status": "Decay",
+                    "remove_all": true
+                  },
+                  {
+                    "action": "remove_ability",
+                    "target": "self",
+                    "match_mode": "category_tag",
+                    "ability_category": "Passive",
+                    "ability_tags": [
+                      "zom2"
+                    ],
+                    "ability_id": "zom2",
+                    "remove_scope": "granted"
+                  },
+                  {
+                    "action": "remove_ability",
+                    "target": "self",
+                    "match_mode": "category_tag",
+                    "ability_category": "Passive",
+                    "ability_tags": [
+                      "zom1"
+                    ],
+                    "ability_id": "zom1",
+                    "remove_scope": "granted"
+                  }
+                ],
+                "text": "When this card is healed, remove Decay and this effect on this card.",
+                "textDisplayOnly": true
+              },
+              "granted_text": "When this card is healed, remove Decay and this effect on this card.",
+              "run": [
+                {
+                  "action": "remove_status",
+                  "target": "self",
+                  "status": "Decay",
+                  "remove_all": true
+                },
+                {
+                  "action": "remove_ability",
+                  "target": "self",
+                  "match_mode": "category_tag",
+                  "ability_category": "Passive",
+                  "ability_tags": [
+                    "zom2"
+                  ],
+                  "ability_id": "zom2",
+                  "remove_scope": "granted"
+                },
+                {
+                  "action": "remove_ability",
+                  "target": "self",
+                  "match_mode": "category_tag",
+                  "ability_category": "Passive",
+                  "ability_tags": [
+                    "zom1"
+                  ],
+                  "ability_id": "zom1",
+                  "remove_scope": "granted"
+                }
+              ]
+            },
+            {
+              "action": "grant_ability",
+              "target": "triggered_card",
+              "duration": "until_source_leaves_zone",
+              "granted_category": "Passive",
+              "granted_trigger": "BeforeDestroy",
+              "steps": [
+                {
+                  "action": "activate_arrival",
+                  "target": "self",
+                  "ability_category": "Demise"
+                },
+                {
+                  "action": "transform",
+                  "target": "self",
+                  "to_pool": {
+                    "group": "Necro Biologic",
+                    "tokenOnly": true
+                  }
+                },
+                {
+                  "action": "deploy",
+                  "target": "transformed_cards",
+                  "to_zone": "BATTLEFIELD",
+                  "soft_deploy": false
+                }
+              ],
+              "granted_ability": {
+                "id": "granted_action-my8zyn3u-1339_passive_1",
+                "type": "Passive",
+                "tags": [
+                  "zom2"
+                ],
+                "trigger": "BeforeDestroy",
+                "triggerDestroyScope": "self",
+                "triggerDestroyCause": "any",
+                "triggerBatchMode": "per_batch",
+                "run": [
+                  {
+                    "action": "activate_arrival",
+                    "target": "self",
+                    "ability_category": "Demise"
+                  },
+                  {
+                    "action": "transform",
+                    "target": "self",
+                    "to_pool": {
+                      "group": "Necro Biologic",
+                      "tokenOnly": true
+                    }
+                  },
+                  {
+                    "action": "deploy",
+                    "target": "transformed_cards",
+                    "to_zone": "BATTLEFIELD",
+                    "soft_deploy": false
+                  }
+                ],
+                "text": "When this card is destroyed while has Decay or destroyed by Decay, transform it to Subject H and deploy it.",
+                "textDisplayOnly": true
+              },
+              "granted_text": "When this card is destroyed while has Decay or destroyed by Decay, transform it to Subject H and deploy it.",
+              "run": [
+                {
+                  "action": "activate_arrival",
+                  "target": "self",
+                  "ability_category": "Demise"
+                },
+                {
+                  "action": "transform",
+                  "target": "self",
+                  "to_pool": {
+                    "group": "Necro Biologic",
+                    "tokenOnly": true
+                  }
+                },
+                {
+                  "action": "deploy",
+                  "target": "transformed_cards",
+                  "to_zone": "BATTLEFIELD",
+                  "soft_deploy": false
+                }
+              ]
+            }
+          ]
         }
       ],
-      "text": "Strike(Clash): Decay(2) & infect."
-    },
-    {
-      "id": "subject_f_unique_3",
-      "type": "Unique",
-      "text": "Strike(Clash): If the attacked unit is a non-Necro Biologic unit, it gains Decay(2) and the following effects. - (Passive) When this card is healed, remove Decay and this effect on this card. - (Passive) When this card is destroyed while has Decay or destroyed by Decay, transform it to Subject F and deploy it."
+      "text": "Strike(Clash): If the attacked unit is a non-Necro Biologic unit, it gains Decay(2) and the following effects.  - (Passive) When this card is healed, remove Decay and this effect on this card.   - (Passive) When this card is destroyed while has Decay or destroyed by Decay, transform it to Subject F and deploy it.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "19r19cl:1171",
+    "abilitiesHash": "1wnymty:4405",
     "nodes": [
-      {
-        "id": "event_mxgt6mp0_76394",
-        "kind": "event",
-        "x": 32,
-        "y": 64,
-        "data": {
-          "abilityId": "subject_f_reaction_1",
-          "category": "Reaction",
-          "trigger": "StartOfBattlePhase",
-          "text": "(Reaction) At the start of the battle phase, you must send another allied card that isn't a Necro Biologic unit on the battlefield to SY (except field), if you can't, deal 2 damage to your commander.\n(Unique) Strike(Clash): If the attacked unit is a non-Necro Biologic unit, it gains Decay(2) and the following effects.\n - (Passive) When this card is healed, remove Decay and this effect on this card. \n - (Passive) When this card is destroyed while has Decay or destroyed by Decay, transform it to Subject F and deploy it."
-        }
-      },
-      {
-        "id": "control_choice_mxgt6mp0_76395",
-        "kind": "control_choice",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "pickCount": 1,
-          "prompt": "Choose an ability effect:",
-          "optionLabels": [
-            "Send an allied non-Necro card to SY",
-            "Deal 2 damage to your commander"
-          ]
-        }
-      },
-      {
-        "id": "event_mxgt6mp0_76397",
-        "kind": "event",
-        "x": 32,
-        "y": 448,
-        "data": {
-          "abilityId": "subject_f_reaction_2",
-          "category": "Reaction",
-          "trigger": "Strike(Clash)",
-          "text": "(Unique) Strike(Clash): Decay(2) & infect."
-        }
-      },
-      {
-        "id": "action_mxgt6mp0_76398",
-        "kind": "action",
-        "x": 416,
-        "y": 416,
-        "data": {
-          "actionType": "add_status",
-          "target": "enemy_in_lane",
-          "value": 2,
-          "status": "Decay",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Reaction","trigger":"StartOfBattlePhase","abilityId":"subject_h_reaction_1","canSkip":false,"triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"control_if","data":{"condition":"commander.hand_count >= 1"}},
+      {"id":"n2","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"n3","kind":"action","data":{"actionType":"discard"}},
+      {"id":"n4","kind":"action","data":{"actionType":"damage","target":"commander","value":3,"count":3}},
+      {"id":"n5","kind":"event","data":{"category":"Unique","trigger":"Strike(Clash)","abilityId":"subject_h_unique_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n6","kind":"control_if"},
+      {"id":"n7","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n8","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"group","group":"Necro Biologic"}},
+      {"id":"n10","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"n11","kind":"cond_logic","data":{"logicOp":"not"}},
+      {"id":"n12","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
+      {"id":"n13","kind":"action","data":{"actionType":"add_status","status":"Decay","value":"2"}},
+      {"id":"action_my8zyn3u_1334","kind":"action","data":{"actionType":"grant_ability","grantMode":"grant","duration":"until_source_leaves_zone"}},
+      {"id":"n14","kind":"event","data":{"category":"Passive","trigger":"CardHealed","text":"When this card is healed, remove Decay and this effect on this card.","triggerTurnOwner":"any","triggerMinAmount":1,"tags":"zom1"}},
+      {"id":"n15","kind":"action","data":{"actionType":"remove_status","status":"Decay","removeAll":true}},
+      {"id":"n16","kind":"action","data":{"actionType":"remove_ability","matchMode":"category_tag","abilityCategory":"Passive","abilityTags":"zom2","abilityId":"zom2","removeScope":"granted"}},
+      {"id":"n17","kind":"action","data":{"actionType":"remove_ability","matchMode":"category_tag","abilityCategory":"Passive","abilityTags":"zom1","abilityId":"zom1","removeScope":"granted"}},
+      {"id":"action_my8zyn3u_1339","kind":"action","data":{"actionType":"grant_ability","grantMode":"grant","duration":"until_source_leaves_zone"}},
+      {"id":"n18","kind":"event","data":{"category":"Passive","trigger":"BeforeDestroy","triggerDestroyScope":"self","triggerFilterSide":"","triggerExcludeSelf":false,"text":"When this card is destroyed while has Decay or destroyed by Decay, transform it to Subject H and deploy it.","triggerTurnOwner":"any","triggerMinAmount":1,"tags":"zom2","triggerFilterType":""}},
+      {"id":"n19","kind":"action","data":{"actionType":"transform","intoMode":"pool","toPoolGroup":"Necro Biologic"}},
+      {"id":"n20","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD"}},
+      {"id":"n21","kind":"action","data":{"actionType":"activate_arrival","abilityCategory":"Demise","target":"self","targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}}
     ],
     "edges": [
-      {
-        "from": "event_mxgt6mp0_76394",
-        "fp": "execOut",
-        "to": "control_choice_mxgt6mp0_76395",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt6mp0_76397",
-        "fp": "execOut",
-        "to": "action_mxgt6mp0_76398",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n2","boolOut","n1","condIn"],
+      ["n1","thenOut","n3","execIn",1],
+      ["n1","elseOut","n4","execIn",1],
+      ["n5","targetOut","n7","targetIn"],
+      ["n5","execOut","n6","execIn",1],
+      ["n7","targetOut","n9","targetIn"],
+      ["n9","targetOut","n8","targetIn"],
+      ["n8","boolOut","n11","condIn1"],
+      ["n11","boolOut","n10","condIn2"],
+      ["n7","targetOut","n12","targetIn"],
+      ["n12","boolOut","n10","condIn1"],
+      ["n10","boolOut","n6","condIn"],
+      ["n6","thenOut","n13","execIn",1],
+      ["n5","targetOut","n13","targetIn"],
+      ["n13","execOut","action_my8zyn3u_1334","execIn",1],
+      ["action_my8zyn3u_1334","grantOut","n14","grantIn",1],
+      ["n14","execOut","n15","execIn",1],
+      ["n15","execOut","n16","execIn",1],
+      ["n16","execOut","n17","execIn",1],
+      ["action_my8zyn3u_1339","grantOut","n18","grantIn",1],
+      ["action_my8zyn3u_1334","execOut","action_my8zyn3u_1339","execIn",1],
+      ["n5","targetOut","action_my8zyn3u_1334","targetIn"],
+      ["n5","targetOut","action_my8zyn3u_1339","targetIn"],
+      ["n19","targetOut","n20","targetIn"],
+      ["n18","execOut","n21","execIn",1],
+      ["n21","execOut","n19","execIn",1],
+      ["n19","execOut","n20","execIn",1]
     ]
-  },
-  "effect": "At the start of the battle phase, you must send another allied card that isn't a Necro Biologic unit on the battlefield to SY (except field), if you can't, deal 2 damage to your commander. Strike(Clash): If the attacked unit is a non-Necro Biologic unit, it gains Decay(2) and the following effects. - (Passive) When this card is healed, remove Decay and this effect on this card. - (Passive) When this card is destroyed while has Decay or destroyed by Decay, transform it to Subject F and deploy it."
+  }
 }

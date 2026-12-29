@@ -13,80 +13,78 @@
       "id": "hrhr_play_1",
       "type": "Play",
       "textDisplayOnly": true,
-      "pay": {
-        "roll": 4,
-        "forced": true
-      },
       "run": [
         {
-          "action": "gain_die",
-          "tier": 3,
-          "value": 1,
-          "zone": "unused",
-          "temporary": false
+          "action": "roll_dice",
+          "value": 4
+        },
+        {
+          "if": "context.roll_gold_count >= 2",
+          "then": [
+            {
+              "action": "open_ui_modal",
+              "modalId": "ui_modal_my8wds45_1983",
+              "uiSteps": [
+                {
+                  "id": "sec_my8wdwp5_0_1uc",
+                  "mode": "coin_pick",
+                  "amountExpr": 1
+                }
+              ],
+              "midChain": true
+            },
+            {
+              "action": "void_die",
+              "value": "context.selected_coins_count"
+            },
+            {
+              "action": "gain_die",
+              "tier": 3,
+              "value": 1,
+              "zone": "used",
+              "temporary": false
+            }
+          ],
+          "elif": [
+            {
+              "if": "context.roll_gold_count == 1",
+              "then": [
+                {
+                  "action": "move_zone",
+                  "target": "self",
+                  "to_zone": "HAND"
+                }
+              ]
+            }
+          ]
         }
       ],
       "text": "Roll(4): If the roll result is at least 2 gold, Dice(1): gain a used T3 dice. If the roll result is 1 gold, add this card to your hand instead of send to SY."
     }
   ],
+  "effect": "Roll(4): If the roll result is at least 2 gold, Dice(1): gain a used T3 dice. If the roll result is 1 gold, add this card to your hand instead of send to SY.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "ixexdo:340",
+    "abilitiesHash": "taxb26:712",
     "nodes": [
-      {
-        "id": "event_mxgteqpg_4171",
-        "kind": "event",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "abilityId": "hrhr_play_1",
-          "category": "Play",
-          "text": "Roll(4): If the roll result is at least 2 gold, Dice(1): gain a used T3 dice. If the roll result is 1 gold, add this card to your hand instead of send to SY."
-        }
-      },
-      {
-        "id": "pay_mxgteqpg_4172",
-        "kind": "pay",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "costType": "roll",
-          "amount": 4
-        }
-      },
-      {
-        "id": "action_mxgteqpg_4174",
-        "kind": "action",
-        "x": 800,
-        "y": 96,
-        "data": {
-          "actionType": "gain_die",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "tier": 3,
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"hrhr_play_1","category":"Play","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"pay","data":{"costType":"roll","amount":4}},
+      {"id":"n2","kind":"action","data":{"actionType":"gain_die","value":1,"tier":3,"dieZone":"used"}},
+      {"id":"n3","kind":"control_switch","data":{"switchMode":"math","caseOps":[">=","=="],"caseValues":["2","1"]}},
+      {"id":"ui_modal_my8wds45_1983","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my8wdwp5_0_1uc","mode":"coin_pick","coinAction":"select","amountExpr":1,"diceZone":"any","diceFilter":"any"}]}},
+      {"id":"n4","kind":"action","data":{"actionType":"void_die"}},
+      {"id":"n5","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgteqpg_4171",
-        "fp": "execOut",
-        "to": "pay_mxgteqpg_4172",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgteqpg_4172",
-        "fp": "execOut",
-        "to": "action_mxgteqpg_4174",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n1","execOut","n3","execIn",1],
+      ["n1","rollGoldOut","n3","valIn"],
+      ["n3","caseOut1","ui_modal_my8wds45_1983","execIn",1],
+      ["ui_modal_my8wds45_1983","diceOut","n4","diceIn"],
+      ["ui_modal_my8wds45_1983","varOut","n4","valIn"],
+      ["ui_modal_my8wds45_1983","execOut","n4","execIn",1],
+      ["n4","execOut","n2","execIn",1],
+      ["n3","caseOut2","n5","execIn",1]
     ]
-  },
-  "effect": "Roll(4): If the roll result is at least 2 gold, Dice(1): gain a used T3 dice. If the roll result is 1 gold, add this card to your hand instead of send to SY."
+  }
 }

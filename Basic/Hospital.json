@@ -19,9 +19,7 @@
     {
       "id": "hospital_arrival_1",
       "type": "Arrival",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
+      "textDisplayOnly": true,
       "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit') >= 1",
       "run": [
         {
@@ -53,14 +51,14 @@
         }
       ],
       "text": "Heal 2 HP to all allied units.",
-      "textDisplayOnly": true
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self"
     },
     {
       "id": "hospital_action_2",
       "type": "Action",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
+      "textDisplayOnly": true,
       "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit') >= 1",
       "run": [
         {
@@ -94,14 +92,14 @@
         }
       ],
       "text": "Heal 4 HP to an allied unit.",
-      "textDisplayOnly": true
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self"
     },
     {
       "id": "hospital_action_3",
       "type": "Action",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
+      "textDisplayOnly": true,
       "pay": {
         "cost": 2,
         "forced": true
@@ -130,273 +128,43 @@
         }
       ],
       "text": "Cost(2): Create a Field Madic. Deploy it.",
-      "textDisplayOnly": true
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self"
     }
   ],
+  "effect": "Heal 2 HP to all allied units. Heal 4 HP to an allied unit. Cost(2): Create a Field Madic. Deploy it.",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "p4yacg:1596",
     "nodes": [
-      {
-        "id": "event_my7mze3q_13274",
-        "kind": "event",
-        "data": {
-          "abilityId": "hospital_arrival_1",
-          "category": "Arrival",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Heal 2 HP to all allied units.",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "action_my7mze3q_13275",
-        "kind": "action",
-        "data": {
-          "actionType": "heal",
-          "target": "all_allies",
-          "value": 2,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "count": 2,
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "event_my7mze3q_13277",
-        "kind": "event",
-        "data": {
-          "abilityId": "hospital_action_2",
-          "category": "Action",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Heal 4 HP to an allied unit.",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "action_my7mze3q_13292",
-        "kind": "action",
-        "data": {
-          "actionType": "heal",
-          "target": "any_ally",
-          "value": 4,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "count": 4,
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "player",
-              "count": 1
-            }
-          }
-        }
-      },
-      {
-        "id": "event_my7mze3r_13294",
-        "kind": "event",
-        "data": {
-          "abilityId": "hospital_action_3",
-          "category": "Action",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Cost(2): Create a Field Madic. Deploy it."
-        }
-      },
-      {
-        "id": "action_my7mze3r_13297",
-        "kind": "action",
-        "data": {
-          "actionType": "create_token",
-          "value": 1,
-          "cardId": "field-medic",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "poolSize": ""
-        }
-      },
-      {
-        "id": "action_my7mze3r_13299",
-        "kind": "action",
-        "data": {
-          "actionType": "deploy",
-          "target": "created_cards",
-          "toZone": "BATTLEFIELD",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card"
-        }
-      },
-      {
-        "id": "cond_compare_my7mznsk_13302",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "zone_read_my7mznsk_13303",
-        "kind": "zone_read",
-        "data": {
-          "zone": "BATTLEFIELD",
-          "zones": [
-            "BATTLEFIELD"
-          ]
-        }
-      },
-      {
-        "id": "filter_my7mznsk_13304",
-        "kind": "filter",
-        "data": {
-          "filterOp": "type"
-        }
-      },
-      {
-        "id": "cond_compare_my7n06px_13309",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "2"
-        }
-      },
-      {
-        "id": "board_data_my7n0een_13311",
-        "kind": "board_data",
-        "data": {
-          "field": "commander.unused_dice_count"
-        }
-      },
-      {
-        "id": "ui_modal_my7n0nzy_13313",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "id": "sec_my7n0pg7_0_knq",
-              "mode": "pay",
-              "amountExpr": "2"
-            }
-          ]
-        }
-      }
+      {"id":"event_my7mze3q_13274","kind":"event","data":{"abilityId":"hospital_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"Heal 2 HP to all allied units.","useRequirePin":true}},
+      {"id":"action_my7mze3q_13275","kind":"action","data":{"actionType":"heal","target":"all_allies","value":2,"destinationLane":"same_lane","batchArrival":"per_card","count":2,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}},
+      {"id":"event_my7mze3q_13277","kind":"event","data":{"abilityId":"hospital_action_2","category":"Action","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"Heal 4 HP to an allied unit.","useRequirePin":true}},
+      {"id":"action_my7mze3q_13292","kind":"action","data":{"actionType":"heal","target":"any_ally","value":4,"destinationLane":"same_lane","batchArrival":"per_card","count":4,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"player","count":1}}}},
+      {"id":"event_my7mze3r_13294","kind":"event","data":{"abilityId":"hospital_action_3","category":"Action","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"Cost(2): Create a Field Madic. Deploy it."}},
+      {"id":"action_my7mze3r_13297","kind":"action","data":{"actionType":"create_token","value":1,"cardId":"field-medic","destinationLane":"same_lane","batchArrival":"per_card","intoMode":"card","poolSize":""}},
+      {"id":"action_my7mze3r_13299","kind":"action","data":{"actionType":"deploy","target":"created_cards","toZone":"BATTLEFIELD","destinationLane":"same_lane","batchArrival":"per_card"}},
+      {"id":"cond_compare_my7mznsk_13302","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"zone_read_my7mznsk_13303","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"filter_my7mznsk_13304","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"cond_compare_my7n06px_13309","kind":"cond_compare","data":{"op":">=","right":"2"}},
+      {"id":"board_data_my7n0een_13311","kind":"board_data","data":{"field":"commander.unused_dice_count"}},
+      {"id":"ui_modal_my7n0nzy_13313","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my7n0pg7_0_knq","mode":"pay","amountExpr":"2"}]}}
     ],
     "edges": [
-      {
-        "from": "event_my7mze3q_13274",
-        "fp": "execOut",
-        "to": "action_my7mze3q_13275",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_my7mze3q_13277",
-        "fp": "execOut",
-        "to": "action_my7mze3q_13292",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my7mze3r_13297",
-        "fp": "execOut",
-        "to": "action_my7mze3r_13299",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my7mze3r_13297",
-        "fp": "targetOut",
-        "to": "action_my7mze3r_13299",
-        "tp": "targetIn"
-      },
-      {
-        "from": "zone_read_my7mznsk_13303",
-        "fp": "varOut",
-        "to": "cond_compare_my7mznsk_13302",
-        "tp": "leftIn"
-      },
-      {
-        "from": "filter_my7mznsk_13304",
-        "fp": "filterOut",
-        "to": "zone_read_my7mznsk_13303",
-        "tp": "filterIn"
-      },
-      {
-        "from": "cond_compare_my7mznsk_13302",
-        "fp": "boolOut",
-        "to": "event_my7mze3q_13277",
-        "tp": "condIn"
-      },
-      {
-        "from": "cond_compare_my7mznsk_13302",
-        "fp": "boolOut",
-        "to": "event_my7mze3q_13274",
-        "tp": "condIn"
-      },
-      {
-        "from": "cond_compare_my7n06px_13309",
-        "fp": "boolOut",
-        "to": "event_my7mze3r_13294",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_my7n0een_13311",
-        "fp": "varOut",
-        "to": "cond_compare_my7n06px_13309",
-        "tp": "leftIn"
-      },
-      {
-        "from": "event_my7mze3r_13294",
-        "fp": "execOut",
-        "to": "ui_modal_my7n0nzy_13313",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my7n0nzy_13313",
-        "fp": "execOut",
-        "to": "action_my7mze3r_13297",
-        "tp": "execIn",
-        "exec": 1
-      }
+      {"from":"event_my7mze3q_13274","fp":"execOut","to":"action_my7mze3q_13275","tp":"execIn","exec":1},
+      {"from":"event_my7mze3q_13277","fp":"execOut","to":"action_my7mze3q_13292","tp":"execIn","exec":1},
+      {"from":"action_my7mze3r_13297","fp":"execOut","to":"action_my7mze3r_13299","tp":"execIn","exec":1},
+      {"from":"action_my7mze3r_13297","fp":"targetOut","to":"action_my7mze3r_13299","tp":"targetIn"},
+      {"from":"zone_read_my7mznsk_13303","fp":"varOut","to":"cond_compare_my7mznsk_13302","tp":"leftIn"},
+      {"from":"filter_my7mznsk_13304","fp":"filterOut","to":"zone_read_my7mznsk_13303","tp":"filterIn"},
+      {"from":"cond_compare_my7mznsk_13302","fp":"boolOut","to":"event_my7mze3q_13277","tp":"condIn"},
+      {"from":"cond_compare_my7mznsk_13302","fp":"boolOut","to":"event_my7mze3q_13274","tp":"condIn"},
+      {"from":"cond_compare_my7n06px_13309","fp":"boolOut","to":"event_my7mze3r_13294","tp":"condIn"},
+      {"from":"board_data_my7n0een_13311","fp":"varOut","to":"cond_compare_my7n06px_13309","tp":"leftIn"},
+      {"from":"event_my7mze3r_13294","fp":"execOut","to":"ui_modal_my7n0nzy_13313","tp":"execIn","exec":1},
+      {"from":"ui_modal_my7n0nzy_13313","fp":"execOut","to":"action_my7mze3r_13297","tp":"execIn","exec":1}
     ]
   }
 }

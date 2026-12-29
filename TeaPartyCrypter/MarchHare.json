@@ -16,6 +16,7 @@
     {
       "id": "march_hare_arrival_1",
       "type": "Arrival",
+      "textDisplayOnly": true,
       "pay": {
         "gold": 1,
         "forced": true,
@@ -58,12 +59,12 @@
           "to_side": "enemy"
         }
       ],
-      "text": "Cost(2): Create a random TeaParty Crypter \"Malware\" card. Place it to an enemy reserve.",
-      "textDisplayOnly": true
+      "text": "Gold(1): Create a random TeaParty Crypter \"Malware\" card. Place it to an enemy reserve."
     },
     {
       "id": "march_hare_passive_2",
       "type": "Passive",
+      "textDisplayOnly": true,
       "require": "zone_extract('enemy', 'RESERVE', 'count', 'group=TeaParty Crypter;name_contains=Malware') >= 1",
       "aura": {
         "target": "self",
@@ -71,222 +72,36 @@
         "hp": 0,
         "activeIf": "zone_extract('enemy', 'RESERVE', 'count', 'group=TeaParty Crypter;name_contains=Malware') >= 1"
       },
-      "text": "While an enemy has at least 1 TeaParty Crypter \"Malware\" card in their reserve, gain +1/+0",
-      "textDisplayOnly": true
+      "text": "While an enemy has at least 1 TeaParty Crypter \"Malware\" card in their reserve, gain +1/+0"
     }
   ],
+  "effect": "Gold(1): Create a random TeaParty Crypter \"Malware\" card. Place it to an enemy reserve. While an enemy has at least 1 TeaParty Crypter \"Malware\" card in their reserve, gain +1/+0",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "1xe00ku:1170",
     "nodes": [
-      {
-        "id": "event_my7gd85c_152",
-        "kind": "event",
-        "data": {
-          "category": "Arrival",
-          "text": "Cost(2): Create a random TeaParty Crypter \"Malware\" card. Place it to an enemy reserve.",
-          "abilityId": "march_hare_arrival_1",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "action_my7gd85c_155",
-        "kind": "action",
-        "data": {
-          "actionType": "create_token",
-          "createMode": "pool",
-          "value": 1,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card"
-        }
-      },
-      {
-        "id": "event_my7gd85d_160",
-        "kind": "event",
-        "data": {
-          "category": "Passive",
-          "text": "While an enemy has at least 1 TeaParty Crypter \"Malware\" card in their reserve, gain +1/+0",
-          "abilityId": "march_hare_passive_2",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "aura_my7gd85d_165",
-        "kind": "aura",
-        "data": {
-          "subMode": "stat_keyword",
-          "target": "self",
-          "atk": 1,
-          "hp": 0,
-          "damageModKind": "reduce_all",
-          "damageModValue": 1,
-          "exactStatMode": "always_atk",
-          "lockedAtk": 0,
-          "statGainSource": "atk",
-          "statGainOp": "add_bonus",
-          "contextEffectFilter": "all",
-          "contextAbilityCategory": "all",
-          "contextModOp": "add",
-          "contextModValue": 1,
-          "costTaxSide": "enemy",
-          "costTaxZone": "hand",
-          "costTaxArrivalFilter": "any",
-          "costTaxRegDelta": 1,
-          "costTaxGoldDelta": 0,
-          "replaceEvent": "send_to_sy",
-          "replaceOutcome": "to_hand",
-          "restrictSide": "self",
-          "restrictAction": "play_or_deploy",
-          "value": 1
-        }
-      },
-      {
-        "id": "cond_compare_my7gd85d_167",
-        "kind": "cond_compare",
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "ui_modal_my7ge0sc_175",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "costType": "gold",
-              "amountExpr": "1",
-              "id": "sec_my7ge2rx_0_w2p",
-              "mode": "pay"
-            }
-          ],
-          "canSkip": true
-        }
-      },
-      {
-        "id": "filter_my7gez4f_178",
-        "kind": "filter",
-        "data": {
-          "filterOp": "name",
-          "nameText": "Malware"
-        }
-      },
-      {
-        "id": "action_my7gg3wi_180",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "toZone": "RESERVE",
-          "toSide": "enemy"
-        }
-      },
-      {
-        "id": "zone_read_my7gvvkb_357",
-        "kind": "zone_read",
-        "data": {
-          "side": "enemy",
-          "zone": "RESERVE",
-          "zones": [
-            "RESERVE"
-          ]
-        }
-      },
-      {
-        "id": "filter_my7gw7jf_891",
-        "kind": "filter",
-        "data": {
-          "filterOp": "group",
-          "nameText": "Malware",
-          "group": "TeaParty Crypter"
-        }
-      }
+      {"id":"event_my7gd85c_152","kind":"event","data":{"category":"Arrival","text":"Cost(2): Create a random TeaParty Crypter \"Malware\" card. Place it to an enemy reserve.","abilityId":"march_hare_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","useRequirePin":true}},
+      {"id":"action_my7gd85c_155","kind":"action","data":{"actionType":"create_token","createMode":"pool","value":1,"destinationLane":"same_lane","batchArrival":"per_card","intoMode":"card"}},
+      {"id":"event_my7gd85d_160","kind":"event","data":{"category":"Passive","text":"While an enemy has at least 1 TeaParty Crypter \"Malware\" card in their reserve, gain +1/+0","abilityId":"march_hare_passive_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","useRequirePin":true}},
+      {"id":"aura_my7gd85d_165","kind":"aura","data":{"subMode":"stat_keyword","target":"self","atk":1,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":1,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","value":1}},
+      {"id":"cond_compare_my7gd85d_167","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"ui_modal_my7ge0sc_175","kind":"ui_modal","data":{"modalAction":"open","sections":[{"costType":"gold","amountExpr":"1","id":"sec_my7ge2rx_0_w2p","mode":"pay"}],"canSkip":true}},
+      {"id":"filter_my7gez4f_178","kind":"filter","data":{"filterOp":"name","nameText":"Malware"}},
+      {"id":"action_my7gg3wi_180","kind":"action","data":{"actionType":"move_zone","toZone":"RESERVE","toSide":"enemy"}},
+      {"id":"zone_read_my7gvvkb_357","kind":"zone_read","data":{"side":"enemy","zone":"RESERVE","zones":["RESERVE"]}},
+      {"id":"filter_my7gw7jf_891","kind":"filter","data":{"filterOp":"group","nameText":"Malware","group":"TeaParty Crypter"}}
     ],
     "edges": [
-      {
-        "from": "event_my7gd85d_160",
-        "fp": "execOut",
-        "to": "aura_my7gd85d_165",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_my7gd85d_167",
-        "fp": "boolOut",
-        "to": "aura_my7gd85d_165",
-        "tp": "condIn"
-      },
-      {
-        "from": "event_my7gd85c_152",
-        "fp": "execOut",
-        "to": "ui_modal_my7ge0sc_175",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my7ge0sc_175",
-        "fp": "execOut",
-        "to": "action_my7gd85c_155",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_my7gez4f_178",
-        "fp": "filterOut",
-        "to": "action_my7gd85c_155",
-        "tp": "filterIn"
-      },
-      {
-        "from": "action_my7gd85c_155",
-        "fp": "execOut",
-        "to": "action_my7gg3wi_180",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my7gd85c_155",
-        "fp": "targetOut",
-        "to": "action_my7gg3wi_180",
-        "tp": "targetIn"
-      },
-      {
-        "from": "zone_read_my7gvvkb_357",
-        "fp": "varOut",
-        "to": "cond_compare_my7gd85d_167",
-        "tp": "leftIn"
-      },
-      {
-        "from": "filter_my7gez4f_178",
-        "fp": "filterOut",
-        "to": "zone_read_my7gvvkb_357",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my7gw7jf_891",
-        "fp": "filterOut",
-        "to": "filter_my7gez4f_178",
-        "tp": "filterIn"
-      }
+      {"from":"event_my7gd85d_160","fp":"execOut","to":"aura_my7gd85d_165","tp":"execIn","exec":1},
+      {"from":"cond_compare_my7gd85d_167","fp":"boolOut","to":"aura_my7gd85d_165","tp":"condIn"},
+      {"from":"event_my7gd85c_152","fp":"execOut","to":"ui_modal_my7ge0sc_175","tp":"execIn","exec":1},
+      {"from":"ui_modal_my7ge0sc_175","fp":"execOut","to":"action_my7gd85c_155","tp":"execIn","exec":1},
+      {"from":"filter_my7gez4f_178","fp":"filterOut","to":"action_my7gd85c_155","tp":"filterIn"},
+      {"from":"action_my7gd85c_155","fp":"execOut","to":"action_my7gg3wi_180","tp":"execIn","exec":1},
+      {"from":"action_my7gd85c_155","fp":"targetOut","to":"action_my7gg3wi_180","tp":"targetIn"},
+      {"from":"zone_read_my7gvvkb_357","fp":"varOut","to":"cond_compare_my7gd85d_167","tp":"leftIn"},
+      {"from":"filter_my7gez4f_178","fp":"filterOut","to":"zone_read_my7gvvkb_357","tp":"filterIn"},
+      {"from":"filter_my7gw7jf_891","fp":"filterOut","to":"filter_my7gez4f_178","tp":"filterIn"}
     ]
   }
 }

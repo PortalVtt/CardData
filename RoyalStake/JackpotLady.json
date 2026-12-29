@@ -18,80 +18,64 @@
       "id": "jackpot_lady_arrival_1",
       "type": "Arrival",
       "textDisplayOnly": true,
-      "pay": {
-        "roll": 1,
-        "forced": true
-      },
       "run": [
+        {
+          "action": "roll_dice",
+          "value": 1,
+          "roll_mode": "at_least",
+          "rollMode": "at_least",
+          "min_count": 1,
+          "minCount": 1
+        },
         {
           "action": "buff",
           "target": "self",
-          "atk": 2,
-          "hp": 2,
+          "atk": "floor_div(context.dice_rolled + context.roll_gold_count, 2)",
+          "hp": "ceil_div(context.dice_rolled + context.roll_gold_count, 2)",
           "permanent": true
+        },
+        {
+          "if": "context.dice_rolled + context.roll_gold_count >= 15",
+          "then": [
+            {
+              "action": "add_status",
+              "target": "self",
+              "status": "Flash"
+            }
+          ]
         }
       ],
       "text": "Roll(1+): Gain +X/+Y. If the sum of X and Y is 15 or more, gain Flash. X equal to gold in the roll result plus the dice used in the roll divide by 2. (rounded down) Y equal to gold in the roll result plus the dice used in the roll divide by 2. (rounded up)"
     }
   ],
+  "effect": "Roll(1+): Gain +X/+Y. If the sum of X and Y is 15 or more, gain Flash. X equal to gold in the roll result plus the dice used in the roll divide by 2. (rounded down) Y equal to gold in the roll result plus the dice used in the roll divide by 2. (rounded up)",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1x98wh2:455",
+    "abilitiesHash": "16wcc1e:764",
     "nodes": [
-      {
-        "id": "event_mxgtenlk_3829",
-        "kind": "event",
-        "x": 32,
-        "y": 128,
-        "data": {
-          "abilityId": "jackpot_lady_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Roll(1+): Gain +X/+Y.  If the sum of X and Y is 15 or more, gain Flash. X equal to gold in the roll result plus the dice used in the roll divide by 2. (rounded down) Y equal to gold in the roll result plus the dice used in the roll divide by 2. (rounded up)"
-        }
-      },
-      {
-        "id": "pay_mxgtenlk_3830",
-        "kind": "pay",
-        "x": 416,
-        "y": 48,
-        "data": {
-          "costType": "roll",
-          "amount": 1
-        }
-      },
-      {
-        "id": "action_mxgtenlk_3832",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "buff",
-          "atk": 2,
-          "hp": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"jackpot_lady_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"pay","data":{"costType":"roll","rollMode":"at_least"}},
+      {"id":"n2","kind":"math_expr"},
+      {"id":"n3","kind":"math_expr","data":{"mathOp":"ceil_div","valB":"2"}},
+      {"id":"n4","kind":"math_expr","data":{"mathOp":"floor_div","valB":"2"}},
+      {"id":"n5","kind":"action","data":{"actionType":"buff"}},
+      {"id":"n6","kind":"cond_compare","data":{"op":">=","right":"15"}},
+      {"id":"n7","kind":"control_if"},
+      {"id":"n8","kind":"action","data":{"actionType":"add_status","status":"Flash"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgtenlk_3829",
-        "fp": "execOut",
-        "to": "pay_mxgtenlk_3830",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgtenlk_3830",
-        "fp": "execOut",
-        "to": "action_mxgtenlk_3832",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n1","countOut","n2","valIn1"],
+      ["n1","rollGoldOut","n2","valIn2"],
+      ["n2","varOut","n3","valIn1"],
+      ["n2","varOut","n4","valIn1"],
+      ["n4","varOut","n5","atkIn"],
+      ["n3","varOut","n5","hpIn"],
+      ["n1","execOut","n5","execIn",1],
+      ["n2","varOut","n6","leftIn"],
+      ["n5","execOut","n7","execIn",1],
+      ["n6","boolOut","n7","condIn"],
+      ["n7","thenOut","n8","execIn",1],
+      ["n0","execOut","n1","execIn",1]
     ]
-  },
-  "effect": "Roll(1+): Gain +X/+Y. If the sum of X and Y is 15 or more, gain Flash. X equal to gold in the roll result plus the dice used in the roll divide by 2. (rounded down) Y equal to gold in the roll result plus the dice used in the roll divide by 2. (rounded up)"
+  }
 }

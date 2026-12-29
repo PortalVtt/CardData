@@ -14,15 +14,30 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/9762300830132867856/5A828CBF86076F08FBF031564C10503CFFBA0808/",
   "abilities": [
     {
-      "id": "shadow_breaker_arrival_1",
-      "type": "Arrival",
-      "textDisplayOnly": true,
+      "id": "shadow_breaker_demise_2",
+      "type": "Demise",
       "run": [
         {
           "action": "damage",
-          "target": {
-            "select": "any_ally",
-            "where": "target.instanceId != source.instanceId",
+          "target": "enemy_in_lane",
+          "value": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22exclude_self%22%3Atrue%2C%22rules%22%3A%5B%7B%22kind%22%3A%22property%22%2C%22prop%22%3A%22ability_category%22%2C%22op%22%3A%22eq%22%2C%22value%22%3A%22Demise%22%7D%5D%7D')"
+        }
+      ],
+      "text": "Deal X damage to an enemy card in this lane. X is equal to the number of cards that have (Demise) effects in your SY (except this card).",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "shadow_breaker_arrival_1",
+      "type": "Arrival",
+      "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'pool=__POOL_URL:%7B%22type%22%3A%22unit%22%2C%22exclude_self%22%3Atrue%2C%22rules%22%3A%5B%7B%22kind%22%3A%22property%22%2C%22prop%22%3A%22ability_category%22%2C%22op%22%3A%22eq%22%2C%22value%22%3A%22Demise%22%7D%5D%7D') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_my8wrosd_0_n6l",
+          "mode": "target",
+          "exactCount": true,
+          "targetSelector": {
+            "select": "all_allies",
+            "where": "target.type == 'UNIT' and target.instanceId != source.instanceId",
             "target_spec": {
               "scope": {
                 "side": "ally",
@@ -42,166 +57,72 @@
                 }
               },
               "pick": {
-                "policy": "player",
-                "count": 1
+                "policy": "all"
               },
               "order": {}
-            }
-          },
-          "value": 1
+            },
+            "type": "unit",
+            "rules": [
+              {
+                "kind": "property",
+                "prop": "ability_category",
+                "op": "eq",
+                "value": "Demise"
+              }
+            ]
+          }
         }
       ],
-      "text": "Target another allied unit with a cost of 3 or less that has (Demise) effects, then activate a (Demise) effect of it."
-    },
-    {
-      "id": "shadow_breaker_demise_2",
-      "type": "Demise",
-      "textDisplayOnly": true,
       "run": [
         {
-          "action": "damage",
-          "target": "enemy_in_lane",
-          "value": "commander.scrapyard_count"
+          "action": "activate_arrival",
+          "target": "target",
+          "ability_category": "Demise",
+          "lane_mode": "auto_select_if_lane_effect",
+          "lane_filter": [
+            {
+              "kind": "same_lane"
+            }
+          ]
         }
       ],
-      "text": "Deal X damage to an enemy card in this lane. X is equal to the number of cards that have (Demise) effects in your SY (except this card)."
+      "text": "Target another allied unit with a cost of 3 or less that has (Demise) effects, then activate a (Demise) effect of it.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "ja3rw1:826",
+    "abilitiesHash": "7v34dr:1623",
     "nodes": [
-      {
-        "id": "event_mxgsnzvh_37076",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "abilityId": "shadow_breaker_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Target another allied unit with a cost of 3 or less that has (Demise) effects, then activate a (Demise) effect of it."
-        }
-      },
-      {
-        "id": "action_mxgsnzvh_37077",
-        "kind": "action",
-        "x": 832,
-        "y": 160,
-        "data": {
-          "actionType": "activate_demise",
-          "target": "any_ally",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "target_select_mxgsnzvh_37079",
-        "kind": "target_select",
-        "x": 32,
-        "y": 288,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "player",
-              "count": 1
-            },
-            "filter": {
-              "exclude": {
-                "self": true
-              }
-            }
-          }
-        }
-      },
-      {
-        "id": "filter_mxgsnzvh_37080",
-        "kind": "filter",
-        "x": 448,
-        "y": 272,
-        "data": {
-          "filterOp": "exclude"
-        }
-      },
-      {
-        "id": "event_mxgsnzvh_37083",
-        "kind": "event",
-        "x": 32,
-        "y": 624,
-        "data": {
-          "abilityId": "shadow_breaker_demise_2",
-          "category": "Demise",
-          "text": "(Demise) Deal X damage to an enemy card in this lane. X is equal to the number of cards that have (Demise) effects in your SY (except this card)."
-        }
-      },
-      {
-        "id": "action_mxgsnzvh_37084",
-        "kind": "action",
-        "x": 416,
-        "y": 720,
-        "data": {
-          "actionType": "damage",
-          "value": "commander.scrapyard_count",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "board_data_mxgsnzvh_37086",
-        "kind": "board_data",
-        "x": 32,
-        "y": 880,
-        "data": {
-          "field": "commander.scrapyard_count"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"shadow_breaker_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"filter":{"exclude":{"self":true}},"pick":{"policy":"all"}}}},
+      {"id":"n2","kind":"filter","data":{"filterOp":"exclude","excludeTarget":"self"}},
+      {"id":"n3","kind":"event","data":{"category":"Demise","abilityId":"shadow_breaker_demise_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n4","kind":"action","data":{"actionType":"damage","count":"commander.scrapyard_count"}},
+      {"id":"n5","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my8wrosd_0_n6l","mode":"target","target":"any_enemy","minCount":1,"maxCount":1,"exactCount":true}],"useDynamicInputs":true}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"keyword","propKind":"ability_category","abilityCat":"Demise"}},
+      {"id":"n7","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n8","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"type","excludeTarget":"self"}},
+      {"id":"n10","kind":"action","data":{"actionType":"activate_arrival","abilityCategory":"Demise","laneMode":"auto_select_if_lane_effect"}},
+      {"id":"n11","kind":"lane_filter","data":{"laneUiMode":"relative"}},
+      {"id":"n12","kind":"zone_read","data":{"zones":["SCRAPYARD"]}}
     ],
     "edges": [
-      {
-        "from": "event_mxgsnzvh_37076",
-        "fp": "execOut",
-        "to": "action_mxgsnzvh_37077",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_mxgsnzvh_37079",
-        "fp": "targetOut",
-        "to": "filter_mxgsnzvh_37080",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_mxgsnzvh_37080",
-        "fp": "targetOut",
-        "to": "action_mxgsnzvh_37077",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgsnzvh_37083",
-        "fp": "execOut",
-        "to": "action_mxgsnzvh_37084",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_mxgsnzvh_37086",
-        "fp": "varOut",
-        "to": "action_mxgsnzvh_37084",
-        "tp": "valIn"
-      }
+      ["n0","execOut","n5","execIn",1],
+      ["n1","targetOut","n5","targetIn"],
+      ["n6","filterOut","n2","filterIn"],
+      ["n8","varOut","n7","leftIn"],
+      ["n7","boolOut","n0","condIn"],
+      ["n9","filterOut","n8","filterIn"],
+      ["n2","filterOut","n9","filterIn"],
+      ["n5","execOut","n10","execIn",1],
+      ["n5","targetOut","n10","targetIn"],
+      ["n11","laneOut","n10","laneIn"],
+      ["n12","varOut","n4","valIn"],
+      ["n3","execOut","n4","execIn",1],
+      ["n2","filterOut","n12","filterIn"],
+      ["n9","filterOut","n1","filterIn"]
     ]
-  },
-  "effect": "Target another allied unit with a cost of 3 or less that has (Demise) effects, then activate a (Demise) effect of it. Deal X damage to an enemy card in this lane. X is equal to the number of cards that have (Demise) effects in your SY (except this card)."
+  }
 }

@@ -11,23 +11,57 @@
   "abilities": [
     {
       "id": "blood_nest_reaction_1",
-      "type": "Reaction",
+      "type": "Passive",
       "trigger": "EndOfTurn",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "counter",
-          "target": "all_allies",
+          "target": {
+            "select": "all_units",
+            "where": "target.type == 'BUILDING'",
+            "target_spec": {
+              "scope": {
+                "side": "any",
+                "kinds": [
+                  "building"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "lane_filter": [
+              {
+                "kind": "same_lane"
+              }
+            ],
+            "name": "Blood Ova",
+            "name_mode": "name_exact"
+          },
           "value": 1
         }
       ],
-      "text": "At the end of the turn, add 1 counter to all Blood Ovas in this lane."
+      "text": "At the end of the turn, add 1 counter to all Blood Ovas in this lane.",
+      "textDisplayOnly": true
     },
     {
       "id": "blood_nest_reaction_2",
-      "type": "Reaction",
+      "type": "Passive",
       "trigger": "Deploy",
-      "textDisplayOnly": true,
+      "triggerFilterLane": "same",
+      "triggerFilter": {
+        "card_names": [
+          "Blood Ova"
+        ]
+      },
       "run": [
         {
           "action": "counter",
@@ -36,146 +70,76 @@
         }
       ],
       "text": "When Blood Ova is deployed in this lane, add 1 counter to it.",
-      "triggerFilterType": "unit",
-      "triggerFilterName": "Blood Ova"
+      "textDisplayOnly": true
     },
     {
       "id": "blood_nest_passive_3",
       "type": "Passive",
-      "textDisplayOnly": true,
       "aura": {
-        "target": "all_allies_in_lane",
+        "target": {
+          "select": "all_units",
+          "where": "target.type == 'BUILDING'",
+          "target_spec": {
+            "scope": {
+              "side": "any",
+              "kinds": [
+                "building"
+              ],
+              "zones": [
+                "board"
+              ]
+            },
+            "lane": {
+              "kind": "any"
+            },
+            "filter": {},
+            "pick": {
+              "policy": "all"
+            },
+            "order": {}
+          },
+          "lane_filter": [
+            {
+              "kind": "same_lane"
+            }
+          ],
+          "name": "Blood Ova",
+          "name_mode": "name_exact"
+        },
         "atk": 0,
         "hp": 0,
         "subMode": "damage_mod",
         "damageModKind": "reduce_all",
         "damageModValue": 2
       },
-      "text": "At the end of the turn, add 1 counter to all Blood Ovas in this lane."
-    },
-    {
-      "id": "blood_nest_passive_4",
-      "type": "Passive",
-      "text": "When Blood Ova is deployed in this lane, add 1 counter to it."
-    },
-    {
-      "id": "blood_nest_passive_5",
-      "type": "Passive",
-      "text": "All Blood Ovas in this lane take less damage by 2."
+      "text": "At the end of the turn, add 1 counter to all Blood Ovas in this lane.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "o0wy9q:805",
+    "abilitiesHash": "csiemg:1345",
     "nodes": [
-      {
-        "id": "event_mxgt0a6d_61822",
-        "kind": "event",
-        "x": 32,
-        "y": 64,
-        "data": {
-          "abilityId": "blood_nest_reaction_1",
-          "category": "Reaction",
-          "trigger": "EndOfTurn",
-          "text": "(Passive) At the end of the turn, add 1 counter to all Blood Ovas in this lane."
-        }
-      },
-      {
-        "id": "action_mxgt0a6d_61823",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "counter",
-          "target": "all_allies",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgt0a6d_61825",
-        "kind": "event",
-        "x": 32,
-        "y": 400,
-        "data": {
-          "abilityId": "blood_nest_reaction_2",
-          "category": "Reaction",
-          "trigger": "Deploy",
-          "triggerFilterName": "Blood Ova",
-          "triggerFilterType": "unit",
-          "text": "(Passive) When Blood Ova is deployed in this lane, add 1 counter to it."
-        }
-      },
-      {
-        "id": "action_mxgt0a6d_61826",
-        "kind": "action",
-        "x": 416,
-        "y": 432,
-        "data": {
-          "actionType": "counter",
-          "target": "deployed_card",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgt0a6d_61829",
-        "kind": "event",
-        "x": 32,
-        "y": 880,
-        "data": {
-          "abilityId": "blood_nest_passive_3",
-          "category": "Passive",
-          "text": "(Passive) All Blood Ovas in this lane take less damage by 2."
-        }
-      },
-      {
-        "id": "aura_mxgt0a6d_61830",
-        "kind": "aura",
-        "x": 416,
-        "y": 832,
-        "data": {
-          "subMode": "damage_mod",
-          "target": "all_allies_in_lane",
-          "damageModValue": 2
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"blood_nest_reaction_1","category":"Passive","trigger":"EndOfTurn","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"counter","target":"all_allies"}},
+      {"id":"n2","kind":"event","data":{"abilityId":"blood_nest_reaction_2","category":"Passive","trigger":"Deploy","triggerFilterLane":"same","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n3","kind":"action","data":{"actionType":"counter","target":"deployed_card"}},
+      {"id":"n4","kind":"event","data":{"abilityId":"blood_nest_passive_3","category":"Passive","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n5","kind":"aura","data":{"subMode":"damage_mod","target":"all_allies_in_lane","atk":0,"hp":0,"damageModKind":"reduce_all","damageModValue":2,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","value":1}},
+      {"id":"n6","kind":"target_select","data":{"targetSpec":{"scope":{"side":"any","kinds":["building"]},"pick":{"policy":"all"}}}},
+      {"id":"n7","kind":"lane_filter","data":{"laneUiMode":"relative"}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact","nameText":"Blood Ova"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgt0a6d_61822",
-        "fp": "execOut",
-        "to": "action_mxgt0a6d_61823",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt0a6d_61825",
-        "fp": "execOut",
-        "to": "action_mxgt0a6d_61826",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt0a6d_61825",
-        "fp": "targetOut",
-        "to": "action_mxgt0a6d_61826",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgt0a6d_61829",
-        "fp": "execOut",
-        "to": "aura_mxgt0a6d_61830",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n2","execOut","n3","execIn",1],
+      ["n2","targetOut","n3","targetIn"],
+      ["n4","execOut","n5","execIn",1],
+      ["n6","targetOut","n1","targetIn"],
+      ["n7","laneOut","n6","laneIn"],
+      ["n8","filterOut","n6","filterIn"],
+      ["n8","filterOut","n2","filterIn"],
+      ["n6","targetOut","n5","targetIn"]
     ]
-  },
-  "effect": "At the end of the turn, add 1 counter to all Blood Ovas in this lane. When Blood Ova is deployed in this lane, add 1 counter to it. All Blood Ovas in this lane take less damage by 2."
+  }
 }

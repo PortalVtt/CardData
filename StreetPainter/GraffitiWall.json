@@ -19,14 +19,23 @@
     {
       "id": "graffiti_wall_action_1",
       "type": "Action",
-      "textDisplayOnly": true,
       "zone_move": {
         "from": "Hand"
       },
       "pay": {
-        "cost": 1,
+        "cost": "target_stat('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'cost', 'sum')",
         "forced": true
       },
+      "require": "commander.unused_dice_count >= 2",
+      "ui_steps": [
+        {
+          "id": "sec_my95raa2_0_wum",
+          "mode": "pay",
+          "title": "Hand,Cost: Deploy this card to an enemy side of the battlefield.",
+          "costType": "X",
+          "amountExpr": "target_stat('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'cost', 'sum')"
+        }
+      ],
       "run": [
         {
           "action": "deploy",
@@ -36,12 +45,12 @@
           "soft_deploy": false
         }
       ],
-      "text": "Hand,Cost: Deploy this card to an enemy side of the battlefield."
+      "text": "Hand,Cost: Deploy this card to an enemy side of the battlefield.",
+      "textDisplayOnly": true
     },
     {
       "id": "graffiti_wall_demise_2",
       "type": "Demise",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "draw",
@@ -49,130 +58,52 @@
           "value": 1
         },
         {
-          "action": "damage",
-          "target": "enemy_hand",
+          "action": "search",
+          "step_id": "sec_my95sp8w_0_ija",
+          "responder": "enemy",
+          "from_owner": "enemy",
+          "from_zone": "HAND",
+          "to_zone": "NONE",
           "value": 1
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "DECK",
+          "deck_position": "shuffle"
         }
       ],
-      "text": "The enemy draws a card, then they shuffle a card from their hand into the Deck."
+      "text": "The enemy draws a card, then they shuffle a card from their hand into the Deck.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "b4ecjd:594",
+    "abilitiesHash": "3f0dld:1424",
     "nodes": [
-      {
-        "id": "event_mxgtgewz_12476",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "category": "Action",
-          "fromZone": "Hand",
-          "text": "(Action) Hand,Cost: Deploy this card to an enemy side of the battlefield.",
-          "abilityId": "graffiti_wall_action_1"
-        }
-      },
-      {
-        "id": "pay_mxgtgewz_12477",
-        "kind": "pay",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "costType": "cost",
-          "amount": 1
-        }
-      },
-      {
-        "id": "action_mxgtgewz_12479",
-        "kind": "action",
-        "x": 800,
-        "y": 48,
-        "data": {
-          "actionType": "deploy",
-          "deploySource": "self",
-          "toSide": "enemy",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgtgewz_12481",
-        "kind": "event",
-        "x": 32,
-        "y": 432,
-        "data": {
-          "category": "Demise",
-          "text": "(Demise) The enemy draws a card, then they shuffle a card from their hand into the Deck.",
-          "abilityId": "graffiti_wall_demise_2"
-        }
-      },
-      {
-        "id": "action_mxgtgewz_12482",
-        "kind": "action",
-        "x": 416,
-        "y": 416,
-        "data": {
-          "actionType": "draw",
-          "player": "enemy",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgtgewz_12484",
-        "kind": "action",
-        "x": 800,
-        "y": 416,
-        "data": {
-          "actionType": "move_to_deck",
-          "target": "enemy_hand",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"graffiti_wall_action_1","category":"Action","fromZone":"Hand","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"deploy","deploySource":"self","toZone":"BATTLEFIELD","toSide":"enemy"}},
+      {"id":"n2","kind":"event","data":{"abilityId":"graffiti_wall_demise_2","category":"Demise","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n3","kind":"action","data":{"actionType":"draw","value":1,"player":"enemy"}},
+      {"id":"n4","kind":"ui_modal","data":{"modalAction":"open","title":"Hand,Cost: Deploy this card to an enemy side of the battlefield.","sections":[{"id":"sec_my95raa2_0_wum","mode":"pay"}],"useDynamicInputs":true}},
+      {"id":"n5","kind":"target_read","data":{"readVariant":"value","prop":"cost"}},
+      {"id":"n6","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n7","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my95sp8w_0_ija","mode":"search","fromZone":"HAND","fromZones":["HAND"],"amountExpr":1}],"responder":"enemy"}},
+      {"id":"n8","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}},
+      {"id":"n9","kind":"cond_compare","data":{"op":">=","right":"2"}},
+      {"id":"n10","kind":"board_data","data":{"field":"commander.unused_dice_count"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgtgewz_12476",
-        "fp": "execOut",
-        "to": "pay_mxgtgewz_12477",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgtgewz_12477",
-        "fp": "execOut",
-        "to": "action_mxgtgewz_12479",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgtgewz_12481",
-        "fp": "execOut",
-        "to": "action_mxgtgewz_12482",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtgewz_12482",
-        "fp": "execOut",
-        "to": "action_mxgtgewz_12484",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n2","execOut","n3","execIn",1],
+      ["n0","execOut","n4","execIn",1],
+      ["n5","varOut","n4","valIn"],
+      ["n6","targetOut","n5","targetIn"],
+      ["n4","execOut","n1","execIn",1],
+      ["n3","execOut","n7","execIn",1],
+      ["n7","execOut","n8","execIn",1],
+      ["n7","targetOut","n8","targetIn"],
+      ["n9","boolOut","n0","condIn"],
+      ["n10","varOut","n9","leftIn"]
     ]
-  },
-  "effect": "Hand,Cost: Deploy this card to an enemy side of the battlefield. The enemy draws a card, then they shuffle a card from their hand into the Deck."
+  }
 }

@@ -12,147 +12,96 @@
     {
       "id": "called_by_the_grave_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
       "pay": {
-        "cost": 1,
+        "cost": "X",
         "forced": true
       },
+      "ui_steps": [
+        {
+          "id": "sec_my8xri8r_0_nc7",
+          "mode": "pay",
+          "costType": "X",
+          "amountExpr": "X"
+        }
+      ],
       "run": [
         {
           "action": "search",
+          "step_id": "sec_search_3",
           "from_zone": "SCRAPYARD",
           "to_zone": "NONE",
           "value": 1,
           "search_pool": {
-            "type": "unit"
+            "max_cost": "X",
+            "type": "unit",
+            "rules": [
+              {
+                "kind": "property",
+                "prop": "ability_category",
+                "op": "eq",
+                "value": "Demise"
+              }
+            ]
           }
+        },
+        {
+          "action": "open_ui_modal",
+          "modalId": "ui_modal_my8xxin1_1660",
+          "uiSteps": [
+            {
+              "id": "sec_my8xxlki_0_svc",
+              "mode": "lane"
+            }
+          ],
+          "midChain": true
+        },
+        {
+          "action": "activate_arrival",
+          "target": "searched_cards",
+          "ability_category": "Demise",
+          "lane_mode": "auto_select_if_lane_effect",
+          "lane_filter": [
+            {
+              "kind": "lane_index",
+              "laneIndex": "context.selected_lane - 1"
+            }
+          ]
         },
         {
           "action": "move_zone",
           "target": "searched_cards",
           "to_zone": "VOID"
-        },
-        {
-          "action": "damage",
-          "target": "searched_cards",
-          "value": 1
         }
       ],
-      "text": "Cost(X): Target a unit with X cost in your SY. Void it, then active the (Demise) effect of it. (You can target any lane for a lane condition effect)"
+      "text": "Cost(X): Target a unit with X cost in your SY. Void it, then active the (Demise) effect of it. (You can target any lane for a lane condition effect)",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "12t610o:494",
+    "abilitiesHash": "14zyprp:984",
     "nodes": [
-      {
-        "id": "event_mxgso1se_37650",
-        "kind": "event",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "abilityId": "called_by_the_grave_play_1",
-          "category": "Play",
-          "text": "Cost(X): Target a unit with X cost in your SY. Void it, then active the (Demise) effect of it. (You can target any lane for a lane condition effect)"
-        }
-      },
-      {
-        "id": "pay_mxgso1se_37651",
-        "kind": "pay",
-        "x": 416,
-        "y": 48,
-        "data": {
-          "costType": "cost",
-          "amount": 1
-        }
-      },
-      {
-        "id": "action_mxgso1se_37653",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolType": "unit",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgso1sf_37655",
-        "kind": "action",
-        "x": 1184,
-        "y": 48,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
-          "toZone": "VOID"
-        }
-      },
-      {
-        "id": "action_mxgso1sf_37658",
-        "kind": "action",
-        "x": 1568,
-        "y": 80,
-        "data": {
-          "actionType": "activate_demise",
-          "target": "searched_cards",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"called_by_the_grave_play_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"id":"sec_search_3","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"max"}]}},
+      {"id":"n2","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n3","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"VOID","costDelta":0,"value":1}},
+      {"id":"n4","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my8xri8r_0_nc7","mode":"pay"}]}},
+      {"id":"n5","kind":"filter","data":{"filterOp":"keyword","propKind":"ability_category","abilityCat":"Demise"}},
+      {"id":"n6","kind":"action","data":{"actionType":"activate_arrival","abilityCategory":"Demise","laneMode":"auto_select_if_lane_effect"}},
+      {"id":"ui_modal_my8xxin1_1660","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my8xxlki_0_svc","mode":"lane"}]}}
     ],
     "edges": [
-      {
-        "from": "event_mxgso1se_37650",
-        "fp": "execOut",
-        "to": "pay_mxgso1se_37651",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgso1se_37651",
-        "fp": "execOut",
-        "to": "action_mxgso1se_37653",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso1se_37653",
-        "fp": "execOut",
-        "to": "action_mxgso1sf_37655",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso1se_37653",
-        "fp": "targetOut",
-        "to": "action_mxgso1sf_37655",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgso1sf_37655",
-        "fp": "execOut",
-        "to": "action_mxgso1sf_37658",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso1se_37653",
-        "fp": "targetOut",
-        "to": "action_mxgso1sf_37658",
-        "tp": "targetIn"
-      }
+      ["n2","filterOut","n1","filterIn"],
+      ["n1","targetOut","n3","targetIn"],
+      ["n0","execOut","n4","execIn",1],
+      ["n4","execOut","n1","execIn",1],
+      ["n5","filterOut","n2","filterIn"],
+      ["n1","targetOut","n6","targetIn"],
+      ["n6","execOut","n3","execIn",1],
+      ["n4","varOut","n1","maxCostIn"],
+      ["n1","execOut","ui_modal_my8xxin1_1660","execIn",1],
+      ["ui_modal_my8xxin1_1660","execOut","n6","execIn",1],
+      ["ui_modal_my8xxin1_1660","laneOut","n6","laneIn"]
     ]
-  },
-  "effect": "Cost(X): Target a unit with X cost in your SY. Void it, then active the (Demise) effect of it. (You can target any lane for a lane condition effect)"
+  }
 }
