@@ -41,13 +41,17 @@
     },
     {
       "id": "assault_platform_reaction_2",
-      "type": "Reaction",
-      "trigger": "Strike(Before)",
+      "type": "Unique",
+      "trigger": "Ignite",
       "textDisplayOnly": true,
       "run": [
         {
           "action": "buff",
-          "target": "any_ally",
+          "target": {
+            "select": "any_ally",
+            "type": "unit",
+            "pick_policy": "player"
+          },
           "atk": 2,
           "hp": 0,
           "permanent": true
@@ -58,12 +62,10 @@
           "status": "Haste"
         }
       ],
-      "text": "Ignite: Target an allied unit, it gains +2/+0 and Haste"
-    },
-    {
-      "id": "assault_platform_unique_3",
-      "type": "Unique",
-      "text": "Ignite: Target an allied unit, it gains +2/+0 and Haste"
+      "text": "Ignite: Target an allied unit, it gains +2/+0 and Haste",
+      "zone_move": {
+        "from": "Reserve"
+      }
     },
     {
       "id": "assault_platform_unique_4",
@@ -73,198 +75,20 @@
     {
       "id": "assault_platform_passive_5",
       "type": "Passive",
-      "text": "Reserve: Move this card to the leftmost as possible."
+      "text": "Reserve: Move this card to the leftmost as possible.",
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "leftmostReserve": true
+        }
+      }
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "5b1njx:853",
-    "nodes": [
-      {
-        "id": "event_mxgt0iga_64504",
-        "kind": "event",
-        "x": 800,
-        "y": 96,
-        "data": {
-          "abilityId": "assault_platform_play_1",
-          "category": "Play",
-          "text": "(Unique) This card can only be placed in your reserve by replacing a Passenger Platform from your reserve (send it to SY).",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "cond_compare_mxgt0iga_64505",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 96,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "let_var_mxgt0iga_64507",
-        "kind": "let_var",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "builderMode": "raw",
-          "leftOperand": "source.atk",
-          "mathOp": "none",
-          "rightOperand": "1",
-          "scaleOperand": "2",
-          "formula": "board.ally.count_name('Passenger Platform')"
-        }
-      },
-      {
-        "id": "action_mxgt0iga_64509",
-        "kind": "action",
-        "x": 1184,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "RESERVE",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolNameContains": "Passenger Platform",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt0iga_64511",
-        "kind": "action",
-        "x": 1568,
-        "y": 48,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "RESERVE",
-          "toZone": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "action_mxgt0iga_64514",
-        "kind": "action",
-        "x": 1952,
-        "y": 48,
-        "data": {
-          "actionType": "move_zone",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "RESERVE",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "event_mxgt0iga_64516",
-        "kind": "event",
-        "x": 32,
-        "y": 544,
-        "data": {
-          "abilityId": "assault_platform_reaction_2",
-          "category": "Reaction",
-          "trigger": "Strike(Before)",
-          "text": "(Unique) Ignite: Target an allied unit, it gains +2/+0 and Haste"
-        }
-      },
-      {
-        "id": "action_mxgt0igb_64517",
-        "kind": "action",
-        "x": 416,
-        "y": 448,
-        "data": {
-          "actionType": "buff",
-          "target": "any_ally",
-          "atk": 2,
-          "hp": 0,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt0igb_64519",
-        "kind": "action",
-        "x": 800,
-        "y": 512,
-        "data": {
-          "actionType": "add_status",
-          "target": "last_target",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "cond_compare_mxgt0iga_64505",
-        "fp": "boolOut",
-        "to": "event_mxgt0iga_64504",
-        "tp": "condIn"
-      },
-      {
-        "from": "let_var_mxgt0iga_64507",
-        "fp": "varOut",
-        "to": "cond_compare_mxgt0iga_64505",
-        "tp": "leftIn"
-      },
-      {
-        "from": "event_mxgt0iga_64504",
-        "fp": "execOut",
-        "to": "action_mxgt0iga_64509",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt0iga_64509",
-        "fp": "execOut",
-        "to": "action_mxgt0iga_64511",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt0iga_64509",
-        "fp": "targetOut",
-        "to": "action_mxgt0iga_64511",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgt0iga_64511",
-        "fp": "execOut",
-        "to": "action_mxgt0iga_64514",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt0iga_64516",
-        "fp": "execOut",
-        "to": "action_mxgt0igb_64517",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt0igb_64517",
-        "fp": "execOut",
-        "to": "action_mxgt0igb_64519",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Ignite: Target an allied unit, it gains +2/+0 and Haste This card can only be placed in your reserve by replacing a Passenger Platform from your reserve (send it to SY). Reserve: Move this card to the leftmost as possible."
 }

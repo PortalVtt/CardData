@@ -24,17 +24,25 @@
       ],
       "textDisplayOnly": true,
       "pay": {
-        "cost": 1,
-        "forced": true
+        "cost": "X"
       },
       "run": [
         {
-          "action": "counter",
+          "action": "add_status",
           "target": "self",
-          "value": "-board.total_paid"
+          "status": "Decay",
+          "value": "X * (-1)"
         }
       ],
-      "text": "Innate,Cost(X): Subtract X Decay from this card."
+      "text": "Innate,Cost(X): Subtract X Decay from this card.",
+      "ui_steps": [
+        {
+          "id": "decay_x",
+          "mode": "pay",
+          "costType": "X",
+          "amountExpr": "X"
+        }
+      ]
     },
     {
       "id": "statue_of_osiris_demise_2",
@@ -44,126 +52,29 @@
         {
           "action": "transform",
           "target": "self",
-          "into_card_id": "Osiris Underworld Keeper",
-          "deploy": true
+          "into_card_id": "Osiris Underworld Keeper"
+        },
+        {
+          "if": "context.destroyed_by_decay == 1",
+          "then": [
+            {
+              "action": "deploy",
+              "target": "transformed_cards",
+              "to_zone": "BATTLEFIELD",
+              "soft_deploy": false
+            }
+          ],
+          "else": [
+            {
+              "action": "move_zone",
+              "target": "transformed_cards",
+              "to_zone": "HAND"
+            }
+          ]
         }
       ],
       "text": "Transform this card to Osiris Underworld Keeper, then if this card is destroyed by decay, deploy it. Otherwise, add this card to your hand."
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "10vh4jf:601",
-    "nodes": [
-      {
-        "id": "event_mxgspcjd_47144",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "statue_of_osiris_action_1",
-          "category": "Action",
-          "flags": [
-            "Innate"
-          ],
-          "text": "(Action) Innate,Cost(X): Subtract X Decay from this card."
-        }
-      },
-      {
-        "id": "pay_mxgspcjd_47145",
-        "kind": "pay",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "costType": "cost",
-          "amount": 1
-        }
-      },
-      {
-        "id": "action_mxgspcjd_47147",
-        "kind": "action",
-        "x": 800,
-        "y": 176,
-        "data": {
-          "actionType": "counter",
-          "value": "-board.total_paid",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "let_var_mxgspcje_47149",
-        "kind": "let_var",
-        "x": 416,
-        "y": 368,
-        "data": {
-          "leftOperand": "-board.total_paid",
-          "mathOp": "none",
-          "rightOperand": "1",
-          "scaleOperand": "2",
-          "formula": "-board.total_paid"
-        }
-      },
-      {
-        "id": "event_mxgspcje_47151",
-        "kind": "event",
-        "x": 32,
-        "y": 672,
-        "data": {
-          "abilityId": "statue_of_osiris_demise_2",
-          "category": "Demise",
-          "text": "(Demise) Transform this card to Osiris Underworld Keeper, then if this card is destroyed by decay, deploy it.\nOtherwise, add this card to your hand."
-        }
-      },
-      {
-        "id": "action_mxgspcje_47152",
-        "kind": "action",
-        "x": 416,
-        "y": 656,
-        "data": {
-          "actionType": "transform",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoCardId": "Osiris Underworld Keeper",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "deployOnTransform": true
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgspcjd_47144",
-        "fp": "execOut",
-        "to": "pay_mxgspcjd_47145",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgspcjd_47145",
-        "fp": "execOut",
-        "to": "action_mxgspcjd_47147",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "let_var_mxgspcje_47149",
-        "fp": "varOut",
-        "to": "action_mxgspcjd_47147",
-        "tp": "valIn"
-      },
-      {
-        "from": "event_mxgspcje_47151",
-        "fp": "execOut",
-        "to": "action_mxgspcje_47152",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Innate,Cost(X): Subtract X Decay from this card. Transform this card to Osiris Underworld Keeper, then if this card is destroyed by decay, deploy it. Otherwise, add this card to your hand."
 }

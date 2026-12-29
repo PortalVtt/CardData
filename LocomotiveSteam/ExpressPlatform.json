@@ -41,8 +41,8 @@
     },
     {
       "id": "express_platform_reaction_2",
-      "type": "Reaction",
-      "trigger": "Strike(Before)",
+      "type": "Unique",
+      "trigger": "Ignite",
       "textDisplayOnly": true,
       "run": [
         {
@@ -51,12 +51,10 @@
           "value": 2
         }
       ],
-      "text": "Ignite: Draw 2 cards."
-    },
-    {
-      "id": "express_platform_unique_3",
-      "type": "Unique",
-      "text": "Ignite: Draw 2 cards."
+      "text": "Ignite: Draw 2 cards.",
+      "zone_move": {
+        "from": "Reserve"
+      }
     },
     {
       "id": "express_platform_unique_4",
@@ -66,173 +64,20 @@
     {
       "id": "express_platform_passive_5",
       "type": "Passive",
-      "text": "Reserve: Move this card to the leftmost as possible."
+      "text": "Reserve: Move this card to the leftmost as possible.",
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "leftmostReserve": true
+        }
+      }
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "1ayjah:729",
-    "nodes": [
-      {
-        "id": "event_mxgt0gy0_63937",
-        "kind": "event",
-        "x": 800,
-        "y": 96,
-        "data": {
-          "abilityId": "express_platform_play_1",
-          "category": "Play",
-          "text": "(Unique) This card can only be placed in your reserve by replacing a Transport Platform from your reserve (send it to SY).",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "cond_compare_mxgt0gy0_63938",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 96,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "let_var_mxgt0gy0_63940",
-        "kind": "let_var",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "builderMode": "raw",
-          "leftOperand": "source.atk",
-          "mathOp": "none",
-          "rightOperand": "1",
-          "scaleOperand": "2",
-          "formula": "board.ally.count_name('Transport Platform')"
-        }
-      },
-      {
-        "id": "action_mxgt0gy1_63942",
-        "kind": "action",
-        "x": 1184,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "RESERVE",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolNameContains": "Transport Platform",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt0gy1_63944",
-        "kind": "action",
-        "x": 1568,
-        "y": 48,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "RESERVE",
-          "toZone": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "action_mxgt0gy1_63947",
-        "kind": "action",
-        "x": 1952,
-        "y": 48,
-        "data": {
-          "actionType": "move_zone",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "RESERVE",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "event_mxgt0gy1_63949",
-        "kind": "event",
-        "x": 32,
-        "y": 464,
-        "data": {
-          "abilityId": "express_platform_reaction_2",
-          "category": "Reaction",
-          "trigger": "Strike(Before)",
-          "text": "(Unique) Ignite: Draw 2 cards."
-        }
-      },
-      {
-        "id": "action_mxgt0gy1_63950",
-        "kind": "action",
-        "x": 416,
-        "y": 448,
-        "data": {
-          "actionType": "draw",
-          "value": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "cond_compare_mxgt0gy0_63938",
-        "fp": "boolOut",
-        "to": "event_mxgt0gy0_63937",
-        "tp": "condIn"
-      },
-      {
-        "from": "let_var_mxgt0gy0_63940",
-        "fp": "varOut",
-        "to": "cond_compare_mxgt0gy0_63938",
-        "tp": "leftIn"
-      },
-      {
-        "from": "event_mxgt0gy0_63937",
-        "fp": "execOut",
-        "to": "action_mxgt0gy1_63942",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt0gy1_63942",
-        "fp": "execOut",
-        "to": "action_mxgt0gy1_63944",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt0gy1_63942",
-        "fp": "targetOut",
-        "to": "action_mxgt0gy1_63944",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgt0gy1_63944",
-        "fp": "execOut",
-        "to": "action_mxgt0gy1_63947",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt0gy1_63949",
-        "fp": "execOut",
-        "to": "action_mxgt0gy1_63950",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Ignite: Draw 2 cards. This card can only be placed in your reserve by replacing a Transport Platform from your reserve (send it to SY). Reserve: Move this card to the leftmost as possible."
 }

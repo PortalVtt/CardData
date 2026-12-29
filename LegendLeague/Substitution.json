@@ -18,12 +18,22 @@
           "action": "snapshot_data",
           "snapshot_key": "sub_cost",
           "snapshot_mode": "target_stats",
-          "metric": "cost"
+          "metric": "cost",
+          "target": "target"
         },
         {
-          "action": "damage",
-          "target": "any_ally",
-          "value": 1
+          "action": "snapshot_data",
+          "snapshot_key": "sub_lane",
+          "snapshot_mode": "target_stats",
+          "metric": "lane",
+          "target": "target"
+        },
+        {
+          "action": "move_zone",
+          "target": "target",
+          "to_zone": "DECK",
+          "to_side": "self",
+          "deck_position": "shuffle"
         },
         {
           "action": "search",
@@ -33,141 +43,37 @@
           "search_pool": {
             "group": "Legend League",
             "type": "unit",
-            "max_cost": "snapshot.sub_cost"
+            "min_cost": 2,
+            "max_cost": "snapshot.sub_cost.cost"
           }
         },
         {
           "action": "deploy",
           "target": "searched_cards",
           "to_zone": "BATTLEFIELD",
-          "soft_deploy": false
+          "soft_deploy": false,
+          "lane_filter": [
+            {
+              "kind": "lane_index",
+              "laneIndex": "snapshot.sub_lane.lane"
+            }
+          ]
         }
       ],
-      "text": "Shuffle an allied unit into your deck, then deploy a non-cost 1 Legend League unit with a cost equal to or lower than it to the same lane."
+      "text": "Shuffle an allied unit into your deck, then deploy a non-cost 1 Legend League unit with a cost equal to or lower than it to the same lane.",
+      "ui_steps": [
+        {
+          "id": "sub_pick",
+          "mode": "target",
+          "exactCount": true,
+          "targetSelector": {
+            "select": "any_ally",
+            "type": "unit",
+            "pick_policy": "player"
+          }
+        }
+      ]
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "1qdgray:614",
-    "nodes": [
-      {
-        "id": "event_mxgt0444_60058",
-        "kind": "event",
-        "x": 32,
-        "y": 48,
-        "data": {
-          "abilityId": "substitution_play_1",
-          "category": "Play",
-          "text": "Shuffle an allied unit into your deck, then deploy a non-cost 1 Legend League unit with a cost equal to or lower than it to the same lane."
-        }
-      },
-      {
-        "id": "snapshot_data_mxgt0444_60059",
-        "kind": "snapshot_data",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "snapshotKey": "sub_cost",
-          "snapshotMode": "target_stats",
-          "metric": "cost"
-        }
-      },
-      {
-        "id": "action_mxgt0444_60061",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "move_to_deck",
-          "target": "any_ally",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt0444_60063",
-        "kind": "action",
-        "x": 1184,
-        "y": 112,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Legend League",
-          "poolType": "unit",
-          "costFilterMode": "max",
-          "poolMaxCost": "snapshot.sub_cost",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "board_data_mxgt0444_60065",
-        "kind": "board_data",
-        "x": 800,
-        "y": 320,
-        "data": {
-          "field": "snapshot.sub_cost"
-        }
-      },
-      {
-        "id": "action_mxgt0444_60067",
-        "kind": "action",
-        "x": 1568,
-        "y": 144,
-        "data": {
-          "actionType": "deploy"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgt0444_60058",
-        "fp": "execOut",
-        "to": "snapshot_data_mxgt0444_60059",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "snapshot_data_mxgt0444_60059",
-        "fp": "execOut",
-        "to": "action_mxgt0444_60061",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt0444_60061",
-        "fp": "execOut",
-        "to": "action_mxgt0444_60063",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_mxgt0444_60065",
-        "fp": "varOut",
-        "to": "action_mxgt0444_60063",
-        "tp": "maxCostIn"
-      },
-      {
-        "from": "action_mxgt0444_60063",
-        "fp": "execOut",
-        "to": "action_mxgt0444_60067",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt0444_60063",
-        "fp": "targetOut",
-        "to": "action_mxgt0444_60067",
-        "tp": "targetIn"
-      }
-    ]
-  },
   "effect": "Shuffle an allied unit into your deck, then deploy a non-cost 1 Legend League unit with a cost equal to or lower than it to the same lane."
 }

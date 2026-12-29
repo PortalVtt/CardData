@@ -28,7 +28,8 @@
           "then": [
             {
               "action": "ignite",
-              "target": "self"
+              "target": "self",
+              "ignite_mode": "force_ignite"
             }
           ]
         }
@@ -37,8 +38,8 @@
     },
     {
       "id": "celestial_capricornus_ignite_2",
-      "type": "Reaction",
-      "trigger": "Strike(Before)",
+      "type": "Unique",
+      "trigger": "Ignite",
       "textDisplayOnly": true,
       "run": [
         {
@@ -58,207 +59,8 @@
           "to_side": "self"
         }
       ],
-      "text": "If you have at least 1 allied unit and 1 allied field on the battlefield (except this card), activate the (Unique) effect of this card. Ignite: Create 2 random Stellar Light \"Fragments\". Add it to your hand,"
-    },
-    {
-      "id": "celestial_capricornus_unique_3",
-      "type": "Unique",
       "text": "Ignite: Create 2 random Stellar Light \"Fragments\". Add it to your hand,"
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "81x1qa:1015",
-    "nodes": [
-      {
-        "id": "event_mxgtfomc_8587",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "abilityId": "celestial_capricornus_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) If you have at least 1 allied unit and 1 allied field on the battlefield (except this card), activate the (Unique) effect of this card. (Unique) Ignite: Create 2 random Stellar Light \"Fragments\". Add it to your hand,"
-        }
-      },
-      {
-        "id": "control_if_mxgtfomc_8588",
-        "kind": "control_if",
-        "x": 1184,
-        "y": 208,
-        "data": {
-          "condition": "board.ally.other_units >= 1 && board.ally.fields >= 1"
-        }
-      },
-      {
-        "id": "cond_logic_mxgtfomc_8590",
-        "kind": "cond_logic",
-        "x": 800,
-        "y": 400,
-        "data": {
-          "logicOp": "all"
-        }
-      },
-      {
-        "id": "cond_compare_mxgtfomc_8592",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 272,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "board_data_mxgtfomc_8594",
-        "kind": "board_data",
-        "x": 32,
-        "y": 288,
-        "data": {
-          "field": "board.ally.other_units"
-        }
-      },
-      {
-        "id": "cond_compare_mxgtfomc_8596",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 528,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "board_data_mxgtfomc_8598",
-        "kind": "board_data",
-        "x": 32,
-        "y": 528,
-        "data": {
-          "field": "board.ally.fields"
-        }
-      },
-      {
-        "id": "action_mxgtfomc_8600",
-        "kind": "action",
-        "x": 1568,
-        "y": 224,
-        "data": {
-          "actionType": "ignite",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgtfomc_8602",
-        "kind": "event",
-        "x": 32,
-        "y": 896,
-        "data": {
-          "abilityId": "celestial_capricornus_ignite_2",
-          "category": "Reaction",
-          "trigger": "Strike(Before)",
-          "text": "(Arrival) If you have at least 1 allied unit and 1 allied field on the battlefield (except this card), activate the (Unique) effect of this card. (Unique) Ignite: Create 2 random Stellar Light \"Fragments\". Add it to your hand,"
-        }
-      },
-      {
-        "id": "action_mxgtfomn_8603",
-        "kind": "action",
-        "x": 416,
-        "y": 848,
-        "data": {
-          "actionType": "create_token",
-          "value": 2,
-          "createMode": "pool",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgtfomn_8605",
-        "kind": "action",
-        "x": 800,
-        "y": 832,
-        "data": {
-          "actionType": "move_zone",
-          "toSide": "self",
-          "deckPosition": "bottom"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgtfomc_8587",
-        "fp": "execOut",
-        "to": "control_if_mxgtfomc_8588",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_logic_mxgtfomc_8590",
-        "fp": "boolOut",
-        "to": "control_if_mxgtfomc_8588",
-        "tp": "condIn"
-      },
-      {
-        "from": "cond_compare_mxgtfomc_8592",
-        "fp": "boolOut",
-        "to": "cond_logic_mxgtfomc_8590",
-        "tp": "condIn1"
-      },
-      {
-        "from": "board_data_mxgtfomc_8594",
-        "fp": "varOut",
-        "to": "cond_compare_mxgtfomc_8592",
-        "tp": "leftIn"
-      },
-      {
-        "from": "cond_compare_mxgtfomc_8596",
-        "fp": "boolOut",
-        "to": "cond_logic_mxgtfomc_8590",
-        "tp": "condIn2"
-      },
-      {
-        "from": "board_data_mxgtfomc_8598",
-        "fp": "varOut",
-        "to": "cond_compare_mxgtfomc_8596",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_mxgtfomc_8588",
-        "fp": "thenOut",
-        "to": "action_mxgtfomc_8600",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgtfomc_8602",
-        "fp": "execOut",
-        "to": "action_mxgtfomn_8603",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtfomn_8603",
-        "fp": "execOut",
-        "to": "action_mxgtfomn_8605",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtfomn_8603",
-        "fp": "targetOut",
-        "to": "action_mxgtfomn_8605",
-        "tp": "targetIn"
-      }
-    ]
-  },
   "effect": "If you have at least 1 allied unit and 1 allied field on the battlefield (except this card), activate the (Unique) effect of this card. Ignite: Create 2 random Stellar Light \"Fragments\". Add it to your hand,"
 }

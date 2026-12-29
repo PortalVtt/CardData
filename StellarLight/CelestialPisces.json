@@ -19,11 +19,12 @@
       "textDisplayOnly": true,
       "run": [
         {
-          "if": "board.ally.buildings >= 1",
+          "if": "board.ally.buildings > board.ally.count_name('Celestial Pisces') - 1",
           "then": [
             {
               "action": "ignite",
-              "target": "self"
+              "target": "self",
+              "ignite_mode": "force_ignite"
             }
           ]
         }
@@ -32,8 +33,8 @@
     },
     {
       "id": "celestial_pisces_ignite_2",
-      "type": "Reaction",
-      "trigger": "Strike(Before)",
+      "type": "Unique",
+      "trigger": "Ignite",
       "textDisplayOnly": true,
       "run": [
         {
@@ -49,160 +50,8 @@
           "to_side": "self"
         }
       ],
-      "text": "If allied building more than allied Celestial Pisces (except this card), activate the (Unique) effect of this card. Ignite: Create a Celestial Pisces. Add it to your hand."
-    },
-    {
-      "id": "celestial_pisces_unique_3",
-      "type": "Unique",
       "text": "Ignite: Create a Celestial Pisces. Add it to your hand."
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "1fmocdj:840",
-    "nodes": [
-      {
-        "id": "event_mxgtflqz_7953",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "abilityId": "celestial_pisces_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) If allied building more than allied Celestial Pisces (except this card), activate the (Unique) effect of this card. (Unique) Ignite: Create a Celestial Pisces. Add it to your hand."
-        }
-      },
-      {
-        "id": "control_if_mxgtflqz_7954",
-        "kind": "control_if",
-        "x": 800,
-        "y": 144,
-        "data": {
-          "condition": "board.ally.buildings >= 1"
-        }
-      },
-      {
-        "id": "cond_compare_mxgtflqz_7956",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 272,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "board_data_mxgtflqz_7958",
-        "kind": "board_data",
-        "x": 32,
-        "y": 288,
-        "data": {
-          "field": "board.ally.buildings"
-        }
-      },
-      {
-        "id": "action_mxgtflqz_7960",
-        "kind": "action",
-        "x": 1184,
-        "y": 160,
-        "data": {
-          "actionType": "ignite",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgtflqz_7962",
-        "kind": "event",
-        "x": 32,
-        "y": 640,
-        "data": {
-          "abilityId": "celestial_pisces_ignite_2",
-          "category": "Reaction",
-          "trigger": "Strike(Before)",
-          "text": "(Arrival) If allied building more than allied Celestial Pisces (except this card), activate the (Unique) effect of this card. (Unique) Ignite: Create a Celestial Pisces. Add it to your hand."
-        }
-      },
-      {
-        "id": "action_mxgtflqz_7963",
-        "kind": "action",
-        "x": 416,
-        "y": 592,
-        "data": {
-          "actionType": "create_token",
-          "value": 1,
-          "cardId": "Celestial Pisces",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgtflqz_7965",
-        "kind": "action",
-        "x": 800,
-        "y": 576,
-        "data": {
-          "actionType": "move_zone",
-          "toSide": "self",
-          "deckPosition": "bottom"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgtflqz_7953",
-        "fp": "execOut",
-        "to": "control_if_mxgtflqz_7954",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgtflqz_7956",
-        "fp": "boolOut",
-        "to": "control_if_mxgtflqz_7954",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_mxgtflqz_7958",
-        "fp": "varOut",
-        "to": "cond_compare_mxgtflqz_7956",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_mxgtflqz_7954",
-        "fp": "thenOut",
-        "to": "action_mxgtflqz_7960",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgtflqz_7962",
-        "fp": "execOut",
-        "to": "action_mxgtflqz_7963",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtflqz_7963",
-        "fp": "execOut",
-        "to": "action_mxgtflqz_7965",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtflqz_7963",
-        "fp": "targetOut",
-        "to": "action_mxgtflqz_7965",
-        "tp": "targetIn"
-      }
-    ]
-  },
   "effect": "If allied building more than allied Celestial Pisces (except this card), activate the (Unique) effect of this card. Ignite: Create a Celestial Pisces. Add it to your hand."
 }

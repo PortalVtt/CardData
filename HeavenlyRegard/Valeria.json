@@ -30,9 +30,11 @@
           "value": 1
         },
         {
-          "action": "damage",
+          "action": "move_zone",
           "target": "searched_cards",
-          "value": 1
+          "to_zone": "DECK",
+          "to_side": "self",
+          "deck_position": "top"
         }
       ],
       "text": "Draw 2 cards, then place 1 of them on top of your deck."
@@ -46,200 +48,24 @@
       "textDisplayOnly": true,
       "run": [
         {
-          "action": "reveal",
-          "reveal_source": "top_deck",
-          "pick_mode": "first",
-          "value": 1
-        },
-        {
-          "action": "buff",
-          "target": "self",
-          "atk": 2,
-          "hp": 0,
-          "permanent": true
-        },
-        {
-          "action": "damage",
-          "target": "top_deck_1_self",
-          "value": 1
+          "action": "predict_deck",
+          "property": "type",
+          "mode": "interactive",
+          "guess": "unit",
+          "afterReveal": "bottom",
+          "correct": [
+            {
+              "action": "buff",
+              "target": "self",
+              "atk": 2,
+              "hp": 0,
+              "permanent": true
+            }
+          ]
         }
       ],
       "text": "Instant: Declare the type of your top card and reveal the top card of your deck. If correct, gain +2/+0. Then, send the revealed card to the bottom of your deck."
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "kesx6t:790",
-    "nodes": [
-      {
-        "id": "event_mxgstl0p_52685",
-        "kind": "event",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "abilityId": "valeria_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Draw 2 cards, then place 1 of them on top of your deck."
-        }
-      },
-      {
-        "id": "action_mxgstl0q_52686",
-        "kind": "action",
-        "x": 416,
-        "y": 80,
-        "data": {
-          "actionType": "draw",
-          "value": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgstl0q_52688",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "HAND",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgstl0q_52690",
-        "kind": "action",
-        "x": 1184,
-        "y": 80,
-        "data": {
-          "actionType": "move_to_deck",
-          "target": "searched_cards",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgstl0q_52693",
-        "kind": "event",
-        "x": 32,
-        "y": 544,
-        "data": {
-          "abilityId": "valeria_action_2",
-          "category": "Action",
-          "flags": [
-            "Instant"
-          ],
-          "text": "(Action) Instant: Declare the type of your top card and reveal the top card of your deck. If correct, gain +2/+0. Then, send the revealed card to the bottom of your deck."
-        }
-      },
-      {
-        "id": "action_mxgstl0q_52694",
-        "kind": "action",
-        "x": 416,
-        "y": 512,
-        "data": {
-          "actionType": "reveal",
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgstl0q_52696",
-        "kind": "action",
-        "x": 800,
-        "y": 448,
-        "data": {
-          "actionType": "buff",
-          "atk": 2,
-          "hp": 0,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgstl0q_52698",
-        "kind": "action",
-        "x": 1184,
-        "y": 528,
-        "data": {
-          "actionType": "move_to_deck",
-          "target": "top_deck_1_self",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgstl0p_52685",
-        "fp": "execOut",
-        "to": "action_mxgstl0q_52686",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgstl0q_52686",
-        "fp": "execOut",
-        "to": "action_mxgstl0q_52688",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgstl0q_52688",
-        "fp": "execOut",
-        "to": "action_mxgstl0q_52690",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgstl0q_52688",
-        "fp": "targetOut",
-        "to": "action_mxgstl0q_52690",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgstl0q_52693",
-        "fp": "execOut",
-        "to": "action_mxgstl0q_52694",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgstl0q_52694",
-        "fp": "execOut",
-        "to": "action_mxgstl0q_52696",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgstl0q_52696",
-        "fp": "execOut",
-        "to": "action_mxgstl0q_52698",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Draw 2 cards, then place 1 of them on top of your deck. Instant: Declare the type of your top card and reveal the top card of your deck. If correct, gain +2/+0. Then, send the revealed card to the bottom of your deck."
 }

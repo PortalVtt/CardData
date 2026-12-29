@@ -12,65 +12,33 @@
   "abilities": [
     {
       "id": "experiment_platform_reaction_1",
-      "type": "Reaction",
-      "trigger": "Strike(Before)",
+      "type": "Unique",
+      "trigger": "Ignite",
       "textDisplayOnly": true,
       "run": [
         {
-          "action": "damage",
-          "target": "enemy_in_lane",
-          "value": 2
+          "if": "target_count('all_enemies') >= 1",
+          "then": [
+            {
+              "action": "damage",
+              "target": "any_enemy",
+              "value": 2
+            }
+          ],
+          "else": [
+            {
+              "action": "damage",
+              "target": "enemy_commander",
+              "value": 2
+            }
+          ]
         }
       ],
-      "text": "Ignite: Deal 2 damage to an enemy card. If it has no enemy card, deal to an enemy commander instead."
-    },
-    {
-      "id": "experiment_platform_unique_2",
-      "type": "Unique",
-      "text": "Ignite: Deal 2 damage to an enemy card. If it has no enemy card, deal to an enemy commander instead."
+      "text": "Ignite: Deal 2 damage to an enemy card. If it has no enemy card, deal to an enemy commander instead.",
+      "zone_move": {
+        "from": "Reserve"
+      }
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "1uf4i1b:291",
-    "nodes": [
-      {
-        "id": "event_mxgt0j7g_64768",
-        "kind": "event",
-        "x": 32,
-        "y": 64,
-        "data": {
-          "category": "Reaction",
-          "trigger": "Strike(Before)",
-          "text": "(Unique) Ignite: Deal 2 damage to an enemy card. If it has no enemy card, deal to an enemy commander instead.",
-          "abilityId": "experiment_platform_reaction_1"
-        }
-      },
-      {
-        "id": "action_mxgt0j7g_64769",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "damage",
-          "value": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgt0j7g_64768",
-        "fp": "execOut",
-        "to": "action_mxgt0j7g_64769",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Ignite: Deal 2 damage to an enemy card. If it has no enemy card, deal to an enemy commander instead."
 }

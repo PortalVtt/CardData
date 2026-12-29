@@ -23,7 +23,18 @@
           "action": "search",
           "from_zone": "DECK",
           "to_zone": "NONE",
-          "value": 1
+          "value": 1,
+          "search_pool": {
+            "exclude_card_name": "Captor Somniorum",
+            "rules": [
+              {
+                "kind": "property",
+                "prop": "effect_text",
+                "op": "contains",
+                "value": "PASS"
+              }
+            ]
+          }
         },
         {
           "action": "move_zone",
@@ -37,9 +48,11 @@
           "value": 1
         },
         {
-          "action": "damage",
+          "action": "move_zone",
           "target": "searched_cards",
-          "value": 1
+          "to_zone": "DECK",
+          "to_side": "self",
+          "deck_position": "shuffle"
         }
       ],
       "text": "When the enemy declares PASS, add a card with an effect related to \"Declare PASS\" that isn't Captor Somniorum from your Deck to your hand, then shuffle a card from your hand into your Deck."
@@ -56,7 +69,8 @@
           "to_zone": "NONE",
           "value": 1,
           "search_pool": {
-            "group": "Dream Catcher"
+            "group": "Dream Catcher",
+            "exclude_card_name": "Captor Somniorum"
           }
         },
         {
@@ -67,190 +81,7 @@
       ],
       "text": "When at least 3 (Reaction) effects are active at the same time, add a Dream Catcher card that isn't Captor Somniorum from your SY to your hand.",
       "triggerMinCount": 3
-    },
-    {
-      "id": "captor_somniorum_passive_3",
-      "type": "Passive",
-      "text": "When at least 3 (Reaction) effects are active at the same time, add a Dream Catcher card that isn't Captor Somniorum from your SY to your hand."
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "9ycogv:1023",
-    "nodes": [
-      {
-        "id": "event_mxgsofls_40895",
-        "kind": "event",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "abilityId": "captor_somniorum_reaction_1",
-          "category": "Reaction",
-          "trigger": "EnemyPass",
-          "text": "(Reaction) When the enemy declares PASS, add a card with an effect related to \"Declare PASS\" that isn't Captor Somniorum from your Deck to your hand, then shuffle a card from your hand into your Deck."
-        }
-      },
-      {
-        "id": "action_mxgsofls_40896",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsofls_40898",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "DECK"
-        }
-      },
-      {
-        "id": "action_mxgsofls_40901",
-        "kind": "action",
-        "x": 1184,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "HAND",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsofls_40903",
-        "kind": "action",
-        "x": 1568,
-        "y": 80,
-        "data": {
-          "actionType": "move_to_deck",
-          "target": "searched_cards",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgsofls_40906",
-        "kind": "event",
-        "x": 32,
-        "y": 512,
-        "data": {
-          "abilityId": "captor_somniorum_reaction_2",
-          "category": "Passive",
-          "trigger": "SimultaneousReactions",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "text": "(Passive) When at least 3 (Reaction) effects are active at the same time, add a Dream Catcher card that isn't Captor Somniorum from your SY to your hand."
-        }
-      },
-      {
-        "id": "action_mxgsofls_40907",
-        "kind": "action",
-        "x": 416,
-        "y": 448,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Dream Catcher",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsofls_40909",
-        "kind": "action",
-        "x": 800,
-        "y": 448,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "SCRAPYARD"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgsofls_40895",
-        "fp": "execOut",
-        "to": "action_mxgsofls_40896",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsofls_40896",
-        "fp": "execOut",
-        "to": "action_mxgsofls_40898",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsofls_40896",
-        "fp": "targetOut",
-        "to": "action_mxgsofls_40898",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgsofls_40898",
-        "fp": "execOut",
-        "to": "action_mxgsofls_40901",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsofls_40901",
-        "fp": "execOut",
-        "to": "action_mxgsofls_40903",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsofls_40901",
-        "fp": "targetOut",
-        "to": "action_mxgsofls_40903",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgsofls_40906",
-        "fp": "execOut",
-        "to": "action_mxgsofls_40907",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsofls_40907",
-        "fp": "execOut",
-        "to": "action_mxgsofls_40909",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsofls_40907",
-        "fp": "targetOut",
-        "to": "action_mxgsofls_40909",
-        "tp": "targetIn"
-      }
-    ]
-  },
   "effect": "When the enemy declares PASS, add a card with an effect related to \"Declare PASS\" that isn't Captor Somniorum from your Deck to your hand, then shuffle a card from your hand into your Deck. When at least 3 (Reaction) effects are active at the same time, add a Dream Catcher card that isn't Captor Somniorum from your SY to your hand."
 }

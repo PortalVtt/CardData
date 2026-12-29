@@ -24,17 +24,25 @@
       ],
       "textDisplayOnly": true,
       "pay": {
-        "cost": 1,
-        "forced": true
+        "cost": "X"
       },
       "run": [
         {
-          "action": "counter",
+          "action": "add_status",
           "target": "self",
-          "value": "-board.total_paid"
+          "status": "Decay",
+          "value": "X * (-1)"
         }
       ],
-      "text": "Innate,Cost(X): Subtract X Decay from this card."
+      "text": "Innate,Cost(X): Subtract X Decay from this card.",
+      "ui_steps": [
+        {
+          "id": "decay_x",
+          "mode": "pay",
+          "costType": "X",
+          "amountExpr": "X"
+        }
+      ]
     },
     {
       "id": "statue_of_bastet_demise_2",
@@ -44,126 +52,29 @@
         {
           "action": "transform",
           "target": "self",
-          "into_card_id": "Bastet Feline Protector",
-          "deploy": true
+          "into_card_id": "Bastet Feline Protector"
+        },
+        {
+          "if": "context.destroyed_by_decay == 1",
+          "then": [
+            {
+              "action": "deploy",
+              "target": "transformed_cards",
+              "to_zone": "BATTLEFIELD",
+              "soft_deploy": false
+            }
+          ],
+          "else": [
+            {
+              "action": "move_zone",
+              "target": "transformed_cards",
+              "to_zone": "HAND"
+            }
+          ]
         }
       ],
       "text": "Transform this card to Bastet Feline Protector, then if this card is destroyed by decay, deploy it. Otherwise, add this card to your hand."
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "gbo7jd:599",
-    "nodes": [
-      {
-        "id": "event_mxgspb2h_46874",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "statue_of_bastet_action_1",
-          "category": "Action",
-          "flags": [
-            "Innate"
-          ],
-          "text": "(Action) Innate,Cost(X): Subtract X Decay from this card."
-        }
-      },
-      {
-        "id": "pay_mxgspb2h_46875",
-        "kind": "pay",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "costType": "cost",
-          "amount": 1
-        }
-      },
-      {
-        "id": "action_mxgspb2h_46877",
-        "kind": "action",
-        "x": 800,
-        "y": 176,
-        "data": {
-          "actionType": "counter",
-          "value": "-board.total_paid",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "let_var_mxgspb2h_46879",
-        "kind": "let_var",
-        "x": 416,
-        "y": 368,
-        "data": {
-          "leftOperand": "-board.total_paid",
-          "mathOp": "none",
-          "rightOperand": "1",
-          "scaleOperand": "2",
-          "formula": "-board.total_paid"
-        }
-      },
-      {
-        "id": "event_mxgspb2h_46881",
-        "kind": "event",
-        "x": 32,
-        "y": 672,
-        "data": {
-          "abilityId": "statue_of_bastet_demise_2",
-          "category": "Demise",
-          "text": "(Demise) Transform this card to Bastet Feline Protector, then if this card is destroyed by decay, deploy it.\nOtherwise, add this card to your hand."
-        }
-      },
-      {
-        "id": "action_mxgspb2h_46882",
-        "kind": "action",
-        "x": 416,
-        "y": 656,
-        "data": {
-          "actionType": "transform",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoCardId": "Bastet Feline Protector",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "deployOnTransform": true
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgspb2h_46874",
-        "fp": "execOut",
-        "to": "pay_mxgspb2h_46875",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgspb2h_46875",
-        "fp": "execOut",
-        "to": "action_mxgspb2h_46877",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "let_var_mxgspb2h_46879",
-        "fp": "varOut",
-        "to": "action_mxgspb2h_46877",
-        "tp": "valIn"
-      },
-      {
-        "from": "event_mxgspb2h_46881",
-        "fp": "execOut",
-        "to": "action_mxgspb2h_46882",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Innate,Cost(X): Subtract X Decay from this card. Transform this card to Bastet Feline Protector, then if this card is destroyed by decay, deploy it. Otherwise, add this card to your hand."
 }

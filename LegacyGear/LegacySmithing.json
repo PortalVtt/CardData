@@ -15,55 +15,153 @@
       "textDisplayOnly": true,
       "run": [
         {
-          "action": "damage",
-          "target": "self",
-          "value": 1
+          "if": "context.choice_index == 0",
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "DECK",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "group": "Legacy Gear",
+                "type": "support"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            },
+            {
+              "if": "context.overgold >= 1",
+              "then": [
+                {
+                  "action": "search",
+                  "from_zone": "HAND",
+                  "to_zone": "NONE",
+                  "value": 1,
+                  "search_pool": {
+                    "group": "Legacy Gear",
+                    "type": "support",
+                    "name": "Ragna"
+                  }
+                },
+                {
+                  "action": "move_zone",
+                  "target": "searched_cards",
+                  "to_zone": "RESERVE"
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "action": "pay_cost",
+              "cost_type": "gold",
+              "value": 1,
+              "forced": true
+            },
+            {
+              "action": "search",
+              "from_zone": "RESERVE",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "group": "Legacy Gear",
+                "type": "support",
+                "name": "Lagr"
+              }
+            },
+            {
+              "action": "snapshot_data",
+              "snapshot_key": "lagr",
+              "snapshot_mode": "target_stats",
+              "metric": "name",
+              "target": "searched_cards"
+            },
+            {
+              "if": "snapshot.lagr.name == 'Ragna Gauntlet Lagr'",
+              "then": [
+                {
+                  "action": "transform",
+                  "target": "searched_cards",
+                  "into_card_id": "Ragna Gauntlet Mior"
+                }
+              ]
+            },
+            {
+              "if": "snapshot.lagr.name == 'Ragna Pistol Lagr'",
+              "then": [
+                {
+                  "action": "transform",
+                  "target": "searched_cards",
+                  "into_card_id": "Ragna Pistol Mior"
+                }
+              ]
+            },
+            {
+              "if": "snapshot.lagr.name == 'Ragna Shield Lagr'",
+              "then": [
+                {
+                  "action": "transform",
+                  "target": "searched_cards",
+                  "into_card_id": "Ragna Shield Mior"
+                }
+              ]
+            },
+            {
+              "if": "snapshot.lagr.name == 'Ragna Staff Lagr'",
+              "then": [
+                {
+                  "action": "transform",
+                  "target": "searched_cards",
+                  "into_card_id": "Ragna Staff Mior"
+                }
+              ]
+            },
+            {
+              "if": "snapshot.lagr.name == 'Ragna Sword Lagr'",
+              "then": [
+                {
+                  "action": "transform",
+                  "target": "searched_cards",
+                  "into_card_id": "Ragna Sword Mior"
+                }
+              ]
+            },
+            {
+              "if": "snapshot.lagr.name == 'Ragna Tome Lagr'",
+              "then": [
+                {
+                  "action": "transform",
+                  "target": "searched_cards",
+                  "into_card_id": "Ragna Tome Mior"
+                }
+              ]
+            }
+          ]
         }
       ],
-      "text": "Choose 1 of the following effects. - Add a Legacy Gear support from your Deck to your hand. Overgold(1): Place a Legacy Gear support named \"Ragna\" from your hand to your reserve. - Gold(1): Target a Legacy Gear support that doesn't activate (Action) effect on your reserve named \"Lagr\", then transform it to the card named \"Mior\" with the same middle name as the card before the transformation."
+      "text": "Choose 1 of the following effects. - Add a Legacy Gear support from your Deck to your hand. Overgold(1): Place a Legacy Gear support named \"Ragna\" from your hand to your reserve. - Gold(1): Target a Legacy Gear support that doesn't activate (Action) effect on your reserve named \"Lagr\", then transform it to the card named \"Mior\" with the same middle name as the card before the transformation.",
+      "ui_steps": [
+        {
+          "id": "smith_choice",
+          "mode": "choice",
+          "title": "Choose 1",
+          "options": [
+            {
+              "index": 0,
+              "label": "Add a Legacy Gear support from Deck to hand"
+            },
+            {
+              "index": 1,
+              "label": "Gold(1): Upgrade a Lagr in your reserve to Mior",
+              "condition": "commander.unused_gold_count >= 1 and zone_extract('self', 'RESERVE', 'count', 'group=Legacy Gear;name_contains=Lagr') >= 1"
+            }
+          ]
+        }
+      ]
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "asy634:534",
-    "nodes": [
-      {
-        "id": "event_mxgue5w4_1146",
-        "kind": "event",
-        "x": 32,
-        "y": 64,
-        "data": {
-          "abilityId": "legacy_smithing_play_1",
-          "category": "Play",
-          "text": "Choose 1 of the following effects. - Add a Legacy Gear support from your Deck to your hand. Overgold(1): Place a Legacy Gear support named \"Ragna\" from your hand to your reserve. - Gold(1): Target a Legacy Gear support that doesn't activate (Action) effect on your reserve named \"Lagr\", then transform it to the card named \"Mior\" with the same middle name as the card before the transformation."
-        }
-      },
-      {
-        "id": "action_mxgue5w4_1147",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "damage",
-          "target": "self",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgue5w4_1146",
-        "fp": "execOut",
-        "to": "action_mxgue5w4_1147",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Choose 1 of the following effects. - Add a Legacy Gear support from your Deck to your hand. Overgold(1): Place a Legacy Gear support named \"Ragna\" from your hand to your reserve. - Gold(1): Target a Legacy Gear support that doesn't activate (Action) effect on your reserve named \"Lagr\", then transform it to the card named \"Mior\" with the same middle name as the card before the transformation."
 }

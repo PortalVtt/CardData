@@ -16,7 +16,7 @@
     {
       "id": "spring_ghost_girl_reaction_1",
       "type": "Reaction",
-      "trigger": "DeckToScrapyard",
+      "trigger": "ZoneTransfer",
       "textDisplayOnly": true,
       "zone_move": {
         "from": "Hand",
@@ -28,76 +28,21 @@
       },
       "run": [
         {
-          "action": "damage",
-          "target": "trigger_target",
-          "value": 1
+          "action": "move_zone",
+          "target": "triggered_card",
+          "to_zone": "DECK",
+          "to_side": "owner",
+          "deck_position": "shuffle"
         }
       ],
-      "text": "When a card(s) is added to the enemy's hand from the Deck that was not drawn at the start of the turn, Hand(Scrapyard),Cost(2): Shuffle 1 of them to the Deck."
+      "text": "When a card(s) is added to the enemy's hand from the Deck that was not drawn at the start of the turn, Hand(Scrapyard),Cost(2): Shuffle 1 of them to the Deck.",
+      "triggerFilterSide": "enemy",
+      "triggerZoneScope": "any",
+      "triggerFromZone": "DECK",
+      "triggerToZone": "HAND",
+      "triggerBatchMode": "per_batch",
+      "triggerTransferMethod": "not_start_turn_draw"
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "1jjg60a:429",
-    "nodes": [
-      {
-        "id": "event_mxgsgnrq_20444",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "spring_ghost_girl_reaction_1",
-          "category": "Reaction",
-          "trigger": "DeckToScrapyard",
-          "fromZone": "Hand",
-          "toZone": "Scrapyard",
-          "text": "(Reaction) When a card(s) is added to the enemy's hand from the Deck that was not drawn at the start of the turn, Hand(Scrapyard),Cost(2): Shuffle 1 of them to the Deck."
-        }
-      },
-      {
-        "id": "pay_mxgsgnrq_20445",
-        "kind": "pay",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "costType": "cost",
-          "amount": 2,
-          "optional": true
-        }
-      },
-      {
-        "id": "action_mxgsgnrr_20447",
-        "kind": "action",
-        "x": 800,
-        "y": 64,
-        "data": {
-          "actionType": "move_to_deck",
-          "target": "trigger_target",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgsgnrq_20444",
-        "fp": "execOut",
-        "to": "pay_mxgsgnrq_20445",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgsgnrq_20445",
-        "fp": "execOut",
-        "to": "action_mxgsgnrr_20447",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "When a card(s) is added to the enemy's hand from the Deck that was not drawn at the start of the turn, Hand(Scrapyard),Cost(2): Shuffle 1 of them to the Deck."
 }

@@ -48,14 +48,31 @@
       "require": "board.ally.count_group('School Striker') >= 1",
       "run": [
         {
-          "action": "damage",
+          "action": "move_zone",
           "target": "self",
-          "value": 1
+          "to_zone": "DECK",
+          "to_side": "self",
+          "deck_position": "shuffle"
         },
         {
           "action": "damage",
           "target": "any_enemy",
           "value": 2
+        },
+        {
+          "action": "negate",
+          "target": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "SCRAPYARD"
+            ],
+            "search_pool": {
+              "group": "School Striker"
+            }
+          },
+          "ability_category": "Action",
+          "duration": "turn"
         }
       ],
       "text": "Card(1): Gain +1/+2 (Action) While you have an allied School Striker. Instant,Scrapyard: Shuffle this card into your Deck, then deal 2 damage to an enemy card. For the rest of this turn, negate all (Action) effects of School Striker in your SY. Shuffle this card into your Deck instead of sending it to SY."
@@ -66,206 +83,15 @@
       "textDisplayOnly": true,
       "run": [
         {
-          "action": "damage",
+          "action": "move_zone",
           "target": "self",
-          "value": 1
+          "to_zone": "DECK",
+          "to_side": "self",
+          "deck_position": "shuffle"
         }
       ],
       "text": "Shuffle this card into your Deck instead of sending it to SY."
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "188vfl:1035",
-    "nodes": [
-      {
-        "id": "event_mxgtf34f_5308",
-        "kind": "event",
-        "x": 32,
-        "y": 128,
-        "data": {
-          "abilityId": "deagle_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Card(1): Gain +1/+2"
-        }
-      },
-      {
-        "id": "pay_mxgtf34f_5309",
-        "kind": "pay",
-        "x": 416,
-        "y": 80,
-        "data": {
-          "costType": "discard",
-          "amount": 1,
-          "optional": true
-        }
-      },
-      {
-        "id": "action_mxgtf34f_5311",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "buff",
-          "atk": 1,
-          "hp": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgtf34f_5313",
-        "kind": "event",
-        "x": 800,
-        "y": 544,
-        "data": {
-          "abilityId": "deagle_action_2",
-          "category": "Action",
-          "flags": [
-            "Instant"
-          ],
-          "fromZone": "Scrapyard",
-          "text": "Haste (Arrival) Card(1): Gain +1/+2 (Action) While you have an allied School Striker. Instant,Scrapyard: Shuffle this card into your Deck, then deal 2 damage to an enemy card. For the rest of this turn, negate all (Action) effects of School Striker in your SY. (Demise) Shuffle this card into your Deck instead of sending it to SY.",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "cond_compare_mxgtf34f_5314",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 544,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "let_var_mxgtf34f_5316",
-        "kind": "let_var",
-        "x": 32,
-        "y": 560,
-        "data": {
-          "builderMode": "raw",
-          "leftOperand": "source.atk",
-          "mathOp": "none",
-          "rightOperand": "1",
-          "scaleOperand": "2",
-          "formula": "board.ally.count_group('School Striker')"
-        }
-      },
-      {
-        "id": "action_mxgtf34f_5318",
-        "kind": "action",
-        "x": 1184,
-        "y": 528,
-        "data": {
-          "actionType": "move_to_deck",
-          "target": "self",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgtf34g_5320",
-        "kind": "action",
-        "x": 1568,
-        "y": 512,
-        "data": {
-          "actionType": "damage",
-          "target": "any_enemy",
-          "value": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgtf34g_5322",
-        "kind": "event",
-        "x": 32,
-        "y": 896,
-        "data": {
-          "abilityId": "deagle_demise_3",
-          "category": "Demise",
-          "text": "(Demise) Shuffle this card into your Deck instead of sending it to SY."
-        }
-      },
-      {
-        "id": "action_mxgtf34g_5323",
-        "kind": "action",
-        "x": 416,
-        "y": 880,
-        "data": {
-          "actionType": "move_to_deck",
-          "target": "self",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgtf34f_5308",
-        "fp": "execOut",
-        "to": "pay_mxgtf34f_5309",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgtf34f_5309",
-        "fp": "execOut",
-        "to": "action_mxgtf34f_5311",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgtf34f_5314",
-        "fp": "boolOut",
-        "to": "event_mxgtf34f_5313",
-        "tp": "condIn"
-      },
-      {
-        "from": "let_var_mxgtf34f_5316",
-        "fp": "varOut",
-        "to": "cond_compare_mxgtf34f_5314",
-        "tp": "leftIn"
-      },
-      {
-        "from": "event_mxgtf34f_5313",
-        "fp": "execOut",
-        "to": "action_mxgtf34f_5318",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtf34f_5318",
-        "fp": "execOut",
-        "to": "action_mxgtf34g_5320",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgtf34g_5322",
-        "fp": "execOut",
-        "to": "action_mxgtf34g_5323",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Card(1): Gain +1/+2 (Action) While you have an allied School Striker. Instant,Scrapyard: Shuffle this card into your Deck, then deal 2 damage to an enemy card. For the rest of this turn, negate all (Action) effects of School Striker in your SY. Shuffle this card into your Deck instead of sending it to SY."
 }
