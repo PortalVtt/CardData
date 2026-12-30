@@ -16,56 +16,171 @@
     {
       "id": "pyromancer_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
-          "action": "create_token",
-          "create_pool": {
-            "token_mode": "tokens_only",
-            "random": false,
-            "group": "Elementess",
-            "type": "support"
-          },
-          "to_zone": "NONE",
-          "value": 1,
-          "pool_filter": {
-            "rules": [
-              {
-                "kind": "property",
-                "prop": "effect_text",
-                "op": "contains",
-                "value": "Fire"
-              }
-            ]
-          },
-          "selection_mode": "choose",
-          "pool_size": 99,
-          "select_count": 1
-        },
-        {
-          "action": "play_card",
-          "target": "__createdCards",
-          "free": true,
-          "costDelta": 0
+          "if": "zone_extract('self', 'RESERVE', 'count', 'group=Elementess;name_contains=Orb') >= 3",
+          "then": [
+            {
+              "action": "create_token",
+              "selection_mode": "choose",
+              "token_mode": "tokens_only",
+              "create_pool": {
+                "token_mode": "tokens_only",
+                "random": false
+              },
+              "pool_size": 6,
+              "select_count": 1,
+              "pool_filter": {
+                "rules": [
+                  {
+                    "kind": "logic",
+                    "op": "or",
+                    "rules": [
+                      {
+                        "kind": "logic",
+                        "op": "and",
+                        "rules": [
+                          {
+                            "kind": "property",
+                            "prop": "type",
+                            "op": "eq",
+                            "value": "support"
+                          },
+                          {
+                            "kind": "property",
+                            "prop": "group",
+                            "op": "eq",
+                            "value": "Elementess"
+                          },
+                          {
+                            "kind": "property",
+                            "prop": "name",
+                            "op": "eq",
+                            "value": "Elemental Burst Spell"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "logic",
+                        "op": "and",
+                        "rules": [
+                          {
+                            "kind": "property",
+                            "prop": "type",
+                            "op": "eq",
+                            "value": "support"
+                          },
+                          {
+                            "kind": "property",
+                            "prop": "group",
+                            "op": "eq",
+                            "value": "Elementess"
+                          },
+                          {
+                            "kind": "property",
+                            "prop": "effect_text",
+                            "op": "contains",
+                            "value": "Fire Orb"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "play_card",
+              "target": "created_cards",
+              "cost_mode": "pay_card_cost"
+            }
+          ],
+          "else": [
+            {
+              "action": "create_token",
+              "selection_mode": "choose",
+              "token_mode": "tokens_only",
+              "create_pool": {
+                "token_mode": "tokens_only",
+                "random": false,
+                "group": "Elementess",
+                "type": "support",
+                "name": "Ignis Spell"
+              },
+              "group": "Elementess",
+              "subtype": "Ignis Spell",
+              "card_type": "support",
+              "pool_size": 1,
+              "select_count": 1,
+              "pool_filter": {
+                "type": "support",
+                "group": "Elementess",
+                "name": "Ignis Spell"
+              },
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "play_card",
+              "target": "created_cards",
+              "cost_mode": "pay_card_cost"
+            }
+          ]
         }
       ],
-      "text": "Create an Elementess \"Spell\" support with \"Fire Orb\" in effect. Play it immediately."
+      "text": "Create an Elementess \"Spell\" support with \"Fire Orb\" in effect. Play it immediately.",
+      "textDisplayOnly": true
     }
   ],
   "effect": "Create an Elementess \"Spell\" support with \"Fire Orb\" in effect. Play it immediately.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "u6i10x:557",
+    "abilitiesHash": "12yw9wf:1578",
     "nodes": [
       {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"pyromancer_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
-      {"id":"n1","kind":"action","data":{"actionType":"create_token","createMode":"pool","selectionMode":"choose","poolSize":"99","poolGroup":"Elementess","poolType":"support","value":1,"intoMode":"card"}},
-      {"id":"n2","kind":"action","data":{"actionType":"play_card","costMode":"free","free":true,"costDelta":"0","target":"__createdCards"}},
-      {"id":"n3","kind":"filter","data":{"filterOp":"keyword","abilityRefDirection":"forward","propKind":"effect_text","effectTextVal":"Fire","effectTextOp":"contains","abilityScope":"Play","abilityRefHas":true,"refTarget":"triggered_card","catalogName":"Fire Orb","catalogGroup":"Elementess","catalogType":"unit"}}
+      {"id":"n1","kind":"control_if"},
+      {"id":"n2","kind":"cond_compare","data":{"op":">=","right":"3"}},
+      {"id":"n3","kind":"zone_read","data":{"zone":"RESERVE","zones":["RESERVE"]}},
+      {"id":"n4","kind":"filter","data":{"filterOp":"name","nameText":"Orb"}},
+      {"id":"n5","kind":"filter","data":{"filterOp":"group","group":"Elementess"}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"type","cardType":"support"}},
+      {"id":"n7","kind":"filter","data":{"filterOp":"group","group":"Elementess"}},
+      {"id":"n8","kind":"action","data":{"actionType":"create_token","createMode":"pool","selectionMode":"choose","poolSize":"1","value":"1"}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"name","nameText":"Ignis Spell"}},
+      {"id":"n10","kind":"action","data":{"actionType":"play_card"}},
+      {"id":"n11","kind":"filter","data":{"filterOp":"keyword","propKind":"effect_text","effectTextVal":"Fire Orb"}},
+      {"id":"n12","kind":"action","data":{"actionType":"create_token","createMode":"pool","selectionMode":"choose","poolSize":"6","value":"1"}},
+      {"id":"n13","kind":"action","data":{"actionType":"play_card"}},
+      {"id":"n14","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact","nameText":"Elemental Burst Spell"}},
+      {"id":"n15","kind":"filter","data":{"filterOp":"logic"}}
     ],
     "edges": [
       ["n0","execOut","n1","execIn",1],
-      ["n1","execOut","n2","execIn",1],
-      ["n3","filterOut","n1","filterIn"]
+      ["n3","varOut","n2","leftIn"],
+      ["n4","filterOut","n3","filterIn"],
+      ["n5","filterOut","n4","filterIn"],
+      ["n2","boolOut","n1","condIn"],
+      ["n7","filterOut","n6","filterIn"],
+      ["n1","elseOut","n8","execIn",1],
+      ["n8","execOut","n10","execIn",1],
+      ["n8","targetOut","n10","targetIn"],
+      ["n12","execOut","n13","execIn",1],
+      ["n12","targetOut","n13","targetIn"],
+      ["n6","filterOut","n11","filterIn"],
+      ["n6","filterOut","n9","filterIn"],
+      ["n9","filterOut","n8","filterIn"],
+      ["n1","thenOut","n12","execIn",1],
+      ["n14","filterOut","n15","filterIn"],
+      ["n11","filterOut","n15","filterInB"],
+      ["n14","filterOut","n15","filterInA"],
+      ["n15","filterOut","n12","filterIn"],
+      ["n6","filterOut","n14","filterIn"]
     ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"l":{"1":{"e":"Berserker","f":"Farm Fields","fd":2},"2":{"p":"Trainee Warrior","e":"Knight"}},"p":{"hp":20,"h":["Trainee Warrior","Knight","Lucky Coin"],"rs":["Knight","Ice Orb","Ice Orb","Fire Orb"],"sy":["Trainee Warrior","Berserker"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
   }
 }
