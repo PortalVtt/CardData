@@ -13,17 +13,45 @@
     {
       "id": "orange_totem_passive_1",
       "type": "Passive",
-      "text": "Whenever you have at least 3 allied Amazoness \"Totem\", an allied unit in this lane gain +2/+0 until leave the lane."
+      "text": "Whenever you have at least 3 allied Amazoness \"Totem\", an allied unit in this lane gain +2/+0 until leave the lane.",
+      "aura": {
+        "target": "ally_in_lane",
+        "atk": 2,
+        "hp": 0,
+        "activeIf": "target_count('json:{\"select\":\"ally_fields\",\"group\":\"Amazoness\",\"name\":\"Totem\"}') >= 3"
+      }
     },
     {
       "id": "orange_totem_demise_2",
       "type": "Demise",
-      "text": "If this card is replaced by an Amazoness \"Totem\", an allied unit in this lane gain +0/+1"
+      "require": "context.destroy_cause == 'replace' and contains(context.replaced_by_group, 'Amazoness') and contains(context.replaced_by_name, 'Totem')",
+      "text": "If this card is replaced by an Amazoness \"Totem\", an allied unit in this lane gain +0/+1",
+      "run": [
+        {
+          "action": "buff",
+          "target": "ally_in_lane",
+          "atk": 0,
+          "hp": 1,
+          "permanent": true
+        }
+      ]
     },
     {
       "id": "orange_totem_unique_3",
       "type": "Unique",
-      "text": "Another field card can't be replaced with this card except Amazoness \"Totem\"."
+      "text": "Another field card can't be replaced with this card except Amazoness \"Totem\".",
+      "aura": {
+        "target": "self",
+        "subMode": "entry_rule",
+        "entry": {
+          "rule": "may_replace",
+          "zone": "battlefield",
+          "pool": {
+            "group": "Amazoness",
+            "name": "Totem"
+          }
+        }
+      }
     }
   ],
   "effect": "Whenever you have at least 3 allied Amazoness \"Totem\", an allied unit in this lane gain +2/+0 until leave the lane. If this card is replaced by an Amazoness \"Totem\", an allied unit in this lane gain +0/+1 Another field card can't be replaced with this card except Amazoness \"Totem\"."

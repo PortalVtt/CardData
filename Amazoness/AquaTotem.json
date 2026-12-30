@@ -13,17 +13,63 @@
     {
       "id": "aqua_totem_action_1",
       "type": "Action",
-      "text": "Instant: Destroy another allied Amazoness \"Totem\" and this card, then add an Amazoness card from your Deck to your hand."
+      "isInstant": true,
+      "require": "target_count('json:{\"select\":\"ally_fields\",\"group\":\"Amazoness\",\"name\":\"Totem\",\"exclude_self\":true}') >= 1",
+      "text": "Instant: Destroy another allied Amazoness \"Totem\" and this card, then add an Amazoness card from your Deck to your hand.",
+      "run": [
+        {
+          "action": "destroy",
+          "target": {
+            "select": "any_ally_field",
+            "group": "Amazoness",
+            "name": "Totem",
+            "exclude_self": true,
+            "pick_policy": "player"
+          }
+        },
+        {
+          "action": "destroy",
+          "target": "self"
+        },
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "HAND",
+          "value": 1,
+          "search_pool": {
+            "group": "Amazoness"
+          }
+        }
+      ]
     },
     {
       "id": "aqua_totem_demise_2",
       "type": "Demise",
-      "text": "If this card is replaced by an Amazoness \"Totem\", draw a card."
+      "require": "context.destroy_cause == 'replace' and contains(context.replaced_by_group, 'Amazoness') and contains(context.replaced_by_name, 'Totem')",
+      "text": "If this card is replaced by an Amazoness \"Totem\", draw a card.",
+      "run": [
+        {
+          "action": "draw",
+          "value": 1
+        }
+      ]
     },
     {
       "id": "aqua_totem_unique_3",
       "type": "Unique",
-      "text": "Another field card can't be replaced with this card except Amazoness \"Totem\"."
+      "text": "Another field card can't be replaced with this card except Amazoness \"Totem\".",
+      "aura": {
+        "target": "self",
+        "subMode": "entry_rule",
+        "entry": {
+          "rule": "may_replace",
+          "zone": "battlefield",
+          "pool": {
+            "group": "Amazoness",
+            "name": "Totem"
+          }
+        }
+      }
     }
   ],
   "effect": "Instant: Destroy another allied Amazoness \"Totem\" and this card, then add an Amazoness card from your Deck to your hand. If this card is replaced by an Amazoness \"Totem\", draw a card. Another field card can't be replaced with this card except Amazoness \"Totem\"."
