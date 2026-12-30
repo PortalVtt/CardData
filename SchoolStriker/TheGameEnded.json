@@ -12,77 +12,93 @@
     {
       "id": "the_game_ended_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
       "pay": {
-        "discard": 1,
+        "discard": "X",
         "forced": true
       },
+      "ui_steps": [
+        {
+          "id": "ui_modal_myas12pe_3516",
+          "mode": "composite",
+          "title": "Configure Choice",
+          "sections": [
+            {
+              "id": "sec_myas1429_0_gv0",
+              "mode": "pay",
+              "costType": "discard",
+              "amountExpr": "X"
+            },
+            {
+              "id": "sec_myas3l68_1_qeb",
+              "mode": "target",
+              "exactCount": true,
+              "targetSelector": {
+                "select": "all_enemies",
+                "where": "target.type == 'UNIT'",
+                "target_spec": {
+                  "scope": {
+                    "side": "enemy",
+                    "kinds": [
+                      "unit"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "any"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "all"
+                  },
+                  "order": {}
+                }
+              }
+            }
+          ]
+        }
+      ],
       "run": [
         {
           "action": "destroy",
-          "target": "any_unit"
+          "target": "target"
+        },
+        {
+          "if": "context.selected_discard_count >= 2",
+          "then": [
+            {
+              "action": "move_zone",
+              "target": "self",
+              "to_zone": "HAND"
+            }
+          ]
         }
       ],
-      "text": "Card(X): Destroy a unit on the battlefield. If X is at least 2, you can add this card to your hand instead of sending it to SY."
+      "text": "Card(X): Destroy a unit on the battlefield. If X is at least 2, you can add this card to your hand instead of sending it to SY.",
+      "textDisplayOnly": true
     }
   ],
+  "effect": "Card(X): Destroy a unit on the battlefield. If X is at least 2, you can add this card to your hand instead of sending it to SY.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "a66wxu:289",
+    "abilitiesHash": "1ba6g3a:863",
     "nodes": [
-      {
-        "id": "event_mxgtf67s_6066",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "the_game_ended_play_1",
-          "category": "Play",
-          "text": "Card(X): Destroy a unit on the battlefield. If X is at least 2, you can add this card to your hand instead of sending it to SY."
-        }
-      },
-      {
-        "id": "pay_mxgtf67t_6067",
-        "kind": "pay",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "costType": "discard",
-          "amount": 1
-        }
-      },
-      {
-        "id": "action_mxgtf67t_6069",
-        "kind": "action",
-        "x": 800,
-        "y": 48,
-        "data": {
-          "actionType": "destroy",
-          "target": "any_unit",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"the_game_ended_play_1","category":"Play","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"ui_modal_myas12pe_3516","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myas1429_0_gv0","mode":"pay","costType":"discard"},{"id":"sec_myas3l68_1_qeb","mode":"target","target":"all_enemies","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"enemy","kinds":["unit"]},"pick":{"policy":"all"}}}]}},
+      {"id":"n1","kind":"control_if"},
+      {"id":"n2","kind":"cond_compare","data":{"op":">=","right":"2"}},
+      {"id":"n3","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}},
+      {"id":"n4","kind":"action","data":{"actionType":"destroy"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgtf67s_6066",
-        "fp": "execOut",
-        "to": "pay_mxgtf67t_6067",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgtf67t_6067",
-        "fp": "execOut",
-        "to": "action_mxgtf67t_6069",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n0","execOut","ui_modal_myas12pe_3516","execIn",1],
+      ["n2","boolOut","n1","condIn"],
+      ["n1","thenOut","n3","execIn",1],
+      ["ui_modal_myas12pe_3516","execOut","n4","execIn",1],
+      ["ui_modal_myas12pe_3516","secRes_1_targetOut","n4","targetIn"],
+      ["n4","execOut","n1","execIn",1],
+      ["ui_modal_myas12pe_3516","secRes_0_varOut","n2","leftIn"]
     ]
-  },
-  "effect": "Card(X): Destroy a unit on the battlefield. If X is at least 2, you can add this card to your hand instead of sending it to SY."
+  }
 }

@@ -43,7 +43,8 @@
           "to_zone": "SCRAPYARD"
         }
       ],
-      "text": "Shuffle 3 cards from your SY into your Deck, then draw 3 cards, then discard 3 cards."
+      "text": "Shuffle 3 cards from your SY into your Deck, then draw 3 cards, then discard 3 cards.",
+      "require": "zone_extract('self', 'SCRAPYARD', 'count') >= 3"
     },
     {
       "id": "esty_action_2",
@@ -52,12 +53,27 @@
       "run": [
         {
           "action": "search",
+          "step_id": "sec_search_7",
           "from_zone": "SCRAPYARD",
           "to_zone": "NONE",
-          "value": 2,
+          "value": 2
+        },
+        {
+          "action": "search",
+          "step_id": "sec_myar2z1e_1_f9u",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 1,
           "search_pool": {
-            "group": "School Striker",
-            "type": "unit"
+            "type": "unit",
+            "rules": [
+              {
+                "kind": "stat",
+                "field": "cost",
+                "op": "<=",
+                "value": 2
+              }
+            ]
           }
         },
         {
@@ -68,23 +84,50 @@
           "deck_position": "shuffle"
         },
         {
-          "action": "search",
-          "from_zone": "SCRAPYARD",
-          "to_zone": "NONE",
-          "value": 1,
-          "search_pool": {
-            "type": "unit",
-            "max_cost": 2
-          }
-        },
-        {
           "action": "deploy",
-          "target": "searched_cards",
+          "target": "search_step:sec_myar2z1e_1_f9u",
           "to_zone": "BATTLEFIELD",
           "soft_deploy": false
         }
       ],
-      "text": "Shuffle 2 School Striker units from your SY into your Deck, then deploy a unit that costs 2 or less from your SY."
+      "text": "Shuffle 2 School Striker units from your SY into your Deck, then deploy a unit that costs 2 or less from your SY.",
+      "ui_steps": [
+        {
+          "id": "ui_modal_myaqx8w1_1418",
+          "mode": "composite",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_search_7",
+              "mode": "search",
+              "amountExpr": 2,
+              "minCount": 2,
+              "maxCount": 2,
+              "exactCount": true,
+              "fromZone": "SCRAPYARD"
+            },
+            {
+              "id": "sec_myar2z1e_1_f9u",
+              "mode": "search",
+              "amountExpr": 1,
+              "exactCount": true,
+              "fromZone": "SCRAPYARD",
+              "searchPool": {
+                "type": "unit",
+                "rules": [
+                  {
+                    "kind": "stat",
+                    "field": "cost",
+                    "op": "<=",
+                    "value": 2
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "require": "zone_extract('self', 'SCRAPYARD', 'count', 'group=School Striker;type=unit') >= 2"
     },
     {
       "id": "esty_action_3",
@@ -102,8 +145,16 @@
           "value": 1,
           "search_pool": {
             "type": "unit",
-            "max_cost": 2
-          }
+            "rules": [
+              {
+                "kind": "stat",
+                "field": "cost",
+                "op": "<=",
+                "value": 2
+              }
+            ]
+          },
+          "step_id": "sec_myar1y4n_1_4qs"
         },
         {
           "action": "deploy",
@@ -112,8 +163,99 @@
           "soft_deploy": false
         }
       ],
-      "text": "Card(2): Deploy a unit that costs 2 or less from your hand."
+      "text": "Card(2): Deploy a unit that costs 2 or less from your hand.",
+      "ui_steps": [
+        {
+          "id": "ui_modal_myar0y54_1458",
+          "mode": "composite",
+          "title": "Configure Choice",
+          "sections": [
+            {
+              "id": "sec_myar1cpo_0_umg",
+              "mode": "pay",
+              "costType": "discard",
+              "amountExpr": 2
+            },
+            {
+              "id": "sec_myar1y4n_1_4qs",
+              "mode": "search",
+              "amountExpr": 1,
+              "exactCount": true,
+              "fromZone": "HAND",
+              "searchPool": {
+                "type": "unit",
+                "rules": [
+                  {
+                    "kind": "stat",
+                    "field": "cost",
+                    "op": "<=",
+                    "value": 2
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "require": "zone_extract('self', 'HAND', 'count') >= 3"
     }
   ],
-  "effect": "Shuffle 3 cards from your SY into your Deck, then draw 3 cards, then discard 3 cards. Shuffle 2 School Striker units from your SY into your Deck, then deploy a unit that costs 2 or less from your SY. Card(2): Deploy a unit that costs 2 or less from your hand."
+  "effect": "Shuffle 3 cards from your SY into your Deck, then draw 3 cards, then discard 3 cards. Shuffle 2 School Striker units from your SY into your Deck, then deploy a unit that costs 2 or less from your SY. Card(2): Deploy a unit that costs 2 or less from your hand.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "19wk6ws:2591",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"abilityId":"esty_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_2","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":3,"countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"n2","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"DECK","toSide":"self","costDelta":0}},
+      {"id":"n3","kind":"action","data":{"actionType":"draw","value":3,"count":3}},
+      {"id":"n4","kind":"action","data":{"actionType":"discard","value":3,"count":3}},
+      {"id":"n5","kind":"event","data":{"abilityId":"esty_action_2","category":"Action","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"ui_modal_myaqx8w1_1418","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_7","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":2,"countMode":"exact","exactCount":true,"costFilterMode":"none"},{"id":"sec_myar2z1e_1_f9u","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":1}]}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n7","kind":"filter","data":{"filterOp":"group","group":"School Striker"}},
+      {"id":"n8","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"DECK","toSide":"self","costDelta":0}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n10","kind":"filter","data":{"filterOp":"stat","statField":"cost","statOp":"<=","statCompareMode":"value","statValue":2}},
+      {"id":"n11","kind":"action","data":{"actionType":"deploy","target":"searched_cards","toZone":"BATTLEFIELD"}},
+      {"id":"n12","kind":"event","data":{"abilityId":"esty_action_3","category":"Action","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n13","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n14","kind":"filter","data":{"filterOp":"stat","statField":"cost","statOp":"<=","statCompareMode":"value","statValue":2}},
+      {"id":"n15","kind":"action","data":{"actionType":"deploy","target":"searched_cards","toZone":"BATTLEFIELD"}},
+      {"id":"n16","kind":"cond_compare","data":{"op":">=","right":"2"}},
+      {"id":"n17","kind":"zone_read","data":{"zones":["SCRAPYARD"]}},
+      {"id":"n18","kind":"cond_compare","data":{"op":">=","right":"3"}},
+      {"id":"n19","kind":"zone_read","data":{"zone":"HAND","zones":["HAND"]}},
+      {"id":"ui_modal_myar0y54_1458","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myar1cpo_0_umg","mode":"pay","costType":"discard","amountExpr":"2"},{"id":"sec_myar1y4n_1_4qs","mode":"search","fromZone":"HAND","fromZones":["HAND"],"amountExpr":1}]}},
+      {"id":"n20","kind":"cond_compare","data":{"op":">=","right":"3"}},
+      {"id":"n21","kind":"zone_read","data":{"zones":["SCRAPYARD"]}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n1","execOut","n2","execIn",1],
+      ["n1","targetOut","n2","targetIn"],
+      ["n2","execOut","n3","execIn",1],
+      ["n3","execOut","n4","execIn",1],
+      ["n5","execOut","ui_modal_myaqx8w1_1418","execIn",1],
+      ["n6","filterOut","n7","filterIn"],
+      ["n9","filterOut","n10","filterIn"],
+      ["n13","filterOut","n14","filterIn"],
+      ["n17","varOut","n16","leftIn"],
+      ["n16","boolOut","n5","condIn"],
+      ["n7","filterOut","n17","filterIn"],
+      ["n19","varOut","n18","leftIn"],
+      ["n18","boolOut","n12","condIn"],
+      ["n12","execOut","ui_modal_myar0y54_1458","execIn",1],
+      ["n14","filterOut","ui_modal_myar0y54_1458","secFilterIn_1"],
+      ["ui_modal_myar0y54_1458","secRes_1_targetOut","n15","targetIn"],
+      ["ui_modal_myar0y54_1458","execOut","n15","execIn",1],
+      ["ui_modal_myaqx8w1_1418","secRes_0_targetOut","n8","targetIn"],
+      ["n10","filterOut","ui_modal_myaqx8w1_1418","secFilterIn_1"],
+      ["ui_modal_myaqx8w1_1418","secRes_1_targetOut","n11","targetIn"],
+      ["ui_modal_myaqx8w1_1418","execOut","n8","execIn",1],
+      ["n8","execOut","n11","execIn",1],
+      ["n21","varOut","n20","leftIn"],
+      ["n20","boolOut","n0","condIn"]
+    ]
+  }
 }

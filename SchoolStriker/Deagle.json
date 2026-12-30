@@ -19,11 +19,20 @@
     {
       "id": "deagle_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "pay": {
         "discard": 1,
         "optional": true
       },
+      "ui_steps": [
+        {
+          "id": "sec_myaqs5b2_0_6cv",
+          "mode": "pay",
+          "canSkip": true,
+          "optional": true,
+          "costType": "discard",
+          "amountExpr": 1
+        }
+      ],
       "run": [
         {
           "action": "buff",
@@ -33,7 +42,8 @@
           "permanent": true
         }
       ],
-      "text": "Card(1): Gain +1/+2 (Action) While you have an allied School Striker. Instant,Scrapyard: Shuffle this card into your Deck, then deal 2 damage to an enemy card. For the rest of this turn, negate all (Action) effects of School Striker in your SY."
+      "text": "Card(1): Gain +1/+2 (Action) While you have an allied School Striker. Instant,Scrapyard: Shuffle this card into your Deck, then deal 2 damage to an enemy card. For the rest of this turn, negate all (Action) effects of School Striker in your SY.",
+      "textDisplayOnly": true
     },
     {
       "id": "deagle_action_2",
@@ -45,8 +55,18 @@
       "zone_move": {
         "from": "Scrapyard"
       },
-      "require": "board.ally.count_group('School Striker') >= 1",
+      "require": {
+        "all": [
+          "get_turn_var(\"ScSY\", \"self\") == 0",
+          "zone_extract('self', 'BATTLEFIELD', 'count', 'group=School Striker') >= 1"
+        ]
+      },
       "run": [
+        {
+          "action": "damage",
+          "target": "target",
+          "value": 2
+        },
         {
           "action": "move_zone",
           "target": "self",
@@ -55,27 +75,34 @@
           "deck_position": "shuffle"
         },
         {
-          "action": "damage",
-          "target": "any_enemy",
-          "value": 2
-        },
-        {
-          "action": "negate",
-          "target": {
-            "select": "zone_pool",
-            "from_owner": "self",
-            "from_zones": [
-              "SCRAPYARD"
-            ],
-            "search_pool": {
-              "group": "School Striker"
-            }
-          },
-          "ability_category": "Action",
-          "duration": "turn"
+          "action": "set_var",
+          "varScope": "turn_self",
+          "varName": "ScSY",
+          "varOp": "set",
+          "value": 1
         }
       ],
-      "text": "Card(1): Gain +1/+2 (Action) While you have an allied School Striker. Instant,Scrapyard: Shuffle this card into your Deck, then deal 2 damage to an enemy card. For the rest of this turn, negate all (Action) effects of School Striker in your SY. Shuffle this card into your Deck instead of sending it to SY."
+      "text": "Card(1): Gain +1/+2 (Action) While you have an allied School Striker. Instant,Scrapyard: Shuffle this card into your Deck, then deal 2 damage to an enemy card. For the rest of this turn, negate all (Action) effects of School Striker in your SY. Shuffle this card into your Deck instead of sending it to SY.",
+      "guards": {
+        "rules": [
+          {
+            "when": "get_turn_var(\"ScSY\", \"self\") == 0",
+            "text": "Negate by School Striker (Action) effect."
+          },
+          {
+            "when": "zone_extract('self', 'BATTLEFIELD', 'count', 'group=School Striker') >= 1",
+            "text": "Not have an allied School Striker."
+          }
+        ]
+      },
+      "ui_steps": [
+        {
+          "id": "sec_myaqowni_0_2jn",
+          "mode": "target",
+          "exactCount": true,
+          "targetSelector": "all_enemies"
+        }
+      ]
     },
     {
       "id": "deagle_demise_3",
@@ -93,5 +120,43 @@
       "text": "Shuffle this card into your Deck instead of sending it to SY."
     }
   ],
-  "effect": "Card(1): Gain +1/+2 (Action) While you have an allied School Striker. Instant,Scrapyard: Shuffle this card into your Deck, then deal 2 damage to an enemy card. For the rest of this turn, negate all (Action) effects of School Striker in your SY. Shuffle this card into your Deck instead of sending it to SY."
+  "effect": "Card(1): Gain +1/+2 (Action) While you have an allied School Striker. Instant,Scrapyard: Shuffle this card into your Deck, then deal 2 damage to an enemy card. For the rest of this turn, negate all (Action) effects of School Striker in your SY. Shuffle this card into your Deck instead of sending it to SY.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1ti6g8p:1959",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"deagle_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"buff","atk":1,"hp":2}},
+      {"id":"n2","kind":"event","data":{"category":"Action","flags":["Instant"],"fromZone":"Scrapyard","abilityId":"deagle_action_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n3","kind":"action","data":{"actionType":"damage","target":"any_enemy","value":2,"count":2}},
+      {"id":"n4","kind":"event","data":{"category":"Demise","abilityId":"deagle_demise_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n5","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","toZone":"DECK","toSide":"self","costDelta":0,"value":1}},
+      {"id":"n6","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","toZone":"DECK","toSide":"self","costDelta":0,"value":1}},
+      {"id":"n7","kind":"action","data":{"actionType":"set_var","varScope":"turn_self","varName":"ScSY"}},
+      {"id":"n8","kind":"cond_compare","data":{"left":"0","op":"==","right":"0"}},
+      {"id":"n9","kind":"var_read","data":{"varScope":"turn_self","varName":"ScSY"}},
+      {"id":"n10","kind":"guard_config","data":{"rules":[{"text":"Negate by School Striker (Action) effect."},{"text":"Not have an allied School Striker."}]}},
+      {"id":"n11","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n12","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"n13","kind":"filter","data":{"filterOp":"group","group":"School Striker"}},
+      {"id":"n14","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myaqowni_0_2jn","mode":"target","target":"all_enemies","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"pick":{"policy":"all"}}}]}},
+      {"id":"n15","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myaqs5b2_0_6cv","mode":"pay","costType":"discard","amountExpr":"1"}],"canSkip":true}}
+    ],
+    "edges": [
+      ["n4","execOut","n5","execIn",1],
+      ["n6","execOut","n7","execIn",1],
+      ["n9","varOut","n8","leftIn"],
+      ["n8","boolOut","n10","condIn1"],
+      ["n12","varOut","n11","leftIn"],
+      ["n11","boolOut","n10","condIn2"],
+      ["n13","filterOut","n12","filterIn"],
+      ["n2","execOut","n14","execIn",1],
+      ["n14","execOut","n3","execIn",1],
+      ["n14","targetOut","n3","targetIn"],
+      ["n3","execOut","n6","execIn",1],
+      ["n10","boolOut","n2","condIn"],
+      ["n0","execOut","n15","execIn",1],
+      ["n15","execOut","n1","execIn",1]
+    ]
+  }
 }

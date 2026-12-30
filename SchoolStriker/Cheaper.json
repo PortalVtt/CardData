@@ -23,8 +23,18 @@
       "zone_move": {
         "from": "Scrapyard"
       },
-      "require": "board.ally.count_group('School Striker') >= 1",
+      "require": {
+        "all": [
+          "get_turn_var(\"ScSY\", \"self\") == 0",
+          "zone_extract('self', 'BATTLEFIELD', 'count', 'group=School Striker') >= 1"
+        ]
+      },
       "run": [
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        },
         {
           "action": "move_zone",
           "target": "self",
@@ -33,27 +43,26 @@
           "deck_position": "shuffle"
         },
         {
-          "action": "draw",
-          "player": "self",
+          "action": "set_var",
+          "varScope": "turn_self",
+          "varName": "ScSY",
+          "varOp": "set",
           "value": 1
-        },
-        {
-          "action": "negate",
-          "target": {
-            "select": "zone_pool",
-            "from_owner": "self",
-            "from_zones": [
-              "SCRAPYARD"
-            ],
-            "search_pool": {
-              "group": "School Striker"
-            }
-          },
-          "ability_category": "Action",
-          "duration": "turn"
         }
       ],
-      "text": "While you have an allied School Striker. Instant,Scrapyard: Shuffle this card into your Deck, then draw a card. For the rest of this turn, negate all (Action) effects of School Striker in your SY."
+      "text": "While you have an allied School Striker. Instant,Scrapyard: Shuffle this card into your Deck, then draw a card. For the rest of this turn, negate all (Action) effects of School Striker in your SY.",
+      "guards": {
+        "rules": [
+          {
+            "when": "get_turn_var(\"ScSY\", \"self\") == 0",
+            "text": "Negate by School Striker (Action) effect."
+          },
+          {
+            "when": "zone_extract('self', 'BATTLEFIELD', 'count', 'group=School Striker') >= 1",
+            "text": "Not have an allied School Striker."
+          }
+        ]
+      }
     },
     {
       "id": "cheaper_demise_2",
@@ -71,5 +80,39 @@
       "text": "Shuffle this card into your Deck instead of sending it to SY."
     }
   ],
-  "effect": "While you have an allied School Striker. Instant,Scrapyard: Shuffle this card into your Deck, then draw a card. For the rest of this turn, negate all (Action) effects of School Striker in your SY. Shuffle this card into your Deck instead of sending it to SY."
+  "effect": "While you have an allied School Striker. Instant,Scrapyard: Shuffle this card into your Deck, then draw a card. For the rest of this turn, negate all (Action) effects of School Striker in your SY. Shuffle this card into your Deck instead of sending it to SY.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "5iwjck:1190",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"abilityId":"cheaper_action_1","category":"Action","flags":["Instant"],"fromZone":"Scrapyard","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"action","data":{"actionType":"move_zone","value":1,"fromZone":"SCRAPYARD","toZone":"DECK","toSide":"self","costDelta":0}},
+      {"id":"n2","kind":"action","data":{"actionType":"draw","value":1}},
+      {"id":"n3","kind":"event","data":{"abilityId":"cheaper_demise_2","category":"Demise","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n4","kind":"action","data":{"actionType":"move_zone","value":1,"fromZone":"SCRAPYARD","toZone":"DECK","toSide":"self","costDelta":0}},
+      {"id":"n5","kind":"action","data":{"actionType":"set_var","varScope":"turn_self","varName":"ScSY"}},
+      {"id":"n6","kind":"cond_compare","data":{"left":"0","op":"==","right":"0"}},
+      {"id":"n7","kind":"var_read","data":{"varScope":"turn_self","varName":"ScSY"}},
+      {"id":"n8","kind":"guard_config","data":{"rules":[{"text":"Negate by School Striker (Action) effect."},{"text":"Not have an allied School Striker."}]}},
+      {"id":"n9","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n10","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"n11","kind":"filter","data":{"filterOp":"group","group":"School Striker"}}
+    ],
+    "edges": [
+      ["n3","execOut","n4","execIn",1],
+      ["n0","execOut","n2","execIn",1],
+      ["n2","execOut","n1","execIn",1],
+      ["n1","execOut","n5","execIn",1],
+      ["n7","varOut","n6","leftIn"],
+      ["n6","boolOut","n8","condIn1"],
+      ["n8","boolOut","n0","condIn"],
+      ["n10","varOut","n9","leftIn"],
+      ["n9","boolOut","n8","condIn2"],
+      ["n11","filterOut","n10","filterIn"]
+    ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"l":{"1":{"e":"Berserker","f":"Farm Fields","fd":2},"2":{"p":"Trainee Warrior","e":"Knight"}},"p":{"hp":20,"h":["Trainee Warrior","Knight","Merchant"],"rs":["Knight"],"sy":["Trainee Warrior","Berserker","Cheaper"],"d":["Knight","Cheaper"]},"e":{"hp":25},"in":{"og":1}}
+  }
 }

@@ -31,7 +31,9 @@
             "group": "School Striker",
             "type": "unit",
             "exclude_card_name": "Mercury"
-          }
+          },
+          "step_id": "sec_myaqjtfp_1_o06",
+          "filter": "!name_contains(target.name, source.name)"
         },
         {
           "action": "move_zone",
@@ -39,7 +41,37 @@
           "to_zone": "HAND"
         }
       ],
-      "text": "Card(1): Add a School Striker unit that isn't Mercury from your Deck to your hand."
+      "text": "Card(1): Add a School Striker unit that isn't Mercury from your Deck to your hand.",
+      "ui_steps": [
+        {
+          "id": "ui_modal_myaqjk2t_837",
+          "mode": "composite",
+          "canSkip": true,
+          "title": "Configure Choice",
+          "sections": [
+            {
+              "id": "sec_myaqjlxu_0_2jo",
+              "mode": "pay",
+              "canSkip": true,
+              "optional": true,
+              "costType": "discard",
+              "amountExpr": 1
+            },
+            {
+              "id": "sec_myaqjtfp_1_o06",
+              "mode": "search",
+              "amountExpr": 1,
+              "exactCount": true,
+              "fromZone": "DECK",
+              "searchPool": {
+                "type": "unit",
+                "group": "School Striker",
+                "expr": "!name_contains(target.name, source.name)"
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "mercury_action_2",
@@ -51,19 +83,13 @@
       "zone_move": {
         "from": "Scrapyard"
       },
-      "pay": {
-        "discard": 1,
-        "forced": true
+      "require": {
+        "all": [
+          "get_turn_var(\"ScSY\", \"self\") == 0",
+          "zone_extract('self', 'BATTLEFIELD', 'count', 'group=School Striker') >= 1"
+        ]
       },
-      "require": "board.ally.count_group('School Striker') >= 1",
       "run": [
-        {
-          "action": "move_zone",
-          "target": "self",
-          "to_zone": "DECK",
-          "to_side": "self",
-          "deck_position": "shuffle"
-        },
         {
           "action": "search",
           "from_zone": "SCRAPYARD",
@@ -80,22 +106,47 @@
           "to_zone": "HAND"
         },
         {
-          "action": "negate",
-          "target": {
-            "select": "zone_pool",
-            "from_owner": "self",
-            "from_zones": [
-              "SCRAPYARD"
-            ],
-            "search_pool": {
-              "group": "School Striker"
-            }
-          },
-          "ability_category": "Action",
-          "duration": "turn"
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "DECK",
+          "to_side": "self",
+          "deck_position": "shuffle"
+        },
+        {
+          "action": "set_var",
+          "varScope": "turn_self",
+          "varName": "ScSY",
+          "varOp": "set",
+          "value": 1
         }
       ],
-      "text": "While you have an allied School Striker. Instant,Scrapyard,Card(1): Shuffle this card into your Deck, then add a School Striker unit from your SY to your hand. For the rest of this turn, negate all (Action) effects of School Striker in your SY."
+      "text": "While you have an allied School Striker. Instant,Scrapyard,Card(1): Shuffle this card into your Deck, then add a School Striker unit from your SY to your hand. For the rest of this turn, negate all (Action) effects of School Striker in your SY.",
+      "guards": {
+        "rules": [
+          {
+            "when": "get_turn_var(\"ScSY\", \"self\") == 0",
+            "text": "Negate by School Striker (Action) effect."
+          },
+          {
+            "when": "zone_extract('self', 'BATTLEFIELD', 'count', 'group=School Striker') >= 1",
+            "text": "Not have an allied School Striker."
+          }
+        ]
+      },
+      "ui_steps": [
+        {
+          "id": "sec_search_12",
+          "mode": "search",
+          "title": "Pick Card",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "SCRAPYARD",
+          "searchPool": {
+            "type": "unit",
+            "group": "School Striker"
+          }
+        }
+      ]
     },
     {
       "id": "mercury_demise_3",
@@ -113,5 +164,56 @@
       "text": "Shuffle this card into your Deck instead of sending it to SY."
     }
   ],
-  "effect": "Card(1): Add a School Striker unit that isn't Mercury from your Deck to your hand. While you have an allied School Striker. Instant,Scrapyard,Card(1): Shuffle this card into your Deck, then add a School Striker unit from your SY to your hand. For the rest of this turn, negate all (Action) effects of School Striker in your SY. Shuffle this card into your Deck instead of sending it to SY."
+  "effect": "Card(1): Add a School Striker unit that isn't Mercury from your Deck to your hand. While you have an allied School Striker. Instant,Scrapyard,Card(1): Shuffle this card into your Deck, then add a School Striker unit from your SY to your hand. For the rest of this turn, negate all (Action) effects of School Striker in your SY. Shuffle this card into your Deck instead of sending it to SY.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1pbqaht:2496",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"mercury_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n2","kind":"filter","data":{"filterOp":"group","group":"School Striker"}},
+      {"id":"n3","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"HAND","costDelta":0,"value":1}},
+      {"id":"n4","kind":"event","data":{"category":"Action","flags":["Instant"],"fromZone":"Scrapyard","abilityId":"mercury_action_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n5","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"filterType":"unit","filterGroup":"School Striker","id":"sec_search_12","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n7","kind":"filter","data":{"filterOp":"group","group":"School Striker"}},
+      {"id":"n8","kind":"event","data":{"category":"Demise","abilityId":"mercury_demise_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n9","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","toZone":"DECK","toSide":"self","costDelta":0,"value":1}},
+      {"id":"n10","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","toZone":"DECK","toSide":"self","costDelta":0,"value":1}},
+      {"id":"n11","kind":"action","data":{"actionType":"set_var","varScope":"turn_self","varName":"ScSY"}},
+      {"id":"n12","kind":"cond_compare","data":{"left":"0","op":"==","right":"0"}},
+      {"id":"n13","kind":"var_read","data":{"varScope":"turn_self","varName":"ScSY"}},
+      {"id":"n14","kind":"guard_config","data":{"rules":[{"text":"Negate by School Striker (Action) effect."},{"text":"Not have an allied School Striker."}]}},
+      {"id":"n15","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n16","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"n17","kind":"filter","data":{"filterOp":"group","group":"School Striker"}},
+      {"id":"n18","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}},
+      {"id":"ui_modal_myaqjk2t_837","kind":"ui_modal","data":{"modalAction":"open","sections":[{"costType":"discard","amountExpr":"1","id":"sec_myaqjlxu_0_2jo","mode":"pay"},{"amountExpr":1,"id":"sec_myaqjtfp_1_o06","mode":"search"}],"canSkip":true}},
+      {"id":"n19","kind":"filter","data":{"filterOp":"name","nameMode":"name_not_contains"}},
+      {"id":"n20","kind":"board_data","data":{"field":"source.name"}}
+    ],
+    "edges": [
+      ["n1","filterOut","n2","filterIn"],
+      ["n6","filterOut","n7","filterIn"],
+      ["n7","filterOut","n5","filterIn"],
+      ["n8","execOut","n9","execIn",1],
+      ["n10","execOut","n11","execIn",1],
+      ["n13","varOut","n12","leftIn"],
+      ["n12","boolOut","n14","condIn1"],
+      ["n16","varOut","n15","leftIn"],
+      ["n15","boolOut","n14","condIn2"],
+      ["n17","filterOut","n16","filterIn"],
+      ["n5","execOut","n18","execIn",1],
+      ["n5","targetOut","n18","targetIn"],
+      ["n4","execOut","n5","execIn",1],
+      ["n18","execOut","n10","execIn",1],
+      ["n14","boolOut","n4","condIn"],
+      ["n0","execOut","ui_modal_myaqjk2t_837","execIn",1],
+      ["n2","filterOut","ui_modal_myaqjk2t_837","secFilterIn_1"],
+      ["ui_modal_myaqjk2t_837","execOut","n3","execIn",1],
+      ["ui_modal_myaqjk2t_837","secRes_1_targetOut","n3","targetIn"],
+      ["n20","varOut","n19","valIn"],
+      ["n19","filterOut","n1","filterIn"]
+    ]
+  }
 }

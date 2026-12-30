@@ -24,24 +24,74 @@
       },
       "ui_steps": [
         {
-          "id": "stella_x",
-          "mode": "discard",
-          "canSkip": true,
-          "optional": true,
+          "id": "sec_myarb3dr_0_wxe",
+          "mode": "pay",
           "amountExpr": "X",
-          "maxAmount": 6
+          "maxAmount": 6,
+          "costType": "discard",
+          "canSkip": true,
+          "optional": true
         }
       ],
       "run": [
         {
           "action": "damage",
-          "target": "enemy_in_lane",
-          "value": "min(6, X)"
-        },
-        {
-          "action": "damage",
-          "target": "enemy_commander",
-          "value": "min(6, X)"
+          "target": {
+            "combine": "union",
+            "targets": [
+              {
+                "select": "all_enemies",
+                "target_spec": {
+                  "scope": {
+                    "side": "enemy",
+                    "kinds": [
+                      "unit",
+                      "building"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "any"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "all"
+                  },
+                  "order": {}
+                },
+                "lane_filter": [
+                  {
+                    "kind": "same_lane"
+                  }
+                ]
+              },
+              {
+                "select": "enemy_commander",
+                "target_spec": {
+                  "scope": {
+                    "side": "enemy",
+                    "kinds": [
+                      "commander"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "any"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "all"
+                  },
+                  "order": {}
+                }
+              }
+            ]
+          },
+          "value": "context.selected_discard_count"
         }
       ],
       "text": "Card(X): Deal X to an enemy in this lane and an enemy commander. (Max 6) (Action) Shuffle 2 School Striker units from your SY into your Deck, then destroy an enemy card in this lane."
@@ -73,13 +123,30 @@
           "target": "enemy_in_lane"
         }
       ],
-      "text": "Shuffle 2 School Striker units from your SY into your Deck, then destroy an enemy card in this lane."
+      "text": "Shuffle 2 School Striker units from your SY into your Deck, then destroy an enemy card in this lane.",
+      "ui_steps": [
+        {
+          "id": "sec_search_11",
+          "mode": "search",
+          "canSkip": true,
+          "title": "Pick Card",
+          "amountExpr": 2,
+          "minCount": 2,
+          "maxCount": 2,
+          "exactCount": true,
+          "fromZone": "SCRAPYARD",
+          "searchPool": {
+            "type": "unit",
+            "group": "School Striker"
+          }
+        }
+      ],
+      "require": "zone_extract('self', 'SCRAPYARD', 'count', 'group=School Striker;type=unit') >= 2"
     },
     {
       "id": "stella_reaction_3",
       "type": "Reaction",
       "trigger": "Strike(Before)",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "buff",
@@ -89,7 +156,9 @@
           "duration": "strike"
         }
       ],
-      "text": "Strike(Before): Gain +Y/+0 until the end of this strike. Y is equal to School Striker units in your SY."
+      "no_prompt": true,
+      "text": "Strike(Before): Gain +Y/+0 until the end of this strike. Y is equal to School Striker units in your SY.",
+      "textDisplayOnly": true
     },
     {
       "id": "stella_passive_4",
@@ -100,16 +169,16 @@
           "action": "snapshot_data",
           "snapshot_key": "snap_1",
           "snapshot_mode": "target_stats",
-          "metric": "atk",
-          "target": "self"
+          "metric": "hp",
+          "target": "triggered_card"
         },
         {
-          "if": "snapshot.snap_1.atk - (target_stat('triggered_card', 'hp', 'sum')) >= 1",
+          "if": "(target_stat('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'atk', 'sum')) - snapshot.snap_1.hp >= 1",
           "then": [
             {
               "action": "damage",
               "target": "enemy_commander",
-              "value": "snapshot.snap_1.atk - (target_stat('triggered_card', 'hp', 'sum'))"
+              "value": "(target_stat('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'atk', 'sum')) - snapshot.snap_1.hp"
             }
           ]
         }
@@ -117,5 +186,67 @@
       "text": "Strike(Clash): If this card's ATK is more than the enemy's HP, deal damage to the enemy commander equal to the difference."
     }
   ],
-  "effect": "Card(X): Deal X to an enemy in this lane and an enemy commander. (Max 6) (Action) Shuffle 2 School Striker units from your SY into your Deck, then destroy an enemy card in this lane. Strike(Before): Gain +Y/+0 until the end of this strike. Y is equal to School Striker units in your SY. Strike(Clash): If this card's ATK is more than the enemy's HP, deal damage to the enemy commander equal to the difference."
+  "effect": "Card(X): Deal X to an enemy in this lane and an enemy commander. (Max 6) (Action) Shuffle 2 School Striker units from your SY into your Deck, then destroy an enemy card in this lane. Strike(Before): Gain +Y/+0 until the end of this strike. Y is equal to School Striker units in your SY. Strike(Clash): If this card's ATK is more than the enemy's HP, deal damage to the enemy commander equal to the difference.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1j8k20v:3021",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"stella_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"event","data":{"category":"Action","abilityId":"stella_action_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n2","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":2,"fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"id":"sec_search_11","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none"}],"canSkip":true}},
+      {"id":"n3","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"DECK","toSide":"self","costDelta":0,"value":1}},
+      {"id":"n4","kind":"action","data":{"actionType":"destroy"}},
+      {"id":"n5","kind":"event","data":{"category":"Reaction","trigger":"Strike(Before)","abilityId":"stella_reaction_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","noPrompt":true}},
+      {"id":"n6","kind":"action","data":{"actionType":"buff","atk":"zone_extract('self', 'SCRAPYARD', 'count', 'group=School Striker;type=unit')","hp":0,"duration":"strike"}},
+      {"id":"n7","kind":"zone_read","data":{"filterGroup":"School Striker","filterType":"unit"}},
+      {"id":"n8","kind":"event","data":{"category":"Passive","trigger":"Strike(Clash)","abilityId":"stella_passive_4","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n9","kind":"ui_modal","data":{"modalAction":"open","sections":[{"costType":"discard","id":"sec_myarb3dr_0_wxe","mode":"pay"}],"canSkip":true}},
+      {"id":"n10","kind":"action","data":{"actionType":"damage"}},
+      {"id":"n11","kind":"target_select","data":{"targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"pick":{"policy":"all"}}}},
+      {"id":"n12","kind":"lane_filter","data":{"laneUiMode":"relative"}},
+      {"id":"n13","kind":"cond_compare","data":{"op":">=","right":"2"}},
+      {"id":"n14","kind":"zone_read","data":{"zones":["SCRAPYARD"]}},
+      {"id":"n15","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n16","kind":"filter","data":{"filterOp":"group","group":"School Striker"}},
+      {"id":"n17","kind":"snapshot_data","data":{"snapshotMode":"target_stats","metric":"hp"}},
+      {"id":"n18","kind":"math_expr","data":{"mathOp":"sub"}},
+      {"id":"n19","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n20","kind":"control_if"},
+      {"id":"n21","kind":"action","data":{"actionType":"damage","target":"enemy_commander","targetSpec":{"scope":{"side":"enemy","kinds":["commander"]},"pick":{"policy":"all"}}}},
+      {"id":"n22","kind":"wire_combine","data":{"wireVariant":"target"}},
+      {"id":"n23","kind":"target_select","data":{"targetSpec":{"scope":{"side":"enemy","kinds":["commander"]},"pick":{"policy":"all"}}}},
+      {"id":"n24","kind":"target_read","data":{"readVariant":"value","prop":"atk"}},
+      {"id":"n25","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}}
+    ],
+    "edges": [
+      ["n1","execOut","n2","execIn",1],
+      ["n2","execOut","n3","execIn",1],
+      ["n2","targetOut","n3","targetIn"],
+      ["n3","execOut","n4","execIn",1],
+      ["n5","execOut","n6","execIn",1],
+      ["n7","varOut","n6","atkIn"],
+      ["n0","execOut","n9","execIn",1],
+      ["n12","laneOut","n11","laneIn"],
+      ["n9","varOut","n10","valIn"],
+      ["n14","varOut","n13","leftIn"],
+      ["n13","boolOut","n1","condIn"],
+      ["n16","filterOut","n15","filterIn"],
+      ["n15","filterOut","n14","filterIn"],
+      ["n15","filterOut","n2","filterIn"],
+      ["n8","targetOut","n17","targetIn"],
+      ["n17","valOut","n18","valIn2"],
+      ["n18","varOut","n19","leftIn"],
+      ["n19","boolOut","n20","condIn"],
+      ["n17","execOut","n20","execIn",1],
+      ["n18","varOut","n21","valIn"],
+      ["n9","execOut","n10","execIn",1],
+      ["n11","targetOut","n22","targetIn1"],
+      ["n23","targetOut","n22","targetIn2"],
+      ["n22","targetOut","n10","targetIn"],
+      ["n8","execOut","n17","execIn",1],
+      ["n24","varOut","n18","valIn1"],
+      ["n25","targetOut","n24","targetIn"],
+      ["n20","thenOut","n21","execIn",1]
+    ]
+  }
 }

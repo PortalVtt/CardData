@@ -17,11 +17,20 @@
     {
       "id": "himiko_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "pay": {
         "discard": 2,
         "optional": true
       },
+      "ui_steps": [
+        {
+          "id": "sec_myaqtl4z_0_t65",
+          "mode": "pay",
+          "canSkip": true,
+          "optional": true,
+          "costType": "discard",
+          "amountExpr": 2
+        }
+      ],
       "run": [
         {
           "action": "gain_die",
@@ -31,7 +40,8 @@
           "temporary": false
         }
       ],
-      "text": "Card(2): Gain 1 used T1 dice."
+      "text": "Card(2): Gain 1 used T1 dice.",
+      "textDisplayOnly": true
     },
     {
       "id": "himiko_action_2",
@@ -61,8 +71,39 @@
           "value": 2
         }
       ],
-      "text": "Shuffle a School Striker unit from your SY into your Deck, then draw 2 cards."
+      "text": "Shuffle a School Striker unit from your SY into your Deck, then draw 2 cards.",
+      "require": "zone_extract('self', 'SCRAPYARD', 'count', 'group=School Striker;type=unit') >= 1"
     }
   ],
-  "effect": "Card(2): Gain 1 used T1 dice. Shuffle a School Striker unit from your SY into your Deck, then draw 2 cards."
+  "effect": "Card(2): Gain 1 used T1 dice. Shuffle a School Striker unit from your SY into your Deck, then draw 2 cards.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1kghey3:876",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"abilityId":"himiko_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"event","data":{"abilityId":"himiko_action_2","category":"Action","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n2","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_5","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":1,"countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"n3","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"DECK","toSide":"self","costDelta":0}},
+      {"id":"n4","kind":"action","data":{"actionType":"draw","value":2,"count":2}},
+      {"id":"n5","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myaqtl4z_0_t65","mode":"pay","costType":"discard","amountExpr":"2"}],"canSkip":true}},
+      {"id":"n6","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n7","kind":"zone_read","data":{"zones":["SCRAPYARD"]}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"group","group":"School Striker"}},
+      {"id":"n10","kind":"action","data":{"actionType":"gain_die","value":"1","dieZone":"used"}}
+    ],
+    "edges": [
+      ["n1","execOut","n2","execIn",1],
+      ["n2","execOut","n3","execIn",1],
+      ["n2","targetOut","n3","targetIn"],
+      ["n3","execOut","n4","execIn",1],
+      ["n0","execOut","n5","execIn",1],
+      ["n7","varOut","n6","leftIn"],
+      ["n6","boolOut","n1","condIn"],
+      ["n9","filterOut","n8","filterIn"],
+      ["n8","filterOut","n7","filterIn"],
+      ["n8","filterOut","n2","filterIn"],
+      ["n5","execOut","n10","execIn",1]
+    ]
+  }
 }
