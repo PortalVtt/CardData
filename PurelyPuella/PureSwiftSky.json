@@ -21,7 +21,7 @@
         {
           "action": "steal_card",
           "from_zone": "HAND",
-          "steal_mode": "hand_choice",
+          "steal_mode": "hand_random",
           "value": 1
         }
       ],
@@ -32,28 +32,16 @@
       "type": "Reaction",
       "trigger": "Strike(Before)",
       "textDisplayOnly": true,
-      "ui_steps": [
-        {
-          "id": "ui_modal_my4ub12t_1103_sec_0",
-          "mode": "confirm",
-          "prompt": "Confirm this action?"
-        }
-      ],
       "run": [
         {
-          "if": "context.confirmed == 1",
-          "then": [
-            {
-              "action": "damage",
-              "target": "enemy_in_lane_and_adjacent",
-              "value": 2
-            },
-            {
-              "action": "config_strike",
-              "target": "self",
-              "strike_op": "end_strike"
-            }
-          ]
+          "action": "damage",
+          "target": "enemy_in_lane_and_adjacent",
+          "value": 2
+        },
+        {
+          "action": "config_strike",
+          "target": "self",
+          "strike_op": "immediate_strike"
         }
       ],
       "text": "Strike(Before): You can deal 2 damage to enemy cards in this lane and adjacent lane of this card, then end this strike."
@@ -74,22 +62,23 @@
       "text": "Have 2 move per turn."
     },
     {
-      "id": "pbg_demise_4",
+      "id": "pss_demise_4",
       "type": "Demise",
       "textDisplayOnly": true,
-      "require": "zone_extract('self', 'VOID', 'count', 'name_exact=Trainee Kunoichi') >= 1",
-      "ui_steps": [
+      "run": [
         {
-          "id": "sec_my4q4bgp_0_in5",
-          "mode": "search",
-          "amountExpr": 1,
-          "exactCount": true,
-          "fromZone": "VOID",
-          "searchPool": {
-            "cardNames": [
-              "Trainee Kunoichi"
-            ]
+          "action": "search",
+          "from_zone": "VOID",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "name": "Trainee Kunoichi"
           }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
         }
       ],
       "text": "Add a Trainee Kunoichi from your Void to your hand."
@@ -97,75 +86,29 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "r8h9yi:1300",
+    "abilitiesHash": "1k0jsg1:1124",
     "nodes": [
       {
-        "id": "event_my4u56aa_931",
+        "id": "event_mxgtea2p_1727",
         "kind": "event",
         "x": 32,
+        "y": 48,
+        "data": {
+          "abilityId": "pss_arrival_1",
+          "category": "Arrival",
+          "text": "(Arrival) Look at the enemy's hand and add 1 card of them to your hand."
+        }
+      },
+      {
+        "id": "action_mxgtea2p_1728",
+        "kind": "action",
+        "x": 416,
         "y": 32,
         "data": {
-          "category": "Arrival",
-          "text": "Look at the enemy's hand and add 1 card of them to your hand.",
-          "abilityId": "pss_arrival_1",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "event_my4u56aa_934",
-        "kind": "event",
-        "x": 32,
-        "y": 416,
-        "data": {
-          "category": "Reaction",
-          "trigger": "Strike(Before)",
-          "text": "Strike(Before): You can deal 2 damage to enemy cards in this lane and adjacent lane of this card, then end this strike.",
-          "abilityId": "pss_reaction_2",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "action_my4u56aa_935",
-        "kind": "action",
-        "x": 832,
-        "y": 528,
-        "data": {
-          "actionType": "damage",
-          "target": "enemy_in_lane_and_adjacent",
-          "value": 2,
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "count": 2
-        }
-      },
-      {
-        "id": "action_my4u56aa_937",
-        "kind": "action",
-        "x": 1216,
-        "y": 608,
-        "data": {
-          "actionType": "config_strike",
+          "actionType": "steal_card",
           "value": 1,
+          "fromZone": "ENEMY_HAND",
           "stealMode": "hand_random",
-          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -173,273 +116,160 @@
         }
       },
       {
-        "id": "event_my4u56aa_939",
+        "id": "event_mxgtea2p_1730",
         "kind": "event",
         "x": 32,
-        "y": 976,
+        "y": 400,
         "data": {
-          "category": "Passive",
-          "text": "Have 2 move per turn.",
-          "abilityId": "pss_passive_3",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
+          "abilityId": "pss_reaction_2",
+          "category": "Reaction",
+          "trigger": "Strike(Before)",
+          "text": "(Reaction) Strike(Before): Deal 2 damage to enemy cards in this lane and adjacent lane, then end this strike."
         }
       },
       {
-        "id": "aura_my4u56aa_940",
+        "id": "action_mxgtea2q_1731",
+        "kind": "action",
+        "x": 416,
+        "y": 368,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_in_lane_and_adjacent",
+          "value": 2,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgtea2q_1733",
+        "kind": "action",
+        "x": 800,
+        "y": 384,
+        "data": {
+          "actionType": "config_strike",
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "strikeOp": "immediate_strike"
+        }
+      },
+      {
+        "id": "event_mxgtea2q_1735",
+        "kind": "event",
+        "x": 32,
+        "y": 768,
+        "data": {
+          "abilityId": "pss_passive_3",
+          "category": "Passive",
+          "text": "(Passive) Have 2 move per turn."
+        }
+      },
+      {
+        "id": "aura_mxgtea2q_1736",
         "kind": "aura",
         "x": 416,
-        "y": 1008,
+        "y": 736,
         "data": {
           "subMode": "restriction_immunity",
-          "target": "self",
-          "atk": 0,
-          "hp": 0,
-          "damageModKind": "reduce_all",
-          "damageModValue": 1,
           "restrictionRule": "twoMovesPerTurn",
           "restrictions": {
             "twoMovesPerTurn": true
-          },
-          "exactStatMode": "always_atk",
-          "lockedAtk": 0,
-          "statGainSource": "atk",
-          "statGainOp": "add_bonus",
-          "contextEffectFilter": "all",
-          "contextAbilityCategory": "all",
-          "contextModOp": "add",
-          "contextModValue": 1,
-          "costTaxSide": "enemy",
-          "costTaxZone": "hand",
-          "costTaxArrivalFilter": "any",
-          "costTaxRegDelta": 1,
-          "costTaxGoldDelta": 0,
-          "replaceEvent": "send_to_sy",
-          "replaceOutcome": "to_hand",
-          "restrictSide": "self",
-          "restrictAction": "play_or_deploy",
-          "value": 1
+          }
         }
       },
       {
-        "id": "event_my4u5enh_948",
+        "id": "event_mxgtea2q_1738",
         "kind": "event",
-        "x": 1200,
-        "y": 1504,
-        "data": {
-          "category": "Demise",
-          "text": "Add a Trainee Kunoichi from your Void to your hand.",
-          "abilityId": "pbg_demise_4",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "cond_compare_my4u5enh_949",
-        "kind": "cond_compare",
-        "x": 800,
-        "y": 1568,
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "zone_read_my4u5enh_950",
-        "kind": "zone_read",
-        "x": 416,
-        "y": 1520,
-        "data": {
-          "zone": "VOID",
-          "zones": [
-            "VOID"
-          ]
-        }
-      },
-      {
-        "id": "filter_my4u5enh_951",
-        "kind": "filter",
         "x": 32,
-        "y": 1552,
+        "y": 1168,
         "data": {
-          "filterOp": "name",
-          "nameMode": "name_exact",
-          "nameText": "Trainee Kunoichi"
+          "abilityId": "pss_demise_4",
+          "category": "Demise",
+          "text": "(Demise) Add a Trainee Kunoichi from your Void to your hand."
         }
       },
       {
-        "id": "ui_modal_my4u5enh_952",
-        "kind": "ui_modal",
-        "x": 1584,
-        "y": 1392,
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "responder": "self",
-              "title": "",
-              "prompt": "",
-              "optional": false,
-              "costType": "X",
-              "amountExpr": 1,
-              "cardType": "",
-              "group": "",
-              "fromOwner": "self",
-              "fromZone": "VOID",
-              "fromZones": [
-                "VOID"
-              ],
-              "filterType": "",
-              "filterGroup": "",
-              "filterName": "",
-              "maxCost": "",
-              "exactCost": "",
-              "optionLabels": [
-                "Mode A",
-                "Mode B"
-              ],
-              "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "search",
-              "id": "sec_my4q4bgp_0_in5",
-              "mode": "search"
-            }
-          ]
-        }
-      },
-      {
-        "id": "action_my4u8pq0_1060",
+        "id": "action_mxgtea2q_1739",
         "kind": "action",
         "x": 416,
-        "y": 112,
+        "y": 1104,
         "data": {
-          "actionType": "steal_card",
-          "stealMode": "hand_choice",
-          "value": "1"
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "VOID",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Trainee Kunoichi",
+          "recoverMode": "recover_used"
         }
       },
       {
-        "id": "ui_modal_my4ub12t_1103",
-        "kind": "ui_modal",
-        "x": 416,
-        "y": 496,
+        "id": "action_mxgtea2q_1741",
+        "kind": "action",
+        "x": 800,
+        "y": 1104,
         "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "responder": "self",
-              "title": "",
-              "prompt": "Confirm this action?",
-              "optional": false,
-              "costType": "X",
-              "amountExpr": "X",
-              "cardType": "",
-              "group": "",
-              "fromOwner": "self",
-              "fromZone": "DECK",
-              "fromZones": [
-                "DECK"
-              ],
-              "filterType": "",
-              "filterGroup": "",
-              "filterName": "",
-              "maxCost": "",
-              "exactCost": "",
-              "optionLabels": [
-                "Mode A",
-                "Mode B"
-              ],
-              "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "confirm",
-              "id": "",
-              "mode": "confirm",
-              "confirmLabel": "Confirm",
-              "declineLabel": "Decline"
-            }
-          ]
+          "actionType": "move_zone",
+          "fromZone": "VOID"
         }
       }
     ],
     "edges": [
       {
-        "from": "action_my4u56aa_935",
+        "from": "event_mxgtea2p_1727",
         "fp": "execOut",
-        "to": "action_my4u56aa_937",
+        "to": "action_mxgtea2p_1728",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_my4u56aa_939",
+        "from": "event_mxgtea2p_1730",
         "fp": "execOut",
-        "to": "aura_my4u56aa_940",
+        "to": "action_mxgtea2q_1731",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "cond_compare_my4u5enh_949",
-        "fp": "boolOut",
-        "to": "event_my4u5enh_948",
-        "tp": "condIn"
-      },
-      {
-        "from": "zone_read_my4u5enh_950",
-        "fp": "varOut",
-        "to": "cond_compare_my4u5enh_949",
-        "tp": "leftIn"
-      },
-      {
-        "from": "filter_my4u5enh_951",
-        "fp": "filterOut",
-        "to": "zone_read_my4u5enh_950",
-        "tp": "filterIn"
-      },
-      {
-        "from": "event_my4u5enh_948",
+        "from": "action_mxgtea2q_1731",
         "fp": "execOut",
-        "to": "ui_modal_my4u5enh_952",
+        "to": "action_mxgtea2q_1733",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "filter_my4u5enh_951",
-        "fp": "filterOut",
-        "to": "ui_modal_my4u5enh_952",
-        "tp": "filterIn"
-      },
-      {
-        "from": "event_my4u56aa_931",
+        "from": "event_mxgtea2q_1735",
         "fp": "execOut",
-        "to": "action_my4u8pq0_1060",
+        "to": "aura_mxgtea2q_1736",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_my4u56aa_934",
+        "from": "event_mxgtea2q_1738",
         "fp": "execOut",
-        "to": "ui_modal_my4ub12t_1103",
+        "to": "action_mxgtea2q_1739",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ui_modal_my4ub12t_1103",
-        "fp": "yesOut",
-        "to": "action_my4u56aa_935",
+        "from": "action_mxgtea2q_1739",
+        "fp": "execOut",
+        "to": "action_mxgtea2q_1741",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "action_mxgtea2q_1739",
+        "fp": "targetOut",
+        "to": "action_mxgtea2q_1741",
+        "tp": "targetIn"
       }
     ]
   },

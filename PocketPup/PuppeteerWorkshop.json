@@ -54,17 +54,10 @@
       "type": "Action",
       "textDisplayOnly": true,
       "pay": {
-        "discard": "X"
+        "discard": "X",
+        "min_cost": 1,
+        "forced": true
       },
-      "ui_steps": [
-        {
-          "id": "sec_0_my4czibt_415",
-          "mode": "pay",
-          "title": "Pick Card",
-          "costType": "discard",
-          "amountExpr": "X"
-        }
-      ],
       "run": [
         {
           "action": "create_token",
@@ -92,7 +85,7 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "19q5m7h:1059",
+    "abilitiesHash": "yt8156:974",
     "nodes": [
       {
         "id": "event_my3ieapv_627",
@@ -100,9 +93,8 @@
         "x": 32,
         "y": 32,
         "data": {
-          "category": "Arrival",
-          "text": "Add a Pocket Pup unit from your Deck to your hand.",
           "abilityId": "puppeteer-workshop_arrival_1",
+          "category": "Arrival",
           "triggerIgniteMode": "while_ignited",
           "triggerIgniteScope": "any",
           "triggerMinCount": 3,
@@ -110,7 +102,8 @@
           "triggerDestroyLaneScope": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
+          "triggerMoveSource": "any",
+          "text": "Add a Pocket Pup unit from your Deck to your hand."
         }
       },
       {
@@ -123,12 +116,16 @@
           "title": "Pick Card",
           "sections": [
             {
+              "id": "sec_my3feygp_0_8v0",
+              "mode": "search",
+              "promptMode": "search",
               "responder": "self",
               "title": "Pick Card",
               "prompt": "",
               "optional": false,
               "costType": "X",
               "amountExpr": 1,
+              "target": "any_enemy",
               "cardType": "",
               "group": "",
               "fromOwner": "self",
@@ -138,7 +135,12 @@
               ],
               "filterType": "unit",
               "filterGroup": "Pocket Pup",
+              "filterToken": "",
               "filterName": "",
+              "poolCardNames": "",
+              "poolDistinctBy": "",
+              "poolExcludeSelf": false,
+              "costFilterMode": "none",
               "maxCost": "",
               "exactCost": "",
               "optionLabels": [
@@ -146,17 +148,8 @@
                 "Mode B"
               ],
               "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "search",
-              "id": "sec_my3feygp_0_8v0",
-              "mode": "search",
-              "target": "any_enemy",
-              "filterToken": "",
-              "poolCardNames": "",
-              "poolDistinctBy": "",
-              "poolExcludeSelf": false,
-              "costFilterMode": "none",
               "exactCount": true,
+              "predictProperty": "type",
               "minCount": 1,
               "maxCount": 1,
               "countMode": "exact"
@@ -191,13 +184,13 @@
         "data": {
           "actionType": "search",
           "value": 1,
-          "poolGroup": "Pocket Pup",
-          "poolType": "unit",
           "stealMode": "deck_top",
           "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
+          "poolGroup": "Pocket Pup",
+          "poolType": "unit",
           "countMode": "exact",
           "recoverMode": "recover_used"
         }
@@ -209,17 +202,17 @@
         "y": 192,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
           "target": "searched_cards",
-          "toZone": "HAND",
-          "costDelta": 0,
           "value": 1,
+          "fromZone": "SCRAPYARD",
           "stealMode": "hand_random",
+          "toZone": "HAND",
           "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "recoverMode": "recover_used",
+          "costDelta": 0
         }
       },
       {
@@ -228,9 +221,8 @@
         "x": 32,
         "y": 688,
         "data": {
-          "category": "Action",
-          "text": "Card(X): Create X random Pocket Pup \"Doll\". Add them to your Hand.",
           "abilityId": "p_workshop_action_2",
+          "category": "Action",
           "triggerIgniteMode": "while_ignited",
           "triggerIgniteScope": "any",
           "triggerMinCount": 3,
@@ -238,14 +230,15 @@
           "triggerDestroyLaneScope": "any",
           "triggerMoveScope": "any",
           "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
+          "triggerMoveSource": "any",
+          "text": "Card(X): Create X random Pocket Pup \"Doll\". Add them to your Hand."
         }
       },
       {
         "id": "action_my3ieapw_642",
         "kind": "action",
-        "x": 848,
-        "y": 672,
+        "x": 800,
+        "y": 896,
         "data": {
           "actionType": "create_token",
           "createMode": "pool",
@@ -254,7 +247,8 @@
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "recoverMode": "recover_used",
+          "count": null
         }
       },
       {
@@ -281,38 +275,31 @@
         "id": "action_my3ieapw_648",
         "kind": "action",
         "x": 1184,
-        "y": 880,
+        "y": 944,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
           "target": "created_cards",
-          "toZone": "HAND",
-          "costDelta": 0,
           "value": 1,
+          "fromZone": "SCRAPYARD",
           "stealMode": "hand_random",
+          "toZone": "HAND",
           "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "recoverMode": "recover_used",
+          "costDelta": 0
         }
       },
       {
-        "id": "ui_modal_my4czibs_537",
-        "kind": "ui_modal",
-        "x": 432,
-        "y": 672,
+        "id": "pay_my3iejyi_651",
+        "kind": "pay",
+        "x": 384,
+        "y": 736,
         "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "id": "sec_0_my4czibt_415",
-              "mode": "pay",
-              "title": "Pick Card",
-              "costType": "discard",
-              "amountExpr": "X"
-            }
-          ]
+          "costType": "discard",
+          "amount": "X",
+          "minAmount": 1
         }
       }
     ],
@@ -384,22 +371,22 @@
       {
         "from": "event_my3ieapv_639",
         "fp": "execOut",
-        "to": "ui_modal_my4czibs_537",
+        "to": "pay_my3iejyi_651",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ui_modal_my4czibs_537",
-        "fp": "varOut",
-        "to": "action_my3ieapw_642",
-        "tp": "valIn"
-      },
-      {
-        "from": "ui_modal_my4czibs_537",
+        "from": "pay_my3iejyi_651",
         "fp": "execOut",
         "to": "action_my3ieapw_642",
         "tp": "execIn",
         "exec": 1
+      },
+      {
+        "from": "pay_my3iejyi_651",
+        "fp": "varOut",
+        "to": "action_my3ieapw_642",
+        "tp": "valIn"
       }
     ]
   },

@@ -3,6 +3,7 @@
   "sequenceId": 10,
   "name": "Field Medic",
   "type": "Unit",
+  "color": "Silver",
   "group": "Basic",
   "cost": {
     "regular": 2
@@ -11,44 +12,17 @@
     "atk": 1,
     "hp": 3
   },
-  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17415806738864879490/3C8EF51AB39E86E6268434249826BA9565068423/",
-  "imageSources": [
-    "1ix44tFgjDSxaCoCtA5Cf902LOop1Q9Yw",
-    "https://lh3.googleusercontent.com/d/1ix44tFgjDSxaCoCtA5Cf902LOop1Q9Yw=w480"
-  ],
+  "imageFileId": "1ix44tFgjDSxaCoCtA5Cf902LOop1Q9Yw",
   "abilities": [
     {
       "id": "field_medic_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
-      "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit') >= 1",
       "run": [
         {
           "action": "heal",
           "target": {
             "select": "any_ally",
-            "where": "target.type == 'UNIT'",
-            "pick_policy": "player",
-            "target_spec": {
-              "scope": {
-                "side": "ally",
-                "kinds": [
-                  "unit"
-                ],
-                "zones": [
-                  "board"
-                ]
-              },
-              "lane": {
-                "kind": "any"
-              },
-              "filter": {},
-              "pick": {
-                "policy": "player",
-                "count": 1
-              },
-              "order": {}
-            }
+            "type": "UNIT"
           },
           "value": 2
         }
@@ -58,35 +32,18 @@
     {
       "id": "field_medic_action_2",
       "type": "Action",
-      "textDisplayOnly": true,
-      "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit') >= 1",
+      "require": {
+        "all": [
+          "zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit') >= 1",
+          "target_check('json:{\"select\":\"all_allies\",\"type\":\"UNIT\"}', 'is_damaged') >= 1"
+        ]
+      },
       "run": [
         {
           "action": "heal",
           "target": {
             "select": "any_ally",
-            "where": "target.type == 'UNIT'",
-            "pick_policy": "player",
-            "target_spec": {
-              "scope": {
-                "side": "ally",
-                "kinds": [
-                  "unit"
-                ],
-                "zones": [
-                  "board"
-                ]
-              },
-              "lane": {
-                "kind": "any"
-              },
-              "filter": {},
-              "pick": {
-                "policy": "player",
-                "count": 1
-              },
-              "order": {}
-            }
+            "type": "UNIT"
           },
           "value": 2
         }
@@ -94,26 +51,10 @@
       "text": "Heal 2 HP to an allied unit."
     }
   ],
-  "effect": "Heal 2 HP to an allied unit. Heal 2 HP to an allied unit.",
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "6b0mym:925",
-    "nodes": [
-      {"id":"event_my7mwm7y_13214","kind":"event","data":{"category":"Arrival","text":"Heal 2 HP to an allied unit.","abilityId":"field_medic_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","useRequirePin":true}},
-      {"id":"action_my7mwm7y_13215","kind":"action","data":{"actionType":"heal","target":"any_ally","value":2,"destinationLane":"same_lane","batchArrival":"per_card","count":2,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"player","count":1}}}},
-      {"id":"event_my7mwm7y_13217","kind":"event","data":{"category":"Action","text":"Heal 2 HP to an allied unit.","abilityId":"field_medic_action_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","useRequirePin":true}},
-      {"id":"action_my7mwm7y_13232","kind":"action","data":{"actionType":"heal","target":"any_ally","value":2,"destinationLane":"same_lane","batchArrival":"per_card","count":2,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"player","count":1}}}},
-      {"id":"cond_compare_my7mxhjb_13240","kind":"cond_compare","data":{"op":">=","right":"1"}},
-      {"id":"zone_read_my7mxhjb_13241","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
-      {"id":"filter_my7mxhjb_13242","kind":"filter","data":{"filterOp":"type"}}
-    ],
-    "edges": [
-      {"from":"event_my7mwm7y_13214","fp":"execOut","to":"action_my7mwm7y_13215","tp":"execIn","exec":1},
-      {"from":"event_my7mwm7y_13217","fp":"execOut","to":"action_my7mwm7y_13232","tp":"execIn","exec":1},
-      {"from":"zone_read_my7mxhjb_13241","fp":"varOut","to":"cond_compare_my7mxhjb_13240","tp":"leftIn"},
-      {"from":"filter_my7mxhjb_13242","fp":"filterOut","to":"zone_read_my7mxhjb_13241","tp":"filterIn"},
-      {"from":"cond_compare_my7mxhjb_13240","fp":"boolOut","to":"event_my7mwm7y_13217","tp":"condIn"},
-      {"from":"cond_compare_my7mxhjb_13240","fp":"boolOut","to":"event_my7mwm7y_13214","tp":"condIn"}
-    ]
-  }
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17415806738864879490/3C8EF51AB39E86E6268434249826BA9565068423/",
+  "imageSources": [
+    "1ix44tFgjDSxaCoCtA5Cf902LOop1Q9Yw",
+    "https://lh3.googleusercontent.com/d/1ix44tFgjDSxaCoCtA5Cf902LOop1Q9Yw=w480"
+  ],
+  "effect": "Heal 2 HP to an allied unit. Heal 2 HP to an allied unit."
 }

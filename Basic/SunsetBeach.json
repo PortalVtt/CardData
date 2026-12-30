@@ -21,7 +21,7 @@
         {
           "action": "heal",
           "target": {
-            "select": "ally_cards",
+            "select": "all_allies",
             "lane_filter": [
               {
                 "kind": "same_lane"
@@ -38,7 +38,7 @@
                 ]
               },
               "lane": {
-                "kind": "relative_slots"
+                "kind": "same"
               },
               "filter": {},
               "pick": {
@@ -53,26 +53,63 @@
       "text": "Heal 3 HP to an allied unit in this lane."
     }
   ],
-  "effect": "Heal 3 HP to an allied unit in this lane.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "rlj5qg:474",
+    "abilitiesHash": "1kt7fj4:375",
     "nodes": [
-      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"sunset_beach_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
-      {"id":"n1","kind":"lane_read"},
-      {"id":"n2","kind":"lane_filter","data":{"laneUiMode":"relative"}},
-      {"id":"n3","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["card"]},"lane":{"kind":"relative_slots"},"pick":{"policy":"all"}}}},
-      {"id":"n4","kind":"action","data":{"actionType":"heal"}}
+      {
+        "id": "event_mxmu0l5c_25975",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "abilityId": "sunset_beach_arrival_1",
+          "category": "Arrival",
+          "text": "Heal 3 HP to an allied unit in this lane."
+        }
+      },
+      {
+        "id": "action_mxmu0l5d_25976",
+        "kind": "action",
+        "x": 416,
+        "y": 48,
+        "data": {
+          "actionType": "heal",
+          "target": "all_allies",
+          "value": 3,
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 3,
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "lane": {
+              "kind": "same"
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      }
     ],
     "edges": [
-      ["n2","laneOut","n1","laneIn"],
-      ["n0","execOut","n4","execIn",1],
-      ["n1","laneIndexOut","n4","laneIndexIn"],
-      ["n3","targetOut","n4","targetIn"]
+      {
+        "from": "event_mxmu0l5c_25975",
+        "fp": "execOut",
+        "to": "action_mxmu0l5d_25976",
+        "tp": "execIn",
+        "exec": 1
+      }
     ]
   },
-  "testSuite": {
-    "v": 1,
-    "s": {"l":{"1":{"e":"Berserker","f":"Farm Fields","fd":2},"2":{"p":"Trainee Warrior","e":"Knight"},"3":{"e":"Trainee Warrior"}},"p":{"hp":20,"h":["Trainee Warrior","Knight","Lucky Coin"],"rs":["Knight"],"sy":["Trainee Warrior","Berserker"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
-  }
+  "effect": "Heal 3 HP to an allied unit in this lane."
 }

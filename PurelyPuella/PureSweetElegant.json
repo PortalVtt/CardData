@@ -36,355 +36,199 @@
     {
       "id": "pse_passive_2",
       "type": "Passive",
-      "trigger": "Deploy",
+      "textDisplayOnly": true,
+      "aura": {
+        "target": "all_allies",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "immuneToCardName": "Tea Break"
+        }
+      },
+      "text": "Whenever a Tea Break is deployed, increase it Decay by 1."
+    },
+    {
+      "id": "pse_demise_3",
+      "type": "Demise",
       "textDisplayOnly": true,
       "run": [
         {
-          "action": "add_status",
-          "target": "deployed_card",
-          "status": "Decay",
-          "value": 1
-        }
-      ],
-      "text": "Whenever a Tea Break is deployed, increase it Decay by 1.",
-      "triggerFilter": {
-        "card_names": [
-          "Tea Break"
-        ]
-      }
-    },
-    {
-      "id": "pbg_demise_4",
-      "type": "Demise",
-      "textDisplayOnly": true,
-      "require": "zone_extract('self', 'VOID', 'count', 'name_exact=Tea Break') >= 1",
-      "ui_steps": [
-        {
-          "id": "sec_my4q4bgp_0_in5",
-          "mode": "search",
-          "amountExpr": 1,
-          "exactCount": true,
-          "fromZone": "VOID",
-          "searchPool": {
-            "cardNames": [
-              "Tea Break"
-            ]
+          "action": "search",
+          "from_zone": "VOID",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "name": "Tea Break"
           }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
         }
       ],
       "text": "Add a Tea Break from your Void to your hand."
     },
     {
-      "id": "pse_passive_2",
+      "id": "pure_sweet_elegant_passive_4",
       "type": "Passive",
-      "textDisplayOnly": true,
-      "aura": {
-        "target": {
-          "select": "all_allies",
-          "where": "target.type == 'UNIT'",
-          "target_spec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit"
-              ],
-              "zones": [
-                "board"
-              ]
-            },
-            "lane": {
-              "kind": "any"
-            },
-            "filter": {},
-            "pick": {
-              "policy": "all"
-            },
-            "order": {}
-          }
-        },
-        "atk": 0,
-        "hp": 0,
-        "subMode": "restriction_immunity",
-        "restrictions": {
-          "unaffectedByField": true,
-          "fieldFilterName": "Tea Break",
-          "fieldFilterNameMode": "name_contains"
-        }
-      },
       "text": "All allied units are unaffected by Tea Break effects."
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "jtjdh1:1403",
+    "abilitiesHash": "ky2qo5:852",
     "nodes": [
       {
-        "id": "event_my4ue1r5_1200",
+        "id": "event_mxgteas2_1857",
         "kind": "event",
+        "x": 32,
+        "y": 96,
         "data": {
-          "category": "Arrival",
-          "text": "Create 2 Tea Breaks. Add it to your hand.",
           "abilityId": "pse_arrival_1",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
+          "category": "Arrival",
+          "text": "(Arrival) Create 2 Tea Breaks. Add it to your hand."
         }
       },
       {
-        "id": "action_my4ue1r5_1201",
+        "id": "action_mxgteas2_1858",
         "kind": "action",
+        "x": 416,
+        "y": 48,
         "data": {
           "actionType": "create_token",
-          "cardId": "Tea Break",
           "value": 2,
-          "destinationLane": "same_lane",
+          "cardId": "Tea Break",
+          "stealMode": "hand_random",
           "batchArrival": "per_card",
           "intoMode": "card",
-          "count": 2
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
         }
       },
       {
-        "id": "action_my4ue1r5_1203",
+        "id": "action_mxgteas2_1860",
         "kind": "action",
+        "x": 800,
+        "y": 32,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
-          "target": "created_cards",
-          "toZone": "HAND",
           "toSide": "self",
-          "costDelta": 0,
-          "value": 1,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card"
+          "deckPosition": "bottom"
         }
       },
       {
-        "id": "event_my4ue1r5_1206",
+        "id": "event_mxgteas2_1863",
         "kind": "event",
+        "x": 32,
+        "y": 496,
         "data": {
-          "category": "Passive",
-          "trigger": "Deploy",
-          "text": "Whenever a Tea Break is deployed, increase it Decay by 1.",
           "abilityId": "pse_passive_2",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "event_my4ue6q2_1216",
-        "kind": "event",
-        "data": {
-          "category": "Demise",
-          "text": "Add a Tea Break from your Void to your hand.",
-          "abilityId": "pbg_demise_4",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "cond_compare_my4ue6q2_1217",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "zone_read_my4ue6q2_1218",
-        "kind": "zone_read",
-        "data": {
-          "zone": "VOID",
-          "zones": [
-            "VOID"
-          ]
-        }
-      },
-      {
-        "id": "filter_my4ue6q2_1219",
-        "kind": "filter",
-        "data": {
-          "filterOp": "name",
-          "nameMode": "name_exact",
-          "nameText": "Tea Break"
-        }
-      },
-      {
-        "id": "ui_modal_my4ue6q2_1220",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "amountExpr": 1,
-              "fromZone": "VOID",
-              "fromZones": [
-                "VOID"
-              ],
-              "id": "sec_my4q4bgp_0_in5",
-              "mode": "search"
-            }
-          ]
-        }
-      },
-      {
-        "id": "action_my4uhgwz_1231",
-        "kind": "action",
-        "data": {
-          "actionType": "add_status",
-          "status": "Decay",
-          "value": "1"
-        }
-      },
-      {
-        "id": "event_my4uim96_151",
-        "kind": "event",
-        "data": {
           "category": "Passive",
-          "text": "All allied units are unaffected by Tea Break effects.",
-          "abilityId": "pse_passive_2",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
+          "text": "(Passive) All allied units are unaffected by Tea Break effects."
         }
       },
       {
-        "id": "aura_my4uj8kz_1339",
+        "id": "aura_mxgteas2_1864",
         "kind": "aura",
+        "x": 416,
+        "y": 448,
         "data": {
           "subMode": "restriction_immunity",
-          "restrictionRule": "unaffectedByField",
+          "target": "all_allies",
+          "restrictionRule": "immuneToCardName",
+          "immuneToCardName": "Tea Break",
           "restrictions": {
-            "unaffectedByField": true,
-            "fieldFilterName": "Tea Break",
-            "fieldFilterNameMode": "name_contains",
-            "fieldFilterMode": "only_matching"
-          },
-          "fieldFilterName": "Tea Break"
+            "immuneToCardName": "Tea Break"
+          }
         }
       },
       {
-        "id": "target_select_my4ukucr_1341",
-        "kind": "target_select",
+        "id": "event_mxgteas2_1866",
+        "kind": "event",
+        "x": 32,
+        "y": 896,
         "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
+          "abilityId": "pse_demise_3",
+          "category": "Demise",
+          "text": "(Demise) Add a Tea Break from your Void to your hand."
+        }
+      },
+      {
+        "id": "action_mxgteas2_1867",
+        "kind": "action",
+        "x": 416,
+        "y": 832,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "VOID",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Tea Break",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgteas2_1869",
+        "kind": "action",
+        "x": 800,
+        "y": 832,
+        "data": {
+          "actionType": "move_zone",
+          "fromZone": "VOID"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_my4ue1r5_1200",
+        "from": "event_mxgteas2_1857",
         "fp": "execOut",
-        "to": "action_my4ue1r5_1201",
+        "to": "action_mxgteas2_1858",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_my4ue1r5_1201",
+        "from": "action_mxgteas2_1858",
         "fp": "execOut",
-        "to": "action_my4ue1r5_1203",
+        "to": "action_mxgteas2_1860",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_my4ue1r5_1201",
+        "from": "action_mxgteas2_1858",
         "fp": "targetOut",
-        "to": "action_my4ue1r5_1203",
+        "to": "action_mxgteas2_1860",
         "tp": "targetIn"
       },
       {
-        "from": "cond_compare_my4ue6q2_1217",
-        "fp": "boolOut",
-        "to": "event_my4ue6q2_1216",
-        "tp": "condIn"
-      },
-      {
-        "from": "zone_read_my4ue6q2_1218",
-        "fp": "varOut",
-        "to": "cond_compare_my4ue6q2_1217",
-        "tp": "leftIn"
-      },
-      {
-        "from": "filter_my4ue6q2_1219",
-        "fp": "filterOut",
-        "to": "zone_read_my4ue6q2_1218",
-        "tp": "filterIn"
-      },
-      {
-        "from": "event_my4ue6q2_1216",
+        "from": "event_mxgteas2_1863",
         "fp": "execOut",
-        "to": "ui_modal_my4ue6q2_1220",
+        "to": "aura_mxgteas2_1864",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "filter_my4ue6q2_1219",
-        "fp": "filterOut",
-        "to": "ui_modal_my4ue6q2_1220",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my4ue6q2_1219",
-        "fp": "filterOut",
-        "to": "event_my4ue1r5_1206",
-        "tp": "filterIn"
-      },
-      {
-        "from": "event_my4ue1r5_1206",
+        "from": "event_mxgteas2_1866",
         "fp": "execOut",
-        "to": "action_my4uhgwz_1231",
+        "to": "action_mxgteas2_1867",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_my4ue1r5_1206",
+        "from": "action_mxgteas2_1867",
+        "fp": "execOut",
+        "to": "action_mxgteas2_1869",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgteas2_1867",
         "fp": "targetOut",
-        "to": "action_my4uhgwz_1231",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_my4uim96_151",
-        "fp": "execOut",
-        "to": "aura_my4uj8kz_1339",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_my4ukucr_1341",
-        "fp": "targetOut",
-        "to": "aura_my4uj8kz_1339",
+        "to": "action_mxgteas2_1869",
         "tp": "targetIn"
       }
     ]

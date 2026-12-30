@@ -8,104 +8,29 @@
     "regular": 2
   },
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17085870030036833292/399593EAD6B314C779AD6B453E06862CDAAC9CC5/",
-  "effect": "Transform a Basic card from your SY to a Purely Puella unit whose name relates to the (Demise) effect of it, then add it to your hand.",
   "abilities": [
     {
       "id": "be_a_magical_girl_play_1",
       "type": "Play",
       "textDisplayOnly": true,
-      "require": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22group%22%3A%22Basic%22%2C%22rules%22%3A%5B%7B%22kind%22%3A%22ability_ref%22%2C%22direction%22%3A%22reverse%22%2C%22abilityScope%22%3A%22Demise%22%2C%22catalogGroup%22%3A%22Purely%20Puella%22%2C%22catalogType%22%3A%22unit%22%2C%22catalogRules%22%3A%5B%7B%22kind%22%3A%22property%22%2C%22prop%22%3A%22type%22%2C%22op%22%3A%22eq%22%2C%22value%22%3A%22unit%22%7D%2C%7B%22kind%22%3A%22property%22%2C%22prop%22%3A%22group%22%2C%22op%22%3A%22eq%22%2C%22value%22%3A%22Purely%20Puella%22%7D%5D%2C%22has%22%3Atrue%7D%5D%7D') >= 1",
-      "ui_steps": [
-        {
-          "id": "sec_bmg_sy",
-          "mode": "search",
-          "amountExpr": 1,
-          "exactCount": true,
-          "fromZone": "SCRAPYARD",
-          "searchPool": {
-            "group": "Basic",
-            "rules": [
-              {
-                "kind": "ability_ref",
-                "direction": "reverse",
-                "abilityScope": "Demise",
-                "catalogGroup": "Purely Puella",
-                "catalogType": "unit",
-                "catalogRules": [
-                  {
-                    "kind": "property",
-                    "prop": "type",
-                    "op": "eq",
-                    "value": "unit"
-                  },
-                  {
-                    "kind": "property",
-                    "prop": "group",
-                    "op": "eq",
-                    "value": "Purely Puella"
-                  }
-                ],
-                "has": true
-              }
-            ]
-          }
-        }
-      ],
       "run": [
         {
           "action": "search",
-          "step_id": "sec_bmg_sy",
           "from_zone": "SCRAPYARD",
           "to_zone": "NONE",
           "value": 1,
           "search_pool": {
-            "group": "Basic",
-            "rules": [
-              {
-                "kind": "ability_ref",
-                "direction": "reverse",
-                "abilityScope": "Demise",
-                "catalogGroup": "Purely Puella",
-                "catalogType": "unit",
-                "catalogRules": [
-                  {
-                    "kind": "property",
-                    "prop": "type",
-                    "op": "eq",
-                    "value": "unit"
-                  },
-                  {
-                    "kind": "property",
-                    "prop": "group",
-                    "op": "eq",
-                    "value": "Purely Puella"
-                  }
-                ],
-                "has": true
-              }
-            ]
+            "group": "Basic"
           }
-        },
-        {
-          "action": "derive_card_ref",
-          "mode": "reverse_ability_ref",
-          "ability_scope": "Demise",
-          "multi_mode": "first",
-          "catalog_filter": {
-            "group": "Purely Puella",
-            "type": "unit"
-          },
-          "target": "searched_cards",
-          "outVar": "derived_card_ref"
         },
         {
           "action": "transform",
           "target": "searched_cards",
-          "into_card_id": "$derived_card_ref"
+          "into_card_id": "Pure Brilliant Gold"
         },
         {
           "action": "move_zone",
-          "target": "transformed_cards",
+          "target": "searched_cards",
           "to_zone": "HAND",
           "to_side": "self"
         }
@@ -115,217 +40,107 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "disjjn:2043",
+    "abilitiesHash": "tc7qyt:496",
     "nodes": [
       {
-        "id": "ev_bmg",
+        "id": "event_mxgtedfq_2386",
         "kind": "event",
+        "x": 32,
+        "y": 80,
         "data": {
-          "abilityId": "be_a_magical_girl_play_1",
           "category": "Play",
-          "text": "Transform a Basic card from your SY to a Purely Puella unit whose name relates to the (Demise) effect of it, then add it to your hand."
+          "text": "Transform a Basic card from your SY to a Purely Puella unit whose name relates to the (Demise) effect of it, then add it to your hand.",
+          "abilityId": "be_a_magical_girl_play_1"
         }
       },
       {
-        "id": "f_bmg_basic",
-        "kind": "filter",
-        "data": {
-          "filterOp": "group",
-          "group": "Basic"
-        }
-      },
-      {
-        "id": "f_bmg_cat_grp",
-        "kind": "filter",
-        "data": {
-          "filterOp": "group",
-          "group": "Purely Puella"
-        }
-      },
-      {
-        "id": "f_bmg_cat_type",
-        "kind": "filter",
-        "data": {
-          "filterOp": "type"
-        }
-      },
-      {
-        "id": "f_bmg_rev_ref",
-        "kind": "filter",
-        "data": {
-          "filterOp": "ability_ref",
-          "abilityRefDirection": "reverse",
-          "abilityScope": "Demise",
-          "abilityRefHas": true
-        }
-      },
-      {
-        "id": "zr_bmg_sy",
-        "kind": "zone_read",
-        "data": {
-          "zones": [
-            "SCRAPYARD"
-          ]
-        }
-      },
-      {
-        "id": "cc_bmg_guard",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "m_bmg_pick",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "id": "sec_bmg_sy",
-              "mode": "search",
-              "fromZone": "SCRAPYARD",
-              "fromZones": [
-                "SCRAPYARD"
-              ],
-              "amountExpr": 1,
-              "exactCount": true,
-              "countMode": "exact"
-            }
-          ]
-        }
-      },
-      {
-        "id": "dcr_bmg",
+        "id": "action_mxgtedfq_2387",
         "kind": "action",
+        "x": 416,
+        "y": 32,
         "data": {
-          "actionType": "derive_card_ref",
-          "mode": "reverse_ability_ref",
-          "abilityScope": "Demise"
+          "actionType": "search",
+          "fromZone": "SCRAPYARD",
+          "value": 1,
+          "poolGroup": "Basic",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
         }
       },
       {
-        "id": "tf_bmg",
+        "id": "action_mxgtedfq_2389",
         "kind": "action",
+        "x": 800,
+        "y": 96,
         "data": {
           "actionType": "transform",
-          "intoMode": "name_wire",
-          "intoCardId": "$derived_card_ref"
+          "target": "searched_cards",
+          "intoMode": "card",
+          "intoCardId": "Pure Brilliant Gold",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
         }
       },
       {
-        "id": "mv_bmg_hand",
+        "id": "action_mxgtedfq_2392",
         "kind": "action",
+        "x": 1184,
+        "y": 112,
         "data": {
           "actionType": "move_zone",
           "fromZone": "SCRAPYARD",
-          "toZone": "HAND",
-          "toSide": "self"
+          "target": "searched_cards",
+          "toSide": "self",
+          "costDelta": 0,
+          "value": 1,
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
         }
       }
     ],
     "edges": [
       {
-        "from": "f_bmg_cat_grp",
-        "fp": "filterOut",
-        "to": "f_bmg_cat_type",
-        "tp": "filterIn"
-      },
-      {
-        "from": "f_bmg_cat_type",
-        "fp": "filterOut",
-        "to": "f_bmg_rev_ref",
-        "tp": "catalogFilterIn"
-      },
-      {
-        "from": "f_bmg_basic",
-        "fp": "filterOut",
-        "to": "f_bmg_rev_ref",
-        "tp": "filterIn"
-      },
-      {
-        "from": "f_bmg_rev_ref",
-        "fp": "filterOut",
-        "to": "zr_bmg_sy",
-        "tp": "filterIn"
-      },
-      {
-        "from": "zr_bmg_sy",
-        "fp": "varOut",
-        "to": "cc_bmg_guard",
-        "tp": "leftIn"
-      },
-      {
-        "from": "cc_bmg_guard",
-        "fp": "boolOut",
-        "to": "ev_bmg",
-        "tp": "condIn"
-      },
-      {
-        "from": "f_bmg_rev_ref",
-        "fp": "filterOut",
-        "to": "m_bmg_pick",
-        "tp": "filterIn"
-      },
-      {
-        "from": "ev_bmg",
+        "from": "event_mxgtedfq_2386",
         "fp": "execOut",
-        "to": "m_bmg_pick",
+        "to": "action_mxgtedfq_2387",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "m_bmg_pick",
+        "from": "action_mxgtedfq_2387",
         "fp": "execOut",
-        "to": "dcr_bmg",
+        "to": "action_mxgtedfq_2389",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "m_bmg_pick",
+        "from": "action_mxgtedfq_2387",
         "fp": "targetOut",
-        "to": "dcr_bmg",
+        "to": "action_mxgtedfq_2389",
         "tp": "targetIn"
       },
       {
-        "from": "f_bmg_cat_type",
-        "fp": "filterOut",
-        "to": "dcr_bmg",
-        "tp": "filterIn"
-      },
-      {
-        "from": "dcr_bmg",
+        "from": "action_mxgtedfq_2389",
         "fp": "execOut",
-        "to": "tf_bmg",
+        "to": "action_mxgtedfq_2392",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "m_bmg_pick",
+        "from": "action_mxgtedfq_2387",
         "fp": "targetOut",
-        "to": "tf_bmg",
-        "tp": "targetIn"
-      },
-      {
-        "from": "dcr_bmg",
-        "fp": "varOut",
-        "to": "tf_bmg",
-        "tp": "intoNameIn"
-      },
-      {
-        "from": "tf_bmg",
-        "fp": "execOut",
-        "to": "mv_bmg_hand",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "tf_bmg",
-        "fp": "targetOut",
-        "to": "mv_bmg_hand",
+        "to": "action_mxgtedfq_2392",
         "tp": "targetIn"
       }
     ]
-  }
+  },
+  "effect": "Transform a Basic card from your SY to a Purely Puella unit whose name relates to the (Demise) effect of it, then add it to your hand."
 }

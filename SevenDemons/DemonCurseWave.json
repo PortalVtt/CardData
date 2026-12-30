@@ -17,19 +17,12 @@
       "id": "demon_curse_wave_play_1",
       "type": "Play",
       "textDisplayOnly": true,
-      "require": {
-        "all": [
-          "target_count('json:{\"select\":\"any_ally\",\"where\":\"target.type == __sq__UNIT__sq__\",\"pick_policy\":\"player\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"player\",\"count\":1},\"order\":{}},\"type\":\"unit\",\"group\":\"Seven Demons\"}') >= 1",
-          "target_count('json:{\"select\":\"any_enemy\",\"where\":\"target.type == __sq__UNIT__sq__\",\"pick_policy\":\"player\",\"target_spec\":{\"scope\":{\"side\":\"enemy\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"player\",\"count\":1},\"order\":{}}}') >= 1"
-        ]
-      },
       "ui_steps": [
         {
           "id": "ui_modal_mxxwolhs_8331_sec_0",
           "mode": "target",
           "targetSelector": {
             "select": "any_ally",
-            "where": "target.type == 'UNIT'",
             "pick_policy": "player",
             "target_spec": {
               "scope": {
@@ -54,54 +47,44 @@
             "type": "unit",
             "group": "Seven Demons"
           }
+        },
+        {
+          "id": "ui_modal_mxxwpidh_2_sec_0",
+          "mode": "target",
+          "targetSelector": {
+            "select": "any_enemy",
+            "pick_policy": "player",
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            }
+          }
         }
       ],
       "run": [
         {
-          "action": "open_ui_modal",
-          "modalId": "ui_modal_mxxwpidh_2",
-          "uiSteps": [
-            {
-              "id": "ui_modal_mxxwpidh_2_sec_0",
-              "mode": "target",
-              "targetSelector": {
-                "select": "any_enemy",
-                "where": "target.type == 'UNIT'",
-                "pick_policy": "player",
-                "target_spec": {
-                  "scope": {
-                    "side": "enemy",
-                    "kinds": [
-                      "unit"
-                    ],
-                    "zones": [
-                      "board"
-                    ]
-                  },
-                  "lane": {
-                    "kind": "any"
-                  },
-                  "filter": {},
-                  "pick": {
-                    "policy": "player",
-                    "count": 1
-                  },
-                  "order": {}
-                }
-              }
-            }
-          ],
-          "midChain": true
-        },
-        {
           "action": "grant_ability",
-          "target": "target_step:ui_modal_mxxwpidh_2_sec_0",
+          "target": "target",
           "grant_mode": "copy",
           "grantMode": "copy",
-          "copy_source_target": "target_step:ui_modal_mxxwolhs_8331_sec_0",
-          "copySourceTarget": "target_step:ui_modal_mxxwolhs_8331_sec_0",
-          "copy_source_group": "Seven Demons",
-          "copySourceGroup": "Seven Demons",
+          "copy_source_target": "target",
+          "copySourceTarget": "target",
           "duration": "perm",
           "granted_category": "Unique",
           "granted_trigger": "Strike(Before)",
@@ -113,13 +96,13 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "dzbjeh:2059",
+    "abilitiesHash": "1x1opv4:1038",
     "nodes": [
       {
         "id": "event_mxxax7z4_21",
         "kind": "event",
-        "x": 2080,
-        "y": 368,
+        "x": 32,
+        "y": 32,
         "data": {
           "category": "Play",
           "text": "Target an allied Seven Demons unit and an enemy unit on the battlefield. An enemy unit gains (Unique) effect of your unit.",
@@ -133,8 +116,8 @@
       {
         "id": "action_mxxax7z4_24",
         "kind": "action",
-        "x": 3296,
-        "y": 336,
+        "x": 1824,
+        "y": 0,
         "data": {
           "actionType": "grant_ability",
           "grantMode": "copy",
@@ -159,15 +142,14 @@
               "policy": "player",
               "count": 1
             }
-          },
-          "copySourceGroup": "Seven Demons"
+          }
         }
       },
       {
         "id": "target_select_mxxwkuo3_7674",
         "kind": "target_select",
         "x": 416,
-        "y": 32,
+        "y": 240,
         "data": {
           "targetSpec": {
             "scope": {
@@ -187,7 +169,7 @@
         "id": "filter_mxxwl2gl_7676",
         "kind": "filter",
         "x": 32,
-        "y": 160,
+        "y": 368,
         "data": {
           "filterOp": "type"
         }
@@ -196,7 +178,7 @@
         "id": "filter_mxxwlfvr_275",
         "kind": "filter",
         "x": 864,
-        "y": 640,
+        "y": 384,
         "data": {
           "filterOp": "group",
           "group": "Seven Demons"
@@ -205,40 +187,19 @@
       {
         "id": "ui_modal_mxxwolhs_8331",
         "kind": "ui_modal",
-        "x": 2464,
-        "y": 432,
+        "x": 896,
+        "y": -16,
         "data": {
           "modalAction": "open",
           "sections": [
             {
-              "responder": "self",
-              "title": "",
-              "prompt": "",
-              "optional": false,
-              "costType": "X",
-              "amountExpr": "X",
-              "cardType": "",
-              "group": "",
-              "fromOwner": "self",
-              "fromZone": "DECK",
-              "fromZones": [
-                "DECK"
-              ],
-              "filterType": "",
-              "filterGroup": "",
-              "filterName": "",
-              "maxCost": "",
-              "exactCost": "",
-              "optionLabels": [
-                "Mode A",
-                "Mode B"
-              ],
-              "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "target",
               "id": "",
               "mode": "target",
-              "target": "any_enemy"
+              "title": "",
+              "prompt": "",
+              "target": "any_enemy",
+              "cardType": "",
+              "group": ""
             }
           ],
           "useDynamicInputs": true
@@ -247,40 +208,19 @@
       {
         "id": "ui_modal_mxxwpidh_2",
         "kind": "ui_modal",
-        "x": 2880,
-        "y": 304,
+        "x": 1360,
+        "y": -32,
         "data": {
           "modalAction": "open",
           "sections": [
             {
-              "responder": "self",
-              "title": "",
-              "prompt": "",
-              "optional": false,
-              "costType": "X",
-              "amountExpr": "X",
-              "cardType": "",
-              "group": "",
-              "fromOwner": "self",
-              "fromZone": "DECK",
-              "fromZones": [
-                "DECK"
-              ],
-              "filterType": "",
-              "filterGroup": "",
-              "filterName": "",
-              "maxCost": "",
-              "exactCost": "",
-              "optionLabels": [
-                "Mode A",
-                "Mode B"
-              ],
-              "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "target",
               "id": "",
               "mode": "target",
+              "title": "",
+              "prompt": "",
               "target": "any_enemy",
+              "cardType": "",
+              "group": "",
               "targetSpec": {
                 "scope": {
                   "side": "enemy",
@@ -309,37 +249,8 @@
       {
         "id": "target_select_mxxwrxcb_9598",
         "kind": "target_select",
-        "x": 864,
-        "y": 160
-      },
-      {
-        "id": "target_read_my3925g7_805",
-        "kind": "target_read",
-        "x": 1312,
-        "y": 608,
-        "data": {
-          "readVariant": "bool",
-          "boolMode": "exists"
-        }
-      },
-      {
-        "id": "cond_logic_my392bjj_807",
-        "kind": "cond_logic",
-        "x": 1696,
-        "y": 464,
-        "data": {
-          "logicOp": "all"
-        }
-      },
-      {
-        "id": "target_read_my392m55_810",
-        "kind": "target_read",
-        "x": 1312,
-        "y": 272,
-        "data": {
-          "readVariant": "bool",
-          "boolMode": "exists"
-        }
+        "x": 1136,
+        "y": 480
       }
     ],
     "edges": [
@@ -399,36 +310,6 @@
         "fp": "targetOut",
         "to": "ui_modal_mxxwpidh_2",
         "tp": "targetIn"
-      },
-      {
-        "from": "target_read_my3925g7_805",
-        "fp": "boolOut",
-        "to": "cond_logic_my392bjj_807",
-        "tp": "condIn1"
-      },
-      {
-        "from": "filter_mxxwlfvr_275",
-        "fp": "targetOut",
-        "to": "target_read_my3925g7_805",
-        "tp": "targetIn"
-      },
-      {
-        "from": "target_select_mxxwrxcb_9598",
-        "fp": "targetOut",
-        "to": "target_read_my392m55_810",
-        "tp": "targetIn"
-      },
-      {
-        "from": "target_read_my392m55_810",
-        "fp": "boolOut",
-        "to": "cond_logic_my392bjj_807",
-        "tp": "condIn2"
-      },
-      {
-        "from": "cond_logic_my392bjj_807",
-        "fp": "boolOut",
-        "to": "event_mxxax7z4_21",
-        "tp": "condIn"
       }
     ]
   },

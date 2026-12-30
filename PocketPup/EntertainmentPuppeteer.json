@@ -42,31 +42,22 @@
         },
         {
           "action": "search",
-          "step_id": "ep_pk",
-          "from_zone": "WIRED",
-          "target": {
-            "select": "zone_pool",
-            "from_owner": "self",
-            "from_zones": [
-              "DECK"
-            ],
-            "search_pool": {
-              "distinct_by": "name",
-              "group": "Pocket Pup",
-              "name": "Doll"
-            }
-          },
+          "step_id": "sec_my3ey0h3_0_017",
+          "from_zone": "DECK",
           "to_zone": "NONE",
           "value": 3,
           "count_mode": "up_to",
-          "up_to": true
+          "up_to": true,
+          "search_pool": {
+            "group": "Pocket Pup",
+            "name": "Doll"
+          }
         },
         {
           "action": "deploy",
           "target": "searched_cards",
           "to_zone": "BATTLEFIELD",
-          "soft_deploy": false,
-          "batch_arrival": "after_all"
+          "soft_deploy": false
         }
       ],
       "text": "Create 2 random Pocket Pup \"Doll\". Shuffle them into your Deck, then deploy up to 3 Pocket Pup \"Doll\" with a different name from your Deck."
@@ -74,7 +65,7 @@
     {
       "id": "ent_p_reaction_2",
       "type": "Reaction",
-      "trigger": "ZoneTransfer",
+      "trigger": "CardDestroyed",
       "textDisplayOnly": true,
       "run": [
         {
@@ -100,11 +91,8 @@
         }
       ],
       "text": "If an allied Pocket Pup \"Doll\" leaves the battlefield, create 2 random Pocket Pup \"Doll\". Shuffle them into your Deck (Passive) Whenever any unit with a cost of 1 is deployed, gain +1/+0 for each deployed unit until the end of the turn.",
-      "triggerFilterSide": "ally",
-      "triggerZoneScope": "any",
-      "triggerFromZone": "BATTLEFIELD",
-      "triggerToZone": "ANY",
-      "triggerBatchMode": "per_batch",
+      "triggerDestroyScope": "any",
+      "triggerDestroyCause": "any",
       "triggerFilter": {
         "group": "Pocket Pup",
         "name": "Doll"
@@ -140,322 +128,330 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "qteo2a:2008",
+    "abilitiesHash": "1u1a0rb:1739",
     "nodes": [
       {
-        "id": "ep_arr",
+        "id": "event_my3ewoov_1612",
         "kind": "event",
-        "x": 40,
-        "y": 40,
+        "x": 800,
+        "y": 528,
         "data": {
-          "abilityId": "attentive_puppeteer_arrival_1",
-          "category": "Arrival",
-          "text": "Create 2 random Pocket Pup \"Doll\". Shuffle them into your Deck, then deploy up to 3 Pocket Pup \"Doll\" with a different name from your Deck."
+          "category": "Reaction",
+          "trigger": "CardDestroyed",
+          "text": "If an allied Pocket Pup \"Doll\" leaves the battlefield, create 2 random Pocket Pup \"Doll\". Shuffle them into your Deck.",
+          "abilityId": "ent_p_reaction_2",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "ep_fg",
+        "id": "event_my3ex90e_1618",
+        "kind": "event",
+        "x": 32,
+        "y": 32,
+        "data": {
+          "category": "Arrival",
+          "text": "Create 2 random Pocket Pup \"Doll\". Shuffle them into your Deck.",
+          "abilityId": "attentive_puppeteer_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
+        }
+      },
+      {
+        "id": "action_my3ex90e_1619",
+        "kind": "action",
+        "x": 800,
+        "y": 144,
+        "data": {
+          "actionType": "create_token",
+          "createMode": "pool",
+          "cardId": "Doll",
+          "value": "2",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
+          "count": 2
+        }
+      },
+      {
+        "id": "action_my3ex90e_1620",
+        "kind": "action",
+        "x": 1184,
+        "y": 192,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "DECK"
+        }
+      },
+      {
+        "id": "filter_my3ex90e_1621",
         "kind": "filter",
-        "x": 40,
-        "y": 260,
+        "x": 32,
+        "y": 384,
         "data": {
           "filterOp": "group",
           "group": "Pocket Pup"
         }
       },
       {
-        "id": "ep_fn",
+        "id": "filter_my3ex90e_1622",
         "kind": "filter",
-        "x": 320,
-        "y": 260,
+        "x": 416,
+        "y": 352,
         "data": {
           "filterOp": "name",
           "nameText": "Doll"
         }
       },
       {
-        "id": "ep_cr1",
+        "id": "ui_modal_my3exx8s_1628",
+        "kind": "ui_modal",
+        "x": 1568,
+        "y": 112,
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "3",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "DECK",
+              "fromZones": [
+                "DECK"
+              ],
+              "filterType": "",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "search",
+              "id": "sec_my3ey0h3_0_017",
+              "mode": "search",
+              "countMode": "up_to",
+              "upTo": true,
+              "exactCount": false,
+              "maxCount": "3"
+            }
+          ]
+        }
+      },
+      {
+        "id": "action_my3eym51_1631",
         "kind": "action",
-        "x": 380,
-        "y": 40,
-        "data": {
-          "actionType": "create_token",
-          "createMode": "pool",
-          "value": 2,
-          "count": 2
-        }
-      },
-      {
-        "id": "ep_mv1",
-        "kind": "action",
-        "x": 720,
-        "y": 40,
-        "data": {
-          "actionType": "move_zone",
-          "target": "created_cards",
-          "toZone": "DECK"
-        }
-      },
-      {
-        "id": "ep_pool",
-        "kind": "search_pool",
-        "x": 720,
-        "y": 260,
-        "data": {
-          "poolDistinctBy": "name"
-        }
-      },
-      {
-        "id": "ep_pk",
-        "kind": "ui_prompt",
-        "x": 1080,
-        "y": 40,
-        "data": {
-          "promptMode": "search",
-          "fromZone": "WIRED",
-          "amountExpr": "3",
-          "countMode": "up_to",
-          "upTo": true,
-          "canSkip": true,
-          "title": "Deploy up to 3 Pocket Pup \"Doll\" (different names)"
-        }
-      },
-      {
-        "id": "ep_dep",
-        "kind": "action",
-        "x": 1460,
-        "y": 40,
+        "x": 1984,
+        "y": 192,
         "data": {
           "actionType": "deploy",
-          "toZone": "BATTLEFIELD",
-          "target": "searched_cards",
-          "batchArrival": "after_all"
+          "toZone": "BATTLEFIELD"
         }
       },
       {
-        "id": "ep_re",
-        "kind": "event",
-        "x": 40,
-        "y": 520,
-        "data": {
-          "abilityId": "ent_p_reaction_2",
-          "category": "Reaction",
-          "trigger": "ZoneTransfer",
-          "triggerZoneScope": "any",
-          "triggerFromZone": "BATTLEFIELD",
-          "triggerToZone": "ANY",
-          "triggerFilterSide": "ally",
-          "text": "If an allied Pocket Pup \"Doll\" leaves the battlefield, create 2 random Pocket Pup \"Doll\". Shuffle them into your Deck."
-        }
-      },
-      {
-        "id": "ep_rfg",
-        "kind": "filter",
-        "x": 40,
-        "y": 720,
-        "data": {
-          "filterOp": "group",
-          "group": "Pocket Pup"
-        }
-      },
-      {
-        "id": "ep_rfn",
-        "kind": "filter",
-        "x": 320,
-        "y": 720,
-        "data": {
-          "filterOp": "name",
-          "nameText": "Doll"
-        }
-      },
-      {
-        "id": "ep_cr2",
+        "id": "action_my3f223o_439",
         "kind": "action",
-        "x": 420,
-        "y": 520,
+        "x": 1184,
+        "y": 496,
         "data": {
           "actionType": "create_token",
           "createMode": "pool",
-          "value": 2,
+          "cardId": "Doll",
+          "value": "2",
+          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used",
           "count": 2
         }
       },
       {
-        "id": "ep_mv2",
+        "id": "action_my3f2314_137",
         "kind": "action",
-        "x": 760,
-        "y": 520,
+        "x": 1568,
+        "y": 688,
         "data": {
           "actionType": "move_zone",
-          "target": "created_cards",
           "toZone": "DECK"
         }
       },
       {
-        "id": "ep_pas",
+        "id": "event_my3f5uy8_1709",
         "kind": "event",
-        "x": 40,
-        "y": 960,
+        "x": 800,
+        "y": 1312,
         "data": {
-          "abilityId": "entertainment-puppeteer_passive_3",
           "category": "Passive",
           "trigger": "Deploy",
           "text": "Whenever any unit with a cost of 1 is deployed, gain +1/+0 for each deployed unit until the end of the turn."
         }
       },
       {
-        "id": "ep_pfc",
+        "id": "filter_my3f7jas_1712",
         "kind": "filter",
-        "x": 40,
-        "y": 1140,
-        "data": {
-          "filterOp": "stat",
-          "statField": "cost",
-          "statOp": "==",
-          "statValue": 1
-        }
-      },
-      {
-        "id": "ep_pft",
-        "kind": "filter",
-        "x": 320,
-        "y": 1140,
+        "x": 32,
+        "y": 1536,
         "data": {
           "filterOp": "type"
         }
       },
       {
-        "id": "ep_b3",
+        "id": "filter_my3f7pc4_1714",
+        "kind": "filter",
+        "x": 416,
+        "y": 1504,
+        "data": {
+          "filterOp": "stat",
+          "statField": "cost",
+          "statOp": "==",
+          "statValue": "1"
+        }
+      },
+      {
+        "id": "action_my3f8kj7_1717",
         "kind": "action",
-        "x": 420,
-        "y": 960,
+        "x": 1184,
+        "y": 1440,
         "data": {
           "actionType": "buff",
-          "atk": 1,
-          "hp": 0,
+          "atk": "1",
           "duration": "turn"
         }
       }
     ],
     "edges": [
       {
-        "from": "ep_fg",
-        "fp": "filterOut",
-        "to": "ep_fn",
-        "tp": "filterIn"
-      },
-      {
-        "from": "ep_arr",
+        "from": "event_my3ex90e_1618",
         "fp": "execOut",
-        "to": "ep_cr1",
+        "to": "action_my3ex90e_1619",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ep_fn",
-        "fp": "filterOut",
-        "to": "ep_cr1",
-        "tp": "filterIn"
-      },
-      {
-        "from": "ep_cr1",
+        "from": "action_my3ex90e_1619",
         "fp": "execOut",
-        "to": "ep_mv1",
+        "to": "action_my3ex90e_1620",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ep_cr1",
+        "from": "action_my3ex90e_1619",
         "fp": "targetOut",
-        "to": "ep_mv1",
+        "to": "action_my3ex90e_1620",
         "tp": "targetIn"
       },
       {
-        "from": "ep_fn",
+        "from": "filter_my3ex90e_1621",
         "fp": "filterOut",
-        "to": "ep_pool",
+        "to": "filter_my3ex90e_1622",
         "tp": "filterIn"
       },
       {
-        "from": "ep_mv1",
+        "from": "filter_my3ex90e_1622",
+        "fp": "filterOut",
+        "to": "action_my3ex90e_1619",
+        "tp": "filterIn"
+      },
+      {
+        "from": "action_my3ex90e_1620",
         "fp": "execOut",
-        "to": "ep_pk",
+        "to": "ui_modal_my3exx8s_1628",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ep_pool",
+        "from": "filter_my3ex90e_1622",
+        "fp": "filterOut",
+        "to": "ui_modal_my3exx8s_1628",
+        "tp": "filterIn"
+      },
+      {
+        "from": "ui_modal_my3exx8s_1628",
+        "fp": "execOut",
+        "to": "action_my3eym51_1631",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my3exx8s_1628",
         "fp": "targetOut",
-        "to": "ep_pk",
+        "to": "action_my3eym51_1631",
         "tp": "targetIn"
       },
       {
-        "from": "ep_pk",
+        "from": "filter_my3ex90e_1622",
+        "fp": "filterOut",
+        "to": "event_my3ewoov_1612",
+        "tp": "filterIn"
+      },
+      {
+        "from": "action_my3f223o_439",
         "fp": "execOut",
-        "to": "ep_dep",
+        "to": "action_my3f2314_137",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ep_pk",
+        "from": "action_my3f223o_439",
         "fp": "targetOut",
-        "to": "ep_dep",
+        "to": "action_my3f2314_137",
         "tp": "targetIn"
       },
       {
-        "from": "ep_rfg",
+        "from": "filter_my3ex90e_1622",
         "fp": "filterOut",
-        "to": "ep_rfn",
+        "to": "action_my3f223o_439",
         "tp": "filterIn"
       },
       {
-        "from": "ep_rfn",
-        "fp": "filterOut",
-        "to": "ep_re",
-        "tp": "filterIn"
-      },
-      {
-        "from": "ep_re",
+        "from": "event_my3ewoov_1612",
         "fp": "execOut",
-        "to": "ep_cr2",
+        "to": "action_my3f223o_439",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ep_fn",
+        "from": "filter_my3f7jas_1712",
         "fp": "filterOut",
-        "to": "ep_cr2",
+        "to": "filter_my3f7pc4_1714",
         "tp": "filterIn"
       },
       {
-        "from": "ep_cr2",
+        "from": "filter_my3f7pc4_1714",
+        "fp": "filterOut",
+        "to": "event_my3f5uy8_1709",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_my3f5uy8_1709",
         "fp": "execOut",
-        "to": "ep_mv2",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ep_cr2",
-        "fp": "targetOut",
-        "to": "ep_mv2",
-        "tp": "targetIn"
-      },
-      {
-        "from": "ep_pfc",
-        "fp": "filterOut",
-        "to": "ep_pft",
-        "tp": "filterIn"
-      },
-      {
-        "from": "ep_pft",
-        "fp": "filterOut",
-        "to": "ep_pas",
-        "tp": "filterIn"
-      },
-      {
-        "from": "ep_pas",
-        "fp": "execOut",
-        "to": "ep_b3",
+        "to": "action_my3f8kj7_1717",
         "tp": "execIn",
         "exec": 1
       }

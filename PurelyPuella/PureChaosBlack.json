@@ -19,19 +19,8 @@
       "textDisplayOnly": true,
       "pay": {
         "discard": 1,
-        "forced": true,
         "optional": true
       },
-      "ui_steps": [
-        {
-          "id": "sec_my4up8x2_0_9ns",
-          "mode": "pay",
-          "canSkip": true,
-          "optional": true,
-          "costType": "discard",
-          "amountExpr": 1
-        }
-      ],
       "run": [
         {
           "action": "create_token",
@@ -49,24 +38,6 @@
       "text": "Card(1): Create an Assassinate. Add it to your hand."
     },
     {
-      "id": "pcb_arrival_1",
-      "type": "Passive",
-      "textDisplayOnly": true,
-      "aura": {
-        "target": "all_allies",
-        "atk": 0,
-        "hp": 0,
-        "subMode": "cost_tax",
-        "costTaxSide": "self",
-        "costTaxZone": "all_zones",
-        "costTaxName": "Assassinate",
-        "costTaxArrivalFilter": "any",
-        "costTaxRegDelta": -2,
-        "costTaxGoldDelta": 0
-      },
-      "text": "You can play an Assassinate for 3 regular cost."
-    },
-    {
       "id": "pcb_reaction_2",
       "type": "Reaction",
       "trigger": "CardDestroyed",
@@ -79,69 +50,73 @@
         }
       ],
       "text": "When an enemy unit is destroyed by a card effect, deal 2 damage to an enemy commander.",
-      "triggerFilterSide": "enemy",
-      "triggerDestroyScope": "any",
-      "triggerDestroyCause": "effect",
-      "triggerFilter": {
-        "type": "unit"
-      }
+      "triggerDestroyScope": "self",
+      "triggerDestroyCause": "any"
     },
     {
-      "id": "pbg_demise_4",
+      "id": "pcb_demise_3",
       "type": "Demise",
       "textDisplayOnly": true,
-      "require": "zone_extract('self', 'VOID', 'count', 'name_exact=Assassinate') >= 1",
-      "ui_steps": [
+      "run": [
         {
-          "id": "sec_my4q4bgp_0_in5",
-          "mode": "search",
-          "amountExpr": 1,
-          "exactCount": true,
-          "fromZone": "VOID",
-          "searchPool": {
-            "cardNames": [
-              "Assassinate"
-            ]
+          "action": "search",
+          "from_zone": "VOID",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "name": "Assassinate"
           }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
         }
       ],
       "text": "Add an Assassinate from your Void to your hand."
+    },
+    {
+      "id": "pure_chaos_black_passive_4",
+      "type": "Passive",
+      "text": "You can play an Assassinate for 3 regular cost."
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1u84o8x:1517",
+    "abilitiesHash": "1qli1qu:963",
     "nodes": [
       {
-        "id": "event_my4uo9pl_1501",
+        "id": "event_mxgtebb4_1981",
         "kind": "event",
         "x": 32,
-        "y": 32,
+        "y": 96,
         "data": {
-          "category": "Arrival",
-          "text": "Card(1): Create an Assassinate. Add it to your hand.",
           "abilityId": "pcb_arrival_1",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
+          "category": "Arrival",
+          "text": "(Arrival) Card(1): Create an Assassinate. Add it to your hand."
         }
       },
       {
-        "id": "action_my4uo9pl_1504",
+        "id": "pay_mxgtebb4_1982",
+        "kind": "pay",
+        "x": 416,
+        "y": 48,
+        "data": {
+          "costType": "discard",
+          "amount": 1,
+          "optional": true
+        }
+      },
+      {
+        "id": "action_mxgtebb4_1984",
         "kind": "action",
-        "x": 832,
+        "x": 800,
         "y": 48,
         "data": {
           "actionType": "create_token",
-          "cardId": "Assassinate",
           "value": 1,
+          "cardId": "Assassinate",
           "stealMode": "hand_random",
-          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -149,322 +124,138 @@
         }
       },
       {
-        "id": "action_my4uo9pl_1506",
+        "id": "action_mxgtebb4_1986",
         "kind": "action",
-        "x": 1232,
-        "y": 64,
+        "x": 1184,
+        "y": 32,
         "data": {
           "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
-          "target": "created_cards",
-          "toZone": "HAND",
           "toSide": "self",
-          "costDelta": 0,
-          "value": 1,
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "deckPosition": "bottom"
         }
       },
       {
-        "id": "event_my4uo9pl_1509",
+        "id": "event_mxgtebb4_1989",
         "kind": "event",
-        "x": 416,
-        "y": 864,
+        "x": 32,
+        "y": 464,
         "data": {
+          "abilityId": "pcb_reaction_2",
           "category": "Reaction",
           "trigger": "CardDestroyed",
-          "triggerDestroyCause": "effect",
-          "triggerFilterSide": "enemy",
-          "text": "When an enemy unit is destroyed by a card effect, deal 2 damage to an enemy commander.",
-          "abilityId": "pcb_reaction_2",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
+          "triggerDestroyScope": "self",
+          "text": "(Reaction) When an enemy unit is destroyed by a card effect, deal 2 damage to an enemy commander."
         }
       },
       {
-        "id": "action_my4uo9pm_1510",
+        "id": "action_mxgtebb4_1990",
         "kind": "action",
-        "x": 800,
-        "y": 1088,
+        "x": 416,
+        "y": 448,
         "data": {
           "actionType": "damage",
           "target": "enemy_commander",
           "value": 2,
           "stealMode": "hand_random",
-          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "count": 2
+          "recoverMode": "recover_used"
         }
       },
       {
-        "id": "event_my4uofom_1519",
+        "id": "event_mxgtebb4_1992",
         "kind": "event",
-        "x": 1200,
-        "y": 1760,
+        "x": 32,
+        "y": 880,
         "data": {
+          "abilityId": "pcb_demise_3",
           "category": "Demise",
-          "text": "Add a Assassinate from your Void to your hand.",
-          "abilityId": "pbg_demise_4",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "useRequirePin": true
+          "text": "(Demise) Add an Assassinate from your Void to your hand."
         }
       },
       {
-        "id": "cond_compare_my4uofom_1520",
-        "kind": "cond_compare",
+        "id": "action_mxgtebb4_1993",
+        "kind": "action",
+        "x": 416,
+        "y": 816,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "VOID",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolNameContains": "Assassinate",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgtebb4_1995",
+        "kind": "action",
         "x": 800,
-        "y": 1824,
+        "y": 816,
         "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "zone_read_my4uofom_1521",
-        "kind": "zone_read",
-        "x": 416,
-        "y": 1776,
-        "data": {
-          "zone": "VOID",
-          "zones": [
-            "VOID"
-          ]
-        }
-      },
-      {
-        "id": "filter_my4uofom_1522",
-        "kind": "filter",
-        "x": 32,
-        "y": 1808,
-        "data": {
-          "filterOp": "name",
-          "nameMode": "name_exact",
-          "nameText": "Assassinate"
-        }
-      },
-      {
-        "id": "ui_modal_my4uofom_1523",
-        "kind": "ui_modal",
-        "x": 1584,
-        "y": 1648,
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "responder": "self",
-              "title": "",
-              "prompt": "",
-              "optional": false,
-              "costType": "X",
-              "amountExpr": 1,
-              "cardType": "",
-              "group": "",
-              "fromOwner": "self",
-              "fromZone": "VOID",
-              "fromZones": [
-                "VOID"
-              ],
-              "filterType": "",
-              "filterGroup": "",
-              "filterName": "",
-              "maxCost": "",
-              "exactCost": "",
-              "optionLabels": [
-                "Mode A",
-                "Mode B"
-              ],
-              "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "search",
-              "id": "sec_my4q4bgp_0_in5",
-              "mode": "search"
-            }
-          ]
-        }
-      },
-      {
-        "id": "ui_modal_my4up7jk_1529",
-        "kind": "ui_modal",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "responder": "self",
-              "title": "",
-              "prompt": "",
-              "optional": false,
-              "costType": "discard",
-              "amountExpr": "1",
-              "cardType": "",
-              "group": "",
-              "fromOwner": "self",
-              "fromZone": "DECK",
-              "fromZones": [
-                "DECK"
-              ],
-              "filterType": "",
-              "filterGroup": "",
-              "filterName": "",
-              "maxCost": "",
-              "exactCost": "",
-              "optionLabels": [
-                "Mode A",
-                "Mode B"
-              ],
-              "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "pay",
-              "id": "sec_my4up8x2_0_9ns",
-              "mode": "pay"
-            }
-          ],
-          "canSkip": true
-        }
-      },
-      {
-        "id": "filter_my4uryq2_1584",
-        "kind": "filter",
-        "x": 32,
-        "y": 1136,
-        "data": {
-          "filterOp": "type"
-        }
-      },
-      {
-        "id": "event_my4uv77d_887",
-        "kind": "event",
-        "x": 32,
-        "y": 432,
-        "data": {
-          "category": "Passive",
-          "text": "You can play an Assassinate for 3 regular cost.",
-          "abilityId": "pcb_arrival_1",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "aura_my4uw4gb_1688",
-        "kind": "aura",
-        "x": 416,
-        "y": 416,
-        "data": {
-          "subMode": "cost_tax",
-          "damageModKind": "reduce_all",
-          "costTaxSide": "self",
-          "costTaxZone": "all_zones",
-          "costTaxName": "Assassinate",
-          "costTaxArrivalFilter": "any",
-          "costTaxRegDelta": -2
+          "actionType": "move_zone",
+          "fromZone": "VOID"
         }
       }
     ],
     "edges": [
       {
-        "from": "action_my4uo9pl_1504",
+        "from": "event_mxgtebb4_1981",
         "fp": "execOut",
-        "to": "action_my4uo9pl_1506",
+        "to": "pay_mxgtebb4_1982",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_my4uo9pl_1504",
+        "from": "pay_mxgtebb4_1982",
+        "fp": "execOut",
+        "to": "action_mxgtebb4_1984",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtebb4_1984",
+        "fp": "execOut",
+        "to": "action_mxgtebb4_1986",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgtebb4_1984",
         "fp": "targetOut",
-        "to": "action_my4uo9pl_1506",
+        "to": "action_mxgtebb4_1986",
         "tp": "targetIn"
       },
       {
-        "from": "event_my4uo9pl_1509",
+        "from": "event_mxgtebb4_1989",
         "fp": "execOut",
-        "to": "action_my4uo9pm_1510",
+        "to": "action_mxgtebb4_1990",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "cond_compare_my4uofom_1520",
-        "fp": "boolOut",
-        "to": "event_my4uofom_1519",
-        "tp": "condIn"
-      },
-      {
-        "from": "zone_read_my4uofom_1521",
-        "fp": "varOut",
-        "to": "cond_compare_my4uofom_1520",
-        "tp": "leftIn"
-      },
-      {
-        "from": "filter_my4uofom_1522",
-        "fp": "filterOut",
-        "to": "zone_read_my4uofom_1521",
-        "tp": "filterIn"
-      },
-      {
-        "from": "event_my4uofom_1519",
+        "from": "event_mxgtebb4_1992",
         "fp": "execOut",
-        "to": "ui_modal_my4uofom_1523",
+        "to": "action_mxgtebb4_1993",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "filter_my4uofom_1522",
-        "fp": "filterOut",
-        "to": "ui_modal_my4uofom_1523",
-        "tp": "filterIn"
-      },
-      {
-        "from": "event_my4uo9pl_1501",
+        "from": "action_mxgtebb4_1993",
         "fp": "execOut",
-        "to": "ui_modal_my4up7jk_1529",
+        "to": "action_mxgtebb4_1995",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "ui_modal_my4up7jk_1529",
-        "fp": "execOut",
-        "to": "action_my4uo9pl_1504",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_my4uryq2_1584",
-        "fp": "filterOut",
-        "to": "event_my4uo9pl_1509",
-        "tp": "filterIn"
-      },
-      {
-        "from": "event_my4uv77d_887",
-        "fp": "execOut",
-        "to": "aura_my4uw4gb_1688",
-        "tp": "execIn",
-        "exec": 1
+        "from": "action_mxgtebb4_1993",
+        "fp": "targetOut",
+        "to": "action_mxgtebb4_1995",
+        "tp": "targetIn"
       }
     ]
   },
