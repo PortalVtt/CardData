@@ -16,35 +16,42 @@
     {
       "id": "tomoe_action_1",
       "type": "Action",
-      "textDisplayOnly": true,
+      "text": "Deal 1 damage to all cards that has an (Arrival) effect.",
       "run": [
         {
           "action": "damage",
-          "target": "all_fields",
+          "target": {
+            "select": "all_cards",
+            "rules": [
+              {
+                "kind": "property",
+                "field": "ability_category",
+                "op": "==",
+                "value": "arrival"
+              }
+            ]
+          },
           "value": 1
         }
-      ],
-      "text": "Deal 1 damage to all cards that has an (Arrival) effect."
+      ]
     },
     {
       "id": "tomoe_reaction_2",
       "type": "Reaction",
       "trigger": "ArrivalActivated",
-      "textDisplayOnly": true,
+      "text": "When an (Arrival) effect is active, negate that effect.",
       "run": [
         {
-          "action": "negate",
-          "target": "any_board",
-          "duration": "turn"
+          "action": "cancel_effect",
+          "target": "triggered_card",
+          "ability_category": "Arrival"
         }
-      ],
-      "text": "When an (Arrival) effect is active, negate that effect."
+      ]
     },
     {
-      "id": "tomoe_passive_3",
-      "type": "Passive",
-      "textDisplayOnly": true,
-      "require": "board.ally.has_arrival_unit",
+      "id": "tomoe_unique_3",
+      "type": "Unique",
+      "text": "While you have at least 1 allied card that has an (Arrival) effect, negate all effects of this card.",
       "aura": {
         "target": "self",
         "atk": 0,
@@ -53,151 +60,8 @@
         "negateScope": "category",
         "negateCategory": "All",
         "activeIf": "board.ally.has_arrival_unit"
-      },
-      "text": "While you have at least 1 allied card that has an (Arrival) effect, negate all effects of this card."
-    },
-    {
-      "id": "tomoe_unique_4",
-      "type": "Unique",
-      "text": "While you have at least 1 allied card that has an (Arrival) effect, negate all effects of this card."
+      }
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "y2oymf:819",
-    "nodes": [
-      {
-        "id": "event_mxgt1xuf_71902",
-        "kind": "event",
-        "x": 32,
-        "y": 64,
-        "data": {
-          "abilityId": "tomoe_action_1",
-          "category": "Action",
-          "text": "(Action) Deal 1 damage to all cards that has an (Arrival) effect."
-        }
-      },
-      {
-        "id": "action_mxgt1xuf_71903",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "damage",
-          "target": "all_fields",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "targetSpec": {
-            "scope": {
-              "side": "any",
-              "kinds": [
-                "unit",
-                "building",
-                "field"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "event_mxgt1xuf_71905",
-        "kind": "event",
-        "x": 32,
-        "y": 416,
-        "data": {
-          "abilityId": "tomoe_reaction_2",
-          "category": "Reaction",
-          "trigger": "ArrivalActivated",
-          "text": "(Reaction) When an (Arrival) effect is active, negate that effect.",
-          "minActivationsThisTurn": 2
-        }
-      },
-      {
-        "id": "action_mxgt1xuf_71906",
-        "kind": "action",
-        "x": 416,
-        "y": 400,
-        "data": {
-          "actionType": "negate",
-          "target": "any_board",
-          "duration": "turn",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgt1xuf_71908",
-        "kind": "event",
-        "x": 32,
-        "y": 752,
-        "data": {
-          "abilityId": "tomoe_passive_3",
-          "category": "Passive",
-          "text": "(Unique) While you have at least 1 allied card that has  an (Arrival) effect, negate all effects of this card."
-        }
-      },
-      {
-        "id": "aura_mxgt1xuf_71909",
-        "kind": "aura",
-        "x": 416,
-        "y": 832,
-        "data": {
-          "subMode": "negate_ability",
-          "target": "self",
-          "negateCategory": "All"
-        }
-      },
-      {
-        "id": "cond_check_mxgt1xuf_71911",
-        "kind": "cond_check",
-        "x": 32,
-        "y": 1008,
-        "data": {
-          "checkKind": "custom_expr",
-          "count": 1,
-          "customExpr": "board.ally.has_arrival_unit"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgt1xuf_71902",
-        "fp": "execOut",
-        "to": "action_mxgt1xuf_71903",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt1xuf_71905",
-        "fp": "execOut",
-        "to": "action_mxgt1xuf_71906",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt1xuf_71908",
-        "fp": "execOut",
-        "to": "aura_mxgt1xuf_71909",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_check_mxgt1xuf_71911",
-        "fp": "boolOut",
-        "to": "aura_mxgt1xuf_71909",
-        "tp": "condIn"
-      }
-    ]
-  },
   "effect": "Deal 1 damage to all cards that has an (Arrival) effect. When an (Arrival) effect is active, negate that effect. While you have at least 1 allied card that has an (Arrival) effect, negate all effects of this card."
 }
