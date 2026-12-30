@@ -29,7 +29,6 @@
     {
       "id": "shadow_breaker_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'pool=__POOL_URL:%7B%22type%22%3A%22unit%22%2C%22exclude_self%22%3Atrue%2C%22rules%22%3A%5B%7B%22kind%22%3A%22property%22%2C%22prop%22%3A%22ability_category%22%2C%22op%22%3A%22eq%22%2C%22value%22%3A%22Demise%22%7D%5D%7D') >= 1",
       "ui_steps": [
         {
@@ -69,6 +68,12 @@
                 "prop": "ability_category",
                 "op": "eq",
                 "value": "Demise"
+              },
+              {
+                "kind": "stat",
+                "field": "cost",
+                "op": "<=",
+                "value": 3
               }
             ]
           }
@@ -87,13 +92,14 @@
           ]
         }
       ],
-      "text": "Target another allied unit with a cost of 3 or less that has (Demise) effects, then activate a (Demise) effect of it."
+      "text": "Target another allied unit with a cost of 3 or less that has (Demise) effects, then activate a (Demise) effect of it.",
+      "textDisplayOnly": true
     }
   ],
   "effect": "Target another allied unit with a cost of 3 or less that has (Demise) effects, then activate a (Demise) effect of it. Deal X damage to an enemy card in this lane. X is equal to the number of cards that have (Demise) effects in your SY (except this card).",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "7v34dr:1623",
+    "abilitiesHash": "fvn7du:1674",
     "nodes": [
       {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"shadow_breaker_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
       {"id":"n1","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"filter":{"exclude":{"self":true}},"pick":{"policy":"all"}}}},
@@ -107,7 +113,8 @@
       {"id":"n9","kind":"filter","data":{"filterOp":"type","excludeTarget":"self"}},
       {"id":"n10","kind":"action","data":{"actionType":"activate_arrival","abilityCategory":"Demise","laneMode":"auto_select_if_lane_effect"}},
       {"id":"n11","kind":"lane_filter","data":{"laneUiMode":"relative"}},
-      {"id":"n12","kind":"zone_read","data":{"zones":["SCRAPYARD"]}}
+      {"id":"n12","kind":"zone_read","data":{"zones":["SCRAPYARD"]}},
+      {"id":"n13","kind":"filter","data":{"filterOp":"stat","statField":"cost","statValue":"3","statOp":"<="}}
     ],
     "edges": [
       ["n0","execOut","n5","execIn",1],
@@ -123,7 +130,12 @@
       ["n12","varOut","n4","valIn"],
       ["n3","execOut","n4","execIn",1],
       ["n2","filterOut","n12","filterIn"],
-      ["n9","filterOut","n1","filterIn"]
+      ["n9","filterOut","n13","filterIn"],
+      ["n13","filterOut","n1","filterIn"]
     ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Sealed Coffin"},"4":{"p":"Soulchained Binder"}},"p":{"hp":20,"g":4,"h":["Cryptwatcher","Mourning Warden","Trainee Warrior"],"rs":["Knight"],"sy":["Cryptwatcher","Mourning Warden","Soulchained Binder"],"d":["Cryptwatcher","Mourning Warden","Soulchained Binder","Spirit Reaper"]},"e":{"hp":25},"in":{"og":1}}
   }
 }
