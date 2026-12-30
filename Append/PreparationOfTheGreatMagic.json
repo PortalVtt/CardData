@@ -27,12 +27,12 @@
     {
       "id": "prep_great_magic_reaction_2",
       "type": "Reaction",
-      "trigger": "EndOfTurn",
-      "textDisplayOnly": true,
+      "trigger": "StateWatch",
       "zone_move": {
         "from": "Reserve"
       },
       "require": "self.counters >= 10",
+      "text": "When counters of this card reach 10, Reserve: transform this card into \"Great Magic - Ultima Clades\", then add it to your hand.",
       "run": [
         {
           "action": "transform",
@@ -45,327 +45,41 @@
           "to_zone": "HAND",
           "to_side": "self"
         }
-      ],
-      "text": "When counters of this card reach 10, Reserve: transform this card into \"Great Magic - Ultima Clades\", then add it to your hand."
+      ]
     },
     {
-      "id": "prep_great_magic_reaction_3",
-      "type": "Reaction",
+      "id": "prep_great_magic_passive_3",
+      "type": "Passive",
       "trigger": "StartOfTurn",
-      "textDisplayOnly": true,
       "zone_move": {
         "from": "Reserve"
       },
+      "text": "Reserve: At the start of the turn, add 2 counters to this card.",
       "run": [
         {
           "action": "counter",
           "target": "self",
           "value": 2
         }
-      ],
-      "text": "Reserve: At the start of the turn, add 2 counters to this card."
+      ]
     },
     {
-      "id": "prep_great_magic_reaction_4",
-      "type": "Reaction",
+      "id": "prep_great_magic_passive_4",
+      "type": "Passive",
       "trigger": "EffectActivated",
-      "textDisplayOnly": true,
       "zone_move": {
         "from": "Reserve"
       },
       "require": "trigger.paid_dice >= 1",
+      "text": "Reserve: Whenever the player plays a card by paying at least 1 dice, add 1 counter to this card.",
       "run": [
         {
           "action": "counter",
           "target": "self",
           "value": 1
         }
-      ],
-      "text": "Reserve: Whenever the player plays a card by paying at least 1 dice, add 1 counter to this card."
-    },
-    {
-      "id": "preparation_of_the_great_magic_passive_5",
-      "type": "Passive",
-      "text": "Reserve: At the start of the turn, add 2 counters to this card."
-    },
-    {
-      "id": "preparation_of_the_great_magic_passive_6",
-      "type": "Passive",
-      "text": "Reserve: Whenever the player plays a card by paying at least 1 dice, add 1 counter to this card."
+      ]
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "1ymreff:1293",
-    "nodes": [
-      {
-        "id": "event_mxgsgpxx_21342",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "prep_great_magic_play_1",
-          "category": "Play",
-          "text": "Place this card to your reserve."
-        }
-      },
-      {
-        "id": "action_mxgsgpxx_21343",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "RESERVE",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "event_mxgsgpxx_21345",
-        "kind": "event",
-        "x": 32,
-        "y": 432,
-        "data": {
-          "abilityId": "prep_great_magic_reaction_2",
-          "category": "Reaction",
-          "trigger": "EndOfTurn",
-          "fromZone": "Reserve",
-          "text": "(Reaction) When counters of this card reach 10, Reserve: transform this card into \"Great Magic - Ultima Clades\", then add it to your hand."
-        }
-      },
-      {
-        "id": "control_if_mxgsgpxx_21346",
-        "kind": "control_if",
-        "x": 800,
-        "y": 544,
-        "data": {
-          "condition": "self.counters >= 10",
-          "isRequireGate": true
-        }
-      },
-      {
-        "id": "cond_compare_mxgsgpxx_21348",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 672,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "10"
-        }
-      },
-      {
-        "id": "board_data_mxgsgpxx_21350",
-        "kind": "board_data",
-        "x": 32,
-        "y": 688,
-        "data": {
-          "field": "self.counters"
-        }
-      },
-      {
-        "id": "action_mxgsgpxx_21352",
-        "kind": "action",
-        "x": 1184,
-        "y": 528,
-        "data": {
-          "actionType": "transform",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoCardId": "The Great Magic - Ultima Clades",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsgpxx_21354",
-        "kind": "action",
-        "x": 1568,
-        "y": 496,
-        "data": {
-          "actionType": "move_zone",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "event_mxgsgpxx_21356",
-        "kind": "event",
-        "x": 32,
-        "y": 1008,
-        "data": {
-          "abilityId": "prep_great_magic_reaction_3",
-          "category": "Reaction",
-          "trigger": "StartOfTurn",
-          "fromZone": "Reserve",
-          "text": "(Passive) Reserve: At the start of the turn, add 2 counters to this card."
-        }
-      },
-      {
-        "id": "action_mxgsgpxx_21357",
-        "kind": "action",
-        "x": 416,
-        "y": 976,
-        "data": {
-          "actionType": "counter",
-          "value": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgsgpxx_21359",
-        "kind": "event",
-        "x": 32,
-        "y": 1344,
-        "data": {
-          "abilityId": "prep_great_magic_reaction_4",
-          "category": "Reaction",
-          "trigger": "EffectActivated",
-          "fromZone": "Reserve",
-          "text": "(Passive) Reserve: Whenever the player plays a card by paying at least 1 dice, add 1 counter to this card.",
-          "minActivationsThisTurn": 2
-        }
-      },
-      {
-        "id": "control_if_mxgsgpxx_21360",
-        "kind": "control_if",
-        "x": 800,
-        "y": 1456,
-        "data": {
-          "condition": "trigger.paid_dice >= 1",
-          "isRequireGate": true
-        }
-      },
-      {
-        "id": "cond_compare_mxgsgpxx_21362",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 1584,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "board_data_mxgsgpxx_21364",
-        "kind": "board_data",
-        "x": 32,
-        "y": 1600,
-        "data": {
-          "field": "trigger.paid_dice"
-        }
-      },
-      {
-        "id": "action_mxgsgpxx_21366",
-        "kind": "action",
-        "x": 1184,
-        "y": 1440,
-        "data": {
-          "actionType": "counter",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgsgpxx_21342",
-        "fp": "execOut",
-        "to": "action_mxgsgpxx_21343",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgsgpxx_21345",
-        "fp": "execOut",
-        "to": "control_if_mxgsgpxx_21346",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgsgpxx_21348",
-        "fp": "boolOut",
-        "to": "control_if_mxgsgpxx_21346",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_mxgsgpxx_21350",
-        "fp": "varOut",
-        "to": "cond_compare_mxgsgpxx_21348",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_mxgsgpxx_21346",
-        "fp": "thenOut",
-        "to": "action_mxgsgpxx_21352",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsgpxx_21352",
-        "fp": "execOut",
-        "to": "action_mxgsgpxx_21354",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgsgpxx_21356",
-        "fp": "execOut",
-        "to": "action_mxgsgpxx_21357",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgsgpxx_21359",
-        "fp": "execOut",
-        "to": "control_if_mxgsgpxx_21360",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgsgpxx_21362",
-        "fp": "boolOut",
-        "to": "control_if_mxgsgpxx_21360",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_mxgsgpxx_21364",
-        "fp": "varOut",
-        "to": "cond_compare_mxgsgpxx_21362",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_mxgsgpxx_21360",
-        "fp": "thenOut",
-        "to": "action_mxgsgpxx_21366",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Place this card to your reserve. When counters of this card reach 10, Reserve: transform this card into \"Great Magic - Ultima Clades\", then add it to your hand. Reserve: At the start of the turn, add 2 counters to this card. Reserve: Whenever the player plays a card by paying at least 1 dice, add 1 counter to this card."
 }
