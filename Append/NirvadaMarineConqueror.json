@@ -45,11 +45,34 @@
           "options": [
             {
               "label": "Gold(1): Deploy a Sea Cracking",
-              "effects": []
+              "run": [
+                {
+                  "action": "pay_cost",
+                  "cost_type": "gold",
+                  "value": 1
+                },
+                {
+                  "if": "context.pay_passed == 1",
+                  "then": [
+                    {
+                      "action": "create_token",
+                      "card_id": "Sea Cracking",
+                      "to_zone": "NONE",
+                      "value": 1
+                    },
+                    {
+                      "action": "deploy",
+                      "target": "created_cards",
+                      "to_zone": "BATTLEFIELD",
+                      "soft_deploy": false
+                    }
+                  ]
+                }
+              ]
             },
             {
               "label": "Skip",
-              "effects": []
+              "run": []
             }
           ]
         }
@@ -57,108 +80,5 @@
       "text": "Cost(2): Deploy a Sea Thief then, Gold(1): Deploy a Sea Cracking."
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "1i8r926:602",
-    "nodes": [
-      {
-        "id": "event_mxgsgorb_20775",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "nirvada_marine_conqueror_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Cost(2): Deploy a Sea Thief then, Gold(1): Deploy a Sea Cracking."
-        }
-      },
-      {
-        "id": "pay_mxgsgorb_20776",
-        "kind": "pay",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "costType": "cost",
-          "amount": 2,
-          "optional": true
-        }
-      },
-      {
-        "id": "action_mxgsgorb_20778",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "create_token",
-          "value": 1,
-          "cardId": "sea-thief",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsgorb_20780",
-        "kind": "action",
-        "x": 1184,
-        "y": 48,
-        "data": {
-          "actionType": "deploy"
-        }
-      },
-      {
-        "id": "control_choice_mxgsgorb_20783",
-        "kind": "control_choice",
-        "x": 1568,
-        "y": 32,
-        "data": {
-          "pickCount": 1,
-          "prompt": "Choose an ability effect:",
-          "optionLabels": [
-            "Gold(1): Deploy a Sea Cracking",
-            "Skip"
-          ]
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgsgorb_20775",
-        "fp": "execOut",
-        "to": "pay_mxgsgorb_20776",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgsgorb_20776",
-        "fp": "execOut",
-        "to": "action_mxgsgorb_20778",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsgorb_20778",
-        "fp": "execOut",
-        "to": "action_mxgsgorb_20780",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsgorb_20778",
-        "fp": "targetOut",
-        "to": "action_mxgsgorb_20780",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgsgorb_20780",
-        "fp": "execOut",
-        "to": "control_choice_mxgsgorb_20783",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Cost(2): Deploy a Sea Thief then, Gold(1): Deploy a Sea Cracking."
 }
