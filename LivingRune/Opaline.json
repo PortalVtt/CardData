@@ -96,32 +96,37 @@
       "triggerCausedByType": "unit",
       "run": [
         {
-          "action": "grant_ability",
-          "target": "action_source",
-          "duration": "until_source_leaves_zone",
-          "granted_category": "Passive",
-          "granted_trigger": "OnGranted",
-          "granted_ability": {
-            "id": "granted_res-grant_passive_1",
-            "type": "Passive",
-            "autoRemoveAfterResolve": true,
-            "trigger": "OnGranted",
-            "run": [
-              {
-                "action": "recover_die",
-                "value": 1
-              }
+          "action": "search",
+          "step_id": "arr_pick_sec_0",
+          "from_zone": "WIRED",
+          "target": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "HAND"
             ],
-            "text": "Immediately recover 1 die, then remove this effect.",
-            "textDisplayOnly": true
-          },
-          "granted_text": "Immediately recover 1 die, then remove this effect.",
-          "run": [
-            {
-              "action": "recover_die",
-              "value": 1
+            "search_pool": {
+              "type": "unit",
+              "group": "Living Rune"
             }
-          ]
+          },
+          "to_zone": "NONE",
+          "value": 2,
+          "search_pool": {
+            "type": "unit",
+            "group": "Living Rune"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "RESERVE",
+          "reserve_slot_mode": "ask"
+        },
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 2
         }
       ],
       "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Passive) Immediately recover 1 die, then remove this effect.",
@@ -166,45 +171,45 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1h5fdyg:2804",
+    "abilitiesHash": "vc7ki:2703",
     "nodes": [
       {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"opaline_arrival_1","useRequirePin":true}},
       {"id":"arr_pick","kind":"ui_modal","data":{"modalAction":"open","title":"Place 2 Living Rune units into Reserve","sections":[{"title":"Place 2 Living Rune units into Reserve","optional":true,"amountExpr":"2","fromZone":"HAND","fromZones":["HAND"],"filterType":"unit","filterGroup":"Living Rune","id":"arr_pick_sec_0","mode":"search","countMode":"exact","canSkip":true,"minCount":2,"maxCount":2,"exactCount":true}],"useDynamicInputs":true}},
-      {"id":"n1","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","toZone":"RESERVE"}},
+      {"id":"n1","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","toZone":"RESERVE","reserveSlotMode":"ask"}},
       {"id":"n2","kind":"action","data":{"actionType":"draw","value":2}},
       {"id":"n3","kind":"event","data":{"category":"Passive","trigger":"ZoneTransfer","triggerToZone":"RESERVE","triggerCausedByMode":"group","abilityId":"opaline_passive_2","triggerCausedByGroup":"Living Rune","triggerCausedByType":"unit"}},
-      {"id":"res_grant","kind":"action","data":{"actionType":"grant_ability","grantMode":"grant","grantedCategory":"Passive","grantedTrigger":"OnGranted","duration":"until_source_leaves_zone"}},
-      {"id":"n4","kind":"event","data":{"category":"Passive","trigger":"OnGranted","text":"Immediately recover 1 die, then remove this effect.","autoRemoveAfterResolve":true}},
-      {"id":"n5","kind":"action","data":{"actionType":"recover_die","recoverMode":"recover_used"}},
-      {"id":"n6","kind":"event","data":{"category":"Unique","trigger":"ZoneTransfer","triggerFromZone":"BATTLEFIELD","triggerToZone":"ANY","abilityId":"opaline_unique_3"}},
-      {"id":"n7","kind":"filter","data":{"filterOp":"provenance"}},
-      {"id":"n8","kind":"filter","data":{"filterOp":"group","group":"Living Rune"}},
-      {"id":"n9","kind":"filter","data":{"filterOp":"type"}},
-      {"id":"n10","kind":"search_pool","data":{"fromZone":"RESERVE","fromZones":["RESERVE"]}},
-      {"id":"n11","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}},
-      {"id":"n12","kind":"cond_compare","data":{"left":"target_count('transferred_cards')","op":">=","right":"2"}},
-      {"id":"n13","kind":"search_pool","data":{"fromZone":"HAND","fromZones":["HAND"]}},
-      {"id":"n14","kind":"target_read","data":{"readVariant":"value"}}
+      {"id":"n4","kind":"action","data":{"actionType":"grant_ability","grantMode":"grant","grantedCategory":"Passive","grantedTrigger":"OnGranted","duration":"until_source_leaves_zone"}},
+      {"id":"n5","kind":"event","data":{"category":"Passive","trigger":"OnGranted","text":"Immediately recover 1 die, then remove this effect.","autoRemoveAfterResolve":true}},
+      {"id":"n6","kind":"action","data":{"actionType":"recover_die","recoverMode":"recover_used"}},
+      {"id":"n7","kind":"event","data":{"category":"Unique","trigger":"ZoneTransfer","triggerFromZone":"BATTLEFIELD","triggerToZone":"ANY","abilityId":"opaline_unique_3"}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"provenance"}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"group","group":"Living Rune"}},
+      {"id":"n10","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n11","kind":"search_pool","data":{"fromZone":"RESERVE","fromZones":["RESERVE"]}},
+      {"id":"n12","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}},
+      {"id":"n13","kind":"cond_compare","data":{"left":"target_count('transferred_cards')","op":">=","right":"2"}},
+      {"id":"n14","kind":"search_pool","data":{"fromZone":"HAND","fromZones":["HAND"]}},
+      {"id":"n15","kind":"target_read","data":{"readVariant":"value"}}
     ],
     "edges": [
       ["n0","execOut","arr_pick","execIn",1],
       ["arr_pick","execOut","n1","execIn",1],
       ["arr_pick","targetOut","n1","targetIn"],
-      ["n3","execOut","res_grant","execIn",1],
-      ["n3","sourceOut","res_grant","targetIn"],
-      ["res_grant","grantOut","n4","grantIn",1],
-      ["n4","execOut","n5","execIn",1],
-      ["n8","filterOut","n9","filterIn"],
-      ["n6","execOut","n11","execIn",1],
-      ["n10","targetOut","n11","targetIn"],
+      ["n3","execOut","n4","execIn",1],
+      ["n3","sourceOut","n4","targetIn"],
+      ["n4","grantOut","n5","grantIn",1],
+      ["n5","execOut","n6","execIn",1],
+      ["n9","filterOut","n10","filterIn"],
+      ["n7","execOut","n12","execIn",1],
+      ["n11","targetOut","n12","targetIn"],
       ["n1","execOut","n2","execIn",1],
-      ["n13","targetOut","arr_pick","targetIn"],
-      ["n9","filterOut","n7","filterIn"],
-      ["n7","filterOut","n10","filterIn"],
-      ["n9","filterOut","n13","filterIn"],
-      ["n13","targetOut","n14","targetIn"],
-      ["n14","varOut","n12","leftIn"],
-      ["n12","boolOut","n0","condIn"]
+      ["n14","targetOut","arr_pick","targetIn"],
+      ["n10","filterOut","n8","filterIn"],
+      ["n8","filterOut","n11","filterIn"],
+      ["n10","filterOut","n14","filterIn"],
+      ["n14","targetOut","n15","targetIn"],
+      ["n15","varOut","n13","leftIn"],
+      ["n13","boolOut","n0","condIn"]
     ]
   },
   "testSuite": {

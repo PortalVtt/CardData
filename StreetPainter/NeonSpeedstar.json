@@ -42,24 +42,13 @@
       "trigger": "Strike(Before)",
       "run": [
         {
-          "action": "apply_active_aura",
+          "action": "add_status",
           "target": {
             "select": "triggered_card",
             "type": "building"
           },
-          "duration": "turn",
-          "aura": {
-            "target": {
-              "select": "triggered_card",
-              "type": "building"
-            },
-            "atk": 0,
-            "hp": 0,
-            "subMode": "restriction_immunity",
-            "restrictions": {
-              "cannotBeStruck": true
-            }
-          }
+          "status": "CannotBeStruck",
+          "duration": "turn"
         }
       ]
     },
@@ -77,17 +66,17 @@
   "effect": "Create a Graffiti Wall. Deploy it to an enemy side of the battlefield in this lane. While this lane has an enemy building, this card strikes the enemy commander instead. Gain +X/+0 X is equal to the number of enemy buildings.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "fm3e2d:976",
+    "abilitiesHash": "tmhbt5:844",
     "nodes": [
-      {"id":"n0","kind":"event","data":{"abilityId":"neon_speedstar_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
-      {"id":"n1","kind":"action","data":{"actionType":"create_token","value":1,"cardId":"Graffiti Wall","intoMode":"card","poolSize":""}},
-      {"id":"n2","kind":"action","data":{"actionType":"deploy","target":"created_cards","toZone":"BATTLEFIELD","toSide":"enemy"}},
-      {"id":"n3","kind":"event","data":{"abilityId":"neon_speedstar_passive_2","category":"Passive","trigger":"Strike(Before)","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
-      {"id":"n4","kind":"event","data":{"abilityId":"neon_speedstar_passive_3","category":"Passive","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"neon_speedstar_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"create_token","cardId":"Graffiti Wall","poolSize":"","value":1,"intoMode":"card"}},
+      {"id":"n2","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","toSide":"enemy","target":"created_cards"}},
+      {"id":"n3","kind":"event","data":{"category":"Passive","trigger":"Strike(Before)","abilityId":"neon_speedstar_passive_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n4","kind":"event","data":{"category":"Passive","abilityId":"neon_speedstar_passive_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
       {"id":"n5","kind":"aura","data":{"subMode":"stat_keyword","target":"self","atk":"board.enemy.buildings","hp":0,"damageModKind":"reduce_all","damageModValue":1,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","value":1}},
       {"id":"n6","kind":"board_data","data":{"field":"board.enemy.buildings"}},
-      {"id":"n7","kind":"aura","data":{"subMode":"restriction_immunity","target":"all_enemies","replaceEvent":"send_to_sy","replaceOutcome":"to_hand","duration":"perm","targetSpec":{"scope":{"side":"enemy","kinds":["building"]},"lane":{"kind":"relative_slots"},"pick":{"policy":"all"}},"statGainSource":"atk","statGainOp":"add_bonus","restrictionRule":"cannotBeStruck","restrictions":{"cannotBeStruck":true},"auraDuration":"turn"}},
-      {"id":"n8","kind":"filter","data":{"filterOp":"type","cardType":"building"}}
+      {"id":"n7","kind":"filter","data":{"filterOp":"type","cardType":"building"}},
+      {"id":"n8","kind":"action","data":{"actionType":"add_status","status":"CannotBeStruck"}}
     ],
     "edges": [
       ["n0","execOut","n1","execIn",1],
@@ -95,9 +84,13 @@
       ["n1","targetOut","n2","targetIn"],
       ["n4","execOut","n5","execIn",1],
       ["n6","varOut","n5","atkIn"],
-      ["n3","targetOut","n8","targetIn"],
-      ["n3","execOut","n7","execIn",1],
-      ["n8","targetOut","n7","targetIn"]
+      ["n3","targetOut","n7","targetIn"],
+      ["n3","execOut","n8","execIn",1],
+      ["n7","targetOut","n8","targetIn"]
     ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Creator Sanctuary"}},"p":{"hp":20,"g":4,"h":["Alley Lady","Urban Mist","Trainee Warrior"],"rs":["Alley Lady","Urban Mist"],"sy":["Trainee Warrior","Berserker"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
   }
 }

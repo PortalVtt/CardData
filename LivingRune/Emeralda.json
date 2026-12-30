@@ -17,7 +17,7 @@
     {
       "id": "emeralda_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
+      "require": "target_count('json:{\"select\":\"zone_pool\",\"from_owner\":\"self\",\"from_zones\":[\"DECK\"],\"search_pool\":{\"type\":\"unit\",\"group\":\"Living Rune\"}}') >= 2",
       "ui_steps": [
         {
           "id": "arr_pick",
@@ -26,11 +26,21 @@
           "optional": true,
           "title": "Place up to 2 Living Rune unit(s) into Reserve",
           "amountExpr": 2,
-          "minCount": 0,
+          "minCount": 2,
           "maxCount": 2,
-          "countMode": "up_to",
-          "upTo": true,
-          "fromZone": "DECK",
+          "exactCount": true,
+          "targetSelector": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "DECK"
+            ],
+            "search_pool": {
+              "type": "unit",
+              "group": "Living Rune"
+            }
+          },
+          "fromZone": "WIRED",
           "searchPool": {
             "type": "unit",
             "group": "Living Rune"
@@ -41,11 +51,20 @@
         {
           "action": "search",
           "step_id": "arr_pick",
-          "from_zone": "DECK",
+          "from_zone": "WIRED",
+          "target": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "DECK"
+            ],
+            "search_pool": {
+              "type": "unit",
+              "group": "Living Rune"
+            }
+          },
           "to_zone": "NONE",
           "value": 2,
-          "count_mode": "up_to",
-          "up_to": true,
           "search_pool": {
             "type": "unit",
             "group": "Living Rune"
@@ -54,55 +73,12 @@
         {
           "action": "move_zone",
           "target": "searched_cards",
-          "to_zone": "RESERVE"
+          "to_zone": "RESERVE",
+          "reserve_slot_mode": "ask"
         }
       ],
-      "text": "You can place 2 Living Rune units from your Deck to your reserve."
-    },
-    {
-      "id": "emeralda_passive_2",
-      "type": "Passive",
-      "trigger": "ZoneTransfer",
-      "textDisplayOnly": true,
-      "run": [
-        {
-          "action": "grant_ability",
-          "target": "action_source",
-          "duration": "until_source_leaves_zone",
-          "granted_category": "Passive",
-          "granted_ability": {
-            "id": "granted_res-grant_passive_1",
-            "type": "Passive",
-            "aura": {
-              "target": "self",
-              "atk": 1,
-              "hp": 1
-            },
-            "text": "Gain +1/+1.",
-            "textDisplayOnly": true
-          },
-          "granted_text": "Gain +1/+1.",
-          "run": [],
-          "granted_aura": {
-            "target": "self",
-            "atk": 1,
-            "hp": 1
-          },
-          "grantedAura": {
-            "target": "self",
-            "atk": 1,
-            "hp": 1
-          }
-        }
-      ],
-      "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Passive) Gain +1/+1 (Unique) When this card leaves the battlefield, you must shuffle all Living Rune units from your reserve that were placed by this card's effect into your Deck.",
-      "triggerZoneScope": "self",
-      "triggerFromZone": "ANY",
-      "triggerToZone": "RESERVE",
-      "triggerBatchMode": "per_batch",
-      "triggerCausedByMode": "group",
-      "triggerCausedByGroup": "Living Rune",
-      "triggerCausedByType": "unit"
+      "text": "You can place 2 Living Rune units from your Deck to your reserve.",
+      "textDisplayOnly": true
     },
     {
       "id": "emeralda_unique_3",
@@ -139,248 +115,70 @@
       "triggerFromZone": "BATTLEFIELD",
       "triggerToZone": "ANY",
       "triggerBatchMode": "per_batch"
+    },
+    {
+      "id": "emeralda_passive_2",
+      "type": "Passive",
+      "trigger": "ZoneTransfer",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "buff",
+          "target": "action_source",
+          "atk": 1,
+          "hp": 1,
+          "permanent": true
+        }
+      ],
+      "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Passive) Gain +1/+1 (Unique) When this card leaves the battlefield, you must shuffle all Living Rune units from your reserve that were placed by this card's effect into your Deck.",
+      "triggerZoneScope": "self",
+      "triggerFromZone": "ANY",
+      "triggerToZone": "RESERVE",
+      "triggerBatchMode": "per_card",
+      "triggerCausedByMode": "group",
+      "triggerCausedByGroup": "Living Rune",
+      "triggerCausedByType": "unit"
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1ox1kmc:2205",
+    "abilitiesHash": "z9tole:2448",
     "nodes": [
-      {
-        "id": "arr_ev",
-        "kind": "event",
-        "x": 40,
-        "y": 40,
-        "data": {
-          "abilityId": "emeralda_arrival_1",
-          "category": "Arrival",
-          "text": "You can place 2 Living Rune units from your Deck to your reserve."
-        }
-      },
-      {
-        "id": "arr_pick",
-        "kind": "ui_prompt",
-        "x": 380,
-        "y": 40,
-        "data": {
-          "promptMode": "search",
-          "fromZones": [
-            "DECK"
-          ],
-          "filterType": "unit",
-          "filterGroup": "Living Rune",
-          "amountExpr": "2",
-          "countMode": "up_to",
-          "upTo": true,
-          "canSkip": true,
-          "title": "Place up to 2 Living Rune unit(s) into Reserve"
-        }
-      },
-      {
-        "id": "arr_mv",
-        "kind": "action",
-        "x": 740,
-        "y": 40,
-        "data": {
-          "actionType": "move_zone",
-          "target": "searched_cards",
-          "toZone": "RESERVE"
-        }
-      },
-      {
-        "id": "res_ev",
-        "kind": "event",
-        "x": 40,
-        "y": 420,
-        "data": {
-          "abilityId": "emeralda_passive_2",
-          "category": "Passive",
-          "trigger": "ZoneTransfer",
-          "triggerToZone": "RESERVE",
-          "triggerCausedByGroup": "Living Rune",
-          "triggerCausedByType": "unit",
-          "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Passive) Gain +1/+1"
-        }
-      },
-      {
-        "id": "res_grant",
-        "kind": "action",
-        "x": 380,
-        "y": 420,
-        "data": {
-          "actionType": "grant_ability",
-          "grantMode": "grant",
-          "duration": "until_source_leaves_zone",
-          "grantedCategory": "Passive",
-          "grantedTrigger": ""
-        }
-      },
-      {
-        "id": "res_gev",
-        "kind": "event",
-        "x": 740,
-        "y": 420,
-        "data": {
-          "category": "Passive",
-          "text": "Gain +1/+1."
-        }
-      },
-      {
-        "id": "res_aura",
-        "kind": "aura",
-        "x": 1060,
-        "y": 420,
-        "data": {
-          "subMode": "stat_keyword",
-          "target": "self",
-          "atk": 1,
-          "hp": 1
-        }
-      },
-      {
-        "id": "uniq_ev",
-        "kind": "event",
-        "x": 40,
-        "y": 760,
-        "data": {
-          "abilityId": "emeralda_unique_3",
-          "category": "Unique",
-          "trigger": "ZoneTransfer",
-          "triggerFromZone": "BATTLEFIELD",
-          "triggerToZone": "ANY",
-          "text": "When this card leaves the battlefield, you must shuffle all Living Rune units from your reserve that were placed by this card's effect into your Deck."
-        }
-      },
-      {
-        "id": "uniq_prov",
-        "kind": "filter",
-        "x": 40,
-        "y": 960,
-        "data": {
-          "filterOp": "provenance"
-        }
-      },
-      {
-        "id": "uniq_grp",
-        "kind": "filter",
-        "x": 320,
-        "y": 960,
-        "data": {
-          "filterOp": "group",
-          "group": "Living Rune"
-        }
-      },
-      {
-        "id": "uniq_typ",
-        "kind": "filter",
-        "x": 600,
-        "y": 960,
-        "data": {
-          "filterOp": "type"
-        }
-      },
-      {
-        "id": "uniq_pool",
-        "kind": "search_pool",
-        "x": 1160,
-        "y": 960,
-        "data": {
-          "fromZone": "RESERVE",
-          "fromZones": [
-            "RESERVE"
-          ]
-        }
-      },
-      {
-        "id": "uniq_mv",
-        "kind": "action",
-        "x": 440,
-        "y": 760,
-        "data": {
-          "actionType": "move_zone",
-          "toZone": "DECK"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"emeralda_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Place up to 2 Living Rune unit(s) into Reserve","sections":[{"title":"Place up to 2 Living Rune unit(s) into Reserve","optional":true,"amountExpr":2,"filterType":"unit","filterGroup":"Living Rune","id":"arr_pick","mode":"search","target":"any_enemy","costFilterMode":"none","minCount":0,"maxCount":2,"countMode":"exact","canSkip":true,"exactCount":true}]}},
+      {"id":"n2","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n3","kind":"filter","data":{"filterOp":"group","group":"Living Rune"}},
+      {"id":"n4","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"RESERVE","costDelta":0,"value":1,"reserveSlotMode":"ask"}},
+      {"id":"n5","kind":"event","data":{"category":"Unique","trigger":"ZoneTransfer","triggerFromZone":"BATTLEFIELD","triggerToZone":"ANY","abilityId":"emeralda_unique_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerBatchMode":"per_batch","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n6","kind":"event","data":{"category":"Passive","trigger":"ZoneTransfer","triggerToZone":"RESERVE","abilityId":"emeralda_passive_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerCausedByMode":"group","triggerCausedByGroup":"Living Rune","triggerCausedByType":"unit"}},
+      {"id":"n7","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"any_unit","toZone":"DECK","costDelta":0,"value":1,"targetSpec":{"scope":{"side":"any","kinds":["unit","building"]},"pick":{"policy":"player","count":1}}}},
+      {"id":"n8","kind":"action","data":{"actionType":"buff","atk":"1","hp":"1"}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"provenance"}},
+      {"id":"n10","kind":"search_pool","data":{"fromZone":"RESERVE","fromZones":["RESERVE"]}},
+      {"id":"n11","kind":"search_pool"},
+      {"id":"n12","kind":"target_read","data":{"readVariant":"value"}},
+      {"id":"n13","kind":"cond_compare","data":{"op":">=","right":"2"}}
     ],
     "edges": [
-      {
-        "from": "arr_ev",
-        "fp": "execOut",
-        "to": "arr_pick",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "arr_pick",
-        "fp": "execOut",
-        "to": "arr_mv",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "arr_pick",
-        "fp": "targetOut",
-        "to": "arr_mv",
-        "tp": "targetIn"
-      },
-      {
-        "from": "res_ev",
-        "fp": "execOut",
-        "to": "res_grant",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "res_ev",
-        "fp": "sourceOut",
-        "to": "res_grant",
-        "tp": "targetIn"
-      },
-      {
-        "from": "res_grant",
-        "fp": "grantOut",
-        "to": "res_gev",
-        "tp": "grantIn",
-        "exec": 1
-      },
-      {
-        "from": "res_gev",
-        "fp": "execOut",
-        "to": "res_aura",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "uniq_prov",
-        "fp": "filterOut",
-        "to": "uniq_grp",
-        "tp": "filterIn"
-      },
-      {
-        "from": "uniq_grp",
-        "fp": "filterOut",
-        "to": "uniq_typ",
-        "tp": "filterIn"
-      },
-      {
-        "from": "uniq_typ",
-        "fp": "filterOut",
-        "to": "uniq_pool",
-        "tp": "filterIn"
-      },
-      {
-        "from": "uniq_ev",
-        "fp": "execOut",
-        "to": "uniq_mv",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "uniq_pool",
-        "fp": "targetOut",
-        "to": "uniq_mv",
-        "tp": "targetIn"
-      }
+      ["n2","filterOut","n3","filterIn"],
+      ["n0","execOut","n1","execIn",1],
+      ["n5","execOut","n7","execIn",1],
+      ["n1","execOut","n4","execIn",1],
+      ["n1","targetOut","n4","targetIn"],
+      ["n6","execOut","n8","execIn",1],
+      ["n6","sourceOut","n8","targetIn"],
+      ["n3","filterOut","n9","filterIn"],
+      ["n10","targetOut","n7","targetIn"],
+      ["n9","filterOut","n10","filterIn"],
+      ["n3","filterOut","n11","filterIn"],
+      ["n11","targetOut","n1","targetIn"],
+      ["n11","targetOut","n12","targetIn"],
+      ["n12","varOut","n13","leftIn"],
+      ["n13","boolOut","n0","condIn"]
     ]
   },
-  "effect": "You can place 2 Living Rune units from your Deck to your reserve. When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Passive) Gain +1/+1 (Unique) When this card leaves the battlefield, you must shuffle all Living Rune units from your reserve that were placed by this card's effect into your Deck."
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Celestine"}},"p":{"hp":20,"g":4,"h":["Celestine","Rosalie","Trainee Warrior"],"rs":["Celestine","Rosalie"],"sy":["Celestine","Rosalie","Rubina"],"d":["Celestine","Rosalie","Rubina","Opaline"]},"e":{"hp":25},"in":{"og":1,"ps":[0]}}
+  }
 }
