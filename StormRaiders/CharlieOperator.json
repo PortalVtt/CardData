@@ -41,8 +41,11 @@
     {
       "id": "charlie_reaction_2",
       "type": "Reaction",
-      "trigger": "CardRecalled",
-      "textDisplayOnly": true,
+      "trigger": "ZoneTransfer",
+      "triggerZoneScope": "self",
+      "triggerFromZone": "BATTLEFIELD",
+      "triggerToZone": "HAND",
+      "triggerBatchMode": "per_batch",
       "zone_move": {
         "from": "Hand"
       },
@@ -67,242 +70,37 @@
           "to_zone": "HAND"
         }
       ],
-      "text": "When this card is added to the hand from the battlefield, Hand,Cost(1): add a support named \"Retreat\" from your Deck to your hand."
+      "text": "When this card is added to the hand from the battlefield, Hand,Cost(1): add a support named \"Retreat\" from your Deck to your hand.",
+      "textDisplayOnly": true
     }
   ],
+  "effect": "Overgold(1): Add a Storm Raiders unit that isn't Charlie Operator from your Deck to your hand. When this card is added to the hand from the battlefield, Hand,Cost(1): add a support named \"Retreat\" from your Deck to your hand.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "k6vbao:947",
+    "abilitiesHash": "1eh5qpo:1059",
     "nodes": [
-      {
-        "id": "event_my01mgp0_2391",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "abilityId": "charlie_arrival_1",
-          "category": "Arrival",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Overgold(1): Add a Storm Raiders unit that isn't Charlie Operator from your Deck to your hand."
-        }
-      },
-      {
-        "id": "control_if_my01mgp0_2392",
-        "kind": "control_if",
-        "x": 432,
-        "y": 208,
-        "data": {
-          "condition": "context.holding_overgold >= 1",
-          "isRequireGate": true
-        }
-      },
-      {
-        "id": "overgold_hold_check_my01mgp0_2394",
-        "kind": "overgold_hold_check",
-        "x": 32,
-        "y": 352
-      },
-      {
-        "id": "action_my01mgp0_2396",
-        "kind": "action",
-        "x": 816,
-        "y": 96,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Storm Raiders",
-          "poolType": "unit",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_my01mgp0_2398",
-        "kind": "action",
-        "x": 1200,
-        "y": 80,
-        "data": {
-          "actionType": "move_zone",
-          "target": "searched_cards",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "HAND",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "event_my01mgp0_2401",
-        "kind": "event",
-        "x": 32,
-        "y": 640,
-        "data": {
-          "abilityId": "charlie_reaction_2",
-          "category": "Reaction",
-          "trigger": "CardRecalled",
-          "fromZone": "Hand",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "When this card is added to the hand from the battlefield, Hand,Cost(1): add a support named \"Retreat\" from your Deck to your hand."
-        }
-      },
-      {
-        "id": "pay_my01mgp0_2402",
-        "kind": "pay",
-        "x": 416,
-        "y": 688,
-        "data": {
-          "costType": "cost",
-          "amount": 1
-        }
-      },
-      {
-        "id": "action_my01mgp0_2404",
-        "kind": "action",
-        "x": 800,
-        "y": 688,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolType": "support",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_my01mgp0_2406",
-        "kind": "action",
-        "x": 1184,
-        "y": 688,
-        "data": {
-          "actionType": "move_zone",
-          "target": "searched_cards",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "HAND",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "filter_my01np5g_2562",
-        "kind": "filter",
-        "x": 448,
-        "y": 416,
-        "data": {
-          "filterOp": "name",
-          "nameMode": "name_not_contains",
-          "nameText": "Charlie Operator"
-        }
-      },
-      {
-        "id": "filter_my01rwfi_2770",
-        "kind": "filter",
-        "x": 432,
-        "y": 992,
-        "data": {
-          "filterOp": "name",
-          "nameText": "Retreat"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"charlie_arrival_1","useRequirePin":true}},
+      {"id":"n1","kind":"overgold_hold_check"},
+      {"id":"n2","kind":"action","data":{"actionType":"search","value":1,"poolGroup":"Storm Raiders","poolType":"unit"}},
+      {"id":"n3","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"HAND","costDelta":0,"value":1}},
+      {"id":"n4","kind":"event","data":{"category":"Reaction","trigger":"ZoneTransfer","fromZone":"Hand","abilityId":"charlie_reaction_2","triggerFromZone":"BATTLEFIELD","triggerToZone":"HAND","triggerBatchMode":"per_batch","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n5","kind":"pay","data":{"costType":"cost","amount":1}},
+      {"id":"n6","kind":"action","data":{"actionType":"search","value":1,"poolType":"support"}},
+      {"id":"n7","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"HAND","costDelta":0,"value":1}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"name","nameMode":"name_not_contains","nameText":"Charlie Operator"}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"name","nameText":"Retreat"}}
     ],
     "edges": [
-      {
-        "from": "event_my01mgp0_2391",
-        "fp": "execOut",
-        "to": "control_if_my01mgp0_2392",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "overgold_hold_check_my01mgp0_2394",
-        "fp": "boolOut",
-        "to": "control_if_my01mgp0_2392",
-        "tp": "condIn"
-      },
-      {
-        "from": "control_if_my01mgp0_2392",
-        "fp": "thenOut",
-        "to": "action_my01mgp0_2396",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my01mgp0_2396",
-        "fp": "execOut",
-        "to": "action_my01mgp0_2398",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my01mgp0_2396",
-        "fp": "targetOut",
-        "to": "action_my01mgp0_2398",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_my01mgp0_2401",
-        "fp": "execOut",
-        "to": "pay_my01mgp0_2402",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_my01mgp0_2402",
-        "fp": "execOut",
-        "to": "action_my01mgp0_2404",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my01mgp0_2404",
-        "fp": "execOut",
-        "to": "action_my01mgp0_2406",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my01mgp0_2404",
-        "fp": "targetOut",
-        "to": "action_my01mgp0_2406",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_my01np5g_2562",
-        "fp": "filterOut",
-        "to": "action_my01mgp0_2396",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my01rwfi_2770",
-        "fp": "filterOut",
-        "to": "action_my01mgp0_2404",
-        "tp": "filterIn"
-      }
+      ["n0","execOut","n2","execIn",1],
+      ["n1","boolOut","n0","condIn"],
+      ["n2","execOut","n3","execIn",1],
+      ["n2","targetOut","n3","targetIn"],
+      ["n4","execOut","n5","execIn",1],
+      ["n5","execOut","n6","execIn",1],
+      ["n6","execOut","n7","execIn",1],
+      ["n6","targetOut","n7","targetIn"],
+      ["n8","filterOut","n2","filterIn"],
+      ["n9","filterOut","n6","filterIn"]
     ]
-  },
-  "effect": "Overgold(1): Add a Storm Raiders unit that isn't Charlie Operator from your Deck to your hand. When this card is added to the hand from the battlefield, Hand,Cost(1): add a support named \"Retreat\" from your Deck to your hand."
+  }
 }

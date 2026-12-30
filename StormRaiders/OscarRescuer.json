@@ -40,8 +40,11 @@
     {
       "id": "oscar_reaction_2",
       "type": "Reaction",
-      "trigger": "CardRecalled",
-      "textDisplayOnly": true,
+      "trigger": "ZoneTransfer",
+      "triggerZoneScope": "self",
+      "triggerFromZone": "BATTLEFIELD",
+      "triggerToZone": "HAND",
+      "triggerBatchMode": "per_batch",
       "zone_move": {
         "from": "Hand"
       },
@@ -62,187 +65,31 @@
           "to_zone": "HAND"
         }
       ],
-      "text": "When this card is added to the hand from the battlefield, Hand: Add a support named \"Retreat\" from your SY to your hand."
+      "text": "When this card is added to the hand from the battlefield, Hand: Add a support named \"Retreat\" from your SY to your hand.",
+      "textDisplayOnly": true
     }
   ],
+  "effect": "Add a Storm Raiders unit that isn't Oscar Rescuer from your SY to your hand. When this card is added to the hand from the battlefield, Hand: Add a support named \"Retreat\" from your SY to your hand.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "3xuhvw:798",
+    "abilitiesHash": "tlyi6w:910",
     "nodes": [
-      {
-        "id": "event_my02y8af_4051",
-        "kind": "event",
-        "x": 32,
-        "y": 112,
-        "data": {
-          "abilityId": "oscar_arrival_1",
-          "category": "Arrival",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Add a Storm Raiders unit that isn't Oscar Rescuer from your SY to your hand."
-        }
-      },
-      {
-        "id": "action_my02y8ag_4052",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "fromZones": [
-            "SCRAPYARD"
-          ],
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Storm Raiders",
-          "poolType": "unit",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_my02y8ag_4054",
-        "kind": "action",
-        "x": 800,
-        "y": 112,
-        "data": {
-          "actionType": "move_zone",
-          "target": "searched_cards",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "HAND",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "event_my02y8ag_4057",
-        "kind": "event",
-        "x": 32,
-        "y": 576,
-        "data": {
-          "abilityId": "oscar_reaction_2",
-          "category": "Reaction",
-          "trigger": "CardRecalled",
-          "fromZone": "Hand",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "When this card is added to the hand from the battlefield, Hand: Add a support named \"Retreat\" from your SY to your hand."
-        }
-      },
-      {
-        "id": "action_my02y8ag_4058",
-        "kind": "action",
-        "x": 368,
-        "y": 576,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "fromZones": [
-            "SCRAPYARD"
-          ],
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolType": "support",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_my02y8ag_4060",
-        "kind": "action",
-        "x": 784,
-        "y": 576,
-        "data": {
-          "actionType": "move_zone",
-          "target": "searched_cards",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "HAND",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "filter_my02z5zr_4063",
-        "kind": "filter",
-        "x": 32,
-        "y": 960,
-        "data": {
-          "filterOp": "name",
-          "nameText": "Retreat"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"oscar_arrival_1"}},
+      {"id":"n1","kind":"action","data":{"actionType":"search","fromZone":"SCRAPYARD","value":1,"poolGroup":"Storm Raiders","poolType":"unit","fromZones":["SCRAPYARD"]}},
+      {"id":"n2","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"HAND","costDelta":0,"value":1}},
+      {"id":"n3","kind":"event","data":{"category":"Reaction","trigger":"ZoneTransfer","fromZone":"Hand","abilityId":"oscar_reaction_2","triggerFromZone":"BATTLEFIELD","triggerToZone":"HAND","triggerBatchMode":"per_batch","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n4","kind":"action","data":{"actionType":"search","fromZone":"SCRAPYARD","value":1,"poolType":"support","fromZones":["SCRAPYARD"]}},
+      {"id":"n5","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"HAND","costDelta":0,"value":1}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"name","nameText":"Retreat"}}
     ],
     "edges": [
-      {
-        "from": "event_my02y8af_4051",
-        "fp": "execOut",
-        "to": "action_my02y8ag_4052",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my02y8ag_4052",
-        "fp": "execOut",
-        "to": "action_my02y8ag_4054",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my02y8ag_4052",
-        "fp": "targetOut",
-        "to": "action_my02y8ag_4054",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_my02y8ag_4057",
-        "fp": "execOut",
-        "to": "action_my02y8ag_4058",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my02y8ag_4058",
-        "fp": "execOut",
-        "to": "action_my02y8ag_4060",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my02y8ag_4058",
-        "fp": "targetOut",
-        "to": "action_my02y8ag_4060",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_my02z5zr_4063",
-        "fp": "filterOut",
-        "to": "action_my02y8ag_4058",
-        "tp": "filterIn"
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n1","execOut","n2","execIn",1],
+      ["n1","targetOut","n2","targetIn"],
+      ["n3","execOut","n4","execIn",1],
+      ["n4","execOut","n5","execIn",1],
+      ["n4","targetOut","n5","targetIn"],
+      ["n6","filterOut","n4","filterIn"]
     ]
-  },
-  "effect": "Add a Storm Raiders unit that isn't Oscar Rescuer from your SY to your hand. When this card is added to the hand from the battlefield, Hand: Add a support named \"Retreat\" from your SY to your hand."
+  }
 }
