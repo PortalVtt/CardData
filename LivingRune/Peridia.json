@@ -20,62 +20,107 @@
       "textDisplayOnly": true,
       "ui_steps": [
         {
-          "id": "arr_d_pick",
-          "mode": "search",
-          "canSkip": true,
+          "id": "ui_modal_my9ti8k6_810",
+          "mode": "composite",
           "optional": true,
-          "title": "Place up to 2 Living Rune unit(s) into Reserve",
-          "amountExpr": 2,
-          "minCount": 0,
-          "maxCount": 2,
-          "countMode": "up_to",
-          "upTo": true,
-          "fromZone": "DECK",
-          "searchPool": {
-            "type": "unit",
-            "group": "Living Rune"
-          }
+          "title": "Configure Choice",
+          "sections": [
+            {
+              "id": "sec_my9ticko_0_fkb",
+              "mode": "search",
+              "amountExpr": 1,
+              "exactCount": true,
+              "targetSelector": {
+                "select": "zone_pool",
+                "from_owner": "self",
+                "from_zones": [
+                  "HAND"
+                ],
+                "search_pool": {
+                  "type": "unit",
+                  "group": "Living Rune"
+                }
+              },
+              "fromZone": "WIRED"
+            },
+            {
+              "id": "sec_my9tindl_1_w9j",
+              "mode": "search",
+              "amountExpr": 2,
+              "minCount": 2,
+              "maxCount": 2,
+              "exactCount": true,
+              "targetSelector": {
+                "select": "zone_pool",
+                "from_owner": "self",
+                "from_zones": [
+                  "DECK"
+                ],
+                "search_pool": {
+                  "type": "unit",
+                  "group": "Living Rune"
+                }
+              },
+              "fromZone": "WIRED"
+            }
+          ]
         }
       ],
       "run": [
         {
           "action": "search",
-          "step_id": "arr_d_pick",
-          "from_zone": "DECK",
+          "step_id": "sec_my9ticko_0_fkb",
+          "from_zone": "WIRED",
+          "target": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "HAND"
+            ],
+            "search_pool": {
+              "type": "unit",
+              "group": "Living Rune"
+            }
+          },
           "to_zone": "NONE",
-          "value": 2,
-          "count_mode": "up_to",
-          "up_to": true,
-          "search_pool": {
-            "type": "unit",
-            "group": "Living Rune"
-          }
-        },
-        {
-          "action": "move_zone",
-          "target": "search_step:arr_d_pick",
-          "to_zone": "RESERVE"
+          "value": 1
         },
         {
           "action": "search",
-          "step_id": "arr_h_pick",
-          "from_zone": "HAND",
+          "step_id": "sec_my9tindl_1_w9j",
+          "from_zone": "WIRED",
+          "target": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "DECK"
+            ],
+            "search_pool": {
+              "type": "unit",
+              "group": "Living Rune"
+            }
+          },
           "to_zone": "NONE",
-          "value": 1,
-          "count_mode": "up_to",
-          "up_to": true,
-          "search_pool": {
-            "type": "unit",
-            "group": "Living Rune"
-          }
+          "value": 2
         },
         {
           "action": "move_zone",
-          "target": "search_step:arr_h_pick",
+          "target": "search_step:sec_my9ticko_0_fkb",
+          "to_zone": "RESERVE"
+        },
+        {
+          "action": "move_zone",
+          "target": "search_step:sec_my9tindl_1_w9j",
           "to_zone": "RESERVE"
         }
       ],
-      "text": "You can take 2 Living Rune units from your Deck and 1 Living Rune unit from your hand: place them to your reserve."
+      "text": "You can take 2 Living Rune units from your Deck and 1 Living Rune unit from your hand: place them to your reserve.",
+      "require": {
+        "all": [
+          "target_count('json:{\"select\":\"zone_pool\",\"from_owner\":\"self\",\"from_zones\":[\"DECK\"],\"search_pool\":{\"type\":\"unit\",\"group\":\"Living Rune\"}}') >= 2",
+          "target_count('json:{\"select\":\"zone_pool\",\"from_owner\":\"self\",\"from_zones\":[\"HAND\"],\"search_pool\":{\"type\":\"unit\",\"group\":\"Living Rune\"}}') >= 1"
+        ]
+      }
     },
     {
       "id": "peridia_passive_2",
@@ -124,12 +169,14 @@
       "id": "peridia_unique_3",
       "type": "Unique",
       "trigger": "ZoneTransfer",
-      "textDisplayOnly": true,
+      "triggerZoneScope": "self",
+      "triggerFromZone": "BATTLEFIELD",
+      "triggerToZone": "ANY",
+      "triggerBatchMode": "per_batch",
       "ui_steps": [
         {
-          "id": "uniq_pick",
+          "id": "sec_my9vqfua_0_nt3",
           "mode": "search",
-          "title": "Shuffle 2 to Deck (rest → Hand)",
           "amountExpr": 2,
           "minCount": 2,
           "maxCount": 2,
@@ -158,7 +205,7 @@
       "run": [
         {
           "action": "search",
-          "step_id": "uniq_pick",
+          "step_id": "sec_my9vqfua_0_nt3",
           "from_zone": "WIRED",
           "target": {
             "select": "zone_pool",
@@ -183,362 +230,83 @@
         },
         {
           "action": "move_zone",
-          "target": "search_step:uniq_pick",
+          "target": "searched_cards",
           "to_zone": "DECK",
           "deck_position": "shuffle"
         },
         {
           "action": "move_zone",
-          "target": "search_rest_step:uniq_pick",
+          "target": "unpicked_search_cards",
           "to_zone": "HAND"
         }
       ],
       "text": "When this card leaves the battlefield, you must take all Living Rune units in your reserve that were placed by this card's effect: shuffle 2 to your Deck and add 1 to your hand.",
-      "triggerZoneScope": "self",
-      "triggerFromZone": "BATTLEFIELD",
-      "triggerToZone": "ANY",
-      "triggerBatchMode": "per_batch"
+      "textDisplayOnly": true
     }
   ],
+  "effect": "You can take 2 Living Rune units from your Deck and 1 Living Rune unit from your hand: place them to your reserve. When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Demise) Deal 2 damage to all enemy cards in the same lane and the adjacent lane as this card. When this card leaves the battlefield, you must take all Living Rune units in your reserve that were placed by this card's effect: shuffle 2 to your Deck and add 1 to your hand.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "6n1puh:3345",
+    "abilitiesHash": "5a6z85:4103",
     "nodes": [
-      {
-        "id": "arr_ev",
-        "kind": "event",
-        "x": 40,
-        "y": 40,
-        "data": {
-          "abilityId": "peridia_arrival_1",
-          "category": "Arrival",
-          "text": "You can take 2 Living Rune units from your Deck and 1 Living Rune unit from your hand: place them to your reserve."
-        }
-      },
-      {
-        "id": "arr_d_pick",
-        "kind": "ui_prompt",
-        "x": 380,
-        "y": 40,
-        "data": {
-          "promptMode": "search",
-          "fromZones": [
-            "DECK"
-          ],
-          "filterType": "unit",
-          "filterGroup": "Living Rune",
-          "amountExpr": "2",
-          "countMode": "up_to",
-          "upTo": true,
-          "canSkip": true,
-          "title": "Place up to 2 Living Rune unit(s) into Reserve"
-        }
-      },
-      {
-        "id": "arr_d_mv",
-        "kind": "action",
-        "x": 740,
-        "y": 40,
-        "data": {
-          "actionType": "move_zone",
-          "target": "searched_cards",
-          "toZone": "RESERVE"
-        }
-      },
-      {
-        "id": "arr_h_pick",
-        "kind": "ui_prompt",
-        "x": 1080,
-        "y": 40,
-        "data": {
-          "promptMode": "search",
-          "fromZone": "HAND",
-          "fromZones": [
-            "HAND"
-          ],
-          "filterType": "unit",
-          "filterGroup": "Living Rune",
-          "amountExpr": "1",
-          "countMode": "up_to",
-          "upTo": true,
-          "canSkip": true,
-          "title": "Place up to 1 Living Rune unit(s) into Reserve"
-        }
-      },
-      {
-        "id": "arr_h_mv",
-        "kind": "action",
-        "x": 1440,
-        "y": 40,
-        "data": {
-          "actionType": "move_zone",
-          "target": "searched_cards",
-          "toZone": "RESERVE"
-        }
-      },
-      {
-        "id": "res_ev",
-        "kind": "event",
-        "x": 40,
-        "y": 420,
-        "data": {
-          "abilityId": "peridia_passive_2",
-          "category": "Passive",
-          "trigger": "ZoneTransfer",
-          "triggerToZone": "RESERVE",
-          "triggerCausedByGroup": "Living Rune",
-          "triggerCausedByType": "unit",
-          "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Demise) Deal 2 damage to all enemy cards in the same lane and the adjacent lane as this card."
-        }
-      },
-      {
-        "id": "res_grant",
-        "kind": "action",
-        "x": 380,
-        "y": 420,
-        "data": {
-          "actionType": "grant_ability",
-          "grantMode": "grant",
-          "duration": "until_source_leaves_zone",
-          "grantedTrigger": ""
-        }
-      },
-      {
-        "id": "res_gev",
-        "kind": "event",
-        "x": 740,
-        "y": 420,
-        "data": {
-          "category": "Demise",
-          "text": "Deal 2 damage to all enemy cards in the same lane and the adjacent lane as this card."
-        }
-      },
-      {
-        "id": "res_dmg",
-        "kind": "action",
-        "x": 1060,
-        "y": 420,
-        "data": {
-          "actionType": "damage",
-          "target": "enemy_in_lane_and_adjacent",
-          "value": 2
-        }
-      },
-      {
-        "id": "uniq_ev",
-        "kind": "event",
-        "x": 40,
-        "y": 760,
-        "data": {
-          "abilityId": "peridia_unique_3",
-          "category": "Unique",
-          "trigger": "ZoneTransfer",
-          "triggerFromZone": "BATTLEFIELD",
-          "triggerToZone": "ANY",
-          "text": "When this card leaves the battlefield, you must take all Living Rune units in your reserve that were placed by this card's effect: shuffle 2 to your Deck and add 1 to your hand."
-        }
-      },
-      {
-        "id": "uniq_prov",
-        "kind": "filter",
-        "x": 40,
-        "y": 960,
-        "data": {
-          "filterOp": "provenance"
-        }
-      },
-      {
-        "id": "uniq_grp",
-        "kind": "filter",
-        "x": 320,
-        "y": 960,
-        "data": {
-          "filterOp": "group",
-          "group": "Living Rune"
-        }
-      },
-      {
-        "id": "uniq_typ",
-        "kind": "filter",
-        "x": 600,
-        "y": 960,
-        "data": {
-          "filterOp": "type"
-        }
-      },
-      {
-        "id": "uniq_pool",
-        "kind": "search_pool",
-        "x": 1160,
-        "y": 960,
-        "data": {
-          "fromZone": "RESERVE",
-          "fromZones": [
-            "RESERVE"
-          ]
-        }
-      },
-      {
-        "id": "uniq_pick",
-        "kind": "ui_prompt",
-        "x": 440,
-        "y": 760,
-        "data": {
-          "promptMode": "search",
-          "fromZone": "WIRED",
-          "amountExpr": "2",
-          "countMode": "exact",
-          "exactCount": true,
-          "title": "Shuffle 2 to Deck (rest → Hand)"
-        }
-      },
-      {
-        "id": "uniq_act1",
-        "kind": "action",
-        "x": 860,
-        "y": 760,
-        "data": {
-          "actionType": "move_zone",
-          "toZone": "DECK"
-        }
-      },
-      {
-        "id": "uniq_rest",
-        "kind": "action",
-        "x": 1240,
-        "y": 760,
-        "data": {
-          "actionType": "move_zone",
-          "toZone": "HAND"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"peridia_arrival_1","useRequirePin":true}},
+      {"id":"n1","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","toZone":"RESERVE"}},
+      {"id":"n2","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","toZone":"RESERVE"}},
+      {"id":"n3","kind":"event","data":{"category":"Passive","trigger":"ZoneTransfer","triggerToZone":"RESERVE","abilityId":"peridia_passive_2","triggerCausedByGroup":"Living Rune","triggerCausedByType":"unit","triggerCausedByMode":"group"}},
+      {"id":"res_grant","kind":"action","data":{"actionType":"grant_ability","grantMode":"grant","grantedTrigger":"","duration":"until_source_leaves_zone"}},
+      {"id":"n4","kind":"event","data":{"category":"Demise","text":"Deal 2 damage to all enemy cards in the same lane and the adjacent lane as this card."}},
+      {"id":"n5","kind":"action","data":{"actionType":"damage","target":"enemy_in_lane_and_adjacent","value":2}},
+      {"id":"n6","kind":"event","data":{"category":"Unique","trigger":"ZoneTransfer","triggerFromZone":"BATTLEFIELD","triggerToZone":"ANY","abilityId":"peridia_unique_3"}},
+      {"id":"n7","kind":"filter","data":{"filterOp":"provenance"}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"group","group":"Living Rune"}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n10","kind":"search_pool","data":{"fromZone":"RESERVE","fromZones":["RESERVE"]}},
+      {"id":"n11","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}},
+      {"id":"n12","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}},
+      {"id":"n13","kind":"search_pool"},
+      {"id":"n14","kind":"search_pool","data":{"fromZone":"HAND","fromZones":["HAND"]}},
+      {"id":"ui_modal_my9ti8k6_810","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"id":"sec_my9ticko_0_fkb","mode":"search"},{"amountExpr":"2","id":"sec_my9tindl_1_w9j","mode":"search","maxCount":"2"}]}},
+      {"id":"n15","kind":"target_read","data":{"readVariant":"value"}},
+      {"id":"n16","kind":"target_read","data":{"readVariant":"value"}},
+      {"id":"n17","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n18","kind":"cond_compare","data":{"op":">=","right":"2"}},
+      {"id":"n19","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"n20","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":"2","id":"sec_my9vqfua_0_nt3","mode":"search","maxCount":"2"}]}}
     ],
     "edges": [
-      {
-        "from": "arr_ev",
-        "fp": "execOut",
-        "to": "arr_d_pick",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "arr_d_pick",
-        "fp": "execOut",
-        "to": "arr_d_mv",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "arr_d_pick",
-        "fp": "targetOut",
-        "to": "arr_d_mv",
-        "tp": "targetIn"
-      },
-      {
-        "from": "arr_d_mv",
-        "fp": "execOut",
-        "to": "arr_h_pick",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "arr_h_pick",
-        "fp": "execOut",
-        "to": "arr_h_mv",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "arr_h_pick",
-        "fp": "targetOut",
-        "to": "arr_h_mv",
-        "tp": "targetIn"
-      },
-      {
-        "from": "res_ev",
-        "fp": "execOut",
-        "to": "res_grant",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "res_ev",
-        "fp": "sourceOut",
-        "to": "res_grant",
-        "tp": "targetIn"
-      },
-      {
-        "from": "res_grant",
-        "fp": "grantOut",
-        "to": "res_gev",
-        "tp": "grantIn",
-        "exec": 1
-      },
-      {
-        "from": "res_gev",
-        "fp": "execOut",
-        "to": "res_dmg",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "uniq_prov",
-        "fp": "filterOut",
-        "to": "uniq_grp",
-        "tp": "filterIn"
-      },
-      {
-        "from": "uniq_grp",
-        "fp": "filterOut",
-        "to": "uniq_typ",
-        "tp": "filterIn"
-      },
-      {
-        "from": "uniq_typ",
-        "fp": "filterOut",
-        "to": "uniq_pool",
-        "tp": "filterIn"
-      },
-      {
-        "from": "uniq_ev",
-        "fp": "execOut",
-        "to": "uniq_pick",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "uniq_pool",
-        "fp": "targetOut",
-        "to": "uniq_pick",
-        "tp": "targetIn"
-      },
-      {
-        "from": "uniq_pick",
-        "fp": "execOut",
-        "to": "uniq_act1",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "uniq_pick",
-        "fp": "targetOut",
-        "to": "uniq_act1",
-        "tp": "targetIn"
-      },
-      {
-        "from": "uniq_act1",
-        "fp": "execOut",
-        "to": "uniq_rest",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "uniq_pick",
-        "fp": "restOut",
-        "to": "uniq_rest",
-        "tp": "targetIn"
-      }
+      ["n3","execOut","res_grant","execIn",1],
+      ["n3","sourceOut","res_grant","targetIn"],
+      ["res_grant","grantOut","n4","grantIn",1],
+      ["n4","execOut","n5","execIn",1],
+      ["n8","filterOut","n9","filterIn"],
+      ["n11","execOut","n12","execIn",1],
+      ["n9","filterOut","n7","filterIn"],
+      ["n9","filterOut","n13","filterIn"],
+      ["n9","filterOut","n14","filterIn"],
+      ["n14","targetOut","ui_modal_my9ti8k6_810","secTargetIn_0"],
+      ["n13","targetOut","ui_modal_my9ti8k6_810","secTargetIn_1"],
+      ["n0","execOut","ui_modal_my9ti8k6_810","execIn",1],
+      ["ui_modal_my9ti8k6_810","execOut","n1","execIn",1],
+      ["ui_modal_my9ti8k6_810","secRes_0_targetOut","n1","targetIn"],
+      ["n1","execOut","n2","execIn",1],
+      ["ui_modal_my9ti8k6_810","secRes_1_targetOut","n2","targetIn"],
+      ["n13","targetOut","n15","targetIn"],
+      ["n14","targetOut","n16","targetIn"],
+      ["n16","varOut","n17","leftIn"],
+      ["n15","varOut","n18","leftIn"],
+      ["n18","boolOut","n19","condIn1"],
+      ["n17","boolOut","n19","condIn2"],
+      ["n19","boolOut","n0","condIn"],
+      ["n10","targetOut","n20","targetIn"],
+      ["n6","execOut","n20","execIn",1],
+      ["n20","execOut","n11","execIn",1],
+      ["n20","targetOut","n11","targetIn"],
+      ["n20","restOut","n12","targetIn"],
+      ["n7","filterOut","n10","filterIn"]
     ]
   },
-  "effect": "You can take 2 Living Rune units from your Deck and 1 Living Rune unit from your hand: place them to your reserve. When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Demise) Deal 2 damage to all enemy cards in the same lane and the adjacent lane as this card. When this card leaves the battlefield, you must take all Living Rune units in your reserve that were placed by this card's effect: shuffle 2 to your Deck and add 1 to your hand."
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Celestine"}},"p":{"hp":20,"g":4,"h":["Celestine","Rosalie","Trainee Warrior"],"rs":["Celestine","Rosalie"],"sy":["Trainee Warrior","Berserker"],"d":["Celestine","Rosalie","Rubina","Opaline"]},"e":{"hp":25},"in":{"og":1,"ps":[0]}}
+  }
 }
