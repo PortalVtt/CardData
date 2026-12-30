@@ -81,33 +81,27 @@
         "Instant"
       ],
       "textDisplayOnly": true,
-      "require": "zone_extract('self', 'RESERVE', 'count') >= 1",
+      "require": "zone_extract('self', 'RESERVE', 'count', 'name_not_contains=Crimson Tear Drowner') >= 1",
       "ui_steps": [
         {
-          "id": "sec_0_my4dfifs_971",
+          "id": "sec_myanmsr8_0_zhy",
           "mode": "search",
           "amountExpr": 1,
           "exactCount": true,
           "fromZone": "RESERVE",
           "searchPool": {
-            "cardNames": [
-              "Crimson Tear Drowner"
-            ]
+            "expr": "!contains(target.name, 'Crimson Tear Drowner')"
           }
         }
       ],
       "run": [
         {
           "action": "search",
-          "step_id": "sec_0_my4dfifs_971",
+          "step_id": "sec_myanmsr8_0_zhy",
           "from_zone": "RESERVE",
           "to_zone": "NONE",
           "value": 1,
-          "search_pool": {
-            "card_names": [
-              "Crimson Tear Drowner"
-            ]
-          }
+          "filter": "!contains(target.name, 'Crimson Tear Drowner')"
         },
         {
           "action": "move_zone",
@@ -178,35 +172,35 @@
   "effect": "Gain +1/+2, and you can send up to 3 cards from your hand or reserve to SY, then shuffle X cards from your SY into your deck, then place X cards from the top of your Deck to your reserve. X is equal to the number of cards sent to SY. Instant: Add a card that isn't Crimson Tear Drowner from your Reserve to your hand. Reserve,Cost(2): Place a card from your hand to your reserve, then soft deploy this card. Place this card to your reserve instead of sending to SY.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1ol8eu5:2665",
+    "abilitiesHash": "bbypuw:2730",
     "nodes": [
-      {"id":"n0","kind":"event","data":{"abilityId":"crimson-tear-drowner_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"crimson-tear-drowner_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
       {"id":"n1","kind":"action","data":{"actionType":"buff","atk":1,"hp":2}},
-      {"id":"n2","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_my4d0488_0_1q9","mode":"search","fromZone":"RESERVE","fromZones":["RESERVE","HAND"],"amountExpr":3,"countMode":"range","minCount":1,"maxCount":3,"costFilterMode":"none"}]}},
+      {"id":"n2","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":3,"fromZone":"RESERVE","fromZones":["RESERVE","HAND"],"id":"sec_my4d0488_0_1q9","mode":"search","countMode":"range","minCount":1,"maxCount":3,"costFilterMode":"none"}]}},
       {"id":"n3","kind":"snapshot_data","data":{"snapshotMode":"value","metric":"value","value":"target_count('search_step:sec_my4d0488_0_1q9')"}},
       {"id":"n4","kind":"target_select","data":{"select":"search_step:sec_my4d0488_0_1q9"}},
       {"id":"n5","kind":"target_read","data":{"readVariant":"value","sourceMode":"wired"}},
-      {"id":"n6","kind":"action","data":{"actionType":"move_zone","target":"search_step:sec_my4d0488_0_1q9","value":1,"fromZone":"SCRAPYARD","toZone":"SCRAPYARD","costDelta":0}},
-      {"id":"n7","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_0_my4d7vpo_908","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":"snapshot.snap_1","countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"n6","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"search_step:sec_my4d0488_0_1q9","toZone":"SCRAPYARD","costDelta":0,"value":1}},
+      {"id":"n7","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":"snapshot.snap_1","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"id":"sec_0_my4d7vpo_908","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
       {"id":"n8","kind":"board_data","data":{"field":"snapshot.snap_1"}},
-      {"id":"n9","kind":"action","data":{"actionType":"move_zone","target":"search_step:sec_0_my4d7vpo_908","value":1,"fromZone":"SCRAPYARD","toZone":"DECK","costDelta":0}},
-      {"id":"n10","kind":"action","data":{"actionType":"move_zone","value":"snapshot.snap_1","fromZone":"DECK","toZone":"RESERVE","costDelta":0,"count":"snapshot.snap_1"}},
+      {"id":"n9","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"search_step:sec_0_my4d7vpo_908","toZone":"DECK","costDelta":0,"value":1}},
+      {"id":"n10","kind":"action","data":{"actionType":"move_zone","fromZone":"DECK","toZone":"RESERVE","costDelta":0,"value":"snapshot.snap_1","count":"snapshot.snap_1"}},
       {"id":"n11","kind":"board_data","data":{"field":"snapshot.snap_1"}},
-      {"id":"n12","kind":"event","data":{"abilityId":"crimson-tear-drowner_action_2","category":"Action","flags":["Instant"],"triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
-      {"id":"n13","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_0_my4dfifs_971","mode":"search","amountExpr":1,"target":"any_enemy","fromZone":"RESERVE","fromZones":["RESERVE"],"poolCardNames":"Crimson Tear Drowner","costFilterMode":"none","exactCount":true,"minCount":1,"maxCount":1,"countMode":"exact"}]}},
-      {"id":"n14","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact","nameText":"Crimson Tear Drowner"}},
-      {"id":"n15","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
-      {"id":"n16","kind":"zone_read","data":{"zone":"RESERVE"}},
-      {"id":"n17","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","costDelta":0}},
-      {"id":"n18","kind":"event","data":{"abilityId":"crimson-tear-drowner_action_3","category":"Action","fromZone":"Reserve","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
-      {"id":"n19","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my4dr3cs_0_jh4","mode":"pay","amountExpr":2,"target":"any_enemy","costFilterMode":"none"}]}},
-      {"id":"n20","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
-      {"id":"n21","kind":"zone_read","data":{"zone":"HAND"}},
-      {"id":"n22","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_0_my4dpzrb_1361","mode":"search","fromZone":"HAND","fromZones":["HAND"],"amountExpr":1,"countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
-      {"id":"n23","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"RESERVE","reserveSlotMode":"ask","costDelta":0}},
-      {"id":"n24","kind":"action","data":{"actionType":"deploy","deploySource":"self","toZone":"BATTLEFIELD","softDeploy":true,"soft":true}},
-      {"id":"n25","kind":"event","data":{"abilityId":"crimson-tear-drowner_demise_4","category":"Demise","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
-      {"id":"n26","kind":"action","data":{"actionType":"move_zone","value":1,"fromZone":"SCRAPYARD","toZone":"RESERVE","reserveSlotMode":"ask","costDelta":0}}
+      {"id":"n12","kind":"event","data":{"category":"Action","flags":["Instant"],"abilityId":"crimson-tear-drowner_action_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n13","kind":"filter","data":{"filterOp":"name","nameMode":"name_not_contains","nameText":"Crimson Tear Drowner"}},
+      {"id":"n14","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"n15","kind":"zone_read","data":{"zone":"RESERVE"}},
+      {"id":"n16","kind":"event","data":{"category":"Action","fromZone":"Reserve","abilityId":"crimson-tear-drowner_action_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n17","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":2,"id":"sec_my4dr3cs_0_jh4","mode":"pay","target":"any_enemy","costFilterMode":"none"}]}},
+      {"id":"n18","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"n19","kind":"zone_read","data":{"zone":"HAND"}},
+      {"id":"n20","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"fromZone":"HAND","fromZones":["HAND"],"id":"sec_0_my4dpzrb_1361","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"n21","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"RESERVE","costDelta":0,"value":1,"reserveSlotMode":"ask"}},
+      {"id":"n22","kind":"action","data":{"actionType":"deploy","deploySource":"self","toZone":"BATTLEFIELD","softDeploy":true,"soft":true}},
+      {"id":"n23","kind":"event","data":{"category":"Demise","abilityId":"crimson-tear-drowner_demise_4","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n24","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","toZone":"RESERVE","costDelta":0,"value":1,"reserveSlotMode":"ask"}},
+      {"id":"n25","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}},
+      {"id":"n26","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"fromZone":"RESERVE","fromZones":["RESERVE"],"id":"sec_myanmsr8_0_zhy","mode":"search"}]}}
     ],
     "edges": [
       ["n0","execOut","n1","execIn",1],
@@ -220,19 +214,21 @@
       ["n7","execOut","n9","execIn",1],
       ["n9","execOut","n10","execIn",1],
       ["n11","varOut","n10","valIn"],
-      ["n14","filterOut","n13","filterIn"],
-      ["n12","execOut","n13","execIn",1],
-      ["n15","boolOut","n12","condIn"],
-      ["n16","varOut","n15","leftIn"],
-      ["n18","execOut","n19","execIn",1],
-      ["n20","boolOut","n18","condIn"],
-      ["n21","varOut","n20","leftIn"],
-      ["n19","execOut","n22","execIn",1],
-      ["n22","execOut","n23","execIn",1],
-      ["n22","targetOut","n23","targetIn"],
+      ["n14","boolOut","n12","condIn"],
+      ["n15","varOut","n14","leftIn"],
+      ["n16","execOut","n17","execIn",1],
+      ["n18","boolOut","n16","condIn"],
+      ["n19","varOut","n18","leftIn"],
+      ["n17","execOut","n20","execIn",1],
+      ["n20","execOut","n21","execIn",1],
+      ["n20","targetOut","n21","targetIn"],
+      ["n21","execOut","n22","execIn",1],
       ["n23","execOut","n24","execIn",1],
-      ["n25","execOut","n26","execIn",1],
-      ["n13","execOut","n17","execIn",1]
+      ["n13","filterOut","n15","filterIn"],
+      ["n12","execOut","n26","execIn",1],
+      ["n13","filterOut","n26","filterIn"],
+      ["n26","targetOut","n25","targetIn"],
+      ["n26","execOut","n25","execIn",1]
     ]
   }
 }
