@@ -88,7 +88,7 @@
     {
       "id": "celestine_arrival_1",
       "type": "Arrival",
-      "require": "target_count('json:\"self\"') >= 2",
+      "require": "target_count('json:{\"select\":\"zone_pool\",\"from_owner\":\"self\",\"from_zones\":[\"HAND\"],\"search_pool\":{\"group\":\"Living Rune\",\"type\":\"unit\",\"exclude_self\":true}}') >= 1",
       "ui_steps": [
         {
           "id": "sec_my8gqda7_0_2uu",
@@ -115,6 +115,11 @@
         }
       ],
       "run": [
+        {
+          "action": "debug_log",
+          "label": "Debug",
+          "value": "target_count('json:{\"select\":\"zone_pool\",\"from_owner\":\"self\",\"from_zones\":[\"HAND\"],\"search_pool\":{\"group\":\"Living Rune\",\"type\":\"unit\",\"exclude_self\":true}}')"
+        },
         {
           "action": "search",
           "step_id": "sec_my8gqda7_0_2uu",
@@ -219,7 +224,7 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "ept6h1:3337",
+    "abilitiesHash": "b8l1zw:3720",
     "nodes": [
       {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"celestine_arrival_1","useRequirePin":true}},
       {"id":"n1","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","toZone":"RESERVE","reserveSlotMode":"ask"}},
@@ -236,10 +241,12 @@
       {"id":"n11","kind":"search_pool","data":{"fromZone":"RESERVE","fromZones":["RESERVE"]}},
       {"id":"uniq_pick","kind":"ui_prompt","data":{"promptMode":"search","fromZone":"WIRED","amountExpr":"1","countMode":"exact","exactCount":true,"title":"Shuffle 1 Living Rune into Deck"}},
       {"id":"n12","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}},
-      {"id":"n13","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"fromZone":"HAND","fromZones":["HAND"],"filterType":"unit","filterGroup":"Living Rune","id":"sec_my8gqda7_0_2uu","mode":"search"}]}},
+      {"id":"n13","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"fromZone":"HAND","fromZones":["HAND"],"filterType":"unit","filterGroup":"Living Rune","id":"sec_my8gqda7_0_2uu","mode":"search"}],"useDynamicInputs":true}},
       {"id":"n14","kind":"search_pool","data":{"fromZone":"HAND","fromZones":["HAND"],"poolGroup":"Living Rune"}},
       {"id":"n15","kind":"filter","data":{"filterOp":"exclude"}},
-      {"id":"n16","kind":"cond_compare","data":{"op":">=","right":"2"}}
+      {"id":"n16","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n17","kind":"action","data":{"actionType":"debug_log"}},
+      {"id":"n18","kind":"target_read","data":{"readVariant":"value"}}
     ],
     "edges": [
       ["n1","execOut","n2","execIn",1],
@@ -259,14 +266,17 @@
       ["n8","filterOut","n11","filterIn"],
       ["n15","filterOut","n14","filterIn"],
       ["n10","filterOut","n15","filterIn"],
-      ["n16","boolOut","n0","condIn"],
       ["n14","targetOut","n13","targetIn"],
-      ["n0","execOut","n13","execIn",1],
-      ["n14","countOut","n16","leftIn"]
+      ["n0","execOut","n17","execIn",1],
+      ["n17","execOut","n13","execIn",1],
+      ["n16","boolOut","n0","condIn"],
+      ["n14","targetOut","n18","targetIn"],
+      ["n18","varOut","n16","leftIn"],
+      ["n18","varOut","n17","valIn"]
     ]
   },
   "testSuite": {
     "v": 1,
-    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Rosalie"}},"p":{"hp":20,"g":4,"h":["Rosalie","Rubina","Trainee Warrior"],"rs":["Rosalie","Rubina"],"sy":["Trainee Warrior","Berserker"],"d":["Rosalie","Rubina","Opaline","Azuria"]},"e":{"hp":25},"in":{"og":1,"ps":[0]}}
+    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Rosalie"}},"p":{"hp":20,"g":4,"h":["Rubina","Trainee Warrior","Rosalie"],"rs":["Rosalie","Rubina"],"sy":["Trainee Warrior","Berserker"],"d":["Rosalie","Rubina","Opaline","Azuria"]},"e":{"hp":25},"in":{"og":1,"ps":[0]}}
   }
 }

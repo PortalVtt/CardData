@@ -82,12 +82,12 @@
         }
       ],
       "text": "When this card leaves the battlefield, you must add a Living Rune unit from your reserve that was placed by this card's effect to your hand.",
-      "textDisplayOnly": true
+      "textDisplayOnly": true,
+      "require": "target_count('json:{\"select\":\"zone_pool\",\"from_owner\":\"self\",\"from_zones\":[\"HAND\"],\"search_pool\":{\"type\":\"unit\",\"group\":\"Living Rune\"}}') >= 1"
     },
     {
       "id": "rosalie_arrival_1",
       "type": "Arrival",
-      "require": "target_count('json:\"self\"') >= 1",
       "ui_steps": [
         {
           "id": "sec_my8t90zf_0_wcj",
@@ -196,11 +196,11 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "10q6thk:3049",
+    "abilitiesHash": "1t4r4w5:3179",
     "nodes": [
       {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"rosalie_arrival_1","useRequirePin":true}},
       {"id":"n1","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","toZone":"RESERVE"}},
-      {"id":"n2","kind":"event","data":{"category":"Passive","trigger":"ZoneTransfer","triggerToZone":"RESERVE","abilityId":"rosalie_passive_2","triggerCausedByGroup":"Living Rune","triggerCausedByType":"unit","triggerCausedByMode":"group"}},
+      {"id":"n2","kind":"event","data":{"category":"Passive","trigger":"ZoneTransfer","triggerToZone":"RESERVE","abilityId":"rosalie_passive_2","triggerCausedByGroup":"Living Rune","triggerCausedByType":"unit","triggerCausedByMode":"group","triggerBatchMode":"per_batch","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
       {"id":"res_grant","kind":"action","data":{"actionType":"grant_ability","grantMode":"grant","grantedCategory":"Passive","grantedTrigger":"","duration":"until_source_leaves_zone"}},
       {"id":"n3","kind":"event","data":{"category":"Passive","text":"Negate the effects of an enemy unit in this lane."}},
       {"id":"n4","kind":"aura","data":{"subMode":"restriction_immunity","target":"enemy_in_lane","restrictionRule":"effectsNegated","restrictions":{"effectsNegated":true}}},
@@ -213,7 +213,8 @@
       {"id":"n10","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}},
       {"id":"n11","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"id":"sec_my8t90zf_0_wcj","mode":"search"}]}},
       {"id":"n12","kind":"search_pool","data":{"fromZone":"HAND","fromZones":["HAND"]}},
-      {"id":"n13","kind":"cond_compare","data":{"op":">=","right":"1"}}
+      {"id":"n13","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n14","kind":"target_read","data":{"readVariant":"value"}}
     ],
     "edges": [
       ["n2","sourceOut","res_grant","targetIn"],
@@ -232,12 +233,13 @@
       ["n8","filterOut","n6","filterIn"],
       ["n6","filterOut","n9","filterIn"],
       ["n8","filterOut","n12","filterIn"],
-      ["n12","countOut","n13","leftIn"],
-      ["n13","boolOut","n0","condIn"]
+      ["n13","boolOut","n0","condIn"],
+      ["n12","targetOut","n14","targetIn"],
+      ["n14","varOut","n13","leftIn"]
     ]
   },
   "testSuite": {
     "v": 1,
-    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Celestine"}},"p":{"hp":20,"g":4,"h":["Trainee Warrior"],"rs":["Celestine","Rubina"],"sy":["Trainee Warrior","Berserker"],"d":["Celestine","Rubina","Opaline","Azuria"]},"e":{"hp":25},"in":{"og":1}}
+    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Celestine"}},"p":{"hp":20,"g":4,"h":["Trainee Warrior"],"rs":["Celestine","Rubina"],"sy":["Trainee Warrior","Berserker"],"d":["Celestine","Rubina","Opaline","Azuria"]},"e":{"hp":25},"in":{"og":1,"ps":[0],"tc":{"triggeredCardName":"Celestine","triggeredSide":"player","triggeredLane":0,"fromZone":"SCRAPYARD","toZone":"DECK"}}}
   }
 }

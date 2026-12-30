@@ -16,6 +16,7 @@
     {
       "id": "opaline_arrival_1",
       "type": "Arrival",
+      "require": "target_count('json:{\"select\":\"zone_pool\",\"from_owner\":\"self\",\"from_zones\":[\"HAND\"],\"search_pool\":{\"type\":\"unit\",\"group\":\"Living Rune\"}}') >= 2",
       "ui_steps": [
         {
           "id": "arr_pick_sec_0",
@@ -27,7 +28,18 @@
           "minCount": 2,
           "maxCount": 2,
           "exactCount": true,
-          "fromZone": "HAND",
+          "targetSelector": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "HAND"
+            ],
+            "search_pool": {
+              "type": "unit",
+              "group": "Living Rune"
+            }
+          },
+          "fromZone": "WIRED",
           "searchPool": {
             "type": "unit",
             "group": "Living Rune"
@@ -38,7 +50,18 @@
         {
           "action": "search",
           "step_id": "arr_pick_sec_0",
-          "from_zone": "HAND",
+          "from_zone": "WIRED",
+          "target": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "HAND"
+            ],
+            "search_pool": {
+              "type": "unit",
+              "group": "Living Rune"
+            }
+          },
           "to_zone": "NONE",
           "value": 2,
           "search_pool": {
@@ -52,14 +75,9 @@
           "to_zone": "RESERVE"
         },
         {
-          "if": "target_count('transferred_cards') >= 2",
-          "then": [
-            {
-              "action": "draw",
-              "player": "self",
-              "value": 2
-            }
-          ]
+          "action": "draw",
+          "player": "self",
+          "value": 2
         }
       ],
       "text": "You can place 2 Living Rune units from your hand to your reserve then draw 2 cards.",
@@ -148,10 +166,10 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "161ksdv:2422",
+    "abilitiesHash": "1h5fdyg:2804",
     "nodes": [
-      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"opaline_arrival_1"}},
-      {"id":"arr_pick","kind":"ui_modal","data":{"modalAction":"open","title":"Place 2 Living Rune units into Reserve","sections":[{"title":"Place 2 Living Rune units into Reserve","optional":true,"amountExpr":"2","fromZone":"HAND","fromZones":["HAND"],"filterType":"unit","filterGroup":"Living Rune","id":"arr_pick_sec_0","mode":"search","countMode":"exact","canSkip":true,"minCount":2,"maxCount":2,"exactCount":true}]}},
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"opaline_arrival_1","useRequirePin":true}},
+      {"id":"arr_pick","kind":"ui_modal","data":{"modalAction":"open","title":"Place 2 Living Rune units into Reserve","sections":[{"title":"Place 2 Living Rune units into Reserve","optional":true,"amountExpr":"2","fromZone":"HAND","fromZones":["HAND"],"filterType":"unit","filterGroup":"Living Rune","id":"arr_pick_sec_0","mode":"search","countMode":"exact","canSkip":true,"minCount":2,"maxCount":2,"exactCount":true}],"useDynamicInputs":true}},
       {"id":"n1","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","toZone":"RESERVE"}},
       {"id":"n2","kind":"action","data":{"actionType":"draw","value":2}},
       {"id":"n3","kind":"event","data":{"category":"Passive","trigger":"ZoneTransfer","triggerToZone":"RESERVE","triggerCausedByMode":"group","abilityId":"opaline_passive_2","triggerCausedByGroup":"Living Rune","triggerCausedByType":"unit"}},
@@ -165,7 +183,8 @@
       {"id":"n10","kind":"search_pool","data":{"fromZone":"RESERVE","fromZones":["RESERVE"]}},
       {"id":"n11","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}},
       {"id":"n12","kind":"cond_compare","data":{"left":"target_count('transferred_cards')","op":">=","right":"2"}},
-      {"id":"n13","kind":"control_if","data":{"condition":"target_count('transferred_cards') >= 2"}}
+      {"id":"n13","kind":"search_pool","data":{"fromZone":"HAND","fromZones":["HAND"]}},
+      {"id":"n14","kind":"target_read","data":{"readVariant":"value"}}
     ],
     "edges": [
       ["n0","execOut","arr_pick","execIn",1],
@@ -175,15 +194,21 @@
       ["n3","sourceOut","res_grant","targetIn"],
       ["res_grant","grantOut","n4","grantIn",1],
       ["n4","execOut","n5","execIn",1],
-      ["n7","filterOut","n8","filterIn"],
       ["n8","filterOut","n9","filterIn"],
-      ["n9","filterOut","n10","filterIn"],
       ["n6","execOut","n11","execIn",1],
       ["n10","targetOut","n11","targetIn"],
-      ["n1","execOut","n13","execIn",1],
-      ["n13","thenOut","n2","execIn",1],
-      ["n12","boolOut","n13","condIn"]
+      ["n1","execOut","n2","execIn",1],
+      ["n13","targetOut","arr_pick","targetIn"],
+      ["n9","filterOut","n7","filterIn"],
+      ["n7","filterOut","n10","filterIn"],
+      ["n9","filterOut","n13","filterIn"],
+      ["n13","targetOut","n14","targetIn"],
+      ["n14","varOut","n12","leftIn"],
+      ["n12","boolOut","n0","condIn"]
     ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Celestine"}},"p":{"hp":20,"g":4,"h":["Celestine","Trainee Warrior"],"rs":["Celestine","Rosalie"],"sy":["Trainee Warrior","Berserker"],"d":["Celestine","Rosalie","Rubina","Azuria"]},"e":{"hp":25},"in":{"og":1,"ps":[0],"tc":{"triggeredCardName":"Celestine","triggeredSide":"player","triggeredLane":0,"fromZone":"SCRAPYARD","toZone":"DECK"}}}
   }
 }
-

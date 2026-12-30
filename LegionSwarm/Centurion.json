@@ -79,7 +79,7 @@
         {
           "action": "heal",
           "target": "self",
-          "value": "snapshot.ova_c"
+          "value": "snapshot.ova_c.counters"
         }
       ]
     },
@@ -95,13 +95,67 @@
       "text": "Whenever an allied Blood Ova would be struck, you can swap this card with it before the strike.",
       "run": [
         {
-          "action": "move_lane",
-          "target": "self",
-          "move_mode": "swap",
-          "with_target": "triggered_card"
+          "action": "choice",
+          "prompt": "Swap Centurion with Blood Ova?",
+          "pick_count": 1,
+          "options": [
+            {
+              "label": "Swap with Blood Ova",
+              "run": [
+                {
+                  "action": "move_lane",
+                  "target": "self",
+                  "move_mode": "swap",
+                  "with_target": "triggered_card"
+                }
+              ]
+            },
+            {
+              "label": "Skip",
+              "run": []
+            }
+          ]
         }
       ]
     }
   ],
-  "effect": "Create 2 Blood Ovas. Deploy them, then add 2 counters to them. Gains +0/+X X is equal to the number of allied Blood Ova. Destroy an allied Blood Ova, then heal Y to this card. Y is equal to its counters. Whenever an allied Blood Ova would be struck, you can swap this card with it before the strike."
+  "effect": "Create 2 Blood Ovas. Deploy them, then add 2 counters to them. Gains +0/+X X is equal to the number of allied Blood Ova. Destroy an allied Blood Ova, then heal Y to this card. Y is equal to its counters. Whenever an allied Blood Ova would be struck, you can swap this card with it before the strike.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1iakota:1563",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"abilityId":"centurion_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"create_token","value":2,"cardId":"Blood Ova","intoMode":"card","count":2,"poolSize":""}},
+      {"id":"n2","kind":"action","data":{"actionType":"deploy","target":"created_cards","toZone":"BATTLEFIELD"}},
+      {"id":"n3","kind":"action","data":{"actionType":"counter","target":"__createdCards","value":2,"count":2}},
+      {"id":"n4","kind":"event","data":{"abilityId":"centurion_arrival_2","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n5","kind":"action","data":{"actionType":"buff","atk":0,"hp":"board.ally.count_name('Blood Ova')"}},
+      {"id":"n6","kind":"let_var","data":{"builderMode":"raw","leftOperand":"source.atk","mathOp":"none","rightOperand":"1","scaleOperand":"2","formula":"board.ally.count_name('Blood Ova')"}},
+      {"id":"n7","kind":"event","data":{"abilityId":"centurion_action_3","category":"Action","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n8","kind":"snapshot_data","data":{"snapshotKey":"ova_c","snapshotMode":"target_stats","metric":"counters","target":"any_ally"}},
+      {"id":"n9","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["unit","building"]},"pick":{"policy":"player","count":1}}}},
+      {"id":"n10","kind":"filter","data":{"filterOp":"name","nameMode":"name_contains","nameText":"Blood Ova"}},
+      {"id":"n11","kind":"action","data":{"actionType":"destroy","target":"last_target"}},
+      {"id":"n12","kind":"action","data":{"actionType":"heal","target":"self","value":"snapshot.ova_c","count":"snapshot.ova_c"}},
+      {"id":"n13","kind":"event","data":{"abilityId":"centurion_passive_4","category":"Passive","trigger":"Strike(Before)","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","strikeRole":"struck","triggerStrikeScope":"ally"}},
+      {"id":"n14","kind":"filter","data":{"filterOp":"name","nameMode":"name_contains","nameText":"Blood Ova"}},
+      {"id":"n15","kind":"control_choice","data":{"pickCount":1,"prompt":"Swap Centurion with Blood Ova?","optionLabels":["Swap with Blood Ova","Skip"]}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n1","execOut","n2","execIn",1],
+      ["n1","targetOut","n2","targetIn"],
+      ["n2","execOut","n3","execIn",1],
+      ["n4","execOut","n5","execIn",1],
+      ["n6","varOut","n5","hpIn"],
+      ["n7","execOut","n8","execIn",1],
+      ["n9","targetOut","n10","targetIn"],
+      ["n10","targetOut","n8","targetIn"],
+      ["n8","execOut","n11","execIn",1],
+      ["n11","execOut","n12","execIn",1],
+      ["n14","filterOut","n13","filterIn"],
+      ["n13","execOut","n15","execIn",1],
+      ["n8","valOut","n12","valIn"]
+    ]
+  }
 }

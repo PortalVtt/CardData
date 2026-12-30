@@ -88,7 +88,7 @@
     {
       "id": "rubina_arrival_1",
       "type": "Arrival",
-      "require": "target_count('json:\"self\"') >= 1",
+      "require": "target_count('json:{\"select\":\"zone_pool\",\"from_owner\":\"self\",\"from_zones\":[\"SCRAPYARD\",\"HAND\"],\"search_pool\":{\"type\":\"unit\",\"group\":\"Living Rune\"}}') >= 1",
       "ui_steps": [
         {
           "id": "sec_my8tcp7z_0_fw4",
@@ -244,7 +244,7 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "4v2qnh:3585",
+    "abilitiesHash": "ar62m3:3729",
     "nodes": [
       {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"rubina_arrival_1","useRequirePin":true}},
       {"id":"n1","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","toZone":"RESERVE"}},
@@ -263,7 +263,8 @@
       {"id":"n12","kind":"search_pool","data":{"fromZone":"SCRAPYARD","fromZones":["SCRAPYARD","HAND"]}},
       {"id":"n13","kind":"cond_compare","data":{"op":">=","right":"1"}},
       {"id":"n14","kind":"target_select","data":{"targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"lane":{"kind":"relative_slots"},"pick":{"policy":"all"}}}},
-      {"id":"n15","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}}
+      {"id":"n15","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
+      {"id":"n16","kind":"target_read","data":{"readVariant":"value"}}
     ],
     "edges": [
       ["n2","execOut","res_grant","execIn",1],
@@ -282,11 +283,12 @@
       ["n8","filterOut","n6","filterIn"],
       ["n6","filterOut","n9","filterIn"],
       ["n8","filterOut","n12","filterIn"],
-      ["n12","countOut","n13","leftIn"],
       ["n13","boolOut","n0","condIn"],
       ["n14","targetOut","n4","targetIn"],
       ["n14","targetOut","n15","targetIn"],
-      ["n15","boolOut","n3","condIn"]
+      ["n15","boolOut","n3","condIn"],
+      ["n12","targetOut","n16","targetIn"],
+      ["n16","varOut","n13","leftIn"]
     ]
   }
 }
