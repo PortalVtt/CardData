@@ -31,47 +31,26 @@
     {
       "id": "turtle_sapphire_unique_2",
       "type": "Unique",
-      "text": "If this card has at least 1 move, it can only strike an enemy commander, but if this card has no move, it can only strike an enemy card."
-    }
-  ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "1kjqii:230",
-    "nodes": [
-      {
-        "id": "event_mxgt0pcr_66009",
-        "kind": "event",
-        "x": 32,
-        "y": 64,
-        "data": {
-          "abilityId": "turtle_sapphire_passive_1",
-          "category": "Passive",
-          "text": "(Passive) Have 2 move per turn."
-        }
-      },
-      {
-        "id": "aura_mxgt0pcr_66010",
-        "kind": "aura",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "subMode": "restriction_immunity",
-          "restrictionRule": "twoMovesPerTurn",
-          "restrictions": {
-            "twoMovesPerTurn": true
+      "text": "If this card has at least 1 move, it can only strike an enemy commander, but if this card has no move, it can only strike an enemy card.",
+      "aura": [
+        {
+          "target": "self",
+          "subMode": "strike_rule",
+          "activeIf": "self.moves_remaining >= 1",
+          "strike": {
+            "can_strike": "commander"
+          }
+        },
+        {
+          "target": "self",
+          "subMode": "strike_rule",
+          "activeIf": "self.moves_remaining == 0",
+          "strike": {
+            "can_strike": "card"
           }
         }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgt0pcr_66009",
-        "fp": "execOut",
-        "to": "aura_mxgt0pcr_66010",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
+      ]
+    }
+  ],
   "effect": "Have 2 move per turn. If this card has at least 1 move, it can only strike an enemy commander, but if this card has no move, it can only strike an enemy card."
 }

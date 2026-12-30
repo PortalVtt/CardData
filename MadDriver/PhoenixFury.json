@@ -27,7 +27,7 @@
         {
           "action": "buff",
           "target": "self",
-          "atk": "board.moves_spent",
+          "atk": "context.moves_paid",
           "hp": 0,
           "permanent": true
         }
@@ -41,124 +41,37 @@
       "aura": {
         "target": "self",
         "atk": 0,
-        "hp": 0
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "threeMovesPerTurn": true
+        }
       },
       "text": "Have 3 move per turn."
     },
     {
       "id": "phoenix_fury_unique_3",
       "type": "Unique",
-      "text": "If this card has at least 1 move, it can only strike an enemy commander, but if this card has no move, it can only strike an enemy card."
+      "text": "If this card has at least 1 move, it can only strike an enemy commander, but if this card has no move, it can only strike an enemy card.",
+      "aura": [
+        {
+          "target": "self",
+          "subMode": "strike_rule",
+          "activeIf": "self.moves_remaining >= 1",
+          "strike": {
+            "can_strike": "commander"
+          }
+        },
+        {
+          "target": "self",
+          "subMode": "strike_rule",
+          "activeIf": "self.moves_remaining == 0",
+          "strike": {
+            "can_strike": "card"
+          }
+        }
+      ]
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "n34fct:457",
-    "nodes": [
-      {
-        "id": "event_mxgt0r95_66399",
-        "kind": "event",
-        "x": 32,
-        "y": 48,
-        "data": {
-          "abilityId": "phoenix_fury_action_1",
-          "category": "Action",
-          "text": "(Action) Use all move, then gain, +X/+0 X is equal to used move of this effect."
-        }
-      },
-      {
-        "id": "action_mxgt0r95_66400",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "pay_move",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "count": null
-        }
-      },
-      {
-        "id": "action_mxgt0r95_66402",
-        "kind": "action",
-        "x": 800,
-        "y": 80,
-        "data": {
-          "actionType": "buff",
-          "atk": "board.moves_spent",
-          "hp": 0,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "board_data_mxgt0r95_66404",
-        "kind": "board_data",
-        "x": 416,
-        "y": 320,
-        "data": {
-          "field": "board.moves_spent"
-        }
-      },
-      {
-        "id": "event_mxgt0r95_66406",
-        "kind": "event",
-        "x": 32,
-        "y": 656,
-        "data": {
-          "abilityId": "phoenix_fury_passive_2",
-          "category": "Passive",
-          "text": "(Passive) Have 3 move per turn."
-        }
-      },
-      {
-        "id": "aura_mxgt0r95_66407",
-        "kind": "aura",
-        "x": 416,
-        "y": 608,
-        "data": {
-          "subMode": "stat_keyword",
-          "target": "self",
-          "atk": 0,
-          "hp": 0
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgt0r95_66399",
-        "fp": "execOut",
-        "to": "action_mxgt0r95_66400",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt0r95_66400",
-        "fp": "execOut",
-        "to": "action_mxgt0r95_66402",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_mxgt0r95_66404",
-        "fp": "varOut",
-        "to": "action_mxgt0r95_66402",
-        "tp": "atkIn"
-      },
-      {
-        "from": "event_mxgt0r95_66406",
-        "fp": "execOut",
-        "to": "aura_mxgt0r95_66407",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Use all move, then gain, +X/+0 X is equal to used move of this effect. Have 3 move per turn. If this card has at least 1 move, it can only strike an enemy commander, but if this card has no move, it can only strike an enemy card."
 }
