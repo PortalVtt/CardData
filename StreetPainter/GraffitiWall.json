@@ -19,7 +19,6 @@
     {
       "id": "graffiti_wall_action_1",
       "type": "Action",
-      "textDisplayOnly": true,
       "zone_move": {
         "from": "Hand"
       },
@@ -43,10 +42,12 @@
           "target": "self",
           "to_zone": "BATTLEFIELD",
           "to_side": "enemy",
+          "responder": "self",
           "soft_deploy": false
         }
       ],
-      "text": "Hand,Cost: Deploy this card to an enemy side of the battlefield."
+      "text": "Hand,Cost: Deploy this card to an enemy side of the battlefield.",
+      "textDisplayOnly": true
     },
     {
       "id": "graffiti_wall_demise_2",
@@ -80,16 +81,16 @@
   "effect": "Hand,Cost: Deploy this card to an enemy side of the battlefield. The enemy draws a card, then they shuffle a card from their hand into the Deck.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "3f0dld:1424",
+    "abilitiesHash": "5crvjv:1443",
     "nodes": [
-      {"id":"n0","kind":"event","data":{"abilityId":"graffiti_wall_action_1","category":"Action","fromZone":"Hand","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
-      {"id":"n1","kind":"action","data":{"actionType":"deploy","deploySource":"self","toZone":"BATTLEFIELD","toSide":"enemy"}},
-      {"id":"n2","kind":"event","data":{"abilityId":"graffiti_wall_demise_2","category":"Demise","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
-      {"id":"n3","kind":"action","data":{"actionType":"draw","value":1,"player":"enemy"}},
+      {"id":"n0","kind":"event","data":{"category":"Action","fromZone":"Hand","abilityId":"graffiti_wall_action_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"deploy","deploySource":"self","toZone":"BATTLEFIELD","toSide":"enemy","responder":"self"}},
+      {"id":"n2","kind":"event","data":{"category":"Demise","abilityId":"graffiti_wall_demise_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n3","kind":"action","data":{"actionType":"draw","player":"enemy","value":1}},
       {"id":"n4","kind":"ui_modal","data":{"modalAction":"open","title":"Hand,Cost: Deploy this card to an enemy side of the battlefield.","sections":[{"id":"sec_my95raa2_0_wum","mode":"pay"}],"useDynamicInputs":true}},
       {"id":"n5","kind":"target_read","data":{"readVariant":"value","prop":"cost"}},
       {"id":"n6","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
-      {"id":"n7","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my95sp8w_0_ija","mode":"search","fromZone":"HAND","fromZones":["HAND"],"amountExpr":1}],"responder":"enemy"}},
+      {"id":"n7","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"fromZone":"HAND","fromZones":["HAND"],"id":"sec_my95sp8w_0_ija","mode":"search"}],"responder":"enemy"}},
       {"id":"n8","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}},
       {"id":"n9","kind":"cond_compare","data":{"op":">=","right":"2"}},
       {"id":"n10","kind":"board_data","data":{"field":"commander.unused_dice_count"}}
