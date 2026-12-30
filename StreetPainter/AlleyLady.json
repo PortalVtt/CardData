@@ -16,7 +16,6 @@
     {
       "id": "alley_lady_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "if": "board.enemy.buildings == 0",
@@ -32,6 +31,7 @@
               "target": "created_cards",
               "to_zone": "BATTLEFIELD",
               "to_side": "enemy",
+              "responder": "self",
               "soft_deploy": false
             }
           ],
@@ -44,7 +44,8 @@
           ]
         }
       ],
-      "text": "If the enemy has no building, create a Graffiti Wall. Deploy it to an enemy side of the battlefield. Otherwise, draw a card."
+      "text": "If the enemy has no building, create a Graffiti Wall. Deploy it to an enemy side of the battlefield. Otherwise, draw a card.",
+      "textDisplayOnly": true
     },
     {
       "id": "alley-lady_reaction_2",
@@ -70,19 +71,19 @@
   "effect": "If the enemy has no building, create a Graffiti Wall. Deploy it to an enemy side of the battlefield. Otherwise, draw a card. If a building is destroyed, gain +1/+1",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "146m3xh:912",
+    "abilitiesHash": "65koxf:901",
     "nodes": [
-      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"alley_lady_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n0","kind":"event","data":{"abilityId":"alley_lady_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
       {"id":"n1","kind":"control_if","data":{"condition":"board.enemy.buildings == 0"}},
       {"id":"n2","kind":"cond_compare","data":{"left":"0","op":"==","right":"0"}},
       {"id":"n3","kind":"board_data","data":{"field":"board.enemy.buildings"}},
-      {"id":"n4","kind":"action","data":{"actionType":"create_token","cardId":"Graffiti Wall","poolSize":"","value":1,"intoMode":"card"}},
-      {"id":"n5","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","toSide":"enemy","target":"created_cards"}},
+      {"id":"n4","kind":"action","data":{"actionType":"create_token","value":1,"cardId":"Graffiti Wall","intoMode":"card","poolSize":""}},
+      {"id":"n5","kind":"action","data":{"actionType":"deploy","target":"created_cards","toZone":"BATTLEFIELD","toSide":"enemy","responder":"self"}},
       {"id":"n6","kind":"action","data":{"actionType":"draw","value":1}},
-      {"id":"n7","kind":"action","data":{"actionType":"buff","atk":1,"hp":1}},
-      {"id":"n8","kind":"filter","data":{"filterOp":"type","cardType":"building"}},
-      {"id":"n9","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
-      {"id":"n10","kind":"event","data":{"category":"Reaction","trigger":"CardDestroyed","triggerTurnOwner":"any","useRequirePin":true,"noPrompt":true}}
+      {"id":"n7","kind":"event","data":{"abilityId":"alley-lady_reaction_2","noPrompt":true,"category":"Reaction","trigger":"CardDestroyed","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n8","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
+      {"id":"n9","kind":"target_select","data":{"targetSpec":{"scope":{"side":"any","ref":"deployed","kinds":["building"]},"pick":{"policy":"player","count":1}}}},
+      {"id":"n10","kind":"action","data":{"actionType":"buff","atk":1,"hp":1}}
     ],
     "edges": [
       ["n0","execOut","n1","execIn",1],
@@ -92,10 +93,9 @@
       ["n4","execOut","n5","execIn",1],
       ["n4","targetOut","n5","targetIn"],
       ["n1","elseOut","n6","execIn",1],
-      ["n8","targetOut","n9","targetIn"],
-      ["n9","boolOut","n10","condIn"],
-      ["n10","targetOut","n8","targetIn"],
-      ["n10","execOut","n7","execIn",1]
+      ["n9","targetOut","n8","targetIn"],
+      ["n8","boolOut","n7","condIn"],
+      ["n7","execOut","n10","execIn",1]
     ]
   }
 }
