@@ -36,14 +36,21 @@
     {
       "id": "infantry_action_2",
       "type": "Action",
-      "textDisplayOnly": true,
       "zone_move": {
         "from": "Reserve"
       },
       "pay": {
-        "cost": "base",
+        "cost": 2,
         "forced": true
       },
+      "ui_steps": [
+        {
+          "id": "sec_myahqwpk_0_tc1",
+          "mode": "pay",
+          "costType": "X",
+          "amountExpr": 2
+        }
+      ],
       "run": [
         {
           "action": "deploy",
@@ -53,118 +60,25 @@
           "on_full": "void"
         }
       ],
-      "text": "Reserve,Cost: Soft deploy this card."
+      "text": "Reserve,Cost: Soft deploy this card.",
+      "textDisplayOnly": true
     }
   ],
+  "effect": "Create a Infantry. Place it to your Reserve. Reserve,Cost: Soft deploy this card.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "wjxami:534",
+    "abilitiesHash": "iw5ckh:613",
     "nodes": [
-      {
-        "id": "event_my4sb6ck_17",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "abilityId": "infantry_arrival_1",
-          "category": "Arrival",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Create a Infantry. Place it to your Reserve."
-        }
-      },
-      {
-        "id": "event_my4sb6cl_23",
-        "kind": "event",
-        "x": 32,
-        "y": 416,
-        "data": {
-          "abilityId": "infantry_action_2",
-          "category": "Action",
-          "fromZone": "Reserve",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Reserve,Cost: Soft deploy this card."
-        }
-      },
-      {
-        "id": "pay_my4sb6cl_24",
-        "kind": "pay",
-        "x": 416,
-        "y": 496,
-        "data": {
-          "costType": "cost",
-          "amount": "base"
-        }
-      },
-      {
-        "id": "action_my4sb6cl_26",
-        "kind": "action",
-        "x": 800,
-        "y": 480,
-        "data": {
-          "actionType": "deploy",
-          "deploySource": "self",
-          "stealMode": "hand_random",
-          "toZone": "BATTLEFIELD",
-          "softDeploy": true,
-          "soft": true,
-          "destinationLane": "same_lane",
-          "onFull": "void",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_my4sjvpw_376",
-        "kind": "action",
-        "x": 384,
-        "y": 32,
-        "data": {
-          "actionType": "create_token",
-          "cardId": "infantry",
-          "toZone": "RESERVE",
-          "reserveSlotMode": "ask"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"infantry_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":3,"triggerOwnerScope":"any"}},
+      {"id":"n1","kind":"event","data":{"category":"Action","fromZone":"Reserve","abilityId":"infantry_action_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":3,"triggerOwnerScope":"any"}},
+      {"id":"n2","kind":"action","data":{"actionType":"deploy","deploySource":"self","toZone":"BATTLEFIELD","softDeploy":true,"onFull":"void","soft":true}},
+      {"id":"n3","kind":"action","data":{"actionType":"create_token","cardId":"infantry","toZone":"RESERVE","reserveSlotMode":"ask"}},
+      {"id":"n4","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myahqwpk_0_tc1","mode":"pay","amountExpr":"2"}]}}
     ],
     "edges": [
-      {
-        "from": "event_my4sb6cl_23",
-        "fp": "execOut",
-        "to": "pay_my4sb6cl_24",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_my4sb6cl_24",
-        "fp": "execOut",
-        "to": "action_my4sb6cl_26",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_my4sb6ck_17",
-        "fp": "execOut",
-        "to": "action_my4sjvpw_376",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n0","execOut","n3","execIn",1],
+      ["n1","execOut","n4","execIn",1],
+      ["n4","execOut","n2","execIn",1]
     ]
-  },
-  "effect": "Create a Infantry. Place it to your Reserve. Reserve,Cost: Soft deploy this card."
+  }
 }
