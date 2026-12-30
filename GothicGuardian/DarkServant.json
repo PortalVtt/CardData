@@ -20,14 +20,23 @@
       "type": "Passive",
       "textDisplayOnly": true,
       "aura": {
-        "target": "self",
-        "atk": 0,
-        "hp": 0,
-        "subMode": "target_redirect",
-        "redirectSourceSide": "enemy",
-        "redirectScope": "single_target",
-        "checkLegality": true,
-        "redirectTo": "self_commander"
+        "target": {
+          "select": "all_allies",
+          "type": "unit",
+          "group": "Gothic Guardian",
+          "rules": [
+            {
+              "kind": "property",
+              "field": "name",
+              "op": "not_contains",
+              "value": "Servant"
+            }
+          ]
+        },
+        "subMode": "strike_rule",
+        "strike": {
+          "struck_instead": "commander"
+        }
       },
       "text": "All allied Gothic Guardian except \"Servant\" units gain the following effects. - The enemy unit in this lane must strike your commander instead of this card."
     },
@@ -47,8 +56,8 @@
     },
     {
       "id": "dark_servant_reaction_3",
-      "type": "Reaction",
-      "trigger": "EffectActivated",
+      "type": "Unique",
+      "trigger": "StateWatch",
       "textDisplayOnly": true,
       "require": "self.counters >= 4",
       "run": [
@@ -64,7 +73,7 @@
       "id": "dark_servant_unique_5",
       "type": "Unique",
       "text": "When this card has no counter, immediately destroy this card.",
-      "trigger": "CounterEvent",
+      "trigger": "StateWatch",
       "require": "self.counters <= 0",
       "run": [
         {

@@ -19,14 +19,47 @@
       "id": "shadow_servant_passive_1",
       "type": "Passive",
       "textDisplayOnly": true,
-      "aura": {
-        "target": "all_allies",
-        "atk": 0,
-        "hp": 0,
-        "subMode": "damage_mod",
-        "damageModKind": "reduce_all",
-        "damageModValue": 999
-      },
+      "aura": [
+        {
+          "target": {
+            "select": "all_allies",
+            "type": "unit",
+            "group": "Gothic Guardian",
+            "rules": [
+              {
+                "kind": "property",
+                "field": "name",
+                "op": "not_contains",
+                "value": "Servant"
+              }
+            ]
+          },
+          "subMode": "strike_rule",
+          "strike": {
+            "struck_instead": "commander"
+          }
+        },
+        {
+          "target": {
+            "select": "all_allies",
+            "type": "unit",
+            "group": "Gothic Guardian",
+            "rules": [
+              {
+                "kind": "property",
+                "field": "name",
+                "op": "not_contains",
+                "value": "Servant"
+              }
+            ]
+          },
+          "atk": 0,
+          "hp": 0,
+          "subMode": "damage_mod",
+          "damageModKind": "reduce_all",
+          "damageModValue": 999
+        }
+      ],
       "text": "All allied Gothic Guardian except \"Servant\" units gain the following effects. - The enemy unit in this lane must strike your commander instead of this card. - Can't receive any damage."
     },
     {
@@ -70,157 +103,31 @@
     {
       "id": "shadow_servant_unique_4",
       "type": "Unique",
-      "text": "When the counter on this card is 6 or more, transform this card into Grim Servant. (counter remains)"
+      "text": "When the counter on this card is 6 or more, transform this card into Grim Servant. (counter remains)",
+      "trigger": "StateWatch",
+      "require": "self.counters >= 6",
+      "run": [
+        {
+          "action": "transform",
+          "target": "self",
+          "into_card_id": "Grim Servant"
+        }
+      ]
     },
     {
       "id": "shadow_servant_unique_5",
       "type": "Unique",
-      "text": "When the counter on this card is less than 4, transform this card into Dark Servant. (counter remains)"
+      "text": "When the counter on this card is less than 4, transform this card into Dark Servant. (counter remains)",
+      "trigger": "StateWatch",
+      "require": "self.counters < 4",
+      "run": [
+        {
+          "action": "transform",
+          "target": "self",
+          "into_card_id": "Dark Servant"
+        }
+      ]
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "11shqgy:1086",
-    "nodes": [
-      {
-        "id": "event_mxgsteqm_51933",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "shadow_servant_passive_1",
-          "category": "Passive",
-          "text": "(Passive) All allied Gothic Guardian except \"Servant\" units gain the following effects.\n- The enemy unit in this lane must strike your commander instead of this card.\n- Can't receive any damage."
-        }
-      },
-      {
-        "id": "aura_mxgsteqm_51934",
-        "kind": "aura",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "subMode": "damage_mod",
-          "target": "all_allies",
-          "damageModValue": 999
-        }
-      },
-      {
-        "id": "event_mxgsteqm_51936",
-        "kind": "event",
-        "x": 32,
-        "y": 480,
-        "data": {
-          "abilityId": "shadow_servant_demise_2",
-          "category": "Demise",
-          "text": "(Demise) Remove 2 counters on this card, then fully heal HP to this card and transform it into Dark Servant instead of send to SY."
-        }
-      },
-      {
-        "id": "action_mxgsteqm_51937",
-        "kind": "action",
-        "x": 416,
-        "y": 448,
-        "data": {
-          "actionType": "counter",
-          "value": -2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsteqm_51939",
-        "kind": "action",
-        "x": 800,
-        "y": 448,
-        "data": {
-          "actionType": "heal",
-          "target": "self",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "fullHeal": true
-        }
-      },
-      {
-        "id": "action_mxgsteqm_51941",
-        "kind": "action",
-        "x": 1184,
-        "y": 464,
-        "data": {
-          "actionType": "transform",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoCardId": "Dark Servant",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgsteqm_51943",
-        "kind": "event",
-        "x": 32,
-        "y": 848,
-        "data": {
-          "abilityId": "shadow_servant_unique_3",
-          "category": "Unique",
-          "text": "(Unique) The base ATK of this card is equal to the current counters on this card."
-        }
-      },
-      {
-        "id": "aura_mxgsteqm_51944",
-        "kind": "aura",
-        "x": 416,
-        "y": 816,
-        "data": {
-          "subMode": "set_exact_stat",
-          "exactStatMode": "counters_equal_atk",
-          "lockedAtk": 0
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgsteqm_51933",
-        "fp": "execOut",
-        "to": "aura_mxgsteqm_51934",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgsteqm_51936",
-        "fp": "execOut",
-        "to": "action_mxgsteqm_51937",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsteqm_51937",
-        "fp": "execOut",
-        "to": "action_mxgsteqm_51939",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsteqm_51939",
-        "fp": "execOut",
-        "to": "action_mxgsteqm_51941",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgsteqm_51943",
-        "fp": "execOut",
-        "to": "aura_mxgsteqm_51944",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "All allied Gothic Guardian except \"Servant\" units gain the following effects. - The enemy unit in this lane must strike your commander instead of this card. - Can't receive any damage. Remove 2 counters on this card, then fully heal HP to this card and transform it into Dark Servant instead of send to SY. The base ATK of this card is equal to the current counters on this card. When the counter on this card is 6 or more, transform this card into Grim Servant. (counter remains) When the counter on this card is less than 4, transform this card into Dark Servant. (counter remains)"
 }
