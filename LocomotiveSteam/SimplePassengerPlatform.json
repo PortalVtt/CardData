@@ -12,74 +12,44 @@
   "abilities": [
     {
       "id": "simple_passenger_platform_reaction_1",
-      "type": "Reaction",
-      "trigger": "Strike(Before)",
+      "type": "Unique",
+      "trigger": "Ignite",
       "textDisplayOnly": true,
       "run": [
         {
           "action": "buff",
-          "target": "any_ally",
+          "target": {
+            "select": "any_ally",
+            "type": "unit",
+            "pick_policy": "player"
+          },
           "atk": 0,
           "hp": 1,
           "permanent": true
         }
       ],
-      "text": "Ignite: Target an allied unit, it gains +0/+1."
-    },
-    {
-      "id": "simple_passenger_platform_unique_2",
-      "type": "Unique",
-      "text": "Ignite: Target an allied unit, it gains +0/+1."
+      "text": "Ignite: Target an allied unit, it gains +0/+1.",
+      "zone_move": {
+        "from": "Reserve"
+      }
     },
     {
       "id": "simple_passenger_platform_passive_3",
       "type": "Passive",
-      "text": "Reserve: Move this card to the leftmost as possible."
+      "text": "Reserve: Move this card to the leftmost as possible.",
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "leftmostReserve": true
+        }
+      }
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "19fwhfr:258",
-    "nodes": [
-      {
-        "id": "event_mxgt0fhn_63469",
-        "kind": "event",
-        "x": 32,
-        "y": 128,
-        "data": {
-          "abilityId": "simple_passenger_platform_reaction_1",
-          "category": "Reaction",
-          "trigger": "Strike(Before)",
-          "text": "(Unique) Ignite: Target an allied unit, it gains +0/+1."
-        }
-      },
-      {
-        "id": "action_mxgt0fhn_63470",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "buff",
-          "target": "any_ally",
-          "atk": 0,
-          "hp": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgt0fhn_63469",
-        "fp": "execOut",
-        "to": "action_mxgt0fhn_63470",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Ignite: Target an allied unit, it gains +0/+1. Reserve: Move this card to the leftmost as possible."
 }

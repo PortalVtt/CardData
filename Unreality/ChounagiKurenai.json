@@ -28,16 +28,19 @@
           }
         },
         {
-          "action": "damage",
+          "action": "move_zone",
           "target": "searched_cards",
-          "value": 1
+          "to_zone": "DECK",
+          "to_side": "self",
+          "deck_position": "shuffle"
         },
         {
           "action": "destroy",
           "target": "enemy_in_lane"
         }
       ],
-      "text": "Shuffle an allied Ads Break from your SY to the Deck, then destroy an enemy card in this lane."
+      "text": "Shuffle an allied Ads Break from your SY to the Deck, then destroy an enemy card in this lane.",
+      "require": "zone_extract('self', 'SCRAPYARD', 'count', 'name_exact=Ads Break') >= 1"
     },
     {
       "id": "kurenai_reaction_2",
@@ -48,7 +51,7 @@
         {
           "action": "buff",
           "target": "self",
-          "atk": "commander.scrapyard_count",
+          "atk": "zone_extract('self', 'SCRAPYARD', 'count', 'name_exact=Ads Break')",
           "hp": 0,
           "duration": "strike"
         }
@@ -58,152 +61,22 @@
     {
       "id": "chounagi_kurenai_unique_3",
       "type": "Unique",
-      "text": "You can shuffle any allied cards that cost 2 or higher into your Deck to subtract X cost from this card to deploy it."
+      "text": "You can shuffle any allied cards that cost 2 or higher into your Deck to subtract X cost from this card to deploy it.",
+      "aura": {
+        "target": "self",
+        "subMode": "pay_rule",
+        "payRule": {
+          "rule": "send_to_pay",
+          "pool": {
+            "min_cost": 2
+          },
+          "to": "DECK",
+          "max": 99,
+          "reduce": "cost",
+          "each": 1
+        }
+      }
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "1c2tego:707",
-    "nodes": [
-      {
-        "id": "event_mxgtguy9_14991",
-        "kind": "event",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "abilityId": "kurenai_action_1",
-          "category": "Action",
-          "text": "(Action) Shuffle an allied Ads Break from your SY to the Deck, then destroy an enemy card in this lane."
-        }
-      },
-      {
-        "id": "action_mxgtguy9_14992",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolNameContains": "Ads Break",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgtguy9_14994",
-        "kind": "action",
-        "x": 800,
-        "y": 80,
-        "data": {
-          "actionType": "move_to_deck",
-          "target": "searched_cards",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgtguy9_14997",
-        "kind": "action",
-        "x": 1184,
-        "y": 64,
-        "data": {
-          "actionType": "destroy",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgtguy9_14999",
-        "kind": "event",
-        "x": 32,
-        "y": 448,
-        "data": {
-          "abilityId": "kurenai_reaction_2",
-          "category": "Reaction",
-          "trigger": "Strike(Before)",
-          "text": "(Reaction) Strike(Before): Gain +X/+0 until the end of this strike. X is equal to Ads Break in your SY."
-        }
-      },
-      {
-        "id": "action_mxgtguy9_15000",
-        "kind": "action",
-        "x": 416,
-        "y": 480,
-        "data": {
-          "actionType": "buff",
-          "atk": "commander.scrapyard_count",
-          "hp": 0,
-          "duration": "strike",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "board_data_mxgtguy9_15002",
-        "kind": "board_data",
-        "x": 32,
-        "y": 704,
-        "data": {
-          "field": "commander.scrapyard_count"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgtguy9_14991",
-        "fp": "execOut",
-        "to": "action_mxgtguy9_14992",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtguy9_14992",
-        "fp": "execOut",
-        "to": "action_mxgtguy9_14994",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtguy9_14992",
-        "fp": "targetOut",
-        "to": "action_mxgtguy9_14994",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgtguy9_14994",
-        "fp": "execOut",
-        "to": "action_mxgtguy9_14997",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgtguy9_14999",
-        "fp": "execOut",
-        "to": "action_mxgtguy9_15000",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_mxgtguy9_15002",
-        "fp": "varOut",
-        "to": "action_mxgtguy9_15000",
-        "tp": "atkIn"
-      }
-    ]
-  },
   "effect": "Shuffle an allied Ads Break from your SY to the Deck, then destroy an enemy card in this lane. Strike(Before): Gain +X/+0 until the end of this strike. X is equal to Ads Break in your SY. You can shuffle any allied cards that cost 2 or higher into your Deck to subtract X cost from this card to deploy it."
 }

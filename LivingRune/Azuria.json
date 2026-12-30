@@ -19,44 +19,55 @@
       "textDisplayOnly": true,
       "ui_steps": [
         {
-          "id": "arr_pick",
+          "id": "sec_my9jylfo_0_sll",
           "mode": "search",
-          "canSkip": true,
           "optional": true,
-          "title": "Place up to 2 Living Rune unit(s) into Reserve",
           "amountExpr": 2,
-          "minCount": 0,
+          "minCount": 2,
           "maxCount": 2,
-          "countMode": "up_to",
-          "upTo": true,
-          "fromZone": "HAND",
-          "searchPool": {
-            "type": "unit",
-            "group": "Living Rune"
+          "fromZone": "WIRED",
+          "exactCount": true,
+          "targetSelector": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "HAND"
+            ],
+            "search_pool": {
+              "type": "unit",
+              "group": "Living Rune"
+            }
           }
         }
       ],
       "run": [
         {
           "action": "search",
-          "step_id": "arr_pick",
-          "from_zone": "HAND",
+          "step_id": "sec_my9jylfo_0_sll",
+          "from_zone": "WIRED",
+          "target": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "HAND"
+            ],
+            "search_pool": {
+              "type": "unit",
+              "group": "Living Rune"
+            }
+          },
           "to_zone": "NONE",
-          "value": 2,
-          "count_mode": "up_to",
-          "up_to": true,
-          "search_pool": {
-            "type": "unit",
-            "group": "Living Rune"
-          }
+          "value": 2
         },
         {
           "action": "move_zone",
           "target": "searched_cards",
-          "to_zone": "RESERVE"
+          "to_zone": "RESERVE",
+          "reserve_slot_mode": "ask"
         }
       ],
-      "text": "You can place 2 Living Rune units from your hand to your reserve."
+      "text": "You can place 2 Living Rune units from your hand to your reserve.",
+      "require": "target_count('json:{\"select\":\"zone_pool\",\"from_owner\":\"self\",\"from_zones\":[\"HAND\"],\"search_pool\":{\"type\":\"unit\",\"group\":\"Living Rune\"}}') >= 2"
     },
     {
       "id": "azuria_passive_2",
@@ -65,6 +76,11 @@
       "textDisplayOnly": true,
       "run": [
         {
+          "action": "add_status",
+          "target": "action_source",
+          "status": "Sentry"
+        },
+        {
           "action": "grant_ability",
           "target": "action_source",
           "duration": "until_source_leaves_zone",
@@ -72,24 +88,14 @@
           "granted_ability": {
             "id": "granted_res-grant_passive_1",
             "type": "Passive",
-            "aura": [
-              {
-                "target": "self",
-                "atk": 0,
-                "hp": 0,
-                "keywords": [
-                  "Sentry"
-                ]
-              },
-              {
-                "target": "self",
-                "atk": 0,
-                "hp": 0,
-                "subMode": "damage_mod",
-                "damageModKind": "reduce_all",
-                "damageModValue": 1
-              }
-            ],
+            "aura": {
+              "target": "self",
+              "atk": 0,
+              "hp": 0,
+              "subMode": "damage_mod",
+              "damageModKind": "reduce_all",
+              "damageModValue": 1
+            },
             "text": "Gain Sentry. Take 1 less damage.",
             "textDisplayOnly": true
           },
@@ -99,17 +105,17 @@
             "target": "self",
             "atk": 0,
             "hp": 0,
-            "keywords": [
-              "Sentry"
-            ]
+            "subMode": "damage_mod",
+            "damageModKind": "reduce_all",
+            "damageModValue": 1
           },
           "grantedAura": {
             "target": "self",
             "atk": 0,
             "hp": 0,
-            "keywords": [
-              "Sentry"
-            ]
+            "subMode": "damage_mod",
+            "damageModKind": "reduce_all",
+            "damageModValue": 1
           }
         }
       ],
@@ -158,265 +164,53 @@
       "triggerBatchMode": "per_batch"
     }
   ],
+  "effect": "You can place 2 Living Rune units from your hand to your reserve. When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Passive) Gain Sentry - (Passive) Take less 1 damage. When this card leaves the battlefield, you must add all Living Rune units from your reserve that were placed by this card's effect to your hand.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1qfqmji:2414",
+    "abilitiesHash": "t4dj8:2784",
     "nodes": [
-      {
-        "id": "arr_ev",
-        "kind": "event",
-        "x": 40,
-        "y": 40,
-        "data": {
-          "abilityId": "azuria_arrival_1",
-          "category": "Arrival",
-          "text": "You can place 2 Living Rune units from your hand to your reserve."
-        }
-      },
-      {
-        "id": "arr_pick",
-        "kind": "ui_prompt",
-        "x": 380,
-        "y": 40,
-        "data": {
-          "promptMode": "search",
-          "fromZone": "HAND",
-          "fromZones": [
-            "HAND"
-          ],
-          "filterType": "unit",
-          "filterGroup": "Living Rune",
-          "amountExpr": "2",
-          "countMode": "up_to",
-          "upTo": true,
-          "canSkip": true,
-          "title": "Place up to 2 Living Rune unit(s) into Reserve"
-        }
-      },
-      {
-        "id": "arr_mv",
-        "kind": "action",
-        "x": 740,
-        "y": 40,
-        "data": {
-          "actionType": "move_zone",
-          "target": "searched_cards",
-          "toZone": "RESERVE"
-        }
-      },
-      {
-        "id": "res_ev",
-        "kind": "event",
-        "x": 40,
-        "y": 420,
-        "data": {
-          "abilityId": "azuria_passive_2",
-          "category": "Passive",
-          "trigger": "ZoneTransfer",
-          "triggerToZone": "RESERVE",
-          "triggerCausedByGroup": "Living Rune",
-          "triggerCausedByType": "unit",
-          "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Passive) Gain Sentry - (Passive) Take less 1 damage."
-        }
-      },
-      {
-        "id": "res_grant",
-        "kind": "action",
-        "x": 380,
-        "y": 420,
-        "data": {
-          "actionType": "grant_ability",
-          "grantMode": "grant",
-          "duration": "until_source_leaves_zone",
-          "grantedCategory": "Passive",
-          "grantedTrigger": ""
-        }
-      },
-      {
-        "id": "res_gev",
-        "kind": "event",
-        "x": 740,
-        "y": 420,
-        "data": {
-          "category": "Passive",
-          "text": "Gain Sentry. Take 1 less damage."
-        }
-      },
-      {
-        "id": "res_sentry",
-        "kind": "aura",
-        "x": 1060,
-        "y": 380,
-        "data": {
-          "subMode": "stat_keyword",
-          "target": "self",
-          "keywords": [
-            "Sentry"
-          ]
-        }
-      },
-      {
-        "id": "res_red",
-        "kind": "aura",
-        "x": 1420,
-        "y": 380,
-        "data": {
-          "subMode": "damage_mod",
-          "damageModValue": 1
-        }
-      },
-      {
-        "id": "uniq_ev",
-        "kind": "event",
-        "x": 40,
-        "y": 760,
-        "data": {
-          "abilityId": "azuria_unique_3",
-          "category": "Unique",
-          "trigger": "ZoneTransfer",
-          "triggerFromZone": "BATTLEFIELD",
-          "triggerToZone": "ANY",
-          "text": "When this card leaves the battlefield, you must add all Living Rune units from your reserve that were placed by this card's effect to your hand."
-        }
-      },
-      {
-        "id": "uniq_prov",
-        "kind": "filter",
-        "x": 40,
-        "y": 960,
-        "data": {
-          "filterOp": "provenance"
-        }
-      },
-      {
-        "id": "uniq_grp",
-        "kind": "filter",
-        "x": 320,
-        "y": 960,
-        "data": {
-          "filterOp": "group",
-          "group": "Living Rune"
-        }
-      },
-      {
-        "id": "uniq_typ",
-        "kind": "filter",
-        "x": 600,
-        "y": 960,
-        "data": {
-          "filterOp": "type"
-        }
-      },
-      {
-        "id": "uniq_pool",
-        "kind": "search_pool",
-        "x": 1160,
-        "y": 960,
-        "data": {
-          "fromZone": "RESERVE",
-          "fromZones": [
-            "RESERVE"
-          ]
-        }
-      },
-      {
-        "id": "uniq_mv",
-        "kind": "action",
-        "x": 440,
-        "y": 760,
-        "data": {
-          "actionType": "move_zone",
-          "toZone": "HAND"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"azuria_arrival_1","useRequirePin":true}},
+      {"id":"n1","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","toZone":"RESERVE","reserveSlotMode":"ask"}},
+      {"id":"n2","kind":"event","data":{"category":"Passive","trigger":"ZoneTransfer","triggerToZone":"RESERVE","abilityId":"azuria_passive_2","triggerCausedByGroup":"Living Rune","triggerCausedByType":"unit"}},
+      {"id":"res_grant","kind":"action","data":{"actionType":"grant_ability","grantMode":"grant","grantedCategory":"Passive","grantedTrigger":"","duration":"until_source_leaves_zone"}},
+      {"id":"n3","kind":"event","data":{"category":"Passive","text":"Gain Sentry. Take 1 less damage."}},
+      {"id":"n4","kind":"aura","data":{"subMode":"damage_mod","target":"self","damageModValue":1,"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n5","kind":"event","data":{"category":"Unique","trigger":"ZoneTransfer","triggerFromZone":"BATTLEFIELD","triggerToZone":"ANY","abilityId":"azuria_unique_3"}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"provenance"}},
+      {"id":"n7","kind":"filter","data":{"filterOp":"group","group":"Living Rune"}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n9","kind":"search_pool","data":{"fromZone":"RESERVE","fromZones":["RESERVE"]}},
+      {"id":"n10","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}},
+      {"id":"n11","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":"2","fromZone":"HAND","fromZones":["HAND"],"id":"sec_my9jylfo_0_sll","mode":"search","countMode":"exact","exactCount":true,"maxCount":"2"}]}},
+      {"id":"n12","kind":"search_pool","data":{"fromZone":"HAND","fromZones":["HAND"]}},
+      {"id":"n13","kind":"target_read","data":{"readVariant":"value"}},
+      {"id":"n14","kind":"cond_compare","data":{"op":">=","right":"2"}},
+      {"id":"n15","kind":"action","data":{"actionType":"add_status","status":"Sentry"}}
     ],
     "edges": [
-      {
-        "from": "arr_ev",
-        "fp": "execOut",
-        "to": "arr_pick",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "arr_pick",
-        "fp": "execOut",
-        "to": "arr_mv",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "arr_pick",
-        "fp": "targetOut",
-        "to": "arr_mv",
-        "tp": "targetIn"
-      },
-      {
-        "from": "res_ev",
-        "fp": "execOut",
-        "to": "res_grant",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "res_ev",
-        "fp": "sourceOut",
-        "to": "res_grant",
-        "tp": "targetIn"
-      },
-      {
-        "from": "res_grant",
-        "fp": "grantOut",
-        "to": "res_gev",
-        "tp": "grantIn",
-        "exec": 1
-      },
-      {
-        "from": "res_gev",
-        "fp": "execOut",
-        "to": "res_sentry",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "res_sentry",
-        "fp": "execOut",
-        "to": "res_red",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "uniq_prov",
-        "fp": "filterOut",
-        "to": "uniq_grp",
-        "tp": "filterIn"
-      },
-      {
-        "from": "uniq_grp",
-        "fp": "filterOut",
-        "to": "uniq_typ",
-        "tp": "filterIn"
-      },
-      {
-        "from": "uniq_typ",
-        "fp": "filterOut",
-        "to": "uniq_pool",
-        "tp": "filterIn"
-      },
-      {
-        "from": "uniq_ev",
-        "fp": "execOut",
-        "to": "uniq_mv",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "uniq_pool",
-        "fp": "targetOut",
-        "to": "uniq_mv",
-        "tp": "targetIn"
-      }
+      ["res_grant","grantOut","n3","grantIn",1],
+      ["n7","filterOut","n8","filterIn"],
+      ["n5","execOut","n10","execIn",1],
+      ["n9","targetOut","n10","targetIn"],
+      ["n11","execOut","n1","execIn",1],
+      ["n11","targetOut","n1","targetIn"],
+      ["n0","execOut","n11","execIn",1],
+      ["n8","filterOut","n6","filterIn"],
+      ["n6","filterOut","n9","filterIn"],
+      ["n8","filterOut","n12","filterIn"],
+      ["n12","targetOut","n11","targetIn"],
+      ["n12","targetOut","n13","targetIn"],
+      ["n13","varOut","n14","leftIn"],
+      ["n14","boolOut","n0","condIn"],
+      ["n2","execOut","n15","execIn",1],
+      ["n2","sourceOut","n15","targetIn"],
+      ["n15","execOut","res_grant","execIn",1],
+      ["n2","sourceOut","res_grant","targetIn"],
+      ["n3","execOut","n4","execIn",1]
     ]
   },
-  "effect": "You can place 2 Living Rune units from your hand to your reserve. When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Passive) Gain Sentry - (Passive) Take less 1 damage. When this card leaves the battlefield, you must add all Living Rune units from your reserve that were placed by this card's effect to your hand."
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Celestine"}},"p":{"hp":20,"g":4,"h":["Celestine","Rosalie","Trainee Warrior"],"rs":["Celestine","Rosalie"],"sy":["Trainee Warrior","Berserker"],"d":["Celestine","Rosalie","Rubina","Opaline"]},"e":{"hp":25},"in":{"og":1,"ps":[0]}}
+  }
 }

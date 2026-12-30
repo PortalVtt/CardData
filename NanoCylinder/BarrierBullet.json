@@ -30,130 +30,55 @@
     {
       "id": "barrier_bullet_reaction_2",
       "type": "Reaction",
-      "trigger": "ReserveToScrapyard",
+      "trigger": "SentToVoid",
       "textDisplayOnly": true,
-      "zone_move": {
-        "from": "Reserve"
-      },
       "run": [
         {
-          "action": "modify_damage_taken",
-          "target": "any_ally",
-          "delta": -999,
-          "damageKind": "all",
-          "duration": "turn"
+          "action": "grant_ability",
+          "target": "action_source",
+          "duration": "turn",
+          "granted_category": "Reaction",
+          "granted_trigger": "BeforeDamage",
+          "granted_text": "Innate: When this card takes damage, reduce the damage to 0 and remove this effect.",
+          "granted_ability": {
+            "id": "barrier_granted",
+            "type": "Reaction",
+            "flags": [
+              "Innate"
+            ],
+            "trigger": "BeforeDamage",
+            "autoRemoveAfterResolve": true,
+            "run": [
+              {
+                "action": "reduce_pending_damage",
+                "mode": "all"
+              }
+            ]
+          }
         }
       ],
-      "text": "Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, give it the following effect until the end of the turn. - (Reaction) Innate: When this card takes damage, reduce the damage to 0 and remove this effect."
+      "text": "Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, give it the following effect until the end of the turn. - (Reaction) Innate: When this card takes damage, reduce the damage to 0 and remove this effect.",
+      "triggerCausedByMode": "group",
+      "triggerCausedByGroup": "Nano Cylinder",
+      "triggerCausedByType": "unit"
     },
     {
       "id": "barrier_bullet_passive_3",
       "type": "Passive",
-      "text": "Reserve: Move this card to the leftmost as possible."
+      "text": "Reserve: Move this card to the leftmost as possible.",
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "leftmostReserve": true
+        }
+      }
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "47u2mp:893",
-    "nodes": [
-      {
-        "id": "event_mxgt26k3_73600",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "barrier_bullet_play_1",
-          "category": "Play",
-          "text": "Place this card to your reserve, then perform another Act immediately."
-        }
-      },
-      {
-        "id": "action_mxgt26k3_73601",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "RESERVE",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "action_mxgt26k3_73603",
-        "kind": "action",
-        "x": 800,
-        "y": 80,
-        "data": {
-          "actionType": "extra_act",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgt26k3_73605",
-        "kind": "event",
-        "x": 32,
-        "y": 448,
-        "data": {
-          "abilityId": "barrier_bullet_reaction_2",
-          "category": "Reaction",
-          "trigger": "ReserveToScrapyard",
-          "fromZone": "Reserve",
-          "triggerSourceGroup": "Nano Cylinder",
-          "text": "Place this card to your reserve, then perform another Act immediately.\n(Passive) Reserve: Move this card to the leftmost as possible.\n(Reaction) Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, give it the following effect until the end of the turn.\n- (Reaction) Innate: When this card takes damage, reduce the damage to 0 and remove this effect."
-        }
-      },
-      {
-        "id": "action_mxgt26k3_73606",
-        "kind": "action",
-        "x": 416,
-        "y": 432,
-        "data": {
-          "actionType": "modify_damage_taken",
-          "target": "any_ally",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "delta": "-999"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgt26k3_73600",
-        "fp": "execOut",
-        "to": "action_mxgt26k3_73601",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt26k3_73601",
-        "fp": "execOut",
-        "to": "action_mxgt26k3_73603",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt26k3_73605",
-        "fp": "execOut",
-        "to": "action_mxgt26k3_73606",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Place this card to your reserve, then perform another Act immediately. Reserve: Move this card to the leftmost as possible. Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, give it the following effect until the end of the turn. - (Reaction) Innate: When this card takes damage, reduce the damage to 0 and remove this effect."
 }

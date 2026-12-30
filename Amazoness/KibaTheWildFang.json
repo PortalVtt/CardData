@@ -10,24 +10,91 @@
   },
   "stats": {
     "atk": 4,
-    "hp": 5
+    "hp": 4
   },
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/14215216872140154724/4CBFC642C76419F5A6C512BD75378CB255F2A5E8/",
   "abilities": [
     {
       "id": "kiba_the_wild_fang_arrival_1",
       "type": "Arrival",
-      "text": "Create 1 random Amazoness \"Totem\". Deploy it."
+      "text": "Create 1 random Amazoness \"Totem\". Deploy it.",
+      "run": [
+        {
+          "action": "create_token",
+          "selection_mode": "random",
+          "token_mode": "tokens_only",
+          "create_pool": {
+            "token_mode": "tokens_only",
+            "random": true,
+            "group": "Amazoness",
+            "name": "Totem"
+          },
+          "group": "Amazoness",
+          "subtype": "Totem",
+          "pool_filter": {
+            "group": "Amazoness",
+            "name": "Totem"
+          },
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ]
     },
     {
       "id": "kiba_the_wild_fang_reaction_2",
       "type": "Reaction",
-      "text": "If an Amazoness \"Totem\" is replaced by an Amazoness \"Totem\", destroy an enemy card in this lane."
+      "text": "If an Amazoness \"Totem\" is replaced by an Amazoness \"Totem\", destroy an enemy card in this lane.",
+      "trigger": "CardDestroyed",
+      "triggerDestroyScope": "any",
+      "triggerDestroyCause": "replace",
+      "triggerFilterSide": "any",
+      "triggerFilter": {
+        "group": "Amazoness",
+        "name": "Totem",
+        "type": "field"
+      },
+      "require": "contains(context.replaced_by_group, 'Amazoness') and contains(context.replaced_by_name, 'Totem')",
+      "run": [
+        {
+          "action": "destroy",
+          "target": "enemy_in_lane"
+        }
+      ]
     },
     {
       "id": "kiba_the_wild_fang_passive_3",
       "type": "Passive",
-      "text": "While this card is in the same lane as Amazoness \"Totem\", it can't be destroyed or voided by other card effects."
+      "text": "While this card is in the same lane as Amazoness \"Totem\", it can't be destroyed or voided by other card effects.",
+      "aura": [
+        {
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
+          "subMode": "restriction_immunity",
+          "activeIf": "target_count('json:{\"select\":\"any_field\",\"group\":\"Amazoness\",\"name\":\"Totem\",\"lane_filter\":[{\"kind\":\"same_lane\"}]}') >= 1",
+          "restrictions": {
+            "cannotBeDestroyed": true,
+            "cannotBeDestroyedScope": "other"
+          }
+        },
+        {
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
+          "subMode": "restriction_immunity",
+          "activeIf": "target_count('json:{\"select\":\"any_field\",\"group\":\"Amazoness\",\"name\":\"Totem\",\"lane_filter\":[{\"kind\":\"same_lane\"}]}') >= 1",
+          "restrictions": {
+            "cannotBeVoided": true,
+            "cannotBeVoidedScope": "other"
+          }
+        }
+      ]
     }
   ],
   "effect": "Create 1 random Amazoness \"Totem\". Deploy it. If an Amazoness \"Totem\" is replaced by an Amazoness \"Totem\", destroy an enemy card in this lane. While this card is in the same lane as Amazoness \"Totem\", it can't be destroyed or voided by other card effects."

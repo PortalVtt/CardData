@@ -16,48 +16,54 @@
     {
       "id": "sumire_action_1",
       "type": "Action",
-      "textDisplayOnly": true,
       "pay": {
         "discard": 1,
         "forced": true
       },
+      "text": "Card(1): Add a Miko Blessing card isn't Sumire from your SY to your hand.",
       "run": [
         {
           "action": "search",
           "from_zone": "SCRAPYARD",
-          "to_zone": "NONE",
+          "to_zone": "HAND",
           "value": 1,
           "search_pool": {
-            "group": "Miko Blessing"
+            "group": "Miko Blessing",
+            "exclude_names": [
+              "Sumire"
+            ]
           }
-        },
-        {
-          "action": "move_zone",
-          "target": "searched_cards",
-          "to_zone": "HAND"
         }
-      ],
-      "text": "Card(1): Add a Miko Blessing card isn't Sumire from your SY to your hand."
+      ]
     },
     {
       "id": "sumire_reaction_2",
       "type": "Reaction",
       "trigger": "Deploy",
-      "textDisplayOnly": true,
+      "triggerFilterSide": "any",
+      "triggerFilter": {
+        "rules": [
+          {
+            "kind": "property",
+            "field": "ability_category",
+            "op": "==",
+            "value": "arrival"
+          }
+        ]
+      },
+      "text": "When a card that has an (Arrival) effect is deployed, draw a card.",
       "run": [
         {
           "action": "draw",
           "player": "self",
           "value": 1
         }
-      ],
-      "text": "When a card that has an (Arrival) effect is deployed, draw a card."
+      ]
     },
     {
-      "id": "sumire_passive_3",
-      "type": "Passive",
-      "textDisplayOnly": true,
-      "require": "board.ally.has_arrival_unit",
+      "id": "sumire_unique_3",
+      "type": "Unique",
+      "text": "While you have at least 1 allied card that has an (Arrival) effect, negate all effects of this card.",
       "aura": {
         "target": "self",
         "atk": 0,
@@ -66,177 +72,8 @@
         "negateScope": "category",
         "negateCategory": "All",
         "activeIf": "board.ally.has_arrival_unit"
-      },
-      "text": "While you have at least 1 allied card that has an (Arrival) effect, negate all effects of this card."
-    },
-    {
-      "id": "sumire_unique_4",
-      "type": "Unique",
-      "text": "While you have at least 1 allied card that has an (Arrival) effect, negate all effects of this card."
+      }
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "gfvvnc:984",
-    "nodes": [
-      {
-        "id": "event_mxgt1xgl_71760",
-        "kind": "event",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "abilityId": "sumire_action_1",
-          "category": "Action",
-          "text": "(Action) Card(1): Add a Miko Blessing card isn't Sumire from your SY to your hand."
-        }
-      },
-      {
-        "id": "pay_mxgt1xgl_71761",
-        "kind": "pay",
-        "x": 416,
-        "y": 48,
-        "data": {
-          "costType": "discard",
-          "amount": 1
-        }
-      },
-      {
-        "id": "action_mxgt1xgl_71763",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Miko Blessing",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt1xgl_71765",
-        "kind": "action",
-        "x": 1184,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "event_mxgt1xgl_71768",
-        "kind": "event",
-        "x": 32,
-        "y": 448,
-        "data": {
-          "abilityId": "sumire_reaction_2",
-          "category": "Reaction",
-          "trigger": "Deploy",
-          "text": "(Reaction) When a card that has an (Arrival) effect is deployed, draw a card."
-        }
-      },
-      {
-        "id": "action_mxgt1xgl_71769",
-        "kind": "action",
-        "x": 416,
-        "y": 496,
-        "data": {
-          "actionType": "draw",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgt1xgl_71771",
-        "kind": "event",
-        "x": 32,
-        "y": 880,
-        "data": {
-          "abilityId": "sumire_passive_3",
-          "category": "Passive",
-          "text": "(Unique) While you have at least 1 allied card that has  an (Arrival) effect, negate all effects of this card."
-        }
-      },
-      {
-        "id": "aura_mxgt1xgl_71772",
-        "kind": "aura",
-        "x": 416,
-        "y": 960,
-        "data": {
-          "subMode": "negate_ability",
-          "target": "self",
-          "negateCategory": "All"
-        }
-      },
-      {
-        "id": "cond_check_mxgt1xgm_71774",
-        "kind": "cond_check",
-        "x": 32,
-        "y": 1136,
-        "data": {
-          "checkKind": "custom_expr",
-          "count": 1,
-          "customExpr": "board.ally.has_arrival_unit"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgt1xgl_71760",
-        "fp": "execOut",
-        "to": "pay_mxgt1xgl_71761",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgt1xgl_71761",
-        "fp": "execOut",
-        "to": "action_mxgt1xgl_71763",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt1xgl_71763",
-        "fp": "execOut",
-        "to": "action_mxgt1xgl_71765",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt1xgl_71763",
-        "fp": "targetOut",
-        "to": "action_mxgt1xgl_71765",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgt1xgl_71768",
-        "fp": "execOut",
-        "to": "action_mxgt1xgl_71769",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt1xgl_71771",
-        "fp": "execOut",
-        "to": "aura_mxgt1xgl_71772",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_check_mxgt1xgm_71774",
-        "fp": "boolOut",
-        "to": "aura_mxgt1xgl_71772",
-        "tp": "condIn"
-      }
-    ]
-  },
   "effect": "Card(1): Add a Miko Blessing card isn't Sumire from your SY to your hand. When a card that has an (Arrival) effect is deployed, draw a card. While you have at least 1 allied card that has an (Arrival) effect, negate all effects of this card."
 }

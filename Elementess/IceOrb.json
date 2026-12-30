@@ -50,108 +50,27 @@
     {
       "id": "ice_orb_unique_3",
       "type": "Unique",
-      "text": "Whenever you have more than 3 Elementess \"Orb\" support in your reserve, you must void them until you have 3."
+      "text": "Whenever you have more than 3 Elementess \"Orb\" support in your reserve, you must void them until you have 3.",
+      "trigger": "StateWatch",
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "require": "target_count('json:{\"select\":\"all_ally_reserve\",\"group\":\"Elementess\",\"name\":\"Orb\",\"type\":\"support\"}') > 3",
+      "run": [
+        {
+          "action": "move_zone",
+          "target": {
+            "select": "all_ally_reserve",
+            "group": "Elementess",
+            "name": "Orb",
+            "type": "support",
+            "pick_policy": "player",
+            "limit": "target_count('json:{\"select\":\"all_ally_reserve\",\"group\":\"Elementess\",\"name\":\"Orb\",\"type\":\"support\"}') - 3"
+          },
+          "to_zone": "VOID"
+        }
+      ]
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "oe5v86:516",
-    "nodes": [
-      {
-        "id": "event_mxgsp0va_44740",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "ice_orb_play_1",
-          "category": "Play",
-          "text": "Place this card to your reserve."
-        }
-      },
-      {
-        "id": "action_mxgsp0va_44741",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "RESERVE",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "event_mxgsp0va_44743",
-        "kind": "event",
-        "x": 32,
-        "y": 528,
-        "data": {
-          "abilityId": "ice_orb_passive_2",
-          "category": "Passive",
-          "fromZone": "Reserve",
-          "text": "(Passive) Reserve: While this card is on your reserve, all allied Elementess units gain +0/+1"
-        }
-      },
-      {
-        "id": "aura_mxgsp0va_44744",
-        "kind": "aura",
-        "x": 416,
-        "y": 464,
-        "data": {
-          "subMode": "stat_keyword",
-          "atk": 0,
-          "hp": 1
-        }
-      },
-      {
-        "id": "action_mxgsp0va_44746",
-        "kind": "action",
-        "x": 800,
-        "y": 432,
-        "data": {
-          "actionType": "buff",
-          "target": "all_allies",
-          "atk": 0,
-          "hp": 1,
-          "duration": "turn",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgsp0va_44740",
-        "fp": "execOut",
-        "to": "action_mxgsp0va_44741",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgsp0va_44743",
-        "fp": "execOut",
-        "to": "aura_mxgsp0va_44744",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "aura_mxgsp0va_44744",
-        "fp": "execOut",
-        "to": "action_mxgsp0va_44746",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Place this card to your reserve. Reserve: While this card is on your reserve, all allied Elementess units gain +0/+1 Whenever you have more than 3 Elementess \"Orb\" support in your reserve, you must void them until you have 3."
 }

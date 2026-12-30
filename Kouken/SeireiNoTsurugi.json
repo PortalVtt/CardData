@@ -16,20 +16,51 @@
       "run": [
         {
           "action": "choice",
-          "prompt": "Choose an ability effect:",
+          "prompt": "Activate 1 of the following effects:",
           "pick_count": 1,
-          "optionLabels": [
-            "Add cost 1 Kouken unit from Deck to hand",
-            "Allied unit gains +0/+1 (if Kouken, draw 1)"
-          ],
           "options": [
             {
               "label": "Add cost 1 Kouken unit from Deck to hand",
-              "effects": []
+              "run": [
+                {
+                  "action": "search",
+                  "from_zone": "DECK",
+                  "to_zone": "HAND",
+                  "value": 1,
+                  "search_pool": {
+                    "group": "Kouken",
+                    "type": "unit",
+                    "min_cost": 1,
+                    "max_cost": 1
+                  }
+                }
+              ]
             },
             {
               "label": "Allied unit gains +0/+1 (if Kouken, draw 1)",
-              "effects": []
+              "run": [
+                {
+                  "action": "buff",
+                  "target": {
+                    "select": "any_ally",
+                    "type": "unit",
+                    "pick_policy": "player"
+                  },
+                  "atk": 0,
+                  "hp": 1,
+                  "permanent": true
+                },
+                {
+                  "if": "target_count('json:{\"select\":\"last_target\",\"group\":\"Kouken\"}') >= 1",
+                  "then": [
+                    {
+                      "action": "draw",
+                      "player": "self",
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -37,45 +68,5 @@
       "text": "Activate 1 of the following effects. - Add a Kouken unit that cost 1 from your Deck to your hand. - Target an allied unit, it gains +0/+1. If it's Kouken unit, draw a card."
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "3j98yl:576",
-    "nodes": [
-      {
-        "id": "event_mxgsvqfu_57813",
-        "kind": "event",
-        "x": 32,
-        "y": 64,
-        "data": {
-          "abilityId": "seirei_play_1",
-          "category": "Play",
-          "text": "Activate 1 of the following effects. - Add a Kouken unit that cost 1 from your Deck to your hand. - Target an allied unit, it gains +0/+1. If it's Kouken unit, draw a card."
-        }
-      },
-      {
-        "id": "control_choice_mxgsvqfu_57814",
-        "kind": "control_choice",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "pickCount": 1,
-          "prompt": "Choose an ability effect:",
-          "optionLabels": [
-            "Add cost 1 Kouken unit from Deck to hand",
-            "Allied unit gains +0/+1 (if Kouken, draw 1)"
-          ]
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgsvqfu_57813",
-        "fp": "execOut",
-        "to": "control_choice_mxgsvqfu_57814",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Activate 1 of the following effects. - Add a Kouken unit that cost 1 from your Deck to your hand. - Target an allied unit, it gains +0/+1. If it's Kouken unit, draw a card."
 }

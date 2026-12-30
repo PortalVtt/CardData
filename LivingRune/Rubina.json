@@ -15,109 +15,13 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16690749382353382130/B6EB71A0ED5AD396C30EDD77C8811142126A08FF/",
   "abilities": [
     {
-      "id": "rubina_arrival_1",
-      "type": "Arrival",
-      "textDisplayOnly": true,
-      "ui_steps": [
-        {
-          "id": "arr_pick",
-          "mode": "search",
-          "canSkip": true,
-          "optional": true,
-          "title": "Place up to 1 Living Rune unit(s) into Reserve",
-          "amountExpr": 1,
-          "minCount": 0,
-          "countMode": "up_to",
-          "upTo": true,
-          "fromZone": "HAND",
-          "fromZones": [
-            "HAND",
-            "SCRAPYARD"
-          ],
-          "searchPool": {
-            "type": "unit",
-            "group": "Living Rune"
-          }
-        }
-      ],
-      "run": [
-        {
-          "action": "search",
-          "step_id": "arr_pick",
-          "from_zone": "HAND",
-          "from_zones": [
-            "HAND",
-            "SCRAPYARD"
-          ],
-          "to_zone": "NONE",
-          "value": 1,
-          "count_mode": "up_to",
-          "up_to": true,
-          "search_pool": {
-            "type": "unit",
-            "group": "Living Rune"
-          }
-        },
-        {
-          "action": "move_zone",
-          "target": "search_step:arr_pick",
-          "to_zone": "RESERVE"
-        }
-      ],
-      "text": "You can place a Living Rune unit from your hand or your SY to your reserve."
-    },
-    {
-      "id": "rubina_passive_2",
-      "type": "Passive",
-      "trigger": "ZoneTransfer",
-      "textDisplayOnly": true,
-      "run": [
-        {
-          "action": "grant_ability",
-          "target": "action_source",
-          "duration": "until_source_leaves_zone",
-          "granted_category": "Action",
-          "granted_ability": {
-            "id": "granted_res-grant_action_1",
-            "type": "Action",
-            "flags": [
-              "Innate",
-              "Instant"
-            ],
-            "run": [
-              {
-                "action": "damage",
-                "target": "enemy_in_lane",
-                "value": 1
-              }
-            ],
-            "text": "Deal 1 damage to an enemy card in this lane.",
-            "textDisplayOnly": true
-          },
-          "granted_text": "Deal 1 damage to an enemy card in this lane.",
-          "run": [
-            {
-              "action": "damage",
-              "target": "enemy_in_lane",
-              "value": 1
-            }
-          ]
-        }
-      ],
-      "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Action) Innate,Instant: Deal 1 damage to an enemy card in this lane.",
-      "triggerZoneScope": "self",
-      "triggerFromZone": "ANY",
-      "triggerToZone": "RESERVE",
-      "triggerBatchMode": "per_batch",
-      "triggerCausedByMode": "group",
-      "triggerCausedByGroup": "Living Rune",
-      "triggerCausedByType": "unit"
-    },
-    {
       "id": "rubina_unique_3",
       "type": "Unique",
       "trigger": "ZoneTransfer",
-      "textDisplayOnly": true,
+      "triggerZoneScope": "self",
+      "triggerFromZone": "BATTLEFIELD",
+      "triggerToZone": "ANY",
+      "triggerBatchMode": "per_batch",
       "ui_steps": [
         {
           "id": "uniq_pick",
@@ -174,288 +78,218 @@
         },
         {
           "action": "move_zone",
-          "target": "search_step:uniq_pick",
+          "target": "searched_cards",
           "to_zone": "SCRAPYARD"
         }
       ],
       "text": "When this card leaves the battlefield, you must send a Living Rune unit from your reserve that was placed by this card's effect into your SY.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "rubina_arrival_1",
+      "type": "Arrival",
+      "require": "target_count('json:{\"select\":\"zone_pool\",\"from_owner\":\"self\",\"from_zones\":[\"SCRAPYARD\",\"HAND\"],\"search_pool\":{\"type\":\"unit\",\"group\":\"Living Rune\"}}') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_my8tcp7z_0_fw4",
+          "mode": "search",
+          "amountExpr": 1,
+          "exactCount": true,
+          "targetSelector": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "SCRAPYARD",
+              "HAND"
+            ],
+            "search_pool": {
+              "type": "unit",
+              "group": "Living Rune"
+            }
+          },
+          "fromZone": "WIRED"
+        }
+      ],
+      "run": [
+        {
+          "action": "search",
+          "step_id": "sec_my8tcp7z_0_fw4",
+          "from_zone": "WIRED",
+          "target": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "SCRAPYARD",
+              "HAND"
+            ],
+            "search_pool": {
+              "type": "unit",
+              "group": "Living Rune"
+            }
+          },
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "RESERVE",
+          "reserve_slot_mode": "ask"
+        }
+      ],
+      "text": "You can place a Living Rune unit from your hand or your SY to your reserve.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "rubina_passive_2",
+      "type": "Passive",
+      "trigger": "ZoneTransfer",
       "triggerZoneScope": "self",
-      "triggerFromZone": "BATTLEFIELD",
-      "triggerToZone": "ANY",
-      "triggerBatchMode": "per_batch"
+      "triggerFromZone": "ANY",
+      "triggerToZone": "RESERVE",
+      "triggerBatchMode": "per_batch",
+      "triggerCausedByMode": "group",
+      "triggerCausedByGroup": "Living Rune",
+      "triggerCausedByType": "unit",
+      "run": [
+        {
+          "action": "grant_ability",
+          "target": "action_source",
+          "duration": "until_source_leaves_zone",
+          "granted_category": "Action",
+          "granted_ability": {
+            "id": "granted_res-grant_action_1",
+            "type": "Action",
+            "flags": [
+              "Innate",
+              "Instant"
+            ],
+            "require": "target_count('json:{\"select\":\"all_enemies\",\"lane_filter\":[{\"kind\":\"same_lane\"}],\"target_spec\":{\"scope\":{\"side\":\"enemy\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"relative_slots\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1",
+            "run": [
+              {
+                "action": "damage",
+                "target": {
+                  "select": "all_enemies",
+                  "lane_filter": [
+                    {
+                      "kind": "same_lane"
+                    }
+                  ],
+                  "target_spec": {
+                    "scope": {
+                      "side": "enemy",
+                      "kinds": [
+                        "unit",
+                        "building"
+                      ],
+                      "zones": [
+                        "board"
+                      ]
+                    },
+                    "lane": {
+                      "kind": "relative_slots"
+                    },
+                    "filter": {},
+                    "pick": {
+                      "policy": "all"
+                    },
+                    "order": {}
+                  }
+                },
+                "value": 1
+              }
+            ],
+            "text": "Deal 1 damage to an enemy card in this lane.",
+            "textDisplayOnly": true
+          },
+          "granted_text": "Deal 1 damage to an enemy card in this lane.",
+          "run": [
+            {
+              "action": "damage",
+              "target": {
+                "select": "all_enemies",
+                "lane_filter": [
+                  {
+                    "kind": "same_lane"
+                  }
+                ],
+                "target_spec": {
+                  "scope": {
+                    "side": "enemy",
+                    "kinds": [
+                      "unit",
+                      "building"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "relative_slots"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "all"
+                  },
+                  "order": {}
+                }
+              },
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Action) Innate,Instant: Deal 1 damage to an enemy card in this lane.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "18d0n4l:2827",
+    "abilitiesHash": "1bd72uh:3755",
     "nodes": [
-      {
-        "id": "arr_ev",
-        "kind": "event",
-        "x": 40,
-        "y": 40,
-        "data": {
-          "abilityId": "rubina_arrival_1",
-          "category": "Arrival",
-          "text": "You can place a Living Rune unit from your hand or your SY to your reserve."
-        }
-      },
-      {
-        "id": "arr_pick",
-        "kind": "ui_prompt",
-        "x": 380,
-        "y": 40,
-        "data": {
-          "promptMode": "search",
-          "fromZone": "HAND",
-          "fromZones": [
-            "HAND",
-            "SCRAPYARD"
-          ],
-          "filterType": "unit",
-          "filterGroup": "Living Rune",
-          "amountExpr": "1",
-          "countMode": "up_to",
-          "upTo": true,
-          "canSkip": true,
-          "title": "Place up to 1 Living Rune unit(s) into Reserve"
-        }
-      },
-      {
-        "id": "arr_mv",
-        "kind": "action",
-        "x": 740,
-        "y": 40,
-        "data": {
-          "actionType": "move_zone",
-          "target": "searched_cards",
-          "toZone": "RESERVE"
-        }
-      },
-      {
-        "id": "res_ev",
-        "kind": "event",
-        "x": 40,
-        "y": 420,
-        "data": {
-          "abilityId": "rubina_passive_2",
-          "category": "Passive",
-          "trigger": "ZoneTransfer",
-          "triggerToZone": "RESERVE",
-          "triggerCausedByGroup": "Living Rune",
-          "triggerCausedByType": "unit",
-          "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Action) Innate,Instant: Deal 1 damage to an enemy card in this lane."
-        }
-      },
-      {
-        "id": "res_grant",
-        "kind": "action",
-        "x": 380,
-        "y": 420,
-        "data": {
-          "actionType": "grant_ability",
-          "grantMode": "grant",
-          "duration": "until_source_leaves_zone",
-          "grantedCategory": "Action",
-          "grantedTrigger": ""
-        }
-      },
-      {
-        "id": "res_gev",
-        "kind": "event",
-        "x": 740,
-        "y": 420,
-        "data": {
-          "category": "Action",
-          "flags": [
-            "Innate",
-            "Instant"
-          ],
-          "text": "Deal 1 damage to an enemy card in this lane."
-        }
-      },
-      {
-        "id": "res_dmg",
-        "kind": "action",
-        "x": 1060,
-        "y": 420,
-        "data": {
-          "actionType": "damage",
-          "value": 1
-        }
-      },
-      {
-        "id": "uniq_ev",
-        "kind": "event",
-        "x": 40,
-        "y": 760,
-        "data": {
-          "abilityId": "rubina_unique_3",
-          "category": "Unique",
-          "trigger": "ZoneTransfer",
-          "triggerFromZone": "BATTLEFIELD",
-          "triggerToZone": "ANY",
-          "text": "When this card leaves the battlefield, you must send a Living Rune unit from your reserve that was placed by this card's effect into your SY."
-        }
-      },
-      {
-        "id": "uniq_prov",
-        "kind": "filter",
-        "x": 40,
-        "y": 960,
-        "data": {
-          "filterOp": "provenance"
-        }
-      },
-      {
-        "id": "uniq_grp",
-        "kind": "filter",
-        "x": 320,
-        "y": 960,
-        "data": {
-          "filterOp": "group",
-          "group": "Living Rune"
-        }
-      },
-      {
-        "id": "uniq_typ",
-        "kind": "filter",
-        "x": 600,
-        "y": 960,
-        "data": {
-          "filterOp": "type"
-        }
-      },
-      {
-        "id": "uniq_pool",
-        "kind": "search_pool",
-        "x": 1160,
-        "y": 960,
-        "data": {
-          "fromZone": "RESERVE",
-          "fromZones": [
-            "RESERVE"
-          ]
-        }
-      },
-      {
-        "id": "uniq_pick",
-        "kind": "ui_prompt",
-        "x": 440,
-        "y": 760,
-        "data": {
-          "promptMode": "search",
-          "fromZone": "WIRED",
-          "amountExpr": "1",
-          "countMode": "exact",
-          "exactCount": true,
-          "title": "Send 1 Living Rune to SY"
-        }
-      },
-      {
-        "id": "uniq_act1",
-        "kind": "action",
-        "x": 860,
-        "y": 760,
-        "data": {
-          "actionType": "move_zone",
-          "toZone": "SCRAPYARD"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"rubina_arrival_1","useRequirePin":true}},
+      {"id":"n1","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","toZone":"RESERVE","reserveSlotMode":"ask"}},
+      {"id":"n2","kind":"event","data":{"category":"Passive","trigger":"ZoneTransfer","triggerToZone":"RESERVE","abilityId":"rubina_passive_2","triggerCausedByGroup":"Living Rune","triggerCausedByType":"unit","triggerCausedByMode":"group"}},
+      {"id":"res_grant","kind":"action","data":{"actionType":"grant_ability","grantMode":"grant","grantedCategory":"Action","grantedTrigger":"","duration":"until_source_leaves_zone"}},
+      {"id":"n3","kind":"event","data":{"category":"Action","flags":["Innate","Instant"],"text":"Deal 1 damage to an enemy card in this lane."}},
+      {"id":"n4","kind":"action","data":{"actionType":"damage","value":1}},
+      {"id":"n5","kind":"event","data":{"category":"Unique","trigger":"ZoneTransfer","triggerFromZone":"BATTLEFIELD","triggerToZone":"ANY","abilityId":"rubina_unique_3"}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"provenance"}},
+      {"id":"n7","kind":"filter","data":{"filterOp":"group","group":"Living Rune"}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n9","kind":"search_pool","data":{"fromZone":"RESERVE","fromZones":["RESERVE"]}},
+      {"id":"uniq_pick","kind":"ui_prompt","data":{"promptMode":"search","fromZone":"WIRED","amountExpr":"1","countMode":"exact","exactCount":true,"title":"Send 1 Living Rune to SY"}},
+      {"id":"n10","kind":"action","data":{"actionType":"move_zone","toZone":"SCRAPYARD"}},
+      {"id":"n11","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"id":"sec_my8tcp7z_0_fw4","mode":"search"}]}},
+      {"id":"n12","kind":"search_pool","data":{"fromZone":"SCRAPYARD","fromZones":["SCRAPYARD","HAND"]}},
+      {"id":"n13","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n14","kind":"target_select","data":{"targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"lane":{"kind":"relative_slots"},"pick":{"policy":"all"}}}},
+      {"id":"n15","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
+      {"id":"n16","kind":"target_read","data":{"readVariant":"value"}}
     ],
     "edges": [
-      {
-        "from": "arr_ev",
-        "fp": "execOut",
-        "to": "arr_pick",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "arr_pick",
-        "fp": "execOut",
-        "to": "arr_mv",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "arr_pick",
-        "fp": "targetOut",
-        "to": "arr_mv",
-        "tp": "targetIn"
-      },
-      {
-        "from": "res_ev",
-        "fp": "execOut",
-        "to": "res_grant",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "res_ev",
-        "fp": "sourceOut",
-        "to": "res_grant",
-        "tp": "targetIn"
-      },
-      {
-        "from": "res_grant",
-        "fp": "grantOut",
-        "to": "res_gev",
-        "tp": "grantIn",
-        "exec": 1
-      },
-      {
-        "from": "res_gev",
-        "fp": "execOut",
-        "to": "res_dmg",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "uniq_prov",
-        "fp": "filterOut",
-        "to": "uniq_grp",
-        "tp": "filterIn"
-      },
-      {
-        "from": "uniq_grp",
-        "fp": "filterOut",
-        "to": "uniq_typ",
-        "tp": "filterIn"
-      },
-      {
-        "from": "uniq_typ",
-        "fp": "filterOut",
-        "to": "uniq_pool",
-        "tp": "filterIn"
-      },
-      {
-        "from": "uniq_ev",
-        "fp": "execOut",
-        "to": "uniq_pick",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "uniq_pool",
-        "fp": "targetOut",
-        "to": "uniq_pick",
-        "tp": "targetIn"
-      },
-      {
-        "from": "uniq_pick",
-        "fp": "execOut",
-        "to": "uniq_act1",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "uniq_pick",
-        "fp": "targetOut",
-        "to": "uniq_act1",
-        "tp": "targetIn"
-      }
+      ["n2","execOut","res_grant","execIn",1],
+      ["n2","sourceOut","res_grant","targetIn"],
+      ["res_grant","grantOut","n3","grantIn",1],
+      ["n3","execOut","n4","execIn",1],
+      ["n7","filterOut","n8","filterIn"],
+      ["n5","execOut","uniq_pick","execIn",1],
+      ["n9","targetOut","uniq_pick","targetIn"],
+      ["uniq_pick","execOut","n10","execIn",1],
+      ["uniq_pick","targetOut","n10","targetIn"],
+      ["n0","execOut","n11","execIn",1],
+      ["n11","execOut","n1","execIn",1],
+      ["n12","targetOut","n11","targetIn"],
+      ["n11","targetOut","n1","targetIn"],
+      ["n8","filterOut","n6","filterIn"],
+      ["n6","filterOut","n9","filterIn"],
+      ["n8","filterOut","n12","filterIn"],
+      ["n13","boolOut","n0","condIn"],
+      ["n14","targetOut","n4","targetIn"],
+      ["n14","targetOut","n15","targetIn"],
+      ["n15","boolOut","n3","condIn"],
+      ["n12","targetOut","n16","targetIn"],
+      ["n16","varOut","n13","leftIn"]
     ]
-  },
-  "effect": "You can place a Living Rune unit from your hand or your SY to your reserve. When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Action) Innate,Instant: Deal 1 damage to an enemy card in this lane. When this card leaves the battlefield, you must send a Living Rune unit from your reserve that was placed by this card's effect into your SY."
+  }
 }

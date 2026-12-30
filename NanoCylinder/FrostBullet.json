@@ -30,132 +30,60 @@
     {
       "id": "frost_bullet_reaction_2",
       "type": "Reaction",
-      "trigger": "ReserveToScrapyard",
+      "trigger": "SentToVoid",
       "textDisplayOnly": true,
-      "zone_move": {
-        "from": "Reserve"
-      },
       "run": [
         {
-          "action": "buff",
-          "target": "any_enemy",
-          "atk": -1,
-          "hp": -1,
-          "duration": "turn"
+          "action": "grant_ability",
+          "target": "action_source",
+          "duration": "next_strike",
+          "granted_category": "Unique",
+          "granted_trigger": "Strike(Clash)",
+          "granted_text": "Strike(Clash): Attacked enemy, gains -1/-1 and is can't move until the end of the next turn.",
+          "granted_ability": {
+            "id": "frost_granted",
+            "type": "Unique",
+            "trigger": "Strike(Clash)",
+            "run": [
+              {
+                "action": "buff",
+                "target": "enemy_in_lane",
+                "atk": -1,
+                "hp": -1,
+                "permanent": true
+              },
+              {
+                "action": "add_status",
+                "target": "enemy_in_lane",
+                "status": "CannotMove",
+                "duration": "next_turn"
+              }
+            ]
+          }
         }
       ],
-      "text": "Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, give it the following effect until the end of the next strike. - (Unique) Strike(Clash): Attacked enemy, gains -1/-1 and is can't move until the end of the next turn."
+      "text": "Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, give it the following effect until the end of the next strike. - (Unique) Strike(Clash): Attacked enemy, gains -1/-1 and is can't move until the end of the next turn.",
+      "triggerCausedByMode": "group",
+      "triggerCausedByGroup": "Nano Cylinder",
+      "triggerCausedByType": "unit"
     },
     {
       "id": "frost_bullet_passive_3",
       "type": "Passive",
-      "text": "Reserve: Move this card to the leftmost as possible."
+      "text": "Reserve: Move this card to the leftmost as possible.",
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "leftmostReserve": true
+        }
+      }
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "hrqusk:874",
-    "nodes": [
-      {
-        "id": "event_mxgt22av_72701",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "frost_bullet_play_1",
-          "category": "Play",
-          "text": "Place this card to your reserve, then perform another Act immediately."
-        }
-      },
-      {
-        "id": "action_mxgt22av_72702",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "RESERVE",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "action_mxgt22av_72704",
-        "kind": "action",
-        "x": 800,
-        "y": 80,
-        "data": {
-          "actionType": "extra_act",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgt22av_72706",
-        "kind": "event",
-        "x": 32,
-        "y": 528,
-        "data": {
-          "abilityId": "frost_bullet_reaction_2",
-          "category": "Reaction",
-          "trigger": "ReserveToScrapyard",
-          "fromZone": "Reserve",
-          "triggerSourceGroup": "Nano Cylinder",
-          "text": "Place this card to your reserve, then perform another Act immediately.\n(Passive) Reserve: Move this card to the leftmost as possible.\n(Reaction) Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, give it the following effect until the end of the next strike.\n- (Unique) Strike(Clash): Attacked enemy, gains -1/-1 and is can't move until the end of the next turn."
-        }
-      },
-      {
-        "id": "action_mxgt22av_72707",
-        "kind": "action",
-        "x": 416,
-        "y": 432,
-        "data": {
-          "actionType": "buff",
-          "target": "any_enemy",
-          "atk": -1,
-          "hp": -1,
-          "duration": "turn",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgt22av_72701",
-        "fp": "execOut",
-        "to": "action_mxgt22av_72702",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt22av_72702",
-        "fp": "execOut",
-        "to": "action_mxgt22av_72704",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt22av_72706",
-        "fp": "execOut",
-        "to": "action_mxgt22av_72707",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Place this card to your reserve, then perform another Act immediately. Reserve: Move this card to the leftmost as possible. Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, give it the following effect until the end of the next strike. - (Unique) Strike(Clash): Attacked enemy, gains -1/-1 and is can't move until the end of the next turn."
 }

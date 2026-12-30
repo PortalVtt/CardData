@@ -14,22 +14,7 @@
       "id": "gatling_turret_platform_play_1",
       "type": "Play",
       "textDisplayOnly": true,
-      "require": "board.ally.count_name('Gun Turret Platform') >= 1",
       "run": [
-        {
-          "action": "search",
-          "from_zone": "RESERVE",
-          "to_zone": "NONE",
-          "value": 1,
-          "search_pool": {
-            "name": "Gun Turret Platform"
-          }
-        },
-        {
-          "action": "move_zone",
-          "target": "searched_cards",
-          "to_zone": "SCRAPYARD"
-        },
         {
           "action": "move_zone",
           "target": "self",
@@ -41,199 +26,67 @@
     },
     {
       "id": "gatling_turret_platform_reaction_2",
-      "type": "Reaction",
-      "trigger": "Strike(Before)",
+      "type": "Unique",
+      "trigger": "Ignite",
       "textDisplayOnly": true,
       "run": [
         {
           "action": "damage",
-          "target": "enemy_in_lane_and_adjacent",
+          "target": "any_enemy",
+          "value": 1
+        },
+        {
+          "action": "damage",
+          "target": {
+            "select": "all_enemies",
+            "lane_filter": [
+              {
+                "kind": "adjacent",
+                "refTarget": "last_target"
+              }
+            ]
+          },
           "value": 1
         }
       ],
-      "text": "Ignite: Deal 1 damage to an enemy card, then deal 1 damage all to enemy cards in the adjacent lane of it."
-    },
-    {
-      "id": "gatling_turret_platform_unique_3",
-      "type": "Unique",
-      "text": "Ignite: Deal 1 damage to an enemy card, then deal 1 damage all to enemy cards in the adjacent lane of it."
+      "text": "Ignite: Deal 1 damage to an enemy card, then deal 1 damage all to enemy cards in the adjacent lane of it.",
+      "zone_move": {
+        "from": "Reserve"
+      }
     },
     {
       "id": "gatling_turret_platform_unique_4",
       "type": "Unique",
-      "text": "This card can only be placed in your reserve by replacing a Gun Turret Platform from your reserve (send it to SY)."
+      "text": "This card can only be placed in your reserve by replacing a Gun Turret Platform from your reserve (send it to SY).",
+      "aura": {
+        "target": "self",
+        "subMode": "entry_rule",
+        "entry": {
+          "rule": "must_replace",
+          "zone": "reserve",
+          "pool": {
+            "name": "Gun Turret Platform"
+          }
+        }
+      }
     },
     {
       "id": "gatling_turret_platform_passive_5",
       "type": "Passive",
-      "text": "Reserve: Move this card to the leftmost as possible."
+      "text": "Reserve: Move this card to the leftmost as possible.",
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "leftmostReserve": true
+        }
+      }
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "noml35:854",
-    "nodes": [
-      {
-        "id": "event_mxgt0g6p_63652",
-        "kind": "event",
-        "x": 800,
-        "y": 96,
-        "data": {
-          "abilityId": "gatling_turret_platform_play_1",
-          "category": "Play",
-          "text": "(Unique) This card can only be placed in your reserve by replacing a Gun Turret Platform from your reserve (send it to SY).",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "cond_compare_mxgt0g6p_63653",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 96,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "let_var_mxgt0g6p_63655",
-        "kind": "let_var",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "builderMode": "raw",
-          "leftOperand": "source.atk",
-          "mathOp": "none",
-          "rightOperand": "1",
-          "scaleOperand": "2",
-          "formula": "board.ally.count_name('Gun Turret Platform')"
-        }
-      },
-      {
-        "id": "action_mxgt0g6p_63657",
-        "kind": "action",
-        "x": 1184,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "RESERVE",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolNameContains": "Gun Turret Platform",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt0g6p_63659",
-        "kind": "action",
-        "x": 1568,
-        "y": 48,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "RESERVE",
-          "toZone": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "action_mxgt0g6p_63662",
-        "kind": "action",
-        "x": 1952,
-        "y": 48,
-        "data": {
-          "actionType": "move_zone",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "RESERVE",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "event_mxgt0g6p_63664",
-        "kind": "event",
-        "x": 32,
-        "y": 480,
-        "data": {
-          "abilityId": "gatling_turret_platform_reaction_2",
-          "category": "Reaction",
-          "trigger": "Strike(Before)",
-          "text": "(Unique) Ignite: Deal 1 damage to an enemy card, then deal 1 damage all to enemy cards in the adjacent lane of it."
-        }
-      },
-      {
-        "id": "action_mxgt0g6p_63665",
-        "kind": "action",
-        "x": 416,
-        "y": 448,
-        "data": {
-          "actionType": "damage",
-          "target": "enemy_in_lane_and_adjacent",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "cond_compare_mxgt0g6p_63653",
-        "fp": "boolOut",
-        "to": "event_mxgt0g6p_63652",
-        "tp": "condIn"
-      },
-      {
-        "from": "let_var_mxgt0g6p_63655",
-        "fp": "varOut",
-        "to": "cond_compare_mxgt0g6p_63653",
-        "tp": "leftIn"
-      },
-      {
-        "from": "event_mxgt0g6p_63652",
-        "fp": "execOut",
-        "to": "action_mxgt0g6p_63657",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt0g6p_63657",
-        "fp": "execOut",
-        "to": "action_mxgt0g6p_63659",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt0g6p_63657",
-        "fp": "targetOut",
-        "to": "action_mxgt0g6p_63659",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgt0g6p_63659",
-        "fp": "execOut",
-        "to": "action_mxgt0g6p_63662",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt0g6p_63664",
-        "fp": "execOut",
-        "to": "action_mxgt0g6p_63665",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Ignite: Deal 1 damage to an enemy card, then deal 1 damage all to enemy cards in the adjacent lane of it. This card can only be placed in your reserve by replacing a Gun Turret Platform from your reserve (send it to SY). Reserve: Move this card to the leftmost as possible."
 }

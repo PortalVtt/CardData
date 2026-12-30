@@ -36,9 +36,38 @@
       },
       "run": [
         {
-          "action": "add_status",
-          "target": "any_ally",
-          "status": "Haste"
+          "action": "snapshot_data",
+          "snapshot_mode": "target_stats",
+          "target": {
+            "select": "any_ally",
+            "type": "unit",
+            "group": "Elementess",
+            "pick_policy": "player"
+          },
+          "metric": "atk",
+          "snapshot_key": "bolt_orb_t"
+        },
+        {
+          "if": "target_count('json:{\"select\":\"last_target\",\"rules\":[{\"kind\":\"keyword\",\"keyword\":\"Haste\"}]}') >= 1",
+          "then": [
+            {
+              "action": "remove_status",
+              "target": "last_target",
+              "status": "Haste"
+            },
+            {
+              "action": "add_status",
+              "target": "last_target",
+              "status": "Flash"
+            }
+          ],
+          "else": [
+            {
+              "action": "add_status",
+              "target": "last_target",
+              "status": "Haste"
+            }
+          ]
         }
       ],
       "text": "Reserve,Instant: Target an allied Elementess unit, it gains Haste. If it already has Haste , remove It's Haste , then gains Flash instead."
@@ -46,91 +75,27 @@
     {
       "id": "bolt_orb_unique_3",
       "type": "Unique",
-      "text": "Whenever you have more than 3 Elementess \"Orb\" support in your reserve, you must void them until you have 3."
+      "text": "Whenever you have more than 3 Elementess \"Orb\" support in your reserve, you must void them until you have 3.",
+      "trigger": "StateWatch",
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "require": "target_count('json:{\"select\":\"all_ally_reserve\",\"group\":\"Elementess\",\"name\":\"Orb\",\"type\":\"support\"}') > 3",
+      "run": [
+        {
+          "action": "move_zone",
+          "target": {
+            "select": "all_ally_reserve",
+            "group": "Elementess",
+            "name": "Orb",
+            "type": "support",
+            "pick_policy": "player",
+            "limit": "target_count('json:{\"select\":\"all_ally_reserve\",\"group\":\"Elementess\",\"name\":\"Orb\",\"type\":\"support\"}') - 3"
+          },
+          "to_zone": "VOID"
+        }
+      ]
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "1x8gblk:532",
-    "nodes": [
-      {
-        "id": "event_mxgsp0gq_44688",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "bolt_orb_play_1",
-          "category": "Play",
-          "text": "Place this card to your reserve."
-        }
-      },
-      {
-        "id": "action_mxgsp0gq_44689",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "RESERVE",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "event_mxgsp0gq_44691",
-        "kind": "event",
-        "x": 32,
-        "y": 448,
-        "data": {
-          "abilityId": "bolt_orb_action_2",
-          "category": "Action",
-          "flags": [
-            "Instant"
-          ],
-          "fromZone": "Reserve",
-          "text": "(Action) Reserve,Instant: Target an allied Elementess unit, it gains Haste. If it already has Haste , remove It's Haste , then gains Flash instead."
-        }
-      },
-      {
-        "id": "action_mxgsp0gq_44692",
-        "kind": "action",
-        "x": 416,
-        "y": 432,
-        "data": {
-          "actionType": "add_status",
-          "target": "any_ally",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgsp0gq_44688",
-        "fp": "execOut",
-        "to": "action_mxgsp0gq_44689",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgsp0gq_44691",
-        "fp": "execOut",
-        "to": "action_mxgsp0gq_44692",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Place this card to your reserve. Reserve,Instant: Target an allied Elementess unit, it gains Haste. If it already has Haste , remove It's Haste , then gains Flash instead. Whenever you have more than 3 Elementess \"Orb\" support in your reserve, you must void them until you have 3."
 }

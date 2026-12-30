@@ -12,13 +12,17 @@
     {
       "id": "sky_reinforcement_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "require": "target_count('json:{\"select\":\"all_ally_hand\",\"group\":\"Iron Cross\",\"exclude_self\":true}') >= 1",
+      "text": "Reveal another Iron Cross card in your hand, then draw a card, and Cost(1): Add an Iron Cross card that isn't Sky Reinforcement from your Deck to your hand.",
       "run": [
         {
           "action": "reveal",
-          "reveal_source": "top_deck",
-          "pick_mode": "first",
-          "value": 1
+          "target": {
+            "select": "any_ally_hand",
+            "group": "Iron Cross",
+            "exclude_self": true,
+            "pick_policy": "player"
+          }
         },
         {
           "action": "draw",
@@ -27,109 +31,44 @@
         },
         {
           "action": "choice",
-          "prompt": "Choose an ability effect:",
+          "prompt": "Cost(1): Add an Iron Cross card from Deck?",
           "pick_count": 1,
-          "optionLabels": [
-            "Cost(1): Add Iron Cross card from Deck",
-            "Skip"
-          ],
           "options": [
             {
               "label": "Cost(1): Add Iron Cross card from Deck",
-              "effects": []
+              "run": [
+                {
+                  "action": "pay_cost",
+                  "cost_type": "regular",
+                  "value": 1
+                },
+                {
+                  "if": "context.pay_passed == 1",
+                  "then": [
+                    {
+                      "action": "search",
+                      "from_zone": "DECK",
+                      "to_zone": "HAND",
+                      "value": 1,
+                      "search_pool": {
+                        "group": "Iron Cross",
+                        "exclude_names": [
+                          "Sky Reinforcement"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
             },
             {
               "label": "Skip",
-              "effects": []
+              "run": []
             }
           ]
         }
-      ],
-      "text": "Reveal another Iron Cross card in your hand, then draw a card, and Cost(1): Add an Iron Cross card that isn't Sky Reinforcement from your Deck to your hand."
+      ]
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "hwyynm:610",
-    "nodes": [
-      {
-        "id": "event_mxgsvj6w_56860",
-        "kind": "event",
-        "x": 32,
-        "y": 64,
-        "data": {
-          "abilityId": "sky_reinforcement_play_1",
-          "category": "Play",
-          "text": "Reveal another Iron Cross card in your hand, then draw a card, and Cost(1): Add an Iron Cross card that isn't Sky Reinforcement from your Deck to your hand."
-        }
-      },
-      {
-        "id": "action_mxgsvj6w_56861",
-        "kind": "action",
-        "x": 416,
-        "y": 48,
-        "data": {
-          "actionType": "reveal",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsvj6w_56863",
-        "kind": "action",
-        "x": 800,
-        "y": 64,
-        "data": {
-          "actionType": "draw",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "control_choice_mxgsvj6w_56865",
-        "kind": "control_choice",
-        "x": 1184,
-        "y": 32,
-        "data": {
-          "pickCount": 1,
-          "prompt": "Choose an ability effect:",
-          "optionLabels": [
-            "Cost(1): Add Iron Cross card from Deck",
-            "Skip"
-          ]
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgsvj6w_56860",
-        "fp": "execOut",
-        "to": "action_mxgsvj6w_56861",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsvj6w_56861",
-        "fp": "execOut",
-        "to": "action_mxgsvj6w_56863",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsvj6w_56863",
-        "fp": "execOut",
-        "to": "control_choice_mxgsvj6w_56865",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Reveal another Iron Cross card in your hand, then draw a card, and Cost(1): Add an Iron Cross card that isn't Sky Reinforcement from your Deck to your hand."
 }

@@ -16,20 +16,30 @@
     {
       "id": "opaline_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
+      "require": "target_count('json:{\"select\":\"zone_pool\",\"from_owner\":\"self\",\"from_zones\":[\"HAND\"],\"search_pool\":{\"type\":\"unit\",\"group\":\"Living Rune\"}}') >= 2",
       "ui_steps": [
         {
-          "id": "arr_pick",
+          "id": "arr_pick_sec_0",
           "mode": "search",
           "canSkip": true,
           "optional": true,
-          "title": "Place up to 2 Living Rune unit(s) into Reserve",
+          "title": "Place 2 Living Rune units into Reserve",
           "amountExpr": 2,
-          "minCount": 0,
+          "minCount": 2,
           "maxCount": 2,
-          "countMode": "up_to",
-          "upTo": true,
-          "fromZone": "HAND",
+          "exactCount": true,
+          "targetSelector": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "HAND"
+            ],
+            "search_pool": {
+              "type": "unit",
+              "group": "Living Rune"
+            }
+          },
+          "fromZone": "WIRED",
           "searchPool": {
             "type": "unit",
             "group": "Living Rune"
@@ -39,12 +49,21 @@
       "run": [
         {
           "action": "search",
-          "step_id": "arr_pick",
-          "from_zone": "HAND",
+          "step_id": "arr_pick_sec_0",
+          "from_zone": "WIRED",
+          "target": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "HAND"
+            ],
+            "search_pool": {
+              "type": "unit",
+              "group": "Living Rune"
+            }
+          },
           "to_zone": "NONE",
           "value": 2,
-          "count_mode": "up_to",
-          "up_to": true,
           "search_pool": {
             "type": "unit",
             "group": "Living Rune"
@@ -53,7 +72,8 @@
         {
           "action": "move_zone",
           "target": "searched_cards",
-          "to_zone": "RESERVE"
+          "to_zone": "RESERVE",
+          "reserve_slot_mode": "ask"
         },
         {
           "action": "draw",
@@ -61,57 +81,37 @@
           "value": 2
         }
       ],
-      "text": "You can place 2 Living Rune units from your hand to your reserve then draw 2 cards."
+      "text": "You can place 2 Living Rune units from your hand to your reserve then draw 2 cards.",
+      "textDisplayOnly": true
     },
     {
       "id": "opaline_passive_2",
       "type": "Passive",
       "trigger": "ZoneTransfer",
-      "textDisplayOnly": true,
-      "run": [
-        {
-          "action": "grant_ability",
-          "target": "action_source",
-          "duration": "until_source_leaves_zone",
-          "granted_category": "Passive",
-          "granted_trigger": "OnGranted",
-          "granted_ability": {
-            "id": "granted_res-grant_passive_1",
-            "type": "Passive",
-            "autoRemoveAfterResolve": true,
-            "trigger": "OnGranted",
-            "run": [
-              {
-                "action": "recover_die",
-                "value": 1
-              }
-            ],
-            "text": "Immediately recover 1 die, then remove this effect.",
-            "textDisplayOnly": true
-          },
-          "granted_text": "Immediately recover 1 die, then remove this effect.",
-          "run": [
-            {
-              "action": "recover_die",
-              "value": 1
-            }
-          ]
-        }
-      ],
-      "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Passive) Immediately recover 1 die, then remove this effect.",
       "triggerZoneScope": "self",
       "triggerFromZone": "ANY",
       "triggerToZone": "RESERVE",
       "triggerBatchMode": "per_batch",
       "triggerCausedByMode": "group",
       "triggerCausedByGroup": "Living Rune",
-      "triggerCausedByType": "unit"
+      "triggerCausedByType": "unit",
+      "run": [
+        {
+          "action": "recover_die",
+          "value": 1
+        }
+      ],
+      "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Passive) Immediately recover 1 die, then remove this effect.",
+      "textDisplayOnly": true
     },
     {
       "id": "opaline_unique_3",
       "type": "Unique",
       "trigger": "ZoneTransfer",
-      "textDisplayOnly": true,
+      "triggerZoneScope": "self",
+      "triggerFromZone": "BATTLEFIELD",
+      "triggerToZone": "ANY",
+      "triggerBatchMode": "per_batch",
       "run": [
         {
           "action": "move_zone",
@@ -138,270 +138,49 @@
         }
       ],
       "text": "When this card leaves the battlefield, you must shuffle all Living Rune units from your reserve that were placed by this card's effect into your Deck.",
-      "triggerZoneScope": "self",
-      "triggerFromZone": "BATTLEFIELD",
-      "triggerToZone": "ANY",
-      "triggerBatchMode": "per_batch"
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1f8lzav:2409",
+    "abilitiesHash": "twsvhz:2353",
     "nodes": [
-      {
-        "id": "arr_ev",
-        "kind": "event",
-        "x": 40,
-        "y": 40,
-        "data": {
-          "abilityId": "opaline_arrival_1",
-          "category": "Arrival",
-          "text": "You can place 2 Living Rune units from your hand to your reserve then draw 2 cards."
-        }
-      },
-      {
-        "id": "arr_pick",
-        "kind": "ui_prompt",
-        "x": 380,
-        "y": 40,
-        "data": {
-          "promptMode": "search",
-          "fromZone": "HAND",
-          "fromZones": [
-            "HAND"
-          ],
-          "filterType": "unit",
-          "filterGroup": "Living Rune",
-          "amountExpr": "2",
-          "countMode": "up_to",
-          "upTo": true,
-          "canSkip": true,
-          "title": "Place up to 2 Living Rune unit(s) into Reserve"
-        }
-      },
-      {
-        "id": "arr_mv",
-        "kind": "action",
-        "x": 740,
-        "y": 40,
-        "data": {
-          "actionType": "move_zone",
-          "target": "searched_cards",
-          "toZone": "RESERVE"
-        }
-      },
-      {
-        "id": "arr_draw",
-        "kind": "action",
-        "x": 1080,
-        "y": 40,
-        "data": {
-          "actionType": "draw",
-          "value": 2
-        }
-      },
-      {
-        "id": "res_ev",
-        "kind": "event",
-        "x": 40,
-        "y": 420,
-        "data": {
-          "abilityId": "opaline_passive_2",
-          "category": "Passive",
-          "trigger": "ZoneTransfer",
-          "triggerToZone": "RESERVE",
-          "triggerCausedByGroup": "Living Rune",
-          "triggerCausedByType": "unit",
-          "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Passive) Immediately recover 1 die, then remove this effect."
-        }
-      },
-      {
-        "id": "res_grant",
-        "kind": "action",
-        "x": 380,
-        "y": 420,
-        "data": {
-          "actionType": "grant_ability",
-          "grantMode": "grant",
-          "duration": "until_source_leaves_zone",
-          "grantedCategory": "Passive",
-          "grantedTrigger": "OnGranted"
-        }
-      },
-      {
-        "id": "res_gev",
-        "kind": "event",
-        "x": 740,
-        "y": 420,
-        "data": {
-          "category": "Passive",
-          "trigger": "OnGranted",
-          "autoRemoveAfterResolve": true,
-          "text": "Immediately recover 1 die, then remove this effect."
-        }
-      },
-      {
-        "id": "res_rec",
-        "kind": "action",
-        "x": 1060,
-        "y": 420,
-        "data": {
-          "actionType": "recover_die",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "uniq_ev",
-        "kind": "event",
-        "x": 40,
-        "y": 760,
-        "data": {
-          "abilityId": "opaline_unique_3",
-          "category": "Unique",
-          "trigger": "ZoneTransfer",
-          "triggerFromZone": "BATTLEFIELD",
-          "triggerToZone": "ANY",
-          "text": "When this card leaves the battlefield, you must shuffle all Living Rune units from your reserve that were placed by this card's effect into your Deck."
-        }
-      },
-      {
-        "id": "uniq_prov",
-        "kind": "filter",
-        "x": 40,
-        "y": 960,
-        "data": {
-          "filterOp": "provenance"
-        }
-      },
-      {
-        "id": "uniq_grp",
-        "kind": "filter",
-        "x": 320,
-        "y": 960,
-        "data": {
-          "filterOp": "group",
-          "group": "Living Rune"
-        }
-      },
-      {
-        "id": "uniq_typ",
-        "kind": "filter",
-        "x": 600,
-        "y": 960,
-        "data": {
-          "filterOp": "type"
-        }
-      },
-      {
-        "id": "uniq_pool",
-        "kind": "search_pool",
-        "x": 1160,
-        "y": 960,
-        "data": {
-          "fromZone": "RESERVE",
-          "fromZones": [
-            "RESERVE"
-          ]
-        }
-      },
-      {
-        "id": "uniq_mv",
-        "kind": "action",
-        "x": 440,
-        "y": 760,
-        "data": {
-          "actionType": "move_zone",
-          "toZone": "DECK"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"opaline_arrival_1","useRequirePin":true}},
+      {"id":"arr_pick","kind":"ui_modal","data":{"modalAction":"open","title":"Place 2 Living Rune units into Reserve","sections":[{"title":"Place 2 Living Rune units into Reserve","optional":true,"amountExpr":"2","fromZone":"HAND","fromZones":["HAND"],"filterType":"unit","filterGroup":"Living Rune","id":"arr_pick_sec_0","mode":"search","countMode":"exact","canSkip":true,"minCount":2,"maxCount":2,"exactCount":true}],"useDynamicInputs":true}},
+      {"id":"n1","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","toZone":"RESERVE","reserveSlotMode":"ask"}},
+      {"id":"n2","kind":"action","data":{"actionType":"draw","value":2}},
+      {"id":"n3","kind":"event","data":{"category":"Passive","trigger":"ZoneTransfer","triggerToZone":"RESERVE","triggerCausedByMode":"group","abilityId":"opaline_passive_2","triggerCausedByGroup":"Living Rune","triggerCausedByType":"unit"}},
+      {"id":"n4","kind":"action","data":{"actionType":"recover_die","recoverMode":"recover_used"}},
+      {"id":"n5","kind":"event","data":{"category":"Unique","trigger":"ZoneTransfer","triggerFromZone":"BATTLEFIELD","triggerToZone":"ANY","abilityId":"opaline_unique_3"}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"provenance"}},
+      {"id":"n7","kind":"filter","data":{"filterOp":"group","group":"Living Rune"}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n9","kind":"search_pool","data":{"fromZone":"RESERVE","fromZones":["RESERVE"]}},
+      {"id":"n10","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}},
+      {"id":"n11","kind":"cond_compare","data":{"left":"target_count('transferred_cards')","op":">=","right":"2"}},
+      {"id":"n12","kind":"search_pool","data":{"fromZone":"HAND","fromZones":["HAND"]}},
+      {"id":"n13","kind":"target_read","data":{"readVariant":"value"}}
     ],
     "edges": [
-      {
-        "from": "arr_ev",
-        "fp": "execOut",
-        "to": "arr_pick",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "arr_pick",
-        "fp": "execOut",
-        "to": "arr_mv",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "arr_pick",
-        "fp": "targetOut",
-        "to": "arr_mv",
-        "tp": "targetIn"
-      },
-      {
-        "from": "arr_mv",
-        "fp": "execOut",
-        "to": "arr_draw",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "res_ev",
-        "fp": "execOut",
-        "to": "res_grant",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "res_ev",
-        "fp": "sourceOut",
-        "to": "res_grant",
-        "tp": "targetIn"
-      },
-      {
-        "from": "res_grant",
-        "fp": "grantOut",
-        "to": "res_gev",
-        "tp": "grantIn",
-        "exec": 1
-      },
-      {
-        "from": "res_gev",
-        "fp": "execOut",
-        "to": "res_rec",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "uniq_prov",
-        "fp": "filterOut",
-        "to": "uniq_grp",
-        "tp": "filterIn"
-      },
-      {
-        "from": "uniq_grp",
-        "fp": "filterOut",
-        "to": "uniq_typ",
-        "tp": "filterIn"
-      },
-      {
-        "from": "uniq_typ",
-        "fp": "filterOut",
-        "to": "uniq_pool",
-        "tp": "filterIn"
-      },
-      {
-        "from": "uniq_ev",
-        "fp": "execOut",
-        "to": "uniq_mv",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "uniq_pool",
-        "fp": "targetOut",
-        "to": "uniq_mv",
-        "tp": "targetIn"
-      }
+      ["n0","execOut","arr_pick","execIn",1],
+      ["arr_pick","execOut","n1","execIn",1],
+      ["arr_pick","targetOut","n1","targetIn"],
+      ["n7","filterOut","n8","filterIn"],
+      ["n5","execOut","n10","execIn",1],
+      ["n9","targetOut","n10","targetIn"],
+      ["n1","execOut","n2","execIn",1],
+      ["n12","targetOut","arr_pick","targetIn"],
+      ["n8","filterOut","n6","filterIn"],
+      ["n6","filterOut","n9","filterIn"],
+      ["n8","filterOut","n12","filterIn"],
+      ["n12","targetOut","n13","targetIn"],
+      ["n13","varOut","n11","leftIn"],
+      ["n11","boolOut","n0","condIn"],
+      ["n3","execOut","n4","execIn",1]
     ]
   },
-  "effect": "You can place 2 Living Rune units from your hand to your reserve then draw 2 cards. When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Passive) Immediately recover 1 die, then remove this effect. When this card leaves the battlefield, you must shuffle all Living Rune units from your reserve that were placed by this card's effect into your Deck."
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Celestine"}},"p":{"hp":20,"g":4,"h":["Celestine","Rosalie","Trainee Warrior"],"rs":["Celestine","Rosalie"],"sy":["Trainee Warrior","Berserker"],"d":["Celestine","Rosalie","Rubina","Azuria"]},"e":{"hp":25},"in":{"og":1,"ps":[0],"ep":1,"tc":{"triggeredCardName":"Celestine","triggeredSide":"player","triggeredLane":0,"fromZone":"SCRAPYARD","toZone":"DECK"}}}
+  }
 }

@@ -14,13 +14,15 @@
       "type": "Play",
       "textDisplayOnly": true,
       "pay": {
-        "cost": 1,
+        "cost": "X",
         "forced": true
       },
       "run": [
         {
           "action": "recover_die",
-          "value": "board.total_paid",
+          "recover_mode": "spend_unused",
+          "recoverMode": "spend_unused",
+          "value": "X",
           "player": "enemy",
           "target_player": "enemy"
         },
@@ -29,157 +31,21 @@
           "then": [
             {
               "action": "force_pass",
-              "target": "self"
+              "target": "enemy"
             }
           ]
         }
       ],
-      "text": "Cost(X): Move X enemy unused dice to the used dice zone. If the enemy has no unused dice, the enemy must declare PASS if possible."
+      "text": "Cost(X): Move X enemy unused dice to the used dice zone. If the enemy has no unused dice, the enemy must declare PASS if possible.",
+      "ui_steps": [
+        {
+          "id": "sleep_x",
+          "mode": "pay",
+          "costType": "X",
+          "amountExpr": "X"
+        }
+      ]
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "jh9bzj:437",
-    "nodes": [
-      {
-        "id": "event_mxgsoicy_41526",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "instant_sleep_play_1",
-          "category": "Play",
-          "text": "Cost(X): Move X enemy unused dice to the used dice zone. If the enemy has no unused dice, the enemy must declare PASS if possible."
-        }
-      },
-      {
-        "id": "pay_mxgsoicy_41527",
-        "kind": "pay",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "costType": "cost",
-          "amount": 1
-        }
-      },
-      {
-        "id": "action_mxgsoicy_41529",
-        "kind": "action",
-        "x": 800,
-        "y": 192,
-        "data": {
-          "actionType": "recover_die",
-          "value": "board.total_paid",
-          "player": "enemy",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "board_data_mxgsoicy_41531",
-        "kind": "board_data",
-        "x": 416,
-        "y": 368,
-        "data": {
-          "field": "board.total_paid"
-        }
-      },
-      {
-        "id": "control_if_mxgsoicy_41533",
-        "kind": "control_if",
-        "x": 1184,
-        "y": 400,
-        "data": {
-          "condition": "enemy_commander.unused_dice_count == 0"
-        }
-      },
-      {
-        "id": "cond_compare_mxgsoicy_41535",
-        "kind": "cond_compare",
-        "x": 800,
-        "y": 592,
-        "data": {
-          "left": "0",
-          "op": "==",
-          "right": "0"
-        }
-      },
-      {
-        "id": "board_data_mxgsoicy_41537",
-        "kind": "board_data",
-        "x": 416,
-        "y": 608,
-        "data": {
-          "field": "enemy_commander.unused_dice_count"
-        }
-      },
-      {
-        "id": "action_mxgsoicy_41539",
-        "kind": "action",
-        "x": 1568,
-        "y": 400,
-        "data": {
-          "actionType": "force_pass",
-          "target": "self",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgsoicy_41526",
-        "fp": "execOut",
-        "to": "pay_mxgsoicy_41527",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgsoicy_41527",
-        "fp": "execOut",
-        "to": "action_mxgsoicy_41529",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_mxgsoicy_41531",
-        "fp": "varOut",
-        "to": "action_mxgsoicy_41529",
-        "tp": "valIn"
-      },
-      {
-        "from": "action_mxgsoicy_41529",
-        "fp": "execOut",
-        "to": "control_if_mxgsoicy_41533",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgsoicy_41535",
-        "fp": "boolOut",
-        "to": "control_if_mxgsoicy_41533",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_mxgsoicy_41537",
-        "fp": "varOut",
-        "to": "cond_compare_mxgsoicy_41535",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_mxgsoicy_41533",
-        "fp": "thenOut",
-        "to": "action_mxgsoicy_41539",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Cost(X): Move X enemy unused dice to the used dice zone. If the enemy has no unused dice, the enemy must declare PASS if possible."
 }

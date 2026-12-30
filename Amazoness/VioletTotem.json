@@ -13,17 +13,48 @@
     {
       "id": "violet_totem_passive_1",
       "type": "Passive",
-      "text": "Whenever you have at least 3 allied Amazoness \"Totem\", an enemy unit in this lane can't strike and can't move on its own."
+      "text": "Whenever you have at least 3 allied Amazoness \"Totem\", an enemy unit in this lane can't strike and can't move on its own.",
+      "aura": {
+        "target": "enemy_in_lane",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "activeIf": "target_count('json:{\"select\":\"ally_fields\",\"group\":\"Amazoness\",\"name\":\"Totem\"}') >= 3",
+        "restrictions": {
+          "cannotStrike": true,
+          "cannotMove": true
+        }
+      }
     },
     {
       "id": "violet_totem_demise_2",
       "type": "Demise",
-      "text": "If this card is replaced by an Amazoness \"Totem\", negate all effects of an enemy unit in this lane until the end of the turn."
+      "require": "context.destroy_cause == 'replace' and contains(context.replaced_by_group, 'Amazoness') and contains(context.replaced_by_name, 'Totem')",
+      "text": "If this card is replaced by an Amazoness \"Totem\", negate all effects of an enemy unit in this lane until the end of the turn.",
+      "run": [
+        {
+          "action": "negate",
+          "target": "enemy_in_lane",
+          "duration": "turn"
+        }
+      ]
     },
     {
       "id": "violet_totem_unique_3",
       "type": "Unique",
-      "text": "Another field card can't be replaced with this card except Amazoness \"Totem\"."
+      "text": "Another field card can't be replaced with this card except Amazoness \"Totem\".",
+      "aura": {
+        "target": "self",
+        "subMode": "entry_rule",
+        "entry": {
+          "rule": "may_replace",
+          "zone": "battlefield",
+          "pool": {
+            "group": "Amazoness",
+            "name": "Totem"
+          }
+        }
+      }
     }
   ],
   "effect": "Whenever you have at least 3 allied Amazoness \"Totem\", an enemy unit in this lane can't strike and can't move on its own. If this card is replaced by an Amazoness \"Totem\", negate all effects of an enemy unit in this lane until the end of the turn. Another field card can't be replaced with this card except Amazoness \"Totem\"."

@@ -43,26 +43,9 @@
               "action": "move_zone",
               "target": {
                 "select": "any_ally",
-                "target_spec": {
-                  "scope": {
-                    "side": "ally",
-                    "kinds": [
-                      "unit"
-                    ],
-                    "zones": [
-                      "board"
-                    ]
-                  },
-                  "lane": {
-                    "kind": "any"
-                  },
-                  "filter": {},
-                  "pick": {
-                    "policy": "player",
-                    "count": 1
-                  },
-                  "order": {}
-                }
+                "type": "unit",
+                "name": "Gwyneth the Defender",
+                "pick_policy": "player"
               },
               "to_zone": "RESERVE",
               "to_side": "self"
@@ -78,192 +61,20 @@
           ]
         }
       ],
-      "text": "When this card is deployed from your hand, you must send an allied Gwyneth the Defender to your reserve. If you can't, add this card to your hand."
+      "text": "When this card is deployed from your hand, you must send an allied Gwyneth the Defender to your reserve. If you can't, add this card to your hand.",
+      "trigger": "Deploy",
+      "require": "self.deployed_from_hand"
     },
     {
       "id": "mecha_sylph_unique_3",
       "type": "Unique",
-      "text": "This card can be transformed into Sylph G Machina."
+      "text": "This card can be transformed into Sylph G Machina.",
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0
+      }
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "yy7q7p:894",
-    "nodes": [
-      {
-        "id": "event_mxgsv92z_55467",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "mecha_sylph_passive_1",
-          "category": "Passive",
-          "text": "(Passive) This card can't take more than 3 damage at a time."
-        }
-      },
-      {
-        "id": "aura_mxgsv92z_55468",
-        "kind": "aura",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "subMode": "damage_mod",
-          "damageModKind": "cap_damage",
-          "damageModValue": 3
-        }
-      },
-      {
-        "id": "event_mxgsv92z_55470",
-        "kind": "event",
-        "x": 32,
-        "y": 416,
-        "data": {
-          "abilityId": "mecha_sylph_unique_2",
-          "category": "Unique",
-          "text": "(Unique) When this card is deployed from your hand, you must send an allied Gwyneth the Defender to your reserve. If you can't, add this card to your hand."
-        }
-      },
-      {
-        "id": "control_if_mxgsv92z_55471",
-        "kind": "control_if",
-        "x": 800,
-        "y": 528,
-        "data": {
-          "condition": "board.ally.count_name('Gwyneth the Defender') >= 1"
-        }
-      },
-      {
-        "id": "cond_compare_mxgsv92z_55473",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 656,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "let_var_mxgsv92z_55475",
-        "kind": "let_var",
-        "x": 32,
-        "y": 672,
-        "data": {
-          "builderMode": "raw",
-          "leftOperand": "source.atk",
-          "mathOp": "none",
-          "rightOperand": "1",
-          "scaleOperand": "2",
-          "formula": "board.ally.count_name('Gwyneth the Defender')"
-        }
-      },
-      {
-        "id": "action_mxgsv92z_55477",
-        "kind": "action",
-        "x": 1216,
-        "y": 864,
-        "data": {
-          "actionType": "move_zone",
-          "target": "any_ally",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "RESERVE",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "target_select_mxgsv92z_55479",
-        "kind": "target_select",
-        "x": 800,
-        "y": 816,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "player",
-              "count": 1
-            }
-          }
-        }
-      },
-      {
-        "id": "action_mxgsv92z_55481",
-        "kind": "action",
-        "x": 1216,
-        "y": 480,
-        "data": {
-          "actionType": "move_zone",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgsv92z_55467",
-        "fp": "execOut",
-        "to": "aura_mxgsv92z_55468",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgsv92z_55470",
-        "fp": "execOut",
-        "to": "control_if_mxgsv92z_55471",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgsv92z_55473",
-        "fp": "boolOut",
-        "to": "control_if_mxgsv92z_55471",
-        "tp": "condIn"
-      },
-      {
-        "from": "let_var_mxgsv92z_55475",
-        "fp": "varOut",
-        "to": "cond_compare_mxgsv92z_55473",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_mxgsv92z_55471",
-        "fp": "thenOut",
-        "to": "action_mxgsv92z_55477",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_mxgsv92z_55479",
-        "fp": "targetOut",
-        "to": "action_mxgsv92z_55477",
-        "tp": "targetIn"
-      },
-      {
-        "from": "control_if_mxgsv92z_55471",
-        "fp": "elseOut",
-        "to": "action_mxgsv92z_55481",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "This card can't take more than 2 damage at a time. When this card is deployed from your hand, you must send an allied Gwyneth the Defender to your reserve. If you can't, add this card to your hand. This card can be transformed into Sylph G Machina."
 }

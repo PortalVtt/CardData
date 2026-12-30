@@ -13,17 +13,46 @@
     {
       "id": "red_totem_action_1",
       "type": "Action",
-      "text": "Instant: If you have at least 3 allied Amazoness \"Totem\", deal 2 damage to an enemy card in this lane."
+      "isInstant": true,
+      "require": "target_count('json:{\"select\":\"ally_fields\",\"group\":\"Amazoness\",\"name\":\"Totem\"}') >= 3",
+      "text": "Instant: If you have at least 3 allied Amazoness \"Totem\", deal 2 damage to an enemy card in this lane.",
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_in_lane",
+          "value": 2
+        }
+      ]
     },
     {
       "id": "red_totem_demise_2",
       "type": "Demise",
-      "text": "If this card is replaced by an Amazoness \"Totem\", deal 1 damage to an enemy card in this lane."
+      "require": "context.destroy_cause == 'replace' and contains(context.replaced_by_group, 'Amazoness') and contains(context.replaced_by_name, 'Totem')",
+      "text": "If this card is replaced by an Amazoness \"Totem\", deal 1 damage to an enemy card in this lane.",
+      "run": [
+        {
+          "action": "damage",
+          "target": "enemy_in_lane",
+          "value": 1
+        }
+      ]
     },
     {
       "id": "red_totem_unique_3",
       "type": "Unique",
-      "text": "Another field card can't be replaced with this card except Amazoness \"Totem\"."
+      "text": "Another field card can't be replaced with this card except Amazoness \"Totem\".",
+      "aura": {
+        "target": "self",
+        "subMode": "entry_rule",
+        "entry": {
+          "rule": "may_replace",
+          "zone": "battlefield",
+          "pool": {
+            "group": "Amazoness",
+            "name": "Totem"
+          }
+        }
+      }
     }
   ],
   "effect": "Instant: If you have at least 3 allied Amazoness \"Totem\", deal 2 damage to an enemy card in this lane. If this card is replaced by an Amazoness \"Totem\", deal 1 damage to an enemy card in this lane. Another field card can't be replaced with this card except Amazoness \"Totem\"."

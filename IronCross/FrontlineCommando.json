@@ -26,7 +26,7 @@
           "permanent": true
         }
       ],
-      "text": "Gain +1/+0 (Demise) During the battle phase, Cost(1): soft deploy this card not in the same lane as this card was destroyed during this phase and perform a strike without using an attack."
+      "text": "Gain +1/+0"
     },
     {
       "id": "frontline_commando_demise_2",
@@ -41,7 +41,12 @@
           "action": "deploy",
           "target": "self",
           "to_zone": "BATTLEFIELD",
-          "soft_deploy": true
+          "soft_deploy": true,
+          "lane_filter": [
+            {
+              "kind": "not_destroyed_this_phase"
+            }
+          ]
         },
         {
           "action": "config_strike",
@@ -49,7 +54,8 @@
           "strike_op": "immediate_strike"
         }
       ],
-      "text": "During the battle phase, Cost(1): soft deploy this card not in the same lane as this card was destroyed during this phase and perform a strike without using an attack."
+      "text": "During the battle phase, Cost(1): soft deploy this card not in the same lane as this card was destroyed during this phase and perform a strike without using an attack.",
+      "require": "board.phase == 'BATTLE'"
     },
     {
       "id": "frontline_commando_unique_3",
@@ -70,152 +76,5 @@
       "text": "You can't play or deploy any card from your hand except an Iron Cross card."
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "1lu8mf3:1009",
-    "nodes": [
-      {
-        "id": "event_mxgsvf53_56189",
-        "kind": "event",
-        "x": 32,
-        "y": 128,
-        "data": {
-          "abilityId": "frontline_commando_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Gain +1/+0"
-        }
-      },
-      {
-        "id": "action_mxgsvf53_56190",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "buff",
-          "atk": 1,
-          "hp": 0,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgsvf53_56192",
-        "kind": "event",
-        "x": 32,
-        "y": 560,
-        "data": {
-          "abilityId": "frontline_commando_demise_2",
-          "category": "Demise",
-          "text": "(Demise) During the battle phase, Cost(1): soft deploy this card not in the same lane as this card was destroyed during this phase and perform a strike without using an attack."
-        }
-      },
-      {
-        "id": "pay_mxgsvf53_56193",
-        "kind": "pay",
-        "x": 416,
-        "y": 512,
-        "data": {
-          "costType": "cost",
-          "amount": 1,
-          "optional": true
-        }
-      },
-      {
-        "id": "action_mxgsvf53_56195",
-        "kind": "action",
-        "x": 800,
-        "y": 528,
-        "data": {
-          "actionType": "deploy",
-          "deploySource": "self",
-          "stealMode": "hand_random",
-          "softDeploy": true,
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsvf53_56197",
-        "kind": "action",
-        "x": 1184,
-        "y": 528,
-        "data": {
-          "actionType": "config_strike",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "strikeOp": "immediate_strike"
-        }
-      },
-      {
-        "id": "event_mxgsvf53_56199",
-        "kind": "event",
-        "x": 32,
-        "y": 928,
-        "data": {
-          "abilityId": "frontline_commando_unique_3",
-          "category": "Unique",
-          "restrictGroup": "Iron Cross",
-          "text": "(Unique) You can't play or deploy any card from your hand except an Iron Cross card."
-        }
-      },
-      {
-        "id": "aura_mxgsvf53_56200",
-        "kind": "aura",
-        "x": 416,
-        "y": 896,
-        "data": {
-          "subMode": "hand_play_restriction",
-          "target": "self_commander",
-          "exceptGroups": "Iron Cross"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgsvf53_56189",
-        "fp": "execOut",
-        "to": "action_mxgsvf53_56190",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgsvf53_56192",
-        "fp": "execOut",
-        "to": "pay_mxgsvf53_56193",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgsvf53_56193",
-        "fp": "execOut",
-        "to": "action_mxgsvf53_56195",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsvf53_56195",
-        "fp": "execOut",
-        "to": "action_mxgsvf53_56197",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgsvf53_56199",
-        "fp": "execOut",
-        "to": "aura_mxgsvf53_56200",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Gain +1/+0 (Demise) During the battle phase, Cost(1): soft deploy this card not in the same lane as this card was destroyed during this phase and perform a strike without using an attack. You can't play or deploy any card from your hand except an Iron Cross card."
 }

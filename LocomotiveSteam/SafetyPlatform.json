@@ -14,22 +14,7 @@
       "id": "safety_platform_play_1",
       "type": "Play",
       "textDisplayOnly": true,
-      "require": "board.ally.count_name('Passenger Platform') >= 1",
       "run": [
-        {
-          "action": "search",
-          "from_zone": "RESERVE",
-          "to_zone": "NONE",
-          "value": 1,
-          "search_pool": {
-            "name": "Passenger Platform"
-          }
-        },
-        {
-          "action": "move_zone",
-          "target": "searched_cards",
-          "to_zone": "SCRAPYARD"
-        },
         {
           "action": "move_zone",
           "target": "self",
@@ -41,13 +26,17 @@
     },
     {
       "id": "safety_platform_reaction_2",
-      "type": "Reaction",
-      "trigger": "Strike(Before)",
+      "type": "Unique",
+      "trigger": "Ignite",
       "textDisplayOnly": true,
       "run": [
         {
           "action": "buff",
-          "target": "any_ally",
+          "target": {
+            "select": "any_ally",
+            "type": "unit",
+            "pick_policy": "player"
+          },
           "atk": 0,
           "hp": 2,
           "permanent": true
@@ -58,214 +47,44 @@
           "status": "Sentry"
         }
       ],
-      "text": "Ignite: Target an allied unit, it gains +0/+2. and Sentry"
-    },
-    {
-      "id": "safety_platform_unique_3",
-      "type": "Unique",
-      "text": "Ignite: Target an allied unit, it gains +0/+2. and Sentry"
+      "text": "Ignite: Target an allied unit, it gains +0/+2. and Sentry",
+      "zone_move": {
+        "from": "Reserve"
+      }
     },
     {
       "id": "safety_platform_unique_4",
       "type": "Unique",
-      "text": "This card can only be placed in your reserve by replacing a Passenger Platform from your reserve (send it to SY)."
+      "text": "This card can only be placed in your reserve by replacing a Passenger Platform from your reserve (send it to SY).",
+      "aura": {
+        "target": "self",
+        "subMode": "entry_rule",
+        "entry": {
+          "rule": "must_replace",
+          "zone": "reserve",
+          "pool": {
+            "name": "Passenger Platform"
+          }
+        }
+      }
     },
     {
       "id": "safety_platform_passive_5",
       "type": "Passive",
-      "text": "Reserve: Move this card to the leftmost as possible."
+      "text": "Reserve: Move this card to the leftmost as possible.",
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "leftmostReserve": true
+        }
+      }
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "12kl0g9:854",
-    "nodes": [
-      {
-        "id": "event_mxgt0iu8_64657",
-        "kind": "event",
-        "x": 800,
-        "y": 96,
-        "data": {
-          "abilityId": "safety_platform_play_1",
-          "category": "Play",
-          "text": "(Unique) This card can only be placed in your reserve by replacing a Passenger Platform from your reserve (send it to SY).",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "cond_compare_mxgt0iu8_64658",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 96,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "let_var_mxgt0iu8_64660",
-        "kind": "let_var",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "builderMode": "raw",
-          "leftOperand": "source.atk",
-          "mathOp": "none",
-          "rightOperand": "1",
-          "scaleOperand": "2",
-          "formula": "board.ally.count_name('Passenger Platform')"
-        }
-      },
-      {
-        "id": "action_mxgt0iu8_64662",
-        "kind": "action",
-        "x": 1184,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "RESERVE",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolNameContains": "Passenger Platform",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt0iu8_64664",
-        "kind": "action",
-        "x": 1568,
-        "y": 48,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "RESERVE",
-          "toZone": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "action_mxgt0iu8_64667",
-        "kind": "action",
-        "x": 1952,
-        "y": 48,
-        "data": {
-          "actionType": "move_zone",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "RESERVE",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "event_mxgt0iu8_64669",
-        "kind": "event",
-        "x": 32,
-        "y": 544,
-        "data": {
-          "abilityId": "safety_platform_reaction_2",
-          "category": "Reaction",
-          "trigger": "Strike(Before)",
-          "text": "(Unique) Ignite: Target an allied unit, it gains +0/+2. and Sentry"
-        }
-      },
-      {
-        "id": "action_mxgt0iu8_64670",
-        "kind": "action",
-        "x": 416,
-        "y": 448,
-        "data": {
-          "actionType": "buff",
-          "target": "any_ally",
-          "atk": 0,
-          "hp": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt0iu8_64672",
-        "kind": "action",
-        "x": 800,
-        "y": 512,
-        "data": {
-          "actionType": "add_status",
-          "target": "last_target",
-          "value": 1,
-          "status": "Sentry",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "cond_compare_mxgt0iu8_64658",
-        "fp": "boolOut",
-        "to": "event_mxgt0iu8_64657",
-        "tp": "condIn"
-      },
-      {
-        "from": "let_var_mxgt0iu8_64660",
-        "fp": "varOut",
-        "to": "cond_compare_mxgt0iu8_64658",
-        "tp": "leftIn"
-      },
-      {
-        "from": "event_mxgt0iu8_64657",
-        "fp": "execOut",
-        "to": "action_mxgt0iu8_64662",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt0iu8_64662",
-        "fp": "execOut",
-        "to": "action_mxgt0iu8_64664",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt0iu8_64662",
-        "fp": "targetOut",
-        "to": "action_mxgt0iu8_64664",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgt0iu8_64664",
-        "fp": "execOut",
-        "to": "action_mxgt0iu8_64667",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt0iu8_64669",
-        "fp": "execOut",
-        "to": "action_mxgt0iu8_64670",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt0iu8_64670",
-        "fp": "execOut",
-        "to": "action_mxgt0iu8_64672",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Ignite: Target an allied unit, it gains +0/+2. and Sentry This card can only be placed in your reserve by replacing a Passenger Platform from your reserve (send it to SY). Reserve: Move this card to the leftmost as possible."
 }

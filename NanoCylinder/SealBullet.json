@@ -30,128 +30,62 @@
     {
       "id": "seal_bullet_reaction_2",
       "type": "Reaction",
-      "trigger": "ReserveToScrapyard",
+      "trigger": "SentToVoid",
       "textDisplayOnly": true,
-      "zone_move": {
-        "from": "Reserve"
-      },
       "run": [
         {
           "action": "negate",
-          "target": "any_board",
-          "duration": "turn"
+          "duration": "turn",
+          "target": {
+            "select": "any_board",
+            "pick_policy": "player",
+            "target_spec": {
+              "scope": {
+                "side": "any",
+                "kinds": [
+                  "unit",
+                  "building",
+                  "field"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            }
+          }
         }
       ],
-      "text": "Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, target a card on the battlefield, negate all effects of it until the end of the turn."
+      "text": "Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, target a card on the battlefield, negate all effects of it until the end of the turn.",
+      "triggerCausedByMode": "group",
+      "triggerCausedByGroup": "Nano Cylinder",
+      "triggerCausedByType": "unit"
     },
     {
       "id": "seal_bullet_passive_3",
       "type": "Passive",
-      "text": "Reserve: Move this card to the leftmost as possible."
+      "text": "Reserve: Move this card to the leftmost as possible.",
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "leftmostReserve": true
+        }
+      }
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "9b3d7z:775",
-    "nodes": [
-      {
-        "id": "event_mxgt26wr_73664",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "seal_bullet_play_1",
-          "category": "Play",
-          "text": "Place this card to your reserve, then perform another Act immediately."
-        }
-      },
-      {
-        "id": "action_mxgt26wr_73665",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "RESERVE",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "action_mxgt26wr_73667",
-        "kind": "action",
-        "x": 800,
-        "y": 80,
-        "data": {
-          "actionType": "extra_act",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgt26wr_73669",
-        "kind": "event",
-        "x": 32,
-        "y": 448,
-        "data": {
-          "abilityId": "seal_bullet_reaction_2",
-          "category": "Reaction",
-          "trigger": "ReserveToScrapyard",
-          "fromZone": "Reserve",
-          "triggerSourceGroup": "Nano Cylinder",
-          "text": "Place this card to your reserve, then perform another Act immediately.\n(Passive) Reserve: Move this card to the leftmost as possible.\n(Reaction) Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, target a card on the battlefield, negate all effects of it until the end of the turn."
-        }
-      },
-      {
-        "id": "action_mxgt26wr_73670",
-        "kind": "action",
-        "x": 416,
-        "y": 432,
-        "data": {
-          "actionType": "negate",
-          "target": "any_board",
-          "duration": "turn",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgt26wr_73664",
-        "fp": "execOut",
-        "to": "action_mxgt26wr_73665",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt26wr_73665",
-        "fp": "execOut",
-        "to": "action_mxgt26wr_73667",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt26wr_73669",
-        "fp": "execOut",
-        "to": "action_mxgt26wr_73670",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Place this card to your reserve, then perform another Act immediately. Reserve: Move this card to the leftmost as possible. Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, target a card on the battlefield, negate all effects of it until the end of the turn."
 }

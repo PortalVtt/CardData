@@ -16,73 +16,54 @@
     {
       "id": "amelia_high_noon_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
+      "text": "Create 2 of 3 random Nano Cylinder \"Bullet\" Add them to your hand.",
       "run": [
         {
           "action": "create_token",
           "create_pool": {
             "token_mode": "tokens_only",
             "random": true,
-            "group": "Nano Cylinder"
+            "group": "Nano Cylinder",
+            "name": "Bullet"
           },
-          "to_zone": "NONE",
+          "to_zone": "HAND",
           "value": 2
-        },
-        {
-          "action": "deploy",
-          "target": "created_cards",
-          "to_zone": "RESERVE",
-          "soft_deploy": false
         }
-      ],
-      "text": "Create 2 of 3 random Nano Cylinder \"Bullet\" Add them to your hand."
+      ]
     },
     {
       "id": "amelia_high_noon_action_2",
       "type": "Action",
-      "flags": [
-        "Innate",
-        "Instant"
-      ],
-      "textDisplayOnly": true,
+      "text": "Gain 1 attack and strike any enemy card immediately, if possible.",
       "run": [
         {
-          "action": "create_token",
-          "create_pool": {
-            "token_mode": "tokens_only",
-            "random": true,
-            "group": "Nano Cylinder"
-          },
-          "to_zone": "NONE",
+          "action": "modify_attacks",
+          "target": "self",
+          "attack_op": "add",
           "value": 1
         },
         {
-          "action": "deploy",
-          "target": "created_cards",
-          "to_zone": "RESERVE",
-          "soft_deploy": false
+          "action": "config_strike",
+          "target": "self",
+          "strike_op": "immediate_strike"
         }
-      ],
-      "text": "Gain 1 attack and strike any enemy card immediately, if possible."
+      ]
     },
     {
       "id": "amelia_high_noon_action_3",
       "type": "Action",
-      "textDisplayOnly": true,
+      "require": "target_count('json:{\"select\":\"all_ally_reserve\",\"group\":\"Nano Cylinder\",\"type\":\"support\"}') >= 1",
+      "text": "Void a leftmost Nano Cylinder support from your reserve, then gain 1 attack.",
       "run": [
         {
-          "action": "search",
-          "from_zone": "RESERVE",
-          "to_zone": "NONE",
-          "value": 1,
-          "search_pool": {
-            "group": "Nano Cylinder",
-            "type": "support"
-          }
-        },
-        {
           "action": "move_zone",
-          "target": "searched_cards",
+          "target": {
+            "select": "all_ally_reserve",
+            "group": "Nano Cylinder",
+            "type": "support",
+            "reserve_position": "leftmost",
+            "limit": 1
+          },
           "to_zone": "VOID"
         },
         {
@@ -91,27 +72,24 @@
           "attack_op": "add",
           "value": 1
         }
-      ],
-      "text": "Void a leftmost Nano Cylinder support from your reserve, then gain 1 attack."
+      ]
     },
     {
-      "id": "amelia_high_noon_reaction_4",
-      "type": "Reaction",
+      "id": "amelia_high_noon_passive_4",
+      "type": "Passive",
       "trigger": "Strike(Before)",
-      "textDisplayOnly": true,
+      "text": "Strike(Before): you can target another lane with enemy cards (except field) for a strike.",
       "run": [
         {
           "action": "retarget_strike_lane",
-          "targetLane": 1,
           "mode": "lane"
         }
-      ],
-      "text": "Create 2 of 3 random Nano Cylinder \"Bullet\" Add them to your hand. Gain 1 attack and strike any enemy card immediately, if possible. Void a leftmost Nano Cylinder support from your reserve, then gain 1 attack. Strike(Before): you can target another lane with enemy cards (except field) for a strike. This card has 0 attack per turn."
+      ]
     },
     {
       "id": "amelia_high_noon_unique_5",
       "type": "Unique",
-      "textDisplayOnly": true,
+      "text": "This card has 0 attack per turn.",
       "aura": {
         "target": "self",
         "atk": 0,
@@ -120,286 +98,8 @@
         "restrictions": {
           "zeroAttacksPerTurn": true
         }
-      },
-      "text": "This card has 0 attack per turn."
-    },
-    {
-      "id": "amelia_high_noon_passive_6",
-      "type": "Passive",
-      "text": "Strike(Before): you can target another lane with enemy cards (except field) for a strike."
+      }
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "14teivt:2961",
-    "nodes": [
-      {
-        "id": "event_mxgt29r8_74494",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "amelia_high_noon_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Create 2 of 3 random Nano Cylinder \"Bullet\" Add them to your hand. (Action) Gain 1 attack and strike any enemy card immediately, if possible. (Action) Void a leftmost Nano Cylinder support from your reserve, then gain 1 attack. (Passive) Strike(Before): you can target another lane with enemy cards (except field) for a strike. (Unique) This card has 0 attack per turn."
-        }
-      },
-      {
-        "id": "action_mxgt29r8_74495",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "create_token",
-          "value": 2,
-          "createMode": "pool",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt29r8_74497",
-        "kind": "action",
-        "x": 800,
-        "y": 48,
-        "data": {
-          "actionType": "deploy",
-          "toZone": "RESERVE"
-        }
-      },
-      {
-        "id": "event_mxgt29r9_74500",
-        "kind": "event",
-        "x": 32,
-        "y": 464,
-        "data": {
-          "abilityId": "amelia_high_noon_action_2",
-          "category": "Action",
-          "flags": [
-            "Innate",
-            "Instant"
-          ],
-          "text": "(Arrival) Create 2 of 3 random Nano Cylinder \"Bullet\" Add them to your hand. (Action) Gain 1 attack and strike any enemy card immediately, if possible. (Action) Void a leftmost Nano Cylinder support from your reserve, then gain 1 attack. (Passive) Strike(Before): you can target another lane with enemy cards (except field) for a strike. (Unique) This card has 0 attack per turn."
-        }
-      },
-      {
-        "id": "action_mxgt29r9_74501",
-        "kind": "action",
-        "x": 416,
-        "y": 416,
-        "data": {
-          "actionType": "create_token",
-          "value": 1,
-          "createMode": "pool",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt29r9_74503",
-        "kind": "action",
-        "x": 800,
-        "y": 432,
-        "data": {
-          "actionType": "deploy",
-          "toZone": "RESERVE"
-        }
-      },
-      {
-        "id": "event_mxgt29r9_74506",
-        "kind": "event",
-        "x": 32,
-        "y": 864,
-        "data": {
-          "abilityId": "amelia_high_noon_action_3",
-          "category": "Action",
-          "text": "(Arrival) Create 2 of 3 random Nano Cylinder \"Bullet\" Add them to your hand. (Action) Gain 1 attack and strike any enemy card immediately, if possible. (Action) Void a leftmost Nano Cylinder support from your reserve, then gain 1 attack. (Passive) Strike(Before): you can target another lane with enemy cards (except field) for a strike. (Unique) This card has 0 attack per turn."
-        }
-      },
-      {
-        "id": "action_mxgt29r9_74507",
-        "kind": "action",
-        "x": 416,
-        "y": 800,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "RESERVE",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Nano Cylinder",
-          "poolType": "support",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt29r9_74509",
-        "kind": "action",
-        "x": 800,
-        "y": 816,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "RESERVE",
-          "toZone": "VOID"
-        }
-      },
-      {
-        "id": "action_mxgt29r9_74512",
-        "kind": "action",
-        "x": 1184,
-        "y": 832,
-        "data": {
-          "actionType": "modify_attacks",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgt29r9_74514",
-        "kind": "event",
-        "x": 32,
-        "y": 1232,
-        "data": {
-          "abilityId": "amelia_high_noon_reaction_4",
-          "category": "Reaction",
-          "trigger": "Strike(Before)",
-          "text": "(Arrival) Create 2 of 3 random Nano Cylinder \"Bullet\" Add them to your hand. (Action) Gain 1 attack and strike any enemy card immediately, if possible. (Action) Void a leftmost Nano Cylinder support from your reserve, then gain 1 attack. (Passive) Strike(Before): you can target another lane with enemy cards (except field) for a strike. (Unique) This card has 0 attack per turn."
-        }
-      },
-      {
-        "id": "action_mxgt29r9_74515",
-        "kind": "action",
-        "x": 416,
-        "y": 1216,
-        "data": {
-          "actionType": "retarget_strike_lane",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgt29r9_74517",
-        "kind": "event",
-        "x": 32,
-        "y": 1584,
-        "data": {
-          "abilityId": "amelia_high_noon_unique_5",
-          "category": "Unique",
-          "text": "(Unique) This card has 0 attack per turn."
-        }
-      },
-      {
-        "id": "aura_mxgt29r9_74518",
-        "kind": "aura",
-        "x": 416,
-        "y": 1552,
-        "data": {
-          "subMode": "restriction_immunity",
-          "restrictionRule": "zeroAttacksPerTurn",
-          "restrictions": {
-            "zeroAttacksPerTurn": true
-          }
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgt29r8_74494",
-        "fp": "execOut",
-        "to": "action_mxgt29r8_74495",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt29r8_74495",
-        "fp": "execOut",
-        "to": "action_mxgt29r8_74497",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt29r8_74495",
-        "fp": "targetOut",
-        "to": "action_mxgt29r8_74497",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgt29r9_74500",
-        "fp": "execOut",
-        "to": "action_mxgt29r9_74501",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt29r9_74501",
-        "fp": "execOut",
-        "to": "action_mxgt29r9_74503",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt29r9_74501",
-        "fp": "targetOut",
-        "to": "action_mxgt29r9_74503",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgt29r9_74506",
-        "fp": "execOut",
-        "to": "action_mxgt29r9_74507",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt29r9_74507",
-        "fp": "execOut",
-        "to": "action_mxgt29r9_74509",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt29r9_74507",
-        "fp": "targetOut",
-        "to": "action_mxgt29r9_74509",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgt29r9_74509",
-        "fp": "execOut",
-        "to": "action_mxgt29r9_74512",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt29r9_74514",
-        "fp": "execOut",
-        "to": "action_mxgt29r9_74515",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt29r9_74517",
-        "fp": "execOut",
-        "to": "aura_mxgt29r9_74518",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Create 2 of 3 random Nano Cylinder \"Bullet\" Add them to your hand. Gain 1 attack and strike any enemy card immediately, if possible. Void a leftmost Nano Cylinder support from your reserve, then gain 1 attack. Strike(Before): you can target another lane with enemy cards (except field) for a strike. This card has 0 attack per turn."
 }

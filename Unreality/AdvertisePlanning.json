@@ -13,155 +13,62 @@
       "id": "advertise_planning_play_1",
       "type": "Play",
       "textDisplayOnly": true,
-      "pay": {
-        "cost": 1,
-        "forced": true
-      },
       "run": [
         {
           "action": "create_token",
           "card_id": "Ads Break",
           "to_zone": "NONE",
-          "value": "1 + (min(2, board.total_paid))"
+          "value": 1
         },
         {
           "action": "deploy",
           "target": "created_cards",
           "to_zone": "BATTLEFIELD",
           "soft_deploy": false
+        },
+        {
+          "action": "open_ui_modal",
+          "modalId": "adv_pay",
+          "uiSteps": [
+            {
+              "id": "adv_pay_x",
+              "mode": "pay",
+              "costType": "X",
+              "amountExpr": "X",
+              "canSkip": true,
+              "optional": true,
+              "maxAmount": 2
+            }
+          ],
+          "midChain": true
+        },
+        {
+          "action": "pay_cost",
+          "cost_type": "cost",
+          "value": "X",
+          "optional": true,
+          "fromUiModal": true
+        },
+        {
+          "if": "context.pay_passed >= 1 and X >= 1",
+          "then": [
+            {
+              "action": "create_token",
+              "card_id": "Ads Break",
+              "to_zone": "NONE",
+              "value": "min(2, X)"
+            },
+            {
+              "action": "deploy",
+              "target": "created_cards",
+              "to_zone": "BATTLEFIELD",
+              "soft_deploy": false
+            }
+          ]
         }
       ],
       "text": "Create an Ads Break. Deploy it. Cost(X): Create X Ads Breaks. Deploy it. (Max 2)"
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "1tn7q89:397",
-    "nodes": [
-      {
-        "id": "event_mxgtgwj2_15400",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "advertise_planning_play_1",
-          "category": "Play",
-          "text": "Create an Ads Break. Deploy it. Cost(X): Create X Ads Breaks. Deploy it. (Max 2)"
-        }
-      },
-      {
-        "id": "pay_mxgtgwj2_15401",
-        "kind": "pay",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "costType": "cost",
-          "amount": 1
-        }
-      },
-      {
-        "id": "action_mxgtgwj2_15403",
-        "kind": "action",
-        "x": 1184,
-        "y": 176,
-        "data": {
-          "actionType": "create_token",
-          "value": "1 + min(2, board.total_paid)",
-          "cardId": "Ads Break",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "math_expr_mxgtgwj2_15405",
-        "kind": "math_expr",
-        "x": 800,
-        "y": 368,
-        "data": {
-          "valA": "1",
-          "valB": "0"
-        }
-      },
-      {
-        "id": "math_expr_mxgtgwj2_15407",
-        "kind": "math_expr",
-        "x": 416,
-        "y": 368,
-        "data": {
-          "mathOp": "min",
-          "valA": "2",
-          "valB": "0"
-        }
-      },
-      {
-        "id": "board_data_mxgtgwj2_15409",
-        "kind": "board_data",
-        "x": 32,
-        "y": 336,
-        "data": {
-          "field": "board.total_paid"
-        }
-      },
-      {
-        "id": "action_mxgtgwj2_15411",
-        "kind": "action",
-        "x": 1568,
-        "y": 192,
-        "data": {
-          "actionType": "deploy"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgtgwj2_15400",
-        "fp": "execOut",
-        "to": "pay_mxgtgwj2_15401",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgtgwj2_15401",
-        "fp": "execOut",
-        "to": "action_mxgtgwj2_15403",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "math_expr_mxgtgwj2_15405",
-        "fp": "varOut",
-        "to": "action_mxgtgwj2_15403",
-        "tp": "valIn"
-      },
-      {
-        "from": "math_expr_mxgtgwj2_15407",
-        "fp": "varOut",
-        "to": "math_expr_mxgtgwj2_15405",
-        "tp": "valIn2"
-      },
-      {
-        "from": "board_data_mxgtgwj2_15409",
-        "fp": "varOut",
-        "to": "math_expr_mxgtgwj2_15407",
-        "tp": "valIn2"
-      },
-      {
-        "from": "action_mxgtgwj2_15403",
-        "fp": "execOut",
-        "to": "action_mxgtgwj2_15411",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtgwj2_15403",
-        "fp": "targetOut",
-        "to": "action_mxgtgwj2_15411",
-        "tp": "targetIn"
-      }
-    ]
-  },
   "effect": "Create an Ads Break. Deploy it. Cost(X): Create X Ads Breaks. Deploy it. (Max 2)"
 }

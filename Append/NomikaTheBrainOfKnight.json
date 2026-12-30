@@ -17,7 +17,7 @@
     {
       "id": "nomika_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
+      "text": "Deploy cost 1 and 2 unit from your Deck.",
       "run": [
         {
           "action": "search",
@@ -25,7 +25,9 @@
           "to_zone": "NONE",
           "value": 1,
           "search_pool": {
-            "type": "unit"
+            "type": "unit",
+            "min_cost": 1,
+            "max_cost": 1
           }
         },
         {
@@ -41,7 +43,9 @@
           "to_zone": "NONE",
           "value": 1,
           "search_pool": {
-            "type": "unit"
+            "type": "unit",
+            "min_cost": 2,
+            "max_cost": 2
           }
         },
         {
@@ -51,198 +55,26 @@
           "soft_deploy": false,
           "batch_arrival": "exclude_batch"
         }
-      ],
-      "text": "Deploy cost 1 and 2 unit from your Deck."
+      ]
     },
     {
-      "id": "nomika_reaction_2",
-      "type": "Reaction",
+      "id": "nomika_passive_2",
+      "type": "Passive",
       "trigger": "Strike(Before)",
-      "textDisplayOnly": true,
+      "text": "Strike(Before): all allied units gain +1/+1.",
       "run": [
         {
           "action": "buff",
-          "target": "all_allies",
+          "target": {
+            "select": "all_allies",
+            "type": "unit"
+          },
           "atk": 1,
           "hp": 1,
           "permanent": true
         }
-      ],
-      "text": "Strike(Before): all allied units gain +1/+1."
-    },
-    {
-      "id": "nomika_the_brain_of_knight_passive_3",
-      "type": "Passive",
-      "text": "Strike(Before): all allied units gain +1/+1."
+      ]
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "1oksiyf:810",
-    "nodes": [
-      {
-        "id": "event_mxgsgp88_20954",
-        "kind": "event",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "abilityId": "nomika_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Deploy cost 1 and 2 unit from your Deck."
-        }
-      },
-      {
-        "id": "action_mxgsgp88_20955",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolType": "unit",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsgp88_20957",
-        "kind": "action",
-        "x": 800,
-        "y": 64,
-        "data": {
-          "actionType": "deploy",
-          "target": "searched_cards",
-          "stealMode": "hand_random",
-          "batchArrival": "exclude_batch",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsgp88_20960",
-        "kind": "action",
-        "x": 1184,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolType": "unit",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsgp89_20962",
-        "kind": "action",
-        "x": 1568,
-        "y": 64,
-        "data": {
-          "actionType": "deploy",
-          "target": "searched_cards",
-          "stealMode": "hand_random",
-          "batchArrival": "exclude_batch",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgsgp89_20965",
-        "kind": "event",
-        "x": 32,
-        "y": 544,
-        "data": {
-          "abilityId": "nomika_reaction_2",
-          "category": "Reaction",
-          "trigger": "Strike(Before)",
-          "text": "(Passive) Strike(Before): all allied units gain +1/+1."
-        }
-      },
-      {
-        "id": "action_mxgsgp89_20966",
-        "kind": "action",
-        "x": 416,
-        "y": 448,
-        "data": {
-          "actionType": "buff",
-          "target": "all_allies",
-          "atk": 1,
-          "hp": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgsgp88_20954",
-        "fp": "execOut",
-        "to": "action_mxgsgp88_20955",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsgp88_20955",
-        "fp": "execOut",
-        "to": "action_mxgsgp88_20957",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsgp88_20955",
-        "fp": "targetOut",
-        "to": "action_mxgsgp88_20957",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgsgp88_20957",
-        "fp": "execOut",
-        "to": "action_mxgsgp88_20960",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsgp88_20960",
-        "fp": "execOut",
-        "to": "action_mxgsgp89_20962",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsgp88_20960",
-        "fp": "targetOut",
-        "to": "action_mxgsgp89_20962",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgsgp89_20965",
-        "fp": "execOut",
-        "to": "action_mxgsgp89_20966",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Deploy cost 1 and 2 unit from your Deck. Strike(Before): all allied units gain +1/+1."
 }

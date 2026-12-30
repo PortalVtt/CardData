@@ -25,7 +25,8 @@
           "to_zone": "NONE",
           "value": 1,
           "search_pool": {
-            "type": "unit"
+            "type": "unit",
+            "exact_cost": 1
           }
         },
         {
@@ -56,9 +57,9 @@
       "type": "Action",
       "textDisplayOnly": true,
       "pay": {
-        "cost": 1,
-        "forced": true,
-        "gold": 1
+        "cost": "X",
+        "gold": 1,
+        "forced": true
       },
       "run": [
         {
@@ -67,7 +68,8 @@
           "to_zone": "NONE",
           "value": 1,
           "search_pool": {
-            "type": "unit"
+            "type": "unit",
+            "exact_cost": "X"
           }
         },
         {
@@ -77,295 +79,16 @@
           "soft_deploy": false
         }
       ],
-      "text": "Cost(X),Gold(1): Deploy a unit that costs X from your SY."
+      "text": "Cost(X),Gold(1): Deploy a unit that costs X from your SY.",
+      "ui_steps": [
+        {
+          "id": "mei_x",
+          "mode": "pay",
+          "costType": "X",
+          "amountExpr": "X"
+        }
+      ]
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "g71sph:1052",
-    "nodes": [
-      {
-        "id": "event_mxgso4p0_38288",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "abilityId": "mei_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) If this card isn't deployed from SY, deploy a unit that costs 1 from your SY."
-        }
-      },
-      {
-        "id": "control_if_mxgso4p0_38289",
-        "kind": "control_if",
-        "x": 800,
-        "y": 144,
-        "data": {
-          "condition": "self.deployed_from != 'SCRAPYARD'",
-          "isRequireGate": true
-        }
-      },
-      {
-        "id": "cond_compare_mxgso4p0_38291",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 272,
-        "data": {
-          "left": "0",
-          "op": "!=",
-          "right": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "board_data_mxgso4p0_38293",
-        "kind": "board_data",
-        "x": 32,
-        "y": 288,
-        "data": {
-          "field": "self.deployed_from"
-        }
-      },
-      {
-        "id": "action_mxgso4p0_38295",
-        "kind": "action",
-        "x": 1184,
-        "y": 96,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolType": "unit",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgso4p0_38297",
-        "kind": "action",
-        "x": 1568,
-        "y": 128,
-        "data": {
-          "actionType": "deploy"
-        }
-      },
-      {
-        "id": "event_mxgso4p0_38300",
-        "kind": "event",
-        "x": 32,
-        "y": 576,
-        "data": {
-          "abilityId": "mei_arrival_2",
-          "category": "Arrival",
-          "text": "(Arrival) If this card is deployed from SY, deal 2 damage to an enemy card in this lane."
-        }
-      },
-      {
-        "id": "control_if_mxgso4p0_38301",
-        "kind": "control_if",
-        "x": 800,
-        "y": 688,
-        "data": {
-          "condition": "self.deployed_from == 'SCRAPYARD'",
-          "isRequireGate": true
-        }
-      },
-      {
-        "id": "cond_compare_mxgso4p0_38303",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 816,
-        "data": {
-          "left": "0",
-          "op": "==",
-          "right": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "board_data_mxgso4p0_38305",
-        "kind": "board_data",
-        "x": 32,
-        "y": 832,
-        "data": {
-          "field": "self.deployed_from"
-        }
-      },
-      {
-        "id": "action_mxgso4p0_38307",
-        "kind": "action",
-        "x": 1184,
-        "y": 672,
-        "data": {
-          "actionType": "damage",
-          "value": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgso4p0_38309",
-        "kind": "event",
-        "x": 32,
-        "y": 1184,
-        "data": {
-          "abilityId": "mei_action_3",
-          "category": "Action",
-          "text": "(Action) Cost(X),Gold(1): Deploy a unit that costs X from your SY."
-        }
-      },
-      {
-        "id": "pay_mxgso4p0_38310",
-        "kind": "pay",
-        "x": 416,
-        "y": 1136,
-        "data": {
-          "costType": "cost",
-          "amount": 1
-        }
-      },
-      {
-        "id": "pay_mxgso4p0_38312",
-        "kind": "pay",
-        "x": 800,
-        "y": 1136,
-        "data": {
-          "costType": "gold",
-          "amount": 1
-        }
-      },
-      {
-        "id": "action_mxgso4p1_38314",
-        "kind": "action",
-        "x": 1184,
-        "y": 1120,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolType": "unit",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgso4p1_38316",
-        "kind": "action",
-        "x": 1568,
-        "y": 1152,
-        "data": {
-          "actionType": "deploy"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgso4p0_38288",
-        "fp": "execOut",
-        "to": "control_if_mxgso4p0_38289",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgso4p0_38291",
-        "fp": "boolOut",
-        "to": "control_if_mxgso4p0_38289",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_mxgso4p0_38293",
-        "fp": "varOut",
-        "to": "cond_compare_mxgso4p0_38291",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_mxgso4p0_38289",
-        "fp": "thenOut",
-        "to": "action_mxgso4p0_38295",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso4p0_38295",
-        "fp": "execOut",
-        "to": "action_mxgso4p0_38297",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso4p0_38295",
-        "fp": "targetOut",
-        "to": "action_mxgso4p0_38297",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgso4p0_38300",
-        "fp": "execOut",
-        "to": "control_if_mxgso4p0_38301",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgso4p0_38303",
-        "fp": "boolOut",
-        "to": "control_if_mxgso4p0_38301",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_mxgso4p0_38305",
-        "fp": "varOut",
-        "to": "cond_compare_mxgso4p0_38303",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_mxgso4p0_38301",
-        "fp": "thenOut",
-        "to": "action_mxgso4p0_38307",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgso4p0_38309",
-        "fp": "execOut",
-        "to": "pay_mxgso4p0_38310",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgso4p0_38310",
-        "fp": "execOut",
-        "to": "pay_mxgso4p0_38312",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgso4p0_38312",
-        "fp": "execOut",
-        "to": "action_mxgso4p1_38314",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso4p1_38314",
-        "fp": "execOut",
-        "to": "action_mxgso4p1_38316",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso4p1_38314",
-        "fp": "targetOut",
-        "to": "action_mxgso4p1_38316",
-        "tp": "targetIn"
-      }
-    ]
-  },
   "effect": "If this card isn't deployed from SY, deploy a unit that costs 1 from your SY. If this card is deployed from SY, deal 2 damage to an enemy card in this lane. Cost(X),Gold(1): Deploy a unit that costs X from your SY."
 }

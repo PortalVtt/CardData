@@ -20,8 +20,12 @@
         {
           "action": "heal",
           "target": {
-            "select": "all_allies",
-            "where": "target.type == 'UNIT'",
+            "select": "ally_cards",
+            "lane_filter": [
+              {
+                "kind": "same_lane"
+              }
+            ],
             "target_spec": {
               "scope": {
                 "side": "ally",
@@ -33,7 +37,7 @@
                 ]
               },
               "lane": {
-                "kind": "any"
+                "kind": "relative_slots"
               },
               "filter": {},
               "pick": {
@@ -51,13 +55,19 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "8j37pa:369",
+    "abilitiesHash": "rlj5qg:474",
     "nodes": [
       {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"sunset_beach_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
-      {"id":"n1","kind":"action","data":{"actionType":"heal","target":"all_allies","value":"3","targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}}
+      {"id":"n1","kind":"lane_read"},
+      {"id":"n2","kind":"lane_filter","data":{"laneUiMode":"relative"}},
+      {"id":"n3","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["card"]},"lane":{"kind":"relative_slots"},"pick":{"policy":"all"}}}},
+      {"id":"n4","kind":"action","data":{"actionType":"heal"}}
     ],
     "edges": [
-      ["n0","execOut","n1","execIn",1]
+      ["n2","laneOut","n1","laneIn"],
+      ["n0","execOut","n4","execIn",1],
+      ["n1","laneIndexOut","n4","laneIndexIn"],
+      ["n3","targetOut","n4","targetIn"]
     ]
   },
   "testSuite": {

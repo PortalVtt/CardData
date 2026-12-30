@@ -14,75 +14,52 @@
       "type": "Play",
       "textDisplayOnly": true,
       "pay": {
-        "cost": 1,
+        "cost": "X",
         "forced": true
       },
       "run": [
         {
+          "action": "open_ui_modal",
+          "modalId": "nova_pick",
+          "uiSteps": [
+            {
+              "id": "nova_pick_unit",
+              "mode": "target",
+              "exactCount": true,
+              "targetSelector": {
+                "select": "any_ally",
+                "type": "unit",
+                "group": "Stellar Light",
+                "pick_policy": "player",
+                "rules": [
+                  {
+                    "kind": "stat",
+                    "field": "cost",
+                    "op": "==",
+                    "value": "X"
+                  }
+                ]
+              }
+            }
+          ],
+          "midChain": true
+        },
+        {
           "action": "ignite",
-          "target": "any_ally"
+          "ignite_mode": "force_ignite",
+          "target": "target"
         }
       ],
-      "text": "Cost(X): Target an allied Stellar Light unit with X cost on the battlefield. Active the (Unique) effect of it."
+      "text": "Cost(X): Target an allied Stellar Light unit with X cost on the battlefield. Active the (Unique) effect of it.",
+      "ui_steps": [
+        {
+          "id": "nova_x",
+          "mode": "pay",
+          "costType": "X",
+          "amountExpr": "X"
+        }
+      ]
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "14xak8h:264",
-    "nodes": [
-      {
-        "id": "event_mxgtfv4z_10284",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "nova_burst_play_1",
-          "category": "Play",
-          "text": "Cost(X): Target an allied Stellar Light unit with X cost on the battlefield. Active the (Unique) effect of it."
-        }
-      },
-      {
-        "id": "pay_mxgtfv4z_10285",
-        "kind": "pay",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "costType": "cost",
-          "amount": 1
-        }
-      },
-      {
-        "id": "action_mxgtfv4z_10287",
-        "kind": "action",
-        "x": 800,
-        "y": 64,
-        "data": {
-          "actionType": "ignite",
-          "target": "any_ally",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgtfv4z_10284",
-        "fp": "execOut",
-        "to": "pay_mxgtfv4z_10285",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgtfv4z_10285",
-        "fp": "execOut",
-        "to": "action_mxgtfv4z_10287",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Cost(X): Target an allied Stellar Light unit with X cost on the battlefield. Active the (Unique) effect of it."
 }

@@ -20,112 +20,54 @@
           "value": 3
         },
         {
-          "action": "search",
-          "from_zone": "HAND",
-          "to_zone": "NONE",
-          "value": 2
-        },
-        {
-          "action": "damage",
-          "target": "searched_cards",
-          "value": 1
+          "if": "context.overgold >= 1",
+          "then": [
+            {
+              "action": "search",
+              "from_zone": "HAND",
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "DECK",
+              "to_side": "self",
+              "deck_position": "top"
+            },
+            {
+              "action": "search",
+              "from_zone": "HAND",
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "DECK",
+              "to_side": "self",
+              "deck_position": "bottom"
+            }
+          ],
+          "else": [
+            {
+              "action": "search",
+              "from_zone": "HAND",
+              "to_zone": "NONE",
+              "value": 2
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "DECK",
+              "to_side": "self",
+              "deck_position": "bottom"
+            }
+          ]
         }
       ],
       "text": "Draw 3 cards, then place 2 of them at the bottom of your deck. Overgold(1): Place 1 on top and 1 at the bottom instead."
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "y0c37n:370",
-    "nodes": [
-      {
-        "id": "event_mxgstn6e_53142",
-        "kind": "event",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "abilityId": "miracle_fate_play_1",
-          "category": "Play",
-          "text": "Draw 3 cards, then place 2 of them at the bottom of your deck. Overgold(1): Place 1 on top and 1 at the bottom instead."
-        }
-      },
-      {
-        "id": "action_mxgstn6e_53143",
-        "kind": "action",
-        "x": 416,
-        "y": 80,
-        "data": {
-          "actionType": "draw",
-          "value": 3,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgstn6e_53145",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 2,
-          "fromZone": "HAND",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgstn6e_53147",
-        "kind": "action",
-        "x": 1184,
-        "y": 80,
-        "data": {
-          "actionType": "move_to_deck",
-          "target": "searched_cards",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgstn6e_53142",
-        "fp": "execOut",
-        "to": "action_mxgstn6e_53143",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgstn6e_53143",
-        "fp": "execOut",
-        "to": "action_mxgstn6e_53145",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgstn6e_53145",
-        "fp": "execOut",
-        "to": "action_mxgstn6e_53147",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgstn6e_53145",
-        "fp": "targetOut",
-        "to": "action_mxgstn6e_53147",
-        "tp": "targetIn"
-      }
-    ]
-  },
   "effect": "Draw 3 cards, then place 2 of them at the bottom of your deck. Overgold(1): Place 1 on top and 1 at the bottom instead."
 }

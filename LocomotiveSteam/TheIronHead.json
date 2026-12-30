@@ -24,11 +24,27 @@
       },
       "run": [
         {
-          "for_each": "all_allies",
-          "run": []
+          "action": "ignite",
+          "ignite_mode": "force_ignite",
+          "target": "ally_reserve",
+          "order": "leftmost",
+          "count": "X",
+          "value": "X",
+          "search_pool": {
+            "group": "Locomotive Steam",
+            "name": "Platform"
+          }
         }
       ],
-      "text": "Reserve,Cost(X): Activate the (Unique) effects of X Locomotive Steam \"Platform\" supports from left to right in your reserve."
+      "text": "Reserve,Cost(X): Activate the (Unique) effects of X Locomotive Steam \"Platform\" supports from left to right in your reserve.",
+      "ui_steps": [
+        {
+          "id": "iron_x",
+          "mode": "pay",
+          "costType": "X",
+          "amountExpr": "X"
+        }
+      ]
     },
     {
       "id": "the_iron_head_passive_2",
@@ -94,195 +110,5 @@
       "text": "You can only have one The Iron Head in your reserve. (Void other copies)"
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "46wj62:1132",
-    "nodes": [
-      {
-        "id": "event_mxgue8hp_1609",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "the_iron_head_action_1",
-          "category": "Action",
-          "fromZone": "Reserve",
-          "text": "(Action) Reserve,Cost(X): Activate the (Unique) effects of X Locomotive Steam \"Platform\" supports from left to right in your reserve."
-        }
-      },
-      {
-        "id": "pay_mxgue8hp_1610",
-        "kind": "pay",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "costType": "cost",
-          "amount": "X"
-        }
-      },
-      {
-        "id": "control_loop_mxgue8hp_1612",
-        "kind": "control_loop",
-        "x": 800,
-        "y": 64,
-        "data": {
-          "loopType": "for_each",
-          "countOrExpr": "1"
-        }
-      },
-      {
-        "id": "event_mxgue8hp_1614",
-        "kind": "event",
-        "x": 32,
-        "y": 480,
-        "data": {
-          "abilityId": "the_iron_head_passive_2",
-          "category": "Passive",
-          "fromZone": "Reserve",
-          "text": "(Passive) Reserve: Move this card to the leftmost as possible."
-        }
-      },
-      {
-        "id": "aura_mxgue8hp_1615",
-        "kind": "aura",
-        "x": 416,
-        "y": 448,
-        "data": {
-          "subMode": "restriction_immunity",
-          "restrictionRule": "leftmostReserve",
-          "restrictions": {
-            "leftmostReserve": true
-          }
-        }
-      },
-      {
-        "id": "event_mxgue8hp_1617",
-        "kind": "event",
-        "x": 32,
-        "y": 816,
-        "data": {
-          "abilityId": "the_iron_head_unique_3",
-          "category": "Unique",
-          "trigger": "Deploy",
-          "fromZone": "Reserve",
-          "text": "(Unique) You can only have one The Iron Head in your reserve. (Void other copies)"
-        }
-      },
-      {
-        "id": "action_mxgue8hp_1618",
-        "kind": "action",
-        "x": 1216,
-        "y": 992,
-        "data": {
-          "actionType": "move_zone",
-          "target": "all_ally_reserve",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "VOID",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "target_select_mxgue8hp_1620",
-        "kind": "target_select",
-        "x": 32,
-        "y": 1216,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit",
-                "building"
-              ],
-              "zones": [
-                "reserve"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            },
-            "filter": {
-              "exclude": {
-                "self": true
-              }
-            }
-          }
-        }
-      },
-      {
-        "id": "filter_mxgue8hp_1621",
-        "kind": "filter",
-        "x": 448,
-        "y": 1200,
-        "data": {
-          "filterOp": "name"
-        }
-      },
-      {
-        "id": "filter_mxgue8hp_1623",
-        "kind": "filter",
-        "x": 832,
-        "y": 1184,
-        "data": {
-          "filterOp": "exclude"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgue8hp_1609",
-        "fp": "execOut",
-        "to": "pay_mxgue8hp_1610",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgue8hp_1610",
-        "fp": "execOut",
-        "to": "control_loop_mxgue8hp_1612",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgue8hp_1614",
-        "fp": "execOut",
-        "to": "aura_mxgue8hp_1615",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgue8hp_1617",
-        "fp": "execOut",
-        "to": "action_mxgue8hp_1618",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_mxgue8hp_1620",
-        "fp": "targetOut",
-        "to": "filter_mxgue8hp_1621",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_mxgue8hp_1621",
-        "fp": "targetOut",
-        "to": "filter_mxgue8hp_1623",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_mxgue8hp_1623",
-        "fp": "targetOut",
-        "to": "action_mxgue8hp_1618",
-        "tp": "targetIn"
-      }
-    ]
-  },
   "effect": "Reserve,Cost(X): Activate the (Unique) effects of X Locomotive Steam \"Platform\" supports from left to right in your reserve. Reserve: Move this card to the leftmost as possible. You can only have one The Iron Head in your reserve. (Void other copies)"
 }

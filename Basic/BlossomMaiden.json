@@ -16,72 +16,50 @@
     {
       "id": "blossom_maiden_reaction_1",
       "type": "Reaction",
-      "trigger": "DeckToScrapyard",
+      "trigger": "ZoneTransfer",
       "textDisplayOnly": true,
       "run": [
         {
           "action": "choice",
-          "prompt": "Choose an ability effect:",
+          "prompt": "Choose 1 effect:",
           "pick_count": 1,
-          "optionLabels": [
-            "Discard 1 of them from enemy hand",
-            "Deal 2 damage to an enemy card in this/adjacent lane"
-          ],
           "options": [
             {
               "label": "Discard 1 of them from enemy hand",
-              "effects": []
+              "run": [
+                {
+                  "action": "move_zone",
+                  "target": "triggered_card",
+                  "to_zone": "SCRAPYARD"
+                }
+              ]
             },
             {
               "label": "Deal 2 damage to an enemy card in this/adjacent lane",
-              "effects": []
+              "run": [
+                {
+                  "action": "damage",
+                  "target": {
+                    "select": "any_enemy",
+                    "lane_filter": [
+                      {
+                        "kind": "same_or_adjacent"
+                      }
+                    ],
+                    "pick_policy": "player"
+                  },
+                  "value": 2
+                }
+              ]
             }
           ]
         }
       ],
-      "text": "When a card(s) is added to the enemy's hand from the deck that was not drawn at the start of the turn, you can activate 1 of the following effects. - Discard 1 of them from their hand. - Deal 2 damage to an enemy card in the same lane or an adjacent lane of this card."
+      "text": "When a card(s) is added to the enemy's hand from the deck that was not drawn at the start of the turn, you can activate 1 of the following effects. - Discard 1 of them from their hand. - Deal 2 damage to an enemy card in the same lane or an adjacent lane of this card.",
+      "triggerFilterSide": "enemy",
+      "triggerFromZone": "DECK",
+      "triggerToZone": "HAND"
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "p4x4wy:731",
-    "nodes": [
-      {
-        "id": "event_mxgskh9l_33773",
-        "kind": "event",
-        "x": 32,
-        "y": 64,
-        "data": {
-          "abilityId": "blossom_maiden_reaction_1",
-          "category": "Reaction",
-          "trigger": "DeckToScrapyard",
-          "text": "(Reaction) When a card(s) is added to the enemy's hand from the deck that was not drawn at the start of the turn, you can activate 1 of the following effects. - Discard 1 of them from their hand. - Deal 2 damage to an enemy card in the same lane or an adjacent lane of this card."
-        }
-      },
-      {
-        "id": "control_choice_mxgskh9l_33774",
-        "kind": "control_choice",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "pickCount": 1,
-          "prompt": "Choose an ability effect:",
-          "optionLabels": [
-            "Discard 1 of them from enemy hand",
-            "Deal 2 damage to an enemy card in this/adjacent lane"
-          ]
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgskh9l_33773",
-        "fp": "execOut",
-        "to": "control_choice_mxgskh9l_33774",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "When a card(s) is added to the enemy's hand from the deck that was not drawn at the start of the turn, you can activate 1 of the following effects. - Discard 1 of them from their hand. - Deal 2 damage to an enemy card in the same lane or an adjacent lane of this card."
 }

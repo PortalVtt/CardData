@@ -30,129 +30,38 @@
     {
       "id": "ghost_bullet_reaction_2",
       "type": "Reaction",
-      "trigger": "ReserveToScrapyard",
+      "trigger": "SentToVoid",
       "textDisplayOnly": true,
-      "zone_move": {
-        "from": "Reserve"
-      },
       "run": [
         {
           "action": "add_status",
-          "target": "any_ally",
-          "status": "DirectStrikeCommander"
+          "target": "action_source",
+          "status": "StrikeCommanderInstead",
+          "duration": "next_strike"
         }
       ],
-      "text": "Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, it can strike an enemy commander instead of an enemy card for the next strike. (Ignore Substitute)"
+      "text": "Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, it can strike an enemy commander instead of an enemy card for the next strike. (Ignore Substitute)",
+      "triggerCausedByMode": "group",
+      "triggerCausedByGroup": "Nano Cylinder",
+      "triggerCausedByType": "unit"
     },
     {
       "id": "ghost_bullet_passive_3",
       "type": "Passive",
-      "text": "Reserve: Move this card to the leftmost as possible."
+      "text": "Reserve: Move this card to the leftmost as possible.",
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "leftmostReserve": true
+        }
+      }
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "1inaz65:808",
-    "nodes": [
-      {
-        "id": "event_mxgt25rx_73456",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "ghost_bullet_play_1",
-          "category": "Play",
-          "text": "Place this card to your reserve, then perform another Act immediately."
-        }
-      },
-      {
-        "id": "action_mxgt25rx_73457",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "RESERVE",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "action_mxgt25ry_73459",
-        "kind": "action",
-        "x": 800,
-        "y": 80,
-        "data": {
-          "actionType": "extra_act",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgt25ry_73461",
-        "kind": "event",
-        "x": 32,
-        "y": 448,
-        "data": {
-          "abilityId": "ghost_bullet_reaction_2",
-          "category": "Reaction",
-          "trigger": "ReserveToScrapyard",
-          "fromZone": "Reserve",
-          "triggerSourceGroup": "Nano Cylinder",
-          "text": "Place this card to your reserve, then perform another Act immediately.\n(Passive) Reserve: Move this card to the leftmost as possible.\n(Reaction) Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, it can strike an enemy commander instead of an enemy card for the next strike. (Ignore Substitute)"
-        }
-      },
-      {
-        "id": "action_mxgt25ry_73462",
-        "kind": "action",
-        "x": 416,
-        "y": 432,
-        "data": {
-          "actionType": "add_status",
-          "target": "any_ally",
-          "value": 1,
-          "status": "DirectStrikeCommander",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgt25rx_73456",
-        "fp": "execOut",
-        "to": "action_mxgt25rx_73457",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt25rx_73457",
-        "fp": "execOut",
-        "to": "action_mxgt25ry_73459",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt25ry_73461",
-        "fp": "execOut",
-        "to": "action_mxgt25ry_73462",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Place this card to your reserve, then perform another Act immediately. Reserve: Move this card to the leftmost as possible. Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, it can strike an enemy commander instead of an enemy card for the next strike. (Ignore Substitute)"
 }

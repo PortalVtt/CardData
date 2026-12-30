@@ -13,17 +13,68 @@
     {
       "id": "green_totem_action_1",
       "type": "Action",
-      "text": "Instant: Destroy 2 other allied Amazoness \"Totem\" and this card, then gain 1 used T1 dice."
+      "isInstant": true,
+      "require": "target_count('json:{\"select\":\"ally_fields\",\"group\":\"Amazoness\",\"name\":\"Totem\",\"exclude_self\":true}') >= 2",
+      "text": "Instant: Destroy 2 other allied Amazoness \"Totem\" and this card, then gain 1 used T1 dice.",
+      "run": [
+        {
+          "action": "destroy",
+          "target": {
+            "select": "ally_fields",
+            "group": "Amazoness",
+            "name": "Totem",
+            "exclude_self": true,
+            "limit": 2,
+            "pick_policy": "player"
+          }
+        },
+        {
+          "action": "destroy",
+          "target": "self"
+        },
+        {
+          "action": "gain_die",
+          "tier": 1,
+          "value": 1,
+          "zone": "used",
+          "temporary": false
+        }
+      ]
     },
     {
       "id": "green_totem_demise_2",
       "type": "Demise",
-      "text": "If this card is replaced by an Amazoness \"Totem\", recover 1 die with a gold cost and change it to a regular cost."
+      "require": "context.destroy_cause == 'replace' and contains(context.replaced_by_group, 'Amazoness') and contains(context.replaced_by_name, 'Totem')",
+      "text": "If this card is replaced by an Amazoness \"Totem\", recover 1 die with a gold cost and change it to a regular cost.",
+      "run": [
+        {
+          "action": "recover_die",
+          "value": 1,
+          "die_filter": "gold"
+        },
+        {
+          "action": "convert_die_gold",
+          "value": 1,
+          "to_gold": false
+        }
+      ]
     },
     {
       "id": "green_totem_unique_3",
       "type": "Unique",
-      "text": "Another field card can't be replaced with this card except Amazoness \"Totem\"."
+      "text": "Another field card can't be replaced with this card except Amazoness \"Totem\".",
+      "aura": {
+        "target": "self",
+        "subMode": "entry_rule",
+        "entry": {
+          "rule": "may_replace",
+          "zone": "battlefield",
+          "pool": {
+            "group": "Amazoness",
+            "name": "Totem"
+          }
+        }
+      }
     }
   ],
   "effect": "Instant: Destroy 2 other allied Amazoness \"Totem\" and this card, then gain 1 used T1 dice. If this card is replaced by an Amazoness \"Totem\", recover 1 die with a gold cost and change it to a regular cost. Another field card can't be replaced with this card except Amazoness \"Totem\"."

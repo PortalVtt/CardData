@@ -30,11 +30,8 @@
     {
       "id": "recover_bullet_reaction_2",
       "type": "Reaction",
-      "trigger": "ReserveToScrapyard",
+      "trigger": "SentToVoid",
       "textDisplayOnly": true,
-      "zone_move": {
-        "from": "Reserve"
-      },
       "run": [
         {
           "action": "search",
@@ -48,139 +45,28 @@
           "to_zone": "HAND"
         }
       ],
-      "text": "Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, add a card from your SY to your hand."
+      "text": "Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, add a card from your SY to your hand.",
+      "triggerCausedByMode": "group",
+      "triggerCausedByGroup": "Nano Cylinder",
+      "triggerCausedByType": "unit"
     },
     {
       "id": "recover_bullet_passive_3",
       "type": "Passive",
-      "text": "Reserve: Move this card to the leftmost as possible."
+      "text": "Reserve: Move this card to the leftmost as possible.",
+      "zone_move": {
+        "from": "Reserve"
+      },
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "leftmostReserve": true
+        }
+      }
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "1ms6hzv:811",
-    "nodes": [
-      {
-        "id": "event_mxgt245x_73095",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "recover_bullet_play_1",
-          "category": "Play",
-          "text": "Place this card to your reserve, then perform another Act immediately."
-        }
-      },
-      {
-        "id": "action_mxgt245x_73096",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "RESERVE",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "action_mxgt245x_73098",
-        "kind": "action",
-        "x": 800,
-        "y": 80,
-        "data": {
-          "actionType": "extra_act",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgt245x_73100",
-        "kind": "event",
-        "x": 32,
-        "y": 496,
-        "data": {
-          "abilityId": "recover_bullet_reaction_2",
-          "category": "Reaction",
-          "trigger": "ReserveToScrapyard",
-          "fromZone": "Reserve",
-          "triggerSourceGroup": "Nano Cylinder",
-          "text": "Place this card to your reserve, then perform another Act immediately.\n(Passive) Reserve: Move this card to the leftmost as possible.\n(Reaction) Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, add a card from your SY to your hand."
-        }
-      },
-      {
-        "id": "action_mxgt245x_73101",
-        "kind": "action",
-        "x": 416,
-        "y": 432,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt245x_73103",
-        "kind": "action",
-        "x": 800,
-        "y": 432,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "SCRAPYARD"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgt245x_73095",
-        "fp": "execOut",
-        "to": "action_mxgt245x_73096",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt245x_73096",
-        "fp": "execOut",
-        "to": "action_mxgt245x_73098",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt245x_73100",
-        "fp": "execOut",
-        "to": "action_mxgt245x_73101",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt245x_73101",
-        "fp": "execOut",
-        "to": "action_mxgt245x_73103",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt245x_73101",
-        "fp": "targetOut",
-        "to": "action_mxgt245x_73103",
-        "tp": "targetIn"
-      }
-    ]
-  },
   "effect": "Place this card to your reserve, then perform another Act immediately. Reserve: Move this card to the leftmost as possible. Reserve: When this card is sent to the Void by a Nano Cylinder unit's effect, add a card from your SY to your hand."
 }

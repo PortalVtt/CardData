@@ -16,20 +16,79 @@
       "run": [
         {
           "action": "choice",
-          "prompt": "Choose an ability effect:",
+          "prompt": "Activate 1 of the following effects:",
           "pick_count": 1,
-          "optionLabels": [
-            "Add cost 3 Kouken unit from SY to hand (or Cost 2 to deploy)",
-            "Allied unit gains +0/+1 and heals 3 HP"
-          ],
           "options": [
             {
-              "label": "Add cost 3 Kouken unit from SY to hand (or Cost 2 to deploy)",
-              "effects": []
+              "label": "Add cost 3 Kouken unit from SY to hand",
+              "run": [
+                {
+                  "action": "search",
+                  "from_zone": "SCRAPYARD",
+                  "to_zone": "HAND",
+                  "value": 1,
+                  "search_pool": {
+                    "group": "Kouken",
+                    "type": "unit",
+                    "min_cost": 3,
+                    "max_cost": 3
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Cost(2): Deploy cost 3 Kouken unit from SY",
+              "run": [
+                {
+                  "action": "pay_cost",
+                  "cost_type": "regular",
+                  "value": 2
+                },
+                {
+                  "if": "context.pay_passed == 1",
+                  "then": [
+                    {
+                      "action": "search",
+                      "from_zone": "SCRAPYARD",
+                      "to_zone": "NONE",
+                      "value": 1,
+                      "search_pool": {
+                        "group": "Kouken",
+                        "type": "unit",
+                        "min_cost": 3,
+                        "max_cost": 3
+                      }
+                    },
+                    {
+                      "action": "deploy",
+                      "target": "searched_cards",
+                      "to_zone": "BATTLEFIELD",
+                      "soft_deploy": false
+                    }
+                  ]
+                }
+              ]
             },
             {
               "label": "Allied unit gains +0/+1 and heals 3 HP",
-              "effects": []
+              "run": [
+                {
+                  "action": "buff",
+                  "target": {
+                    "select": "any_ally",
+                    "type": "unit",
+                    "pick_policy": "player"
+                  },
+                  "atk": 0,
+                  "hp": 1,
+                  "permanent": true
+                },
+                {
+                  "action": "heal",
+                  "target": "last_target",
+                  "value": 3
+                }
+              ]
             }
           ]
         }
@@ -37,45 +96,5 @@
       "text": "Activate 1 of the following effects. - Target a Kouken unit that costs 3 in your SY, add it to your hand. Cost(2): Deploy it instead. - Target an allied unit, it gains +0/+1, and heals its 3 HP."
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "19u5dbo:631",
-    "nodes": [
-      {
-        "id": "event_mxgsvpyw_57789",
-        "kind": "event",
-        "x": 32,
-        "y": 64,
-        "data": {
-          "abilityId": "yomigaeri_play_1",
-          "category": "Play",
-          "text": "Activate 1 of the following effects. - Target a Kouken unit that costs 3 in your SY, add it to your hand. Cost(2): Deploy it instead. - Target an allied unit, it gains +0/+1, and heals its 3 HP."
-        }
-      },
-      {
-        "id": "control_choice_mxgsvpyw_57790",
-        "kind": "control_choice",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "pickCount": 1,
-          "prompt": "Choose an ability effect:",
-          "optionLabels": [
-            "Add cost 3 Kouken unit from SY to hand (or Cost 2 to deploy)",
-            "Allied unit gains +0/+1 and heals 3 HP"
-          ]
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgsvpyw_57789",
-        "fp": "execOut",
-        "to": "control_choice_mxgsvpyw_57790",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Activate 1 of the following effects. - Target a Kouken unit that costs 3 in your SY, add it to your hand. Cost(2): Deploy it instead. - Target an allied unit, it gains +0/+1, and heals its 3 HP."
 }

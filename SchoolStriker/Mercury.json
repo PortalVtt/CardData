@@ -29,7 +29,8 @@
           "value": 1,
           "search_pool": {
             "group": "School Striker",
-            "type": "unit"
+            "type": "unit",
+            "exclude_card_name": "Mercury"
           }
         },
         {
@@ -57,9 +58,11 @@
       "require": "board.ally.count_group('School Striker') >= 1",
       "run": [
         {
-          "action": "damage",
+          "action": "move_zone",
           "target": "self",
-          "value": 1
+          "to_zone": "DECK",
+          "to_side": "self",
+          "deck_position": "shuffle"
         },
         {
           "action": "search",
@@ -75,6 +78,21 @@
           "action": "move_zone",
           "target": "searched_cards",
           "to_zone": "HAND"
+        },
+        {
+          "action": "negate",
+          "target": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "SCRAPYARD"
+            ],
+            "search_pool": {
+              "group": "School Striker"
+            }
+          },
+          "ability_category": "Action",
+          "duration": "turn"
         }
       ],
       "text": "While you have an allied School Striker. Instant,Scrapyard,Card(1): Shuffle this card into your Deck, then add a School Striker unit from your SY to your hand. For the rest of this turn, negate all (Action) effects of School Striker in your SY."
@@ -85,272 +103,15 @@
       "textDisplayOnly": true,
       "run": [
         {
-          "action": "damage",
+          "action": "move_zone",
           "target": "self",
-          "value": 1
+          "to_zone": "DECK",
+          "to_side": "self",
+          "deck_position": "shuffle"
         }
       ],
       "text": "Shuffle this card into your Deck instead of sending it to SY."
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "1vy0rfl:1483",
-    "nodes": [
-      {
-        "id": "event_mxgtf2la_5124",
-        "kind": "event",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "abilityId": "mercury_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Card(1): Add a School Striker unit that isn't Mercury from your Deck to your hand."
-        }
-      },
-      {
-        "id": "pay_mxgtf2la_5125",
-        "kind": "pay",
-        "x": 416,
-        "y": 48,
-        "data": {
-          "costType": "discard",
-          "amount": 1,
-          "optional": true
-        }
-      },
-      {
-        "id": "action_mxgtf2la_5127",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "School Striker",
-          "poolType": "unit",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgtf2la_5129",
-        "kind": "action",
-        "x": 1184,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "DECK"
-        }
-      },
-      {
-        "id": "event_mxgtf2la_5132",
-        "kind": "event",
-        "x": 800,
-        "y": 512,
-        "data": {
-          "abilityId": "mercury_action_2",
-          "category": "Action",
-          "flags": [
-            "Instant"
-          ],
-          "fromZone": "Scrapyard",
-          "text": "(Arrival) Card(1): Add a School Striker unit that isn't Mercury from your Deck to your hand. (Action) While you have an allied School Striker. Instant,Scrapyard,Card(1): Shuffle this card into your Deck, then add a School Striker unit from your SY to your hand. For the rest of this turn, negate all (Action) effects of School Striker in your SY. (Demise) Shuffle this card into your Deck instead of sending it to SY.",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "pay_mxgtf2la_5133",
-        "kind": "pay",
-        "x": 1184,
-        "y": 464,
-        "data": {
-          "costType": "discard",
-          "amount": 1
-        }
-      },
-      {
-        "id": "cond_compare_mxgtf2lb_5135",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 512,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "let_var_mxgtf2lb_5137",
-        "kind": "let_var",
-        "x": 32,
-        "y": 512,
-        "data": {
-          "builderMode": "raw",
-          "leftOperand": "source.atk",
-          "mathOp": "none",
-          "rightOperand": "1",
-          "scaleOperand": "2",
-          "formula": "board.ally.count_group('School Striker')"
-        }
-      },
-      {
-        "id": "action_mxgtf2lb_5139",
-        "kind": "action",
-        "x": 1568,
-        "y": 496,
-        "data": {
-          "actionType": "move_to_deck",
-          "target": "self",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgtf2lb_5141",
-        "kind": "action",
-        "x": 1952,
-        "y": 448,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "School Striker",
-          "poolType": "unit",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgtf2lb_5143",
-        "kind": "action",
-        "x": 2336,
-        "y": 448,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "event_mxgtf2lb_5146",
-        "kind": "event",
-        "x": 32,
-        "y": 880,
-        "data": {
-          "abilityId": "mercury_demise_3",
-          "category": "Demise",
-          "text": "(Demise) Shuffle this card into your Deck instead of sending it to SY."
-        }
-      },
-      {
-        "id": "action_mxgtf2lb_5147",
-        "kind": "action",
-        "x": 416,
-        "y": 864,
-        "data": {
-          "actionType": "move_to_deck",
-          "target": "self",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgtf2la_5124",
-        "fp": "execOut",
-        "to": "pay_mxgtf2la_5125",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgtf2la_5125",
-        "fp": "execOut",
-        "to": "action_mxgtf2la_5127",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtf2la_5127",
-        "fp": "execOut",
-        "to": "action_mxgtf2la_5129",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtf2la_5127",
-        "fp": "targetOut",
-        "to": "action_mxgtf2la_5129",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgtf2la_5132",
-        "fp": "execOut",
-        "to": "pay_mxgtf2la_5133",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgtf2lb_5135",
-        "fp": "boolOut",
-        "to": "event_mxgtf2la_5132",
-        "tp": "condIn"
-      },
-      {
-        "from": "let_var_mxgtf2lb_5137",
-        "fp": "varOut",
-        "to": "cond_compare_mxgtf2lb_5135",
-        "tp": "leftIn"
-      },
-      {
-        "from": "pay_mxgtf2la_5133",
-        "fp": "execOut",
-        "to": "action_mxgtf2lb_5139",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtf2lb_5139",
-        "fp": "execOut",
-        "to": "action_mxgtf2lb_5141",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtf2lb_5141",
-        "fp": "execOut",
-        "to": "action_mxgtf2lb_5143",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtf2lb_5141",
-        "fp": "targetOut",
-        "to": "action_mxgtf2lb_5143",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgtf2lb_5146",
-        "fp": "execOut",
-        "to": "action_mxgtf2lb_5147",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Card(1): Add a School Striker unit that isn't Mercury from your Deck to your hand. While you have an allied School Striker. Instant,Scrapyard,Card(1): Shuffle this card into your Deck, then add a School Striker unit from your SY to your hand. For the rest of this turn, negate all (Action) effects of School Striker in your SY. Shuffle this card into your Deck instead of sending it to SY."
 }

@@ -25,14 +25,31 @@
       "require": "board.ally.count_group('School Striker') >= 1",
       "run": [
         {
-          "action": "damage",
+          "action": "move_zone",
           "target": "self",
-          "value": 1
+          "to_zone": "DECK",
+          "to_side": "self",
+          "deck_position": "shuffle"
         },
         {
           "action": "draw",
           "player": "self",
           "value": 1
+        },
+        {
+          "action": "negate",
+          "target": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "SCRAPYARD"
+            ],
+            "search_pool": {
+              "group": "School Striker"
+            }
+          },
+          "ability_category": "Action",
+          "duration": "turn"
         }
       ],
       "text": "While you have an allied School Striker. Instant,Scrapyard: Shuffle this card into your Deck, then draw a card. For the rest of this turn, negate all (Action) effects of School Striker in your SY.",
@@ -46,6 +63,7 @@
           "action": "move_zone",
           "target": "self",
           "to_zone": "DECK",
+          "to_side": "self",
           "deck_position": "shuffle"
         }
       ],
@@ -53,24 +71,5 @@
       "textDisplayOnly": true
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "1omx6p3:707",
-    "nodes": [
-      {"id":"n0","kind":"event","data":{"abilityId":"cheaper_action_1","category":"Action","flags":["Instant"],"fromZone":"Scrapyard","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
-      {"id":"n1","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
-      {"id":"n2","kind":"let_var","data":{"builderMode":"raw","leftOperand":"source.atk","mathOp":"none","rightOperand":"1","scaleOperand":"2","formula":"board.ally.count_group('School Striker')"}},
-      {"id":"n3","kind":"action","data":{"actionType":"damage","target":"self","value":1}},
-      {"id":"n4","kind":"action","data":{"actionType":"draw","value":1}},
-      {"id":"n5","kind":"event","data":{"abilityId":"cheaper_demise_2","category":"Demise","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
-      {"id":"n6","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}}
-    ],
-    "edges": [
-      ["n1","boolOut","n0","condIn"],
-      ["n2","varOut","n1","leftIn"],
-      ["n0","execOut","n3","execIn",1],
-      ["n3","execOut","n4","execIn",1],
-      ["n5","execOut","n6","execIn",1]
-    ]
-  }
+  "effect": "While you have an allied School Striker. Instant,Scrapyard: Shuffle this card into your Deck, then draw a card. For the rest of this turn, negate all (Action) effects of School Striker in your SY. Shuffle this card into your Deck instead of sending it to SY."
 }

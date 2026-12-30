@@ -3,7 +3,6 @@
   "sequenceId": 18,
   "name": "Berserker",
   "type": "Unit",
-  "color": "Silver",
   "group": "Basic",
   "cost": {
     "regular": 5
@@ -12,7 +11,11 @@
     "atk": 6,
     "hp": 7
   },
-  "imageFileId": "1whS_PDFrGPn1O95KkUmidJPYYOU60uce",
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16559424829867110402/3B821BFF654822F148977CB85A5492D3CA5A1FE8/",
+  "imageSources": [
+    "1whS_PDFrGPn1O95KkUmidJPYYOU60uce",
+    "https://lh3.googleusercontent.com/d/1whS_PDFrGPn1O95KkUmidJPYYOU60uce=w480"
+  ],
   "abilities": [
     {
       "id": "berserker_arrival_1",
@@ -22,12 +25,37 @@
           "action": "damage",
           "target": {
             "select": "all_allies",
-            "where": "target.instanceId != source.instanceId"
+            "where": "target.instanceId != source.instanceId",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit",
+                  "building"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {
+                "exclude": {
+                  "self": true
+                }
+              },
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
           },
           "value": 3
         }
       ],
-      "text": "Deal 3 damage to all other allied cards."
+      "text": "Deal 3 damage to all other allied cards.",
+      "textDisplayOnly": true
     },
     {
       "id": "berserker_demise_2",
@@ -37,18 +65,58 @@
           "action": "damage",
           "target": {
             "select": "all_allies",
-            "where": "target.instanceId != source.instanceId"
+            "where": "target.instanceId != source.instanceId",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit",
+                  "building"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {
+                "exclude": {
+                  "self": true
+                }
+              },
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
           },
           "value": 3
         }
       ],
-      "text": "Deal 3 damage to all other allied cards."
+      "text": "Deal 3 damage to all other allied cards.",
+      "textDisplayOnly": true
     }
   ],
-  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/16559424829867110402/3B821BFF654822F148977CB85A5492D3CA5A1FE8/",
-  "imageSources": [
-    "1whS_PDFrGPn1O95KkUmidJPYYOU60uce",
-    "https://lh3.googleusercontent.com/d/1whS_PDFrGPn1O95KkUmidJPYYOU60uce=w480"
-  ],
-  "effect": "Deal 3 damage to all other allied cards. Deal 3 damage to all other allied cards."
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1ls5gig:833",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"abilityId":"berserker_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"damage","target":"all_allies","value":3,"count":3}},
+      {"id":"n2","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["unit","building"]},"pick":{"policy":"all"},"filter":{"exclude":{"self":true}}}}},
+      {"id":"n3","kind":"filter","data":{"filterOp":"exclude","excludeTarget":"self"}},
+      {"id":"n4","kind":"event","data":{"abilityId":"berserker_demise_2","category":"Demise","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n5","kind":"action","data":{"actionType":"damage","target":"all_allies","value":3,"count":3}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"exclude","excludeTarget":"self"}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n2","targetOut","n3","targetIn"],
+      ["n3","targetOut","n1","targetIn"],
+      ["n4","execOut","n5","execIn",1],
+      ["n2","targetOut","n6","targetIn"],
+      ["n6","targetOut","n5","targetIn"]
+    ]
+  }
 }
