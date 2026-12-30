@@ -13,7 +13,7 @@
       "id": "high_explosive_round_play_1",
       "type": "Play",
       "textDisplayOnly": true,
-      "require": "board.ally.count_group('Iron Cross') >= 1",
+      "require": "board.ally.count_group('Iron Cross') >= 1 or (commander.scrapyard_count >= 1 and target_count('json:{\"select\":\"all_ally_scrapyard\",\"rules\":[{\"kind\":\"property\",\"field\":\"group\",\"op\":\"!=\",\"value\":\"Iron Cross\"}]}') == 0)",
       "run": [
         {
           "action": "destroy",
@@ -24,13 +24,15 @@
           "then": [
             {
               "action": "recover_die",
-              "value": 1
+              "value": 1,
+              "die_filter": "gold"
             },
             {
               "action": "convert_die_gold",
               "value": 1,
-              "convert_mode": "ally_reg_to_gold",
-              "convertMode": "ally_reg_to_gold"
+              "to_gold": false,
+              "convert_mode": "ally_gold_to_reg",
+              "convertMode": "ally_gold_to_reg"
             }
           ]
         }
@@ -38,158 +40,5 @@
       "text": "You can only play this card if you have at least 1 allied Iron Cross card, or if all cards in your SY are Iron Cross cards (at least 1). Destroy a card on the battlefield. Overgold(2): Recover 1 die with a gold cost and change it to a regular cost."
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "tflr6f:627",
-    "nodes": [
-      {
-        "id": "event_mxgsvk6j_56995",
-        "kind": "event",
-        "x": 800,
-        "y": 48,
-        "data": {
-          "abilityId": "high_explosive_round_play_1",
-          "category": "Play",
-          "text": "You can only play this card if you have at least 1 allied Iron Cross card, or if all cards in your SY are Iron Cross cards (at least 1). Destroy a card on the battlefield. Overgold(2): Recover 1 die with a gold cost and change it to a regular cost.",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "cond_compare_mxgsvk6j_56996",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 48,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "let_var_mxgsvk6j_56998",
-        "kind": "let_var",
-        "x": 32,
-        "y": 64,
-        "data": {
-          "builderMode": "raw",
-          "leftOperand": "source.atk",
-          "mathOp": "none",
-          "rightOperand": "1",
-          "scaleOperand": "2",
-          "formula": "board.ally.count_group('Iron Cross')"
-        }
-      },
-      {
-        "id": "action_mxgsvk6j_57000",
-        "kind": "action",
-        "x": 1184,
-        "y": 32,
-        "data": {
-          "actionType": "destroy",
-          "target": "any_board",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "control_if_mxgsvk6j_57002",
-        "kind": "control_if",
-        "x": 1568,
-        "y": 176,
-        "data": {
-          "condition": "context.holding_overgold >= 2"
-        }
-      },
-      {
-        "id": "overgold_hold_check_mxgsvk6j_57004",
-        "kind": "overgold_hold_check",
-        "x": 1184,
-        "y": 336,
-        "data": {
-          "amount": 2
-        }
-      },
-      {
-        "id": "action_mxgsvk6j_57006",
-        "kind": "action",
-        "x": 1952,
-        "y": 176,
-        "data": {
-          "actionType": "recover_die",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsvk6j_57008",
-        "kind": "action",
-        "x": 2336,
-        "y": 176,
-        "data": {
-          "actionType": "convert_die_gold",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "cond_compare_mxgsvk6j_56996",
-        "fp": "boolOut",
-        "to": "event_mxgsvk6j_56995",
-        "tp": "condIn"
-      },
-      {
-        "from": "let_var_mxgsvk6j_56998",
-        "fp": "varOut",
-        "to": "cond_compare_mxgsvk6j_56996",
-        "tp": "leftIn"
-      },
-      {
-        "from": "event_mxgsvk6j_56995",
-        "fp": "execOut",
-        "to": "action_mxgsvk6j_57000",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsvk6j_57000",
-        "fp": "execOut",
-        "to": "control_if_mxgsvk6j_57002",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "overgold_hold_check_mxgsvk6j_57004",
-        "fp": "boolOut",
-        "to": "control_if_mxgsvk6j_57002",
-        "tp": "condIn"
-      },
-      {
-        "from": "control_if_mxgsvk6j_57002",
-        "fp": "thenOut",
-        "to": "action_mxgsvk6j_57006",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsvk6j_57006",
-        "fp": "execOut",
-        "to": "action_mxgsvk6j_57008",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "You can only play this card if you have at least 1 allied Iron Cross card, or if all cards in your SY are Iron Cross cards (at least 1). Destroy a card on the battlefield. Overgold(2): Recover 1 die with a gold cost and change it to a regular cost."
 }
