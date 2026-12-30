@@ -16,7 +16,13 @@
     {
       "id": "steady_steel_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
+      "require": {
+        "any": [
+          "target_count('json:{\"select\":\"all_allies\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"type\":\"unit\",\"rules\":[{\"kind\":\"stat\",\"field\":\"atk\",\"op\":\">\",\"rhsField\":\"base_atk\"}]}') >= 1",
+          "target_count('json:{\"select\":\"all_allies\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"type\":\"unit\",\"rules\":[{\"kind\":\"stat\",\"field\":\"atk\",\"op\":\">\",\"rhsField\":\"base_atk\"}]}') >= 2",
+          "target_count('json:{\"select\":\"all_allies\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"type\":\"unit\",\"rules\":[{\"kind\":\"stat\",\"field\":\"atk\",\"op\":\">\",\"rhsField\":\"base_atk\"}]}') >= 3"
+        ]
+      },
       "ui_steps": [
         {
           "id": "ss_ch",
@@ -24,15 +30,18 @@
           "options": [
             {
               "index": 0,
-              "label": "Draw a card"
+              "label": "Draw a card",
+              "condition": "target_count('json:{\"select\":\"all_allies\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"type\":\"unit\",\"rules\":[{\"kind\":\"stat\",\"field\":\"atk\",\"op\":\">\",\"rhsField\":\"base_atk\"}]}') >= 1"
             },
             {
               "index": 1,
-              "label": "Add a Training Efforts (not Steady Steel) from Deck to Hand"
+              "label": "Add a Training Efforts (not Steady Steel) from Deck to Hand",
+              "condition": "target_count('json:{\"select\":\"all_allies\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"type\":\"unit\",\"rules\":[{\"kind\":\"stat\",\"field\":\"atk\",\"op\":\">\",\"rhsField\":\"base_atk\"}]}') >= 2"
             },
             {
               "index": 2,
-              "label": "Add a Training Efforts (not Steady Steel) from Deck to Hand & draw 1"
+              "label": "Add a Training Efforts (not Steady Steel) from Deck to Hand & draw 1",
+              "condition": "target_count('json:{\"select\":\"all_allies\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"type\":\"unit\",\"rules\":[{\"kind\":\"stat\",\"field\":\"atk\",\"op\":\">\",\"rhsField\":\"base_atk\"}]}') >= 3"
             }
           ],
           "unlockUpToExpr": "target_count('json:{\"select\":\"all_allies\",\"where\":\"target.type == __sq__UNIT__sq__ and target.instanceId != source.instanceId\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"stat\",\"field\":\"atk\",\"op\":\">\",\"rhsField\":\"base_atk\"}]}')"
@@ -54,18 +63,25 @@
               "then": [
                 {
                   "action": "search",
-                  "step_id": "ss_pk2",
-                  "from_zone": "DECK",
-                  "to_zone": "NONE",
-                  "value": 1,
-                  "search_pool": {
-                    "group": "Training Efforts"
+                  "step_id": "sec_mya6ijs7_0_btt",
+                  "from_zone": "WIRED",
+                  "target": {
+                    "select": "zone_pool",
+                    "from_owner": "self",
+                    "from_zones": [
+                      "DECK"
+                    ],
+                    "search_pool": {
+                      "group": "Training Efforts",
+                      "expr": "!contains(target.name, 'Steady Steel')"
+                    }
                   },
-                  "filter": "!contains(target.name, 'Steady Steel')"
+                  "to_zone": "NONE",
+                  "value": 1
                 },
                 {
                   "action": "move_zone",
-                  "target": "search_step:ss_pk2",
+                  "target": "search_step:sec_mya6ijs7_0_btt",
                   "to_zone": "HAND"
                 }
               ],
@@ -75,18 +91,25 @@
                   "then": [
                     {
                       "action": "search",
-                      "step_id": "ss_pk3",
-                      "from_zone": "DECK",
-                      "to_zone": "NONE",
-                      "value": 1,
-                      "search_pool": {
-                        "group": "Training Efforts"
+                      "step_id": "sec_0_mya6l3l0_175",
+                      "from_zone": "WIRED",
+                      "target": {
+                        "select": "zone_pool",
+                        "from_owner": "self",
+                        "from_zones": [
+                          "DECK"
+                        ],
+                        "search_pool": {
+                          "group": "Training Efforts",
+                          "expr": "!contains(target.name, 'Steady Steel')"
+                        }
                       },
-                      "filter": "!contains(target.name, 'Steady Steel')"
+                      "to_zone": "NONE",
+                      "value": 1
                     },
                     {
                       "action": "move_zone",
-                      "target": "search_step:ss_pk3",
+                      "target": "search_step:sec_0_mya6l3l0_175",
                       "to_zone": "HAND"
                     },
                     {
@@ -101,7 +124,8 @@
           ]
         }
       ],
-      "text": "Choose 1 of the following effects, up to the number of other allied units with ATK higher than their base ATK - 1: Draw a card. - 2: Add a Training Efforts card that isn't Steady Steel from your Deck to your hand - 3: Add a Training Efforts card that isn't Steady Steel from your Deck to your hand and draw a card."
+      "text": "Choose 1 of the following effects, up to the number of other allied units with ATK higher than their base ATK - 1: Draw a card. - 2: Add a Training Efforts card that isn't Steady Steel from your Deck to your hand - 3: Add a Training Efforts card that isn't Steady Steel from your Deck to your hand and draw a card.",
+      "textDisplayOnly": true
     },
     {
       "id": "steady_steel_reaction_2",
@@ -122,5 +146,65 @@
       "triggerExcludeSelf": true
     }
   ],
-  "effect": "Choose 1 of the following effects, up to the number of other allied units with ATK higher than their base ATK - 1: Draw a card. - 2: Add a Training Efforts card that isn't Steady Steel from your Deck to your hand - 3: Add a Training Efforts card that isn't Steady Steel from your Deck to your hand and draw a card. After an allied unit is deployed, gain +1/+0"
+  "effect": "Choose 1 of the following effects, up to the number of other allied units with ATK higher than their base ATK - 1: Draw a card. - 2: Add a Training Efforts card that isn't Steady Steel from your Deck to your hand - 3: Add a Training Efforts card that isn't Steady Steel from your Deck to your hand and draw a card. After an allied unit is deployed, gain +1/+0",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1nh75qc:4668",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"steady_steel_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","sections":[{"optionLabels":["Draw a card","Add a Training Efforts (not Steady Steel) from Deck to Hand","Add a Training Efforts (not Steady Steel) from Deck to Hand & draw 1"],"id":"ss_ch","mode":"choice","target":"any_enemy","costFilterMode":"none","unlockUpToExpr":"target_count('json:{\"select\":\"all_allies\",\"where\":\"target.type == __sq__UNIT__sq__ and target.instanceId != source.instanceId\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"stat\",\"field\":\"atk\",\"op\":\">\",\"rhsField\":\"base_atk\"}]}')"}]}},
+      {"id":"n2","kind":"event","data":{"category":"Reaction","trigger":"Deploy","triggerFilterType":"unit","triggerFilterSide":"ally","triggerExcludeSelf":true,"abilityId":"steady_steel_reaction_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n3","kind":"action","data":{"actionType":"buff","atk":1,"hp":0}},
+      {"id":"n4","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}},
+      {"id":"n5","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"stat","abilityRefDirection":"forward","statCompareMode":"stat","statRhsField":"base_atk","statOp":">"}},
+      {"id":"n7","kind":"target_read","data":{"readVariant":"value"}},
+      {"id":"n8","kind":"cond_compare","data":{"op":">=","right":"2"}},
+      {"id":"n9","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n10","kind":"cond_compare","data":{"op":">=","right":"3"}},
+      {"id":"n11","kind":"cond_logic","data":{"logicOp":"any","pinCount":3}},
+      {"id":"n12","kind":"action","data":{"actionType":"draw","value":"1"}},
+      {"id":"n13","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"id":"sec_mya6ijs7_0_btt","mode":"search"}]}},
+      {"id":"n14","kind":"search_pool"},
+      {"id":"n15","kind":"filter","data":{"filterOp":"group","group":"Training Efforts"}},
+      {"id":"n16","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}},
+      {"id":"n17","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"id":"sec_0_mya6l3l0_175","mode":"search"}]}},
+      {"id":"n18","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}},
+      {"id":"n19","kind":"action","data":{"actionType":"draw","value":"1"}},
+      {"id":"n20","kind":"filter","data":{"filterOp":"name","nameMode":"name_not_contains","nameText":"Steady Steel"}}
+    ],
+    "edges": [
+      ["n2","execOut","n3","execIn",1],
+      ["n4","targetOut","n7","targetIn"],
+      ["n7","varOut","n9","leftIn"],
+      ["n7","varOut","n8","leftIn"],
+      ["n7","varOut","n10","leftIn"],
+      ["n9","boolOut","n1","optCondIn1"],
+      ["n8","boolOut","n1","optCondIn2"],
+      ["n10","boolOut","n1","optCondIn3"],
+      ["n9","boolOut","n11","condIn1"],
+      ["n8","boolOut","n11","condIn2"],
+      ["n10","boolOut","n11","condIn3"],
+      ["n11","boolOut","n0","condIn"],
+      ["n1","optOut1","n12","execIn",1],
+      ["n1","optOut2","n13","execIn",1],
+      ["n14","targetOut","n13","targetIn"],
+      ["n5","filterOut","n6","filterIn"],
+      ["n6","filterOut","n4","filterIn"],
+      ["n13","execOut","n16","execIn",1],
+      ["n13","targetOut","n16","targetIn"],
+      ["n17","execOut","n18","execIn",1],
+      ["n17","targetOut","n18","targetIn"],
+      ["n14","targetOut","n17","targetIn"],
+      ["n1","optOut3","n17","execIn",1],
+      ["n18","execOut","n19","execIn",1],
+      ["n15","filterOut","n20","filterIn"],
+      ["n20","filterOut","n14","filterIn"],
+      ["n0","execOut","n1","execIn",1]
+    ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Runner"}},"p":{"hp":20,"g":4,"h":["Runner","Tireless Burning","Trainee Warrior"],"rs":["Knight"],"sy":["Runner","Tireless Burning","Raise Fury"],"d":["Runner","Tireless Burning","Raise Fury","Blossom Ballet"]},"e":{"hp":25},"in":{"og":1,"ch":[0],"ps":[0]}}
+  }
 }

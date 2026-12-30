@@ -49,7 +49,7 @@
           "subMode": "restriction_immunity",
           "restrictions": {
             "cannotBeVoided": true,
-            "cannotBeVoidedScope": "other_effects"
+            "cannotBeVoidedScope": "any"
           }
         }
       ],
@@ -79,213 +79,58 @@
       "id": "tireless_burning_unique_3",
       "type": "Unique",
       "trigger": "StatChanged",
-      "textDisplayOnly": true,
-      "run": [
-        {
-          "action": "destroy",
-          "target": "self"
-        }
-      ],
-      "text": "When this card's ATK becomes 0, destroy this card.",
       "triggerStatScope": "self",
       "triggerStatKind": "atk",
       "triggerStatDirection": "became_zero",
-      "triggerStatSource": "any"
+      "triggerStatSource": "any",
+      "run": [
+        {
+          "if": "target_stat('triggered_card', 'atk', 'sum') <= 0",
+          "then": [
+            {
+              "action": "destroy",
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "text": "When this card's ATK becomes 0, destroy this card.",
+      "textDisplayOnly": true
     }
   ],
+  "effect": "Gain +1/+0 (Passive) Can't be destroyed or voided by other card effects. When this card receives damage, gain -X/-0 instead. X is equal to the amount of damage received. When this card's ATK becomes 0, destroy this card.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "7rupp8:1265",
+    "abilitiesHash": "4p5ovw:1428",
     "nodes": [
-      {
-        "id": "tb_arr",
-        "kind": "event",
-        "x": 40,
-        "y": 40,
-        "data": {
-          "abilityId": "tireless_burning_arrival_1",
-          "category": "Arrival",
-          "text": "Gain +1/+0."
-        }
-      },
-      {
-        "id": "tb_b1",
-        "kind": "action",
-        "x": 360,
-        "y": 40,
-        "data": {
-          "actionType": "buff",
-          "atk": 1,
-          "hp": 0
-        }
-      },
-      {
-        "id": "tb_pas",
-        "kind": "event",
-        "x": 40,
-        "y": 260,
-        "data": {
-          "abilityId": "tireless_burning_passive_imm",
-          "category": "Passive",
-          "text": "Can't be destroyed or voided by other card effects."
-        }
-      },
-      {
-        "id": "tb_immd",
-        "kind": "aura",
-        "x": 360,
-        "y": 220,
-        "data": {
-          "subMode": "restriction_immunity",
-          "restrictionRule": "cannotBeDestroyed",
-          "cannotBeDestroyedScope": "other_effects",
-          "restrictions": {
-            "cannotBeDestroyed": true,
-            "cannotBeDestroyedScope": "other_effects"
-          }
-        }
-      },
-      {
-        "id": "tb_immv",
-        "kind": "aura",
-        "x": 720,
-        "y": 220,
-        "data": {
-          "subMode": "restriction_immunity",
-          "restrictionRule": "cannotBeVoided",
-          "cannotBeVoidedScope": "other_effects",
-          "restrictions": {
-            "cannotBeVoided": true,
-            "cannotBeVoidedScope": "other_effects"
-          }
-        }
-      },
-      {
-        "id": "tb_bd",
-        "kind": "event",
-        "x": 40,
-        "y": 520,
-        "data": {
-          "abilityId": "tireless_burning_passive_2",
-          "category": "Passive",
-          "trigger": "BeforeDamage",
-          "text": "When this card receives damage, gain -X/-0 instead. X is equal to the amount of damage received."
-        }
-      },
-      {
-        "id": "tb_red",
-        "kind": "action",
-        "x": 380,
-        "y": 520,
-        "data": {
-          "actionType": "reduce_pending_damage",
-          "reduceMode": "all",
-          "amount": "all"
-        }
-      },
-      {
-        "id": "tb_neg",
-        "kind": "math_expr",
-        "x": 380,
-        "y": 720,
-        "data": {
-          "mathOp": "negate"
-        }
-      },
-      {
-        "id": "tb_deb",
-        "kind": "action",
-        "x": 740,
-        "y": 520,
-        "data": {
-          "actionType": "buff",
-          "atk": 0,
-          "hp": 0
-        }
-      },
-      {
-        "id": "tb_uniq",
-        "kind": "event",
-        "x": 40,
-        "y": 920,
-        "data": {
-          "abilityId": "tireless_burning_unique_3",
-          "category": "Unique",
-          "trigger": "StatChanged",
-          "triggerStatScope": "self",
-          "triggerStatKind": "atk",
-          "triggerStatDirection": "became_zero",
-          "triggerStatSource": "any",
-          "text": "When this card's ATK becomes 0, destroy this card."
-        }
-      },
-      {
-        "id": "tb_dself",
-        "kind": "action",
-        "x": 420,
-        "y": 920,
-        "data": {
-          "actionType": "destroy",
-          "target": "self"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"tireless_burning_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"buff","atk":1,"hp":0}},
+      {"id":"n2","kind":"event","data":{"abilityId":"tireless_burning_passive_imm","category":"Passive","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n3","kind":"aura","data":{"subMode":"restriction_immunity","target":"self","atk":0,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"restrictionRule":"cannotBeDestroyed","cannotBeDestroyedScope":"other_effects","restrictions":{"cannotBeDestroyed":true,"cannotBeDestroyedScope":"other_effects"},"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","value":1}},
+      {"id":"n4","kind":"aura","data":{"subMode":"restriction_immunity","target":"self","atk":0,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"restrictionRule":"cannotBeVoided","restrictions":{"cannotBeVoided":true},"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","value":1}},
+      {"id":"n5","kind":"event","data":{"abilityId":"tireless_burning_passive_2","category":"Passive","trigger":"BeforeDamage","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n6","kind":"action","data":{"actionType":"reduce_pending_damage","amount":"all","reduceMode":"all"}},
+      {"id":"n7","kind":"action","data":{"actionType":"buff","hp":0}},
+      {"id":"n8","kind":"event","data":{"abilityId":"tireless_burning_unique_3","category":"Unique","trigger":"StatChanged","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerStatScope":"self","triggerStatKind":"atk","triggerStatDirection":"became_zero","triggerStatSource":"any","triggerStatIgnoreOwnAbility":true,"triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n9","kind":"action","data":{"actionType":"destroy","target":"self"}},
+      {"id":"n10","kind":"math_expr","data":{"mathOp":"negate"}},
+      {"id":"n11","kind":"target_read","data":{"readVariant":"value","prop":"atk"}},
+      {"id":"n12","kind":"cond_compare","data":{"right":"0"}},
+      {"id":"n13","kind":"control_if"}
     ],
     "edges": [
-      {
-        "from": "tb_arr",
-        "fp": "execOut",
-        "to": "tb_b1",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "tb_pas",
-        "fp": "execOut",
-        "to": "tb_immd",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "tb_immd",
-        "fp": "execOut",
-        "to": "tb_immv",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "tb_bd",
-        "fp": "execOut",
-        "to": "tb_red",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "tb_red",
-        "fp": "execOut",
-        "to": "tb_deb",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "tb_bd",
-        "fp": "varOut",
-        "to": "tb_neg",
-        "tp": "valIn1"
-      },
-      {
-        "from": "tb_neg",
-        "fp": "varOut",
-        "to": "tb_deb",
-        "tp": "atkIn"
-      },
-      {
-        "from": "tb_uniq",
-        "fp": "execOut",
-        "to": "tb_dself",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n2","execOut","n3","execIn",1],
+      ["n3","execOut","n4","execIn",1],
+      ["n5","execOut","n6","execIn",1],
+      ["n6","execOut","n7","execIn",1],
+      ["n5","varOut","n10","valIn1"],
+      ["n10","varOut","n7","atkIn"],
+      ["n8","targetOut","n11","targetIn"],
+      ["n11","varOut","n12","leftIn"],
+      ["n8","execOut","n13","execIn",1],
+      ["n12","boolOut","n13","condIn"],
+      ["n13","thenOut","n9","execIn",1]
     ]
-  },
-  "effect": "Gain +1/+0 (Passive) Can't be destroyed or voided by other card effects. When this card receives damage, gain -X/-0 instead. X is equal to the amount of damage received. When this card's ATK becomes 0, destroy this card."
+  }
 }

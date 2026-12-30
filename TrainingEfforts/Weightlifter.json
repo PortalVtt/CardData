@@ -45,7 +45,10 @@
       "triggerStatScope": "self",
       "triggerStatKind": "atk",
       "triggerStatDirection": "gained",
-      "triggerStatSource": "active_effect"
+      "triggerStatSource": "active_effect",
+      "flags": [
+        "Innate"
+      ]
     },
     {
       "id": "weightlifter_reaction_3",
@@ -80,5 +83,35 @@
       "text": "If this card has 5 or more ATK, soft deploy this card instead of sending it to SY."
     }
   ],
-  "effect": "Gain +2/+0 (Reaction) When this card gains ATK from an active effect, gain +2/+0 (Reaction) Strike(Clash): Deal X damage to an enemy commander. X is equal to this card's ATK. If this card has 5 or more ATK, soft deploy this card instead of sending it to SY."
+  "effect": "Gain +2/+0 (Reaction) When this card gains ATK from an active effect, gain +2/+0 (Reaction) Strike(Clash): Deal X damage to an enemy commander. X is equal to this card's ATK. If this card has 5 or more ATK, soft deploy this card instead of sending it to SY.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1k5nugh:1308",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"abilityId":"weightlifter_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"buff","atk":2,"hp":0}},
+      {"id":"n2","kind":"event","data":{"abilityId":"weightlifter_reaction_2","category":"Reaction","trigger":"StatChanged","flags":["Innate"],"triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerStatScope":"self","triggerStatKind":"atk","triggerStatDirection":"gained","triggerStatSource":"active_effect","triggerStatIgnoreOwnAbility":true,"triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n3","kind":"action","data":{"actionType":"buff","atk":2,"hp":0}},
+      {"id":"n4","kind":"event","data":{"abilityId":"weightlifter_reaction_3","category":"Reaction","trigger":"Strike(Clash)","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n5","kind":"action","data":{"actionType":"damage","target":"enemy_commander","value":"source.atk","count":"source.atk"}},
+      {"id":"n6","kind":"board_data","data":{"field":"source.atk"}},
+      {"id":"n7","kind":"event","data":{"abilityId":"weightlifter_demise_4","category":"Demise","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n8","kind":"cond_compare","data":{"left":"0","op":">=","right":"5"}},
+      {"id":"n9","kind":"aura","data":{"subMode":"replacement","target":"self","atk":0,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"deploy_self","restrictSide":"self","restrictAction":"play_or_deploy","value":1}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n2","execOut","n3","execIn",1],
+      ["n6","varOut","n5","valIn"],
+      ["n8","boolOut","n7","condIn"],
+      ["n7","execOut","n9","execIn",1],
+      ["n4","execOut","n5","execIn",1],
+      ["n8","boolOut","n9","condIn"],
+      ["n6","varOut","n8","leftIn"]
+    ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Runner"}},"p":{"hp":20,"g":4,"h":["Runner","Steady Steel","Trainee Warrior"],"rs":["Runner","Steady Steel"],"sy":["Runner","Steady Steel","Tireless Burning"],"d":["Runner","Steady Steel","Tireless Burning","Raise Fury"]},"e":{"hp":25},"in":{"og":1}}
+  }
 }
