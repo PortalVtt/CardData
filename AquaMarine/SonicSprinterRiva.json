@@ -45,12 +45,21 @@
       "id": "sonic_sprinter_riva_passive_2",
       "type": "Passive",
       "textDisplayOnly": true,
-      "require": "target_check('json:{\"select\":\"target_lane_field\",\"source_target\":{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}},\"name\":\"Dense Ocean\",\"name_mode\":\"name_exact\"}', 'has_arrival') >= 1",
+      "require": "board.this_lane_has('Dense Ocean')",
+      "run": [
+        {
+          "action": "buff",
+          "target": "self",
+          "atk": 1,
+          "hp": 0,
+          "duration": "turn"
+        }
+      ],
       "aura": {
         "target": "self",
         "atk": 1,
         "hp": 0,
-        "activeIf": "target_check('json:{\"select\":\"target_lane_field\",\"source_target\":{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}},\"name\":\"Dense Ocean\",\"name_mode\":\"name_exact\"}', 'has_arrival') >= 1"
+        "activeIf": "board.this_lane_has('Dense Ocean')"
       },
       "text": "While this lane has a Dense Ocean, gain +1/+0 (Passive) Unaffected by the effect of a Dense Ocean"
     },
@@ -72,46 +81,41 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1c3z0g3:1588",
+    "abilitiesHash": "1tk5a7a:1018",
     "nodes": [
       {
-        "id": "event_mxzzzaub_65",
+        "id": "event_mxgsgsdl_21843",
         "kind": "event",
         "x": 32,
-        "y": 32,
+        "y": 80,
         "data": {
+          "abilityId": "sonic_sprinter_riva_action_1",
           "category": "Action",
           "fromZone": "Hand",
           "toZone": "Scrapyard",
-          "text": "Hand(Scrapyard),Cost: Create a Dense Ocean. Deploy it.",
-          "abilityId": "sonic_sprinter_riva_action_1",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
+          "text": "(Action) Hand(Scrapyard),Cost: Create a Dense Ocean. Deploy it."
         }
       },
       {
-        "id": "pay_mxzzzaub_66",
+        "id": "pay_mxgsgsdm_21844",
         "kind": "pay",
         "x": 416,
-        "y": 96,
+        "y": 32,
         "data": {
           "costType": "cost",
           "amount": 1
         }
       },
       {
-        "id": "action_mxzzzauc_68",
+        "id": "action_mxgsgsdm_21846",
         "kind": "action",
         "x": 800,
-        "y": 80,
+        "y": 32,
         "data": {
           "actionType": "create_token",
-          "cardId": "dense-ocean",
           "value": 1,
+          "cardId": "dense-ocean",
           "stealMode": "hand_random",
-          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -119,42 +123,30 @@
         }
       },
       {
-        "id": "action_mxzzzauc_70",
+        "id": "action_mxgsgsdm_21848",
         "kind": "action",
         "x": 1184,
         "y": 48,
         "data": {
-          "actionType": "deploy",
-          "toZone": "BATTLEFIELD",
-          "target": "created_cards",
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "actionType": "deploy"
         }
       },
       {
-        "id": "event_mxzzzauc_73",
+        "id": "event_mxgsgsdm_21851",
         "kind": "event",
         "x": 32,
-        "y": 512,
+        "y": 416,
         "data": {
-          "category": "Passive",
-          "text": "While this lane has a Dense Ocean, gain +1/+0 (Passive) Unaffected by the effect of a Dense Ocean",
           "abilityId": "sonic_sprinter_riva_passive_2",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
+          "category": "Passive",
+          "text": "(Passive) While this lane has a Dense Ocean, gain +1/+0"
         }
       },
       {
-        "id": "aura_mxzzzaud_78",
+        "id": "aura_mxgsgsdm_21852",
         "kind": "aura",
-        "x": 1632,
-        "y": 608,
+        "x": 416,
+        "y": 480,
         "data": {
           "subMode": "stat_keyword",
           "target": "self",
@@ -163,149 +155,113 @@
         }
       },
       {
-        "id": "event_mxzzzaud_84",
-        "kind": "event",
+        "id": "cond_check_mxgsgsdm_21854",
+        "kind": "cond_check",
         "x": 32,
-        "y": 1136,
+        "y": 672,
         "data": {
-          "category": "Passive",
-          "text": "Unaffected by the effect of a Dense Ocean",
-          "abilityId": "sonic_sprinter_riva_passive_3",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
+          "checkKind": "custom_expr",
+          "count": 1,
+          "customExpr": "board.this_lane_has('Dense Ocean')"
         }
       },
       {
-        "id": "aura_mxzzzaud_85",
+        "id": "action_mxgsgsdm_21856",
+        "kind": "action",
+        "x": 800,
+        "y": 448,
+        "data": {
+          "actionType": "buff",
+          "atk": 1,
+          "hp": 0,
+          "duration": "turn",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "event_mxgsgsdm_21858",
+        "kind": "event",
+        "x": 32,
+        "y": 992,
+        "data": {
+          "abilityId": "sonic_sprinter_riva_passive_3",
+          "category": "Passive",
+          "text": "(Passive) Unaffected by the effect of a Dense Ocean"
+        }
+      },
+      {
+        "id": "aura_mxgsgsdm_21859",
         "kind": "aura",
         "x": 416,
-        "y": 1152,
+        "y": 960,
         "data": {
           "subMode": "restriction_immunity",
           "restrictionRule": "immuneToCardName",
+          "immuneToCardName": "Dense Ocean",
           "restrictions": {
             "immuneToCardName": "Dense Ocean"
-          },
-          "immuneToCardName": "Dense Ocean"
-        }
-      },
-      {
-        "id": "target_select_my001qx5_92",
-        "kind": "target_select",
-        "x": 32,
-        "y": 848,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "self",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
           }
-        }
-      },
-      {
-        "id": "target_read_my002255_93",
-        "kind": "target_read",
-        "x": 480,
-        "y": 848,
-        "data": {
-          "readVariant": "derive",
-          "deriveTarget": "same_lane_field"
-        }
-      },
-      {
-        "id": "filter_my0031tk_97",
-        "kind": "filter",
-        "x": 864,
-        "y": 848,
-        "data": {
-          "filterOp": "name",
-          "nameMode": "name_exact",
-          "nameText": "Dense Ocean"
-        }
-      },
-      {
-        "id": "target_read_my0048jp_101",
-        "kind": "target_read",
-        "x": 1248,
-        "y": 848,
-        "data": {
-          "readVariant": "bool"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxzzzaub_65",
+        "from": "event_mxgsgsdl_21843",
         "fp": "execOut",
-        "to": "pay_mxzzzaub_66",
+        "to": "pay_mxgsgsdm_21844",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "pay_mxzzzaub_66",
+        "from": "pay_mxgsgsdm_21844",
         "fp": "execOut",
-        "to": "action_mxzzzauc_68",
+        "to": "action_mxgsgsdm_21846",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxzzzauc_68",
+        "from": "action_mxgsgsdm_21846",
         "fp": "execOut",
-        "to": "action_mxzzzauc_70",
+        "to": "action_mxgsgsdm_21848",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_mxzzzauc_68",
+        "from": "action_mxgsgsdm_21846",
         "fp": "targetOut",
-        "to": "action_mxzzzauc_70",
+        "to": "action_mxgsgsdm_21848",
         "tp": "targetIn"
       },
       {
-        "from": "event_mxzzzaud_84",
+        "from": "event_mxgsgsdm_21851",
         "fp": "execOut",
-        "to": "aura_mxzzzaud_85",
+        "to": "aura_mxgsgsdm_21852",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxzzzauc_73",
-        "fp": "execOut",
-        "to": "aura_mxzzzaud_78",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_my001qx5_92",
-        "fp": "targetOut",
-        "to": "target_read_my002255_93",
-        "tp": "targetIn"
-      },
-      {
-        "from": "target_read_my002255_93",
-        "fp": "targetOut",
-        "to": "filter_my0031tk_97",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_my0031tk_97",
-        "fp": "targetOut",
-        "to": "target_read_my0048jp_101",
-        "tp": "targetIn"
-      },
-      {
-        "from": "target_read_my0048jp_101",
+        "from": "cond_check_mxgsgsdm_21854",
         "fp": "boolOut",
-        "to": "aura_mxzzzaud_78",
+        "to": "aura_mxgsgsdm_21852",
         "tp": "condIn"
+      },
+      {
+        "from": "aura_mxgsgsdm_21852",
+        "fp": "execOut",
+        "to": "action_mxgsgsdm_21856",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "event_mxgsgsdm_21858",
+        "fp": "execOut",
+        "to": "aura_mxgsgsdm_21859",
+        "tp": "execIn",
+        "exec": 1
       }
     ]
   },

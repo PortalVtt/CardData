@@ -14,41 +14,10 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/10716737661693621525/8F9A4C0EC68051DFA1A423A05E68209F35D289B2/",
   "abilities": [
     {
-      "id": "aqua_trickster_lumi_demise_3",
-      "type": "Demise",
-      "textDisplayOnly": true,
-      "run": [
-        {
-          "if": "target_stat('target_lane_field', 'exists', 'sum') == 0",
-          "then": [
-            {
-              "action": "create_token",
-              "card_id": "dense-ocean",
-              "to_zone": "NONE",
-              "value": 1
-            },
-            {
-              "action": "deploy",
-              "target": "created_cards",
-              "to_zone": "BATTLEFIELD",
-              "soft_deploy": false,
-              "lane_filter": [
-                {
-                  "kind": "lane_index",
-                  "laneIndex": "target_stat('target_lane_field', 'lane', 'sum')"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "text": "Create a Dense Ocean. Deploy it to this lane if possible."
-    },
-    {
       "id": "aqua_trickster_lumi_arrival_1",
       "type": "Arrival",
       "textDisplayOnly": true,
-      "require": "target_count('json:{\"select\":\"filtered_source\",\"pick_policy\":\"player\",\"target_spec\":{\"scope\":{\"side\":\"any\",\"kinds\":[\"field\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"player\",\"count\":1},\"order\":{}},\"source_target\":{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}},\"name\":\"Dense Ocean\",\"name_mode\":\"name_exact\"}') >= 1",
+      "require": "board.this_lane_has('Dense Ocean')",
       "run": [
         {
           "action": "search",
@@ -82,223 +51,73 @@
         }
       },
       "text": "Unaffected by the effect of a Dense Ocean (Demise) Create a Dense Ocean. Deploy it to this lane if possible."
+    },
+    {
+      "id": "aqua_trickster_lumi_demise_3",
+      "type": "Demise",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "card_id": "dense-ocean",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "deploy",
+          "target": "created_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "Create a Dense Ocean. Deploy it to this lane if possible."
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1j3tuoj:1738",
+    "abilitiesHash": "lg4zbt:1015",
     "nodes": [
       {
-        "id": "event_my0thgf7_499",
+        "id": "event_mxgsgsmp_21987",
         "kind": "event",
         "x": 32,
         "y": 32,
         "data": {
-          "abilityId": "aqua_trickster_lumi_demise_3",
-          "category": "Demise",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Create a Dense Ocean. Deploy it to this lane if possible."
-        }
-      },
-      {
-        "id": "control_if_my0thgf7_500",
-        "kind": "control_if",
-        "x": 1248,
-        "y": 272,
-        "data": {
-          "condition": "target_stat('json:{\"select\":\"target_lane_field\",\"source_target\":{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}}', 'exists', 'sum') == 0"
-        }
-      },
-      {
-        "id": "cond_compare_my0thgf8_502",
-        "kind": "cond_compare",
-        "x": 864,
-        "y": 480,
-        "data": {
-          "left": "0",
-          "op": "==",
-          "right": "0"
-        }
-      },
-      {
-        "id": "target_select_my0thgf9_504",
-        "kind": "target_select",
-        "x": 32,
-        "y": 352,
-        "data": {
-          "select": "target_lane_field",
-          "sourceTarget": {
-            "select": "self",
-            "target_spec": {
-              "scope": {
-                "side": "self",
-                "kinds": [
-                  "unit"
-                ],
-                "zones": [
-                  "board"
-                ]
-              },
-              "lane": {
-                "kind": "any"
-              },
-              "filter": {},
-              "pick": {
-                "policy": "all"
-              },
-              "order": {}
-            }
-          }
-        }
-      },
-      {
-        "id": "target_read_my0thgf9_505",
-        "kind": "target_read",
-        "x": 480,
-        "y": 480,
-        "data": {
-          "readVariant": "value",
-          "sourceMode": "wired",
-          "prop": "exists"
-        }
-      },
-      {
-        "id": "action_my0thgf9_508",
-        "kind": "action",
-        "x": 1632,
-        "y": 224,
-        "data": {
-          "actionType": "create_token",
-          "value": 1,
-          "cardId": "dense-ocean",
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_my0thgf9_510",
-        "kind": "action",
-        "x": 2032,
-        "y": 288,
-        "data": {
-          "actionType": "deploy",
-          "target": "created_cards",
-          "stealMode": "hand_random",
-          "toZone": "BATTLEFIELD",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_my0thgf9_515",
-        "kind": "event",
-        "x": 32,
-        "y": 1008,
-        "data": {
           "abilityId": "aqua_trickster_lumi_arrival_1",
           "category": "Arrival",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "If this lane has a Dense Ocean, add a Aqua Marine card from your Deck to your hand."
+          "text": "(Arrival) If this lane has a Dense Ocean, add a Aqua Marine card from your Deck to your hand."
         }
       },
       {
-        "id": "control_if_my0thgf9_516",
+        "id": "control_if_mxgsgsmp_21988",
         "kind": "control_if",
-        "x": 1696,
-        "y": 1184,
+        "x": 416,
+        "y": 144,
         "data": {
-          "condition": "target_count('json:{\"select\":\"target_lane_field\",\"source_target\":{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}},\"name\":\"Dense Ocean\",\"name_mode\":\"name_exact\"}') >= 1",
+          "condition": "board.this_lane_has('Dense Ocean')",
           "isRequireGate": true
         }
       },
       {
-        "id": "target_read_my0thgf9_518",
-        "kind": "target_read",
-        "x": 1312,
-        "y": 1328,
-        "data": {
-          "readVariant": "bool",
-          "boolMode": "exists"
-        }
-      },
-      {
-        "id": "target_select_my0thgf9_519",
-        "kind": "target_select",
-        "x": 480,
-        "y": 1200,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "any",
-              "kinds": [
-                "field"
-              ]
-            },
-            "pick": {
-              "policy": "player",
-              "count": 1
-            }
-          },
-          "useSourcePin": true
-        }
-      },
-      {
-        "id": "target_select_my0thgf9_520",
-        "kind": "target_select",
+        "id": "cond_check_mxgsgsmp_21990",
+        "kind": "cond_check",
         "x": 32,
-        "y": 1328,
+        "y": 288,
         "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "self",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
+          "checkKind": "custom_expr",
+          "count": 1,
+          "customExpr": "board.this_lane_has('Dense Ocean')"
         }
       },
       {
-        "id": "filter_my0thgf9_522",
-        "kind": "filter",
-        "x": 928,
-        "y": 1312,
-        "data": {
-          "filterOp": "name",
-          "nameMode": "name_exact",
-          "nameText": "Dense Ocean"
-        }
-      },
-      {
-        "id": "action_my0thgf9_526",
+        "id": "action_mxgsgsmp_21992",
         "kind": "action",
-        "x": 2080,
-        "y": 1072,
+        "x": 800,
+        "y": 96,
         "data": {
           "actionType": "search",
           "value": 1,
           "stealMode": "deck_top",
-          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -307,19 +126,17 @@
         }
       },
       {
-        "id": "action_my0thgf9_528",
+        "id": "action_mxgsgsmp_21994",
         "kind": "action",
-        "x": 2464,
-        "y": 1152,
+        "x": 1184,
+        "y": 96,
         "data": {
           "actionType": "move_zone",
           "target": "searched_cards",
           "value": 1,
           "fromZone": "SCRAPYARD",
           "stealMode": "hand_random",
-          "toZone": "HAND",
           "toSide": "self",
-          "destinationLane": "same_lane",
           "batchArrival": "per_card",
           "intoMode": "card",
           "grantMode": "grant",
@@ -328,27 +145,21 @@
         }
       },
       {
-        "id": "event_my0thgf9_531",
+        "id": "event_mxgsgsmp_21997",
         "kind": "event",
         "x": 32,
-        "y": 1728,
+        "y": 608,
         "data": {
           "abilityId": "aqua_trickster_lumi_passive_2",
           "category": "Passive",
-          "triggerMinCount": 3,
-          "triggerOwnerScope": "any",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Unaffected by the effect of a Dense Ocean (Demise) Create a Dense Ocean. Deploy it to this lane if possible."
+          "text": "(Passive) Unaffected by the effect of a Dense Ocean"
         }
       },
       {
-        "id": "aura_my0thgf9_532",
+        "id": "aura_mxgsgsmp_21998",
         "kind": "aura",
         "x": 416,
-        "y": 1744,
+        "y": 576,
         "data": {
           "subMode": "restriction_immunity",
           "restrictionRule": "immuneToCardName",
@@ -359,131 +170,102 @@
         }
       },
       {
-        "id": "target_read_my0ti9f4_534",
-        "kind": "target_read",
-        "x": 592,
-        "y": 752,
+        "id": "event_mxgsgsmq_22000",
+        "kind": "event",
+        "x": 32,
+        "y": 992,
         "data": {
-          "readVariant": "value",
-          "prop": "lane"
+          "abilityId": "aqua_trickster_lumi_demise_3",
+          "category": "Demise",
+          "text": "(Demise) Create a Dense Ocean. Deploy it to this lane if possible."
+        }
+      },
+      {
+        "id": "action_mxgsgsmq_22001",
+        "kind": "action",
+        "x": 416,
+        "y": 944,
+        "data": {
+          "actionType": "create_token",
+          "value": 1,
+          "cardId": "dense-ocean",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsgsmq_22003",
+        "kind": "action",
+        "x": 800,
+        "y": 960,
+        "data": {
+          "actionType": "deploy"
         }
       }
     ],
     "edges": [
       {
-        "from": "event_my0thgf7_499",
+        "from": "event_mxgsgsmp_21987",
         "fp": "execOut",
-        "to": "control_if_my0thgf7_500",
+        "to": "control_if_mxgsgsmp_21988",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "cond_compare_my0thgf8_502",
+        "from": "cond_check_mxgsgsmp_21990",
         "fp": "boolOut",
-        "to": "control_if_my0thgf7_500",
+        "to": "control_if_mxgsgsmp_21988",
         "tp": "condIn"
       },
       {
-        "from": "target_select_my0thgf9_504",
-        "fp": "targetOut",
-        "to": "target_read_my0thgf9_505",
-        "tp": "targetIn"
-      },
-      {
-        "from": "target_read_my0thgf9_505",
-        "fp": "varOut",
-        "to": "cond_compare_my0thgf8_502",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_my0thgf7_500",
+        "from": "control_if_mxgsgsmp_21988",
         "fp": "thenOut",
-        "to": "action_my0thgf9_508",
+        "to": "action_mxgsgsmp_21992",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_my0thgf9_508",
+        "from": "action_mxgsgsmp_21992",
         "fp": "execOut",
-        "to": "action_my0thgf9_510",
+        "to": "action_mxgsgsmp_21994",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_my0thgf9_508",
+        "from": "action_mxgsgsmp_21992",
         "fp": "targetOut",
-        "to": "action_my0thgf9_510",
+        "to": "action_mxgsgsmp_21994",
         "tp": "targetIn"
       },
       {
-        "from": "event_my0thgf9_515",
+        "from": "event_mxgsgsmp_21997",
         "fp": "execOut",
-        "to": "control_if_my0thgf9_516",
+        "to": "aura_mxgsgsmp_21998",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "target_select_my0thgf9_520",
-        "fp": "targetOut",
-        "to": "target_select_my0thgf9_519",
-        "tp": "targetIn"
-      },
-      {
-        "from": "target_select_my0thgf9_519",
-        "fp": "targetOut",
-        "to": "filter_my0thgf9_522",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_my0thgf9_522",
-        "fp": "targetOut",
-        "to": "target_read_my0thgf9_518",
-        "tp": "targetIn"
-      },
-      {
-        "from": "target_read_my0thgf9_518",
-        "fp": "boolOut",
-        "to": "control_if_my0thgf9_516",
-        "tp": "condIn"
-      },
-      {
-        "from": "control_if_my0thgf9_516",
-        "fp": "thenOut",
-        "to": "action_my0thgf9_526",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my0thgf9_526",
+        "from": "event_mxgsgsmq_22000",
         "fp": "execOut",
-        "to": "action_my0thgf9_528",
+        "to": "action_mxgsgsmq_22001",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "action_my0thgf9_526",
-        "fp": "targetOut",
-        "to": "action_my0thgf9_528",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_my0thgf9_531",
+        "from": "action_mxgsgsmq_22001",
         "fp": "execOut",
-        "to": "aura_my0thgf9_532",
+        "to": "action_mxgsgsmq_22003",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "target_select_my0thgf9_504",
+        "from": "action_mxgsgsmq_22001",
         "fp": "targetOut",
-        "to": "target_read_my0ti9f4_534",
+        "to": "action_mxgsgsmq_22003",
         "tp": "targetIn"
-      },
-      {
-        "from": "target_read_my0ti9f4_534",
-        "fp": "varOut",
-        "to": "action_my0thgf9_510",
-        "tp": "laneIndexIn"
       }
     ]
   },
