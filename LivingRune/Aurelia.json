@@ -231,41 +231,27 @@
       "type": "Unique",
       "trigger": "ZoneTransfer",
       "textDisplayOnly": true,
-      "ui_steps": [
-        {
-          "id": "uniq_pick",
-          "mode": "search",
-          "title": "Shuffle 1 Living Rune into Deck",
-          "amountExpr": 1,
-          "exactCount": true,
-          "targetSelector": {
-            "select": "zone_pool",
-            "from_owner": "self",
-            "from_zones": [
-              "RESERVE"
-            ]
-          },
-          "fromZone": "WIRED"
-        }
-      ],
       "run": [
         {
-          "action": "search",
-          "step_id": "uniq_pick",
-          "from_zone": "WIRED",
+          "action": "move_zone",
           "target": {
             "select": "zone_pool",
             "from_owner": "self",
             "from_zones": [
               "RESERVE"
-            ]
+            ],
+            "search_pool": {
+              "type": "unit",
+              "group": "Living Rune",
+              "rules": [
+                {
+                  "kind": "provenance",
+                  "field": "placed_by",
+                  "mode": "this_card"
+                }
+              ]
+            }
           },
-          "to_zone": "NONE",
-          "value": 1
-        },
-        {
-          "action": "move_zone",
-          "target": "search_step:uniq_pick",
           "to_zone": "DECK",
           "deck_position": "shuffle"
         }
@@ -280,7 +266,7 @@
   "effect": "You can place 1 Living Rune unit from your hand, 1 from your SY and 1 from your Deck, to your reserve, then draw a card. When this card is placed in your reserve by a Living Rune unit effect, Reserve,Cost(1): that unit gains the following effects until this card leaves the reserve. - (Reaction) Innate,Strike(Clash): Deal X damage to an enemy commander. X is equal to this card's ATK. When this card leaves the battlefield, you must shuffle a Living Rune unit from your reserve that was placed by this card's effect into your Deck.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "lc2xse:4668",
+    "abilitiesHash": "3i0vd5:4442",
     "nodes": [
       {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"aurelia_arrival_1","useRequirePin":true}},
       {"id":"n1","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","toZone":"RESERVE","reserveSlotMode":"ask"}},
@@ -295,7 +281,6 @@
       {"id":"n9","kind":"filter","data":{"filterOp":"group","group":"Living Rune"}},
       {"id":"n10","kind":"filter","data":{"filterOp":"type"}},
       {"id":"n11","kind":"search_pool","data":{"fromZone":"RESERVE","fromZones":["RESERVE"]}},
-      {"id":"uniq_pick","kind":"ui_prompt","data":{"promptMode":"search","fromZone":"WIRED","amountExpr":"1","countMode":"exact","exactCount":true,"title":"Shuffle 1 Living Rune into Deck"}},
       {"id":"n12","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}},
       {"id":"n13","kind":"search_pool","data":{"fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"]}},
       {"id":"n14","kind":"search_pool","data":{"fromZone":"HAND","fromZones":["HAND"]}},
@@ -309,7 +294,7 @@
       {"id":"n21","kind":"cond_compare","data":{"op":">=","right":"1"}},
       {"id":"n22","kind":"cond_compare","data":{"op":">=","right":"1"}},
       {"id":"n23","kind":"cond_logic","data":{"logicOp":"all","pinCount":3}},
-      {"id":"n24","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my9xkgzw_0_xhv","mode":"pay","amountExpr":"1"}],"canSkip":true}}
+      {"id":"n24","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":"1","id":"sec_my9xkgzw_0_xhv","mode":"pay"}],"canSkip":true}}
     ],
     "edges": [
       ["n3","sourceOut","res_grant","targetIn"],
@@ -317,10 +302,6 @@
       ["n4","execOut","n6","execIn",1],
       ["n5","varOut","n6","valIn"],
       ["n9","filterOut","n10","filterIn"],
-      ["n7","execOut","uniq_pick","execIn",1],
-      ["n11","targetOut","uniq_pick","targetIn"],
-      ["uniq_pick","execOut","n12","execIn",1],
-      ["uniq_pick","targetOut","n12","targetIn"],
       ["n10","filterOut","n8","filterIn"],
       ["n10","filterOut","n13","filterIn"],
       ["n10","filterOut","n15","filterIn"],
@@ -346,7 +327,10 @@
       ["n0","execOut","ui_modal_my9xaxh3_441","execIn",1],
       ["n1","execOut","n2","execIn",1],
       ["n3","execOut","n24","execIn",1],
-      ["n24","execOut","res_grant","execIn",1]
+      ["n24","execOut","res_grant","execIn",1],
+      ["n8","filterOut","n11","filterIn"],
+      ["n7","execOut","n12","execIn",1],
+      ["n11","targetOut","n12","targetIn"]
     ]
   }
 }

@@ -18,40 +18,13 @@
       "id": "rubina_unique_3",
       "type": "Unique",
       "trigger": "ZoneTransfer",
-      "textDisplayOnly": true,
-      "ui_steps": [
-        {
-          "id": "uniq_pick",
-          "mode": "search",
-          "title": "Send 1 Living Rune to SY",
-          "amountExpr": 1,
-          "exactCount": true,
-          "targetSelector": {
-            "select": "zone_pool",
-            "from_owner": "self",
-            "from_zones": [
-              "RESERVE"
-            ],
-            "search_pool": {
-              "type": "unit",
-              "group": "Living Rune",
-              "rules": [
-                {
-                  "kind": "provenance",
-                  "field": "placed_by",
-                  "mode": "this_card"
-                }
-              ]
-            }
-          },
-          "fromZone": "WIRED"
-        }
-      ],
+      "triggerZoneScope": "self",
+      "triggerFromZone": "BATTLEFIELD",
+      "triggerToZone": "ANY",
+      "triggerBatchMode": "per_batch",
       "run": [
         {
-          "action": "search",
-          "step_id": "uniq_pick",
-          "from_zone": "WIRED",
+          "action": "move_zone",
           "target": {
             "select": "zone_pool",
             "from_owner": "self",
@@ -70,20 +43,11 @@
               ]
             }
           },
-          "to_zone": "NONE",
-          "value": 1
-        },
-        {
-          "action": "move_zone",
-          "target": "searched_cards",
           "to_zone": "SCRAPYARD"
         }
       ],
       "text": "When this card leaves the battlefield, you must send a Living Rune unit from your reserve that was placed by this card's effect into your SY.",
-      "triggerZoneScope": "self",
-      "triggerFromZone": "BATTLEFIELD",
-      "triggerToZone": "ANY",
-      "triggerBatchMode": "per_batch"
+      "textDisplayOnly": true
     },
     {
       "id": "rubina_arrival_1",
@@ -246,7 +210,7 @@
   "effect": "You can place a Living Rune unit from your hand or your SY to your reserve. When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Action) Innate,Instant: Deal 1 damage to an enemy card in this lane. When this card leaves the battlefield, you must send a Living Rune unit from your reserve that was placed by this card's effect into your SY.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1bd72uh:3755",
+    "abilitiesHash": "z698d4:3297",
     "nodes": [
       {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"rubina_arrival_1","useRequirePin":true}},
       {"id":"n1","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","toZone":"RESERVE","reserveSlotMode":"ask"}},
@@ -259,7 +223,6 @@
       {"id":"n7","kind":"filter","data":{"filterOp":"group","group":"Living Rune"}},
       {"id":"n8","kind":"filter","data":{"filterOp":"type"}},
       {"id":"n9","kind":"search_pool","data":{"fromZone":"RESERVE","fromZones":["RESERVE"]}},
-      {"id":"uniq_pick","kind":"ui_prompt","data":{"promptMode":"search","fromZone":"WIRED","amountExpr":"1","countMode":"exact","exactCount":true,"title":"Send 1 Living Rune to SY"}},
       {"id":"n10","kind":"action","data":{"actionType":"move_zone","toZone":"SCRAPYARD"}},
       {"id":"n11","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"id":"sec_my8tcp7z_0_fw4","mode":"search"}]}},
       {"id":"n12","kind":"search_pool","data":{"fromZone":"SCRAPYARD","fromZones":["SCRAPYARD","HAND"]}},
@@ -274,10 +237,6 @@
       ["res_grant","grantOut","n3","grantIn",1],
       ["n3","execOut","n4","execIn",1],
       ["n7","filterOut","n8","filterIn"],
-      ["n5","execOut","uniq_pick","execIn",1],
-      ["n9","targetOut","uniq_pick","targetIn"],
-      ["uniq_pick","execOut","n10","execIn",1],
-      ["uniq_pick","targetOut","n10","targetIn"],
       ["n0","execOut","n11","execIn",1],
       ["n11","execOut","n1","execIn",1],
       ["n12","targetOut","n11","targetIn"],
@@ -290,7 +249,9 @@
       ["n14","targetOut","n15","targetIn"],
       ["n15","boolOut","n3","condIn"],
       ["n12","targetOut","n16","targetIn"],
-      ["n16","varOut","n13","leftIn"]
+      ["n16","varOut","n13","leftIn"],
+      ["n9","targetOut","n10","targetIn"],
+      ["n5","execOut","n10","execIn",1]
     ]
   }
 }

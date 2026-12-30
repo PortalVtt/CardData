@@ -17,40 +17,13 @@
       "id": "celestine_unique_3",
       "type": "Unique",
       "trigger": "ZoneTransfer",
-      "textDisplayOnly": true,
-      "ui_steps": [
-        {
-          "id": "uniq_pick",
-          "mode": "search",
-          "title": "Shuffle 1 Living Rune into Deck",
-          "amountExpr": 1,
-          "exactCount": true,
-          "targetSelector": {
-            "select": "zone_pool",
-            "from_owner": "self",
-            "from_zones": [
-              "RESERVE"
-            ],
-            "search_pool": {
-              "type": "unit",
-              "group": "Living Rune",
-              "rules": [
-                {
-                  "kind": "provenance",
-                  "field": "placed_by",
-                  "mode": "this_card"
-                }
-              ]
-            }
-          },
-          "fromZone": "WIRED"
-        }
-      ],
+      "triggerZoneScope": "self",
+      "triggerFromZone": "BATTLEFIELD",
+      "triggerToZone": "ANY",
+      "triggerBatchMode": "per_batch",
       "run": [
         {
-          "action": "search",
-          "step_id": "uniq_pick",
-          "from_zone": "WIRED",
+          "action": "move_zone",
           "target": {
             "select": "zone_pool",
             "from_owner": "self",
@@ -69,21 +42,12 @@
               ]
             }
           },
-          "to_zone": "NONE",
-          "value": 1
-        },
-        {
-          "action": "move_zone",
-          "target": "searched_cards",
           "to_zone": "DECK",
           "deck_position": "shuffle"
         }
       ],
       "text": "When this card leaves the battlefield, you must shuffle a Living Rune unit from your reserve that was placed by this card's effect into your Deck.",
-      "triggerZoneScope": "self",
-      "triggerFromZone": "BATTLEFIELD",
-      "triggerToZone": "ANY",
-      "triggerBatchMode": "per_batch"
+      "textDisplayOnly": true
     },
     {
       "id": "celestine_arrival_1",
@@ -220,7 +184,7 @@
   "effect": "You can place a Living Rune unit from your hand to your reserve, then draw a card. When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Action) Innate,Instant: Draw a card, then remove this effect. When this card leaves the battlefield, you must shuffle a Living Rune unit from your reserve that was placed by this card's effect into your Deck.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1fgyk2e:3489",
+    "abilitiesHash": "1h2jxr4:3024",
     "nodes": [
       {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"celestine_arrival_1","useRequirePin":true}},
       {"id":"n1","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","toZone":"RESERVE","reserveSlotMode":"ask"}},
@@ -235,7 +199,6 @@
       {"id":"n9","kind":"filter","data":{"filterOp":"group","group":"Living Rune"}},
       {"id":"n10","kind":"filter","data":{"filterOp":"type"}},
       {"id":"n11","kind":"search_pool","data":{"fromZone":"RESERVE","fromZones":["RESERVE"]}},
-      {"id":"uniq_pick","kind":"ui_prompt","data":{"promptMode":"search","fromZone":"WIRED","amountExpr":"1","countMode":"exact","exactCount":true,"title":"Shuffle 1 Living Rune into Deck"}},
       {"id":"n12","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}},
       {"id":"n13","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"fromZone":"HAND","fromZones":["HAND"],"filterType":"unit","filterGroup":"Living Rune","id":"sec_my8gqda7_0_2uu","mode":"search"}],"useDynamicInputs":true}},
       {"id":"n14","kind":"search_pool","data":{"fromZone":"HAND","fromZones":["HAND"],"poolGroup":"Living Rune"}},
@@ -251,10 +214,6 @@
       ["n4","execOut","n5","execIn",1],
       ["n5","execOut","n6","execIn",1],
       ["n9","filterOut","n10","filterIn"],
-      ["n7","execOut","uniq_pick","execIn",1],
-      ["n11","targetOut","uniq_pick","targetIn"],
-      ["uniq_pick","execOut","n12","execIn",1],
-      ["uniq_pick","targetOut","n12","targetIn"],
       ["n13","execOut","n1","execIn",1],
       ["n13","targetOut","n1","targetIn"],
       ["n10","filterOut","n8","filterIn"],
@@ -265,7 +224,9 @@
       ["n16","boolOut","n0","condIn"],
       ["n14","targetOut","n17","targetIn"],
       ["n17","varOut","n16","leftIn"],
-      ["n0","execOut","n13","execIn",1]
+      ["n0","execOut","n13","execIn",1],
+      ["n11","targetOut","n12","targetIn"],
+      ["n7","execOut","n12","execIn",1]
     ]
   },
   "testSuite": {
