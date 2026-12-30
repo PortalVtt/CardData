@@ -42,10 +42,13 @@
       "text": "Hand: If you have no allied Subject H on the battlefield, Gold(1): Create a Subject H. Deploy it."
     },
     {
-      "id": "dr_henry_reaction_2",
-      "type": "Reaction",
+      "id": "dr_henry_passive_2",
+      "type": "Passive",
       "trigger": "CardDiscarded",
-      "textDisplayOnly": true,
+      "triggerZoneScope": "self",
+      "triggerCausedByMode": "group",
+      "triggerCausedByGroup": "Necro Biologic",
+      "text": "When this card is discarded by a Necro Biologic card effect, deploy this card.",
       "run": [
         {
           "action": "deploy",
@@ -53,217 +56,27 @@
           "to_zone": "BATTLEFIELD",
           "soft_deploy": false
         }
-      ],
-      "text": "At the end of the main phase, you can negate the (Reaction) effect of an allied Necro Biologic \"Subject\" on the battlefield until the end of the turn."
+      ]
     },
     {
       "id": "dr_henry_reaction_3",
       "type": "Reaction",
       "trigger": "EndOfMainPhase",
-      "textDisplayOnly": true,
+      "text": "At the end of the main phase, you can negate the (Reaction) effect of an allied Necro Biologic \"Subject\" on the battlefield until the end of the turn.",
       "run": [
         {
           "action": "negate",
-          "target": "any_ally",
+          "target": {
+            "select": "any_ally",
+            "group": "Necro Biologic",
+            "name": "Subject",
+            "pick_policy": "player"
+          },
+          "ability_category": "Reaction",
           "duration": "turn"
         }
-      ],
-      "text": "At the end of the main phase, you can negate the (Reaction) effect of an allied Necro Biologic \"Subject\" on the battlefield until the end of the turn."
-    },
-    {
-      "id": "dr_henry_passive_4",
-      "type": "Passive",
-      "text": "When this card is discarded by a Necro Biologic card effect, deploy this card."
+      ]
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "1dh3l1r:1337",
-    "nodes": [
-      {
-        "id": "event_mxgt6ja5_75735",
-        "kind": "event",
-        "x": 800,
-        "y": 80,
-        "data": {
-          "abilityId": "dr_henry_action_1",
-          "category": "Action",
-          "fromZone": "Hand",
-          "text": "(Action) Hand: If you have no allied Subject H on the battlefield, Gold(1): Create a Subject H. Deploy it. (Passive) When this card is discarded by a Necro Biologic card effect, deploy this card. (Reaction) At the end of the main phase, you can negate the (Reaction) effect of an allied Necro Biologic \"Subject\" on the battlefield until the end of the turn.",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "pay_mxgt6ja6_75736",
-        "kind": "pay",
-        "x": 1184,
-        "y": 32,
-        "data": {
-          "costType": "gold",
-          "amount": 1
-        }
-      },
-      {
-        "id": "cond_compare_mxgt6ja6_75738",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 80,
-        "data": {
-          "left": "0",
-          "op": "==",
-          "right": "0"
-        }
-      },
-      {
-        "id": "let_var_mxgt6ja6_75740",
-        "kind": "let_var",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "builderMode": "raw",
-          "leftOperand": "source.atk",
-          "mathOp": "none",
-          "rightOperand": "1",
-          "scaleOperand": "2",
-          "formula": "board.ally.count_name('Subject H')"
-        }
-      },
-      {
-        "id": "action_mxgt6ja6_75742",
-        "kind": "action",
-        "x": 1568,
-        "y": 32,
-        "data": {
-          "actionType": "create_token",
-          "value": 1,
-          "cardId": "Subject H",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt6ja6_75744",
-        "kind": "action",
-        "x": 1952,
-        "y": 48,
-        "data": {
-          "actionType": "deploy"
-        }
-      },
-      {
-        "id": "event_mxgt6ja6_75747",
-        "kind": "event",
-        "x": 32,
-        "y": 432,
-        "data": {
-          "abilityId": "dr_henry_reaction_2",
-          "category": "Reaction",
-          "trigger": "CardDiscarded",
-          "text": "(Passive) When this card is discarded by a Necro Biologic card effect, deploy this card."
-        }
-      },
-      {
-        "id": "action_mxgt6ja6_75748",
-        "kind": "action",
-        "x": 416,
-        "y": 416,
-        "data": {
-          "actionType": "deploy",
-          "deploySource": "self",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgt6ja6_75750",
-        "kind": "event",
-        "x": 32,
-        "y": 784,
-        "data": {
-          "abilityId": "dr_henry_reaction_3",
-          "category": "Reaction",
-          "trigger": "EndOfMainPhase",
-          "text": "(Reaction) At the end of the main phase, you can negate the (Reaction) effect of an allied Necro Biologic \"Subject\" on the battlefield until the end of the turn."
-        }
-      },
-      {
-        "id": "action_mxgt6ja6_75751",
-        "kind": "action",
-        "x": 416,
-        "y": 768,
-        "data": {
-          "actionType": "negate",
-          "target": "any_ally",
-          "duration": "turn",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgt6ja5_75735",
-        "fp": "execOut",
-        "to": "pay_mxgt6ja6_75736",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgt6ja6_75738",
-        "fp": "boolOut",
-        "to": "event_mxgt6ja5_75735",
-        "tp": "condIn"
-      },
-      {
-        "from": "let_var_mxgt6ja6_75740",
-        "fp": "varOut",
-        "to": "cond_compare_mxgt6ja6_75738",
-        "tp": "leftIn"
-      },
-      {
-        "from": "pay_mxgt6ja6_75736",
-        "fp": "execOut",
-        "to": "action_mxgt6ja6_75742",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt6ja6_75742",
-        "fp": "execOut",
-        "to": "action_mxgt6ja6_75744",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt6ja6_75742",
-        "fp": "targetOut",
-        "to": "action_mxgt6ja6_75744",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgt6ja6_75747",
-        "fp": "execOut",
-        "to": "action_mxgt6ja6_75748",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt6ja6_75750",
-        "fp": "execOut",
-        "to": "action_mxgt6ja6_75751",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Hand: If you have no allied Subject H on the battlefield, Gold(1): Create a Subject H. Deploy it. When this card is discarded by a Necro Biologic card effect, deploy this card. At the end of the main phase, you can negate the (Reaction) effect of an allied Necro Biologic \"Subject\" on the battlefield until the end of the turn."
 }
