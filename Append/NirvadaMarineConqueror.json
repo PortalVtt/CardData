@@ -21,6 +21,17 @@
         "cost": 2,
         "optional": true
       },
+      "require": "commander.unused_dice_count >= 2",
+      "ui_steps": [
+        {
+          "id": "sec_myagsxqh_0_l9u",
+          "mode": "pay",
+          "canSkip": true,
+          "optional": true,
+          "costType": "X",
+          "amountExpr": 2
+        }
+      ],
       "run": [
         {
           "action": "create_token",
@@ -35,50 +46,75 @@
           "soft_deploy": false
         },
         {
-          "action": "choice",
-          "prompt": "Choose an ability effect:",
-          "pick_count": 1,
-          "optionLabels": [
-            "Gold(1): Deploy a Sea Cracking",
-            "Skip"
-          ],
-          "options": [
+          "action": "open_ui_modal",
+          "modalId": "ui_modal_myagtjlj_509",
+          "uiSteps": [
             {
-              "label": "Gold(1): Deploy a Sea Cracking",
-              "run": [
-                {
-                  "action": "pay_cost",
-                  "cost_type": "gold",
-                  "value": 1
-                },
-                {
-                  "if": "context.pay_passed == 1",
-                  "then": [
-                    {
-                      "action": "create_token",
-                      "card_id": "Sea Cracking",
-                      "to_zone": "NONE",
-                      "value": 1
-                    },
-                    {
-                      "action": "deploy",
-                      "target": "created_cards",
-                      "to_zone": "BATTLEFIELD",
-                      "soft_deploy": false
-                    }
-                  ]
-                }
-              ]
+              "id": "sec_0_myagtjlj_510",
+              "mode": "pay",
+              "canSkip": true,
+              "optional": true,
+              "costType": "gold",
+              "amountExpr": 1
+            }
+          ],
+          "midChain": true
+        },
+        {
+          "action": "pay_cost",
+          "cost_type": "gold",
+          "value": 1,
+          "optional": true,
+          "fromUiModal": true
+        },
+        {
+          "if": "context.pay_passed >= 1",
+          "then": [
+            {
+              "action": "create_token",
+              "card_id": "sea-cracking",
+              "to_zone": "NONE",
+              "value": 1
             },
             {
-              "label": "Skip",
-              "run": []
+              "action": "deploy",
+              "target": "created_cards",
+              "to_zone": "BATTLEFIELD",
+              "soft_deploy": false
             }
-          ]
+          ],
+          "fromUiModalGate": true
         }
       ],
       "text": "Cost(2): Deploy a Sea Thief then, Gold(1): Deploy a Sea Cracking."
     }
   ],
-  "effect": "Cost(2): Deploy a Sea Thief then, Gold(1): Deploy a Sea Cracking."
+  "effect": "Cost(2): Deploy a Sea Thief then, Gold(1): Deploy a Sea Cracking.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "3xdgds:1037",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"abilityId":"nirvada_marine_conqueror_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"action","data":{"actionType":"create_token","value":1,"cardId":"sea-thief","intoMode":"card","poolSize":""}},
+      {"id":"n2","kind":"cond_compare","data":{"op":">=","right":"2"}},
+      {"id":"n3","kind":"board_data","data":{"field":"commander.unused_dice_count"}},
+      {"id":"n4","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myagsxqh_0_l9u","mode":"pay","amountExpr":"2"}],"canSkip":true}},
+      {"id":"n5","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD"}},
+      {"id":"n6","kind":"action","data":{"actionType":"create_token","value":1,"cardId":"sea-cracking","intoMode":"card","poolSize":""}},
+      {"id":"ui_modal_myagtjlj_509","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_0_myagtjlj_510","mode":"pay","costType":"gold","amountExpr":"1"}],"canSkip":true}},
+      {"id":"n7","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD"}}
+    ],
+    "edges": [
+      ["n2","boolOut","n0","condIn"],
+      ["n3","varOut","n2","leftIn"],
+      ["n0","execOut","n4","execIn",1],
+      ["n4","execOut","n1","execIn",1],
+      ["n1","execOut","n5","execIn",1],
+      ["n1","targetOut","n5","targetIn"],
+      ["ui_modal_myagtjlj_509","execOut","n6","execIn",1],
+      ["n6","execOut","n7","execIn",1],
+      ["n6","targetOut","n7","targetIn"],
+      ["n5","execOut","ui_modal_myagtjlj_509","execIn",1]
+    ]
+  }
 }

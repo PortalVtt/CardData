@@ -18,7 +18,7 @@
       "id": "kawaii_twin_blader_arrival_1",
       "type": "Arrival",
       "textDisplayOnly": true,
-      "require": "commander.scrapyard_units >= 10",
+      "require": "zone_extract('self', 'SCRAPYARD', 'count', 'type=unit') >= 10",
       "run": [
         {
           "action": "add_status",
@@ -44,5 +44,25 @@
       "text": "This card has 2 attacks per turn."
     }
   ],
-  "effect": "If at least 10 units are in your SY, gain Flash. This card has 2 attacks per turn."
+  "effect": "If at least 10 units are in your SY, gain Flash. This card has 2 attacks per turn.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "fh9rz6:512",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"abilityId":"kawaii_twin_blader_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"action","data":{"actionType":"add_status","value":1,"status":"Flash"}},
+      {"id":"n2","kind":"event","data":{"abilityId":"kawaii_twin_blader_passive_2","category":"Passive","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n3","kind":"aura","data":{"subMode":"restriction_immunity","target":"self","atk":0,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"restrictionRule":"twoAttacksPerTurn","restrictions":{"twoAttacksPerTurn":true},"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","value":1}},
+      {"id":"n4","kind":"cond_compare","data":{"op":">=","right":"10"}},
+      {"id":"n5","kind":"zone_read","data":{"zones":["SCRAPYARD"]}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"type"}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n2","execOut","n3","execIn",1],
+      ["n5","varOut","n4","leftIn"],
+      ["n4","boolOut","n0","condIn"],
+      ["n6","filterOut","n5","filterIn"]
+    ]
+  }
 }

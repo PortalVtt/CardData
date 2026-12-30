@@ -11,55 +11,112 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12360166194872744336/1F70F23F8FBB6A8AE9278C41BEE69D91C0560F65/",
   "abilities": [
     {
-      "id": "ignis_spell_play_1",
+      "id": "ignis-spell_play_1",
       "type": "Play",
       "textDisplayOnly": true,
-      "run": [
+      "ui_steps": [
         {
-          "action": "choice",
-          "prompt": "Choose 1 of the following effects:",
-          "pick_count": 1,
+          "id": "sec_myajq5nm_0_n39",
+          "mode": "choice",
+          "canSkip": true,
           "options": [
             {
-              "label": "Create a Fire Orb to Reserve & void this card",
-              "run": [
+              "index": 0,
+              "label": "Create a Fire Orb. Place it to your reserve, then void this card.",
+              "condition": {
+                "not": "zone_extract('self', 'RESERVE', 'count', 'name_exact=Fire Orb') >= 3"
+              }
+            },
+            {
+              "index": 1,
+              "label": "If you have 3 Fire Orb on your reserve, void 1 of them, then deal 3 damage to an enemy.",
+              "condition": "zone_extract('self', 'RESERVE', 'count', 'name_exact=Fire Orb') >= 3"
+            }
+          ]
+        }
+      ],
+      "run": [
+        {
+          "if": "context.choice_index == 0",
+          "then": [
+            {
+              "action": "create_token",
+              "card_id": "fire-orb",
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "move_zone",
+              "target": "created_cards",
+              "to_zone": "RESERVE"
+            },
+            {
+              "action": "move_zone",
+              "target": "self",
+              "to_zone": "VOID"
+            }
+          ],
+          "else": [
+            {
+              "if": "context.choice_index == 1",
+              "then": [
                 {
-                  "action": "create_token",
-                  "card_id": "Fire Orb",
-                  "to_zone": "RESERVE",
-                  "value": 1
+                  "action": "search",
+                  "step_id": "sec_myaju2qt_0_e4c",
+                  "from_zone": "RESERVE",
+                  "to_zone": "NONE",
+                  "value": 1,
+                  "search_pool": {
+                    "card_names": [
+                      "Fire Orb"
+                    ]
+                  }
                 },
                 {
                   "action": "move_zone",
-                  "target": "self",
+                  "target": "searched_cards",
                   "to_zone": "VOID"
-                }
-              ]
-            },
-            {
-              "label": "Void 1 Fire Orb (requires 3) & deal 3 damage",
-              "run": [
+                },
                 {
-                  "if": "target_count('json:{\"select\":\"all_ally_reserve\",\"name\":\"Fire Orb\"}') >= 3",
-                  "then": [
+                  "action": "open_ui_modal",
+                  "modalId": "ui_modal_myajyhkp_1449",
+                  "uiSteps": [
                     {
-                      "action": "move_zone",
-                      "target": {
-                        "select": "all_ally_reserve",
-                        "name": "Fire Orb",
-                        "limit": 1
-                      },
-                      "to_zone": "VOID"
-                    },
-                    {
-                      "action": "damage",
-                      "target": {
-                        "select": "any_enemy",
-                        "pick_policy": "player"
-                      },
-                      "value": 3
+                      "id": "sec_myajyntn_0_hjc",
+                      "mode": "target",
+                      "exactCount": true,
+                      "targetSelector": {
+                        "select": "all_enemies",
+                        "include_commander": true,
+                        "target_spec": {
+                          "scope": {
+                            "side": "enemy",
+                            "kinds": [
+                              "unit",
+                              "commander"
+                            ],
+                            "zones": [
+                              "board"
+                            ]
+                          },
+                          "lane": {
+                            "kind": "any"
+                          },
+                          "filter": {},
+                          "pick": {
+                            "policy": "all"
+                          },
+                          "order": {}
+                        }
+                      }
                     }
-                  ]
+                  ],
+                  "midChain": true
+                },
+                {
+                  "action": "damage",
+                  "target": "target",
+                  "value": 3
                 }
               ]
             }
@@ -69,5 +126,49 @@
       "text": "Choose 1 of the following effects. - Create a Fire Orb. Place it to your reserve, then void this card. - If you have 3 Fire Orb on your reserve, void 1 of them, then deal 3 damage to an enemy."
     }
   ],
-  "effect": "Choose 1 of the following effects. - Create a Fire Orb. Place it to your reserve, then void this card. - If you have 3 Fire Orb on your reserve, void 1 of them, then deal 3 damage to an enemy."
+  "effect": "Choose 1 of the following effects. - Create a Fire Orb. Place it to your reserve, then void this card. - If you have 3 Fire Orb on your reserve, void 1 of them, then deal 3 damage to an enemy.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "17d57lh:1659",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Play","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","sections":[{"optionLabels":["Create a Fire Orb. Place it to your reserve, then void this card.","If you have 3 Fire Orb on your reserve, void 1 of them, then deal 3 damage to an enemy."],"id":"sec_myajq5nm_0_n39","mode":"choice","minPick":1,"maxPick":1,"exactCount":true,"resolveOrder":"selection"}],"canSkip":true}},
+      {"id":"n2","kind":"action","data":{"actionType":"create_token","cardId":"fire-orb","value":"1"}},
+      {"id":"n3","kind":"action","data":{"actionType":"move_zone","toZone":"RESERVE"}},
+      {"id":"n4","kind":"cond_compare","data":{"op":">=","right":"3"}},
+      {"id":"n5","kind":"zone_read","data":{"zone":"RESERVE","zones":["RESERVE"]}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"name","nameText":"Fire Orb","nameMode":"name_exact"}},
+      {"id":"n7","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"fromZone":"RESERVE","fromZones":["RESERVE"],"id":"sec_myaju2qt_0_e4c","mode":"search"}]}},
+      {"id":"n8","kind":"action","data":{"actionType":"move_zone","toZone":"VOID"}},
+      {"id":"ui_modal_myajyhkp_1449","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myajyntn_0_hjc","mode":"target","target":"all_enemies","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"enemy","kinds":["unit","building","commander"]},"pick":{"policy":"all"}}}],"useDynamicInputs":true}},
+      {"id":"n9","kind":"action","data":{"actionType":"damage","value":"3"}},
+      {"id":"n10","kind":"target_select","data":{"targetSpec":{"scope":{"side":"enemy","kinds":["unit","commander"]},"pick":{"policy":"all"}}}},
+      {"id":"n11","kind":"action","data":{"actionType":"move_zone","toZone":"VOID"}},
+      {"id":"n12","kind":"cond_logic","data":{"logicOp":"not"}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n1","optOut1","n2","execIn",1],
+      ["n2","execOut","n3","execIn",1],
+      ["n2","targetOut","n3","targetIn"],
+      ["n5","varOut","n4","leftIn"],
+      ["n4","boolOut","n1","optCondIn2"],
+      ["n6","filterOut","n5","filterIn"],
+      ["n1","optOut2","n7","execIn",1],
+      ["n6","filterOut","n7","filterIn"],
+      ["n7","execOut","n8","execIn",1],
+      ["n7","targetOut","n8","targetIn"],
+      ["n8","execOut","ui_modal_myajyhkp_1449","execIn",1],
+      ["ui_modal_myajyhkp_1449","execOut","n9","execIn",1],
+      ["ui_modal_myajyhkp_1449","targetOut","n9","targetIn"],
+      ["n10","targetOut","ui_modal_myajyhkp_1449","targetIn"],
+      ["n3","execOut","n11","execIn",1],
+      ["n4","boolOut","n12","condIn1"],
+      ["n12","boolOut","n1","optCondIn1"]
+    ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"l":{"1":{"e":"Berserker","f":"Farm Fields","fd":2},"2":{"p":"Trainee Warrior","e":"Knight"}},"p":{"hp":20,"h":["Trainee Warrior","Knight","Lucky Coin"],"rs":["Fire Orb","Fire Orb","Fire Orb"],"sy":["Trainee Warrior","Berserker"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
+  }
 }

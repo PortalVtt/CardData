@@ -30,12 +30,44 @@
         }
       ],
       "text": "You can change 1 your die with a gold cost to a regular cost, then draw a card."
+    },
+    {
+      "id": "trainee_warrior_demise_1",
+      "type": "Action",
+      "textDisplayOnly": true,
+      "run": [
+        {
+          "action": "create_token",
+          "selection_mode": "random",
+          "token_mode": "tokens_only",
+          "create_pool": {
+            "token_mode": "tokens_only",
+            "random": true,
+            "group": "Elementess",
+            "type": "support"
+          },
+          "group": "Elementess",
+          "card_type": "support",
+          "pool_filter": {
+            "type": "support",
+            "group": "Elementess"
+          },
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "move_zone",
+          "target": "created_cards",
+          "to_zone": "HAND"
+        }
+      ],
+      "text": "You can change 1 your die with a gold cost to a regular cost, then draw a card."
     }
   ],
   "effect": "You can change 1 your die with a gold cost to a regular cost, then draw a card.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "2ui1v2:294",
+    "abilitiesHash": "ny4afd:827",
     "nodes": [
       {"id":"n0","kind":"event","data":{"category":"Demise","abilityId":"trainee_warrior_demise_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
       {"id":"n1","kind":"control_if","data":{"condition":"commander.unused_gold_count + commander.used_gold_count >= 1"}},
@@ -43,7 +75,12 @@
       {"id":"n3","kind":"math_expr","data":{"valA":"0","valB":"0"}},
       {"id":"n4","kind":"board_data","data":{"field":"commander.unused_gold_count"}},
       {"id":"n5","kind":"board_data","data":{"field":"commander.used_gold_count"}},
-      {"id":"n6","kind":"action","data":{"actionType":"draw","value":1}}
+      {"id":"n6","kind":"action","data":{"actionType":"draw","value":1}},
+      {"id":"n7","kind":"event","data":{"category":"Action","abilityId":"trainee_warrior_demise_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"type","cardType":"support"}},
+      {"id":"n9","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}},
+      {"id":"n10","kind":"filter","data":{"filterOp":"group","group":"Elementess"}},
+      {"id":"n11","kind":"action","data":{"actionType":"create_token","createMode":"pool"}}
     ],
     "edges": [
       ["n0","execOut","n1","execIn",1],
@@ -51,7 +88,12 @@
       ["n3","varOut","n2","leftIn"],
       ["n4","varOut","n3","valIn1"],
       ["n5","varOut","n3","valIn2"],
-      ["n1","thenOut","n6","execIn",1]
+      ["n1","thenOut","n6","execIn",1],
+      ["n10","filterOut","n8","filterIn"],
+      ["n7","execOut","n11","execIn",1],
+      ["n8","filterOut","n11","filterIn"],
+      ["n11","execOut","n9","execIn",1],
+      ["n11","targetOut","n9","targetIn"]
     ]
   }
 }

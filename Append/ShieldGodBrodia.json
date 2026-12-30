@@ -20,153 +20,90 @@
     {
       "id": "shield_god_brodia_reaction_1",
       "type": "Reaction",
-      "trigger": "CardDamaged",
+      "trigger": "BeforeDamage",
       "flags": [
         "Repeat"
       ],
+      "no_prompt": true,
       "textDisplayOnly": true,
       "run": [
         {
           "action": "reduce_pending_damage",
-          "amount": 1
+          "amount": 2,
+          "mode": "cap"
         }
       ],
-      "text": "Repeat: When this card takes more than 2 damage, reduce its damage to 2.",
-      "triggerMinDamage": 3
+      "text": "Repeat: When this card takes more than 2 damage, reduce its damage to 2."
     },
     {
-      "id": "shield_god_brodia_passive_2",
+      "id": "shield_god_brodia_reaction_1",
       "type": "Passive",
+      "trigger": "BeforeDamage",
       "textDisplayOnly": true,
-      "aura": {
-        "target": "self",
-        "atk": 0,
-        "hp": 0,
-        "subMode": "damage_mod",
-        "damageModKind": "reduce_all",
-        "damageModValue": 1
-      },
+      "run": [
+        {
+          "action": "apply_active_aura",
+          "target": "self",
+          "duration": "perm",
+          "aura": {
+            "target": "self",
+            "atk": 0,
+            "hp": 0,
+            "subMode": "damage_mod",
+            "damageModKind": "reduce_all",
+            "damageModValue": 1
+          }
+        }
+      ],
       "text": "Take less 1 damage."
     },
     {
       "id": "shield_god_brodia_passive_3",
       "type": "Passive",
       "textDisplayOnly": true,
-      "aura": {
-        "target": "self",
-        "atk": 0,
-        "hp": 0,
-        "subMode": "restriction_immunity",
-        "restrictions": {
-          "immuneToDestroyAndLeaveByEnemy": true
+      "aura": [
+        {
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
+          "subMode": "restriction_immunity",
+          "restrictions": {
+            "cannotBeDestroyed": true,
+            "cannotBeDestroyedScope": "enemy_effects"
+          }
+        },
+        {
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
+          "subMode": "restriction_immunity",
+          "restrictions": {
+            "cannotBeVoided": true,
+            "cannotBeVoidedScope": "any"
+          }
         }
-      },
+      ],
       "text": "This card can't be destroyed or leave the battlefield by an enemy card effect."
     }
   ],
+  "effect": "Repeat: When this card takes more than 2 damage, reduce its damage to 2. Take less 1 damage. This card can't be destroyed or leave the battlefield by an enemy card effect.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "io1vwd:821",
+    "abilitiesHash": "1d3wrp4:1115",
     "nodes": [
-      {
-        "id": "event_mxgsgozx_20863",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "abilityId": "shield_god_brodia_reaction_1",
-          "category": "Reaction",
-          "trigger": "CardDamaged",
-          "flags": [
-            "Repeat"
-          ],
-          "triggerMinDamage": 3,
-          "text": "(Reaction) Repeat: When this card takes more than 2 damage, reduce its damage to 2."
-        }
-      },
-      {
-        "id": "action_mxgsgozx_20864",
-        "kind": "action",
-        "x": 416,
-        "y": 48,
-        "data": {
-          "actionType": "reduce_pending_damage",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgsgozx_20866",
-        "kind": "event",
-        "x": 32,
-        "y": 448,
-        "data": {
-          "abilityId": "shield_god_brodia_passive_2",
-          "category": "Passive",
-          "text": "(Passive) Take less 1 damage."
-        }
-      },
-      {
-        "id": "aura_mxgsgozx_20867",
-        "kind": "aura",
-        "x": 416,
-        "y": 400,
-        "data": {
-          "subMode": "damage_mod",
-          "damageModValue": 1
-        }
-      },
-      {
-        "id": "event_mxgsgozx_20869",
-        "kind": "event",
-        "x": 32,
-        "y": 816,
-        "data": {
-          "abilityId": "shield_god_brodia_passive_3",
-          "category": "Passive",
-          "text": "(Passive) This card can't be destroyed or leave the battlefield by an enemy card effect."
-        }
-      },
-      {
-        "id": "aura_mxgsgozx_20870",
-        "kind": "aura",
-        "x": 416,
-        "y": 784,
-        "data": {
-          "subMode": "restriction_immunity",
-          "restrictionRule": "immuneToDestroyAndLeaveByEnemy",
-          "restrictions": {
-            "immuneToDestroyAndLeaveByEnemy": true
-          }
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"shield_god_brodia_reaction_1","category":"Reaction","trigger":"BeforeDamage","flags":["Repeat"],"triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","noPrompt":true}},
+      {"id":"n1","kind":"aura","data":{"subMode":"damage_mod","target":"self","atk":0,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","value":1}},
+      {"id":"n2","kind":"event","data":{"abilityId":"shield_god_brodia_reaction_1","category":"Passive","trigger":"BeforeDamage","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n3","kind":"event","data":{"abilityId":"shield_god_brodia_passive_3","category":"Passive","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n4","kind":"aura","data":{"subMode":"restriction_immunity","target":"self","atk":0,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"restrictionRule":"cannotBeDestroyed","restrictions":{"cannotBeDestroyed":true,"cannotBeDestroyedScope":"enemy_effects"},"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","value":1,"cannotBeDestroyedScope":"enemy_effects"}},
+      {"id":"n5","kind":"action","data":{"actionType":"reduce_pending_damage","amount":"2","reduceMode":"cap"}},
+      {"id":"n6","kind":"aura","data":{"subMode":"restriction_immunity","target":"self","atk":0,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"restrictionRule":"cannotBeVoided","restrictions":{"cannotBeVoided":true,"cannotBeVoidedScope":"any"},"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","value":1}}
     ],
     "edges": [
-      {
-        "from": "event_mxgsgozx_20863",
-        "fp": "execOut",
-        "to": "action_mxgsgozx_20864",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgsgozx_20866",
-        "fp": "execOut",
-        "to": "aura_mxgsgozx_20867",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgsgozx_20869",
-        "fp": "execOut",
-        "to": "aura_mxgsgozx_20870",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n3","execOut","n4","execIn",1],
+      ["n0","execOut","n5","execIn",1],
+      ["n2","execOut","n1","execIn",1],
+      ["n4","execOut","n6","execIn",1]
     ]
-  },
-  "effect": "Repeat: When this card takes more than 2 damage, reduce its damage to 2. Take less 1 damage. This card can't be destroyed or leave the battlefield by an enemy card effect."
+  }
 }

@@ -34,37 +34,58 @@
       "zone_move": {
         "from": "Reserve"
       },
+      "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'group=Elementess;type=unit') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_myalpwzf_0_zi0",
+          "mode": "target",
+          "exactCount": true,
+          "targetSelector": {
+            "select": "all_allies",
+            "where": "target.type == 'UNIT'",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "type": "unit",
+            "group": "Elementess"
+          }
+        }
+      ],
       "run": [
         {
-          "action": "snapshot_data",
-          "snapshot_mode": "target_stats",
-          "target": {
-            "select": "any_ally",
-            "type": "unit",
-            "group": "Elementess",
-            "pick_policy": "player"
-          },
-          "metric": "atk",
-          "snapshot_key": "bolt_orb_t"
-        },
-        {
-          "if": "target_count('json:{\"select\":\"last_target\",\"rules\":[{\"kind\":\"keyword\",\"keyword\":\"Haste\"}]}') >= 1",
+          "if": "target_count('json:{\"select\":\"target\",\"rules\":[{\"kind\":\"keyword\",\"keyword\":\"haste\",\"has\":true}]}') >= 1",
           "then": [
             {
               "action": "remove_status",
-              "target": "last_target",
+              "target": "target",
               "status": "Haste"
             },
             {
               "action": "add_status",
-              "target": "last_target",
+              "target": "target",
               "status": "Flash"
             }
           ],
           "else": [
             {
               "action": "add_status",
-              "target": "last_target",
+              "target": "target",
               "status": "Haste"
             }
           ]
@@ -73,29 +94,114 @@
       "text": "Reserve,Instant: Target an allied Elementess unit, it gains Haste. If it already has Haste , remove It's Haste , then gains Flash instead."
     },
     {
-      "id": "bolt_orb_unique_3",
+      "id": "fire_orb_unique_3",
       "type": "Unique",
-      "trigger": "StateWatch",
+      "trigger": "ZoneTransfer",
       "zone_move": {
         "from": "Reserve"
       },
-      "require": "target_count('json:{\"select\":\"all_ally_reserve\",\"group\":\"Elementess\",\"name\":\"Orb\",\"type\":\"support\"}') > 3",
+      "require": "zone_extract('self', 'RESERVE', 'count', 'group=Elementess;name_contains=Orb') > 3",
       "run": [
         {
-          "action": "move_zone",
-          "target": {
-            "select": "all_ally_reserve",
-            "group": "Elementess",
-            "name": "Orb",
-            "type": "support",
-            "pick_policy": "player",
-            "limit": "target_count('json:{\"select\":\"all_ally_reserve\",\"group\":\"Elementess\",\"name\":\"Orb\",\"type\":\"support\"}') - 3"
-          },
-          "to_zone": "VOID"
+          "if": "target_count('json:{\"select\":\"batch_zone_cards\",\"group\":\"Elementess\",\"name\":\"Orb\"}') >= 1",
+          "then": [
+            {
+              "action": "search",
+              "step_id": "sec_myakr60h_0_nyj",
+              "from_zone": "RESERVE",
+              "to_zone": "NONE",
+              "value": "(zone_extract('self', 'RESERVE', 'count', 'group=Elementess;name_contains=Orb')) - 3",
+              "search_pool": {
+                "group": "Elementess",
+                "name": "Orb"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "VOID"
+            }
+          ]
         }
       ],
-      "text": "Whenever you have more than 3 Elementess \"Orb\" support in your reserve, you must void them until you have 3."
+      "text": "Whenever you have more than 3 Elementess \"Orb\" support in your reserve, you must void them until you have 3.",
+      "triggerZoneScope": "self",
+      "triggerFromZone": "ANY",
+      "triggerToZone": "RESERVE",
+      "triggerBatchMode": "per_card"
     }
   ],
-  "effect": "Place this card to your reserve. Reserve,Instant: Target an allied Elementess unit, it gains Haste. If it already has Haste , remove It's Haste , then gains Flash instead. Whenever you have more than 3 Elementess \"Orb\" support in your reserve, you must void them until you have 3."
+  "effect": "Place this card to your reserve. Reserve,Instant: Target an allied Elementess unit, it gains Haste. If it already has Haste , remove It's Haste , then gains Flash instead. Whenever you have more than 3 Elementess \"Orb\" support in your reserve, you must void them until you have 3.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1ne8lch:2057",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"bolt_orb_play_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","toZone":"RESERVE","toSide":"self","costDelta":0,"value":1}},
+      {"id":"n2","kind":"event","data":{"category":"Action","flags":["Instant"],"fromZone":"Reserve","abilityId":"bolt_orb_action_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n3","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
+      {"id":"n4","kind":"filter","data":{"filterOp":"keyword","propKind":"keyword","keyword":"haste","hasKeyword":true}},
+      {"id":"n5","kind":"event","data":{"category":"Unique","trigger":"ZoneTransfer","triggerToZone":"RESERVE","fromZone":"Reserve","abilityId":"fire_orb_unique_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true,"triggerBatchMode":"per_batch"}},
+      {"id":"n6","kind":"cond_compare","data":{"left":"0","op":">","right":"3"}},
+      {"id":"n7","kind":"filter","data":{"filterOp":"name","nameMode":"name_contains","nameText":"Orb"}},
+      {"id":"n8","kind":"zone_read","data":{"zone":"RESERVE","zones":["RESERVE"]}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"name","nameMode":"name_contains","nameText":"Orb"}},
+      {"id":"n10","kind":"control_if"},
+      {"id":"n11","kind":"ui_modal","data":{"modalAction":"open","title":"Void orb until have 3.","sections":[{"amountExpr":1,"fromZone":"RESERVE","fromZones":["RESERVE"],"id":"sec_myakr60h_0_nyj","mode":"search"}]}},
+      {"id":"n12","kind":"math_expr","data":{"mathOp":"sub","valB":"3"}},
+      {"id":"n13","kind":"action","data":{"actionType":"move_zone","toZone":"VOID"}},
+      {"id":"n14","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n15","kind":"target_read","data":{"readVariant":"value"}},
+      {"id":"n16","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n17","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"n18","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n19","kind":"filter","data":{"filterOp":"group","group":"Elementess"}},
+      {"id":"n20","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myalpwzf_0_zi0","mode":"target","target":"all_allies","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}]}},
+      {"id":"n21","kind":"control_if"},
+      {"id":"n22","kind":"action","data":{"actionType":"add_status","status":"Haste"}},
+      {"id":"n23","kind":"action","data":{"actionType":"add_status","status":"Flash"}},
+      {"id":"n24","kind":"action","data":{"actionType":"remove_status","status":"Haste"}},
+      {"id":"n25","kind":"filter","data":{"filterOp":"group","nameMode":"name_contains","nameText":"Orb","group":"Elementess"}},
+      {"id":"n26","kind":"filter","data":{"filterOp":"group","nameMode":"name_contains","nameText":"Orb","group":"Elementess"}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n8","varOut","n6","leftIn"],
+      ["n7","filterOut","n8","filterIn"],
+      ["n10","thenOut","n11","execIn",1],
+      ["n12","varOut","n11","countIn"],
+      ["n8","varOut","n12","valIn1"],
+      ["n11","execOut","n13","execIn",1],
+      ["n11","targetOut","n13","targetIn"],
+      ["n15","varOut","n14","leftIn"],
+      ["n9","targetOut","n15","targetIn"],
+      ["n7","filterOut","n11","filterIn"],
+      ["n17","varOut","n16","leftIn"],
+      ["n16","boolOut","n2","condIn"],
+      ["n19","filterOut","n18","filterIn"],
+      ["n18","filterOut","n17","filterIn"],
+      ["n2","execOut","n20","execIn",1],
+      ["n18","filterOut","n20","filterIn"],
+      ["n20","targetOut","n4","targetIn"],
+      ["n4","targetOut","n3","targetIn"],
+      ["n20","execOut","n21","execIn",1],
+      ["n3","boolOut","n21","condIn"],
+      ["n21","elseOut","n22","execIn",1],
+      ["n20","targetOut","n22","targetIn"],
+      ["n20","targetOut","n23","targetIn"],
+      ["n24","execOut","n23","execIn",1],
+      ["n20","targetOut","n24","targetIn"],
+      ["n21","thenOut","n24","execIn",1],
+      ["n14","boolOut","n10","condIn"],
+      ["n6","boolOut","n5","condIn"],
+      ["n5","execOut","n10","execIn",1],
+      ["n5","targetOut","n25","targetIn"],
+      ["n25","targetOut","n9","targetIn"],
+      ["n26","filterOut","n7","filterIn"]
+    ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"l":{"1":{"e":"Berserker","f":"Farm Fields","fd":2},"2":{"p":"Trainee Warrior","e":"Knight"}},"p":{"hp":20,"h":["Trainee Warrior","Knight","Lucky Coin"],"rs":["Knight","Bolt Orb","Fire Orb","Ice Orb"],"sy":["Trainee Warrior","Berserker"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
+  }
 }

@@ -11,51 +11,75 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11801999229954749808/ABFD82C62684EC4A193EAA21223468E5B59BBCB1/",
   "abilities": [
     {
-      "id": "blitz_spell_play_1",
+      "id": "blitz-spell_play_1",
       "type": "Play",
       "textDisplayOnly": true,
-      "run": [
+      "ui_steps": [
         {
-          "action": "choice",
-          "prompt": "Choose 1 of the following effects:",
-          "pick_count": 1,
+          "id": "sec_myajq5nm_0_n39",
+          "mode": "choice",
+          "canSkip": true,
           "options": [
             {
-              "label": "Create a Bolt Orb to Reserve & void this card",
-              "run": [
+              "index": 0,
+              "label": "Create a Bolt Orb. Place it to your reserve, then void this card.",
+              "condition": {
+                "not": "zone_extract('self', 'RESERVE', 'count', 'name_exact=Bolt Orb') >= 3"
+              }
+            },
+            {
+              "index": 1,
+              "label": "If you have 3 Bolt Orb on your reserve, void 1 of them, then recover 1 dice.",
+              "condition": "zone_extract('self', 'RESERVE', 'count', 'name_exact=Bolt Orb') >= 3"
+            }
+          ]
+        }
+      ],
+      "run": [
+        {
+          "if": "context.choice_index == 0",
+          "then": [
+            {
+              "action": "create_token",
+              "card_id": "bolt-orb",
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "move_zone",
+              "target": "created_cards",
+              "to_zone": "RESERVE"
+            },
+            {
+              "action": "move_zone",
+              "target": "self",
+              "to_zone": "VOID"
+            }
+          ],
+          "else": [
+            {
+              "if": "context.choice_index == 1",
+              "then": [
                 {
-                  "action": "create_token",
-                  "card_id": "Bolt Orb",
-                  "to_zone": "RESERVE",
-                  "value": 1
+                  "action": "search",
+                  "step_id": "sec_myaju2qt_0_e4c",
+                  "from_zone": "RESERVE",
+                  "to_zone": "NONE",
+                  "value": 1,
+                  "search_pool": {
+                    "card_names": [
+                      "Bolt Orb"
+                    ]
+                  }
                 },
                 {
                   "action": "move_zone",
-                  "target": "self",
+                  "target": "searched_cards",
                   "to_zone": "VOID"
-                }
-              ]
-            },
-            {
-              "label": "Void 1 Bolt Orb (requires 3) & recover 1 die",
-              "run": [
+                },
                 {
-                  "if": "target_count('json:{\"select\":\"all_ally_reserve\",\"name\":\"Bolt Orb\"}') >= 3",
-                  "then": [
-                    {
-                      "action": "move_zone",
-                      "target": {
-                        "select": "all_ally_reserve",
-                        "name": "Bolt Orb",
-                        "limit": 1
-                      },
-                      "to_zone": "VOID"
-                    },
-                    {
-                      "action": "recover_die",
-                      "value": 1
-                    }
-                  ]
+                  "action": "recover_die",
+                  "value": 1
                 }
               ]
             }
@@ -65,5 +89,40 @@
       "text": "Choose 1 of the following effects. - Create a Bolt Orb. Place it to your reserve, then void this card. - If you have 3 Bolt Orb on your reserve, void 1 of them, then recover 1 dice."
     }
   ],
-  "effect": "Choose 1 of the following effects. - Create a Bolt Orb. Place it to your reserve, then void this card. - If you have 3 Bolt Orb on your reserve, void 1 of them, then recover 1 dice."
+  "effect": "Choose 1 of the following effects. - Create a Bolt Orb. Place it to your reserve, then void this card. - If you have 3 Bolt Orb on your reserve, void 1 of them, then recover 1 dice.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "14rw3oj:1248",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Play","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","sections":[{"optionLabels":["Create a Bolt Orb. Place it to your reserve, then void this card.","If you have 3 Bolt Orb on your reserve, void 1 of them, then recover 1 dice."],"id":"sec_myajq5nm_0_n39","mode":"choice","minPick":1,"maxPick":1,"exactCount":true,"resolveOrder":"selection"}],"canSkip":true}},
+      {"id":"n2","kind":"action","data":{"actionType":"create_token","cardId":"bolt-orb","value":"1"}},
+      {"id":"n3","kind":"action","data":{"actionType":"move_zone","toZone":"RESERVE"}},
+      {"id":"n4","kind":"cond_compare","data":{"op":">=","right":"3"}},
+      {"id":"n5","kind":"zone_read","data":{"zone":"RESERVE","zones":["RESERVE"]}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"name","nameText":"Bolt Orb","nameMode":"name_exact"}},
+      {"id":"n7","kind":"action","data":{"actionType":"move_zone","toZone":"VOID","targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n8","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"fromZone":"RESERVE","fromZones":["RESERVE"],"id":"sec_myaju2qt_0_e4c","mode":"search"}]}},
+      {"id":"n9","kind":"action","data":{"actionType":"move_zone","toZone":"VOID"}},
+      {"id":"n10","kind":"action","data":{"actionType":"recover_die","recoverMode":"recover_used"}},
+      {"id":"n11","kind":"cond_logic","data":{"logicOp":"not"}}
+    ],
+    "edges": [
+      ["n1","optOut1","n2","execIn",1],
+      ["n2","execOut","n3","execIn",1],
+      ["n2","targetOut","n3","targetIn"],
+      ["n5","varOut","n4","leftIn"],
+      ["n4","boolOut","n1","optCondIn2"],
+      ["n6","filterOut","n5","filterIn"],
+      ["n3","execOut","n7","execIn",1],
+      ["n8","execOut","n9","execIn",1],
+      ["n8","targetOut","n9","targetIn"],
+      ["n9","execOut","n10","execIn",1],
+      ["n1","optOut2","n8","execIn",1],
+      ["n6","filterOut","n8","filterIn"],
+      ["n0","execOut","n1","execIn",1],
+      ["n4","boolOut","n11","condIn1"],
+      ["n11","boolOut","n1","optCondIn1"]
+    ]
+  }
 }

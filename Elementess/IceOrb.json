@@ -31,46 +31,135 @@
       "zone_move": {
         "from": "Reserve"
       },
-      "run": [
-        {
-          "action": "buff",
-          "target": "all_allies",
-          "atk": 0,
-          "hp": 1,
-          "duration": "turn"
-        }
-      ],
       "aura": {
-        "target": "all_allies",
+        "target": {
+          "select": "all_allies",
+          "where": "target.type == 'UNIT'",
+          "target_spec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ],
+              "zones": [
+                "board"
+              ]
+            },
+            "lane": {
+              "kind": "any"
+            },
+            "filter": {},
+            "pick": {
+              "policy": "all"
+            },
+            "order": {}
+          },
+          "type": "unit",
+          "group": "Elementess"
+        },
         "atk": 0,
         "hp": 1
       },
       "text": "Reserve: While this card is on your reserve, all allied Elementess units gain +0/+1"
     },
     {
-      "id": "ice_orb_unique_3",
+      "id": "fire_orb_unique_3",
       "type": "Unique",
-      "trigger": "StateWatch",
+      "trigger": "ZoneTransfer",
       "zone_move": {
         "from": "Reserve"
       },
-      "require": "target_count('json:{\"select\":\"all_ally_reserve\",\"group\":\"Elementess\",\"name\":\"Orb\",\"type\":\"support\"}') > 3",
+      "require": "zone_extract('self', 'RESERVE', 'count', 'group=Elementess;name_contains=Orb') > 3",
       "run": [
         {
-          "action": "move_zone",
-          "target": {
-            "select": "all_ally_reserve",
-            "group": "Elementess",
-            "name": "Orb",
-            "type": "support",
-            "pick_policy": "player",
-            "limit": "target_count('json:{\"select\":\"all_ally_reserve\",\"group\":\"Elementess\",\"name\":\"Orb\",\"type\":\"support\"}') - 3"
+          "if": {
+            "all": [
+              "zone_extract('self', 'RESERVE', 'count', 'group=Elementess;name_contains=Orb') > 3",
+              "target_count('json:{\"select\":\"triggered_card\",\"group\":\"Elementess\",\"name\":\"Orb\"}') >= 1"
+            ]
           },
-          "to_zone": "VOID"
+          "then": [
+            {
+              "action": "search",
+              "step_id": "sec_myakr60h_0_nyj",
+              "from_zone": "RESERVE",
+              "to_zone": "NONE",
+              "value": "(zone_extract('self', 'RESERVE', 'count', 'group=Elementess;name_contains=Orb')) - 3",
+              "search_pool": {
+                "group": "Elementess",
+                "name": "Orb"
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "VOID"
+            }
+          ]
         }
       ],
-      "text": "Whenever you have more than 3 Elementess \"Orb\" support in your reserve, you must void them until you have 3."
+      "text": "Whenever you have more than 3 Elementess \"Orb\" support in your reserve, you must void them until you have 3.",
+      "triggerZoneScope": "self",
+      "triggerFromZone": "ANY",
+      "triggerToZone": "RESERVE",
+      "triggerBatchMode": "per_card"
     }
   ],
-  "effect": "Place this card to your reserve. Reserve: While this card is on your reserve, all allied Elementess units gain +0/+1 Whenever you have more than 3 Elementess \"Orb\" support in your reserve, you must void them until you have 3."
+  "effect": "Place this card to your reserve. Reserve: While this card is on your reserve, all allied Elementess units gain +0/+1 Whenever you have more than 3 Elementess \"Orb\" support in your reserve, you must void them until you have 3.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1pnsarf:1589",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"ice_orb_play_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","toZone":"RESERVE","toSide":"self","costDelta":0,"value":1}},
+      {"id":"n2","kind":"event","data":{"category":"Passive","fromZone":"Reserve","abilityId":"ice_orb_passive_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n3","kind":"event","data":{"category":"Unique","trigger":"ZoneTransfer","triggerToZone":"RESERVE","fromZone":"Reserve","abilityId":"fire_orb_unique_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n4","kind":"cond_compare","data":{"left":"0","op":">","right":"3"}},
+      {"id":"n5","kind":"filter","data":{"filterOp":"name","nameMode":"name_contains","nameText":"Orb"}},
+      {"id":"n6","kind":"zone_read","data":{"zone":"RESERVE","zones":["RESERVE"]}},
+      {"id":"n7","kind":"filter","data":{"filterOp":"name","nameMode":"name_contains","nameText":"Orb"}},
+      {"id":"n8","kind":"control_if"},
+      {"id":"n9","kind":"ui_modal","data":{"modalAction":"open","title":"Void orb until have 3.","sections":[{"amountExpr":1,"fromZone":"RESERVE","fromZones":["RESERVE"],"id":"sec_myakr60h_0_nyj","mode":"search"}]}},
+      {"id":"n10","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"n11","kind":"math_expr","data":{"mathOp":"sub","valB":"3"}},
+      {"id":"n12","kind":"action","data":{"actionType":"move_zone","toZone":"VOID"}},
+      {"id":"n13","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n14","kind":"target_read","data":{"readVariant":"value"}},
+      {"id":"n15","kind":"aura","data":{"subMode":"stat_keyword","target":"ally_cards","atk":"0","hp":"1","damageModKind":"reduce_all","damageModValue":1,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","value":1,"targetSpec":{"scope":{"side":"ally","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n16","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n17","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}},
+      {"id":"n18","kind":"filter","data":{"filterOp":"group","group":"Elementess"}},
+      {"id":"n19","kind":"filter","data":{"filterOp":"group","group":"Elementess"}},
+      {"id":"n20","kind":"filter","data":{"filterOp":"group","group":"Elementess"}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n4","boolOut","n3","condIn"],
+      ["n6","varOut","n4","leftIn"],
+      ["n5","filterOut","n6","filterIn"],
+      ["n8","thenOut","n9","execIn",1],
+      ["n4","boolOut","n10","condIn1"],
+      ["n10","boolOut","n8","condIn"],
+      ["n11","varOut","n9","countIn"],
+      ["n6","varOut","n11","valIn1"],
+      ["n9","execOut","n12","execIn",1],
+      ["n9","targetOut","n12","targetIn"],
+      ["n13","boolOut","n10","condIn2"],
+      ["n14","varOut","n13","leftIn"],
+      ["n7","targetOut","n14","targetIn"],
+      ["n3","execOut","n8","execIn",1],
+      ["n5","filterOut","n9","filterIn"],
+      ["n17","targetOut","n15","targetIn"],
+      ["n16","filterOut","n17","filterIn"],
+      ["n2","execOut","n15","execIn",1],
+      ["n18","filterOut","n16","filterIn"],
+      ["n19","filterOut","n5","filterIn"],
+      ["n20","targetOut","n7","targetIn"],
+      ["n3","targetOut","n20","targetIn"]
+    ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"l":{"1":{"e":"Berserker","f":"Farm Fields","fd":2},"2":{"p":"Trainee Warrior","e":"Knight"}},"p":{"hp":20,"h":["Trainee Warrior","Knight","Lucky Coin"],"rs":["Knight","Ice Orb","Ice Orb","Ice Orb"],"sy":["Trainee Warrior","Berserker"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
+  }
 }

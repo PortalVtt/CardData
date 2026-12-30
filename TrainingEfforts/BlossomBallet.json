@@ -57,6 +57,7 @@
         "cost": 1,
         "forced": true
       },
+      "require": "commander.unused_dice_count >= 1",
       "ui_steps": [
         {
           "id": "ui_modal_mya7blpa_1687",
@@ -111,38 +112,78 @@
           "hp": 0
         }
       ],
-      "text": "Cost(1): Target an allied unit. It gains +1/+0.",
-      "require": "commander.unused_dice_count >= 1"
+      "text": "Cost(1): Target an allied unit. It gains +1/+0."
     },
     {
       "id": "blossom-ballet_passive_3",
       "type": "Passive",
-      "require": {
-        "all": [
-          {
-            "all": [
-              "target_count('json:{\"select\":\"all_allies\",\"where\":\"target.type == __sq__UNIT__sq__ and target.instanceId != source.instanceId\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"type\":\"unit\",\"rules\":[{\"kind\":\"stat\",\"field\":\"atk\",\"op\":\">\",\"rhsField\":\"base_atk\"}]}') >= 1",
-              {
-                "not": "target_count('json:{\"select\":\"all_allies\",\"where\":\"target.type == __sq__UNIT__sq__ and target.instanceId != source.instanceId\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"type\":\"unit\",\"rules\":[{\"kind\":\"stat\",\"field\":\"atk\",\"op\":\">\",\"rhsField\":\"base_atk\"}]}') >= 2"
-              }
-            ]
-          },
-          "target_count('json:{\"select\":\"all_allies\",\"where\":\"target.type == __sq__UNIT__sq__ and target.instanceId != source.instanceId\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"type\":\"unit\",\"rules\":[{\"kind\":\"stat\",\"field\":\"atk\",\"op\":\">\",\"rhsField\":\"base_atk\"}]}') >= 2"
-        ]
-      },
+      "textDisplayOnly": true,
       "aura": [
         {
           "target": "self",
           "atk": 2,
           "hp": "",
-          "activeIf": {
-            "all": [
-              "target_count('json:{\"select\":\"all_allies\",\"where\":\"target.type == __sq__UNIT__sq__ and target.instanceId != source.instanceId\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"type\":\"unit\",\"rules\":[{\"kind\":\"stat\",\"field\":\"atk\",\"op\":\">\",\"rhsField\":\"base_atk\"}]}') >= 1",
+          "activeIf": "zone_extract('self', 'BATTLEFIELD', 'count', 'pool=__POOL_URL:%7B%22type%22%3A%22unit%22%2C%22exclude_self%22%3Atrue%2C%22rules%22%3A%5B%7B%22kind%22%3A%22stat%22%2C%22field%22%3A%22atk%22%2C%22op%22%3A%22%3E%22%2C%22rhsField%22%3A%22base_atk%22%7D%5D%7D') >= 1"
+        },
+        {
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
+          "subMode": "damage_mod",
+          "damageModKind": "reduce_all",
+          "damageModValue": 9999,
+          "activeIf": "zone_extract('self', 'BATTLEFIELD', 'count', 'pool=__POOL_URL:%7B%22type%22%3A%22unit%22%2C%22exclude_self%22%3Atrue%2C%22rules%22%3A%5B%7B%22kind%22%3A%22stat%22%2C%22field%22%3A%22atk%22%2C%22op%22%3A%22%3E%22%2C%22rhsField%22%3A%22base_atk%22%7D%5D%7D') >= 2"
+        },
+        {
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
+          "subMode": "restriction_immunity",
+          "restrictions": {
+            "cannotBeDestroyed": true,
+            "cannotBeDestroyedScope": "any"
+          },
+          "activeIf": "zone_extract('self', 'BATTLEFIELD', 'count', 'pool=__POOL_URL:%7B%22type%22%3A%22unit%22%2C%22exclude_self%22%3Atrue%2C%22rules%22%3A%5B%7B%22kind%22%3A%22stat%22%2C%22field%22%3A%22atk%22%2C%22op%22%3A%22%3E%22%2C%22rhsField%22%3A%22base_atk%22%7D%5D%7D') >= 2"
+        },
+        {
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
+          "subMode": "restriction_immunity",
+          "restrictions": {
+            "cannotBeVoided": true,
+            "cannotBeVoidedScope": "any"
+          },
+          "activeIf": "zone_extract('self', 'BATTLEFIELD', 'count', 'pool=__POOL_URL:%7B%22type%22%3A%22unit%22%2C%22exclude_self%22%3Atrue%2C%22rules%22%3A%5B%7B%22kind%22%3A%22stat%22%2C%22field%22%3A%22atk%22%2C%22op%22%3A%22%3E%22%2C%22rhsField%22%3A%22base_atk%22%7D%5D%7D') >= 2"
+        },
+        {
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
+          "subMode": "grant_ability",
+          "grantMode": "grant",
+          "grantedCategory": "Passive",
+          "activeIf": "zone_extract('self', 'BATTLEFIELD', 'count', 'pool=__POOL_URL:%7B%22type%22%3A%22unit%22%2C%22exclude_self%22%3Atrue%2C%22rules%22%3A%5B%7B%22kind%22%3A%22stat%22%2C%22field%22%3A%22atk%22%2C%22op%22%3A%22%3E%22%2C%22rhsField%22%3A%22base_atk%22%7D%5D%7D') >= 3",
+          "granted_ability": {
+            "id": "granted_aura-myahdls9-256_passive_1",
+            "type": "Passive",
+            "trigger": "Strike(Clash)",
+            "run": [
               {
-                "not": "target_count('json:{\"select\":\"all_allies\",\"where\":\"target.type == __sq__UNIT__sq__ and target.instanceId != source.instanceId\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"type\":\"unit\",\"rules\":[{\"kind\":\"stat\",\"field\":\"atk\",\"op\":\">\",\"rhsField\":\"base_atk\"}]}') >= 2"
+                "if": "(target_stat('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'atk', 'sum')) - (target_stat('triggered_card', 'hp', 'sum')) >= 1",
+                "then": [
+                  {
+                    "action": "damage",
+                    "target": "enemy_commander",
+                    "value": "(target_stat('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'atk', 'sum')) - (target_stat('triggered_card', 'hp', 'sum'))"
+                  }
+                ]
               }
-            ]
-          }
+            ],
+            "text": "Strike(Clash): If this card's ATK is more than the enemy's HP, deal damage to the enemy commander equal to the difference.",
+            "textDisplayOnly": true
+          },
+          "grantedTrigger": "Strike(Clash)"
         },
         {
           "target": {
@@ -170,16 +211,28 @@
           },
           "atk": 2,
           "hp": "",
-          "activeIf": "target_count('json:{\"select\":\"all_allies\",\"where\":\"target.type == __sq__UNIT__sq__ and target.instanceId != source.instanceId\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"type\":\"unit\",\"rules\":[{\"kind\":\"stat\",\"field\":\"atk\",\"op\":\">\",\"rhsField\":\"base_atk\"}]}') >= 2"
+          "cardFilter": {
+            "type": "unit",
+            "exclude_self": true,
+            "rules": [
+              {
+                "kind": "stat",
+                "field": "atk",
+                "op": ">",
+                "rhsField": "base_atk"
+              }
+            ]
+          },
+          "activeIf": "zone_extract('self', 'BATTLEFIELD', 'count', 'pool=__POOL_URL:%7B%22type%22%3A%22unit%22%2C%22exclude_self%22%3Atrue%2C%22rules%22%3A%5B%7B%22kind%22%3A%22stat%22%2C%22field%22%3A%22atk%22%2C%22op%22%3A%22%3E%22%2C%22rhsField%22%3A%22base_atk%22%7D%5D%7D') >= 4"
         }
       ],
-      "text": "If matching target exists and not (count of matching target >= 2), this unit gains +2/.",
-      "textDisplayOnly": true
+      "text": "Gain the following effects based on the number of other allied units with ATK higher than their own base ATK. - 1: Gain +2/+0 - 2: Can't receive any damage and can't be destroyed or voided. - 3: Strike(Clash): If this card's ATK is more than the enemy's HP, deal damage to the enemy commander equal to the difference. - 4: All other allied units gain +2/+0"
     }
   ],
+  "effect": "All other allied units gain +1/+0 (Action) Cost(1): Target an allied unit. It gains +1/+0. Gain the following effects based on the number of other allied units with ATK higher than their own base ATK. - 1: Gain +2/+0 - 2: Can't receive any damage and can't be destroyed or voided. - 3: Strike(Clash): If this card's ATK is more than the enemy's HP, deal damage to the enemy commander equal to the difference. - 4: All other allied units gain +2/+0",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "epnmox:4311",
+    "abilitiesHash": "tigjx9:4865",
     "nodes": [
       {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"blossom_ballet_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
       {"id":"n1","kind":"action","data":{"actionType":"buff","target":"all_allies","atk":1,"hp":0,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}},
@@ -192,18 +245,32 @@
       {"id":"n7","kind":"board_data","data":{"field":"commander.unused_dice_count"}},
       {"id":"n8","kind":"cond_compare","data":{"op":">=","right":"1"}},
       {"id":"n9","kind":"event","data":{"category":"Passive"}},
-      {"id":"n10","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}},
-      {"id":"n11","kind":"filter","data":{"filterOp":"type"}},
-      {"id":"n12","kind":"filter","data":{"filterOp":"stat","abilityRefDirection":"forward","statCompareMode":"stat","statRhsField":"base_atk","statOp":">"}},
-      {"id":"n13","kind":"target_read","data":{"readVariant":"value"}},
-      {"id":"n14","kind":"cond_compare","data":{"op":">=","right":"2"}},
-      {"id":"n15","kind":"cond_compare","data":{"op":">=","right":"1"}},
-      {"id":"n16","kind":"cond_compare","data":{"op":">=","right":"3"}},
-      {"id":"n17","kind":"aura","data":{"subMode":"stat_keyword","target":"self","atk":"2","targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
-      {"id":"n18","kind":"cond_logic","data":{"logicOp":"all"}},
-      {"id":"n19","kind":"cond_logic","data":{"logicOp":"not"}},
-      {"id":"n20","kind":"filter","data":{"filterOp":"exclude"}},
-      {"id":"n21","kind":"aura","data":{"subMode":"stat_keyword","atk":"2","targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}}
+      {"id":"n10","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n11","kind":"filter","data":{"filterOp":"stat","abilityRefDirection":"forward","statCompareMode":"stat","statRhsField":"base_atk","statOp":">"}},
+      {"id":"n12","kind":"aura","data":{"subMode":"stat_keyword","target":"self","atk":"2","targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n13","kind":"filter","data":{"filterOp":"exclude"}},
+      {"id":"n14","kind":"aura","data":{"subMode":"stat_keyword","atk":"2","targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}},
+      {"id":"n15","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"n16","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n17","kind":"cond_compare","data":{"op":">=","right":"4"}},
+      {"id":"n18","kind":"aura","data":{"subMode":"damage_mod","target":"self","atk":"2","targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}},"damageModKind":"reduce_all","damageModValue":9999,"restrictionRule":"unaffectedByField","restrictions":{"unaffectedByField":true},"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any"}},
+      {"id":"aura_myahdls9_256","kind":"aura","data":{"subMode":"grant_ability","target":"self","atk":"2","targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}},"grantMode":"grant","grantedCategory":"Unique","copySourceTarget":"ally_in_lane","grantedEvent":{"category":"Unique","trigger":"","flags":[],"text":"","triggerFilterType":"","triggerFilterSide":"","triggerFilterGroup":"","triggerFilterName":"","triggerFilterNameMode":"","triggerFilterCostOp":"","triggerFilterCost":"","triggerFilterLane":"","triggerFilterArrival":"","triggerExcludeSelf":false,"triggerPhases":[],"triggerTurnOwner":"any","fromZone":"","toZone":"","conditionalInnateCostType":"","conditionalInnateCostAmount":1,"restrictGroup":""}}},
+      {"id":"n19","kind":"cond_compare","data":{"op":">=","right":"2"}},
+      {"id":"n20","kind":"cond_compare","data":{"op":">=","right":"3"}},
+      {"id":"n21","kind":"aura","data":{"subMode":"restriction_immunity","target":"self","atk":"2","targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}},"restrictionRule":"cannotBeDestroyed","restrictions":{"cannotBeDestroyed":true,"cannotBeDestroyedScope":"any"}}},
+      {"id":"n22","kind":"aura","data":{"subMode":"restriction_immunity","target":"self","atk":"2","targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}},"restrictionRule":"cannotBeVoided","restrictions":{"cannotBeVoided":true,"cannotBeVoidedScope":"any"}}},
+      {"id":"n23","kind":"event","data":{"category":"Passive","trigger":"Strike(Clash)","text":"Strike(Clash): If this card's ATK is more than the enemy's HP, deal damage to the enemy commander equal to the difference.","triggerTurnOwner":"any"}},
+      {"id":"n24","kind":"control_if"},
+      {"id":"n25","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n26","kind":"math_expr","data":{"mathOp":"sub"}},
+      {"id":"n27","kind":"target_read","data":{"readVariant":"value","prop":"atk"}},
+      {"id":"n28","kind":"target_read","data":{"readVariant":"value","prop":"hp"}},
+      {"id":"n29","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n30","kind":"action","data":{"actionType":"damage","target":"enemy_commander","targetSpec":{"scope":{"side":"enemy","kinds":["commander"]},"pick":{"policy":"all"}}}},
+      {"id":"n31","kind":"control_if"},
+      {"id":"n32","kind":"control_if"},
+      {"id":"n33","kind":"control_if"},
+      {"id":"n34","kind":"control_if"}
     ],
     "edges": [
       ["n0","execOut","n1","execIn",1],
@@ -215,24 +282,42 @@
       ["ui_modal_mya7blpa_1687","secRes_0_targetOut","n3","targetIn"],
       ["n7","varOut","n8","leftIn"],
       ["n8","boolOut","n2","condIn"],
-      ["n13","varOut","n15","leftIn"],
-      ["n13","varOut","n14","leftIn"],
-      ["n13","varOut","n16","leftIn"],
-      ["n11","filterOut","n12","filterIn"],
-      ["n12","filterOut","n10","filterIn"],
-      ["n9","execOut","n17","execIn",1],
-      ["n15","boolOut","n18","condIn1"],
-      ["n19","boolOut","n18","condIn2"],
-      ["n14","boolOut","n19","condIn1"],
-      ["n18","boolOut","n17","condIn"],
-      ["n10","targetOut","n20","targetIn"],
-      ["n20","targetOut","n13","targetIn"],
-      ["n17","execOut","n21","execIn",1],
-      ["n14","boolOut","n21","condIn"]
+      ["n10","filterOut","n11","filterIn"],
+      ["n15","varOut","n16","leftIn"],
+      ["n18","execOut","n21","execIn",1],
+      ["n21","execOut","n22","execIn",1],
+      ["aura_myahdls9_256","grantOut","n23","grantIn",1],
+      ["n23","execOut","n24","execIn",1],
+      ["n25","boolOut","n24","condIn"],
+      ["n26","varOut","n25","leftIn"],
+      ["n27","varOut","n26","valIn1"],
+      ["n28","varOut","n26","valIn2"],
+      ["n23","targetOut","n28","targetIn"],
+      ["n29","targetOut","n27","targetIn"],
+      ["n24","thenOut","n30","execIn",1],
+      ["n26","varOut","n30","valIn"],
+      ["n13","filterOut","n10","filterIn"],
+      ["n11","filterOut","n15","filterIn"],
+      ["n9","execOut","n31","execIn",1],
+      ["n31","thenOut","n12","execIn",1],
+      ["n16","boolOut","n31","condIn"],
+      ["n31","nextOut","n32","execIn",1],
+      ["n32","nextOut","n33","execIn",1],
+      ["n33","nextOut","n34","execIn",1],
+      ["n32","thenOut","n18","execIn",1],
+      ["n33","thenOut","aura_myahdls9_256","execIn",1],
+      ["n34","thenOut","n14","execIn",1],
+      ["n19","boolOut","n32","condIn"],
+      ["n20","boolOut","n33","condIn"],
+      ["n17","boolOut","n34","condIn"],
+      ["n15","varOut","n19","leftIn"],
+      ["n15","varOut","n20","leftIn"],
+      ["n15","varOut","n17","leftIn"],
+      ["n11","filterOut","n14","filterIn"]
     ]
   },
   "testSuite": {
     "v": 1,
-    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Runner"}},"p":{"hp":20,"g":4,"h":["Runner","Steady Steel","Trainee Warrior"],"rs":["Knight"],"sy":["Trainee Warrior","Berserker"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
+    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"}},"p":{"hp":20,"g":4,"h":["Runner","Steady Steel","Trainee Warrior","Runner","Runner","Runner","Runner","Runner"],"rs":["Knight"],"sy":["Trainee Warrior","Berserker"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
   }
 }
