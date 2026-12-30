@@ -51,7 +51,7 @@
       "textDisplayOnly": true,
       "run": [
         {
-          "if": "self.var.destroyed_by_action == 1",
+          "if": "get_card_var(\"destroyed_by_action\") == 1",
           "then": [
             {
               "action": "search",
@@ -60,7 +60,15 @@
               "value": 1,
               "search_pool": {
                 "type": "unit",
-                "max_cost": "self.counters"
+                "max_cost": "source.counters",
+                "rules": [
+                  {
+                    "kind": "stat",
+                    "field": "cost",
+                    "op": "<=",
+                    "value": "source.counters"
+                  }
+                ]
               }
             },
             {
@@ -82,5 +90,42 @@
       "text": "If this card is destroyed by (Action) effect of this card, deploy a unit with X or less cost from your SY. Otherwise, draw a card. X is equal to the number of counters on this card."
     }
   ],
-  "effect": "Destroy this card. At the start of the turn, add a counter to this card. If this card is destroyed by (Action) effect of this card, deploy a unit with X or less cost from your SY. Otherwise, draw a card. X is equal to the number of counters on this card."
+  "effect": "Destroy this card. At the start of the turn, add a counter to this card. If this card is destroyed by (Action) effect of this card, deploy a unit with X or less cost from your SY. Otherwise, draw a card. X is equal to the number of counters on this card.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1i9h3vp:1142",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Action","abilityId":"sealed_coffin_action_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"set_var","varName":"destroyed_by_action"}},
+      {"id":"n2","kind":"action","data":{"actionType":"destroy","target":"self"}},
+      {"id":"n3","kind":"event","data":{"category":"Passive","trigger":"StartOfTurn","abilityId":"sealed_coffin_reaction_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n4","kind":"action","data":{"actionType":"counter"}},
+      {"id":"n5","kind":"event","data":{"category":"Demise","abilityId":"sealed_coffin_demise_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n6","kind":"control_if","data":{"condition":"self.var.destroyed_by_action == 1"}},
+      {"id":"n7","kind":"cond_compare","data":{"left":"0","op":"==","right":"1"}},
+      {"id":"n8","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"filterType":"unit","maxCost":"self.counters","id":"sec_search_10","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"max"}]}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n10","kind":"filter","data":{"filterOp":"stat","statField":"cost","statOp":"<=","statCompareMode":"value","statValue":"self.counters"}},
+      {"id":"n11","kind":"board_data","data":{"field":"source.counters"}},
+      {"id":"n12","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","target":"searched_cards"}},
+      {"id":"n13","kind":"action","data":{"actionType":"draw","value":1}},
+      {"id":"n14","kind":"var_read","data":{"varScope":"self_card","varName":"destroyed_by_action"}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n1","execOut","n2","execIn",1],
+      ["n3","execOut","n4","execIn",1],
+      ["n5","execOut","n6","execIn",1],
+      ["n7","boolOut","n6","condIn"],
+      ["n6","thenOut","n8","execIn",1],
+      ["n11","varOut","n10","valIn"],
+      ["n9","filterOut","n10","filterIn"],
+      ["n10","filterOut","n8","filterIn"],
+      ["n8","execOut","n12","execIn",1],
+      ["n8","targetOut","n12","targetIn"],
+      ["n6","elseOut","n13","execIn",1],
+      ["n11","varOut","n8","maxCostIn"],
+      ["n14","varOut","n7","leftIn"]
+    ]
+  }
 }
