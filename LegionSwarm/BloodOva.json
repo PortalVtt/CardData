@@ -19,19 +19,20 @@
       "flags": [
         "Instant"
       ],
+      "textDisplayOnly": true,
       "run": [
         {
           "action": "destroy",
           "target": "self"
         }
       ],
-      "text": "Instant: Destroy this card.",
-      "textDisplayOnly": true
+      "text": "Instant: Destroy this card."
     },
     {
       "id": "blood_ova_reaction_2",
       "type": "Passive",
       "trigger": "EndOfTurn",
+      "textDisplayOnly": true,
       "run": [
         {
           "action": "counter",
@@ -39,22 +40,18 @@
           "value": 1
         }
       ],
-      "text": "At the end of the turn, add 1 counter to this card.",
-      "textDisplayOnly": true
+      "text": "At the end of the turn, add 1 counter to this card."
     },
     {
       "id": "blood_ova_demise_3",
       "type": "Demise",
-      "text": "If the counter of this card is equal to 1 or more, transform this card to Blood Critter with X/Y stat, then soft deploy it to the same lane as the destroyed card. X is equal to half of its counter. (rounded down) Y is equal to half of its counter. (rounded up)",
-      "textDisplayOnly": true
+      "textDisplayOnly": true,
+      "text": "If the counter of this card is equal to 1 or more, transform this card to Blood Critter with X/Y stat, then soft deploy it to the same lane as the destroyed card. X is equal to half of its counter. (rounded down) Y is equal to half of its counter. (rounded up)"
     },
     {
       "id": "blood_ova_demise_3",
       "type": "Passive",
       "trigger": "BeforeDestroy",
-      "triggerBatchMode": "per_batch",
-      "triggerDestroyScope": "self",
-      "triggerDestroyCause": "any",
       "require": "source.counters >= 1",
       "run": [
         {
@@ -87,8 +84,48 @@
           "set_as_base": true
         }
       ],
-      "text": "If the counter of this card is equal to 1 or more, transform this card to Blood Critter with X/Y stat, then soft deploy it to the same lane as the destroyed card. X is equal to half of its counter. (rounded down) Y is equal to half of its counter. (rounded up)"
+      "text": "If the counter of this card is equal to 1 or more, transform this card to Blood Critter with X/Y stat, then soft deploy it to the same lane as the destroyed card. X is equal to half of its counter. (rounded down) Y is equal to half of its counter. (rounded up)",
+      "triggerBatchMode": "per_batch",
+      "triggerDestroyScope": "self",
+      "triggerDestroyCause": "any"
     }
   ],
-  "effect": "Instant: Destroy this card. At the end of the turn, add 1 counter to this card. If the counter of this card is equal to 1 or more, transform this card to Blood Critter with X/Y stat, then soft deploy it to the same lane as the destroyed card. X is equal to half of its counter. (rounded down) Y is equal to half of its counter. (rounded up)"
+  "effect": "Instant: Destroy this card. At the end of the turn, add 1 counter to this card. If the counter of this card is equal to 1 or more, transform this card to Blood Critter with X/Y stat, then soft deploy it to the same lane as the destroyed card. X is equal to half of its counter. (rounded down) Y is equal to half of its counter. (rounded up)",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "5uz7sp:1716",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Action","flags":["Instant"],"abilityId":"blood_ova_action_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"destroy","target":"self"}},
+      {"id":"n2","kind":"event","data":{"category":"Passive","trigger":"EndOfTurn","abilityId":"blood_ova_reaction_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n3","kind":"action","data":{"actionType":"counter"}},
+      {"id":"n4","kind":"event","data":{"category":"Demise","abilityId":"blood_ova_demise_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n5","kind":"event","data":{"category":"Passive","trigger":"BeforeDestroy","triggerDestroyScope":"self","triggerFilterSide":"","triggerFilterType":"","triggerExcludeSelf":false,"abilityId":"blood_ova_demise_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n6","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"n7","kind":"board_data","data":{"field":"source.counters"}},
+      {"id":"n8","kind":"snapshot_data","data":{"snapshotMode":"target_stats","metric":"counters"}},
+      {"id":"n9","kind":"action","data":{"actionType":"counter","value":"","count":"neg(snapshot.snap_1.counters)"}},
+      {"id":"n10","kind":"action","data":{"actionType":"transform","intoCardId":"Blood Critter","resetDamage":true,"resetBuffs":true,"skipArrival":true,"deployOnTransform":true,"deployLaneMode":"same_lane"}},
+      {"id":"n11","kind":"action","data":{"actionType":"set_stat","target":"transformed_cards","atk":"floor_div(snapshot.snap_1.counters, 2)","hp":"ceil_div(snapshot.snap_1.counters, 2)","setAsBase":true}},
+      {"id":"n12","kind":"math_expr","data":{"mathOp":"floor_div","valA":"0","valB":"2"}},
+      {"id":"n13","kind":"math_expr","data":{"mathOp":"ceil_div","valA":"0","valB":"2"}},
+      {"id":"n14","kind":"math_expr","data":{"mathOp":"negate"}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n2","execOut","n3","execIn",1],
+      ["n6","boolOut","n5","condIn"],
+      ["n7","varOut","n6","leftIn"],
+      ["n5","execOut","n8","execIn",1],
+      ["n8","execOut","n9","execIn",1],
+      ["n9","execOut","n10","execIn",1],
+      ["n10","execOut","n11","execIn",1],
+      ["n12","varOut","n11","atkIn"],
+      ["n13","varOut","n11","hpIn"],
+      ["n8","valOut","n12","valIn1"],
+      ["n8","valOut","n13","valIn1"],
+      ["n8","valOut","n14","valIn1"],
+      ["n14","varOut","n9","valIn"]
+    ]
+  }
 }

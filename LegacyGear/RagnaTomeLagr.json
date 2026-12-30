@@ -7,7 +7,7 @@
   "cost": {
     "regular": 2
   },
-  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/2492268755021492891/55EA3443CFC792963D289855A14475454EAEF823/",
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11870231665262306901/11FDC502DBA486658A5A605FD53073855730ABF4/",
   "abilities": [
     {
       "id": "ragna_tome_lagr_play_1",
@@ -33,94 +33,185 @@
       "run": [
         {
           "action": "grant_ability",
-          "target": "any_ally",
+          "target": "target",
           "duration": "turn",
-          "granted_category": "Demise",
+          "granted_category": "Action",
           "granted_trigger": "Strike(Before)",
-          "run": []
+          "granted_ability": {
+            "id": "granted_action-myaa6g6o-953_action_1",
+            "type": "Action",
+            "flags": [
+              "Innate",
+              "Instant"
+            ],
+            "run": [
+              {
+                "action": "draw",
+                "player": "self",
+                "value": 1
+              }
+            ],
+            "text": "Innate,Instant: Draw a card.",
+            "textDisplayOnly": true
+          },
+          "granted_text": "Innate,Instant: Draw a card.",
+          "run": [
+            {
+              "action": "draw",
+              "player": "self",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "action": "grant_ability",
+          "target": "target",
+          "duration": "turn",
+          "granted_category": "Unique",
+          "granted_trigger": "BeforeZoneTransfer",
+          "granted_ability": {
+            "id": "granted_action-myaa8oxz-941_unique_1",
+            "type": "Unique",
+            "trigger": "BeforeZoneTransfer",
+            "triggerZoneScope": "self",
+            "triggerFromZone": "BATTLEFIELD",
+            "triggerToZone": "ANY",
+            "triggerBatchMode": "per_batch",
+            "ui_steps": [
+              {
+                "id": "sec_myaabr2p_0_lso",
+                "mode": "search",
+                "amountExpr": 1,
+                "exactCount": true,
+                "fromZone": "RESERVE",
+                "searchPool": {
+                  "cardNames": [
+                    "Ragna Tome Lagr"
+                  ]
+                }
+              }
+            ],
+            "run": [
+              {
+                "action": "search",
+                "step_id": "sec_myaabr2p_0_lso",
+                "from_zone": "RESERVE",
+                "to_zone": "NONE",
+                "value": 1,
+                "search_pool": {
+                  "card_names": [
+                    "Ragna Tome Lagr"
+                  ]
+                }
+              },
+              {
+                "action": "move_zone",
+                "target": "searched_cards",
+                "to_zone": "SCRAPYARD"
+              }
+            ],
+            "text": "If this card leave the battlefield, Send a Ragna Tome Lagr from your reserve to SY, if possible.",
+            "textDisplayOnly": true
+          },
+          "granted_text": "If this card leave the battlefield, Send a Ragna Tome Lagr from your reserve to SY, if possible.",
+          "run": [
+            {
+              "action": "search",
+              "step_id": "sec_myaabr2p_0_lso",
+              "from_zone": "RESERVE",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "card_names": [
+                  "Ragna Tome Lagr"
+                ]
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "SCRAPYARD"
+            }
+          ]
         }
       ],
-      "text": "Reserve: Target an allied unit with no (Unique) effect that is given by a Legacy Gear card effect. give its following effects until the end of the turn. - (Action) Innate: Draw a card. - (Unique) If this card leave the battlefield, destroy 1 Ragna Tome Lagr on your reserve, if possible."
+      "text": "Reserve,Instant: Target an allied unit, give its following effects until the end of the turn. - (Action) Innate,Instant: Draw a card. - (Unique) If this card leave the battlefield, Send a Ragna Tome Lagr from your reserve to SY, if possible.",
+      "flags": [
+        "Instant"
+      ],
+      "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_myaa7au9_0_qvf",
+          "mode": "target",
+          "exactCount": true,
+          "targetSelector": {
+            "select": "all_allies",
+            "where": "target.type == 'UNIT'",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "type": "unit"
+          }
+        }
+      ]
     }
   ],
+  "effect": "Place this card to your Reserve. Reserve,Instant: Target an allied unit, give its following effects until the end of the turn. - (Action) Innate,Instant: Draw a card. - (Unique) If this card leave the battlefield, Send a Ragna Tome Lagr from your reserve to SY, if possible.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1bg1458:752",
+    "abilitiesHash": "3yguhm:2615",
     "nodes": [
-      {
-        "id": "event_mxgsvxs2_58513",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "ragna_tome_lagr_play_1",
-          "category": "Play",
-          "text": "Place this card to your Reserve."
-        }
-      },
-      {
-        "id": "action_mxgsvxs2_58514",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "RESERVE",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "event_mxgsvxs2_58516",
-        "kind": "event",
-        "x": 32,
-        "y": 496,
-        "data": {
-          "abilityId": "ragna_tome_lagr_action_2",
-          "category": "Action",
-          "fromZone": "Reserve",
-          "text": "(Action) Reserve: Target an allied unit with no (Unique) effect that is given by a Legacy Gear card effect.  give its following effects until the end of the turn. - (Action) Innate: Draw a card. - (Unique) If this card leave the battlefield, destroy 1 Ragna Tome Lagr on your reserve, if possible."
-        }
-      },
-      {
-        "id": "action_mxgsvxs2_58517",
-        "kind": "action",
-        "x": 416,
-        "y": 432,
-        "data": {
-          "actionType": "grant_ability",
-          "target": "any_ally",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"ragna_tome_lagr_play_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","toZone":"RESERVE","toSide":"self","costDelta":0,"value":1}},
+      {"id":"n2","kind":"event","data":{"category":"Action","flags":["Instant"],"fromZone":"Reserve","abilityId":"ragna_tome_lagr_action_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n3","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n4","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"n5","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"action_myaa6g6o_953","kind":"action","data":{"actionType":"grant_ability","grantMode":"grant"}},
+      {"id":"n6","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myaa7au9_0_qvf","mode":"target","target":"all_allies","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}]}},
+      {"id":"n7","kind":"event","data":{"category":"Action","flags":["Innate","Instant"],"text":"Innate,Instant: Draw a card."}},
+      {"id":"n8","kind":"action","data":{"actionType":"draw","value":"1"}},
+      {"id":"action_myaa8oxz_941","kind":"action","data":{"actionType":"grant_ability","grantMode":"grant"}},
+      {"id":"n9","kind":"event","data":{"category":"Unique","trigger":"BeforeZoneTransfer","triggerZoneScope":"self","triggerFromZone":"BATTLEFIELD","triggerToZone":"ANY","triggerFilterSide":"","text":"If this card leave the battlefield, Send a Ragna Tome Lagr from your reserve to SY, if possible.","triggerTurnOwner":"any","triggerTransferMethod":"any"}},
+      {"id":"n10","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"fromZone":"RESERVE","fromZones":["RESERVE"],"id":"sec_myaabr2p_0_lso","mode":"search"}]}},
+      {"id":"n11","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact","nameText":"Ragna Tome Lagr"}},
+      {"id":"n12","kind":"action","data":{"actionType":"move_zone","toZone":"SCRAPYARD"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgsvxs2_58513",
-        "fp": "execOut",
-        "to": "action_mxgsvxs2_58514",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgsvxs2_58516",
-        "fp": "execOut",
-        "to": "action_mxgsvxs2_58517",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n4","varOut","n3","leftIn"],
+      ["n3","boolOut","n2","condIn"],
+      ["n5","filterOut","n4","filterIn"],
+      ["n2","execOut","n6","execIn",1],
+      ["n5","filterOut","n6","filterIn"],
+      ["n6","execOut","action_myaa6g6o_953","execIn",1],
+      ["n6","targetOut","action_myaa6g6o_953","targetIn"],
+      ["action_myaa6g6o_953","grantOut","n7","grantIn",1],
+      ["n7","execOut","n8","execIn",1],
+      ["action_myaa6g6o_953","execOut","action_myaa8oxz_941","execIn",1],
+      ["action_myaa8oxz_941","grantOut","n9","grantIn",1],
+      ["n9","execOut","n10","execIn",1],
+      ["n11","filterOut","n10","filterIn"],
+      ["n10","execOut","n12","execIn",1],
+      ["n10","targetOut","n12","targetIn"],
+      ["n6","targetOut","action_myaa8oxz_941","targetIn"]
     ]
-  },
-  "effect": "Place this card to your Reserve. Reserve: Target an allied unit with no (Unique) effect that is given by a Legacy Gear card effect. give its following effects until the end of the turn. - (Action) Innate: Draw a card. - (Unique) If this card leave the battlefield, destroy 1 Ragna Tome Lagr on your reserve, if possible."
+  }
 }

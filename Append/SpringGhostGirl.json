@@ -19,19 +19,34 @@
       "trigger": "ZoneTransfer",
       "textDisplayOnly": true,
       "zone_move": {
-        "from": "Hand",
-        "to": "Scrapyard"
+        "from": "Hand"
       },
       "pay": {
         "cost": 2,
-        "optional": true
+        "forced": true
       },
+      "require": "commander.unused_dice_count >= 2",
+      "ui_steps": [
+        {
+          "id": "sec_mya8omef_0_g8n",
+          "mode": "pay",
+          "costType": "X",
+          "amountExpr": 2
+        }
+      ],
       "run": [
         {
+          "action": "search",
+          "step_id": "sec_mya8s0hg_0_6tk",
+          "from_zone": "WIRED",
+          "target": "batch_zone_cards",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
           "action": "move_zone",
-          "target": "triggered_card",
+          "target": "searched_cards",
           "to_zone": "DECK",
-          "to_side": "owner",
           "deck_position": "shuffle"
         }
       ],
@@ -44,5 +59,26 @@
       "triggerTransferMethod": "not_start_turn_draw"
     }
   ],
-  "effect": "When a card(s) is added to the enemy's hand from the Deck that was not drawn at the start of the turn, Hand(Scrapyard),Cost(2): Shuffle 1 of them to the Deck."
+  "effect": "When a card(s) is added to the enemy's hand from the Deck that was not drawn at the start of the turn, Hand(Scrapyard),Cost(2): Shuffle 1 of them to the Deck.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "ua685z:865",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Reaction","trigger":"ZoneTransfer","triggerZoneScope":"any","triggerFromZone":"DECK","triggerToZone":"HAND","triggerFilterSide":"enemy","fromZone":"Hand","abilityId":"spring_ghost_girl_reaction_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerBatchMode":"per_batch","triggerTransferMethod":"not_start_turn_draw","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":"2","id":"sec_mya8omef_0_g8n","mode":"pay"}]}},
+      {"id":"n2","kind":"cond_compare","data":{"op":">=","right":"2"}},
+      {"id":"n3","kind":"board_data","data":{"field":"commander.unused_dice_count"}},
+      {"id":"n4","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"id":"sec_mya8s0hg_0_6tk","mode":"search"}]}},
+      {"id":"n5","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n2","boolOut","n0","condIn"],
+      ["n3","varOut","n2","leftIn"],
+      ["n1","execOut","n4","execIn",1],
+      ["n0","targetOut","n4","targetIn"],
+      ["n4","execOut","n5","execIn",1],
+      ["n4","targetOut","n5","targetIn"]
+    ]
+  }
 }

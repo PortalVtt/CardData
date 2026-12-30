@@ -16,9 +16,7 @@
     {
       "id": "despair_evil_milanda_arrival_1",
       "type": "Arrival",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
+      "textDisplayOnly": true,
       "require": "zone_extract('self', 'DECK', 'count', 'type=unit;ability=Unique') >= 2",
       "ui_steps": [
         {
@@ -106,400 +104,74 @@
         }
       ],
       "text": "Send a unit with (Unique) effects from your Deck to your SY, then add a unit with (Unique) effects from your Deck to your hand.",
-      "textDisplayOnly": true
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self"
     },
     {
       "id": "despair_evil_milanda_arrival_1",
       "type": "Passive",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
+      "textDisplayOnly": true,
       "aura": {
         "target": "self",
         "atk": "target_count('json:{\"select\":\"any_ally\",\"where\":\"target.type == __sq__UNIT__sq__\",\"pick_policy\":\"player\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"player\",\"count\":1},\"order\":{}}}')",
         "hp": ""
       },
       "text": "Gain +X/+0 X is equal to the number of allied units with (Unique) effects.",
-      "textDisplayOnly": true
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self"
     },
     {
       "id": "despair_evil_milanda_action_3",
       "type": "Action",
+      "textDisplayOnly": true,
+      "text": "Deal 2 damage to your commander, then gain +2/+0.",
       "triggerHealScope": "self",
       "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
-      "text": "Deal 2 damage to your commander, then gain +2/+0.",
-      "textDisplayOnly": true
+      "triggerDiscardScope": "self"
     }
   ],
+  "effect": "Send a unit with (Unique) effects from your Deck to your SY, then add a unit with (Unique) effects from your Deck to your hand. Gain +X/+0 X is equal to the number of allied units with (Unique) effects.",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "2lixzc:2318",
     "nodes": [
-      {
-        "id": "event_my7snwgx_1424",
-        "kind": "event",
-        "data": {
-          "abilityId": "despair_evil_milanda_arrival_1",
-          "category": "Arrival",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Send a unit with (Unique) effects from your Deck to your SY, then add a unit with (Unique) effects from your Deck to your hand.",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "ui_modal_my7snwgy_1425",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "title": "Send to your SY.",
-          "sections": [
-            {
-              "id": "sec_my4ex1hi_0_0mh",
-              "mode": "search",
-              "title": "Send to your SY.",
-              "amountExpr": 1,
-              "target": "any_enemy",
-              "filterType": "unit",
-              "costFilterMode": "none",
-              "exactCount": true,
-              "minCount": 1,
-              "maxCount": 1,
-              "countMode": "exact"
-            }
-          ]
-        }
-      },
-      {
-        "id": "filter_my7snwgy_1426",
-        "kind": "filter",
-        "data": {
-          "filterOp": "keyword",
-          "propKind": "ability_category",
-          "abilityOp": "eq",
-          "abilityCat": "Unique"
-        }
-      },
-      {
-        "id": "filter_my7snwgy_1427",
-        "kind": "filter",
-        "data": {
-          "filterOp": "type"
-        }
-      },
-      {
-        "id": "cond_compare_my7snwgy_1431",
-        "kind": "cond_compare",
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "2"
-        }
-      },
-      {
-        "id": "zone_read_my7snwgy_1433",
-        "kind": "zone_read",
-        "data": {
-          "zone": "DECK",
-          "filterType": "unit"
-        }
-      },
-      {
-        "id": "filter_my7snwgy_1434",
-        "kind": "filter",
-        "data": {
-          "filterOp": "keyword",
-          "propKind": "ability_category",
-          "abilityOp": "eq",
-          "abilityCat": "Unique"
-        }
-      },
-      {
-        "id": "ui_modal_my7snwgy_1437",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "title": "Pick Card",
-          "sections": [
-            {
-              "id": "sec_my4ex1hi_0_0mh",
-              "mode": "search",
-              "amountExpr": 1,
-              "countMode": "exact",
-              "exactCount": true,
-              "filterType": "unit",
-              "costFilterMode": "none"
-            }
-          ]
-        }
-      },
-      {
-        "id": "filter_my7snwgy_1439",
-        "kind": "filter",
-        "data": {
-          "filterOp": "keyword",
-          "propKind": "ability_category",
-          "abilityOp": "eq",
-          "abilityCat": "Unique"
-        }
-      },
-      {
-        "id": "action_my7snwgy_1441",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "target": "search_step:sec_my4ex1hi_0_0mh",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "toZone": "SCRAPYARD",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "ui_modal_my7snwgy_1443",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "title": "Pick Card",
-          "sections": [
-            {
-              "id": "sec_0_my4f18ow_2011",
-              "mode": "search",
-              "amountExpr": 1,
-              "countMode": "exact",
-              "exactCount": true,
-              "filterType": "unit",
-              "costFilterMode": "none"
-            }
-          ]
-        }
-      },
-      {
-        "id": "filter_my7snwgy_1445",
-        "kind": "filter",
-        "data": {
-          "filterOp": "keyword",
-          "propKind": "ability_category",
-          "abilityOp": "eq",
-          "abilityCat": "Unique"
-        }
-      },
-      {
-        "id": "action_my7snwgy_1447",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "target": "search_step:sec_0_my4f18ow_2011",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "toZone": "HAND",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "event_my7snwgy_1449",
-        "kind": "event",
-        "data": {
-          "abilityId": "despair_evil_milanda_arrival_1",
-          "category": "Passive",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Gain +X/+0 X is equal to the number of allied units with (Unique) effects."
-        }
-      },
-      {
-        "id": "aura_my7snwgy_1450",
-        "kind": "aura",
-        "data": {
-          "subMode": "stat_keyword",
-          "target": "self",
-          "atk": "target_count('json:{\"select\":\"any_ally\",\"where\":\"target.type == __sq__UNIT__sq__\",\"pick_policy\":\"player\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"player\",\"count\":1},\"order\":{}},\"type\":\"unit\",\"rules\":[{\"kind\":\"property\",\"prop\":\"ability_category\",\"op\":\"eq\",\"value\":\"Unique\"}]}')",
-          "damageModKind": "reduce_all",
-          "damageModValue": 1,
-          "exactStatMode": "always_atk",
-          "lockedAtk": 0,
-          "statGainSource": "atk",
-          "statGainOp": "add_bonus",
-          "contextEffectFilter": "all",
-          "contextAbilityCategory": "all",
-          "contextModOp": "add",
-          "contextModValue": 1,
-          "costTaxSide": "enemy",
-          "costTaxZone": "hand",
-          "costTaxArrivalFilter": "any",
-          "costTaxRegDelta": 1,
-          "costTaxGoldDelta": 0,
-          "replaceEvent": "send_to_sy",
-          "replaceOutcome": "to_hand",
-          "restrictSide": "self",
-          "restrictAction": "play_or_deploy",
-          "value": 1
-        }
-      },
-      {
-        "id": "target_select_my7snwgy_1452",
-        "kind": "target_select",
-        "data": {
-          "select": "any_ally",
-          "cardType": "unit",
-          "where": "target.type == 'UNIT'",
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "player",
-              "count": 1
-            }
-          }
-        }
-      },
-      {
-        "id": "target_read_my7snwgy_1453",
-        "kind": "target_read",
-        "data": {
-          "readVariant": "value",
-          "sourceMode": "wired"
-        }
-      },
-      {
-        "id": "event_my7snwgy_1456",
-        "kind": "event",
-        "data": {
-          "abilityId": "despair_evil_milanda_action_3",
-          "category": "Action",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Deal 2 damage to your commander, then gain +2/+0."
-        }
-      }
+      {"id":"event_my7snwgx_1424","kind":"event","data":{"abilityId":"despair_evil_milanda_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"Send a unit with (Unique) effects from your Deck to your SY, then add a unit with (Unique) effects from your Deck to your hand.","useRequirePin":true}},
+      {"id":"ui_modal_my7snwgy_1425","kind":"ui_modal","data":{"modalAction":"open","title":"Send to your SY.","sections":[{"id":"sec_my4ex1hi_0_0mh","mode":"search","title":"Send to your SY.","amountExpr":1,"target":"any_enemy","filterType":"unit","costFilterMode":"none","exactCount":true,"minCount":1,"maxCount":1,"countMode":"exact"}]}},
+      {"id":"filter_my7snwgy_1426","kind":"filter","data":{"filterOp":"keyword","propKind":"ability_category","abilityOp":"eq","abilityCat":"Unique"}},
+      {"id":"filter_my7snwgy_1427","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"cond_compare_my7snwgy_1431","kind":"cond_compare","data":{"left":"0","op":">=","right":"2"}},
+      {"id":"zone_read_my7snwgy_1433","kind":"zone_read","data":{"zone":"DECK","filterType":"unit"}},
+      {"id":"filter_my7snwgy_1434","kind":"filter","data":{"filterOp":"keyword","propKind":"ability_category","abilityOp":"eq","abilityCat":"Unique"}},
+      {"id":"ui_modal_my7snwgy_1437","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_my4ex1hi_0_0mh","mode":"search","amountExpr":1,"countMode":"exact","exactCount":true,"filterType":"unit","costFilterMode":"none"}]}},
+      {"id":"filter_my7snwgy_1439","kind":"filter","data":{"filterOp":"keyword","propKind":"ability_category","abilityOp":"eq","abilityCat":"Unique"}},
+      {"id":"action_my7snwgy_1441","kind":"action","data":{"actionType":"move_zone","target":"search_step:sec_my4ex1hi_0_0mh","value":1,"fromZone":"SCRAPYARD","toZone":"SCRAPYARD","destinationLane":"same_lane","batchArrival":"per_card","costDelta":0}},
+      {"id":"ui_modal_my7snwgy_1443","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_0_my4f18ow_2011","mode":"search","amountExpr":1,"countMode":"exact","exactCount":true,"filterType":"unit","costFilterMode":"none"}]}},
+      {"id":"filter_my7snwgy_1445","kind":"filter","data":{"filterOp":"keyword","propKind":"ability_category","abilityOp":"eq","abilityCat":"Unique"}},
+      {"id":"action_my7snwgy_1447","kind":"action","data":{"actionType":"move_zone","target":"search_step:sec_0_my4f18ow_2011","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","destinationLane":"same_lane","batchArrival":"per_card","costDelta":0}},
+      {"id":"event_my7snwgy_1449","kind":"event","data":{"abilityId":"despair_evil_milanda_arrival_1","category":"Passive","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"Gain +X/+0 X is equal to the number of allied units with (Unique) effects."}},
+      {"id":"aura_my7snwgy_1450","kind":"aura","data":{"subMode":"stat_keyword","target":"self","atk":"target_count('json:{\"select\":\"any_ally\",\"where\":\"target.type == __sq__UNIT__sq__\",\"pick_policy\":\"player\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"player\",\"count\":1},\"order\":{}},\"type\":\"unit\",\"rules\":[{\"kind\":\"property\",\"prop\":\"ability_category\",\"op\":\"eq\",\"value\":\"Unique\"}]}')","damageModKind":"reduce_all","damageModValue":1,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":1,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","value":1}},
+      {"id":"target_select_my7snwgy_1452","kind":"target_select","data":{"select":"any_ally","cardType":"unit","where":"target.type == 'UNIT'","targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"player","count":1}}}},
+      {"id":"target_read_my7snwgy_1453","kind":"target_read","data":{"readVariant":"value","sourceMode":"wired"}},
+      {"id":"event_my7snwgy_1456","kind":"event","data":{"abilityId":"despair_evil_milanda_action_3","category":"Action","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"Deal 2 damage to your commander, then gain +2/+0."}}
     ],
     "edges": [
-      {
-        "from": "filter_my7snwgy_1426",
-        "fp": "filterOut",
-        "to": "filter_my7snwgy_1427",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_my7snwgy_1427",
-        "fp": "filterOut",
-        "to": "ui_modal_my7snwgy_1425",
-        "tp": "filterIn"
-      },
-      {
-        "from": "event_my7snwgx_1424",
-        "fp": "execOut",
-        "to": "ui_modal_my7snwgy_1425",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_my7snwgy_1431",
-        "fp": "boolOut",
-        "to": "event_my7snwgx_1424",
-        "tp": "condIn"
-      },
-      {
-        "from": "filter_my7snwgy_1434",
-        "fp": "filterOut",
-        "to": "zone_read_my7snwgy_1433",
-        "tp": "filterIn"
-      },
-      {
-        "from": "zone_read_my7snwgy_1433",
-        "fp": "varOut",
-        "to": "cond_compare_my7snwgy_1431",
-        "tp": "leftIn"
-      },
-      {
-        "from": "ui_modal_my7snwgy_1425",
-        "fp": "execOut",
-        "to": "ui_modal_my7snwgy_1437",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_my7snwgy_1439",
-        "fp": "filterOut",
-        "to": "ui_modal_my7snwgy_1437",
-        "tp": "filterIn"
-      },
-      {
-        "from": "ui_modal_my7snwgy_1437",
-        "fp": "execOut",
-        "to": "action_my7snwgy_1441",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my7snwgy_1441",
-        "fp": "execOut",
-        "to": "ui_modal_my7snwgy_1443",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_my7snwgy_1445",
-        "fp": "filterOut",
-        "to": "ui_modal_my7snwgy_1443",
-        "tp": "filterIn"
-      },
-      {
-        "from": "ui_modal_my7snwgy_1443",
-        "fp": "execOut",
-        "to": "action_my7snwgy_1447",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_my7snwgy_1449",
-        "fp": "execOut",
-        "to": "aura_my7snwgy_1450",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_my7snwgy_1452",
-        "fp": "targetOut",
-        "to": "target_read_my7snwgy_1453",
-        "tp": "targetIn"
-      },
-      {
-        "from": "target_read_my7snwgy_1453",
-        "fp": "varOut",
-        "to": "aura_my7snwgy_1450",
-        "tp": "atkIn"
-      }
+      {"from":"filter_my7snwgy_1426","fp":"filterOut","to":"filter_my7snwgy_1427","tp":"filterIn"},
+      {"from":"filter_my7snwgy_1427","fp":"filterOut","to":"ui_modal_my7snwgy_1425","tp":"filterIn"},
+      {"from":"event_my7snwgx_1424","fp":"execOut","to":"ui_modal_my7snwgy_1425","tp":"execIn","exec":1},
+      {"from":"cond_compare_my7snwgy_1431","fp":"boolOut","to":"event_my7snwgx_1424","tp":"condIn"},
+      {"from":"filter_my7snwgy_1434","fp":"filterOut","to":"zone_read_my7snwgy_1433","tp":"filterIn"},
+      {"from":"zone_read_my7snwgy_1433","fp":"varOut","to":"cond_compare_my7snwgy_1431","tp":"leftIn"},
+      {"from":"ui_modal_my7snwgy_1425","fp":"execOut","to":"ui_modal_my7snwgy_1437","tp":"execIn","exec":1},
+      {"from":"filter_my7snwgy_1439","fp":"filterOut","to":"ui_modal_my7snwgy_1437","tp":"filterIn"},
+      {"from":"ui_modal_my7snwgy_1437","fp":"execOut","to":"action_my7snwgy_1441","tp":"execIn","exec":1},
+      {"from":"action_my7snwgy_1441","fp":"execOut","to":"ui_modal_my7snwgy_1443","tp":"execIn","exec":1},
+      {"from":"filter_my7snwgy_1445","fp":"filterOut","to":"ui_modal_my7snwgy_1443","tp":"filterIn"},
+      {"from":"ui_modal_my7snwgy_1443","fp":"execOut","to":"action_my7snwgy_1447","tp":"execIn","exec":1},
+      {"from":"event_my7snwgy_1449","fp":"execOut","to":"aura_my7snwgy_1450","tp":"execIn","exec":1},
+      {"from":"target_select_my7snwgy_1452","fp":"targetOut","to":"target_read_my7snwgy_1453","tp":"targetIn"},
+      {"from":"target_read_my7snwgy_1453","fp":"varOut","to":"aura_my7snwgy_1450","tp":"atkIn"}
     ]
   }
 }

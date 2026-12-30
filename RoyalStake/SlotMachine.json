@@ -20,61 +20,141 @@
         {
           "action": "excavate_until",
           "from_zone": "DECK",
-          "to_zone": "HAND",
+          "to_zone": "NONE",
           "value": 3,
           "search_pool": {
             "type": "unit"
           },
-          "filter": "type == \"unit\"",
-          "matchCount": 3,
+          "matchCount": 1,
           "rest_disposition": "shuffle"
+        },
+        {
+          "action": "set_var",
+          "varScope": "self_card",
+          "varName": "baseH",
+          "varOp": "set",
+          "value": -1
+        },
+        {
+          "action": "set_var",
+          "varScope": "self_card",
+          "varName": "passH",
+          "varOp": "set",
+          "value": 1
+        },
+        {
+          "action": "debug_log",
+          "label": "Debug",
+          "target": "target"
+        },
+        {
+          "for_each": "excavated_cards",
+          "run": [
+            {
+              "if": "get_card_var(\"baseH\") <= -1",
+              "then": [
+                {
+                  "action": "set_var",
+                  "varScope": "self_card",
+                  "varName": "baseH",
+                  "varOp": "set",
+                  "value": "target_stat('target', 'base_hp', 'sum')"
+                }
+              ],
+              "else": [
+                {
+                  "if": "target_stat('target', 'base_hp', 'sum') == get_card_var(\"baseH\")",
+                  "then": [],
+                  "else": [
+                    {
+                      "action": "set_var",
+                      "varScope": "self_card",
+                      "varName": "passH",
+                      "varOp": "set",
+                      "value": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "if": "get_card_var(\"passH\") >= 1",
+          "then": [
+            {
+              "action": "search",
+              "step_id": "sec_mya9lo7k_0_fvh",
+              "from_zone": "WIRED",
+              "target": "excavated_cards",
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            }
+          ]
         }
       ],
       "text": "Excavate your Deck until you find 3 units. If there is the same HP, you can add 1 of them to your hand. Shuffle the rest to the Deck."
     }
   ],
+  "effect": "Excavate your Deck until you find 3 units. If there is the same HP, you can add 1 of them to your hand. Shuffle the rest to the Deck.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "5wmqou:407",
+    "abilitiesHash": "glxagp:1241",
     "nodes": [
-      {
-        "id": "event_mxgtep9h_4031",
-        "kind": "event",
-        "x": 32,
-        "y": 48,
-        "data": {
-          "abilityId": "slot_machine_action_1",
-          "category": "Action",
-          "text": "(Action) Excavate your Deck until you find 3 units. If there is the same HP, you can add 1 of them to your hand. Shuffle the rest to the Deck."
-        }
-      },
-      {
-        "id": "action_mxgtep9h_4032",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "excavate_until",
-          "value": 3,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "filter": "type == \"unit\"",
-          "recoverMode": "recover_used",
-          "restDisposition": "shuffle"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"slot_machine_action_1","category":"Action","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"excavate_until","toZone":"NONE","value":"3","restDisposition":"shuffle"}},
+      {"id":"n2","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n3","kind":"control_loop","data":{"loopType":"for_each"}},
+      {"id":"n4","kind":"var_read","data":{"varScope":"self_card","varName":"baseH"}},
+      {"id":"n5","kind":"cond_compare","data":{"right":"-1"}},
+      {"id":"n6","kind":"control_if"},
+      {"id":"n7","kind":"action","data":{"actionType":"set_var","varName":"baseH"}},
+      {"id":"n8","kind":"target_read","data":{"readVariant":"value","prop":"base_hp"}},
+      {"id":"n9","kind":"action","data":{"actionType":"set_var","varName":"baseH","value":"-1"}},
+      {"id":"n10","kind":"action","data":{"actionType":"set_var","varName":"passH","value":"1"}},
+      {"id":"n11","kind":"control_if"},
+      {"id":"n12","kind":"cond_compare","data":{"op":"=="}},
+      {"id":"n13","kind":"var_read","data":{"varScope":"self_card","varName":"baseH"}},
+      {"id":"n14","kind":"action","data":{"actionType":"set_var","varName":"passH","value":"0"}},
+      {"id":"n15","kind":"control_if"},
+      {"id":"n16","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n17","kind":"var_read","data":{"varScope":"self_card","varName":"passH"}},
+      {"id":"n18","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_mya9lo7k_0_fvh","mode":"search","amountExpr":1}]}},
+      {"id":"n19","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}},
+      {"id":"n20","kind":"action","data":{"actionType":"debug_log"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgtep9h_4031",
-        "fp": "execOut",
-        "to": "action_mxgtep9h_4032",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n2","filterOut","n1","filterIn"],
+      ["n1","targetOut","n3","targetIn"],
+      ["n0","execOut","n1","execIn",1],
+      ["n4","varOut","n5","leftIn"],
+      ["n5","boolOut","n6","condIn"],
+      ["n6","thenOut","n7","execIn",1],
+      ["n3","targetOut","n8","targetIn"],
+      ["n8","varOut","n7","valIn"],
+      ["n1","execOut","n9","execIn",1],
+      ["n9","execOut","n10","execIn",1],
+      ["n6","elseOut","n11","execIn",1],
+      ["n12","boolOut","n11","condIn"],
+      ["n13","varOut","n12","rightIn"],
+      ["n8","varOut","n12","leftIn"],
+      ["n11","elseOut","n14","execIn",1],
+      ["n3","nextOut","n15","execIn",1],
+      ["n16","boolOut","n15","condIn"],
+      ["n17","varOut","n16","leftIn"],
+      ["n15","thenOut","n18","execIn",1],
+      ["n1","targetOut","n18","targetIn"],
+      ["n18","execOut","n19","execIn",1],
+      ["n18","targetOut","n19","targetIn"],
+      ["n3","targetOut","n20","targetIn"],
+      ["n10","execOut","n20","execIn",1],
+      ["n20","execOut","n3","execIn",1],
+      ["n3","bodyOut","n6","execIn",1]
     ]
-  },
-  "effect": "Excavate your Deck until you find 3 units. If there is the same HP, you can add 1 of them to your hand. Shuffle the rest to the Deck."
+  }
 }
