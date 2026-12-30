@@ -44,23 +44,8 @@
             {
               "id": "ui_modal_mxxejzjp_1562_sec_0",
               "mode": "target",
-              "targetSelector": {
-                "select": "any_enemy",
-                "rules": [
-                  {
-                    "kind": "stat",
-                    "field": "cost",
-                    "op": "<=",
-                    "value": "X"
-                  },
-                  {
-                    "kind": "stat",
-                    "field": "cost",
-                    "op": "<=",
-                    "value": 5
-                  }
-                ]
-              }
+              "minCount": 0,
+              "targetSelector": "any_enemy"
             }
           ],
           "midChain": true
@@ -127,7 +112,7 @@
   "effect": "Cost(X): Take control of an enemy that costs equal to or less than X and no more than 5, until this card leaves the battlefield. Whenever you have more than 3 units, you must send your units to SY until you have 3.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1yeq9xn:1380",
+    "abilitiesHash": "1vu2de2:1268",
     "nodes": [
       {"id":"n0","kind":"event","data":{"category":"Action","abilityId":"miasma_demon_liliana_action_1"}},
       {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_0","mode":"pay","target":"any_enemy"}]}},
@@ -135,20 +120,23 @@
       {"id":"n3","kind":"event","data":{"category":"Unique","abilityId":"miasma_demon_liliana_unique_2"}},
       {"id":"n4","kind":"aura","data":{"subMode":"restriction_immunity","target":"any_ally","restrictionRule":"maxUnitsOnBoard","restrictions":{"maxUnitsOnBoard":true,"maxUnits":3,"excessDestination":"scrapyard"},"maxUnits":3,"excessDestination":"scrapyard","targetSpec":{"scope":{"side":"ally","kinds":["unit","building"]},"pick":{"policy":"player","count":1}}}},
       {"id":"n5","kind":"action","data":{"actionType":"take_control","target":"any_enemy","duration":"until_source_leaves","destinationLane":"player_pick"}},
-      {"id":"ui_modal_mxxejzjp_1562","kind":"ui_modal","data":{"modalAction":"open","sections":[{"mode":"target","target":"any_enemy"}],"useDynamicInputs":true}},
-      {"id":"n6","kind":"filter","data":{"filterOp":"stat","statField":"cost","statOp":"<=","statValue":"5"}},
-      {"id":"n7","kind":"filter","data":{"filterOp":"stat","statField":"cost","statOp":"<="}}
+      {"id":"ui_modal_mxxejzjp_1562","kind":"ui_modal","data":{"modalAction":"open","sections":[{"mode":"target","target":"any_enemy","minCount":"0"}],"useDynamicInputs":true}},
+      {"id":"n6","kind":"math_expr","data":{"mathOp":"sub","valB":"5"}},
+      {"id":"n7","kind":"cond_compare","data":{"op":">=","right":"0"}},
+      {"id":"n8","kind":"value_if","data":{"trueVal":"","falseVal":"5"}}
     ],
     "edges": [
       ["n0","execOut","n1","execIn",1],
       ["n3","execOut","n4","execIn",1],
       ["ui_modal_mxxejzjp_1562","targetOut","n5","targetIn"],
-      ["n1","execOut","ui_modal_mxxejzjp_1562","execIn",1],
       ["ui_modal_mxxejzjp_1562","execOut","n5","execIn",1],
-      ["n6","filterOut","ui_modal_mxxejzjp_1562","filterIn"],
-      ["n7","filterOut","n6","filterIn"],
-      ["n1","varOut","n7","valIn"],
-      ["n4","execOut","n2","execIn",1]
+      ["n4","execOut","n2","execIn",1],
+      ["n1","varOut","n6","valIn1"],
+      ["n6","varOut","n7","leftIn"],
+      ["n7","boolOut","n8","condIn"],
+      ["n1","varOut","n8","trueValIn"],
+      ["n8","valOut","ui_modal_mxxejzjp_1562","valIn"],
+      ["n1","execOut","ui_modal_mxxejzjp_1562","execIn",1]
     ]
   }
 }
