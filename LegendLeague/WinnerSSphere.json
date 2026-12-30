@@ -21,16 +21,24 @@
       "flags": [
         "Repeat"
       ],
-      "textDisplayOnly": true,
+      "text": "Repeat: Use 1 move of allied unit from the adjacent lane to move this card to another lane.",
       "run": [
+        {
+          "action": "pay_move",
+          "target": {
+            "select": "any_adjacent_ally",
+            "type": "unit",
+            "pick_policy": "player"
+          },
+          "count": 1
+        },
         {
           "action": "move_lane",
           "target": "self",
           "move_mode": "move",
-          "destination": "open_adjacent"
+          "destination": "any_open"
         }
-      ],
-      "text": "Repeat: Use 1 move of allied unit from the adjacent lane to move this card to another lane."
+      ]
     },
     {
       "id": "winners_sphere_reaction_2",
@@ -39,21 +47,36 @@
       "flags": [
         "Repeat"
       ],
-      "textDisplayOnly": true,
+      "triggerCausedByMode": "group",
+      "triggerCausedByGroup": "Legend League",
+      "text": "Repeat: If your commander takes effect damage from an enemy Legend League unit, you can move this card to another lane.",
       "run": [
         {
           "action": "move_lane",
           "target": "self",
           "move_mode": "move",
-          "destination": "open_adjacent"
+          "destination": "any_open"
         }
-      ],
-      "text": "Repeat: If your commander takes effect damage from an enemy Legend League unit, you can move this card to another lane."
+      ]
     },
     {
       "id": "winners_sphere_unique_3",
       "type": "Unique",
-      "textDisplayOnly": true,
+      "text": "This card has 0 move per turn.",
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "cannotMove": true
+        }
+      }
+    },
+    {
+      "id": "winners_sphere_unique_4",
+      "type": "Unique",
+      "text": "This card can't receive any damage.",
       "aura": {
         "target": "self",
         "atk": 0,
@@ -61,13 +84,12 @@
         "subMode": "damage_mod",
         "damageModKind": "reduce_all",
         "damageModValue": 999
-      },
-      "text": "This card has 0 move per turn."
+      }
     },
     {
-      "id": "winners_sphere_unique_4",
+      "id": "winners_sphere_unique_5",
       "type": "Unique",
-      "textDisplayOnly": true,
+      "text": "Unaffected effect by another card except a Legend League card.",
       "aura": {
         "target": "self",
         "atk": 0,
@@ -76,157 +98,22 @@
         "restrictions": {
           "immuneToAllExceptGroup": true
         }
-      },
-      "text": "This card can't receive any damage."
+      }
     },
     {
-      "id": "winner_s_sphere_unique_5",
+      "id": "winners_sphere_unique_6",
       "type": "Unique",
-      "text": "Unaffected effect by another card except a Legend League card."
-    },
-    {
-      "id": "winner_s_sphere_unique_6",
-      "type": "Unique",
-      "text": "Whenever there is no enemy Legend League unit on the battlefield, void this card."
+      "trigger": "StateWatch",
+      "require": "target_count('json:{\"select\":\"all_enemies\",\"type\":\"unit\",\"group\":\"Legend League\"}') == 0",
+      "text": "Whenever there is no enemy Legend League unit on the battlefield, void this card.",
+      "run": [
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "VOID"
+        }
+      ]
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "1g16uzy:1169",
-    "nodes": [
-      {
-        "id": "event_mxgt05x9_60416",
-        "kind": "event",
-        "x": 32,
-        "y": 64,
-        "data": {
-          "abilityId": "winners_sphere_action_1",
-          "category": "Action",
-          "flags": [
-            "Repeat"
-          ],
-          "text": "(Action) Repeat: Use 1 move of allied unit from the adjacent lane to move this card to another lane."
-        }
-      },
-      {
-        "id": "action_mxgt05x9_60417",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "move_lane",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgt05x9_60419",
-        "kind": "event",
-        "x": 32,
-        "y": 432,
-        "data": {
-          "abilityId": "winners_sphere_reaction_2",
-          "category": "Reaction",
-          "trigger": "CommanderDamage",
-          "flags": [
-            "Repeat"
-          ],
-          "text": "(Reaction) Repeat: If your commander takes effect damage from an enemy Legend League unit, you can move this card to another lane."
-        }
-      },
-      {
-        "id": "action_mxgt05x9_60420",
-        "kind": "action",
-        "x": 416,
-        "y": 400,
-        "data": {
-          "actionType": "move_lane",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgt05x9_60422",
-        "kind": "event",
-        "x": 32,
-        "y": 816,
-        "data": {
-          "abilityId": "winners_sphere_unique_3",
-          "category": "Unique",
-          "text": "(Unique) This card can't receive any damage."
-        }
-      },
-      {
-        "id": "aura_mxgt05x9_60423",
-        "kind": "aura",
-        "x": 416,
-        "y": 768,
-        "data": {
-          "subMode": "damage_mod",
-          "damageModValue": 999
-        }
-      },
-      {
-        "id": "event_mxgt05x9_60425",
-        "kind": "event",
-        "x": 32,
-        "y": 1184,
-        "data": {
-          "abilityId": "winners_sphere_unique_4",
-          "category": "Unique",
-          "text": "(Unique) Unaffected effect by another card except a Legend League card."
-        }
-      },
-      {
-        "id": "aura_mxgt05x9_60426",
-        "kind": "aura",
-        "x": 416,
-        "y": 1152,
-        "data": {
-          "subMode": "restriction_immunity",
-          "restrictionRule": "immuneToAllExceptGroup",
-          "restrictions": {
-            "immuneToAllExceptGroup": "Legend League"
-          }
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgt05x9_60416",
-        "fp": "execOut",
-        "to": "action_mxgt05x9_60417",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt05x9_60419",
-        "fp": "execOut",
-        "to": "action_mxgt05x9_60420",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt05x9_60422",
-        "fp": "execOut",
-        "to": "aura_mxgt05x9_60423",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt05x9_60425",
-        "fp": "execOut",
-        "to": "aura_mxgt05x9_60426",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Repeat: Use 1 move of allied unit from the adjacent lane to move this card to another lane. Repeat: If your commander takes effect damage from an enemy Legend League unit, you can move this card to another lane. This card has 0 move per turn. This card can't receive any damage. Unaffected effect by another card except a Legend League card. Whenever there is no enemy Legend League unit on the battlefield, void this card."
 }
