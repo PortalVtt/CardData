@@ -18,17 +18,17 @@
     {
       "id": "star_fragment_arrival_1",
       "type": "Arrival",
+      "text": "Perform another Act immediately.",
       "run": [
         {
           "action": "extra_act"
         }
-      ],
-      "text": "Perform another Act immediately."
+      ]
     },
     {
       "id": "star_fragment_unique_2",
       "type": "Unique",
-      "textDisplayOnly": true,
+      "text": "Another field card can't be replaced with this card.",
       "aura": {
         "target": "self",
         "atk": 0,
@@ -37,17 +37,30 @@
         "restrictions": {
           "fieldCannotBeReplaced": true
         }
-      },
-      "text": "Another field card can't be replaced with this card."
+      }
     },
     {
-      "id": "star_fragment_unique_3",
+      "id": "star_fragment_unique_unaffected",
       "type": "Unique",
-      "text": "Unaffected effect by other card effects."
+      "text": "Unaffected effect by other card effects.",
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "unaffectedByOtherCardEffects": true
+        }
+      }
     },
     {
-      "id": "star_fragment_unique_4",
+      "id": "star_fragment_unique_hand_sy",
       "type": "Unique",
+      "trigger": "ZoneTransfer",
+      "triggerZoneScope": "self",
+      "triggerFromZone": "HAND",
+      "triggerToZone": "SCRAPYARD",
+      "text": "If this card is sent to SY or Void from your hand, you must discard a card.",
       "run": [
         {
           "action": "discard",
@@ -55,42 +68,38 @@
           "value": 1,
           "to_zone": "SCRAPYARD"
         }
-      ],
-      "text": "If this card is sent to SY or Void from your hand, you must discard a card.",
+      ]
+    },
+    {
+      "id": "star_fragment_unique_hand_void",
+      "type": "Unique",
       "trigger": "ZoneTransfer",
       "triggerZoneScope": "self",
       "triggerFromZone": "HAND",
-      "triggerToZone": "SCRAPYARD"
+      "triggerToZone": "VOID",
+      "text": "If this card is sent to SY or Void from your hand, you must discard a card.",
+      "run": [
+        {
+          "action": "discard",
+          "player": "self",
+          "value": 1,
+          "to_zone": "SCRAPYARD"
+        }
+      ]
     },
     {
-      "id": "star_fragment_unique_5",
+      "id": "star_fragment_unique_end_main",
       "type": "Unique",
       "trigger": "EndOfMainPhase",
+      "text": "At the end of the main phase, void this card.",
       "run": [
         {
           "action": "move_zone",
           "target": "self",
-          "to_zone": "VOID"
+          "to_zone": "VOID",
+          "to_side": "self"
         }
-      ],
-      "text": "At the end of the main phase, void this card."
-    },
-    {
-      "id": "star_fragment_unique_4_void",
-      "type": "Unique",
-      "run": [
-        {
-          "action": "discard",
-          "player": "self",
-          "value": 1,
-          "to_zone": "SCRAPYARD"
-        }
-      ],
-      "text": "If this card is sent to SY or Void from your hand, you must discard a card.",
-      "trigger": "ZoneTransfer",
-      "triggerZoneScope": "self",
-      "triggerFromZone": "HAND",
-      "triggerToZone": "VOID"
+      ]
     }
   ],
   "effect": "Perform another Act immediately. Another field card can't be replaced with this card. Unaffected effect by other card effects. If this card is sent to SY or Void from your hand, you must discard a card. At the end of the main phase, void this card."
