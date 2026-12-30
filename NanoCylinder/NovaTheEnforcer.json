@@ -68,21 +68,18 @@
     {
       "id": "nova_the_enforcer_action_3",
       "type": "Action",
-      "textDisplayOnly": true,
+      "require": "target_count('json:{\"select\":\"all_ally_reserve\",\"group\":\"Nano Cylinder\",\"type\":\"support\"}') >= 1",
+      "text": "Void a leftmost Nano Cylinder support from your reserve, then gain 1 attack.",
       "run": [
         {
-          "action": "search",
-          "from_zone": "RESERVE",
-          "to_zone": "NONE",
-          "value": 1,
-          "search_pool": {
-            "group": "Nano Cylinder",
-            "type": "support"
-          }
-        },
-        {
           "action": "move_zone",
-          "target": "searched_cards",
+          "target": {
+            "select": "all_ally_reserve",
+            "group": "Nano Cylinder",
+            "type": "support",
+            "reserve_position": "leftmost",
+            "limit": 1
+          },
           "to_zone": "VOID"
         },
         {
@@ -91,27 +88,37 @@
           "attack_op": "add",
           "value": 1
         }
-      ],
-      "text": "Void a leftmost Nano Cylinder support from your reserve, then gain 1 attack."
+      ]
     },
     {
-      "id": "nova_the_enforcer_reaction_4",
-      "type": "Reaction",
+      "id": "nova_the_enforcer_passive_4",
+      "type": "Passive",
       "trigger": "Strike(Before)",
-      "textDisplayOnly": true,
+      "text": "Strike(Before): you can target another lane with enemy cards (except field) for a strike.",
       "run": [
         {
           "action": "retarget_strike_lane",
-          "targetLane": 1,
           "mode": "lane"
         }
-      ],
-      "text": "Create 2 of Scatter Bullet and/or random Nano Cylinder \"Bullet\". Place them to your Reserve. Innate,Instant: Create 1 of Scatter Bullet or random Nano Cylinder \"Bullet\". Place them to your Reserve. Void a leftmost Nano Cylinder support from your reserve, then gain 1 attack. Strike(Before): you can target another lane with enemy cards (except field) for a strike. The ATK of this card is always 4. This card has 0 attack per turn."
+      ]
     },
     {
-      "id": "nova_the_enforcer_unique_5",
+      "id": "nova_the_enforcer_passive_5",
+      "type": "Passive",
+      "text": "The ATK of this card is always 4.",
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "set_exact_stat",
+        "exactStatMode": "locked_atk",
+        "lockedAtk": 4
+      }
+    },
+    {
+      "id": "nova_the_enforcer_unique_6",
       "type": "Unique",
-      "textDisplayOnly": true,
+      "text": "This card has 0 attack per turn.",
       "aura": {
         "target": "self",
         "atk": 0,
@@ -120,291 +127,8 @@
         "restrictions": {
           "zeroAttacksPerTurn": true
         }
-      },
-      "text": "This card has 0 attack per turn."
-    },
-    {
-      "id": "nova_the_enforcer_passive_6",
-      "type": "Passive",
-      "text": "Strike(Before): you can target another lane with enemy cards (except field) for a strike."
-    },
-    {
-      "id": "nova_the_enforcer_passive_7",
-      "type": "Passive",
-      "text": "The ATK of this card is always 4."
+      }
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "4rsk6v:3410",
-    "nodes": [
-      {
-        "id": "event_mxgt2alc_74962",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "nova_the_enforcer_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Create 2 of Scatter Bullet and/or random Nano Cylinder \"Bullet\". Place them to your Reserve. (Action) Innate,Instant: Create 1 of Scatter Bullet or random Nano Cylinder \"Bullet\". Place them to your Reserve. (Action) Void a leftmost Nano Cylinder support from your reserve, then gain 1 attack. (Passive) Strike(Before): you can target another lane with enemy cards (except field) for a strike. (Passive) The ATK of this card is always 4. (Unique) This card has 0 attack per turn."
-        }
-      },
-      {
-        "id": "action_mxgt2alc_74963",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "create_token",
-          "value": 2,
-          "createMode": "pool",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt2alc_74965",
-        "kind": "action",
-        "x": 800,
-        "y": 48,
-        "data": {
-          "actionType": "deploy",
-          "toZone": "RESERVE"
-        }
-      },
-      {
-        "id": "event_mxgt2alc_74968",
-        "kind": "event",
-        "x": 32,
-        "y": 464,
-        "data": {
-          "abilityId": "nova_the_enforcer_action_2",
-          "category": "Action",
-          "flags": [
-            "Innate",
-            "Instant"
-          ],
-          "text": "(Arrival) Create 2 of Scatter Bullet and/or random Nano Cylinder \"Bullet\". Place them to your Reserve. (Action) Innate,Instant: Create 1 of Scatter Bullet or random Nano Cylinder \"Bullet\". Place them to your Reserve. (Action) Void a leftmost Nano Cylinder support from your reserve, then gain 1 attack. (Passive) Strike(Before): you can target another lane with enemy cards (except field) for a strike. (Passive) The ATK of this card is always 4. (Unique) This card has 0 attack per turn."
-        }
-      },
-      {
-        "id": "action_mxgt2alc_74969",
-        "kind": "action",
-        "x": 416,
-        "y": 416,
-        "data": {
-          "actionType": "create_token",
-          "value": 1,
-          "createMode": "pool",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt2alc_74971",
-        "kind": "action",
-        "x": 800,
-        "y": 432,
-        "data": {
-          "actionType": "deploy",
-          "toZone": "RESERVE"
-        }
-      },
-      {
-        "id": "event_mxgt2alc_74974",
-        "kind": "event",
-        "x": 32,
-        "y": 864,
-        "data": {
-          "abilityId": "nova_the_enforcer_action_3",
-          "category": "Action",
-          "text": "(Arrival) Create 2 of Scatter Bullet and/or random Nano Cylinder \"Bullet\". Place them to your Reserve. (Action) Innate,Instant: Create 1 of Scatter Bullet or random Nano Cylinder \"Bullet\". Place them to your Reserve. (Action) Void a leftmost Nano Cylinder support from your reserve, then gain 1 attack. (Passive) Strike(Before): you can target another lane with enemy cards (except field) for a strike. (Passive) The ATK of this card is always 4. (Unique) This card has 0 attack per turn."
-        }
-      },
-      {
-        "id": "action_mxgt2alc_74975",
-        "kind": "action",
-        "x": 416,
-        "y": 800,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "RESERVE",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Nano Cylinder",
-          "poolType": "support",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt2alc_74977",
-        "kind": "action",
-        "x": 800,
-        "y": 816,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "RESERVE",
-          "toZone": "VOID"
-        }
-      },
-      {
-        "id": "action_mxgt2alc_74980",
-        "kind": "action",
-        "x": 1184,
-        "y": 832,
-        "data": {
-          "actionType": "modify_attacks",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgt2alc_74982",
-        "kind": "event",
-        "x": 32,
-        "y": 1232,
-        "data": {
-          "abilityId": "nova_the_enforcer_reaction_4",
-          "category": "Reaction",
-          "trigger": "Strike(Before)",
-          "text": "(Arrival) Create 2 of Scatter Bullet and/or random Nano Cylinder \"Bullet\". Place them to your Reserve. (Action) Innate,Instant: Create 1 of Scatter Bullet or random Nano Cylinder \"Bullet\". Place them to your Reserve. (Action) Void a leftmost Nano Cylinder support from your reserve, then gain 1 attack. (Passive) Strike(Before): you can target another lane with enemy cards (except field) for a strike. (Passive) The ATK of this card is always 4. (Unique) This card has 0 attack per turn."
-        }
-      },
-      {
-        "id": "action_mxgt2alc_74983",
-        "kind": "action",
-        "x": 416,
-        "y": 1216,
-        "data": {
-          "actionType": "retarget_strike_lane",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgt2alc_74985",
-        "kind": "event",
-        "x": 32,
-        "y": 1584,
-        "data": {
-          "abilityId": "nova_the_enforcer_unique_5",
-          "category": "Unique",
-          "text": "(Unique) This card has 0 attack per turn."
-        }
-      },
-      {
-        "id": "aura_mxgt2alc_74986",
-        "kind": "aura",
-        "x": 416,
-        "y": 1552,
-        "data": {
-          "subMode": "restriction_immunity",
-          "restrictionRule": "zeroAttacksPerTurn",
-          "restrictions": {
-            "zeroAttacksPerTurn": true
-          }
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgt2alc_74962",
-        "fp": "execOut",
-        "to": "action_mxgt2alc_74963",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt2alc_74963",
-        "fp": "execOut",
-        "to": "action_mxgt2alc_74965",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt2alc_74963",
-        "fp": "targetOut",
-        "to": "action_mxgt2alc_74965",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgt2alc_74968",
-        "fp": "execOut",
-        "to": "action_mxgt2alc_74969",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt2alc_74969",
-        "fp": "execOut",
-        "to": "action_mxgt2alc_74971",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt2alc_74969",
-        "fp": "targetOut",
-        "to": "action_mxgt2alc_74971",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgt2alc_74974",
-        "fp": "execOut",
-        "to": "action_mxgt2alc_74975",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt2alc_74975",
-        "fp": "execOut",
-        "to": "action_mxgt2alc_74977",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt2alc_74975",
-        "fp": "targetOut",
-        "to": "action_mxgt2alc_74977",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgt2alc_74977",
-        "fp": "execOut",
-        "to": "action_mxgt2alc_74980",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt2alc_74982",
-        "fp": "execOut",
-        "to": "action_mxgt2alc_74983",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt2alc_74985",
-        "fp": "execOut",
-        "to": "aura_mxgt2alc_74986",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Create 2 of Scatter Bullet and/or random Nano Cylinder \"Bullet\". Place them to your Reserve. Innate,Instant: Create 1 of Scatter Bullet or random Nano Cylinder \"Bullet\". Place them to your Reserve. Void a leftmost Nano Cylinder support from your reserve, then gain 1 attack. Strike(Before): you can target another lane with enemy cards (except field) for a strike. The ATK of this card is always 4. This card has 0 attack per turn."
 }
