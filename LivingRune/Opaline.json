@@ -72,7 +72,8 @@
         {
           "action": "move_zone",
           "target": "searched_cards",
-          "to_zone": "RESERVE"
+          "to_zone": "RESERVE",
+          "reserve_slot_mode": "ask"
         },
         {
           "action": "draw",
@@ -96,37 +97,8 @@
       "triggerCausedByType": "unit",
       "run": [
         {
-          "action": "search",
-          "step_id": "arr_pick_sec_0",
-          "from_zone": "WIRED",
-          "target": {
-            "select": "zone_pool",
-            "from_owner": "self",
-            "from_zones": [
-              "HAND"
-            ],
-            "search_pool": {
-              "type": "unit",
-              "group": "Living Rune"
-            }
-          },
-          "to_zone": "NONE",
-          "value": 2,
-          "search_pool": {
-            "type": "unit",
-            "group": "Living Rune"
-          }
-        },
-        {
-          "action": "move_zone",
-          "target": "searched_cards",
-          "to_zone": "RESERVE",
-          "reserve_slot_mode": "ask"
-        },
-        {
-          "action": "draw",
-          "player": "self",
-          "value": 2
+          "action": "recover_die",
+          "value": 1
         }
       ],
       "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Passive) Immediately recover 1 die, then remove this effect.",
@@ -171,49 +143,44 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "vc7ki:2703",
+    "abilitiesHash": "twsvhz:2353",
     "nodes": [
       {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"opaline_arrival_1","useRequirePin":true}},
       {"id":"arr_pick","kind":"ui_modal","data":{"modalAction":"open","title":"Place 2 Living Rune units into Reserve","sections":[{"title":"Place 2 Living Rune units into Reserve","optional":true,"amountExpr":"2","fromZone":"HAND","fromZones":["HAND"],"filterType":"unit","filterGroup":"Living Rune","id":"arr_pick_sec_0","mode":"search","countMode":"exact","canSkip":true,"minCount":2,"maxCount":2,"exactCount":true}],"useDynamicInputs":true}},
       {"id":"n1","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","toZone":"RESERVE","reserveSlotMode":"ask"}},
       {"id":"n2","kind":"action","data":{"actionType":"draw","value":2}},
       {"id":"n3","kind":"event","data":{"category":"Passive","trigger":"ZoneTransfer","triggerToZone":"RESERVE","triggerCausedByMode":"group","abilityId":"opaline_passive_2","triggerCausedByGroup":"Living Rune","triggerCausedByType":"unit"}},
-      {"id":"n4","kind":"action","data":{"actionType":"grant_ability","grantMode":"grant","grantedCategory":"Passive","grantedTrigger":"OnGranted","duration":"until_source_leaves_zone"}},
-      {"id":"n5","kind":"event","data":{"category":"Passive","trigger":"OnGranted","text":"Immediately recover 1 die, then remove this effect.","autoRemoveAfterResolve":true}},
-      {"id":"n6","kind":"action","data":{"actionType":"recover_die","recoverMode":"recover_used"}},
-      {"id":"n7","kind":"event","data":{"category":"Unique","trigger":"ZoneTransfer","triggerFromZone":"BATTLEFIELD","triggerToZone":"ANY","abilityId":"opaline_unique_3"}},
-      {"id":"n8","kind":"filter","data":{"filterOp":"provenance"}},
-      {"id":"n9","kind":"filter","data":{"filterOp":"group","group":"Living Rune"}},
-      {"id":"n10","kind":"filter","data":{"filterOp":"type"}},
-      {"id":"n11","kind":"search_pool","data":{"fromZone":"RESERVE","fromZones":["RESERVE"]}},
-      {"id":"n12","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}},
-      {"id":"n13","kind":"cond_compare","data":{"left":"target_count('transferred_cards')","op":">=","right":"2"}},
-      {"id":"n14","kind":"search_pool","data":{"fromZone":"HAND","fromZones":["HAND"]}},
-      {"id":"n15","kind":"target_read","data":{"readVariant":"value"}}
+      {"id":"n4","kind":"action","data":{"actionType":"recover_die","recoverMode":"recover_used"}},
+      {"id":"n5","kind":"event","data":{"category":"Unique","trigger":"ZoneTransfer","triggerFromZone":"BATTLEFIELD","triggerToZone":"ANY","abilityId":"opaline_unique_3"}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"provenance"}},
+      {"id":"n7","kind":"filter","data":{"filterOp":"group","group":"Living Rune"}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n9","kind":"search_pool","data":{"fromZone":"RESERVE","fromZones":["RESERVE"]}},
+      {"id":"n10","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}},
+      {"id":"n11","kind":"cond_compare","data":{"left":"target_count('transferred_cards')","op":">=","right":"2"}},
+      {"id":"n12","kind":"search_pool","data":{"fromZone":"HAND","fromZones":["HAND"]}},
+      {"id":"n13","kind":"target_read","data":{"readVariant":"value"}}
     ],
     "edges": [
       ["n0","execOut","arr_pick","execIn",1],
       ["arr_pick","execOut","n1","execIn",1],
       ["arr_pick","targetOut","n1","targetIn"],
-      ["n3","execOut","n4","execIn",1],
-      ["n3","sourceOut","n4","targetIn"],
-      ["n4","grantOut","n5","grantIn",1],
-      ["n5","execOut","n6","execIn",1],
-      ["n9","filterOut","n10","filterIn"],
-      ["n7","execOut","n12","execIn",1],
-      ["n11","targetOut","n12","targetIn"],
+      ["n7","filterOut","n8","filterIn"],
+      ["n5","execOut","n10","execIn",1],
+      ["n9","targetOut","n10","targetIn"],
       ["n1","execOut","n2","execIn",1],
-      ["n14","targetOut","arr_pick","targetIn"],
-      ["n10","filterOut","n8","filterIn"],
-      ["n8","filterOut","n11","filterIn"],
-      ["n10","filterOut","n14","filterIn"],
-      ["n14","targetOut","n15","targetIn"],
-      ["n15","varOut","n13","leftIn"],
-      ["n13","boolOut","n0","condIn"]
+      ["n12","targetOut","arr_pick","targetIn"],
+      ["n8","filterOut","n6","filterIn"],
+      ["n6","filterOut","n9","filterIn"],
+      ["n8","filterOut","n12","filterIn"],
+      ["n12","targetOut","n13","targetIn"],
+      ["n13","varOut","n11","leftIn"],
+      ["n11","boolOut","n0","condIn"],
+      ["n3","execOut","n4","execIn",1]
     ]
   },
   "testSuite": {
     "v": 1,
-    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Celestine"}},"p":{"hp":20,"g":4,"h":["Celestine","Trainee Warrior"],"rs":["Celestine","Rosalie"],"sy":["Trainee Warrior","Berserker"],"d":["Celestine","Rosalie","Rubina","Azuria"]},"e":{"hp":25},"in":{"og":1,"ps":[0],"tc":{"triggeredCardName":"Celestine","triggeredSide":"player","triggeredLane":0,"fromZone":"SCRAPYARD","toZone":"DECK"}}}
+    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Celestine"}},"p":{"hp":20,"g":4,"h":["Celestine","Rosalie","Trainee Warrior"],"rs":["Celestine","Rosalie"],"sy":["Trainee Warrior","Berserker"],"d":["Celestine","Rosalie","Rubina","Azuria"]},"e":{"hp":25},"in":{"og":1,"ps":[0],"ep":1,"tc":{"triggeredCardName":"Celestine","triggeredSide":"player","triggeredLane":0,"fromZone":"SCRAPYARD","toZone":"DECK"}}}
   }
 }
