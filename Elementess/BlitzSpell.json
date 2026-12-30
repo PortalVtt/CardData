@@ -17,20 +17,47 @@
       "run": [
         {
           "action": "choice",
-          "prompt": "Choose an ability effect:",
+          "prompt": "Choose 1 of the following effects:",
           "pick_count": 1,
-          "optionLabels": [
-            "Create a Bolt Orb to Reserve & void this card",
-            "Void 1 Bolt Orb (requires 3) & recover 1 die"
-          ],
           "options": [
             {
               "label": "Create a Bolt Orb to Reserve & void this card",
-              "effects": []
+              "run": [
+                {
+                  "action": "create_token",
+                  "card_id": "Bolt Orb",
+                  "to_zone": "RESERVE",
+                  "value": 1
+                },
+                {
+                  "action": "move_zone",
+                  "target": "self",
+                  "to_zone": "VOID"
+                }
+              ]
             },
             {
               "label": "Void 1 Bolt Orb (requires 3) & recover 1 die",
-              "effects": []
+              "run": [
+                {
+                  "if": "target_count('json:{\"select\":\"all_ally_reserve\",\"name\":\"Bolt Orb\"}') >= 3",
+                  "then": [
+                    {
+                      "action": "move_zone",
+                      "target": {
+                        "select": "all_ally_reserve",
+                        "name": "Bolt Orb",
+                        "limit": 1
+                      },
+                      "to_zone": "VOID"
+                    },
+                    {
+                      "action": "recover_die",
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -38,45 +65,5 @@
       "text": "Choose 1 of the following effects. - Create a Bolt Orb. Place it to your reserve, then void this card. - If you have 3 Bolt Orb on your reserve, void 1 of them, then recover 1 dice."
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "1v07kj5:604",
-    "nodes": [
-      {
-        "id": "event_mxgsp2iq_44920",
-        "kind": "event",
-        "x": 32,
-        "y": 64,
-        "data": {
-          "abilityId": "blitz_spell_play_1",
-          "category": "Play",
-          "text": "Choose 1 of the following effects.\n- Create a Bolt Orb. Place it to your reserve, then void this card.\n- If you have 3 Bolt Orb on your reserve, void 1 of them, then recover 1 dice."
-        }
-      },
-      {
-        "id": "control_choice_mxgsp2iq_44921",
-        "kind": "control_choice",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "pickCount": 1,
-          "prompt": "Choose an ability effect:",
-          "optionLabels": [
-            "Create a Bolt Orb to Reserve & void this card",
-            "Void 1 Bolt Orb (requires 3) & recover 1 die"
-          ]
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgsp2iq_44920",
-        "fp": "execOut",
-        "to": "control_choice_mxgsp2iq_44921",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "Choose 1 of the following effects. - Create a Bolt Orb. Place it to your reserve, then void this card. - If you have 3 Bolt Orb on your reserve, void 1 of them, then recover 1 dice."
 }
