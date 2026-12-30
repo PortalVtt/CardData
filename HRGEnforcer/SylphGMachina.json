@@ -19,107 +19,35 @@
   ],
   "abilities": [
     {
-      "id": "sylph_g_machina_reaction_1",
-      "type": "Reaction",
-      "trigger": "CardDamaged",
-      "textDisplayOnly": true,
-      "run": [
-        {
-          "action": "reduce_pending_damage",
-          "amount": "all"
-        }
-      ],
-      "text": "When this card takes damage reduce the damage to 0."
-    },
-    {
       "id": "sylph_g_machina_passive_2",
       "type": "Passive",
-      "textDisplayOnly": true,
+      "text": "This card can't take more than 1 damage at a time.",
       "aura": {
         "target": "self",
         "atk": 0,
         "hp": 0,
         "subMode": "damage_mod",
         "damageModKind": "cap_damage",
-        "damageModValue": 3
-      },
-      "text": "This card can't take more than 1 damage at a time."
+        "damageModValue": 1
+      }
     },
     {
       "id": "sylph_g_machina_passive_3",
       "type": "Passive",
-      "text": "This card can't be destroyed or leave the battlefield by an enemy card effect."
+      "text": "This card can't be destroyed or leave the battlefield by an enemy card effect.",
+      "aura": {
+        "target": "self",
+        "atk": 0,
+        "hp": 0,
+        "subMode": "restriction_immunity",
+        "restrictions": {
+          "cannotBeDestroyed": true,
+          "cannotBeDestroyedScope": "enemy",
+          "cannotLeaveBattlefield": true,
+          "cannotLeaveBattlefieldScope": "enemy"
+        }
+      }
     }
   ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "155e2sp:488",
-    "nodes": [
-      {
-        "id": "event_mxgsvalp_55731",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "category": "Reaction",
-          "trigger": "CardDamaged",
-          "text": "(Reaction) When this card takes damage reduce the damage to 0.",
-          "abilityId": "sylph_g_machina_reaction_1"
-        }
-      },
-      {
-        "id": "action_mxgsvalp_55732",
-        "kind": "action",
-        "x": 416,
-        "y": 48,
-        "data": {
-          "actionType": "reduce_pending_damage",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgsvalp_55734",
-        "kind": "event",
-        "x": 32,
-        "y": 448,
-        "data": {
-          "category": "Passive",
-          "text": "(Passive) This card can't take more than 3 damage at a time.",
-          "abilityId": "sylph_g_machina_passive_2"
-        }
-      },
-      {
-        "id": "aura_mxgsvalp_55735",
-        "kind": "aura",
-        "x": 416,
-        "y": 400,
-        "data": {
-          "subMode": "damage_mod",
-          "damageModKind": "cap_damage",
-          "damageModValue": 3
-        }
-      }
-    ],
-    "edges": [
-      {
-        "from": "event_mxgsvalp_55731",
-        "fp": "execOut",
-        "to": "action_mxgsvalp_55732",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgsvalp_55734",
-        "fp": "execOut",
-        "to": "aura_mxgsvalp_55735",
-        "tp": "execIn",
-        "exec": 1
-      }
-    ]
-  },
   "effect": "This card can't take more than 1 damage at a time. This card can't be destroyed or leave the battlefield by an enemy card effect."
 }
