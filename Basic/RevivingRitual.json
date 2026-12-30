@@ -21,7 +21,7 @@
         "cost": "X",
         "forced": true
       },
-      "require": "zone_extract('self', 'SCRAPYARD', 'count') >= 1",
+      "require": "zone_extract('self', 'SCRAPYARD', 'count', 'type=unit') >= 1",
       "run": [
         {
           "action": "search",
@@ -46,126 +46,150 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1ognxi0:453",
+    "abilitiesHash": "1hxiett:466",
     "nodes": [
       {
-        "id": "event_mxiljxdd_15519",
+        "id": "event_mxyhqy00_202",
         "kind": "event",
-        "x": 32,
-        "y": 112,
+        "x": 800,
+        "y": 32,
         "data": {
+          "abilityId": "reviving_ritual_play_1",
           "category": "Play",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
           "text": "Cost(X): Deploy a unit that costs X from your SY.",
-          "abilityId": "reviving_ritual_play_1"
+          "useRequirePin": true
         }
       },
       {
-        "id": "pay_mxiljxdd_15520",
+        "id": "pay_mxyhqy00_203",
         "kind": "pay",
-        "x": 416,
-        "y": 112,
+        "x": 1184,
+        "y": 48,
         "data": {
           "costType": "cost",
           "amount": "X"
         }
       },
       {
-        "id": "action_mxiljxdd_15522",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "fromZone": "SCRAPYARD",
-          "costFilterMode": "max",
-          "value": 1,
-          "poolType": "unit",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxiljxdd_15526",
-        "kind": "action",
-        "x": 1184,
-        "y": 80,
-        "data": {
-          "actionType": "deploy",
-          "toZone": "BATTLEFIELD",
-          "onFull": "void",
-          "target": "searched_cards",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "cond_compare_mxmtiqva_22292",
+        "id": "cond_compare_mxyhqy01_205",
         "kind": "cond_compare",
-        "x": -304,
-        "y": 192,
+        "x": 416,
+        "y": 96,
         "data": {
+          "left": "0",
           "op": ">=",
           "right": "1"
         }
       },
       {
-        "id": "zone_read_mxmtj4bm_22294",
+        "id": "zone_read_mxyhqy01_207",
         "kind": "zone_read",
-        "x": -608,
-        "y": 192
+        "x": 32,
+        "y": 48,
+        "data": {
+          "filterType": "unit"
+        }
+      },
+      {
+        "id": "action_mxyhqy01_209",
+        "kind": "action",
+        "x": 1568,
+        "y": 64,
+        "data": {
+          "actionType": "search",
+          "value": 1,
+          "fromZone": "SCRAPYARD",
+          "stealMode": "hand_random",
+          "fromZones": [
+            "SCRAPYARD"
+          ],
+          "destinationLane": "same_lane",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "poolType": "unit",
+          "costFilterMode": "max",
+          "poolMaxCost": "X",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "board_data_mxyhqy01_211",
+        "kind": "board_data",
+        "x": 1184,
+        "y": 368,
+        "data": {
+          "field": "X"
+        }
+      },
+      {
+        "id": "action_mxyhqy01_213",
+        "kind": "action",
+        "x": 1952,
+        "y": 112,
+        "data": {
+          "actionType": "deploy",
+          "target": "searched_cards",
+          "stealMode": "hand_random",
+          "toZone": "BATTLEFIELD",
+          "destinationLane": "same_lane",
+          "onFull": "void",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
       }
     ],
     "edges": [
       {
-        "from": "event_mxiljxdd_15519",
+        "from": "event_mxyhqy00_202",
         "fp": "execOut",
-        "to": "pay_mxiljxdd_15520",
+        "to": "pay_mxyhqy00_203",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "pay_mxiljxdd_15520",
-        "fp": "execOut",
-        "to": "action_mxiljxdd_15522",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxiljxdd_15522",
-        "fp": "execOut",
-        "to": "action_mxiljxdd_15526",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxiljxdd_15522",
-        "fp": "targetOut",
-        "to": "action_mxiljxdd_15526",
-        "tp": "targetIn"
-      },
-      {
-        "from": "pay_mxiljxdd_15520",
-        "fp": "varOut",
-        "to": "action_mxiljxdd_15522",
-        "tp": "maxCostIn"
-      },
-      {
-        "from": "cond_compare_mxmtiqva_22292",
+        "from": "cond_compare_mxyhqy01_205",
         "fp": "boolOut",
-        "to": "event_mxiljxdd_15519",
+        "to": "event_mxyhqy00_202",
         "tp": "condIn"
       },
       {
-        "from": "zone_read_mxmtj4bm_22294",
+        "from": "zone_read_mxyhqy01_207",
         "fp": "varOut",
-        "to": "cond_compare_mxmtiqva_22292",
+        "to": "cond_compare_mxyhqy01_205",
         "tp": "leftIn"
+      },
+      {
+        "from": "pay_mxyhqy00_203",
+        "fp": "execOut",
+        "to": "action_mxyhqy01_209",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "board_data_mxyhqy01_211",
+        "fp": "varOut",
+        "to": "action_mxyhqy01_209",
+        "tp": "maxCostIn"
+      },
+      {
+        "from": "action_mxyhqy01_209",
+        "fp": "execOut",
+        "to": "action_mxyhqy01_213",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxyhqy01_209",
+        "fp": "targetOut",
+        "to": "action_mxyhqy01_213",
+        "tp": "targetIn"
       }
     ]
   },

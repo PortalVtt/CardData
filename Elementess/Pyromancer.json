@@ -22,22 +22,25 @@
           "action": "create_token",
           "create_pool": {
             "token_mode": "tokens_only",
-            "random": true,
+            "random": false,
             "group": "Elementess",
             "type": "support"
           },
           "to_zone": "NONE",
           "value": 1,
           "pool_filter": {
-            "poolIds": [
-              "Ice Barrier Spell",
-              "Ignis Spell",
-              "Lava Fall Spell",
-              "Star Rain Spell",
-              "Static Charge Spell"
-            ],
-            "distinct_by": "name"
-          }
+            "rules": [
+              {
+                "kind": "property",
+                "prop": "effect_text",
+                "op": "contains",
+                "value": "Fire"
+              }
+            ]
+          },
+          "selection_mode": "choose",
+          "pool_size": 99,
+          "select_count": 1
         },
         {
           "action": "play_card",
@@ -49,5 +52,20 @@
       "text": "Create an Elementess \"Spell\" support with \"Fire Orb\" in effect. Play it immediately."
     }
   ],
-  "effect": "Create an Elementess \"Spell\" support with \"Fire Orb\" in effect. Play it immediately."
+  "effect": "Create an Elementess \"Spell\" support with \"Fire Orb\" in effect. Play it immediately.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "u6i10x:557",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"pyromancer_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"create_token","createMode":"pool","selectionMode":"choose","poolSize":"99","poolGroup":"Elementess","poolType":"support","value":1,"intoMode":"card"}},
+      {"id":"n2","kind":"action","data":{"actionType":"play_card","costMode":"free","free":true,"costDelta":"0","target":"__createdCards"}},
+      {"id":"n3","kind":"filter","data":{"filterOp":"keyword","abilityRefDirection":"forward","propKind":"effect_text","effectTextVal":"Fire","effectTextOp":"contains","abilityScope":"Play","abilityRefHas":true,"refTarget":"triggered_card","catalogName":"Fire Orb","catalogGroup":"Elementess","catalogType":"unit"}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n1","execOut","n2","execIn",1],
+      ["n3","filterOut","n1","filterIn"]
+    ]
+  }
 }

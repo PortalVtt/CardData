@@ -7,7 +7,7 @@
   "cost": {
     "regular": 2
   },
-  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/17100163820227078560/013CC8063AF91253E966D48870FD030C3B3A7B80/",
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12678006502608996085/01629C0DA6291F3A93AEFB7D6BCE156DCCD7F7B4/",
   "abilities": [
     {
       "id": "self_destruct_play_1",
@@ -15,130 +15,144 @@
       "textDisplayOnly": true,
       "run": [
         {
-          "action": "snapshot_data",
-          "snapshot_key": "snap_1",
-          "snapshot_mode": "target_stats",
-          "metric": "hp",
-          "target": "target"
-        },
-        {
-          "action": "snapshot_data",
-          "snapshot_key": "snap_1",
-          "snapshot_mode": "target_stats",
-          "metric": "atk",
-          "target": "target"
+          "action": "destroy",
+          "target": "any_ally"
         },
         {
           "action": "damage",
-          "target": {
-            "select": "all_enemies",
-            "lane_filter": [
-              {
-                "kind": "distance",
-                "distanceOp": "<=",
-                "value": 1,
-                "refTarget": "target"
-              }
-            ],
-            "target_spec": {
-              "scope": {
-                "side": "enemy",
-                "kinds": [
-                  "unit",
-                  "building"
-                ],
-                "zones": [
-                  "board"
-                ]
-              },
-              "lane": {
-                "kind": "relative_slots",
-                "slots": {
-                  "left": true,
-                  "center": true,
-                  "right": true
-                }
-              },
-              "filter": {},
-              "pick": {
-                "policy": "all"
-              },
-              "order": {}
-            }
-          },
-          "value": "ceil_div(snapshot.snap_1.hp + snapshot.snap_1.atk, 2)"
-        },
-        {
-          "action": "destroy",
-          "target": "target"
+          "target": "enemy_in_lane_and_adjacent",
+          "value": "floor((target_base_atk + target_base_hp) / 2)"
         }
       ],
-      "text": "Destroy an allied unit, then deal X damage to all enemy cards in the same lane and the adjacent lane of the destroyed unit. X is equal to half the total base ATK and base HP of the destroyed unit. (rounded up)",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
-      "ui_steps": [
-        {
-          "id": "sec_myaf782r_0_31f",
-          "mode": "target",
-          "exactCount": true,
-          "targetSelector": {
-            "select": "all_allies",
-            "where": "target.type == 'UNIT'",
-            "target_spec": {
-              "scope": {
-                "side": "ally",
-                "kinds": [
-                  "unit"
-                ],
-                "zones": [
-                  "board"
-                ]
-              },
-              "lane": {
-                "kind": "any"
-              },
-              "filter": {},
-              "pick": {
-                "policy": "all"
-              },
-              "order": {}
-            }
-          }
-        }
-      ]
+      "text": "Destroy an allied unit, then deal X damage to all enemy cards in the same lane and the adjacent lane of the destroyed unit. X is equal to half the total base ATK and base HP of the destroyed unit."
     }
   ],
-  "effect": "Destroy an allied unit, then deal X damage to all enemy cards in the same lane and the adjacent lane of the destroyed unit. X is equal to half the total base ATK and base HP of the destroyed unit. (rounded up)",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "164dt4r:1360",
+    "abilitiesHash": "je9v1p:437",
     "nodes": [
-      {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"self_destruct_play_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
-      {"id":"n1","kind":"action","data":{"actionType":"destroy","target":"any_ally"}},
-      {"id":"n2","kind":"action","data":{"actionType":"damage","target":"enemy_in_lane_and_adjacent","value":"ceil_div(target_base_atk + target_base_hp, 2)","count":"ceil_div(target_base_atk + target_base_hp, 2)"}},
-      {"id":"n3","kind":"math_expr","data":{"mathOp":"ceil_div","valA":"0","valB":"2"}},
-      {"id":"n4","kind":"math_expr","data":{"valA":"0","valB":"0"}},
-      {"id":"n5","kind":"target_select","data":{"targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"lane":{"kind":"relative_slots","slots":{"left":true,"center":true,"right":true}},"pick":{"policy":"all"}}}},
-      {"id":"n6","kind":"snapshot_data","data":{"snapshotMode":"target_stats","metric":"hp"}},
-      {"id":"n7","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myaf782r_0_31f","mode":"target","target":"all_allies","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}],"useDynamicInputs":true}},
-      {"id":"n8","kind":"snapshot_data","data":{"snapshotMode":"target_stats","metric":"atk"}}
+      {
+        "id": "event_mxgsk56j_30979",
+        "kind": "event",
+        "x": 32,
+        "y": 48,
+        "data": {
+          "abilityId": "self_destruct_play_1",
+          "category": "Play",
+          "text": "Destroy an allied unit, then deal X damage to all enemy cards in the same lane and the adjacent lane of the destroyed unit. X is equal to half the total base ATK and base HP of the destroyed unit."
+        }
+      },
+      {
+        "id": "action_mxgsk56j_30980",
+        "kind": "action",
+        "x": 416,
+        "y": 32,
+        "data": {
+          "actionType": "destroy",
+          "target": "any_ally",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "action_mxgsk56j_30982",
+        "kind": "action",
+        "x": 1184,
+        "y": 208,
+        "data": {
+          "actionType": "damage",
+          "target": "enemy_in_lane_and_adjacent",
+          "value": "floor((target_base_atk + target_base_hp) / 2)",
+          "stealMode": "hand_random",
+          "batchArrival": "per_card",
+          "intoMode": "card",
+          "grantMode": "grant",
+          "recoverMode": "recover_used"
+        }
+      },
+      {
+        "id": "math_expr_mxgsk56j_30984",
+        "kind": "math_expr",
+        "x": 800,
+        "y": 416,
+        "data": {
+          "mathOp": "floor_div",
+          "valA": "0",
+          "valB": "2"
+        }
+      },
+      {
+        "id": "math_expr_mxgsk56j_30986",
+        "kind": "math_expr",
+        "x": 416,
+        "y": 416,
+        "data": {
+          "valA": "0",
+          "valB": "0"
+        }
+      },
+      {
+        "id": "board_data_mxgsk56j_30988",
+        "kind": "board_data",
+        "x": 32,
+        "y": 304,
+        "data": {
+          "field": "target_base_atk"
+        }
+      },
+      {
+        "id": "board_data_mxgsk56j_30990",
+        "kind": "board_data",
+        "x": 32,
+        "y": 544,
+        "data": {
+          "field": "target_base_hp"
+        }
+      }
     ],
     "edges": [
-      ["n3","varOut","n2","valIn"],
-      ["n4","varOut","n3","valIn1"],
-      ["n5","targetOut","n2","targetIn"],
-      ["n0","execOut","n7","execIn",1],
-      ["n7","execOut","n6","execIn",1],
-      ["n6","execOut","n8","execIn",1],
-      ["n6","valOut","n4","valIn1"],
-      ["n8","valOut","n4","valIn2"],
-      ["n7","targetOut","n5","anchorIn"],
-      ["n7","targetOut","n1","targetIn"],
-      ["n7","targetOut","n6","targetIn"],
-      ["n7","targetOut","n8","targetIn"],
-      ["n8","execOut","n2","execIn",1],
-      ["n2","execOut","n1","execIn",1]
+      {
+        "from": "event_mxgsk56j_30979",
+        "fp": "execOut",
+        "to": "action_mxgsk56j_30980",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_mxgsk56j_30980",
+        "fp": "execOut",
+        "to": "action_mxgsk56j_30982",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "math_expr_mxgsk56j_30984",
+        "fp": "varOut",
+        "to": "action_mxgsk56j_30982",
+        "tp": "valIn"
+      },
+      {
+        "from": "math_expr_mxgsk56j_30986",
+        "fp": "varOut",
+        "to": "math_expr_mxgsk56j_30984",
+        "tp": "valIn1"
+      },
+      {
+        "from": "board_data_mxgsk56j_30988",
+        "fp": "varOut",
+        "to": "math_expr_mxgsk56j_30986",
+        "tp": "valIn1"
+      },
+      {
+        "from": "board_data_mxgsk56j_30990",
+        "fp": "varOut",
+        "to": "math_expr_mxgsk56j_30986",
+        "tp": "valIn2"
+      }
     ]
-  }
+  },
+  "effect": "Destroy an allied unit, then deal X damage to all enemy cards in the same lane and the adjacent lane of the destroyed unit. X is equal to half the total base ATK and base HP of the destroyed unit."
 }

@@ -21,53 +21,105 @@
       "textDisplayOnly": true,
       "ui_steps": [
         {
-          "id": "sec_my1nj5e0_0_tr9",
-          "mode": "search",
-          "amountExpr": 1,
-          "exactCount": true,
-          "targetSelector": {
-            "select": "all_ally_scrapyard",
-            "where": "target.type == 'UNIT'",
-            "target_spec": {
-              "scope": {
-                "side": "ally",
-                "kinds": [
-                  "unit"
-                ],
-                "zones": [
-                  "scrapyard"
+          "id": "ui_modal_my1kjkuz_2013",
+          "mode": "composite",
+          "title": "Choose card add to your hand.",
+          "sections": [
+            {
+              "id": "ui_modal_my1kjkuz_2013_sec_0",
+              "mode": "search",
+              "amountExpr": 1,
+              "minCount": 0,
+              "countMode": "up_to",
+              "upTo": true,
+              "targetSelector": {
+                "select": "all_ally_scrapyard",
+                "target_spec": {
+                  "scope": {
+                    "side": "ally",
+                    "kinds": [
+                      "unit"
+                    ],
+                    "zones": [
+                      "scrapyard"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "any"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "all"
+                  },
+                  "order": {}
+                },
+                "group": "Orchidaceous",
+                "rules": [
+                  {
+                    "kind": "stat",
+                    "field": "gold_cost",
+                    "op": "==",
+                    "value": 0
+                  }
                 ]
               },
-              "lane": {
-                "kind": "any"
-              },
-              "filter": {},
-              "pick": {
-                "policy": "all"
-              },
-              "order": {}
-            },
-            "group": "Orchidaceous",
-            "rules": [
-              {
-                "kind": "stat",
-                "field": "gold_cost",
-                "op": "==",
-                "value": 0
+              "fromZone": "WIRED",
+              "searchPool": {
+                "type": "unit"
               }
-            ]
-          },
-          "fromZone": "WIRED"
+            },
+            {
+              "id": "sec_my1nwgg5_1_ih7",
+              "mode": "search",
+              "title": "Choose cards shuffle to your Deck.",
+              "amountExpr": 2,
+              "minCount": 0,
+              "maxCount": 2,
+              "countMode": "up_to",
+              "upTo": true,
+              "targetSelector": {
+                "select": "all_ally_scrapyard",
+                "target_spec": {
+                  "scope": {
+                    "side": "ally",
+                    "kinds": [
+                      "unit"
+                    ],
+                    "zones": [
+                      "scrapyard"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "any"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "all"
+                  },
+                  "order": {}
+                },
+                "group": "Orchidaceous",
+                "rules": [
+                  {
+                    "kind": "stat",
+                    "field": "gold_cost",
+                    "op": "==",
+                    "value": 0
+                  }
+                ]
+              },
+              "fromZone": "WIRED"
+            }
+          ]
         }
       ],
       "run": [
         {
           "action": "search",
-          "step_id": "sec_my1nj5e0_0_tr9",
+          "step_id": "ui_modal_my1kjkuz_2013_sec_0",
           "from_zone": "WIRED",
           "target": {
             "select": "all_ally_scrapyard",
-            "where": "target.type == 'UNIT'",
             "target_spec": {
               "scope": {
                 "side": "ally",
@@ -98,20 +150,19 @@
             ]
           },
           "to_zone": "NONE",
-          "value": 1
-        },
-        {
-          "action": "move_zone",
-          "target": "search_step:sec_my1nj5e0_0_tr9",
-          "to_zone": "HAND"
+          "value": 1,
+          "count_mode": "up_to",
+          "up_to": true,
+          "search_pool": {
+            "type": "unit"
+          }
         },
         {
           "action": "search",
-          "step_id": "sec_my1nnrga_0_t5f",
+          "step_id": "sec_my1nwgg5_1_ih7",
           "from_zone": "WIRED",
           "target": {
             "select": "all_ally_scrapyard",
-            "where": "target.type == 'UNIT'",
             "target_spec": {
               "scope": {
                 "side": "ally",
@@ -142,12 +193,20 @@
             ]
           },
           "to_zone": "NONE",
-          "value": 1
+          "value": 2,
+          "count_mode": "up_to",
+          "up_to": true
         },
         {
           "action": "move_zone",
-          "target": "search_step:sec_my1nnrga_0_t5f",
+          "target": "search_step:ui_modal_my1kjkuz_2013_sec_0",
           "to_zone": "HAND"
+        },
+        {
+          "action": "move_zone",
+          "target": "search_step:sec_my1nwgg5_1_ih7",
+          "to_zone": "DECK",
+          "deck_position": "shuffle"
         }
       ],
       "text": "Target up to 3 Orchidaceous units with 0 gold cost from your SY, add 1 of them to your hand, and shuffle the rest into your Deck."
@@ -197,7 +256,7 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1q6wg3j:2337",
+    "abilitiesHash": "18hja6b:3022",
     "nodes": [
       {
         "id": "event_my1kfro2_1985",
@@ -220,7 +279,7 @@
         "id": "event_my1kfro2_1991",
         "kind": "event",
         "x": 32,
-        "y": 752,
+        "y": 704,
         "data": {
           "category": "Action",
           "flags": [
@@ -241,7 +300,7 @@
         "id": "action_my1kfro2_1992",
         "kind": "action",
         "x": 416,
-        "y": 848,
+        "y": 800,
         "data": {
           "actionType": "convert_die_gold",
           "value": 1,
@@ -257,7 +316,7 @@
         "id": "event_my1kg2zl_1998",
         "kind": "event",
         "x": 32,
-        "y": 1264,
+        "y": 1216,
         "data": {
           "category": "Unique",
           "trigger": "ZoneTransfer",
@@ -278,10 +337,69 @@
         "id": "action_my1kg2zl_1999",
         "kind": "action",
         "x": 416,
-        "y": 1392,
+        "y": 1344,
         "data": {
           "actionType": "move_zone",
           "toZone": "HAND"
+        }
+      },
+      {
+        "id": "ui_modal_my1kjkuz_2013",
+        "kind": "ui_modal",
+        "x": 800,
+        "y": 64,
+        "data": {
+          "modalAction": "open",
+          "title": "Choose card add to your hand.",
+          "sections": [
+            {
+              "responder": "self",
+              "title": "",
+              "prompt": "",
+              "optional": false,
+              "costType": "X",
+              "amountExpr": "1",
+              "cardType": "",
+              "group": "",
+              "fromOwner": "self",
+              "fromZone": "SCRAPYARD",
+              "fromZones": [
+                "SCRAPYARD"
+              ],
+              "filterType": "unit",
+              "filterGroup": "",
+              "filterName": "",
+              "maxCost": "",
+              "exactCost": "",
+              "optionLabels": [
+                "Mode A",
+                "Mode B"
+              ],
+              "pickCount": 1,
+              "predictProperty": "type",
+              "promptMode": "search",
+              "id": "",
+              "mode": "search",
+              "countMode": "up_to",
+              "upTo": true,
+              "exactCount": false
+            },
+            {
+              "id": "sec_my1nwgg5_1_ih7",
+              "mode": "search",
+              "title": "Choose cards shuffle to your Deck.",
+              "fromOwner": "self",
+              "fromZone": "SCRAPYARD",
+              "fromZones": [
+                "SCRAPYARD"
+              ],
+              "amountExpr": "2",
+              "maxCount": "2",
+              "countMode": "up_to",
+              "upTo": true,
+              "exactCount": false
+            }
+          ]
         }
       },
       {
@@ -307,20 +425,40 @@
         }
       },
       {
+        "id": "action_my1knt9o_2093",
+        "kind": "action",
+        "x": 1248,
+        "y": 96,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "HAND"
+        }
+      },
+      {
         "id": "action_my1kvzg6_2180",
         "kind": "action",
-        "x": 32,
-        "y": 1856,
+        "x": 2016,
+        "y": 272,
         "data": {
           "actionType": "move_zone",
           "toZone": "DECK"
         }
       },
       {
-        "id": "target_select_my1niuqm_221",
+        "id": "action_my1nrrif_26",
+        "kind": "action",
+        "x": 1616,
+        "y": 144,
+        "data": {
+          "actionType": "move_zone",
+          "toZone": "DECK"
+        }
+      },
+      {
+        "id": "target_select_my1nxscl_403",
         "kind": "target_select",
-        "x": 800,
-        "y": 240,
+        "x": 784,
+        "y": 624,
         "data": {
           "targetSpec": {
             "scope": {
@@ -336,106 +474,6 @@
               "policy": "all"
             }
           }
-        }
-      },
-      {
-        "id": "ui_modal_my1nj1bz_223",
-        "kind": "ui_modal",
-        "x": 1248,
-        "y": 64,
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "responder": "self",
-              "title": "",
-              "prompt": "",
-              "optional": false,
-              "costType": "X",
-              "amountExpr": 1,
-              "cardType": "",
-              "group": "",
-              "fromOwner": "self",
-              "fromZone": "DECK",
-              "fromZones": [
-                "DECK"
-              ],
-              "filterType": "",
-              "filterGroup": "",
-              "filterName": "",
-              "maxCost": "",
-              "exactCost": "",
-              "optionLabels": [
-                "Mode A",
-                "Mode B"
-              ],
-              "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "search",
-              "id": "sec_my1nj5e0_0_tr9",
-              "mode": "search"
-            }
-          ]
-        }
-      },
-      {
-        "id": "action_my1nngds_353",
-        "kind": "action",
-        "x": 1664,
-        "y": 192,
-        "data": {
-          "actionType": "move_zone",
-          "toZone": "HAND"
-        }
-      },
-      {
-        "id": "ui_modal_my1nnnio_356",
-        "kind": "ui_modal",
-        "x": 2048,
-        "y": 128,
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "responder": "self",
-              "title": "",
-              "prompt": "",
-              "optional": false,
-              "costType": "X",
-              "amountExpr": 1,
-              "cardType": "",
-              "group": "",
-              "fromOwner": "self",
-              "fromZone": "DECK",
-              "fromZones": [
-                "DECK"
-              ],
-              "filterType": "",
-              "filterGroup": "",
-              "filterName": "",
-              "maxCost": "",
-              "exactCost": "",
-              "optionLabels": [
-                "Mode A",
-                "Mode B"
-              ],
-              "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "search",
-              "id": "sec_my1nnrga_0_t5f",
-              "mode": "search"
-            }
-          ]
-        }
-      },
-      {
-        "id": "action_my1nof8t_311",
-        "kind": "action",
-        "x": 2464,
-        "y": 272,
-        "data": {
-          "actionType": "move_zone",
-          "toZone": "HAND"
         }
       }
     ],
@@ -455,68 +493,61 @@
         "exec": 1
       },
       {
+        "from": "event_my1kfro2_1985",
+        "fp": "execOut",
+        "to": "ui_modal_my1kjkuz_2013",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
         "from": "filter_my1kk8wa_2017",
         "fp": "filterOut",
         "to": "filter_my1kjws5_2015",
         "tp": "filterIn"
       },
       {
+        "from": "ui_modal_my1kjkuz_2013",
+        "fp": "execOut",
+        "to": "action_my1knt9o_2093",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "action_my1knt9o_2093",
+        "fp": "execOut",
+        "to": "action_my1nrrif_26",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "ui_modal_my1kjkuz_2013",
+        "fp": "secRes_0_targetOut",
+        "to": "action_my1knt9o_2093",
+        "tp": "targetIn"
+      },
+      {
+        "from": "ui_modal_my1kjkuz_2013",
+        "fp": "secRes_1_targetOut",
+        "to": "action_my1nrrif_26",
+        "tp": "targetIn"
+      },
+      {
+        "from": "target_select_my1nxscl_403",
+        "fp": "targetOut",
+        "to": "ui_modal_my1kjkuz_2013",
+        "tp": "secTargetIn_0"
+      },
+      {
         "from": "filter_my1kjws5_2015",
         "fp": "filterOut",
-        "to": "target_select_my1niuqm_221",
+        "to": "target_select_my1nxscl_403",
         "tp": "filterIn"
       },
       {
-        "from": "event_my1kfro2_1985",
-        "fp": "execOut",
-        "to": "ui_modal_my1nj1bz_223",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_my1niuqm_221",
+        "from": "target_select_my1nxscl_403",
         "fp": "targetOut",
-        "to": "ui_modal_my1nj1bz_223",
-        "tp": "targetIn"
-      },
-      {
-        "from": "ui_modal_my1nj1bz_223",
-        "fp": "execOut",
-        "to": "action_my1nngds_353",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my1nj1bz_223",
-        "fp": "targetOut",
-        "to": "action_my1nngds_353",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_my1nngds_353",
-        "fp": "execOut",
-        "to": "ui_modal_my1nnnio_356",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_my1niuqm_221",
-        "fp": "targetOut",
-        "to": "ui_modal_my1nnnio_356",
-        "tp": "targetIn"
-      },
-      {
-        "from": "ui_modal_my1nnnio_356",
-        "fp": "execOut",
-        "to": "action_my1nof8t_311",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my1nnnio_356",
-        "fp": "targetOut",
-        "to": "action_my1nof8t_311",
-        "tp": "targetIn"
+        "to": "ui_modal_my1kjkuz_2013",
+        "tp": "secTargetIn_1"
       }
     ]
   },
