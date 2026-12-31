@@ -17,7 +17,6 @@
     {
       "id": "kagura_action_1",
       "type": "Action",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "create_token",
@@ -30,10 +29,12 @@
           "target": "created_cards",
           "to_zone": "BATTLEFIELD",
           "to_side": "enemy",
-          "soft_deploy": false
+          "soft_deploy": false,
+          "batch_arrival": "after_all"
         }
       ],
-      "text": "Create a Shikigami. The enemy must deploy it. Otherwise void it."
+      "text": "Create a Shikigami. The enemy must deploy it. Otherwise void it.",
+      "textDisplayOnly": true
     },
     {
       "id": "kagura_passive_2",
@@ -41,8 +42,15 @@
       "trigger": "Deploy",
       "run": [
         {
-          "if": "target_count('json:{\"select\":\"deployed_card\",\"rules\":[{\"kind\":\"stat\",\"field\":\"hp\",\"op\":\">\",\"value\":0}]}') >= 1",
+          "if": "target_count('json:{\"select\":\"deployed_card\",\"type\":\"field\"}') >= 1",
           "then": [
+            {
+              "action": "damage",
+              "target": "enemy_commander",
+              "value": 3
+            }
+          ],
+          "else": [
             {
               "action": "damage",
               "target": "deployed_card",
@@ -50,19 +58,8 @@
             },
             {
               "action": "damage",
-              "target": {
-                "select": "deployed_card_owner_commander"
-              },
+              "target": "enemy_commander",
               "value": 1
-            }
-          ],
-          "else": [
-            {
-              "action": "damage",
-              "target": {
-                "select": "deployed_card_owner_commander"
-              },
-              "value": 3
             }
           ]
         }
@@ -73,27 +70,68 @@
         "rules": [
           {
             "kind": "property",
-            "field": "ability_category",
-            "op": "==",
-            "value": "arrival"
+            "prop": "ability_category",
+            "op": "eq",
+            "value": "Arrival"
           }
         ]
       }
     },
     {
-      "id": "kagura_unique_3",
+      "id": "miko_negate",
       "type": "Unique",
+      "textDisplayOnly": true,
+      "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'ability=Arrival') >= 1",
       "aura": {
         "target": "self",
         "atk": 0,
         "hp": 0,
         "subMode": "negate_ability",
         "negateScope": "category",
-        "negateCategory": "All",
-        "activeIf": "board.ally.has_arrival_unit"
+        "negateCategory": "non_unique"
       },
       "text": "While you have at least 1 allied card that has an (Arrival) effect, negate all effects of this card."
     }
   ],
-  "effect": "Create a Shikigami. The enemy must deploy it. Otherwise void it. Whenever a card that has an (Arrival) effect is deployed, deal 1 damage to it and the owner commander. If it has no HP, deal 3 damage to the owner commander instead. While you have at least 1 allied card that has an (Arrival) effect, negate all effects of this card."
+  "effect": "Create a Shikigami. The enemy must deploy it. Otherwise void it. Whenever a card that has an (Arrival) effect is deployed, deal 1 damage to it and the owner commander. If it has no HP, deal 3 damage to the owner commander instead. While you have at least 1 allied card that has an (Arrival) effect, negate all effects of this card.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "4l1m48:1375",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Action","abilityId":"kagura_action_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"create_token","cardId":"Shikigami","poolSize":"","value":1,"intoMode":"card"}},
+      {"id":"n2","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","toSide":"enemy","target":"created_cards","batchArrival":"after_all"}},
+      {"id":"n3","kind":"event","data":{"category":"Passive","trigger":"Deploy","abilityId":"kagura_passive_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n4","kind":"event","data":{"category":"Unique","abilityId":"miko_negate","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n5","kind":"aura","data":{"subMode":"negate_ability","target":"self","atk":0,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","negateScope":"category","negateCategory":"non_unique","value":1}},
+      {"id":"n6","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n7","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"keyword","propKind":"ability_category"}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"keyword","propKind":"ability_category"}},
+      {"id":"n10","kind":"action","data":{"actionType":"damage","value":"1"}},
+      {"id":"n11","kind":"filter","data":{"filterOp":"type","cardType":"field"}},
+      {"id":"n12","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
+      {"id":"n13","kind":"control_if"},
+      {"id":"n14","kind":"action","data":{"actionType":"damage","target":"enemy_commander","value":"3","targetSpec":{"scope":{"side":"enemy","kinds":["commander"]},"pick":{"policy":"all"}}}},
+      {"id":"n15","kind":"action","data":{"actionType":"damage","target":"enemy_commander","value":"1","targetSpec":{"scope":{"side":"enemy","kinds":["commander"]},"pick":{"policy":"all"}}}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n1","execOut","n2","execIn",1],
+      ["n1","targetOut","n2","targetIn"],
+      ["n4","execOut","n5","execIn",1],
+      ["n7","varOut","n6","leftIn"],
+      ["n6","boolOut","n4","condIn"],
+      ["n8","filterOut","n7","filterIn"],
+      ["n9","filterOut","n3","filterIn"],
+      ["n3","targetOut","n11","targetIn"],
+      ["n11","targetOut","n12","targetIn"],
+      ["n12","boolOut","n13","condIn"],
+      ["n3","execOut","n13","execIn",1],
+      ["n3","targetOut","n10","targetIn"],
+      ["n10","execOut","n15","execIn",1],
+      ["n13","thenOut","n14","execIn",1],
+      ["n13","elseOut","n10","execIn",1]
+    ]
+  }
 }

@@ -18,7 +18,7 @@
       "id": "sukuna_arrival_1",
       "type": "Arrival",
       "textDisplayOnly": true,
-      "require": "self.deployed_from != 'SCRAPYARD'",
+      "require": "target_count('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"provenance\",\"field\":\"deployed_from\",\"mode\":\"zone\",\"value\":\"scrapyard\",\"negate\":true}]}') >= 1",
       "run": [
         {
           "action": "search",
@@ -42,268 +42,109 @@
     {
       "id": "sukuna_arrival_2",
       "type": "Arrival",
-      "textDisplayOnly": true,
-      "require": "self.deployed_from == 'SCRAPYARD'",
+      "require": "target_count('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"provenance\",\"field\":\"deployed_from\",\"mode\":\"zone\",\"value\":\"scrapyard\"}]}') >= 1",
       "run": [
         {
           "action": "destroy",
           "target": "enemy_in_lane"
         }
       ],
-      "text": "If this card is deployed from SY, destroy an enemy card in this lane."
+      "text": "If this card is deployed from SY, destroy an enemy card in this lane.",
+      "textDisplayOnly": true
     },
     {
       "id": "sukuna_reaction_3",
       "type": "Reaction",
       "trigger": "Deploy",
+      "triggerFilterType": "unit",
+      "triggerFilter": {
+        "rules": [
+          {
+            "kind": "provenance",
+            "field": "deployed_from",
+            "mode": "zone",
+            "value": "scrapyard"
+          }
+        ]
+      },
       "flags": [
         "Repeat"
       ],
-      "textDisplayOnly": true,
       "run": [
         {
-          "action": "damage",
-          "target": "enemy_in_lane",
-          "value": 2
+          "if": "target_count('json:{\"select\":\"all_enemies\",\"lane_filter\":[{\"kind\":\"same_lane\"}]}') >= 1",
+          "then": [
+            {
+              "action": "damage",
+              "target": "enemy_in_lane",
+              "value": 2
+            }
+          ],
+          "else": [
+            {
+              "action": "damage",
+              "target": "enemy_commander",
+              "value": 2
+            }
+          ]
         }
       ],
+      "no_prompt": true,
       "text": "Repeat: If another unit is deployed from SY, deal 2 damage to an enemy card in this lane. If this lane has no enemy cards, deal to an enemy commander instead.",
-      "triggerFilterType": "unit"
+      "textDisplayOnly": true
     }
   ],
+  "effect": "If this card isn't deployed from SY, deploy a Dark Rising unit from your SY. If this card is deployed from SY, destroy an enemy card in this lane. Repeat: If another unit is deployed from SY, deal 2 damage to an enemy card in this lane. If this lane has no enemy cards, deal to an enemy commander instead.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1xco1lx:1060",
+    "abilitiesHash": "mhzi7w:1948",
     "nodes": [
-      {
-        "id": "event_mxgso5zi_39002",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "abilityId": "sukuna_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) If this card isn't deployed from SY, deploy a Dark Rising unit from your SY."
-        }
-      },
-      {
-        "id": "control_if_mxgso5zi_39003",
-        "kind": "control_if",
-        "x": 800,
-        "y": 144,
-        "data": {
-          "condition": "self.deployed_from != 'SCRAPYARD'",
-          "isRequireGate": true
-        }
-      },
-      {
-        "id": "cond_compare_mxgso5zi_39005",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 272,
-        "data": {
-          "left": "0",
-          "op": "!=",
-          "right": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "board_data_mxgso5zi_39007",
-        "kind": "board_data",
-        "x": 32,
-        "y": 288,
-        "data": {
-          "field": "self.deployed_from"
-        }
-      },
-      {
-        "id": "action_mxgso5zi_39009",
-        "kind": "action",
-        "x": 1184,
-        "y": 96,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Dark Rising",
-          "poolType": "unit",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgso5zi_39011",
-        "kind": "action",
-        "x": 1568,
-        "y": 128,
-        "data": {
-          "actionType": "deploy"
-        }
-      },
-      {
-        "id": "event_mxgso5zi_39014",
-        "kind": "event",
-        "x": 32,
-        "y": 576,
-        "data": {
-          "abilityId": "sukuna_arrival_2",
-          "category": "Arrival",
-          "text": "(Arrival) If this card is deployed from SY, destroy an enemy card in this lane."
-        }
-      },
-      {
-        "id": "control_if_mxgso5zi_39015",
-        "kind": "control_if",
-        "x": 800,
-        "y": 688,
-        "data": {
-          "condition": "self.deployed_from == 'SCRAPYARD'",
-          "isRequireGate": true
-        }
-      },
-      {
-        "id": "cond_compare_mxgso5zi_39017",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 816,
-        "data": {
-          "left": "0",
-          "op": "==",
-          "right": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "board_data_mxgso5zi_39019",
-        "kind": "board_data",
-        "x": 32,
-        "y": 832,
-        "data": {
-          "field": "self.deployed_from"
-        }
-      },
-      {
-        "id": "action_mxgso5zi_39021",
-        "kind": "action",
-        "x": 1184,
-        "y": 672,
-        "data": {
-          "actionType": "destroy",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgso5zi_39023",
-        "kind": "event",
-        "x": 32,
-        "y": 1120,
-        "data": {
-          "abilityId": "sukuna_reaction_3",
-          "category": "Reaction",
-          "trigger": "Deploy",
-          "flags": [
-            "Repeat"
-          ],
-          "triggerFilterType": "unit",
-          "text": "(Reaction) Repeat: If another unit is deployed from SY, deal 2 damage to an enemy card in this lane. If this lane has no enemy cards, deal to an enemy commander instead."
-        }
-      },
-      {
-        "id": "action_mxgso5zi_39024",
-        "kind": "action",
-        "x": 416,
-        "y": 1152,
-        "data": {
-          "actionType": "damage",
-          "value": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"sukuna_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"id":"sec_search_4","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"n2","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n3","kind":"filter","data":{"filterOp":"group","group":"Dark Rising"}},
+      {"id":"n4","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","target":"searched_cards"}},
+      {"id":"n5","kind":"event","data":{"category":"Arrival","abilityId":"sukuna_arrival_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n6","kind":"action","data":{"actionType":"destroy"}},
+      {"id":"n7","kind":"event","data":{"category":"Reaction","trigger":"Deploy","triggerFilterType":"unit","flags":["Repeat"],"abilityId":"sukuna_reaction_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","noPrompt":true}},
+      {"id":"n8","kind":"action","data":{"actionType":"damage","value":2,"count":2}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"provenance","provField":"deployed_from","provMode":"zone","provValue":"scrapyard","provNegate":true}},
+      {"id":"n10","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n11","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
+      {"id":"n12","kind":"filter","data":{"filterOp":"provenance","provField":"deployed_from","provMode":"zone","provValue":"scrapyard"}},
+      {"id":"n13","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n14","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
+      {"id":"n15","kind":"filter","data":{"filterOp":"provenance","provField":"deployed_from","provMode":"zone","provValue":"scrapyard"}},
+      {"id":"n16","kind":"lane_read"},
+      {"id":"n17","kind":"control_if"},
+      {"id":"n18","kind":"lane_filter","data":{"laneUiMode":"relative"}},
+      {"id":"n19","kind":"action","data":{"actionType":"damage","target":"enemy_commander","value":"2","targetSpec":{"scope":{"side":"enemy","kinds":["commander"]},"pick":{"policy":"all"}}}},
+      {"id":"n20","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgso5zi_39002",
-        "fp": "execOut",
-        "to": "control_if_mxgso5zi_39003",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgso5zi_39005",
-        "fp": "boolOut",
-        "to": "control_if_mxgso5zi_39003",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_mxgso5zi_39007",
-        "fp": "varOut",
-        "to": "cond_compare_mxgso5zi_39005",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_mxgso5zi_39003",
-        "fp": "thenOut",
-        "to": "action_mxgso5zi_39009",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso5zi_39009",
-        "fp": "execOut",
-        "to": "action_mxgso5zi_39011",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso5zi_39009",
-        "fp": "targetOut",
-        "to": "action_mxgso5zi_39011",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgso5zi_39014",
-        "fp": "execOut",
-        "to": "control_if_mxgso5zi_39015",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgso5zi_39017",
-        "fp": "boolOut",
-        "to": "control_if_mxgso5zi_39015",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_mxgso5zi_39019",
-        "fp": "varOut",
-        "to": "cond_compare_mxgso5zi_39017",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_mxgso5zi_39015",
-        "fp": "thenOut",
-        "to": "action_mxgso5zi_39021",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgso5zi_39023",
-        "fp": "execOut",
-        "to": "action_mxgso5zi_39024",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n2","filterOut","n3","filterIn"],
+      ["n3","filterOut","n1","filterIn"],
+      ["n1","execOut","n4","execIn",1],
+      ["n1","targetOut","n4","targetIn"],
+      ["n5","execOut","n6","execIn",1],
+      ["n10","targetOut","n9","targetIn"],
+      ["n9","targetOut","n11","targetIn"],
+      ["n11","boolOut","n0","condIn"],
+      ["n13","targetOut","n12","targetIn"],
+      ["n12","targetOut","n14","targetIn"],
+      ["n14","boolOut","n5","condIn"],
+      ["n15","filterOut","n7","filterIn"],
+      ["n18","laneOut","n16","laneIn"],
+      ["n7","execOut","n17","execIn",1],
+      ["n16","enemyUnitOut","n20","targetIn"],
+      ["n20","boolOut","n17","condIn"],
+      ["n17","elseOut","n19","execIn",1],
+      ["n17","thenOut","n8","execIn",1]
     ]
   },
-  "effect": "If this card isn't deployed from SY, deploy a Dark Rising unit from your SY. If this card is deployed from SY, destroy an enemy card in this lane. Repeat: If another unit is deployed from SY, deal 2 damage to an enemy card in this lane. If this lane has no enemy cards, deal to an enemy commander instead."
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Naraku"}},"p":{"hp":20,"g":4,"h":["Yomizuki","Homurako","Trainee Warrior"],"rs":["Yomizuki","Homurako"],"sy":["Yomizuki","Homurako","Mei"],"d":["Yomizuki","Homurako","Mei","Kurono"]},"e":{"hp":25},"in":{"og":1,"ps":[0]}}
+  }
 }

@@ -38,57 +38,108 @@
       "text": "Create 2 random Nano Cylinder \"Bullet\". Place them to your Reserve."
     },
     {
-      "id": "genius_gunner_lilly_action_2",
+      "id": "genius-gunner-lilly_action_2",
       "type": "Action",
       "flags": [
         "Innate",
         "Instant"
       ],
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "create_token",
+          "selection_mode": "random",
+          "token_mode": "tokens_only",
           "create_pool": {
             "token_mode": "tokens_only",
             "random": true,
             "group": "Nano Cylinder"
           },
+          "group": "Nano Cylinder",
           "to_zone": "NONE",
           "value": 1
         },
         {
-          "action": "deploy",
-          "target": "created_cards",
-          "to_zone": "RESERVE",
-          "soft_deploy": false
-        }
-      ],
-      "text": "Instant: Create 1 random Nano Cylinder \"Bullet\". Place them to your Reserve. Cost(1): This effect is Innate:"
-    },
-    {
-      "id": "genius_gunner_lilly_action_3",
-      "type": "Action",
-      "require": "target_count('json:{\"select\":\"all_ally_reserve\",\"group\":\"Nano Cylinder\",\"type\":\"support\"}') >= 1",
-      "run": [
-        {
           "action": "move_zone",
-          "target": {
-            "select": "all_ally_reserve",
-            "group": "Nano Cylinder",
-            "type": "support",
-            "reserve_position": "leftmost",
-            "limit": 1
-          },
-          "to_zone": "VOID"
+          "target": "created_cards",
+          "to_zone": "RESERVE"
         },
         {
-          "action": "modify_attacks",
-          "target": "self",
-          "attack_op": "add",
-          "value": 1
+          "action": "open_ui_modal",
+          "modalId": "ui_modal_mybzqoui_310",
+          "uiSteps": [
+            {
+              "id": "sec_mybzqqk7_0_hnb",
+              "mode": "pay",
+              "canSkip": true,
+              "optional": true,
+              "costType": "X",
+              "amountExpr": 1
+            }
+          ],
+          "midChain": true
+        },
+        {
+          "action": "pay_cost",
+          "cost_type": "cost",
+          "value": 1,
+          "optional": true,
+          "fromUiModal": true
         }
       ],
-      "text": "Void a leftmost Nano Cylinder support from your reserve, then gain 1 attack."
+      "text": "Instant: Create 1 random Nano Cylinder \"Bullet\". Place them to your Reserve. Cost(1): This effect is Innate:",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "genius-gunner-lilly_action_3",
+      "type": "Action",
+      "require": {
+        "all": [
+          "zone_extract('self', 'RESERVE', 'count', 'group=Nano Cylinder;name_contains=Bullet') >= 1",
+          "get_card_var(\"inn\") <= 0"
+        ]
+      },
+      "run": [
+        {
+          "for_each": {
+            "select": "all_ally_reserve",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "card"
+                ],
+                "zones": [
+                  "reserve"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "group": "Nano Cylinder",
+            "name": "Bullet"
+          },
+          "run": [
+            {
+              "if": "loop_index == 1",
+              "then": [
+                {
+                  "action": "move_zone",
+                  "target": "self",
+                  "to_zone": "VOID"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Void a leftmost Nano Cylinder support from your reserve, then gain 1 attack.",
+      "textDisplayOnly": true
     },
     {
       "id": "genius_gunner_lilly_passive_4",
@@ -97,7 +148,8 @@
       "run": [
         {
           "action": "retarget_strike_lane",
-          "mode": "lane"
+          "mode": "lane",
+          "targetLane": 5
         }
       ],
       "text": "Strike(Before): you can target another lane with enemy cards (except field) for a strike."
@@ -117,5 +169,64 @@
       "text": "This card has 0 attack per turn."
     }
   ],
-  "effect": "Create 2 random Nano Cylinder \"Bullet\". Place them to your Reserve. Instant: Create 1 random Nano Cylinder \"Bullet\". Place them to your Reserve. Cost(1): This effect is Innate: Void a leftmost Nano Cylinder support from your reserve, then gain 1 attack. Strike(Before): you can target another lane with enemy cards (except field) for a strike. This card has 0 attack per turn."
+  "effect": "Create 2 random Nano Cylinder \"Bullet\". Place them to your Reserve. Instant: Create 1 random Nano Cylinder \"Bullet\". Place them to your Reserve. Cost(1): This effect is Innate: Void a leftmost Nano Cylinder support from your reserve, then gain 1 attack. Strike(Before): you can target another lane with enemy cards (except field) for a strike. This card has 0 attack per turn.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1xfltn5:2280",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"abilityId":"genius_gunner_lilly_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"create_token","value":2,"createMode":"pool","intoMode":"card","poolGroup":"Nano Cylinder","count":2,"poolSize":""}},
+      {"id":"n2","kind":"action","data":{"actionType":"deploy","target":"created_cards","toZone":"RESERVE"}},
+      {"id":"n3","kind":"filter","data":{"filterOp":"group","group":"Nano Cylinder"}},
+      {"id":"n4","kind":"event","data":{"abilityId":"genius_gunner_lilly_passive_4","category":"Passive","trigger":"Strike(Before)","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n5","kind":"event","data":{"abilityId":"genius_gunner_lilly_unique_5","category":"Unique","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n6","kind":"aura","data":{"subMode":"restriction_immunity","target":"self","atk":0,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"restrictionRule":"zeroAttacksPerTurn","restrictions":{"zeroAttacksPerTurn":true},"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","value":1}},
+      {"id":"n7","kind":"event","data":{"category":"Action","flags":["Innate","Instant"]}},
+      {"id":"n8","kind":"action","data":{"actionType":"create_token","value":"1","createMode":"pool","intoMode":"card","poolGroup":"Nano Cylinder","count":2,"poolSize":""}},
+      {"id":"n9","kind":"action","data":{"actionType":"move_zone","toZone":"RESERVE"}},
+      {"id":"ui_modal_mybzqoui_310","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_mybzqqk7_0_hnb","mode":"pay","amountExpr":"1"}],"canSkip":true}},
+      {"id":"n10","kind":"filter","data":{"filterOp":"name","nameText":"Bullet"}},
+      {"id":"n11","kind":"zone_read","data":{"zone":"RESERVE","zones":["RESERVE"]}},
+      {"id":"n12","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n13","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"n14","kind":"cond_compare","data":{"right":"0"}},
+      {"id":"n15","kind":"var_read","data":{"varScope":"self_card","varName":"inn"}},
+      {"id":"n16","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["card"],"zones":["reserve"]},"pick":{"policy":"all"}}}},
+      {"id":"n17","kind":"event","data":{"category":"Action"}},
+      {"id":"n18","kind":"action","data":{"actionType":"retarget_strike_lane","targetLane":"5"}},
+      {"id":"n19","kind":"action","data":{"actionType":"move_zone","toZone":"VOID"}},
+      {"id":"n20","kind":"control_loop","data":{"loopType":"for_each"}},
+      {"id":"n21","kind":"control_if"},
+      {"id":"n22","kind":"cond_compare","data":{"op":"==","right":"1"}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n1","execOut","n2","execIn",1],
+      ["n1","targetOut","n2","targetIn"],
+      ["n5","execOut","n6","execIn",1],
+      ["n7","execOut","n8","execIn",1],
+      ["n8","execOut","n9","execIn",1],
+      ["n8","targetOut","n9","targetIn"],
+      ["n9","execOut","ui_modal_mybzqoui_310","execIn",1],
+      ["n3","filterOut","n10","filterIn"],
+      ["n10","filterOut","n11","filterIn"],
+      ["n11","varOut","n12","leftIn"],
+      ["n12","boolOut","n13","condIn1"],
+      ["n14","boolOut","n13","condIn2"],
+      ["n15","varOut","n14","leftIn"],
+      ["n10","filterOut","n16","filterIn"],
+      ["n13","boolOut","n17","condIn"],
+      ["n4","execOut","n18","execIn",1],
+      ["n17","execOut","n20","execIn",1],
+      ["n16","targetOut","n20","targetIn"],
+      ["n20","bodyOut","n21","execIn",1],
+      ["n22","boolOut","n21","condIn"],
+      ["n20","varOut","n22","leftIn"],
+      ["n21","thenOut","n19","execIn",1]
+    ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"sz":"hand","l":{"1":{"e":"Berserker","f":"Farm Fields","fd":2},"2":{"p":"Trainee Warrior","e":"Knight"},"3":{"p":"Genius Gunner Lilly"},"4":{"p":"Genius Gunner Lilly"}},"p":{"hp":20,"h":["Trainee Warrior","Knight","Lucky Coin"],"rs":["Knight"],"sy":["Trainee Warrior","Berserker"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
+  }
 }

@@ -23,18 +23,49 @@
       "run": [
         {
           "action": "search",
+          "step_id": "sec_myc1sbnt_1_689",
           "from_zone": "SCRAPYARD",
-          "to_zone": "HAND",
+          "to_zone": "NONE",
           "value": 1,
           "search_pool": {
-            "group": "Miko Blessing",
-            "exclude_names": [
-              "Sumire"
-            ]
-          }
+            "group": "Miko Blessing"
+          },
+          "filter": "!name_contains(target.name, source.name)"
+        },
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "HAND"
         }
       ],
-      "text": "Card(1): Add a Miko Blessing card isn't Sumire from your SY to your hand."
+      "text": "Card(1): Add a Miko Blessing card isn't Sumire from your SY to your hand.",
+      "ui_steps": [
+        {
+          "id": "ui_modal_myc1rrsk_2550",
+          "mode": "composite",
+          "title": "Configure Choice",
+          "sections": [
+            {
+              "id": "sec_myc1rusd_0_7i7",
+              "mode": "pay",
+              "costType": "discard",
+              "amountExpr": 1
+            },
+            {
+              "id": "sec_myc1sbnt_1_689",
+              "mode": "search",
+              "amountExpr": 1,
+              "exactCount": true,
+              "fromZone": "SCRAPYARD",
+              "searchPool": {
+                "group": "Miko Blessing",
+                "expr": "!name_contains(target.name, source.name)"
+              }
+            }
+          ]
+        }
+      ],
+      "require": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22group%22%3A%22Miko%20Blessing%22%2C%22rules%22%3A%5B%7B%22kind%22%3A%22property%22%2C%22prop%22%3A%22name%22%2C%22op%22%3A%22not_contains%22%2C%22value%22%3A%22%24expr%3Asource.name%22%7D%5D%7D') >= 1"
     },
     {
       "id": "sumire_reaction_2",
@@ -53,27 +84,73 @@
         "rules": [
           {
             "kind": "property",
-            "field": "ability_category",
-            "op": "==",
-            "value": "arrival"
+            "prop": "ability_category",
+            "op": "eq",
+            "value": "Arrival"
           }
         ]
-      }
+      },
+      "triggerExcludeSelf": true,
+      "no_prompt": true
     },
     {
-      "id": "sumire_unique_3",
+      "id": "miko_negate",
       "type": "Unique",
+      "textDisplayOnly": true,
+      "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'ability=Arrival') >= 1",
       "aura": {
         "target": "self",
         "atk": 0,
         "hp": 0,
         "subMode": "negate_ability",
         "negateScope": "category",
-        "negateCategory": "All",
-        "activeIf": "board.ally.has_arrival_unit"
+        "negateCategory": "non_unique"
       },
       "text": "While you have at least 1 allied card that has an (Arrival) effect, negate all effects of this card."
     }
   ],
-  "effect": "Card(1): Add a Miko Blessing card isn't Sumire from your SY to your hand. When a card that has an (Arrival) effect is deployed, draw a card. While you have at least 1 allied card that has an (Arrival) effect, negate all effects of this card."
+  "effect": "Card(1): Add a Miko Blessing card isn't Sumire from your SY to your hand. When a card that has an (Arrival) effect is deployed, draw a card. While you have at least 1 allied card that has an (Arrival) effect, negate all effects of this card.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "n6kuuh:1802",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"abilityId":"sumire_action_1","category":"Action","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"filter","data":{"filterOp":"group","group":"Miko Blessing"}},
+      {"id":"n2","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","toZone":"HAND"}},
+      {"id":"n3","kind":"event","data":{"abilityId":"sumire_reaction_2","category":"Reaction","trigger":"Deploy","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerExcludeSelf":true,"triggerTransferMethod":"any","triggerTurnOwner":"any","noPrompt":true}},
+      {"id":"n4","kind":"action","data":{"actionType":"draw","value":1}},
+      {"id":"n5","kind":"event","data":{"abilityId":"miko_negate","category":"Unique","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n6","kind":"aura","data":{"subMode":"negate_ability","target":"self","atk":0,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","negateScope":"category","negateCategory":"non_unique","value":1}},
+      {"id":"n7","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n8","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"keyword","propKind":"ability_category"}},
+      {"id":"n10","kind":"filter","data":{"filterOp":"keyword","propKind":"ability_category"}},
+      {"id":"ui_modal_myc1rrsk_2550","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myc1rusd_0_7i7","mode":"pay","costType":"discard","amountExpr":"1"},{"id":"sec_myc1sbnt_1_689","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":1}]}},
+      {"id":"n11","kind":"filter","data":{"filterOp":"name","nameMode":"name_not_contains"}},
+      {"id":"n12","kind":"board_data","data":{"field":"source.name"}},
+      {"id":"n13","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n14","kind":"zone_read","data":{"zones":["SCRAPYARD"]}},
+      {"id":"n15","kind":"filter","data":{"filterOp":"group","group":"Miko Blessing"}},
+      {"id":"n16","kind":"filter","data":{"filterOp":"name","nameMode":"name_not_contains"}},
+      {"id":"n17","kind":"board_data","data":{"field":"source.name"}}
+    ],
+    "edges": [
+      ["n3","execOut","n4","execIn",1],
+      ["n5","execOut","n6","execIn",1],
+      ["n8","varOut","n7","leftIn"],
+      ["n7","boolOut","n5","condIn"],
+      ["n9","filterOut","n8","filterIn"],
+      ["n10","filterOut","n3","filterIn"],
+      ["n0","execOut","ui_modal_myc1rrsk_2550","execIn",1],
+      ["n1","filterOut","ui_modal_myc1rrsk_2550","secFilterIn_1"],
+      ["n12","varOut","n11","valIn"],
+      ["n11","filterOut","n1","filterIn"],
+      ["ui_modal_myc1rrsk_2550","execOut","n2","execIn",1],
+      ["n14","varOut","n13","leftIn"],
+      ["n13","boolOut","n0","condIn"],
+      ["n17","varOut","n16","valIn"],
+      ["n16","filterOut","n15","filterIn"],
+      ["n15","filterOut","n14","filterIn"]
+    ]
+  }
 }

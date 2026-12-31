@@ -16,15 +16,41 @@
     {
       "id": "reviving_ritual_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
       "pay": {
         "cost": "X",
         "forced": true
       },
       "require": "zone_extract('self', 'SCRAPYARD', 'count', 'type=unit') >= 1",
+      "ui_steps": [
+        {
+          "id": "ui_modal_myc4s059_7043",
+          "mode": "composite",
+          "title": "Configure Choice",
+          "sections": [
+            {
+              "id": "sec_myc4s3wj_0_7bi",
+              "mode": "pay",
+              "costType": "X",
+              "amountExpr": "X"
+            },
+            {
+              "id": "sec_myc4s63a_1_0gv",
+              "mode": "search",
+              "amountExpr": 1,
+              "exactCount": true,
+              "fromZone": "SCRAPYARD",
+              "searchPool": {
+                "type": "unit",
+                "maxCost": "X"
+              }
+            }
+          ]
+        }
+      ],
       "run": [
         {
           "action": "search",
+          "step_id": "sec_myc4s63a_1_0gv",
           "from_zone": "SCRAPYARD",
           "to_zone": "NONE",
           "value": 1,
@@ -41,157 +67,33 @@
           "on_full": "void"
         }
       ],
-      "text": "Cost(X): Deploy a unit that costs X from your SY."
+      "text": "Cost(X): Deploy a unit that costs X from your SY.",
+      "textDisplayOnly": true
     }
   ],
+  "effect": "Cost(X): Deploy a unit that costs X from your SY.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1hxiett:466",
+    "abilitiesHash": "4nlqfh:817",
     "nodes": [
-      {
-        "id": "event_mxyhqy00_202",
-        "kind": "event",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "abilityId": "reviving_ritual_play_1",
-          "category": "Play",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Cost(X): Deploy a unit that costs X from your SY.",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "pay_mxyhqy00_203",
-        "kind": "pay",
-        "x": 1184,
-        "y": 48,
-        "data": {
-          "costType": "cost",
-          "amount": "X"
-        }
-      },
-      {
-        "id": "cond_compare_mxyhqy01_205",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 96,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "zone_read_mxyhqy01_207",
-        "kind": "zone_read",
-        "x": 32,
-        "y": 48,
-        "data": {
-          "filterType": "unit"
-        }
-      },
-      {
-        "id": "action_mxyhqy01_209",
-        "kind": "action",
-        "x": 1568,
-        "y": 64,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "fromZones": [
-            "SCRAPYARD"
-          ],
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolType": "unit",
-          "costFilterMode": "max",
-          "poolMaxCost": "X",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "board_data_mxyhqy01_211",
-        "kind": "board_data",
-        "x": 1184,
-        "y": 368,
-        "data": {
-          "field": "X"
-        }
-      },
-      {
-        "id": "action_mxyhqy01_213",
-        "kind": "action",
-        "x": 1952,
-        "y": 112,
-        "data": {
-          "actionType": "deploy",
-          "target": "searched_cards",
-          "stealMode": "hand_random",
-          "toZone": "BATTLEFIELD",
-          "destinationLane": "same_lane",
-          "onFull": "void",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"reviving_ritual_play_1","useRequirePin":true}},
+      {"id":"n1","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"n2","kind":"zone_read"},
+      {"id":"n3","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","onFull":"void","target":"searched_cards"}},
+      {"id":"n4","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"ui_modal_myc4s059_7043","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myc4s3wj_0_7bi","mode":"pay"},{"amountExpr":1,"fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"filterType":"unit","maxCost":"X","id":"sec_myc4s63a_1_0gv","mode":"search","costFilterMode":"max"}]}}
     ],
     "edges": [
-      {
-        "from": "event_mxyhqy00_202",
-        "fp": "execOut",
-        "to": "pay_mxyhqy00_203",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxyhqy01_205",
-        "fp": "boolOut",
-        "to": "event_mxyhqy00_202",
-        "tp": "condIn"
-      },
-      {
-        "from": "zone_read_mxyhqy01_207",
-        "fp": "varOut",
-        "to": "cond_compare_mxyhqy01_205",
-        "tp": "leftIn"
-      },
-      {
-        "from": "pay_mxyhqy00_203",
-        "fp": "execOut",
-        "to": "action_mxyhqy01_209",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_mxyhqy01_211",
-        "fp": "varOut",
-        "to": "action_mxyhqy01_209",
-        "tp": "maxCostIn"
-      },
-      {
-        "from": "action_mxyhqy01_209",
-        "fp": "execOut",
-        "to": "action_mxyhqy01_213",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxyhqy01_209",
-        "fp": "targetOut",
-        "to": "action_mxyhqy01_213",
-        "tp": "targetIn"
-      }
+      ["n1","boolOut","n0","condIn"],
+      ["n2","varOut","n1","leftIn"],
+      ["n4","filterOut","n2","filterIn"],
+      ["n0","execOut","ui_modal_myc4s059_7043","execIn",1],
+      ["ui_modal_myc4s059_7043","execOut","n3","execIn",1],
+      ["ui_modal_myc4s059_7043","secRes_1_targetOut","n3","targetIn"]
     ]
   },
-  "effect": "Cost(X): Deploy a unit that costs X from your SY."
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"hand","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Wooden Wall"}},"p":{"hp":20,"g":4,"h":["Trainee Warrior","Fighter","Trainee Warrior"],"rs":["Trainee Warrior","Fighter"],"sy":["Trainee Warrior","Fighter","Infantry"],"v":["Trainee Warrior","Fighter"],"d":["Trainee Warrior","Fighter","Infantry","Knight"]},"e":{"hp":25},"in":{"og":1,"ps":[0]}}
+  }
 }

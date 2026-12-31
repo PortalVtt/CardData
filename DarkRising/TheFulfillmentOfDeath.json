@@ -15,68 +15,103 @@
       "textDisplayOnly": true,
       "run": [
         {
-          "action": "choice",
-          "prompt": "Choose 1 effect:",
-          "pick_count": 1,
-          "options": [
+          "if": "context.pay_passed >= 1",
+          "then": [
             {
-              "label": "Deploy up to 2 units (cost <= 2) from SY",
-              "run": [
-                {
-                  "action": "search",
-                  "from_zone": "SCRAPYARD",
-                  "to_zone": "NONE",
-                  "value": 2,
-                  "up_to": true,
-                  "search_pool": {
-                    "type": "unit",
-                    "max_cost": 2
-                  }
-                },
-                {
-                  "action": "deploy",
-                  "target": "searched_cards",
-                  "to_zone": "BATTLEFIELD",
-                  "soft_deploy": false
-                }
-              ]
+              "action": "search",
+              "step_id": "sec_myc3n9qg_0_phg",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 3,
+              "count_mode": "up_to",
+              "up_to": true,
+              "search_pool": {
+                "type": "unit",
+                "max_cost": 2
+              }
             },
             {
-              "label": "Cost(2): Deploy 3 units (cost <= 2) from SY",
-              "run": [
-                {
-                  "action": "pay_cost",
-                  "cost_type": "regular",
-                  "value": 2
-                },
-                {
-                  "if": "context.pay_passed == 1",
-                  "then": [
-                    {
-                      "action": "search",
-                      "from_zone": "SCRAPYARD",
-                      "to_zone": "NONE",
-                      "value": 3,
-                      "search_pool": {
-                        "type": "unit",
-                        "max_cost": 2
-                      }
-                    },
-                    {
-                      "action": "deploy",
-                      "target": "searched_cards",
-                      "to_zone": "BATTLEFIELD",
-                      "soft_deploy": false
-                    }
-                  ]
-                }
-              ]
+              "action": "deploy",
+              "target": "search_step:sec_myc3n9qg_0_phg",
+              "to_zone": "BATTLEFIELD",
+              "soft_deploy": false
+            }
+          ],
+          "else": [
+            {
+              "action": "search",
+              "step_id": "sec_0_myc3nwhe_4891",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 2,
+              "count_mode": "up_to",
+              "up_to": true,
+              "search_pool": {
+                "type": "unit",
+                "max_cost": 2
+              }
+            },
+            {
+              "action": "deploy",
+              "target": "search_step:sec_0_myc3nwhe_4891",
+              "to_zone": "BATTLEFIELD",
+              "soft_deploy": false,
+              "batch_arrival": "after_all"
             }
           ]
         }
       ],
-      "text": "Deploy up to 2 units that costs 2 or less from your SY. Cost(2): deploy 3 units instead."
+      "text": "Deploy up to 2 units that costs 2 or less from your SY. Cost(2): deploy 3 units instead.",
+      "pay": {
+        "cost": 2,
+        "optional": true
+      },
+      "require": "zone_extract('self', 'SCRAPYARD', 'count', 'type=unit;max_cost=2') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_myc3mi3q_0_0z1",
+          "mode": "pay",
+          "canSkip": true,
+          "optional": true,
+          "title": "Cost(2) for deploy 3 units.",
+          "costType": "X",
+          "amountExpr": 2
+        }
+      ]
     }
   ],
-  "effect": "Deploy up to 2 units that costs 2 or less from your SY. Cost(2): deploy 3 units instead."
+  "effect": "Deploy up to 2 units that costs 2 or less from your SY. Cost(2): deploy 3 units instead.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "ujnjp2:1102",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"abilityId":"fulfillment_of_death_play_1","category":"Play","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n2","kind":"zone_read","data":{"zones":["SCRAPYARD"]}},
+      {"id":"n3","kind":"filter","data":{"filterOp":"stat","statField":"cost","statOp":"<=","statValue":"2"}},
+      {"id":"n4","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n5","kind":"ui_modal","data":{"modalAction":"open","title":"Cost(2) for deploy 3 units.","sections":[{"id":"sec_myc3mi3q_0_0z1","mode":"pay","amountExpr":"2"}],"canSkip":true}},
+      {"id":"n6","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myc3n9qg_0_phg","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":"3","filterType":"unit","costFilterMode":"max","maxCost":"2","countMode":"up_to","upTo":true,"maxCount":"3"}]}},
+      {"id":"n7","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD"}},
+      {"id":"n8","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_0_myc3nwhe_4891","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":"2","filterType":"unit","costFilterMode":"max","maxCost":"2","countMode":"up_to","upTo":true,"maxCount":"2"}]}},
+      {"id":"n9","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","batchArrival":"after_all"}}
+    ],
+    "edges": [
+      ["n2","varOut","n1","leftIn"],
+      ["n1","boolOut","n0","condIn"],
+      ["n3","filterOut","n2","filterIn"],
+      ["n4","filterOut","n3","filterIn"],
+      ["n0","execOut","n5","execIn",1],
+      ["n5","execOut","n6","execIn",1],
+      ["n6","execOut","n7","execIn",1],
+      ["n6","targetOut","n7","targetIn"],
+      ["n8","execOut","n9","execIn",1],
+      ["n8","targetOut","n9","targetIn"],
+      ["n5","skipOut","n8","execIn",1]
+    ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"hand","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Naraku"}},"p":{"hp":20,"g":4,"h":["Yomizuki","Homurako","Trainee Warrior"],"rs":["Yomizuki","Homurako"],"sy":["Yomizuki","Homurako","Mei"],"d":["Yomizuki","Homurako","Mei"]},"e":{"hp":25},"in":{"og":1,"ps":[0],"ep":1}}
+  }
 }

@@ -17,7 +17,7 @@
       "id": "mei_arrival_1",
       "type": "Arrival",
       "textDisplayOnly": true,
-      "require": "self.deployed_from != 'SCRAPYARD'",
+      "require": "target_count('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"provenance\",\"field\":\"deployed_from\",\"mode\":\"zone\",\"value\":\"scrapyard\",\"negate\":true}]}') >= 1",
       "run": [
         {
           "action": "search",
@@ -41,8 +41,7 @@
     {
       "id": "mei_arrival_2",
       "type": "Arrival",
-      "textDisplayOnly": true,
-      "require": "self.deployed_from == 'SCRAPYARD'",
+      "require": "target_count('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"provenance\",\"field\":\"deployed_from\",\"mode\":\"zone\",\"value\":\"scrapyard\"}]}') >= 1",
       "run": [
         {
           "action": "damage",
@@ -50,34 +49,65 @@
           "value": 2
         }
       ],
-      "text": "If this card is deployed from SY, deal 2 damage to an enemy card in this lane."
+      "text": "If this card is deployed from SY, deal 2 damage to an enemy card in this lane.",
+      "textDisplayOnly": true
     },
     {
       "id": "mei_action_3",
       "type": "Action",
-      "textDisplayOnly": true,
       "pay": {
         "cost": "X",
-        "gold": 1,
-        "forced": true
+        "forced": true,
+        "gold": 1
+      },
+      "require": {
+        "all": [
+          "commander.unused_dice_count >= 2",
+          "commander.unused_gold_count >= 1"
+        ]
       },
       "ui_steps": [
         {
-          "id": "mei_x",
-          "mode": "pay",
-          "costType": "X",
-          "amountExpr": "X"
+          "id": "ui_modal_myc4846t_6261",
+          "mode": "composite",
+          "title": "Configure Choice",
+          "sections": [
+            {
+              "id": "mei_x",
+              "mode": "pay",
+              "costType": "X",
+              "amountExpr": "X"
+            },
+            {
+              "id": "sec_myc4pycv_2_gi3",
+              "mode": "pay",
+              "costType": "gold",
+              "amountExpr": 1
+            },
+            {
+              "id": "sec_myc4k7gc_1_16j",
+              "mode": "search",
+              "amountExpr": 1,
+              "exactCount": true,
+              "fromZone": "SCRAPYARD",
+              "searchPool": {
+                "type": "unit",
+                "maxCost": "X"
+              }
+            }
+          ]
         }
       ],
       "run": [
         {
           "action": "search",
+          "step_id": "sec_myc4k7gc_1_16j",
           "from_zone": "SCRAPYARD",
           "to_zone": "NONE",
           "value": 1,
           "search_pool": {
-            "type": "unit",
-            "exact_cost": "X"
+            "max_cost": "X",
+            "type": "unit"
           }
         },
         {
@@ -87,8 +117,63 @@
           "soft_deploy": false
         }
       ],
-      "text": "Cost(X),Gold(1): Deploy a unit that costs X from your SY."
+      "text": "Cost(X),Gold(1): Deploy a unit that costs X from your SY.",
+      "textDisplayOnly": true
     }
   ],
-  "effect": "If this card isn't deployed from SY, deploy a unit that costs 1 from your SY. If this card is deployed from SY, deal 2 damage to an enemy card in this lane. Cost(X),Gold(1): Deploy a unit that costs X from your SY."
+  "effect": "If this card isn't deployed from SY, deploy a unit that costs 1 from your SY. If this card is deployed from SY, deal 2 damage to an enemy card in this lane. Cost(X),Gold(1): Deploy a unit that costs X from your SY.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1u5d88:2169",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"mei_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"exactCost":"1","id":"sec_search_4","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"exact"}]}},
+      {"id":"n2","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n3","kind":"filter","data":{"filterOp":"stat","statField":"cost","statOp":"==","statCompareMode":"value","statValue":1}},
+      {"id":"n4","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","target":"searched_cards"}},
+      {"id":"n5","kind":"event","data":{"category":"Arrival","abilityId":"mei_arrival_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n6","kind":"action","data":{"actionType":"damage","value":2,"count":2}},
+      {"id":"n7","kind":"event","data":{"category":"Action","abilityId":"mei_action_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"ui_modal_myc4846t_6261","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"mei_x","mode":"pay","target":"any_enemy","costFilterMode":"none"},{"costType":"gold","amountExpr":"1","id":"sec_myc4pycv_2_gi3","mode":"pay"},{"amountExpr":1,"fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"maxCost":"X","id":"sec_myc4k7gc_1_16j","mode":"search","costFilterMode":"max"}]}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n9","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","target":"searched_cards"}},
+      {"id":"n10","kind":"filter","data":{"filterOp":"provenance","provField":"deployed_from","provMode":"zone","provValue":"scrapyard","provNegate":true}},
+      {"id":"n11","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n12","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
+      {"id":"n13","kind":"filter","data":{"filterOp":"provenance","provField":"deployed_from","provMode":"zone","provValue":"scrapyard"}},
+      {"id":"n14","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n15","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
+      {"id":"n16","kind":"cond_compare","data":{"op":">=","right":"2"}},
+      {"id":"n17","kind":"board_data","data":{"field":"commander.unused_dice_count"}},
+      {"id":"n18","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n19","kind":"board_data","data":{"field":"commander.unused_gold_count"}},
+      {"id":"n20","kind":"cond_logic","data":{"logicOp":"all"}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n2","filterOut","n3","filterIn"],
+      ["n3","filterOut","n1","filterIn"],
+      ["n1","execOut","n4","execIn",1],
+      ["n1","targetOut","n4","targetIn"],
+      ["n5","execOut","n6","execIn",1],
+      ["n11","targetOut","n10","targetIn"],
+      ["n10","targetOut","n12","targetIn"],
+      ["n12","boolOut","n0","condIn"],
+      ["n14","targetOut","n13","targetIn"],
+      ["n13","targetOut","n15","targetIn"],
+      ["n15","boolOut","n5","condIn"],
+      ["ui_modal_myc4846t_6261","execOut","n9","execIn",1],
+      ["n7","execOut","ui_modal_myc4846t_6261","execIn",1],
+      ["n8","filterOut","ui_modal_myc4846t_6261","secFilterIn_2"],
+      ["n17","varOut","n16","leftIn"],
+      ["n19","varOut","n18","leftIn"],
+      ["n16","boolOut","n20","condIn1"],
+      ["n18","boolOut","n20","condIn2"],
+      ["n20","boolOut","n7","condIn"]
+    ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Naraku"}},"p":{"hp":20,"g":4,"h":["Yomizuki","Trainee Warrior"],"rs":["Yomizuki"],"sy":["Yomizuki"],"d":["Yomizuki"]},"e":{"hp":25},"in":{"og":1,"ps":[0]}}
+  }
 }

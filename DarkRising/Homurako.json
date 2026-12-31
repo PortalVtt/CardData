@@ -19,8 +19,8 @@
       "textDisplayOnly": true,
       "require": {
         "all": [
-          "self.deployed_from != 'SCRAPYARD'",
-          "context.holding_overgold >= 1"
+          "context.holding_overgold >= 1",
+          "target_count('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"provenance\",\"field\":\"deployed_from\",\"mode\":\"zone\",\"value\":\"scrapyard\",\"negate\":true}]}') >= 1"
         ]
       },
       "run": [
@@ -32,7 +32,8 @@
           "search_pool": {
             "group": "Dark Rising",
             "type": "unit"
-          }
+          },
+          "filter": "!name_contains(target.name, source.name)"
         },
         {
           "action": "move_zone",
@@ -40,7 +41,22 @@
           "to_zone": "HAND"
         }
       ],
-      "text": "If this card isn't deployed from SY, Overgold(1): add a Dark Rising unit that isn't Homurako from your Deck to your hand."
+      "text": "If this card isn't deployed from SY, Overgold(1): add a Dark Rising unit that isn't Homurako from your Deck to your hand.",
+      "ui_steps": [
+        {
+          "id": "sec_search_6",
+          "mode": "search",
+          "title": "Pick Card",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "DECK",
+          "searchPool": {
+            "type": "unit",
+            "group": "Dark Rising",
+            "expr": "!name_contains(target.name, source.name)"
+          }
+        }
+      ]
     },
     {
       "id": "homurako_arrival_2",
@@ -48,9 +64,9 @@
       "textDisplayOnly": true,
       "pay": {
         "cost": 1,
-        "optional": true
+        "forced": true
       },
-      "require": "self.deployed_from == 'SCRAPYARD'",
+      "require": "target_count('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"provenance\",\"field\":\"deployed_from\",\"mode\":\"zone\",\"value\":\"scrapyard\"}]}') >= 1",
       "run": [
         {
           "action": "search",
@@ -60,7 +76,9 @@
           "search_pool": {
             "group": "Dark Rising",
             "type": "unit"
-          }
+          },
+          "step_id": "sec_myc3x2r7_1_ign",
+          "filter": "!name_contains(target.name, source.name)"
         },
         {
           "action": "move_zone",
@@ -68,13 +86,51 @@
           "to_zone": "HAND"
         }
       ],
-      "text": "If this card is deployed from SY, Cost(1): add a Dark Rising unit that isn't Homurako from your Deck to your hand."
+      "text": "If this card is deployed from SY, Cost(1): add a Dark Rising unit that isn't Homurako from your Deck to your hand.",
+      "ui_steps": [
+        {
+          "id": "ui_modal_myc3wtme_5251",
+          "mode": "composite",
+          "title": "Configure Choice",
+          "sections": [
+            {
+              "id": "sec_myc3wxr4_0_53d",
+              "mode": "pay",
+              "costType": "X",
+              "amountExpr": 1
+            },
+            {
+              "id": "sec_myc3x2r7_1_ign",
+              "mode": "search",
+              "amountExpr": 1,
+              "exactCount": true,
+              "fromZone": "DECK",
+              "searchPool": {
+                "type": "unit",
+                "group": "Dark Rising",
+                "expr": "!name_contains(target.name, source.name)"
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "homurako_reaction_3",
       "type": "Reaction",
       "trigger": "Deploy",
-      "textDisplayOnly": true,
+      "triggerFilterType": "unit",
+      "triggerFilter": {
+        "rules": [
+          {
+            "kind": "provenance",
+            "field": "deployed_from",
+            "mode": "zone",
+            "value": "scrapyard"
+          }
+        ]
+      },
+      "can_skip": false,
       "run": [
         {
           "action": "draw",
@@ -82,311 +138,64 @@
           "value": 1
         }
       ],
+      "no_prompt": true,
       "text": "If another unit is deployed from SY, draw a card.",
-      "triggerFilterType": "unit"
+      "textDisplayOnly": true
     }
   ],
+  "effect": "If this card isn't deployed from SY, Overgold(1): add a Dark Rising unit that isn't Homurako from your Deck to your hand. If this card is deployed from SY, Cost(1): add a Dark Rising unit that isn't Homurako from your Deck to your hand. If another unit is deployed from SY, draw a card.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "90sfgk:1201",
+    "abilitiesHash": "19yeuje:2651",
     "nodes": [
-      {
-        "id": "event_mxgso4an_38028",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "abilityId": "homurako_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) If this card isn't deployed from SY, Overgold(1): add a Dark Rising unit that isn't Homurako from your Deck to your hand."
-        }
-      },
-      {
-        "id": "control_if_mxgso4an_38029",
-        "kind": "control_if",
-        "x": 1184,
-        "y": 80,
-        "data": {
-          "condition": "self.deployed_from != 'SCRAPYARD' && context.holding_overgold >= 1",
-          "isRequireGate": true
-        }
-      },
-      {
-        "id": "cond_logic_mxgso4an_38031",
-        "kind": "cond_logic",
-        "x": 800,
-        "y": 160,
-        "data": {
-          "logicOp": "all"
-        }
-      },
-      {
-        "id": "cond_compare_mxgso4an_38033",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 288,
-        "data": {
-          "left": "0",
-          "op": "!=",
-          "right": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "board_data_mxgso4an_38035",
-        "kind": "board_data",
-        "x": 32,
-        "y": 288,
-        "data": {
-          "field": "self.deployed_from"
-        }
-      },
-      {
-        "id": "overgold_hold_check_mxgso4an_38037",
-        "kind": "overgold_hold_check",
-        "x": 416,
-        "y": 32
-      },
-      {
-        "id": "action_mxgso4an_38039",
-        "kind": "action",
-        "x": 1568,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Dark Rising",
-          "poolType": "unit",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgso4an_38041",
-        "kind": "action",
-        "x": 1952,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "DECK"
-        }
-      },
-      {
-        "id": "event_mxgso4an_38044",
-        "kind": "event",
-        "x": 32,
-        "y": 640,
-        "data": {
-          "abilityId": "homurako_arrival_2",
-          "category": "Arrival",
-          "text": "(Arrival) If this card is deployed from SY, Cost(1): add a Dark Rising unit that isn't Homurako from your Deck to your hand."
-        }
-      },
-      {
-        "id": "pay_mxgso4ao_38045",
-        "kind": "pay",
-        "x": 416,
-        "y": 592,
-        "data": {
-          "costType": "cost",
-          "amount": 1,
-          "optional": true
-        }
-      },
-      {
-        "id": "control_if_mxgso4ao_38047",
-        "kind": "control_if",
-        "x": 800,
-        "y": 768,
-        "data": {
-          "condition": "self.deployed_from == 'SCRAPYARD'",
-          "isRequireGate": true
-        }
-      },
-      {
-        "id": "cond_compare_mxgso4ao_38049",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 928,
-        "data": {
-          "left": "0",
-          "op": "==",
-          "right": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "board_data_mxgso4ao_38051",
-        "kind": "board_data",
-        "x": 32,
-        "y": 896,
-        "data": {
-          "field": "self.deployed_from"
-        }
-      },
-      {
-        "id": "action_mxgso4ao_38053",
-        "kind": "action",
-        "x": 1184,
-        "y": 720,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Dark Rising",
-          "poolType": "unit",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgso4ao_38055",
-        "kind": "action",
-        "x": 1568,
-        "y": 720,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "DECK"
-        }
-      },
-      {
-        "id": "event_mxgso4ao_38058",
-        "kind": "event",
-        "x": 32,
-        "y": 1232,
-        "data": {
-          "abilityId": "homurako_reaction_3",
-          "category": "Reaction",
-          "trigger": "Deploy",
-          "triggerFilterType": "unit",
-          "text": "(Reaction) If another unit is deployed from SY, draw a card."
-        }
-      },
-      {
-        "id": "action_mxgso4ao_38059",
-        "kind": "action",
-        "x": 416,
-        "y": 1280,
-        "data": {
-          "actionType": "draw",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"homurako_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"n2","kind":"overgold_hold_check"},
+      {"id":"n3","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"id":"sec_search_6","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"n4","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n5","kind":"filter","data":{"filterOp":"group","group":"Dark Rising"}},
+      {"id":"n6","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"HAND","costDelta":0,"value":1}},
+      {"id":"n7","kind":"event","data":{"category":"Arrival","abilityId":"homurako_arrival_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n8","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"HAND","costDelta":0,"value":1}},
+      {"id":"n9","kind":"event","data":{"category":"Reaction","trigger":"Deploy","triggerFilterType":"unit","abilityId":"homurako_reaction_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","canSkip":false,"noPrompt":true}},
+      {"id":"n10","kind":"action","data":{"actionType":"draw","value":1}},
+      {"id":"n11","kind":"filter","data":{"filterOp":"provenance","provField":"deployed_from","provMode":"zone","provValue":"scrapyard","provNegate":true}},
+      {"id":"n12","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n13","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
+      {"id":"n14","kind":"filter","data":{"filterOp":"name","nameMode":"name_not_contains"}},
+      {"id":"n15","kind":"board_data","data":{"field":"source.name"}},
+      {"id":"n16","kind":"filter","data":{"filterOp":"provenance","provField":"deployed_from","provMode":"zone","provValue":"scrapyard"}},
+      {"id":"n17","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n18","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
+      {"id":"ui_modal_myc3wtme_5251","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":"1","id":"sec_myc3wxr4_0_53d","mode":"pay"},{"amountExpr":1,"id":"sec_myc3x2r7_1_ign","mode":"search"}]}},
+      {"id":"n19","kind":"filter","data":{"filterOp":"provenance","provField":"deployed_from","provMode":"zone","provValue":"scrapyard"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgso4an_38028",
-        "fp": "execOut",
-        "to": "control_if_mxgso4an_38029",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_logic_mxgso4an_38031",
-        "fp": "boolOut",
-        "to": "control_if_mxgso4an_38029",
-        "tp": "condIn"
-      },
-      {
-        "from": "cond_compare_mxgso4an_38033",
-        "fp": "boolOut",
-        "to": "cond_logic_mxgso4an_38031",
-        "tp": "condIn1"
-      },
-      {
-        "from": "board_data_mxgso4an_38035",
-        "fp": "varOut",
-        "to": "cond_compare_mxgso4an_38033",
-        "tp": "leftIn"
-      },
-      {
-        "from": "overgold_hold_check_mxgso4an_38037",
-        "fp": "boolOut",
-        "to": "cond_logic_mxgso4an_38031",
-        "tp": "condIn2"
-      },
-      {
-        "from": "control_if_mxgso4an_38029",
-        "fp": "thenOut",
-        "to": "action_mxgso4an_38039",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso4an_38039",
-        "fp": "execOut",
-        "to": "action_mxgso4an_38041",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso4an_38039",
-        "fp": "targetOut",
-        "to": "action_mxgso4an_38041",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgso4an_38044",
-        "fp": "execOut",
-        "to": "pay_mxgso4ao_38045",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgso4ao_38045",
-        "fp": "execOut",
-        "to": "control_if_mxgso4ao_38047",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgso4ao_38049",
-        "fp": "boolOut",
-        "to": "control_if_mxgso4ao_38047",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_mxgso4ao_38051",
-        "fp": "varOut",
-        "to": "cond_compare_mxgso4ao_38049",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_mxgso4ao_38047",
-        "fp": "thenOut",
-        "to": "action_mxgso4ao_38053",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso4ao_38053",
-        "fp": "execOut",
-        "to": "action_mxgso4ao_38055",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso4ao_38053",
-        "fp": "targetOut",
-        "to": "action_mxgso4ao_38055",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgso4ao_38058",
-        "fp": "execOut",
-        "to": "action_mxgso4ao_38059",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n1","boolOut","n0","condIn"],
+      ["n0","execOut","n3","execIn",1],
+      ["n4","filterOut","n5","filterIn"],
+      ["n3","execOut","n6","execIn",1],
+      ["n3","targetOut","n6","targetIn"],
+      ["n9","execOut","n10","execIn",1],
+      ["n2","boolOut","n1","condIn1"],
+      ["n12","targetOut","n11","targetIn"],
+      ["n11","targetOut","n13","targetIn"],
+      ["n13","boolOut","n1","condIn2"],
+      ["n15","varOut","n14","valIn"],
+      ["n5","filterOut","n14","filterIn"],
+      ["n14","filterOut","n3","filterIn"],
+      ["n17","targetOut","n16","targetIn"],
+      ["n16","targetOut","n18","targetIn"],
+      ["n18","boolOut","n7","condIn"],
+      ["n7","execOut","ui_modal_myc3wtme_5251","execIn",1],
+      ["n14","filterOut","ui_modal_myc3wtme_5251","secFilterIn_1"],
+      ["ui_modal_myc3wtme_5251","execOut","n8","execIn",1],
+      ["ui_modal_myc3wtme_5251","secRes_1_targetOut","n8","targetIn"],
+      ["n19","filterOut","n9","filterIn"]
     ]
   },
-  "effect": "If this card isn't deployed from SY, Overgold(1): add a Dark Rising unit that isn't Homurako from your Deck to your hand. If this card is deployed from SY, Cost(1): add a Dark Rising unit that isn't Homurako from your Deck to your hand. If another unit is deployed from SY, draw a card."
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Naraku"}},"p":{"hp":20,"g":4,"h":["Yomizuki","Mei","Trainee Warrior"],"rs":["Knight"],"sy":["Yomizuki","Mei","Kurono"],"d":["Yomizuki","Mei","Kurono","Tokoyami"]},"e":{"hp":25},"in":{"og":1,"ps":[0]}}
+  }
 }

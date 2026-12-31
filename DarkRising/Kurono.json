@@ -16,8 +16,7 @@
     {
       "id": "kurono_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
-      "require": "self.deployed_from != 'SCRAPYARD'",
+      "require": "target_count('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"provenance\",\"field\":\"deployed_from\",\"mode\":\"zone\",\"value\":\"scrapyard\",\"negate\":true}]}') >= 1",
       "run": [
         {
           "action": "add_status",
@@ -25,20 +24,46 @@
           "status": "Sentry"
         }
       ],
-      "text": "If this card isn't deployed from SY, gain Sentry (Arrival) If this card is deployed from SY, Card(1): add a Dark Rising card from your SY to your hand."
+      "text": "If this card isn't deployed from SY, gain Sentry",
+      "textDisplayOnly": true
     },
     {
       "id": "kurono_arrival_2",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "pay": {
         "discard": 1,
-        "optional": true
+        "forced": true
       },
-      "require": "self.deployed_from == 'SCRAPYARD'",
+      "require": "target_count('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"provenance\",\"field\":\"deployed_from\",\"mode\":\"zone\",\"value\":\"scrapyard\"}]}') >= 1",
+      "ui_steps": [
+        {
+          "id": "ui_modal_myc4wnos_7308",
+          "mode": "composite",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_myc4xrpi_1_8mq",
+              "mode": "pay",
+              "costType": "discard",
+              "amountExpr": 1
+            },
+            {
+              "id": "sec_search_9",
+              "mode": "search",
+              "amountExpr": 1,
+              "exactCount": true,
+              "fromZone": "SCRAPYARD",
+              "searchPool": {
+                "group": "Dark Rising"
+              }
+            }
+          ]
+        }
+      ],
       "run": [
         {
           "action": "search",
+          "step_id": "sec_search_9",
           "from_zone": "SCRAPYARD",
           "to_zone": "NONE",
           "value": 1,
@@ -52,7 +77,8 @@
           "to_zone": "HAND"
         }
       ],
-      "text": "If this card is deployed from SY, Card(1): add a Dark Rising card from your SY to your hand."
+      "text": "If this card is deployed from SY, Card(1): add a Dark Rising card from your SY to your hand.",
+      "textDisplayOnly": true
     },
     {
       "id": "kurono_demise_3",
@@ -65,8 +91,8 @@
           "to_zone": "NONE",
           "value": 1,
           "search_pool": {
-            "type": "unit",
-            "max_cost": 2
+            "max_cost": 2,
+            "type": "unit"
           }
         },
         {
@@ -76,283 +102,59 @@
           "soft_deploy": false
         }
       ],
-      "text": "Deploy a unit that costs 2 or less from your SY."
+      "text": "Deploy a unit that costs 2 or less from your SY.",
+      "ui_steps": [
+        {
+          "id": "sec_search_13",
+          "mode": "search",
+          "title": "Pick Card",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "SCRAPYARD",
+          "searchPool": {
+            "type": "unit",
+            "maxCost": 2
+          }
+        }
+      ]
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "ld6scl:1033",
+    "abilitiesHash": "ksyzqq:2113",
     "nodes": [
-      {
-        "id": "event_mxgso52t_38532",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "abilityId": "kurono_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) If this card isn't deployed from SY, gain Sentry"
-        }
-      },
-      {
-        "id": "control_if_mxgso52t_38533",
-        "kind": "control_if",
-        "x": 800,
-        "y": 144,
-        "data": {
-          "condition": "self.deployed_from != 'SCRAPYARD'",
-          "isRequireGate": true
-        }
-      },
-      {
-        "id": "cond_compare_mxgso52t_38535",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 272,
-        "data": {
-          "left": "0",
-          "op": "!=",
-          "right": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "board_data_mxgso52t_38537",
-        "kind": "board_data",
-        "x": 32,
-        "y": 288,
-        "data": {
-          "field": "self.deployed_from"
-        }
-      },
-      {
-        "id": "action_mxgso52t_38539",
-        "kind": "action",
-        "x": 1184,
-        "y": 128,
-        "data": {
-          "actionType": "add_status",
-          "value": 1,
-          "status": "Sentry",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgso52t_38541",
-        "kind": "event",
-        "x": 32,
-        "y": 624,
-        "data": {
-          "abilityId": "kurono_arrival_2",
-          "category": "Arrival",
-          "text": "(Arrival) If this card is deployed from SY, Card(1): add a Dark Rising card from your SY to your hand."
-        }
-      },
-      {
-        "id": "pay_mxgso52t_38542",
-        "kind": "pay",
-        "x": 416,
-        "y": 576,
-        "data": {
-          "costType": "discard",
-          "amount": 1,
-          "optional": true
-        }
-      },
-      {
-        "id": "control_if_mxgso52t_38544",
-        "kind": "control_if",
-        "x": 800,
-        "y": 752,
-        "data": {
-          "condition": "self.deployed_from == 'SCRAPYARD'",
-          "isRequireGate": true
-        }
-      },
-      {
-        "id": "cond_compare_mxgso52t_38546",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 912,
-        "data": {
-          "left": "0",
-          "op": "==",
-          "right": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "board_data_mxgso52t_38548",
-        "kind": "board_data",
-        "x": 32,
-        "y": 880,
-        "data": {
-          "field": "self.deployed_from"
-        }
-      },
-      {
-        "id": "action_mxgso52t_38550",
-        "kind": "action",
-        "x": 1184,
-        "y": 704,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Dark Rising",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgso52t_38552",
-        "kind": "action",
-        "x": 1568,
-        "y": 704,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "event_mxgso52t_38555",
-        "kind": "event",
-        "x": 32,
-        "y": 1280,
-        "data": {
-          "abilityId": "kurono_demise_3",
-          "category": "Demise",
-          "text": "(Demise) Deploy a unit that costs 2 or less from your SY."
-        }
-      },
-      {
-        "id": "action_mxgso52t_38556",
-        "kind": "action",
-        "x": 416,
-        "y": 1216,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolType": "unit",
-          "costFilterMode": "max",
-          "poolMaxCost": "2",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgso52t_38558",
-        "kind": "action",
-        "x": 800,
-        "y": 1248,
-        "data": {
-          "actionType": "deploy"
-        }
-      }
+      {"id":"n0","kind":"action","data":{"actionType":"add_status","value":1,"status":"Sentry"}},
+      {"id":"ui_modal_myc4wnos_7308","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_myc4xrpi_1_8mq","mode":"pay","costType":"discard","amountExpr":"1"},{"id":"sec_search_9","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":1,"countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"n1","kind":"filter","data":{"filterOp":"group","group":"Dark Rising"}},
+      {"id":"n2","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","costDelta":0}},
+      {"id":"n3","kind":"event","data":{"abilityId":"kurono_demise_3","category":"Demise","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n4","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_13","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":1,"countMode":"exact","exactCount":true,"costFilterMode":"max","maxCost":"2"}]}},
+      {"id":"n5","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n6","kind":"action","data":{"actionType":"deploy","target":"searched_cards","toZone":"BATTLEFIELD"}},
+      {"id":"n7","kind":"filter","data":{"filterOp":"provenance","provField":"deployed_from","provMode":"zone","provValue":"scrapyard","provNegate":true}},
+      {"id":"n8","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n9","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
+      {"id":"n10","kind":"filter","data":{"filterOp":"provenance","provField":"deployed_from","provMode":"zone","provValue":"scrapyard"}},
+      {"id":"n11","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n12","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
+      {"id":"n13","kind":"event","data":{"category":"Arrival","useRequirePin":true}},
+      {"id":"n14","kind":"event","data":{"category":"Arrival","useRequirePin":true}}
     ],
     "edges": [
-      {
-        "from": "event_mxgso52t_38532",
-        "fp": "execOut",
-        "to": "control_if_mxgso52t_38533",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgso52t_38535",
-        "fp": "boolOut",
-        "to": "control_if_mxgso52t_38533",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_mxgso52t_38537",
-        "fp": "varOut",
-        "to": "cond_compare_mxgso52t_38535",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_mxgso52t_38533",
-        "fp": "thenOut",
-        "to": "action_mxgso52t_38539",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgso52t_38541",
-        "fp": "execOut",
-        "to": "pay_mxgso52t_38542",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxgso52t_38542",
-        "fp": "execOut",
-        "to": "control_if_mxgso52t_38544",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgso52t_38546",
-        "fp": "boolOut",
-        "to": "control_if_mxgso52t_38544",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_mxgso52t_38548",
-        "fp": "varOut",
-        "to": "cond_compare_mxgso52t_38546",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_mxgso52t_38544",
-        "fp": "thenOut",
-        "to": "action_mxgso52t_38550",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso52t_38550",
-        "fp": "execOut",
-        "to": "action_mxgso52t_38552",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso52t_38550",
-        "fp": "targetOut",
-        "to": "action_mxgso52t_38552",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgso52t_38555",
-        "fp": "execOut",
-        "to": "action_mxgso52t_38556",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso52t_38556",
-        "fp": "execOut",
-        "to": "action_mxgso52t_38558",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso52t_38556",
-        "fp": "targetOut",
-        "to": "action_mxgso52t_38558",
-        "tp": "targetIn"
-      }
+      ["ui_modal_myc4wnos_7308","execOut","n2","execIn",1],
+      ["n3","execOut","n4","execIn",1],
+      ["n4","execOut","n6","execIn",1],
+      ["n4","targetOut","n6","targetIn"],
+      ["n8","targetOut","n7","targetIn"],
+      ["n7","targetOut","n9","targetIn"],
+      ["n11","targetOut","n10","targetIn"],
+      ["n10","targetOut","n12","targetIn"],
+      ["n1","filterOut","ui_modal_myc4wnos_7308","secFilterIn_1"],
+      ["n5","filterOut","n4","filterIn"],
+      ["n12","boolOut","n14","condIn"],
+      ["n14","execOut","ui_modal_myc4wnos_7308","execIn",1],
+      ["n13","execOut","n0","execIn",1],
+      ["n9","boolOut","n13","condIn"]
     ]
-  },
-  "effect": "If this card isn't deployed from SY, gain Sentry (Arrival) If this card is deployed from SY, Card(1): add a Dark Rising card from your SY to your hand. Deploy a unit that costs 2 or less from your SY."
+  }
 }

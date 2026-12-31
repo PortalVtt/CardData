@@ -16,7 +16,6 @@
     {
       "id": "mischief_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "if": "commander.unused_dice_count + commander.used_dice_count <= 8",
@@ -90,9 +89,30 @@
           "then": [
             {
               "action": "damage",
-              "target": "all_enemies",
-              "value": 0,
-              "lane_index": 3
+              "target": {
+                "select": "all_enemies",
+                "target_spec": {
+                  "scope": {
+                    "side": "enemy",
+                    "kinds": [
+                      "unit",
+                      "building"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "any"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "all"
+                  },
+                  "order": {}
+                }
+              },
+              "value": 3
             }
           ],
           "elif": [
@@ -124,15 +144,16 @@
           ]
         }
       ],
-      "text": "You can gain 2 used T1 dice, then at the end of this turn you must remove 2 of your dice. Roll(5): Deals 3 damage to X enemy cards, if X is equal to 4 or higher, deals to all enemy instead. X is equal to gold in the roll result."
+      "text": "You can gain 2 used T1 dice, then at the end of this turn you must remove 2 of your dice. Roll(5): Deals 3 damage to X enemy cards, if X is equal to 4 or higher, deals to all enemy instead. X is equal to gold in the roll result.",
+      "textDisplayOnly": true
     }
   ],
   "effect": "You can gain 2 used T1 dice, then at the end of this turn you must remove 2 of your dice. Roll(5): Deals 3 damage to X enemy cards, if X is equal to 4 or higher, deals to all enemy instead. X is equal to gold in the roll result.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "rcoqtf:1718",
+    "abilitiesHash": "ectw46:1870",
     "nodes": [
-      {"id":"n0","kind":"event","data":{"abilityId":"mischief_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"mischief_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
       {"id":"n1","kind":"pay","data":{"costType":"roll","amount":"5"}},
       {"id":"n2","kind":"action","data":{"actionType":"gain_die","value":"2","dieZone":"used"}},
       {"id":"n3","kind":"control_switch","data":{"switchMode":"math","caseOps":[">=",">="],"caseValues":["4","1"],"caseValues2":["",""],"caseLabels":["",""]}},
@@ -145,9 +166,10 @@
       {"id":"n9","kind":"event","data":{"category":"System","trigger":"EndOfTurn","fromZone":"Battlefield","text":"Choose to remove 2 dice.","triggerTurnOwner":"any","fromZones":["Battlefield","Hand","Reserve","Scrapyard","Void"]}},
       {"id":"n10","kind":"ui_modal","data":{"modalAction":"open","title":"Choose to remove 2 dice.","sections":[{"amountExpr":"2","id":"sec_0_my8jnhi7_344","mode":"coin_pick","coinAction":"select","diceZone":"any","diceFilter":"any"}]}},
       {"id":"n11","kind":"action","data":{"actionType":"void_die","value":"2"}},
-      {"id":"n12","kind":"action","data":{"actionType":"damage","target":"all_enemies","targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"pick":{"policy":"all"}},"laneIndex":3}},
+      {"id":"n12","kind":"action","data":{"actionType":"damage","target":"all_enemies","value":"3","targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"pick":{"policy":"all"}}}},
       {"id":"ui_modal_my8uznzt_999","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my8uzqs0_0_zwa","mode":"target","target":"all_enemies","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"pick":{"policy":"all"}}}]}},
-      {"id":"n13","kind":"action","data":{"actionType":"damage","value":"3"}}
+      {"id":"n13","kind":"action","data":{"actionType":"damage","value":"3"}},
+      {"id":"n14","kind":"target_select","data":{"targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"pick":{"policy":"all"}}}}
     ],
     "edges": [
       ["n1","execOut","n3","execIn",1],
@@ -168,8 +190,9 @@
       ["n1","rollGoldOut","ui_modal_my8uznzt_999","maxCountIn"],
       ["ui_modal_my8uznzt_999","execOut","n13","execIn",1],
       ["ui_modal_my8uznzt_999","targetOut","n13","targetIn"],
-      ["n3","caseOut1","n12","execIn",1],
-      ["n3","caseOut2","ui_modal_my8uznzt_999","execIn",1]
+      ["n3","caseOut2","ui_modal_my8uznzt_999","execIn",1],
+      ["n14","targetOut","n12","targetIn"],
+      ["n3","caseOut1","n12","execIn",1]
     ]
   }
 }

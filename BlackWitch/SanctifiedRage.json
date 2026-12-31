@@ -63,29 +63,62 @@
     {
       "id": "sanctified_rage_action_2",
       "type": "Action",
-      "textDisplayOnly": true,
       "require": "zone_extract('enemy', 'HAND', 'count') >= 2",
-      "run": [
+      "guards": {
+        "rules": [
+          {
+            "when": "zone_extract('enemy', 'HAND', 'count') >= 2",
+            "text": "The enemy doesn't have enough cards in their hand."
+          }
+        ]
+      },
+      "ui_steps": [
         {
-          "action": "discard",
-          "player": "enemy",
-          "value": 2,
-          "to_zone": "SCRAPYARD"
-        },
-        {
-          "action": "draw",
-          "player": "enemy",
-          "value": 2
+          "id": "sec_0_myc2w5v1_3734",
+          "mode": "search",
+          "responder": "enemy",
+          "title": "Pick Card",
+          "amountExpr": 2,
+          "minCount": 2,
+          "maxCount": 2,
+          "exactCount": true,
+          "fromOwner": "enemy",
+          "fromZone": "HAND"
         }
       ],
-      "text": "The enemy discards 2 cards, then they draw 2 cards."
+      "run": [
+        {
+          "action": "search",
+          "step_id": "sec_0_myc2w5v1_3734",
+          "responder": "enemy",
+          "from_zone": "HAND",
+          "to_zone": "NONE",
+          "value": 2
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "SCRAPYARD"
+        }
+      ],
+      "text": "The enemy discards 2 cards, then they draw 2 cards.",
+      "textDisplayOnly": true
     },
     {
       "id": "sanctified_rage_reaction_3",
       "type": "Passive",
       "trigger": "CardDiscarded",
-      "textDisplayOnly": true,
+      "triggerFilterSide": "enemy",
+      "triggerBatchMode": "per_batch",
+      "triggerDiscardScope": "any",
       "run": [
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "snap_1",
+          "snapshot_mode": "target_stats",
+          "metric": "count",
+          "target": "triggered_card"
+        },
         {
           "action": "damage",
           "target": {
@@ -146,14 +179,60 @@
               }
             ]
           },
-          "value": "target_count('triggered_card')"
+          "value": "snapshot.snap_1.count"
         }
       ],
       "text": "Whenever the enemy discards cards, deal X damage to an enemy card in this lane and the enemy commander. X is equal to the number of discarded.",
-      "triggerDiscardScope": "any",
-      "triggerFilterSide": "enemy",
-      "triggerBatchMode": "per_batch"
+      "textDisplayOnly": true
     }
   ],
-  "effect": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then the enemy discard a card. The enemy discards 2 cards, then they draw 2 cards. Whenever the enemy discards cards, deal X damage to an enemy card in this lane and the enemy commander. X is equal to the number of discarded."
+  "effect": "Create a random Black Witch \"Sigil\" card, add it to the enemy hand, then the enemy discard a card. The enemy discards 2 cards, then they draw 2 cards. Whenever the enemy discards cards, deal X damage to an enemy card in this lane and the enemy commander. X is equal to the number of discarded.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1v79lzw:2496",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"sanctified_rage_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"create_token","createMode":"pool","poolSize":"","poolGroup":"Black Witch","poolNameContains":"Sigil","value":1,"intoMode":"card","filterGroup":"Black Witch","subtype":"Sigil"}},
+      {"id":"n2","kind":"filter","data":{"filterOp":"group","group":"Black Witch"}},
+      {"id":"n3","kind":"filter","data":{"filterOp":"name","nameMode":"name_contains","nameText":"Sigil"}},
+      {"id":"n4","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"created_cards","toZone":"HAND","toSide":"enemy","costDelta":0,"value":1}},
+      {"id":"n5","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"responder":"enemy","amountExpr":1,"fromOwner":"enemy","fromZone":"HAND","fromZones":["HAND"],"id":"sec_my7oz0r6_0_di5","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none"}],"responder":"enemy"}},
+      {"id":"n6","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"SCRAPYARD","costDelta":0,"value":1}},
+      {"id":"n7","kind":"event","data":{"category":"Action","abilityId":"sanctified_rage_action_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n8","kind":"cond_compare","data":{"left":"0","op":">=","right":"2"}},
+      {"id":"n9","kind":"zone_read","data":{"side":"enemy","zone":"HAND"}},
+      {"id":"n10","kind":"event","data":{"category":"Passive","trigger":"CardDiscarded","abilityId":"sanctified_rage_reaction_3","triggerFilterSide":"enemy","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerDiscardScope":"any","triggerBatchMode":"per_batch","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n11","kind":"action","data":{"actionType":"damage","target":"self","count":"target_count('triggered_card')"}},
+      {"id":"n12","kind":"wire_combine","data":{"wireVariant":"target","outCount":2}},
+      {"id":"n13","kind":"target_select","data":{"targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"pick":{"policy":"all"},"lane":{"kind":"relative_slots","slots":{"center":true}}}}},
+      {"id":"n14","kind":"target_select","data":{"targetSpec":{"scope":{"side":"enemy","kinds":["commander"]},"pick":{"policy":"all"}}}},
+      {"id":"n15","kind":"snapshot_data","data":{"snapshotMode":"target_stats","metric":"count"}},
+      {"id":"n16","kind":"guard_config","data":{"rules":[{"text":"The enemy doesn't have enough cards in their hand."}]}},
+      {"id":"n17","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"responder":"enemy","amountExpr":"2","fromOwner":"enemy","fromZone":"HAND","fromZones":["HAND"],"id":"sec_0_myc2w5v1_3734","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none","maxCount":"2"}],"responder":"enemy"}},
+      {"id":"n18","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"SCRAPYARD","costDelta":0,"value":1}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n2","filterOut","n3","filterIn"],
+      ["n3","filterOut","n1","filterIn"],
+      ["n1","execOut","n4","execIn",1],
+      ["n1","targetOut","n4","targetIn"],
+      ["n4","execOut","n5","execIn",1],
+      ["n5","execOut","n6","execIn",1],
+      ["n5","targetOut","n6","targetIn"],
+      ["n9","varOut","n8","leftIn"],
+      ["n12","targetOut","n11","targetIn"],
+      ["n13","targetOut","n12","targetIn1"],
+      ["n14","targetOut","n12","targetIn2"],
+      ["n10","execOut","n15","execIn",1],
+      ["n10","targetOut","n15","targetIn"],
+      ["n15","execOut","n11","execIn",1],
+      ["n15","valOut","n11","valIn"],
+      ["n8","boolOut","n16","condIn1"],
+      ["n16","boolOut","n7","condIn"],
+      ["n17","targetOut","n18","targetIn"],
+      ["n7","execOut","n17","execIn",1],
+      ["n17","execOut","n18","execIn",1]
+    ]
+  }
 }

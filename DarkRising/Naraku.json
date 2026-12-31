@@ -64,7 +64,18 @@
       "id": "naraku_reaction_2",
       "type": "Reaction",
       "trigger": "Deploy",
-      "textDisplayOnly": true,
+      "triggerFilterType": "unit",
+      "triggerFilterSide": "ally",
+      "triggerFilter": {
+        "rules": [
+          {
+            "kind": "provenance",
+            "field": "deployed_from",
+            "mode": "zone",
+            "value": "scrapyard"
+          }
+        ]
+      },
       "run": [
         {
           "action": "buff",
@@ -74,197 +85,47 @@
           "permanent": true
         }
       ],
+      "no_prompt": true,
       "text": "When an allied unit is deployed from SY, give it +1/+1",
-      "triggerFilterType": "unit",
-      "triggerFilterSide": "ally"
+      "textDisplayOnly": true
     }
   ],
+  "effect": "Deploy a unit that costs 2 or less from your SY. Overgold(1): deploy costs 3 instead. When an allied unit is deployed from SY, give it +1/+1",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1mdo6dd:944",
+    "abilitiesHash": "175wcp9:1048",
     "nodes": [
-      {
-        "id": "event_mxgso6vw_39211",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "category": "Arrival",
-          "text": "(Arrival) Deploy a unit that costs 2 or less from your SY. Overgold(1): deploy costs 3 instead.",
-          "abilityId": "naraku_arrival_1"
-        }
-      },
-      {
-        "id": "control_if_mxgso6vw_39212",
-        "kind": "control_if",
-        "x": 416,
-        "y": 144,
-        "data": {
-          "condition": "context.holding_overgold >= 1"
-        }
-      },
-      {
-        "id": "overgold_hold_check_mxgso6vw_39214",
-        "kind": "overgold_hold_check",
-        "x": 32,
-        "y": 288
-      },
-      {
-        "id": "action_mxgso6vx_39216",
-        "kind": "action",
-        "x": 800,
-        "y": 96,
-        "data": {
-          "actionType": "search",
-          "fromZone": "SCRAPYARD",
-          "costFilterMode": "max",
-          "value": 1,
-          "poolType": "unit",
-          "poolMaxCost": "3",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgso6vx_39218",
-        "kind": "action",
-        "x": 1184,
-        "y": 128,
-        "data": {
-          "actionType": "deploy"
-        }
-      },
-      {
-        "id": "action_mxgso6vx_39221",
-        "kind": "action",
-        "x": 800,
-        "y": 496,
-        "data": {
-          "actionType": "search",
-          "fromZone": "SCRAPYARD",
-          "costFilterMode": "max",
-          "value": 1,
-          "poolType": "unit",
-          "poolMaxCost": "2",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgso6vx_39223",
-        "kind": "action",
-        "x": 1184,
-        "y": 528,
-        "data": {
-          "actionType": "deploy"
-        }
-      },
-      {
-        "id": "event_mxgso6vx_39226",
-        "kind": "event",
-        "x": 32,
-        "y": 976,
-        "data": {
-          "category": "Reaction",
-          "trigger": "Deploy",
-          "triggerFilterType": "unit",
-          "triggerFilterSide": "ally",
-          "text": "(Reaction) When an allied unit is deployed from SY, give it +1/+1",
-          "abilityId": "naraku_reaction_2"
-        }
-      },
-      {
-        "id": "action_mxgso6vx_39227",
-        "kind": "action",
-        "x": 416,
-        "y": 944,
-        "data": {
-          "actionType": "buff",
-          "target": "deployed_card",
-          "atk": 1,
-          "hp": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"naraku_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"control_if","data":{"condition":"context.holding_overgold >= 1"}},
+      {"id":"n2","kind":"overgold_hold_check"},
+      {"id":"n3","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"filterType":"unit","maxCost":"3","id":"sec_search_4","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"max"}]}},
+      {"id":"n4","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n5","kind":"filter","data":{"filterOp":"stat","statField":"cost","statOp":"<=","statCompareMode":"value","statValue":3}},
+      {"id":"n6","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","target":"searched_cards"}},
+      {"id":"n7","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"filterType":"unit","maxCost":"2","id":"sec_search_8","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"max"}]}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"stat","statField":"cost","statOp":"<=","statCompareMode":"value","statValue":2}},
+      {"id":"n10","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","target":"searched_cards"}},
+      {"id":"n11","kind":"event","data":{"category":"Reaction","trigger":"Deploy","triggerFilterType":"unit","triggerFilterSide":"ally","abilityId":"naraku_reaction_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","noPrompt":true}},
+      {"id":"n12","kind":"action","data":{"actionType":"buff","target":"deployed_card","atk":1,"hp":1}},
+      {"id":"n13","kind":"filter","data":{"filterOp":"provenance","provField":"deployed_from","provMode":"zone","provValue":"scrapyard"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgso6vw_39211",
-        "fp": "execOut",
-        "to": "control_if_mxgso6vw_39212",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "overgold_hold_check_mxgso6vw_39214",
-        "fp": "boolOut",
-        "to": "control_if_mxgso6vw_39212",
-        "tp": "condIn"
-      },
-      {
-        "from": "control_if_mxgso6vw_39212",
-        "fp": "thenOut",
-        "to": "action_mxgso6vx_39216",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso6vx_39216",
-        "fp": "execOut",
-        "to": "action_mxgso6vx_39218",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso6vx_39216",
-        "fp": "targetOut",
-        "to": "action_mxgso6vx_39218",
-        "tp": "targetIn"
-      },
-      {
-        "from": "control_if_mxgso6vw_39212",
-        "fp": "elseOut",
-        "to": "action_mxgso6vx_39221",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso6vx_39221",
-        "fp": "execOut",
-        "to": "action_mxgso6vx_39223",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgso6vx_39221",
-        "fp": "targetOut",
-        "to": "action_mxgso6vx_39223",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgso6vx_39226",
-        "fp": "execOut",
-        "to": "action_mxgso6vx_39227",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgso6vx_39226",
-        "fp": "targetOut",
-        "to": "action_mxgso6vx_39227",
-        "tp": "targetIn"
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n2","boolOut","n1","condIn"],
+      ["n1","thenOut","n3","execIn",1],
+      ["n4","filterOut","n5","filterIn"],
+      ["n5","filterOut","n3","filterIn"],
+      ["n3","execOut","n6","execIn",1],
+      ["n3","targetOut","n6","targetIn"],
+      ["n1","elseOut","n7","execIn",1],
+      ["n8","filterOut","n9","filterIn"],
+      ["n9","filterOut","n7","filterIn"],
+      ["n7","execOut","n10","execIn",1],
+      ["n7","targetOut","n10","targetIn"],
+      ["n11","execOut","n12","execIn",1],
+      ["n11","targetOut","n12","targetIn"],
+      ["n13","filterOut","n11","filterIn"]
     ]
-  },
-  "effect": "Deploy a unit that costs 2 or less from your SY. Overgold(1): deploy costs 3 instead. When an allied unit is deployed from SY, give it +1/+1"
+  }
 }
