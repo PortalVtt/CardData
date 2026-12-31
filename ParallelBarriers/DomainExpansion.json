@@ -12,16 +12,63 @@
     {
       "id": "domain_expansion_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
       "run": [
         {
-          "action": "destroy",
-          "target": "any_field"
+          "action": "damage",
+          "target": {
+            "select": "all_enemies",
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit",
+                  "building"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "lane_filter": [
+              {
+                "kind": "has_field_named"
+              }
+            ]
+          },
+          "value": 2
         },
         {
-          "action": "damage",
-          "target": "all_enemies",
-          "value": 2
+          "action": "destroy",
+          "target": {
+            "select": "all_fields",
+            "target_spec": {
+              "scope": {
+                "side": "any",
+                "kinds": [
+                  "field"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          }
         },
         {
           "action": "create_token",
@@ -33,120 +80,41 @@
           "action": "deploy",
           "target": "created_cards",
           "to_zone": "BATTLEFIELD",
-          "soft_deploy": false
+          "soft_deploy": false,
+          "batch_arrival": "exclude_batch"
         }
       ],
-      "text": "Destroy all fields, deal 2 damage to an enemy card in the same lane as destroyed, then create many Expanded Domain, then deploy them to all lanes."
+      "text": "Destroy all fields, deal 2 damage to an enemy card in the same lane as destroyed, then create many Expanded Domain, then deploy them to all lanes.",
+      "textDisplayOnly": true
     }
   ],
+  "effect": "Destroy all fields, deal 2 damage to an enemy card in the same lane as destroyed, then create many Expanded Domain, then deploy them to all lanes.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "59y8b:500",
+    "abilitiesHash": "1iuc3vg:898",
     "nodes": [
-      {
-        "id": "event_mxgtdb2a_734",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "domain_expansion_play_1",
-          "category": "Play",
-          "text": "Destroy all fields, deal 2 damage to an enemy card in the same lane as destroyed, then create many Expanded Domain, then deploy them to all lanes."
-        }
-      },
-      {
-        "id": "action_mxgtdb2a_735",
-        "kind": "action",
-        "x": 416,
-        "y": 48,
-        "data": {
-          "actionType": "destroy",
-          "target": "any_field",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgtdb2a_737",
-        "kind": "action",
-        "x": 800,
-        "y": 48,
-        "data": {
-          "actionType": "damage",
-          "target": "all_enemies",
-          "value": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgtdb2a_739",
-        "kind": "action",
-        "x": 1184,
-        "y": 32,
-        "data": {
-          "actionType": "create_token",
-          "value": 7,
-          "cardId": "Expanded Domain",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgtdb2a_741",
-        "kind": "action",
-        "x": 1568,
-        "y": 48,
-        "data": {
-          "actionType": "deploy"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"domain_expansion_play_1","category":"Play","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"destroy","target":"all_fields","targetSpec":{"scope":{"side":"any","kinds":["field"]},"pick":{"policy":"all"}}}},
+      {"id":"n2","kind":"action","data":{"actionType":"damage","target":"all_enemies","value":2,"count":2}},
+      {"id":"n3","kind":"action","data":{"actionType":"create_token","value":"7","cardId":"Expanded Domain","intoMode":"card","count":7,"poolSize":""}},
+      {"id":"n4","kind":"action","data":{"actionType":"deploy","target":"created_cards","toZone":"BATTLEFIELD","batchArrival":"exclude_batch"}},
+      {"id":"n5","kind":"target_select","data":{"targetSpec":{"scope":{"side":"any","kinds":["field"]},"pick":{"policy":"all"}}}},
+      {"id":"n6","kind":"target_select","data":{"targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"pick":{"policy":"all"}}}},
+      {"id":"n7","kind":"lane_filter","data":{"laneUiMode":"rule","laneFilterKind":"has_field_named"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgtdb2a_734",
-        "fp": "execOut",
-        "to": "action_mxgtdb2a_735",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtdb2a_735",
-        "fp": "execOut",
-        "to": "action_mxgtdb2a_737",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtdb2a_737",
-        "fp": "execOut",
-        "to": "action_mxgtdb2a_739",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtdb2a_739",
-        "fp": "execOut",
-        "to": "action_mxgtdb2a_741",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtdb2a_739",
-        "fp": "targetOut",
-        "to": "action_mxgtdb2a_741",
-        "tp": "targetIn"
-      }
+      ["n3","execOut","n4","execIn",1],
+      ["n3","targetOut","n4","targetIn"],
+      ["n2","execOut","n1","execIn",1],
+      ["n5","targetOut","n1","targetIn"],
+      ["n1","execOut","n3","execIn",1],
+      ["n7","laneOut","n6","laneIn"],
+      ["n6","targetOut","n2","targetIn"],
+      ["n0","execOut","n2","execIn",1]
     ]
   },
-  "effect": "Destroy all fields, deal 2 damage to an enemy card in the same lane as destroyed, then create many Expanded Domain, then deploy them to all lanes."
+  "testSuite": {
+    "v": 1,
+    "s": {"sz":"hand","l":{"1":{"p":"Factory","e":"Berserker","f":"Farm Fields","fd":2},"2":{"p":"Trainee Warrior","e":"Knight"}},"p":{"hp":20,"h":["Trainee Warrior","Knight","Lucky Coin"],"rs":["Knight"],"sy":["Trainee Warrior","Berserker"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
+  }
 }

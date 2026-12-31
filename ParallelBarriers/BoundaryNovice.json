@@ -16,11 +16,10 @@
     {
       "id": "boundary_novice_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "create_token",
-          "card_id": "Expanded Domain",
+          "card_id": "expanded-domain",
           "to_zone": "NONE",
           "value": 1
         },
@@ -28,158 +27,189 @@
           "action": "deploy",
           "target": "created_cards",
           "to_zone": "BATTLEFIELD",
-          "soft_deploy": false
+          "soft_deploy": false,
+          "batch_arrival": "after_all",
+          "lane_filter": [
+            {
+              "kind": "logic",
+              "logicOp": "or",
+              "rulesA": [
+                {
+                  "kind": "same_lane"
+                }
+              ],
+              "rulesB": [
+                {
+                  "kind": "right_of",
+                  "distanceOp": "==",
+                  "value": 1
+                }
+              ]
+            }
+          ]
         }
       ],
-      "text": "Create an Expanded Domain. Deploy it to this lane if possible."
+      "text": "Create an Expanded Domain. Deploy it to this lane if possible.",
+      "textDisplayOnly": true
     },
     {
       "id": "boundary_novice_passive_2",
       "type": "Passive",
-      "textDisplayOnly": true,
-      "require": "board.ally.count_name('Expanded Domain') >= 1",
       "aura": {
-        "target": "all_allies",
+        "target": {
+          "select": "ally_cards",
+          "lane_filter": [
+            {
+              "kind": "distance",
+              "distanceOp": "<=",
+              "value": 1
+            }
+          ],
+          "target_spec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "card"
+              ],
+              "zones": [
+                "board"
+              ]
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "left": true,
+                "center": true,
+                "right": true
+              }
+            },
+            "filter": {},
+            "pick": {
+              "policy": "all"
+            },
+            "order": {}
+          },
+          "name": "Expanded Domain",
+          "name_mode": "name_exact"
+        },
         "atk": 0,
         "hp": 0,
-        "subMode": "damage_mod",
-        "damageModKind": "cap_damage",
-        "damageModValue": 2,
-        "activeIf": "board.ally.count_name('Expanded Domain') >= 1"
-      },
-      "text": "All allied Expanded Domain in this lane and adjacent lane of this card gain the following effect. - (Passive) All allied units in this lane can't take damage more than 2."
-    }
-  ],
-  "builderGraph": {
-    "version": 2,
-    "abilitiesHash": "l1b8xb:908",
-    "nodes": [
-      {
-        "id": "event_mxgtd7q9_58",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "boundary_novice_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Create an Expanded Domain. Deploy it to this lane if possible."
-        }
-      },
-      {
-        "id": "action_mxgtd7q9_59",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "create_token",
-          "value": 1,
-          "cardId": "Expanded Domain",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgtd7q9_61",
-        "kind": "action",
-        "x": 800,
-        "y": 48,
-        "data": {
-          "actionType": "deploy"
-        }
-      },
-      {
-        "id": "event_mxgtd7q9_64",
-        "kind": "event",
-        "x": 32,
-        "y": 416,
-        "data": {
-          "abilityId": "boundary_novice_passive_2",
-          "category": "Passive",
-          "text": "(Arrival) Create an Expanded Domain. Deploy it to this lane if possible. (Passive) All allied Expanded Domain in this lane and adjacent lane of this card gain the following effect. - (Passive) All allied units in this lane can't take damage more than 2."
-        }
-      },
-      {
-        "id": "aura_mxgtd7q9_65",
-        "kind": "aura",
-        "x": 800,
-        "y": 480,
-        "data": {
+        "subMode": "grant_ability",
+        "grantMode": "grant",
+        "grantedCategory": "Passive",
+        "granted_ability": {
+          "id": "granted_aura-mybjqeis-1773_passive_1",
+          "type": "Passive",
+          "aura": {
+            "target": {
+              "select": "all_allies",
+              "lane_filter": [
+                {
+                  "kind": "same_lane"
+                }
+              ],
+              "where": "target.type == 'UNIT'",
+              "target_spec": {
+                "scope": {
+                  "side": "ally",
+                  "kinds": [
+                    "unit"
+                  ],
+                  "zones": [
+                    "board"
+                  ]
+                },
+                "lane": {
+                  "kind": "relative_slots",
+                  "slots": {
+                    "center": true
+                  }
+                },
+                "filter": {},
+                "pick": {
+                  "policy": "all"
+                },
+                "order": {}
+              }
+            },
+            "atk": 0,
+            "hp": 0,
+            "subMode": "damage_mod",
+            "damageModKind": "damage_cap",
+            "damageModValue": 2
+          },
+          "text": "This card can't take more than 2 damage at a time.",
+          "textDisplayOnly": true
+        },
+        "granted_aura": {
+          "target": {
+            "select": "all_allies",
+            "lane_filter": [
+              {
+                "kind": "same_lane"
+              }
+            ],
+            "where": "target.type == 'UNIT'",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "relative_slots",
+                "slots": {
+                  "center": true
+                }
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          },
+          "atk": 0,
+          "hp": 0,
           "subMode": "damage_mod",
-          "target": "all_allies",
-          "damageModKind": "cap_damage",
+          "damageModKind": "damage_cap",
           "damageModValue": 2
         }
       },
-      {
-        "id": "cond_compare_mxgtd7q9_67",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 656,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "let_var_mxgtd7q9_69",
-        "kind": "let_var",
-        "x": 32,
-        "y": 672,
-        "data": {
-          "builderMode": "raw",
-          "leftOperand": "source.atk",
-          "mathOp": "none",
-          "rightOperand": "1",
-          "scaleOperand": "2",
-          "formula": "board.ally.count_name('Expanded Domain')"
-        }
-      }
+      "text": "All allied Expanded Domain in this lane and adjacent lane of this card gain the following effect. - (Passive) All allied units in this lane can't take damage more than 2.",
+      "textDisplayOnly": true
+    }
+  ],
+  "effect": "Create an Expanded Domain. Deploy it to this lane if possible. All allied Expanded Domain in this lane and adjacent lane of this card gain the following effect. - (Passive) All allied units in this lane can't take damage more than 2.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1fqn5e6:2121",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"boundary_novice_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"create_token","cardId":"expanded-domain","poolSize":"","value":1,"intoMode":"card"}},
+      {"id":"n2","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","target":"created_cards","batchArrival":"after_all"}},
+      {"id":"n3","kind":"event","data":{"category":"Passive","abilityId":"boundary_novice_passive_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"aura_mybjqeis_1773","kind":"aura","data":{"subMode":"grant_ability","grantMode":"grant","grantedCategory":"Unique","copySourceTarget":"ally_in_lane","grantedEvent":{"category":"Unique","trigger":"","flags":[],"text":"","triggerFilterType":"","triggerFilterSide":"","triggerFilterGroup":"","triggerFilterName":"","triggerFilterNameMode":"","triggerFilterCostOp":"","triggerFilterCost":"","triggerFilterLane":"","triggerFilterArrival":"","triggerExcludeSelf":false,"triggerPhases":[],"triggerTurnOwner":"any","fromZone":"","toZone":"","conditionalInnateCostType":"","conditionalInnateCostAmount":1,"restrictGroup":""}}},
+      {"id":"n4","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["card"]},"lane":{"kind":"relative_slots","slots":{"left":true,"center":true,"right":true}},"pick":{"policy":"all"}}}},
+      {"id":"n5","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact","nameText":"Expanded Domain"}},
+      {"id":"n6","kind":"event","data":{"category":"Passive","triggerTurnOwner":"any"}},
+      {"id":"n7","kind":"aura","data":{"subMode":"damage_mod","targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"lane":{"kind":"relative_slots","slots":{"center":true}},"pick":{"policy":"all"}},"damageModKind":"damage_cap","damageModValue":2}},
+      {"id":"n8","kind":"lane_filter","data":{"laneUiMode":"relative","relativeSlots":{"center":true,"right":true},"pickOrder":"all","laneFilterKind":"same_lane"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgtd7q9_58",
-        "fp": "execOut",
-        "to": "action_mxgtd7q9_59",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtd7q9_59",
-        "fp": "execOut",
-        "to": "action_mxgtd7q9_61",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtd7q9_59",
-        "fp": "targetOut",
-        "to": "action_mxgtd7q9_61",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgtd7q9_64",
-        "fp": "execOut",
-        "to": "aura_mxgtd7q9_65",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgtd7q9_67",
-        "fp": "boolOut",
-        "to": "aura_mxgtd7q9_65",
-        "tp": "condIn"
-      },
-      {
-        "from": "let_var_mxgtd7q9_69",
-        "fp": "varOut",
-        "to": "cond_compare_mxgtd7q9_67",
-        "tp": "leftIn"
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n3","execOut","aura_mybjqeis_1773","execIn",1],
+      ["n4","targetOut","aura_mybjqeis_1773","targetIn"],
+      ["n5","filterOut","n4","filterIn"],
+      ["n6","execOut","n7","execIn",1],
+      ["n1","targetOut","n2","targetIn"],
+      ["n1","execOut","n2","execIn",1],
+      ["n8","laneOut","n2","laneIn"],
+      ["aura_mybjqeis_1773","grantOut","n6","grantIn",1]
     ]
-  },
-  "effect": "Create an Expanded Domain. Deploy it to this lane if possible. All allied Expanded Domain in this lane and adjacent lane of this card gain the following effect. - (Passive) All allied units in this lane can't take damage more than 2."
+  }
 }

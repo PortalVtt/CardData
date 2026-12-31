@@ -9,7 +9,6 @@
   },
   "isToken": true,
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/51322199272035745/9D3E7E2C4D57FADE9E8F0CE5AB5AD16D119ED54B/",
-  "imageFileId": "1Jaxe-G3sKNJwX349-xT9UqnLlTaCNxzd",
   "imageSources": [
     "1Jaxe-G3sKNJwX349-xT9UqnLlTaCNxzd",
     "https://lh3.googleusercontent.com/d/1Jaxe-G3sKNJwX349-xT9UqnLlTaCNxzd=w480"
@@ -33,8 +32,7 @@
     {
       "id": "expanded_domain_unique_2",
       "type": "Unique",
-      "trigger": "ZoneTransfer",
-      "require": "target_count('json:{\"select\":\"all_allies\",\"group\":\"Parallel Barriers\",\"lane_filter\":[{\"kind\":\"same_or_adjacent\"}]}') == 0",
+      "require": "target_count('json:{\"select\":\"ally_in_lane_and_adjacent\",\"lane_filter\":[{\"kind\":\"distance\",\"distanceOp\":\"<=\",\"value\":1}],\"where\":\"target.type == __sq__UNIT__sq__\",\"group\":\"Parallel Barriers\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"relative_slots\",\"slots\":{\"left\":true,\"center\":true,\"right\":true}},\"filter\":{\"group\":\"Parallel Barriers\"},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') <= 0",
       "run": [
         {
           "action": "move_zone",
@@ -42,12 +40,30 @@
           "to_zone": "VOID"
         }
       ],
-      "text": "Whenever you have no allied Parallel Barriers units or building in this lane and adjacent lane of this card, void this card.",
-      "triggerZoneScope": "any",
-      "triggerFromZone": "BATTLEFIELD",
-      "triggerToZone": "ANY",
-      "triggerBatchMode": "per_batch"
+      "text": "Whenever you have no allied Parallel Barriers units or building in this lane and adjacent lane of this card, void this card."
     }
   ],
-  "effect": "Another field card can't be replaced with this card. Whenever you have no allied Parallel Barriers units or building in this lane and adjacent lane of this card, void this card."
+  "effect": "Another field card can't be replaced with this card. Whenever you have no allied Parallel Barriers units or building in this lane and adjacent lane of this card, void this card.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "voa8kg:1013",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"abilityId":"expanded_domain_unique_1","category":"Unique","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"aura","data":{"subMode":"restriction_immunity","target":"self","atk":0,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"restrictionRule":"fieldCannotBeReplaced","restrictions":{"fieldCannotBeReplaced":true},"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","value":1}},
+      {"id":"n2","kind":"event","data":{"abilityId":"expanded_domain_unique_2","category":"Unique","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerZoneScope":"any","triggerFromZone":"BATTLEFIELD","triggerToZone":"ANY","triggerBatchMode":"per_batch","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n3","kind":"cond_compare","data":{"left":"0","right":"0"}},
+      {"id":"n4","kind":"target_select","data":{"select":"all_allies","group":"Parallel Barriers","targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"lane":{"kind":"relative_slots","slots":{"left":true,"center":true,"right":true}},"filter":{"group":"Parallel Barriers"},"pick":{"policy":"all"}}}},
+      {"id":"n5","kind":"target_read","data":{"readVariant":"value","sourceMode":"wired"}},
+      {"id":"n6","kind":"action","data":{"actionType":"move_zone","value":1,"fromZone":"SCRAPYARD","toZone":"VOID","costDelta":0}},
+      {"id":"n7","kind":"filter","data":{"filterOp":"group","group":"Parallel Barriers"}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n3","boolOut","n2","condIn"],
+      ["n4","targetOut","n5","targetIn"],
+      ["n5","varOut","n3","leftIn"],
+      ["n2","execOut","n6","execIn",1],
+      ["n7","filterOut","n4","filterIn"]
+    ]
+  }
 }
