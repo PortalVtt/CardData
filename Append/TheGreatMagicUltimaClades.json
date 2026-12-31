@@ -14,7 +14,12 @@
     {
       "id": "ultima_clades_play_1",
       "type": "Play",
-      "require": "board.ally.acts_this_turn >= 0",
+      "require": {
+        "any": [
+          "commander.acts_taken_this_turn == 0",
+          "self.acts_since_added_to_hand == 0"
+        ]
+      },
       "run": [
         {
           "action": "negate",
@@ -28,49 +33,29 @@
       ],
       "text": "This card can only be played as your first Act of the turn or as the next Act after it is added to your hand. Negate all effects of all enemy cards, then destroy all enemy cards.",
       "textDisplayOnly": true
-    },
-    {
-      "id": "ultima_clades_play_1",
-      "type": "System",
-      "trigger": "ZoneTransfer",
-      "triggerZoneScope": "self",
-      "triggerFromZone": "ANY",
-      "triggerToZone": "HAND",
-      "triggerBatchMode": "per_card",
-      "zone_move": {
-        "from": "Hand"
-      },
-      "run": [
-        {
-          "action": "set_var",
-          "varScope": "self_card",
-          "varName": "addThis",
-          "varOp": "set",
-          "value": 1
-        }
-      ],
-      "hidden": true,
-      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1odgnmu:747",
+    "abilitiesHash": "7zp85e:464",
     "nodes": [
-      {"id":"n0","kind":"event","data":{"abilityId":"ultima_clades_play_1","category":"Play","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
-      {"id":"n1","kind":"cond_compare","data":{"left":"0","op":">=","right":"0"}},
-      {"id":"n2","kind":"board_data","data":{"field":"board.ally.acts_this_turn"}},
+      {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"ultima_clades_play_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"cond_compare","data":{"left":"0","op":"==","right":"0"}},
+      {"id":"n2","kind":"board_data","data":{"field":"commander.acts_taken_this_turn"}},
       {"id":"n3","kind":"action","data":{"actionType":"negate","target":"enemy_cards","duration":"turn","targetSpec":{"scope":{"side":"enemy","kinds":["card"]},"pick":{"policy":"all"}}}},
       {"id":"n4","kind":"action","data":{"actionType":"destroy","target":"enemy_cards","targetSpec":{"scope":{"side":"enemy","kinds":["card"]},"pick":{"policy":"all"}}}},
-      {"id":"n5","kind":"event","data":{"abilityId":"ultima_clades_play_1","category":"System","trigger":"ZoneTransfer","fromZone":"Hand","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerToZone":"HAND","triggerTransferMethod":"any","triggerTurnOwner":"any","hidden":true}},
-      {"id":"n6","kind":"action","data":{"actionType":"set_var","varName":"addThis"}}
+      {"id":"n5","kind":"board_data","data":{"field":"self.acts_since_added_to_hand"}},
+      {"id":"n6","kind":"cond_compare","data":{"left":"0","op":"==","right":"0"}},
+      {"id":"n7","kind":"cond_logic","data":{"logicOp":"any"}}
     ],
     "edges": [
-      ["n1","boolOut","n0","condIn"],
       ["n2","varOut","n1","leftIn"],
       ["n0","execOut","n3","execIn",1],
       ["n3","execOut","n4","execIn",1],
-      ["n5","execOut","n6","execIn",1]
+      ["n5","varOut","n6","leftIn"],
+      ["n1","boolOut","n7","condIn1"],
+      ["n6","boolOut","n7","condIn2"],
+      ["n7","boolOut","n0","condIn"]
     ]
   },
   "testSuite": {

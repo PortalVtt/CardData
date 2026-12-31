@@ -24,7 +24,12 @@
           "to_zone": "NONE",
           "value": 2,
           "count_mode": "up_to",
-          "up_to": true
+          "up_to": true,
+          "search_pool": {
+            "type": "unit",
+            "group": "Girl Band Rocky",
+            "distinct_by": "name"
+          }
         },
         {
           "action": "deploy",
@@ -55,7 +60,12 @@
           "fromZones": [
             "HAND",
             "SCRAPYARD"
-          ]
+          ],
+          "searchPool": {
+            "type": "unit",
+            "group": "Girl Band Rocky",
+            "distinctBy": "name"
+          }
         }
       ]
     }
@@ -63,21 +73,24 @@
   "effect": "Deploy up to 2 different Girl Band Rocky units from your hand and/or SY. but they have 0 attacks this turn.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "gpjy89:719",
+    "abilitiesHash": "1g6ib13:871",
     "nodes": [
-      {"id":"n0","kind":"event","data":{"abilityId":"main_stage_play_1","category":"Play","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
-      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_2","mode":"search","fromZone":"HAND","fromZones":["HAND","SCRAPYARD"],"amountExpr":2,"countMode":"up_to","costFilterMode":"none","upTo":true}]}},
+      {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"main_stage_play_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":2,"fromZone":"HAND","fromZones":["HAND","SCRAPYARD"],"id":"sec_search_2","mode":"search","countMode":"up_to","costFilterMode":"none","upTo":true}]}},
       {"id":"n2","kind":"filter","data":{"filterOp":"type"}},
       {"id":"n3","kind":"filter","data":{"filterOp":"group","group":"Girl Band Rocky"}},
-      {"id":"n4","kind":"action","data":{"actionType":"deploy","target":"searched_cards","toZone":"BATTLEFIELD","batchArrival":"after_all"}},
-      {"id":"n5","kind":"action","data":{"actionType":"modify_attacks","target":"searched_cards","value":0,"attackOp":"set","count":0}}
+      {"id":"n4","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","target":"searched_cards","batchArrival":"after_all"}},
+      {"id":"n5","kind":"action","data":{"actionType":"modify_attacks","target":"searched_cards","attackOp":"set","value":0,"count":0}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"distinct"}}
     ],
     "edges": [
       ["n0","execOut","n1","execIn",1],
       ["n2","filterOut","n3","filterIn"],
       ["n1","execOut","n4","execIn",1],
       ["n4","targetOut","n5","targetIn"],
-      ["n4","execOut","n5","execIn",1]
+      ["n4","execOut","n5","execIn",1],
+      ["n3","filterOut","n6","filterIn"],
+      ["n6","filterOut","n1","filterIn"]
     ]
   },
   "testSuite": {

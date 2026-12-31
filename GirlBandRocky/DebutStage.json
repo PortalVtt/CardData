@@ -56,9 +56,15 @@
       "id": "debut_stage_reaction_2",
       "type": "Reaction",
       "trigger": "ZoneTransfer",
+      "triggerFilterSide": "ally",
       "triggerZoneScope": "any",
       "triggerFromZone": "BATTLEFIELD",
-      "triggerToZone": "ANY",
+      "triggerToZone": "SCRAPYARD",
+      "triggerToZones": [
+        "SCRAPYARD",
+        "VOID",
+        "DECK"
+      ],
       "triggerBatchMode": "per_batch",
       "triggerFilter": {
         "type": "unit",
@@ -79,7 +85,8 @@
         ]
       },
       "zone_move": {
-        "from": "Reserve"
+        "from": "Reserve",
+        "to": "Scrapyard"
       },
       "run": [
         {
@@ -96,18 +103,18 @@
   "effect": "Place this card to your reserve, then deploy a Girl Band Rocky unit from your Deck, but status become cost 1 1/1 and negate the effects until leave the battlefield. When a allied 1/1 Girl Band Rocky unit leaves the battlefield. Reserve(Scrapyard): Add it to your hand instead.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1d9z2ri:1326",
+    "abilitiesHash": "1fwupme:1421",
     "nodes": [
-      {"id":"n0","kind":"event","data":{"abilityId":"debut_stage_play_1","category":"Play","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
-      {"id":"n1","kind":"action","data":{"actionType":"move_zone","value":1,"fromZone":"SCRAPYARD","toZone":"RESERVE","toSide":"self","costDelta":0}},
-      {"id":"n2","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_3","mode":"search","amountExpr":1,"countMode":"exact","exactCount":true,"filterType":"unit","filterGroup":"Girl Band Rocky","costFilterMode":"none"}]}},
+      {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"debut_stage_play_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","toZone":"RESERVE","toSide":"self","costDelta":0,"value":1}},
+      {"id":"n2","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"filterType":"unit","filterGroup":"Girl Band Rocky","id":"sec_search_3","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
       {"id":"n3","kind":"filter","data":{"filterOp":"type"}},
       {"id":"n4","kind":"filter","data":{"filterOp":"group","group":"Girl Band Rocky"}},
-      {"id":"n5","kind":"action","data":{"actionType":"deploy","target":"searched_cards","toZone":"BATTLEFIELD"}},
+      {"id":"n5","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","target":"searched_cards"}},
       {"id":"n6","kind":"action","data":{"actionType":"set_stat","target":"searched_cards","atk":1,"hp":1,"cost":1,"setAsBase":true}},
       {"id":"n7","kind":"action","data":{"actionType":"negate","target":"searched_cards"}},
-      {"id":"n8","kind":"event","data":{"abilityId":"debut_stage_reaction_2","category":"Reaction","trigger":"ZoneTransfer","fromZone":"Reserve","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerZoneScope":"any","triggerFromZone":"BATTLEFIELD","triggerToZone":"ANY","triggerBatchMode":"per_batch","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerDestroyScope":"any"}},
-      {"id":"n9","kind":"action","data":{"actionType":"move_zone","target":"last_target","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","toSide":"self","costDelta":0}},
+      {"id":"n8","kind":"event","data":{"category":"Reaction","trigger":"ZoneTransfer","triggerZoneScope":"any","triggerFromZone":"BATTLEFIELD","triggerFilterSide":"ally","fromZone":"Reserve","toZone":"Scrapyard","abilityId":"debut_stage_reaction_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerBatchMode":"per_batch","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerDestroyScope":"any","triggerToZones":["SCRAPYARD","VOID","DECK"]}},
+      {"id":"n9","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"last_target","toZone":"HAND","toSide":"self","costDelta":0,"value":1}},
       {"id":"n10","kind":"filter","data":{"filterOp":"stat","statField":"base_atk","statOp":"==","statValue":"1"}},
       {"id":"n11","kind":"filter","data":{"filterOp":"stat","statField":"base_hp","statOp":"==","statValue":"1"}}
     ],
