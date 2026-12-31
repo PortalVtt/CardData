@@ -20,14 +20,29 @@
     {
       "id": "emerald_high_dancer_action_1",
       "type": "Action",
-      "textDisplayOnly": true,
       "pay": {
         "discard": 1,
         "forced": true
       },
+      "ui_steps": [
+        {
+          "id": "sec_search_3",
+          "mode": "search",
+          "title": "Pick Card",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "DECK",
+          "searchPool": {
+            "type": "unit",
+            "name": "High Dancer",
+            "expr": "!contains(target.name, 'Emerald High Dancer')"
+          }
+        }
+      ],
       "run": [
         {
           "action": "search",
+          "step_id": "sec_search_3",
           "from_zone": "DECK",
           "to_zone": "NONE",
           "value": 1,
@@ -35,7 +50,7 @@
             "type": "unit",
             "name": "High Dancer"
           },
-          "filter": "contains(name, 'High Dancer') and type == 'UNIT' and name != 'Emerald High Dancer'"
+          "filter": "!contains(target.name, 'Emerald High Dancer')"
         },
         {
           "action": "move_zone",
@@ -44,406 +59,166 @@
           "to_side": "self"
         }
       ],
-      "text": "Card(1): Add a unit named \"High Dancer\" that isn't Emerald High Dancer from your Deck to your hand."
+      "text": "Card(1): Add a unit named \"High Dancer\" that isn't Emerald High Dancer from your Deck to your hand.",
+      "textDisplayOnly": true
     },
     {
       "id": "emerald_high_dancer_reaction_2",
       "type": "Reaction",
       "trigger": "ActionActivated",
-      "textDisplayOnly": true,
       "require": "commander.actions_this_turn == 2",
       "run": [
         {
           "action": "buff",
-          "target": "all_allies",
+          "target": {
+            "select": "all_allies",
+            "where": "target.type == 'UNIT'",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          },
           "atk": 1,
           "hp": 0,
           "permanent": true
         }
       ],
-      "text": "When your effect of (Action) is activated a 2nd time this turn, all allied units gain +1/+0 (Passive) When a unit named \"High Dancer\" is deployed, if you have 3 allied \"High Dancer\" units with different names on the battlefield (except High Dancer God). You can void them and then Create a High Dancer God. Deploy it."
+      "no_prompt": true,
+      "text": "When your effect of (Action) is activated a 2nd time this turn, all allied units gain +1/+0.",
+      "textDisplayOnly": true
     },
     {
       "id": "emerald_high_dancer_passive_3",
       "type": "Passive",
       "trigger": "Deploy",
-      "textDisplayOnly": true,
-      "require": "ally_distinct_names_count('High Dancer', 'High Dancer God') >= 3",
+      "triggerFilterType": "unit",
+      "require": {
+        "all": [
+          "ally_distinct_names_count('High Dancer', 'High Dancer God') >= 3",
+          "deployed_card.instanceId == source.instanceId"
+        ]
+      },
+      "ui_steps": [
+        {
+          "id": "emerald_high_dancer_passive_3_ask",
+          "mode": "confirm",
+          "prompt": "Void 3 High Dancers with different names, then create High Dancer God and deploy it?"
+        }
+      ],
       "run": [
         {
-          "for_each": {
-            "select": "all_allies",
-            "where": "contains(target.name, 'High Dancer') and target.name != 'High Dancer God'",
-            "distinct_by": "name",
-            "limit": 3
-          },
-          "run": [
+          "if": "context.confirmed == 1",
+          "then": [
             {
-              "action": "move_zone",
-              "target": "target",
-              "to_zone": "VOID",
-              "to_side": "self"
+              "for_each": {
+                "select": "all_allies",
+                "where": "contains(target.name, 'High Dancer') and target.name != 'High Dancer God'",
+                "distinct_by": "name",
+                "limit": 3
+              },
+              "run": [
+                {
+                  "action": "move_zone",
+                  "target": "target",
+                  "to_zone": "VOID",
+                  "to_side": "self"
+                }
+              ]
+            },
+            {
+              "action": "create_token",
+              "card_id": "High Dancer God",
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "deploy",
+              "target": "created_cards",
+              "to_zone": "BATTLEFIELD",
+              "soft_deploy": false
             }
           ]
-        },
-        {
-          "action": "create_token",
-          "card_id": "High Dancer God",
-          "to_zone": "NONE",
-          "value": 1
-        },
-        {
-          "action": "deploy",
-          "target": "created_cards",
-          "to_zone": "BATTLEFIELD",
-          "soft_deploy": false
         }
       ],
       "text": "When a unit named \"High Dancer\" is deployed, if you have 3 allied \"High Dancer\" units with different names on the battlefield (except High Dancer God). You can void them and then Create a High Dancer God. Deploy it.",
-      "triggerFilterType": "unit"
-    },
-    {
-      "id": "emerald_high_dancer_action_4",
-      "type": "Action",
-      "textDisplayOnly": true,
-      "text": "is activated a 2nd time this turn, all allied units gain +1/+0"
+      "textDisplayOnly": true
     }
   ],
+  "effect": "Card(1): Add a unit named \"High Dancer\" that isn't Emerald High Dancer from your Deck to your hand. When your effect of (Action) is activated a 2nd time this turn, all allied units gain +1/+0 (Passive) When a unit named \"High Dancer\" is deployed, if you have 3 allied \"High Dancer\" units with different names on the battlefield (except High Dancer God). You can void them and then Create a High Dancer God. Deploy it.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1ylot90:1781",
+    "abilitiesHash": "h7b079:2392",
     "nodes": [
-      {
-        "id": "event_mxil7akv_13082",
-        "kind": "event",
-        "x": 32,
-        "y": 48,
-        "data": {
-          "abilityId": "emerald_high_dancer_action_1",
-          "category": "Action",
-          "text": "Card(1): Add a unit named \"High Dancer\" that isn't Emerald High Dancer from your Deck to your hand."
-        }
-      },
-      {
-        "id": "pay_mxil7akv_13083",
-        "kind": "pay",
-        "x": 416,
-        "y": 96,
-        "data": {
-          "costType": "discard",
-          "amount": 1
-        }
-      },
-      {
-        "id": "action_mxil7akv_13085",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "filter": "contains(name, 'High Dancer') and type == 'UNIT' and name != 'Emerald High Dancer'",
-          "poolType": "unit",
-          "poolNameContains": "High Dancer",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxil7akv_13087",
-        "kind": "action",
-        "x": 1184,
-        "y": 112,
-        "data": {
-          "actionType": "move_zone",
-          "target": "searched_cards",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "event_mxil7akv_13090",
-        "kind": "event",
-        "x": 32,
-        "y": 512,
-        "data": {
-          "abilityId": "emerald_high_dancer_reaction_2",
-          "category": "Reaction",
-          "trigger": "ActionActivated",
-          "text": "When your effect of",
-          "minActivationsThisTurn": 2
-        }
-      },
-      {
-        "id": "control_if_mxil7akv_13091",
-        "kind": "control_if",
-        "x": 800,
-        "y": 752,
-        "data": {
-          "condition": "commander.actions_this_turn >= 2",
-          "isRequireGate": true
-        }
-      },
-      {
-        "id": "cond_compare_mxil7akv_13093",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 912,
-        "data": {
-          "left": "0",
-          "op": "==",
-          "right": "2"
-        }
-      },
-      {
-        "id": "board_data_mxil7akv_13095",
-        "kind": "board_data",
-        "x": 32,
-        "y": 928,
-        "data": {
-          "field": "commander.actions_this_turn"
-        }
-      },
-      {
-        "id": "action_mxil7akv_13097",
-        "kind": "action",
-        "x": 1184,
-        "y": 672,
-        "data": {
-          "actionType": "buff",
-          "target": "all_allies",
-          "atk": 1,
-          "hp": 0,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxil7akv_13099",
-        "kind": "event",
-        "x": 32,
-        "y": 1168,
-        "data": {
-          "abilityId": "emerald_high_dancer_passive_3",
-          "category": "Passive",
-          "trigger": "Deploy",
-          "triggerFilterType": "unit",
-          "text": "When a unit named \"High Dancer\" is deployed, if you have 3 allied \"High Dancer\" units with different names on the battlefield (except High Dancer God). You can void them and then Create a High Dancer God. Deploy it."
-        }
-      },
-      {
-        "id": "control_if_mxil7akv_13100",
-        "kind": "control_if",
-        "x": 416,
-        "y": 1504,
-        "data": {
-          "condition": "ally_distinct_names_count('High Dancer', 'High Dancer God') >= 3",
-          "isRequireGate": true
-        }
-      },
-      {
-        "id": "cond_check_mxil7akv_13102",
-        "kind": "cond_check",
-        "x": 32,
-        "y": 1712,
-        "data": {
-          "checkKind": "ally_distinct_names_count",
-          "param1": "High Dancer",
-          "param2": "High Dancer God",
-          "count": 3
-        }
-      },
-      {
-        "id": "control_loop_mxil7akv_13104",
-        "kind": "control_loop",
-        "x": 800,
-        "y": 1488,
-        "data": {
-          "loopType": "for_each",
-          "countOrExpr": "1",
-          "where": "contains(target.name, 'High Dancer') and target.name != 'High Dancer God'",
-          "distinctBy": "name",
-          "limit": 3
-        }
-      },
-      {
-        "id": "action_mxil7akv_13106",
-        "kind": "action",
-        "x": 1184,
-        "y": 1792,
-        "data": {
-          "actionType": "move_zone",
-          "target": "target",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "VOID",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "action_mxil7akv_13108",
-        "kind": "action",
-        "x": 1184,
-        "y": 1456,
-        "data": {
-          "actionType": "create_token",
-          "value": 1,
-          "cardId": "High Dancer God",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxil7akv_13110",
-        "kind": "action",
-        "x": 1568,
-        "y": 1440,
-        "data": {
-          "actionType": "deploy",
-          "target": "created_cards",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxil7akv_13113",
-        "kind": "event",
-        "x": 32,
-        "y": 2064,
-        "data": {
-          "abilityId": "emerald_high_dancer_action_4",
-          "category": "Action",
-          "text": "is activated a 2nd time this turn, all allied units gain +1/+0"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Action","abilityId":"emerald_high_dancer_action_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"pay","data":{"costType":"discard","amount":1}},
+      {"id":"n2","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"filterType":"unit","filterName":"High Dancer","id":"sec_search_3","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none","filter":"contains(name, 'High Dancer') and type == 'UNIT' and name != 'Emerald High Dancer'"}]}},
+      {"id":"n3","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n4","kind":"filter","data":{"filterOp":"name","nameMode":"name_contains","nameText":"High Dancer"}},
+      {"id":"n5","kind":"filter","data":{"filterOp":"name","nameMode":"name_not_contains","nameText":"Emerald High Dancer"}},
+      {"id":"n6","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"HAND","toSide":"self","costDelta":0,"value":1}},
+      {"id":"n7","kind":"event","data":{"category":"Reaction","trigger":"ActionActivated","abilityId":"emerald_high_dancer_reaction_2","noPrompt":true,"triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","minActivationsThisTurn":2,"useRequirePin":true}},
+      {"id":"n8","kind":"cond_compare","data":{"left":"0","op":"==","right":"2"}},
+      {"id":"n9","kind":"board_data","data":{"field":"commander.actions_this_turn"}},
+      {"id":"n10","kind":"action","data":{"actionType":"buff","target":"all_allies","atk":1,"hp":0,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}},
+      {"id":"n11","kind":"event","data":{"category":"Passive","trigger":"Deploy","triggerFilterType":"unit","abilityId":"emerald_high_dancer_passive_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n12","kind":"ui_modal","data":{"modalAction":"open","sections":[{"prompt":"Void 3 High Dancers with different names, then create High Dancer God and deploy it?","id":"emerald_high_dancer_passive_3_ask","mode":"confirm","target":"any_enemy","costFilterMode":"none"}]}},
+      {"id":"n13","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"n14","kind":"cond_check","data":{"checkKind":"ally_distinct_names_count","param1":"High Dancer","param2":"High Dancer God","count":3}},
+      {"id":"n15","kind":"cond_compare","data":{"left":"0","op":"==","right":"0"}},
+      {"id":"n16","kind":"board_data","data":{"field":"deployed_card.instanceId"}},
+      {"id":"n17","kind":"board_data","data":{"field":"source.instanceId"}},
+      {"id":"n18","kind":"control_if","data":{"condition":"context.confirmed == 1"}},
+      {"id":"n19","kind":"cond_compare","data":{"left":"0","op":"==","right":"1"}},
+      {"id":"n20","kind":"board_data","data":{"field":"context.confirmed"}},
+      {"id":"n21","kind":"control_loop","data":{"loopType":"for_each","countOrExpr":"1","where":"contains(target.name, 'High Dancer') and target.name != 'High Dancer God'","distinctBy":"name","limit":3}},
+      {"id":"n22","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"target","toZone":"VOID","toSide":"self","costDelta":0,"value":1}},
+      {"id":"n23","kind":"action","data":{"actionType":"create_token","cardId":"High Dancer God","poolSize":"","value":1,"intoMode":"card"}},
+      {"id":"n24","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","target":"created_cards"}}
     ],
     "edges": [
-      {
-        "from": "event_mxil7akv_13082",
-        "fp": "execOut",
-        "to": "pay_mxil7akv_13083",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "pay_mxil7akv_13083",
-        "fp": "execOut",
-        "to": "action_mxil7akv_13085",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxil7akv_13085",
-        "fp": "execOut",
-        "to": "action_mxil7akv_13087",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxil7akv_13085",
-        "fp": "targetOut",
-        "to": "action_mxil7akv_13087",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxil7akv_13090",
-        "fp": "execOut",
-        "to": "control_if_mxil7akv_13091",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxil7akv_13093",
-        "fp": "boolOut",
-        "to": "control_if_mxil7akv_13091",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_mxil7akv_13095",
-        "fp": "varOut",
-        "to": "cond_compare_mxil7akv_13093",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_mxil7akv_13091",
-        "fp": "thenOut",
-        "to": "action_mxil7akv_13097",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxil7akv_13099",
-        "fp": "execOut",
-        "to": "control_if_mxil7akv_13100",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_check_mxil7akv_13102",
-        "fp": "boolOut",
-        "to": "control_if_mxil7akv_13100",
-        "tp": "condIn"
-      },
-      {
-        "from": "control_if_mxil7akv_13100",
-        "fp": "thenOut",
-        "to": "control_loop_mxil7akv_13104",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "control_loop_mxil7akv_13104",
-        "fp": "bodyOut",
-        "to": "action_mxil7akv_13106",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "control_loop_mxil7akv_13104",
-        "fp": "nextOut",
-        "to": "action_mxil7akv_13108",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxil7akv_13108",
-        "fp": "execOut",
-        "to": "action_mxil7akv_13110",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxil7akv_13108",
-        "fp": "targetOut",
-        "to": "action_mxil7akv_13110",
-        "tp": "targetIn"
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n1","execOut","n2","execIn",1],
+      ["n3","filterOut","n4","filterIn"],
+      ["n4","filterOut","n5","filterIn"],
+      ["n5","filterOut","n2","filterIn"],
+      ["n2","execOut","n6","execIn",1],
+      ["n2","targetOut","n6","targetIn"],
+      ["n8","boolOut","n7","condIn"],
+      ["n9","varOut","n8","leftIn"],
+      ["n7","execOut","n10","execIn",1],
+      ["n11","execOut","n12","execIn",1],
+      ["n13","boolOut","n11","condIn"],
+      ["n14","boolOut","n13","condIn1"],
+      ["n15","boolOut","n13","condIn2"],
+      ["n16","varOut","n15","leftIn"],
+      ["n17","varOut","n15","rightIn"],
+      ["n12","execOut","n18","execIn",1],
+      ["n19","boolOut","n18","condIn"],
+      ["n20","varOut","n19","leftIn"],
+      ["n18","thenOut","n21","execIn",1],
+      ["n21","bodyOut","n22","execIn",1],
+      ["n21","nextOut","n23","execIn",1],
+      ["n23","execOut","n24","execIn",1],
+      ["n23","targetOut","n24","targetIn"]
     ]
   },
-  "effect": "Card(1): Add a unit named \"High Dancer\" that isn't Emerald High Dancer from your Deck to your hand. When your effect of (Action) is activated a 2nd time this turn, all allied units gain +1/+0 (Passive) When a unit named \"High Dancer\" is deployed, if you have 3 allied \"High Dancer\" units with different names on the battlefield (except High Dancer God). You can void them and then Create a High Dancer God. Deploy it."
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Wooden Wall"}},"p":{"hp":20,"g":4,"h":["Ruby High Dancer","Topaz High Dancer","Trainee Warrior"],"rs":["Knight"],"sy":["Ruby High Dancer","Topaz High Dancer"],"d":["Ruby High Dancer","Topaz High Dancer"]},"e":{"hp":25},"in":{"og":1,"ps":[0]}}
+  }
 }

@@ -12,80 +12,157 @@
     {
       "id": "yomigaeri_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
-      "run": [
+      "require": {
+        "any": [
+          "zone_extract('self', 'BATTLEFIELD', 'count', 'type=UNIT') >= 1",
+          "zone_extract('self', 'SCRAPYARD', 'count', 'group=Kouken;type=unit;exact_cost=3') >= 1"
+        ]
+      },
+      "ui_steps": [
         {
-          "action": "choice",
-          "prompt": "Activate 1 of the following effects:",
-          "pick_count": 1,
+          "id": "yomigaeri_choice",
+          "mode": "choice",
           "options": [
             {
-              "label": "Add cost 3 Kouken unit from SY to hand",
-              "run": [
-                {
-                  "action": "search",
-                  "from_zone": "SCRAPYARD",
-                  "to_zone": "HAND",
-                  "value": 1,
-                  "search_pool": {
-                    "group": "Kouken",
-                    "type": "unit",
-                    "min_cost": 3,
-                    "max_cost": 3
-                  }
-                }
-              ]
+              "index": 0,
+              "label": "Add a Kouken unit that costs 3 from your SY to your hand. Cost(2) Deploy it instead.",
+              "condition": "zone_extract('self', 'SCRAPYARD', 'count', 'group=Kouken;type=unit;exact_cost=3') >= 1"
             },
             {
-              "label": "Cost(2): Deploy cost 3 Kouken unit from SY",
-              "run": [
+              "index": 1,
+              "label": "Target an allied unit, it gains +0 +1, and heal its 3 HP",
+              "condition": "zone_extract('self', 'BATTLEFIELD', 'count', 'type=UNIT') >= 1"
+            }
+          ]
+        }
+      ],
+      "run": [
+        {
+          "if": "context.choice_index == 0",
+          "then": [
+            {
+              "action": "search",
+              "step_id": "sec_mybh3qrb_0_mko",
+              "from_zone": "SCRAPYARD",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "type": "unit",
+                "group": "Kouken",
+                "rules": [
+                  {
+                    "kind": "stat",
+                    "field": "cost",
+                    "op": "==",
+                    "value": 3
+                  }
+                ]
+              }
+            },
+            {
+              "if": "commander.unused_dice_count >= 2",
+              "then": [
                 {
-                  "action": "pay_cost",
-                  "cost_type": "regular",
-                  "value": 2
+                  "action": "open_ui_modal",
+                  "modalId": "ui_modal_mybh8jbs_1613",
+                  "uiSteps": [
+                    {
+                      "id": "sec_mybh8pbu_0_rar",
+                      "mode": "pay",
+                      "canSkip": true,
+                      "optional": true,
+                      "costType": "X",
+                      "amountExpr": 2
+                    }
+                  ],
+                  "midChain": true
                 },
                 {
-                  "if": "context.pay_passed == 1",
+                  "action": "pay_cost",
+                  "cost_type": "cost",
+                  "value": 2,
+                  "optional": true,
+                  "fromUiModal": true
+                },
+                {
+                  "if": "context.pay_passed >= 1",
                   "then": [
-                    {
-                      "action": "search",
-                      "from_zone": "SCRAPYARD",
-                      "to_zone": "NONE",
-                      "value": 1,
-                      "search_pool": {
-                        "group": "Kouken",
-                        "type": "unit",
-                        "min_cost": 3,
-                        "max_cost": 3
-                      }
-                    },
                     {
                       "action": "deploy",
                       "target": "searched_cards",
                       "to_zone": "BATTLEFIELD",
                       "soft_deploy": false
                     }
+                  ],
+                  "else": [
+                    {
+                      "action": "move_zone",
+                      "target": "searched_cards",
+                      "to_zone": "HAND"
+                    }
                   ]
                 }
+              ],
+              "else": [
+                {
+                  "action": "move_zone",
+                  "target": "searched_cards",
+                  "to_zone": "HAND"
+                }
               ]
-            },
+            }
+          ],
+          "else": [
             {
-              "label": "Allied unit gains +0/+1 and heals 3 HP",
-              "run": [
+              "if": "context.choice_index == 1",
+              "then": [
+                {
+                  "action": "open_ui_modal",
+                  "modalId": "ui_modal_mybhagvn_1755",
+                  "uiSteps": [
+                    {
+                      "id": "sec_mybhaks4_0_87h",
+                      "mode": "target",
+                      "exactCount": true,
+                      "targetSelector": {
+                        "select": "any_ally",
+                        "where": "target.type == 'UNIT'",
+                        "pick_policy": "player",
+                        "target_spec": {
+                          "scope": {
+                            "side": "ally",
+                            "kinds": [
+                              "unit"
+                            ],
+                            "zones": [
+                              "board"
+                            ]
+                          },
+                          "lane": {
+                            "kind": "any"
+                          },
+                          "filter": {},
+                          "pick": {
+                            "policy": "player",
+                            "count": 1
+                          },
+                          "order": {}
+                        }
+                      }
+                    }
+                  ],
+                  "midChain": true
+                },
                 {
                   "action": "buff",
-                  "target": {
-                    "select": "any_ally",
-                    "type": "unit",
-                    "pick_policy": "player"
-                  },
+                  "target": "target",
                   "atk": 0,
                   "hp": 1,
                   "permanent": true
                 },
                 {
                   "action": "heal",
-                  "target": "last_target",
+                  "target": "target",
                   "value": 3
                 }
               ]
@@ -93,8 +170,70 @@
           ]
         }
       ],
-      "text": "Activate 1 of the following effects. - Target a Kouken unit that costs 3 in your SY, add it to your hand. Cost(2): Deploy it instead. - Target an allied unit, it gains +0/+1, and heals its 3 HP."
+      "text": "Activate 1 of the following effects. - Target a Kouken unit that costs 3 in your SY, add it to your hand. Cost(2): Deploy it instead. - Target an allied unit, it gains +0/+1, and heals its 3 HP.",
+      "textDisplayOnly": true
     }
   ],
-  "effect": "Activate 1 of the following effects. - Target a Kouken unit that costs 3 in your SY, add it to your hand. Cost(2): Deploy it instead. - Target an allied unit, it gains +0/+1, and heals its 3 HP."
+  "effect": "Activate 1 of the following effects. - Target a Kouken unit that costs 3 in your SY, add it to your hand. Cost(2): Deploy it instead. - Target an allied unit, it gains +0/+1, and heals its 3 HP.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "e070pe:2316",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"yomigaeri_play_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","sections":[{"optionLabels":["Add a Kouken unit that costs 3 from your SY to your hand. Cost(2) Deploy it instead.","Target an allied unit, it gains +0 +1, and heal its 3 HP"],"id":"yomigaeri_choice","mode":"choice","target":"any_enemy","costFilterMode":"none","exactCount":true,"minPick":1}]}},
+      {"id":"n2","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n3","kind":"filter","data":{"filterOp":"group","group":"Kouken"}},
+      {"id":"n4","kind":"filter","data":{"filterOp":"stat","statField":"cost","statOp":"==","statCompareMode":"value","statRhsField":"base_cost","statValue":"3"}},
+      {"id":"n5","kind":"zone_read"},
+      {"id":"n6","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n7","kind":"zone_read","data":{"zone":"BATTLEFIELD","filterType":"UNIT","zones":["BATTLEFIELD"]}},
+      {"id":"n8","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n9","kind":"cond_logic","data":{"logicOp":"any"}},
+      {"id":"n10","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"id":"sec_mybh3qrb_0_mko","mode":"search"}]}},
+      {"id":"n11","kind":"control_if"},
+      {"id":"n12","kind":"cond_compare","data":{"op":">=","right":"2"}},
+      {"id":"n13","kind":"board_data","data":{"field":"commander.unused_dice_count"}},
+      {"id":"ui_modal_mybh8jbs_1613","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":"2","id":"sec_mybh8pbu_0_rar","mode":"pay"}],"canSkip":true}},
+      {"id":"n14","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD"}},
+      {"id":"n15","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}},
+      {"id":"n16","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}},
+      {"id":"ui_modal_mybhagvn_1755","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_mybhaks4_0_87h","mode":"target","target":"any_ally","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"player","count":1}}}]}},
+      {"id":"n17","kind":"action","data":{"actionType":"buff","hp":"1"}},
+      {"id":"n18","kind":"action","data":{"actionType":"heal","value":"3"}}
+    ],
+    "edges": [
+      ["n2","filterOut","n3","filterIn"],
+      ["n0","execOut","n1","execIn",1],
+      ["n3","filterOut","n4","filterIn"],
+      ["n4","filterOut","n5","filterIn"],
+      ["n5","varOut","n6","leftIn"],
+      ["n6","boolOut","n1","optCondIn1"],
+      ["n7","varOut","n8","leftIn"],
+      ["n8","boolOut","n1","optCondIn2"],
+      ["n8","boolOut","n9","condIn1"],
+      ["n6","boolOut","n9","condIn2"],
+      ["n9","boolOut","n0","condIn"],
+      ["n1","optOut1","n10","execIn",1],
+      ["n4","filterOut","n10","filterIn"],
+      ["n10","execOut","n11","execIn",1],
+      ["n12","boolOut","n11","condIn"],
+      ["n13","varOut","n12","leftIn"],
+      ["n11","thenOut","ui_modal_mybh8jbs_1613","execIn",1],
+      ["ui_modal_mybh8jbs_1613","execOut","n14","execIn",1],
+      ["n10","targetOut","n14","targetIn"],
+      ["ui_modal_mybh8jbs_1613","skipOut","n15","execIn",1],
+      ["n11","elseOut","n16","execIn",1],
+      ["n10","targetOut","n16","targetIn"],
+      ["n10","targetOut","n15","targetIn"],
+      ["n1","optOut2","ui_modal_mybhagvn_1755","execIn",1],
+      ["ui_modal_mybhagvn_1755","execOut","n17","execIn",1],
+      ["ui_modal_mybhagvn_1755","targetOut","n17","targetIn"],
+      ["n17","execOut","n18","execIn",1],
+      ["ui_modal_mybhagvn_1755","targetOut","n18","targetIn"]
+    ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"hand","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Soul of the Crimson Sword"}},"p":{"hp":20,"g":4,"h":["Soul of the Crimson Sword","Kureha Akagi","Trainee Warrior"],"rs":["Soul of the Crimson Sword","Kureha Akagi"],"sy":["Soul of the Crimson Sword","Kureha Akagi"],"d":["Soul of the Crimson Sword","Kureha Akagi"]},"e":{"hp":25},"in":{"og":1,"ch":[0],"ps":[0],"ep":1}}
+  }
 }

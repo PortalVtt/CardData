@@ -16,11 +16,20 @@
     {
       "id": "kureha_akagi_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "pay": {
         "cost": 1,
         "optional": true
       },
+      "ui_steps": [
+        {
+          "id": "sec_myb7gczk_0_c06",
+          "mode": "pay",
+          "canSkip": true,
+          "optional": true,
+          "costType": "X",
+          "amountExpr": 1
+        }
+      ],
       "run": [
         {
           "action": "buff",
@@ -30,7 +39,7 @@
           "permanent": true
         },
         {
-          "if": "self.deployed_by_effect",
+          "if": "target_count('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"provenance\",\"field\":\"deployed_by\",\"mode\":\"any_effect\"}]}') >= 1",
           "then": [
             {
               "action": "recover_die",
@@ -39,43 +48,147 @@
           ]
         }
       ],
-      "text": "Cost(1): Gain +1/+1, then if this card is deployed by another card effect, recover 1 dice."
+      "text": "Cost(1): Gain +1/+1, then if this card is deployed by another card effect, recover 1 dice.",
+      "textDisplayOnly": true
     },
     {
       "id": "kureha_akagi_reaction_2",
       "type": "Reaction",
       "trigger": "Strike(After)",
-      "require": "enemy_in_lane.hp > 0 and enemy_in_lane.hp <= self.atk",
+      "strikeRole": "strike_or_back",
+      "require": {
+        "all": [
+          "enemy_in_lane.hp > 0",
+          "enemy_in_lane.hp <= source.atk"
+        ]
+      },
       "run": [
         {
           "action": "destroy",
-          "target": "enemy_in_lane"
+          "target": {
+            "select": "all_enemies",
+            "lane_filter": [
+              {
+                "kind": "same_lane"
+              }
+            ],
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit",
+                  "building"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "relative_slots"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          }
         }
       ],
-      "text": "Strike(After): If the HP of an enemy card in this lane is equal to or less than this card's ATK, destroy it."
+      "no_prompt": true,
+      "text": "Strike(After): If the HP of an enemy card in this lane is equal to or less than this card's ATK, destroy it.",
+      "textDisplayOnly": true
     },
     {
       "id": "kureha_akagi_passive_3",
       "type": "Passive",
       "trigger": "CardDestroyed",
-      "run": [
+      "triggerFilterSide": "enemy",
+      "triggerDestroyScope": "any",
+      "triggerDestroyCause": "effect",
+      "triggerDestroySourceSide": "self",
+      "ui_steps": [
         {
-          "action": "search",
-          "from_zone": "DECK",
-          "to_zone": "HAND",
-          "value": 1,
-          "search_pool": {
-            "group": "Kouken",
-            "type": "support"
+          "id": "sec_search_18",
+          "mode": "search",
+          "title": "Pick Card",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "DECK",
+          "searchPool": {
+            "type": "support",
+            "group": "Kouken"
           }
         }
       ],
+      "run": [
+        {
+          "action": "search",
+          "step_id": "sec_search_18",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "support",
+            "group": "Kouken"
+          }
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
+        }
+      ],
       "text": "Whenever the enemy card is destroyed by this card effect, add a Kouken support from your Deck to your hand.",
-      "triggerDestroyScope": "any",
-      "triggerDestroyCause": "effect",
-      "triggerFilterSide": "enemy",
-      "triggerCausedByMode": "this_card"
+      "textDisplayOnly": true
     }
   ],
-  "effect": "Cost(1): Gain +1/+1, then if this card is deployed by another card effect, recover 1 dice. Strike(After): If the HP of an enemy card in this lane is equal to or less than this card's ATK, destroy it. Whenever the enemy card is destroyed by this card effect, add a Kouken support from your Deck to your hand."
+  "effect": "Cost(1): Gain +1/+1, then if this card is deployed by another card effect, recover 1 dice. Strike(After): If the HP of an enemy card in this lane is equal to or less than this card's ATK, destroy it. Whenever the enemy card is destroyed by this card effect, add a Kouken support from your Deck to your hand.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "eussxc:2092",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"kureha_akagi_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"id":"sec_myb7gczk_0_c06","mode":"pay","target":"any_enemy","costFilterMode":"none"}],"canSkip":true}},
+      {"id":"n2","kind":"action","data":{"actionType":"buff","atk":1,"hp":1}},
+      {"id":"n3","kind":"control_if","data":{"condition":"target_count('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"provenance\",\"field\":\"deployed_by\",\"mode\":\"any_effect\"}]}') >= 1"}},
+      {"id":"n4","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
+      {"id":"n5","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"provenance","provField":"deployed_by","provMode":"any_effect"}},
+      {"id":"n7","kind":"action","data":{"actionType":"recover_die","recoverMode":"recover_used"}},
+      {"id":"n8","kind":"event","data":{"category":"Reaction","trigger":"Strike(After)","abilityId":"kureha_akagi_reaction_2","noPrompt":true,"triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","strikeRole":"strike_or_back","triggerStrikeScope":"self","useRequirePin":true}},
+      {"id":"n9","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"n10","kind":"cond_compare","data":{"left":"0","op":">","right":"0"}},
+      {"id":"n11","kind":"cond_compare","data":{"left":"0","right":"0"}},
+      {"id":"n12","kind":"board_data","data":{"field":"enemy_in_lane.hp"}},
+      {"id":"n13","kind":"board_data","data":{"field":"source.atk"}},
+      {"id":"n14","kind":"action","data":{"actionType":"destroy","target":"all_enemies","targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"lane":{"kind":"relative_slots"},"pick":{"policy":"all"}}}},
+      {"id":"n15","kind":"event","data":{"category":"Passive","trigger":"CardDestroyed","triggerDestroyCause":"effect","triggerDestroySourceSide":"self","triggerFilterSide":"enemy","abilityId":"kureha_akagi_passive_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n16","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"filterType":"support","filterGroup":"Kouken","id":"sec_search_18","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"n17","kind":"filter","data":{"filterOp":"type","cardType":"support"}},
+      {"id":"n18","kind":"filter","data":{"filterOp":"group","group":"Kouken"}},
+      {"id":"n19","kind":"action","data":{"actionType":"move_zone","fromZone":"DECK","toZone":"HAND"}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n1","execOut","n2","execIn",1],
+      ["n2","execOut","n3","execIn",1],
+      ["n5","targetOut","n6","targetIn"],
+      ["n6","targetOut","n4","targetIn"],
+      ["n4","boolOut","n3","condIn"],
+      ["n3","thenOut","n7","execIn",1],
+      ["n9","boolOut","n8","condIn"],
+      ["n10","boolOut","n9","condIn1"],
+      ["n11","boolOut","n9","condIn2"],
+      ["n12","varOut","n11","leftIn"],
+      ["n13","varOut","n11","rightIn"],
+      ["n8","execOut","n14","execIn",1],
+      ["n15","execOut","n16","execIn",1],
+      ["n17","filterOut","n18","filterIn"],
+      ["n18","filterOut","n16","filterIn"],
+      ["n16","execOut","n19","execIn",1],
+      ["n16","targetOut","n19","targetIn"],
+      ["n12","varOut","n10","leftIn"]
+    ]
+  }
 }

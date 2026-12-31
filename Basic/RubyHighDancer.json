@@ -21,65 +21,120 @@
       "id": "ruby_high_dancer_reaction_1",
       "type": "Reaction",
       "trigger": "DemiseActivated",
-      "textDisplayOnly": true,
       "require": "commander.demises_this_turn == 2",
       "run": [
         {
           "action": "buff",
-          "target": "all_allies",
+          "target": {
+            "select": "all_allies",
+            "where": "target.type == 'UNIT'",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          },
           "atk": 1,
           "hp": 1,
           "permanent": true
         }
       ],
-      "text": "When your effect of (Demise) is activated a 2rd time this turn, all allied units gain +1/+1 (Passive) When a unit named \"High Dancer\" is deployed, if you have 3 allied \"High Dancer\" units with different names on the battlefield (except High Dancer God). You can void them and then Create a High Dancer God. Deploy it."
+      "no_prompt": true,
+      "text": "When your effect of (Demise) is activated a 2nd time this turn, all allied units gain +1/+1.",
+      "textDisplayOnly": true
     },
     {
       "id": "ruby_high_dancer_passive_2",
       "type": "Passive",
       "trigger": "Deploy",
-      "textDisplayOnly": true,
-      "require": "ally_distinct_names_count('High Dancer', 'High Dancer God') >= 3",
+      "triggerFilterType": "unit",
+      "require": {
+        "all": [
+          "ally_distinct_names_count('High Dancer', 'High Dancer God') >= 3",
+          "deployed_card.instanceId == source.instanceId"
+        ]
+      },
+      "ui_steps": [
+        {
+          "id": "ruby_high_dancer_passive_2_ask",
+          "mode": "confirm",
+          "prompt": "Void 3 High Dancers with different names, then create High Dancer God and deploy it?"
+        }
+      ],
       "run": [
         {
-          "for_each": {
-            "select": "all_allies",
-            "where": "contains(target.name, 'High Dancer') and target.name != 'High Dancer God'",
-            "distinct_by": "name",
-            "limit": 3
-          },
-          "run": [
+          "if": "context.confirmed == 1",
+          "then": [
             {
-              "action": "move_zone",
-              "target": "target",
-              "to_zone": "VOID",
-              "to_side": "self"
+              "for_each": {
+                "select": "all_allies",
+                "where": "contains(target.name, 'High Dancer') and target.name != 'High Dancer God'",
+                "distinct_by": "name",
+                "limit": 3
+              },
+              "run": [
+                {
+                  "action": "move_zone",
+                  "target": "target",
+                  "to_zone": "VOID",
+                  "to_side": "self"
+                }
+              ]
+            },
+            {
+              "action": "create_token",
+              "card_id": "High Dancer God",
+              "to_zone": "NONE",
+              "value": 1
+            },
+            {
+              "action": "deploy",
+              "target": "created_cards",
+              "to_zone": "BATTLEFIELD",
+              "soft_deploy": false
             }
           ]
-        },
-        {
-          "action": "create_token",
-          "card_id": "High Dancer God",
-          "to_zone": "NONE",
-          "value": 1
-        },
-        {
-          "action": "deploy",
-          "target": "created_cards",
-          "to_zone": "BATTLEFIELD",
-          "soft_deploy": false
         }
       ],
       "text": "When a unit named \"High Dancer\" is deployed, if you have 3 allied \"High Dancer\" units with different names on the battlefield (except High Dancer God). You can void them and then Create a High Dancer God. Deploy it.",
-      "triggerFilterType": "unit"
+      "textDisplayOnly": true
     },
     {
       "id": "ruby_high_dancer_demise_3",
       "type": "Demise",
-      "textDisplayOnly": true,
+      "ui_steps": [
+        {
+          "id": "sec_search_20",
+          "mode": "search",
+          "title": "Pick Card",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "DECK",
+          "searchPool": {
+            "type": "unit",
+            "name": "High Dancer",
+            "expr": "!contains(target.name, 'Ruby High Dancer')"
+          }
+        }
+      ],
       "run": [
         {
           "action": "search",
+          "step_id": "sec_search_20",
           "from_zone": "DECK",
           "to_zone": "NONE",
           "value": 1,
@@ -87,7 +142,7 @@
             "type": "unit",
             "name": "High Dancer"
           },
-          "filter": "contains(name, 'High Dancer') and type == 'UNIT' and name != 'Ruby High Dancer'"
+          "filter": "!contains(target.name, 'Ruby High Dancer')"
         },
         {
           "action": "move_zone",
@@ -96,333 +151,68 @@
           "to_side": "self"
         }
       ],
-      "text": "Add a unit named \"High Dancer\" that isn't Ruby High Dancer from your Deck to your hand."
-    },
-    {
-      "id": "ruby_high_dancer_demise_4",
-      "type": "Demise",
-      "textDisplayOnly": true,
-      "text": "Add a unit named \"High Dancer\" that isn't Ruby High Dancer from your Deck to your hand."
+      "text": "Add a unit named \"High Dancer\" that isn't Ruby High Dancer from your Deck to your hand.",
+      "textDisplayOnly": true
     }
   ],
+  "effect": "When your effect of (Demise) is activated a 2rd time this turn, all allied units gain +1/+1 (Passive) When a unit named \"High Dancer\" is deployed, if you have 3 allied \"High Dancer\" units with different names on the battlefield (except High Dancer God). You can void them and then Create a High Dancer God. Deploy it. Add a unit named \"High Dancer\" that isn't Ruby High Dancer from your Deck to your hand.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "2gqr3s:1720",
+    "abilitiesHash": "pldvu9:2330",
     "nodes": [
-      {
-        "id": "event_mxil829g_14283",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "abilityId": "ruby_high_dancer_reaction_1",
-          "category": "Reaction",
-          "trigger": "DemiseActivated",
-          "text": "When your effect of",
-          "minActivationsThisTurn": 2
-        }
-      },
-      {
-        "id": "control_if_mxil829g_14284",
-        "kind": "control_if",
-        "x": 800,
-        "y": 272,
-        "data": {
-          "condition": "commander.demises_this_turn >= 2",
-          "isRequireGate": true
-        }
-      },
-      {
-        "id": "cond_compare_mxil829g_14286",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 432,
-        "data": {
-          "left": "0",
-          "op": "==",
-          "right": "2"
-        }
-      },
-      {
-        "id": "board_data_mxil829g_14288",
-        "kind": "board_data",
-        "x": 32,
-        "y": 448,
-        "data": {
-          "field": "commander.demises_this_turn"
-        }
-      },
-      {
-        "id": "action_mxil829g_14290",
-        "kind": "action",
-        "x": 1184,
-        "y": 192,
-        "data": {
-          "actionType": "buff",
-          "target": "all_allies",
-          "atk": 1,
-          "hp": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxil829g_14292",
-        "kind": "event",
-        "x": 32,
-        "y": 688,
-        "data": {
-          "abilityId": "ruby_high_dancer_passive_2",
-          "category": "Passive",
-          "trigger": "Deploy",
-          "triggerFilterType": "unit",
-          "text": "When a unit named \"High Dancer\" is deployed, if you have 3 allied \"High Dancer\" units with different names on the battlefield (except High Dancer God). You can void them and then Create a High Dancer God. Deploy it."
-        }
-      },
-      {
-        "id": "control_if_mxil829g_14293",
-        "kind": "control_if",
-        "x": 416,
-        "y": 1024,
-        "data": {
-          "condition": "ally_distinct_names_count('High Dancer', 'High Dancer God') >= 3",
-          "isRequireGate": true
-        }
-      },
-      {
-        "id": "cond_check_mxil829g_14295",
-        "kind": "cond_check",
-        "x": 32,
-        "y": 1232,
-        "data": {
-          "checkKind": "ally_distinct_names_count",
-          "param1": "High Dancer",
-          "param2": "High Dancer God",
-          "count": 3
-        }
-      },
-      {
-        "id": "control_loop_mxil829g_14297",
-        "kind": "control_loop",
-        "x": 800,
-        "y": 1008,
-        "data": {
-          "loopType": "for_each",
-          "countOrExpr": "1",
-          "where": "contains(target.name, 'High Dancer') and target.name != 'High Dancer God'",
-          "distinctBy": "name",
-          "limit": 3
-        }
-      },
-      {
-        "id": "action_mxil829g_14299",
-        "kind": "action",
-        "x": 1184,
-        "y": 1312,
-        "data": {
-          "actionType": "move_zone",
-          "target": "target",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "VOID",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "action_mxil829g_14301",
-        "kind": "action",
-        "x": 1184,
-        "y": 976,
-        "data": {
-          "actionType": "create_token",
-          "value": 1,
-          "cardId": "High Dancer God",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxil829h_14303",
-        "kind": "action",
-        "x": 1568,
-        "y": 960,
-        "data": {
-          "actionType": "deploy",
-          "target": "created_cards",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxil829h_14306",
-        "kind": "event",
-        "x": 32,
-        "y": 1648,
-        "data": {
-          "abilityId": "ruby_high_dancer_demise_3",
-          "category": "Demise",
-          "text": "is activated a 2rd time this turn, all allied units gain +1/+1"
-        }
-      },
-      {
-        "id": "action_mxil829h_14307",
-        "kind": "action",
-        "x": 416,
-        "y": 1584,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "filter": "contains(name, 'High Dancer') and type == 'UNIT' and name != 'Ruby High Dancer'",
-          "poolType": "unit",
-          "poolNameContains": "High Dancer",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxil829h_14309",
-        "kind": "action",
-        "x": 800,
-        "y": 1664,
-        "data": {
-          "actionType": "move_zone",
-          "target": "searched_cards",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "event_mxil829h_14312",
-        "kind": "event",
-        "x": 32,
-        "y": 2064,
-        "data": {
-          "abilityId": "ruby_high_dancer_demise_4",
-          "category": "Demise",
-          "text": "Add a unit named \"High Dancer\" that isn't Ruby High Dancer from your Deck to your hand."
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Reaction","trigger":"DemiseActivated","abilityId":"ruby_high_dancer_reaction_1","noPrompt":true,"triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","minActivationsThisTurn":2,"useRequirePin":true}},
+      {"id":"n1","kind":"cond_compare","data":{"left":"0","op":"==","right":"2"}},
+      {"id":"n2","kind":"board_data","data":{"field":"commander.demises_this_turn"}},
+      {"id":"n3","kind":"action","data":{"actionType":"buff","target":"all_allies","atk":1,"hp":1,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}},
+      {"id":"n4","kind":"event","data":{"category":"Passive","trigger":"Deploy","triggerFilterType":"unit","abilityId":"ruby_high_dancer_passive_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n5","kind":"ui_modal","data":{"modalAction":"open","sections":[{"prompt":"Void 3 High Dancers with different names, then create High Dancer God and deploy it?","id":"ruby_high_dancer_passive_2_ask","mode":"confirm","target":"any_enemy","costFilterMode":"none"}]}},
+      {"id":"n6","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"n7","kind":"cond_check","data":{"checkKind":"ally_distinct_names_count","param1":"High Dancer","param2":"High Dancer God","count":3}},
+      {"id":"n8","kind":"cond_compare","data":{"left":"0","op":"==","right":"0"}},
+      {"id":"n9","kind":"board_data","data":{"field":"deployed_card.instanceId"}},
+      {"id":"n10","kind":"board_data","data":{"field":"source.instanceId"}},
+      {"id":"n11","kind":"control_if","data":{"condition":"context.confirmed == 1"}},
+      {"id":"n12","kind":"cond_compare","data":{"left":"0","op":"==","right":"1"}},
+      {"id":"n13","kind":"board_data","data":{"field":"context.confirmed"}},
+      {"id":"n14","kind":"control_loop","data":{"loopType":"for_each","countOrExpr":"1","where":"contains(target.name, 'High Dancer') and target.name != 'High Dancer God'","distinctBy":"name","limit":3}},
+      {"id":"n15","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"target","toZone":"VOID","toSide":"self","costDelta":0,"value":1}},
+      {"id":"n16","kind":"action","data":{"actionType":"create_token","cardId":"High Dancer God","poolSize":"","value":1,"intoMode":"card"}},
+      {"id":"n17","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","target":"created_cards"}},
+      {"id":"n18","kind":"event","data":{"category":"Demise","abilityId":"ruby_high_dancer_demise_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n19","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"filterType":"unit","filterName":"High Dancer","id":"sec_search_20","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none","filter":"contains(name, 'High Dancer') and type == 'UNIT' and name != 'Ruby High Dancer'"}]}},
+      {"id":"n20","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n21","kind":"filter","data":{"filterOp":"name","nameMode":"name_contains","nameText":"High Dancer"}},
+      {"id":"n22","kind":"filter","data":{"filterOp":"name","nameMode":"name_not_contains","nameText":"Ruby High Dancer"}},
+      {"id":"n23","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"HAND","toSide":"self","costDelta":0,"value":1}}
     ],
     "edges": [
-      {
-        "from": "event_mxil829g_14283",
-        "fp": "execOut",
-        "to": "control_if_mxil829g_14284",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxil829g_14286",
-        "fp": "boolOut",
-        "to": "control_if_mxil829g_14284",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_mxil829g_14288",
-        "fp": "varOut",
-        "to": "cond_compare_mxil829g_14286",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_mxil829g_14284",
-        "fp": "thenOut",
-        "to": "action_mxil829g_14290",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxil829g_14292",
-        "fp": "execOut",
-        "to": "control_if_mxil829g_14293",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_check_mxil829g_14295",
-        "fp": "boolOut",
-        "to": "control_if_mxil829g_14293",
-        "tp": "condIn"
-      },
-      {
-        "from": "control_if_mxil829g_14293",
-        "fp": "thenOut",
-        "to": "control_loop_mxil829g_14297",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "control_loop_mxil829g_14297",
-        "fp": "bodyOut",
-        "to": "action_mxil829g_14299",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "control_loop_mxil829g_14297",
-        "fp": "nextOut",
-        "to": "action_mxil829g_14301",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxil829g_14301",
-        "fp": "execOut",
-        "to": "action_mxil829h_14303",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxil829g_14301",
-        "fp": "targetOut",
-        "to": "action_mxil829h_14303",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxil829h_14306",
-        "fp": "execOut",
-        "to": "action_mxil829h_14307",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxil829h_14307",
-        "fp": "execOut",
-        "to": "action_mxil829h_14309",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxil829h_14307",
-        "fp": "targetOut",
-        "to": "action_mxil829h_14309",
-        "tp": "targetIn"
-      }
+      ["n1","boolOut","n0","condIn"],
+      ["n2","varOut","n1","leftIn"],
+      ["n0","execOut","n3","execIn",1],
+      ["n4","execOut","n5","execIn",1],
+      ["n6","boolOut","n4","condIn"],
+      ["n7","boolOut","n6","condIn1"],
+      ["n8","boolOut","n6","condIn2"],
+      ["n9","varOut","n8","leftIn"],
+      ["n10","varOut","n8","rightIn"],
+      ["n5","execOut","n11","execIn",1],
+      ["n12","boolOut","n11","condIn"],
+      ["n13","varOut","n12","leftIn"],
+      ["n11","thenOut","n14","execIn",1],
+      ["n14","bodyOut","n15","execIn",1],
+      ["n14","nextOut","n16","execIn",1],
+      ["n16","execOut","n17","execIn",1],
+      ["n16","targetOut","n17","targetIn"],
+      ["n18","execOut","n19","execIn",1],
+      ["n20","filterOut","n21","filterIn"],
+      ["n21","filterOut","n22","filterIn"],
+      ["n22","filterOut","n19","filterIn"],
+      ["n19","execOut","n23","execIn",1],
+      ["n19","targetOut","n23","targetIn"]
     ]
   },
-  "effect": "When your effect of (Demise) is activated a 2rd time this turn, all allied units gain +1/+1 (Passive) When a unit named \"High Dancer\" is deployed, if you have 3 allied \"High Dancer\" units with different names on the battlefield (except High Dancer God). You can void them and then Create a High Dancer God. Deploy it. Add a unit named \"High Dancer\" that isn't Ruby High Dancer from your Deck to your hand."
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Wooden Wall"}},"p":{"hp":20,"g":4,"h":["Trainee Warrior","Fighter","Trainee Warrior"],"rs":["Trainee Warrior","Fighter"],"sy":["Trainee Warrior","Fighter","Infantry"],"d":["Trainee Warrior","Fighter","Infantry","Knight"]},"e":{"hp":25},"in":{"og":1,"ep":1}}
+  }
 }

@@ -18,167 +18,57 @@
       "id": "high_dancer_god_reaction_1",
       "type": "Reaction",
       "trigger": "EffectActivated",
-      "textDisplayOnly": true,
-      "require": "(commander.arrivals_this_turn + commander.actions_this_turn) + commander.demises_this_turn >= 2",
+      "triggerCountReactions": true,
+      "require": "commander.effects_this_turn == 2",
       "run": [
         {
           "action": "buff",
-          "target": "all_allies",
+          "target": {
+            "select": "all_allies",
+            "where": "target.type == 'UNIT'",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          },
           "atk": 2,
           "hp": 2,
           "permanent": true
         }
       ],
-      "text": "When your card effect is activated a 2nd or more time this turn, all allied unit gain +2/+2"
+      "no_prompt": true,
+      "text": "When your card effect is activated a 2nd or more time this turn, all allied units gain +2/+2.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "l2x0yi:406",
+    "abilitiesHash": "2g329n:567",
     "nodes": [
-      {
-        "id": "event_mxgski6z_34091",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "category": "Reaction",
-          "trigger": "EffectActivated",
-          "text": "(Reaction) When your card effect os activated a 2nd or more time this turn, all allied unit gain +2/+2",
-          "abilityId": "high_dancer_god_reaction_1",
-          "minActivationsThisTurn": 2
-        }
-      },
-      {
-        "id": "control_if_mxgski6z_34092",
-        "kind": "control_if",
-        "x": 1568,
-        "y": 192,
-        "data": {
-          "condition": "board.ally.effect_activations_this_turn >= 2",
-          "isRequireGate": true
-        }
-      },
-      {
-        "id": "cond_compare_mxgski6z_34094",
-        "kind": "cond_compare",
-        "x": 1184,
-        "y": 272,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "2"
-        }
-      },
-      {
-        "id": "board_data_mxgski6z_34096",
-        "kind": "board_data",
-        "x": 32,
-        "y": 448,
-        "data": {
-          "field": "commander.arrivals_this_turn"
-        }
-      },
-      {
-        "id": "action_mxgski6z_34098",
-        "kind": "action",
-        "x": 1952,
-        "y": 128,
-        "data": {
-          "actionType": "buff",
-          "target": "all_allies",
-          "atk": 2,
-          "hp": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "board_data_mxikw3j2_81",
-        "kind": "board_data",
-        "x": 32,
-        "y": 640,
-        "data": {
-          "field": "commander.actions_this_turn"
-        }
-      },
-      {
-        "id": "board_data_mxikwagl_943",
-        "kind": "board_data",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "field": "commander.demises_this_turn"
-        }
-      },
-      {
-        "id": "math_expr_mxil06cx_6310",
-        "kind": "math_expr",
-        "x": 416,
-        "y": 528
-      },
-      {
-        "id": "math_expr_mxil0c7s_332",
-        "kind": "math_expr",
-        "x": 800,
-        "y": 272
-      }
+      {"id":"n0","kind":"event","data":{"category":"Reaction","trigger":"EffectActivated","abilityId":"high_dancer_god_reaction_1","noPrompt":true,"triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerCountReactions":true,"triggerTransferMethod":"any","triggerTurnOwner":"any","minActivationsThisTurn":2,"useRequirePin":true}},
+      {"id":"n1","kind":"cond_compare","data":{"left":"0","op":"==","right":"2"}},
+      {"id":"n2","kind":"board_data","data":{"field":"commander.effects_this_turn"}},
+      {"id":"n3","kind":"action","data":{"actionType":"buff","target":"all_allies","atk":2,"hp":2,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}}
     ],
     "edges": [
-      {
-        "from": "event_mxgski6z_34091",
-        "fp": "execOut",
-        "to": "control_if_mxgski6z_34092",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgski6z_34094",
-        "fp": "boolOut",
-        "to": "control_if_mxgski6z_34092",
-        "tp": "condIn"
-      },
-      {
-        "from": "control_if_mxgski6z_34092",
-        "fp": "thenOut",
-        "to": "action_mxgski6z_34098",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_mxgski6z_34096",
-        "fp": "varOut",
-        "to": "math_expr_mxil06cx_6310",
-        "tp": "valIn1"
-      },
-      {
-        "from": "board_data_mxikw3j2_81",
-        "fp": "varOut",
-        "to": "math_expr_mxil06cx_6310",
-        "tp": "valIn2"
-      },
-      {
-        "from": "math_expr_mxil06cx_6310",
-        "fp": "varOut",
-        "to": "math_expr_mxil0c7s_332",
-        "tp": "valIn1"
-      },
-      {
-        "from": "board_data_mxikwagl_943",
-        "fp": "varOut",
-        "to": "math_expr_mxil0c7s_332",
-        "tp": "valIn2"
-      },
-      {
-        "from": "math_expr_mxil0c7s_332",
-        "fp": "varOut",
-        "to": "cond_compare_mxgski6z_34094",
-        "tp": "leftIn"
-      }
+      ["n1","boolOut","n0","condIn"],
+      ["n2","varOut","n1","leftIn"],
+      ["n0","execOut","n3","execIn",1]
     ]
-  },
-  "effect": "When your card effect is activated a 2nd or more time this turn, all allied unit gain +2/+2"
+  }
 }

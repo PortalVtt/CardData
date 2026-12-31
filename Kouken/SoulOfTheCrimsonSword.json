@@ -17,21 +17,28 @@
       "id": "soul_crimson_sword_reaction_1",
       "type": "Reaction",
       "trigger": "CardDestroyed",
-      "textDisplayOnly": true,
+      "triggerFilterSide": "enemy",
+      "triggerDestroyScope": "any",
+      "triggerDestroyCause": "any",
+      "triggerFilter": {
+        "type": "unit"
+      },
       "pay": {
         "cost": 2,
-        "forced": true
+        "optional": true
       },
       "require": {
         "all": [
           "commander.unused_dice_count >= 2",
-          "target_check('searched_cards', 'has_arrival') >= 1"
+          "zone_extract('self', 'HAND,DECK', 'count', 'group=Kouken;type=unit;exact_cost=3') >= 1"
         ]
       },
       "ui_steps": [
         {
-          "id": "ui_modal_my1hb2y7_1016_sec_0",
+          "id": "soul_reaction_pay",
           "mode": "pay",
+          "canSkip": true,
+          "optional": true,
           "costType": "X",
           "amountExpr": 2
         }
@@ -45,6 +52,7 @@
         },
         {
           "action": "search",
+          "step_id": "sec_search_19",
           "from_zone": "HAND",
           "from_zones": [
             "HAND",
@@ -53,8 +61,8 @@
           "to_zone": "NONE",
           "value": 1,
           "search_pool": {
-            "group": "Kouken",
             "type": "unit",
+            "group": "Kouken",
             "rules": [
               {
                 "kind": "stat",
@@ -72,18 +80,15 @@
           "soft_deploy": false
         }
       ],
+      "no_prompt": true,
       "text": "If an enemy unit is destroyed, Cost(2): Void this card, then deploy a Kouken unit that costs 3 from your Hand or Deck.",
-      "triggerFilterSide": "enemy",
-      "triggerDestroyScope": "any",
-      "triggerDestroyCause": "any"
+      "textDisplayOnly": true
     },
     {
       "id": "soul_crimson_sword_demise_2",
       "type": "Demise",
-      "textDisplayOnly": true,
       "pay": {
         "cost": 1,
-        "forced": true,
         "optional": true
       },
       "require": "commander.unused_dice_count >= 1",
@@ -105,46 +110,55 @@
           "to_side": "self"
         }
       ],
-      "text": "Cost(1): Add this card to your hand instead of sending it to SY."
+      "text": "Cost(1): Add this card to your hand instead of sending it to SY.",
+      "textDisplayOnly": true
     }
   ],
   "effect": "If an enemy unit is destroyed, Cost(2): Void this card, then deploy a Kouken unit that costs 3 from your Hand or Deck. Cost(1): Add this card to your hand instead of sending it to SY.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1s94pb:1374",
+    "abilitiesHash": "1098z64:1493",
     "nodes": [
-      {"id":"n0","kind":"event","data":{"category":"Reaction","trigger":"CardDestroyed","triggerFilterSide":"enemy","abilityId":"soul_crimson_sword_reaction_1","triggerMinCount":3,"triggerOwnerScope":"any","useRequirePin":true}},
-      {"id":"n1","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","toZone":"VOID","toSide":"self","costDelta":0,"value":1}},
-      {"id":"n2","kind":"action","data":{"actionType":"search","fromZone":"HAND","value":1,"poolGroup":"Kouken","poolType":"unit","fromZones":["HAND","DECK"]}},
-      {"id":"n3","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","target":"searched_cards"}},
-      {"id":"n4","kind":"event","data":{"category":"Demise","abilityId":"soul_crimson_sword_demise_2","triggerMinCount":3,"triggerOwnerScope":"any","useRequirePin":true}},
-      {"id":"n5","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","toZone":"HAND","toSide":"self","costDelta":0,"value":1}},
-      {"id":"n6","kind":"cond_compare","data":{"op":">=","right":"2"}},
-      {"id":"n7","kind":"board_data","data":{"field":"commander.unused_dice_count"}},
-      {"id":"ui_modal_my1hb2y7_1016","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":"2","mode":"pay"}]}},
-      {"id":"n8","kind":"filter","data":{"filterOp":"stat","statField":"cost","statOp":"==","statValue":"3"}},
-      {"id":"n9","kind":"cond_logic","data":{"logicOp":"all"}},
-      {"id":"n10","kind":"target_read","data":{"readVariant":"bool"}},
-      {"id":"n11","kind":"cond_compare","data":{"op":">=","right":"1"}},
-      {"id":"n12","kind":"board_data","data":{"field":"commander.unused_dice_count"}},
-      {"id":"ui_modal_my1hhew2_1235","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":"1","mode":"pay"}],"canSkip":true}}
+      {"id":"n0","kind":"event","data":{"category":"Reaction","trigger":"CardDestroyed","triggerFilterSide":"enemy","abilityId":"soul_crimson_sword_reaction_1","noPrompt":true,"triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n2","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":2,"id":"soul_reaction_pay","mode":"pay","target":"any_enemy","costFilterMode":"none"}],"canSkip":true}},
+      {"id":"n3","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"n4","kind":"cond_compare","data":{"left":"0","op":">=","right":"2"}},
+      {"id":"n5","kind":"board_data","data":{"field":"commander.unused_dice_count"}},
+      {"id":"n6","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"n7","kind":"zone_read","data":{"zone":"HAND","zones":["HAND","DECK"]}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"stat","statField":"cost","statOp":"==","statCompareMode":"value","statValue":3}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n10","kind":"filter","data":{"filterOp":"group","group":"Kouken"}},
+      {"id":"n11","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","toZone":"VOID","toSide":"self","costDelta":0,"value":1}},
+      {"id":"n12","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"fromZone":"HAND","fromZones":["HAND","DECK"],"filterType":"unit","filterGroup":"Kouken","id":"sec_search_19","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"n13","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","target":"searched_cards"}},
+      {"id":"n14","kind":"event","data":{"category":"Demise","abilityId":"soul_crimson_sword_demise_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n15","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"id":"ui_modal_my1hhew2_1235_sec_0","mode":"pay","target":"any_enemy","costFilterMode":"none"}],"canSkip":true}},
+      {"id":"n16","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"n17","kind":"board_data","data":{"field":"commander.unused_dice_count"}},
+      {"id":"n18","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","toZone":"HAND","toSide":"self","costDelta":0,"value":1}}
     ],
     "edges": [
-      ["n1","execOut","n2","execIn",1],
-      ["n2","execOut","n3","execIn",1],
-      ["n2","targetOut","n3","targetIn"],
+      ["n1","filterOut","n0","filterIn"],
+      ["n0","execOut","n2","execIn",1],
+      ["n3","boolOut","n0","condIn"],
+      ["n4","boolOut","n3","condIn1"],
+      ["n5","varOut","n4","leftIn"],
+      ["n8","filterOut","n9","filterIn"],
+      ["n9","filterOut","n10","filterIn"],
+      ["n10","filterOut","n7","filterIn"],
       ["n7","varOut","n6","leftIn"],
-      ["n0","execOut","ui_modal_my1hb2y7_1016","execIn",1],
-      ["ui_modal_my1hb2y7_1016","execOut","n1","execIn",1],
-      ["n8","filterOut","n2","filterIn"],
-      ["n6","boolOut","n9","condIn1"],
-      ["n2","targetOut","n10","targetIn"],
-      ["n9","boolOut","n0","condIn"],
-      ["n10","boolOut","n9","condIn2"],
-      ["n11","boolOut","n4","condIn"],
-      ["n12","varOut","n11","leftIn"],
-      ["n4","execOut","ui_modal_my1hhew2_1235","execIn",1],
-      ["ui_modal_my1hhew2_1235","execOut","n5","execIn",1]
+      ["n2","execOut","n11","execIn",1],
+      ["n11","execOut","n12","execIn",1],
+      ["n12","execOut","n13","execIn",1],
+      ["n12","targetOut","n13","targetIn"],
+      ["n14","execOut","n15","execIn",1],
+      ["n16","boolOut","n14","condIn"],
+      ["n17","varOut","n16","leftIn"],
+      ["n15","execOut","n18","execIn",1],
+      ["n6","boolOut","n3","condIn2"],
+      ["n10","filterOut","n12","filterIn"]
     ]
   }
 }
