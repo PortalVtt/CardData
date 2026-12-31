@@ -15,29 +15,83 @@
     {
       "id": "frontline_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "damage",
-          "target": "enemy_in_lane",
+          "target": {
+            "select": "all_enemies",
+            "lane_filter": [
+              {
+                "kind": "same_lane"
+              }
+            ],
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit",
+                  "building"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "relative_slots"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          },
           "value": 2
         }
       ],
-      "text": "Deal 2 damage to an enemy card in this lane."
+      "text": "Deal 2 damage to an enemy card in this lane.",
+      "textDisplayOnly": true
     },
     {
       "id": "frontline_reaction_2",
       "type": "Passive",
       "trigger": "EndOfTurn",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "damage",
-          "target": "enemy_in_lane",
+          "target": {
+            "select": "all_enemies",
+            "lane_filter": [
+              {
+                "kind": "same_lane"
+              }
+            ],
+            "target_spec": {
+              "scope": {
+                "side": "enemy",
+                "kinds": [
+                  "unit",
+                  "building"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "relative_slots"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          },
           "value": 2
         }
       ],
-      "text": "At the end of the turn, deal 2 damage to an enemy card in this lane."
+      "text": "At the end of the turn, deal 2 damage to an enemy card in this lane.",
+      "textDisplayOnly": true
     },
     {
       "id": "frontline_unique_3",
@@ -58,5 +112,25 @@
       "text": "You can't play or deploy any card from your hand except an Iron Cross card."
     }
   ],
-  "effect": "Deal 2 damage to an enemy card in this lane. At the end of the turn, deal 2 damage to an enemy card in this lane. You can't play or deploy any card from your hand except an Iron Cross card."
+  "effect": "Deal 2 damage to an enemy card in this lane. At the end of the turn, deal 2 damage to an enemy card in this lane. You can't play or deploy any card from your hand except an Iron Cross card.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1deku7n:1198",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"abilityId":"frontline_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"damage","value":2,"count":2}},
+      {"id":"n2","kind":"event","data":{"abilityId":"frontline_reaction_2","category":"Passive","trigger":"EndOfTurn","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n3","kind":"action","data":{"actionType":"damage","value":2,"count":2}},
+      {"id":"n4","kind":"event","data":{"abilityId":"frontline_unique_3","category":"Unique","restrictGroup":"Iron Cross","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n5","kind":"aura","data":{"subMode":"hand_play_restriction","target":"self_commander","atk":0,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","exceptGroups":"Iron Cross","value":1}},
+      {"id":"n6","kind":"target_select","data":{"targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"lane":{"kind":"relative_slots"},"pick":{"policy":"all"}}}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n2","execOut","n3","execIn",1],
+      ["n4","execOut","n5","execIn",1],
+      ["n6","targetOut","n1","targetIn"],
+      ["n6","targetOut","n3","targetIn"]
+    ]
+  }
 }

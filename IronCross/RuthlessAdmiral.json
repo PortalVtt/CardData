@@ -29,7 +29,14 @@
           "target": "created_cards",
           "to_zone": "BATTLEFIELD",
           "soft_deploy": false,
-          "deploy_lane_mode": "adjacent"
+          "deploy_lane_mode": "adjacent",
+          "on_full": "void",
+          "batch_arrival": "after_all",
+          "lane_filter": [
+            {
+              "kind": "adjacent"
+            }
+          ]
         }
       ],
       "text": "Create 2 Imperial Infantry. Deploy them to the adjacent lane of this card."
@@ -69,7 +76,13 @@
           "target": "created_cards",
           "to_zone": "BATTLEFIELD",
           "soft_deploy": false,
-          "deploy_lane_mode": "same_lane"
+          "deploy_lane_mode": "same_lane",
+          "lane_filter": [
+            {
+              "kind": "lane_index",
+              "laneIndex": "target_stat('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'lane', 'sum')"
+            }
+          ]
         }
       ],
       "text": "Create an Imperial Infantry. Deploy it to this lane."
@@ -93,5 +106,35 @@
       "text": "You can't play or deploy any card from your hand except an Iron Cross card."
     }
   ],
-  "effect": "Create 2 Imperial Infantry. Deploy them to the adjacent lane of this card. When an allied Iron Cross unit is deployed, gain +1/+0 (Demise) Create an Imperial Infantry. Deploy it to this lane. You can't play or deploy any card from your hand except an Iron Cross card."
+  "effect": "Create 2 Imperial Infantry. Deploy them to the adjacent lane of this card. When an allied Iron Cross unit is deployed, gain +1/+0 (Demise) Create an Imperial Infantry. Deploy it to this lane. You can't play or deploy any card from your hand except an Iron Cross card.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1jcbr9u:1827",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"abilityId":"ruthless_admiral_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"create_token","value":2,"cardId":"Imperial Infantry","intoMode":"card","count":2,"poolSize":""}},
+      {"id":"n2","kind":"action","data":{"actionType":"deploy","target":"created_cards","toZone":"BATTLEFIELD","onFull":"void","batchArrival":"after_all","deployLaneMode":"adjacent","laneRule":"adjacent"}},
+      {"id":"n3","kind":"event","data":{"abilityId":"ruthless_admiral_reaction_2","category":"Passive","trigger":"Deploy","triggerFilterType":"unit","triggerFilterSide":"ally","triggerFilterGroup":"Iron Cross","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n4","kind":"action","data":{"actionType":"buff","atk":1,"hp":0}},
+      {"id":"n5","kind":"event","data":{"abilityId":"ruthless_admiral_demise_3","category":"Demise","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n6","kind":"action","data":{"actionType":"create_token","value":1,"cardId":"Imperial Infantry","intoMode":"card","poolSize":""}},
+      {"id":"n7","kind":"action","data":{"actionType":"deploy","target":"created_cards","toZone":"BATTLEFIELD","deployLaneMode":"same_lane"}},
+      {"id":"n8","kind":"event","data":{"abilityId":"ruthless_admiral_unique_4","category":"Unique","restrictGroup":"Iron Cross","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n9","kind":"aura","data":{"subMode":"hand_play_restriction","target":"self_commander","atk":0,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","exceptGroups":"Iron Cross","value":1}},
+      {"id":"n10","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n11","kind":"target_read","data":{"readVariant":"value","prop":"lane"}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n1","execOut","n2","execIn",1],
+      ["n1","targetOut","n2","targetIn"],
+      ["n3","execOut","n4","execIn",1],
+      ["n6","targetOut","n7","targetIn"],
+      ["n8","execOut","n9","execIn",1],
+      ["n5","execOut","n6","execIn",1],
+      ["n10","targetOut","n11","targetIn"],
+      ["n11","varOut","n7","laneIndexIn"],
+      ["n6","execOut","n7","execIn",1]
+    ]
+  }
 }

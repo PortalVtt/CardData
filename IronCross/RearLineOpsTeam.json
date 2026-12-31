@@ -25,7 +25,8 @@
           "value": 1,
           "search_pool": {
             "group": "Iron Cross"
-          }
+          },
+          "filter": "!contains(target.name, 'Rear-line Ops Team')"
         },
         {
           "action": "move_zone",
@@ -33,7 +34,21 @@
           "to_zone": "HAND"
         }
       ],
-      "text": "Add an Iron Cross card that isn't Rear-line Ops Team from your SY to your hand."
+      "text": "Add an Iron Cross card that isn't Rear-line Ops Team from your SY to your hand.",
+      "ui_steps": [
+        {
+          "id": "sec_search_2",
+          "mode": "search",
+          "title": "Pick Card",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "SCRAPYARD",
+          "searchPool": {
+            "group": "Iron Cross",
+            "expr": "!contains(target.name, 'Rear-line Ops Team')"
+          }
+        }
+      ]
     },
     {
       "id": "rear_line_ops_team_unique_2",
@@ -54,101 +69,30 @@
       "text": "You can't play or deploy any card from your hand except an Iron Cross card."
     }
   ],
+  "effect": "Add an Iron Cross card that isn't Rear-line Ops Team from your SY to your hand. You can't play or deploy any card from your hand except an Iron Cross card.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1mzod3r:730",
+    "abilitiesHash": "2egpv4:984",
     "nodes": [
-      {
-        "id": "event_mxgsve3j_56019",
-        "kind": "event",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "abilityId": "rear_line_ops_team_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Add an Iron Cross card that isn't Rear-line Ops Team from your SY to your hand."
-        }
-      },
-      {
-        "id": "action_mxgsve3k_56020",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Iron Cross",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsve3k_56022",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "event_mxgsve3k_56025",
-        "kind": "event",
-        "x": 32,
-        "y": 480,
-        "data": {
-          "abilityId": "rear_line_ops_team_unique_2",
-          "category": "Unique",
-          "restrictGroup": "Iron Cross",
-          "text": "(Unique) You can't play or deploy any card from your hand except an Iron Cross card."
-        }
-      },
-      {
-        "id": "aura_mxgsve3k_56026",
-        "kind": "aura",
-        "x": 416,
-        "y": 448,
-        "data": {
-          "subMode": "hand_play_restriction",
-          "target": "self_commander",
-          "exceptGroups": "Iron Cross"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"rear_line_ops_team_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_2","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":1,"countMode":"exact","exactCount":true,"filterGroup":"Iron Cross","costFilterMode":"none"}]}},
+      {"id":"n2","kind":"filter","data":{"filterOp":"group","group":"Iron Cross"}},
+      {"id":"n3","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","costDelta":0}},
+      {"id":"n4","kind":"event","data":{"abilityId":"rear_line_ops_team_unique_2","category":"Unique","restrictGroup":"Iron Cross","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n5","kind":"aura","data":{"subMode":"hand_play_restriction","target":"self_commander","atk":0,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","exceptGroups":"Iron Cross","value":1}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"name","nameMode":"name_not_contains","nameText":"Rear-line Ops Team"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgsve3j_56019",
-        "fp": "execOut",
-        "to": "action_mxgsve3k_56020",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsve3k_56020",
-        "fp": "execOut",
-        "to": "action_mxgsve3k_56022",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsve3k_56020",
-        "fp": "targetOut",
-        "to": "action_mxgsve3k_56022",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgsve3k_56025",
-        "fp": "execOut",
-        "to": "aura_mxgsve3k_56026",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n2","filterOut","n1","filterIn"],
+      ["n1","execOut","n3","execIn",1],
+      ["n1","targetOut","n3","targetIn"],
+      ["n4","execOut","n5","execIn",1],
+      ["n6","filterOut","n2","filterIn"]
     ]
   },
-  "effect": "Add an Iron Cross card that isn't Rear-line Ops Team from your SY to your hand. You can't play or deploy any card from your hand except an Iron Cross card."
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Maintenance Center"}},"p":{"hp":20,"g":4,"h":["Imperial Infantry","Battle Line Express","Trainee Warrior"],"rs":["Imperial Infantry","Battle Line Express"],"sy":["Imperial Infantry","Battle Line Express","Frontline Medic"],"d":["Imperial Infantry","Battle Line Express","Frontline Medic","Radio Operator","Rear-line Ops Team"]},"e":{"hp":25},"in":{"og":1,"ps":[0]}}
+  }
 }

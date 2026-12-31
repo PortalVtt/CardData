@@ -30,7 +30,7 @@
     {
       "id": "frontline_medic_action_2",
       "type": "Action",
-      "textDisplayOnly": true,
+      "require": "target_stat('json:{\"select\":\"all_allies\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'damage_taken', 'sum') >= 1",
       "run": [
         {
           "action": "heal",
@@ -38,7 +38,8 @@
           "value": 2
         }
       ],
-      "text": "Heal 2 HP to an allied unit."
+      "text": "Heal 2 HP to an allied unit.",
+      "textDisplayOnly": true
     },
     {
       "id": "frontline_medic_unique_3",
@@ -59,111 +60,28 @@
       "text": "You can't play or deploy any card from your hand except an Iron Cross card."
     }
   ],
+  "effect": "Fully heal HP to all allied cards. Heal 2 HP to an allied unit. You can't play or deploy any card from your hand except an Iron Cross card.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "rvjf0v:753",
+    "abilitiesHash": "a5cuqu:1035",
     "nodes": [
-      {
-        "id": "event_mxgsvdkq_55947",
-        "kind": "event",
-        "x": 32,
-        "y": 64,
-        "data": {
-          "abilityId": "frontline_medic_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Fully heal HP to all allied cards."
-        }
-      },
-      {
-        "id": "action_mxgsvdkq_55948",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "heal",
-          "target": "all_allies",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "fullHeal": true
-        }
-      },
-      {
-        "id": "event_mxgsvdkq_55950",
-        "kind": "event",
-        "x": 32,
-        "y": 432,
-        "data": {
-          "abilityId": "frontline_medic_action_2",
-          "category": "Action",
-          "text": "(Action) Heal 2 HP to an allied unit."
-        }
-      },
-      {
-        "id": "action_mxgsvdkr_55951",
-        "kind": "action",
-        "x": 416,
-        "y": 400,
-        "data": {
-          "actionType": "heal",
-          "target": "any_ally",
-          "value": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgsvdkr_55953",
-        "kind": "event",
-        "x": 32,
-        "y": 800,
-        "data": {
-          "abilityId": "frontline_medic_unique_3",
-          "category": "Unique",
-          "restrictGroup": "Iron Cross",
-          "text": "(Unique) You can't play or deploy any card from your hand except an Iron Cross card."
-        }
-      },
-      {
-        "id": "aura_mxgsvdkr_55954",
-        "kind": "aura",
-        "x": 416,
-        "y": 768,
-        "data": {
-          "subMode": "hand_play_restriction",
-          "target": "self_commander",
-          "exceptGroups": "Iron Cross"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"frontline_medic_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"heal","target":"all_allies","count":"full","fullHeal":true}},
+      {"id":"n2","kind":"event","data":{"abilityId":"frontline_medic_action_2","category":"Action","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n3","kind":"action","data":{"actionType":"heal","target":"any_ally","value":2,"count":2}},
+      {"id":"n4","kind":"event","data":{"abilityId":"frontline_medic_unique_3","category":"Unique","restrictGroup":"Iron Cross","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n5","kind":"aura","data":{"subMode":"hand_play_restriction","target":"self_commander","atk":0,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","exceptGroups":"Iron Cross","value":1}},
+      {"id":"n6","kind":"target_read","data":{"readVariant":"value","prop":"damage_taken"}},
+      {"id":"n7","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}},
+      {"id":"n8","kind":"cond_compare","data":{"op":">=","right":"1"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgsvdkq_55947",
-        "fp": "execOut",
-        "to": "action_mxgsvdkq_55948",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgsvdkq_55950",
-        "fp": "execOut",
-        "to": "action_mxgsvdkr_55951",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgsvdkr_55953",
-        "fp": "execOut",
-        "to": "aura_mxgsvdkr_55954",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n2","execOut","n3","execIn",1],
+      ["n4","execOut","n5","execIn",1],
+      ["n7","targetOut","n6","targetIn"],
+      ["n6","varOut","n8","leftIn"],
+      ["n8","boolOut","n2","condIn"]
     ]
-  },
-  "effect": "Fully heal HP to all allied cards. Heal 2 HP to an allied unit. You can't play or deploy any card from your hand except an Iron Cross card."
+  }
 }

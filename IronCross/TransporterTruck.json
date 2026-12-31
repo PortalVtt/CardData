@@ -30,7 +30,6 @@
     {
       "id": "transporter_truck_action_2",
       "type": "Action",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "pay_move",
@@ -38,19 +37,110 @@
           "target": "self"
         },
         {
-          "action": "move_lane",
-          "target": "self",
-          "move_mode": "move",
-          "destination": "open_adjacent"
+          "action": "open_ui_modal",
+          "modalId": "ui_modal_myb0k98v_458",
+          "uiSteps": [
+            {
+              "id": "sec_myb0kazc_0_pbr",
+              "mode": "lane",
+              "lane_filter": [
+                {
+                  "kind": "no_ally"
+                }
+              ]
+            }
+          ],
+          "midChain": true
         },
         {
           "action": "move_lane",
-          "target": "any_ally",
+          "target": "self",
           "move_mode": "move",
-          "destination": "open_adjacent"
+          "destination": "open_any",
+          "lane_filter": [
+            {
+              "kind": "no_ally"
+            },
+            {
+              "kind": "lane_index",
+              "laneIndex": "context.selected_lane - 1"
+            }
+          ]
+        },
+        {
+          "action": "open_ui_modal",
+          "modalId": "ui_modal_myb0b7q6_237",
+          "uiSteps": [
+            {
+              "id": "sec_myb0ba2v_0_lw5",
+              "mode": "target",
+              "exactCount": true,
+              "targetSelector": {
+                "select": "any_ally",
+                "where": "target.type == 'UNIT' and target.instanceId != source.instanceId",
+                "pick_policy": "player",
+                "target_spec": {
+                  "scope": {
+                    "side": "ally",
+                    "kinds": [
+                      "unit"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "any"
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "player",
+                    "count": 1
+                  },
+                  "order": {}
+                }
+              }
+            }
+          ],
+          "midChain": true
+        },
+        {
+          "action": "open_ui_modal",
+          "modalId": "ui_modal_myb0si9g_676",
+          "uiSteps": [
+            {
+              "id": "sec_myb0skna_0_szx",
+              "mode": "lane",
+              "lane_filter": [
+                {
+                  "kind": "adjacent"
+                },
+                {
+                  "kind": "no_ally"
+                }
+              ]
+            }
+          ],
+          "midChain": true
+        },
+        {
+          "action": "move_lane",
+          "target": "target",
+          "move_mode": "move",
+          "destination": "open_any",
+          "lane_filter": [
+            {
+              "kind": "no_ally"
+            },
+            {
+              "kind": "lane_index",
+              "laneIndex": "context.selected_lane - 1"
+            }
+          ]
         }
       ],
-      "text": "Use 1 move to move this card to another lane, then move an allied unit to the adjacent lane of this card."
+      "text": "Use 1 move to move this card to another lane, then move an allied unit to the adjacent lane of this card.",
+      "textDisplayOnly": true
     },
     {
       "id": "transporter_truck_unique_3",
@@ -71,151 +161,43 @@
       "text": "You can't play or deploy any card from your hand except an Iron Cross card."
     }
   ],
+  "effect": "Gain 1 move. Use 1 move to move this card to another lane, then move an allied unit to the adjacent lane of this card. You can't play or deploy any card from your hand except an Iron Cross card.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1e9lxe7:990",
+    "abilitiesHash": "12yf72d:1941",
     "nodes": [
-      {
-        "id": "event_mxgsvgpn_56498",
-        "kind": "event",
-        "x": 32,
-        "y": 64,
-        "data": {
-          "abilityId": "transporter_truck_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Gain 1 move."
-        }
-      },
-      {
-        "id": "action_mxgsvgpo_56499",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "modify_moves",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgsvgpo_56501",
-        "kind": "event",
-        "x": 32,
-        "y": 432,
-        "data": {
-          "abilityId": "transporter_truck_action_2",
-          "category": "Action",
-          "text": "(Action) Use 1 move to move this card to another lane, then move an allied unit to the adjacent lane of this card."
-        }
-      },
-      {
-        "id": "action_mxgsvgpo_56502",
-        "kind": "action",
-        "x": 416,
-        "y": 416,
-        "data": {
-          "actionType": "pay_move",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "count": 1
-        }
-      },
-      {
-        "id": "action_mxgsvgpo_56504",
-        "kind": "action",
-        "x": 800,
-        "y": 400,
-        "data": {
-          "actionType": "move_lane",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsvgpo_56506",
-        "kind": "action",
-        "x": 1184,
-        "y": 400,
-        "data": {
-          "actionType": "move_lane",
-          "target": "any_ally",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgsvgpo_56508",
-        "kind": "event",
-        "x": 32,
-        "y": 800,
-        "data": {
-          "abilityId": "transporter_truck_unique_3",
-          "category": "Unique",
-          "restrictGroup": "Iron Cross",
-          "text": "(Unique) You can't play or deploy any card from your hand except an Iron Cross card."
-        }
-      },
-      {
-        "id": "aura_mxgsvgpo_56509",
-        "kind": "aura",
-        "x": 416,
-        "y": 768,
-        "data": {
-          "subMode": "hand_play_restriction",
-          "target": "self_commander",
-          "exceptGroups": "Iron Cross"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"transporter_truck_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"modify_moves"}},
+      {"id":"n2","kind":"event","data":{"category":"Action","abilityId":"transporter_truck_action_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n3","kind":"action","data":{"actionType":"pay_move","count":1}},
+      {"id":"n4","kind":"action","data":{"actionType":"move_lane","target":"any_ally","destination":"open_any"}},
+      {"id":"n5","kind":"event","data":{"category":"Unique","abilityId":"transporter_truck_unique_3","restrictGroup":"Iron Cross","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n6","kind":"aura","data":{"subMode":"hand_play_restriction","target":"self_commander","atk":0,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","exceptGroups":"Iron Cross","value":1}},
+      {"id":"ui_modal_myb0b7q6_237","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myb0ba2v_0_lw5","mode":"target","target":"any_ally","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"player","count":1}}}],"useDynamicInputs":true}},
+      {"id":"n7","kind":"lane_filter","data":{"laneUiMode":"relative","laneRules":[{"kind":"no_ally"}],"relativeSlots":{"center":false,"right":true,"left":true},"laneFilterKind":"left_of","value":"1"}},
+      {"id":"ui_modal_myb0k98v_458","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myb0kazc_0_pbr","mode":"lane"}],"useDynamicInputs":true}},
+      {"id":"n8","kind":"action","data":{"actionType":"move_lane","destination":"open_any","targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"ui_modal_myb0si9g_676","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myb0skna_0_szx","mode":"lane"}],"useDynamicInputs":true}},
+      {"id":"n9","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"player","count":1}}}},
+      {"id":"n10","kind":"filter","data":{"filterOp":"exclude"}},
+      {"id":"n11","kind":"lane_filter","data":{"laneUiMode":"any","laneRules":[{"kind":"no_ally"}]}}
     ],
     "edges": [
-      {
-        "from": "event_mxgsvgpn_56498",
-        "fp": "execOut",
-        "to": "action_mxgsvgpo_56499",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgsvgpo_56501",
-        "fp": "execOut",
-        "to": "action_mxgsvgpo_56502",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsvgpo_56502",
-        "fp": "execOut",
-        "to": "action_mxgsvgpo_56504",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsvgpo_56504",
-        "fp": "execOut",
-        "to": "action_mxgsvgpo_56506",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgsvgpo_56508",
-        "fp": "execOut",
-        "to": "aura_mxgsvgpo_56509",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n2","execOut","n3","execIn",1],
+      ["n5","execOut","n6","execIn",1],
+      ["n3","execOut","ui_modal_myb0k98v_458","execIn",1],
+      ["ui_modal_myb0k98v_458","execOut","n8","execIn",1],
+      ["ui_modal_myb0k98v_458","laneOut","n8","laneIn"],
+      ["n8","execOut","ui_modal_myb0b7q6_237","execIn",1],
+      ["ui_modal_myb0b7q6_237","execOut","ui_modal_myb0si9g_676","execIn",1],
+      ["n7","laneOut","ui_modal_myb0si9g_676","laneIn"],
+      ["ui_modal_myb0si9g_676","execOut","n4","execIn",1],
+      ["ui_modal_myb0b7q6_237","targetOut","n4","targetIn"],
+      ["ui_modal_myb0si9g_676","laneOut","n4","laneIn"],
+      ["n9","targetOut","n10","targetIn"],
+      ["n10","targetOut","ui_modal_myb0b7q6_237","targetIn"],
+      ["n11","laneOut","ui_modal_myb0k98v_458","laneIn"]
     ]
-  },
-  "effect": "Gain 1 move. Use 1 move to move this card to another lane, then move an allied unit to the adjacent lane of this card. You can't play or deploy any card from your hand except an Iron Cross card."
+  }
 }

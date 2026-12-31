@@ -13,26 +13,56 @@
       "id": "high_explosive_round_play_1",
       "type": "Play",
       "textDisplayOnly": true,
-      "require": "board.ally.count_group('Iron Cross') >= 1 or (commander.scrapyard_count >= 1 and target_count('json:{\"select\":\"all_ally_scrapyard\",\"rules\":[{\"kind\":\"property\",\"field\":\"group\",\"op\":\"!=\",\"value\":\"Iron Cross\"}]}') == 0)",
+      "require": {
+        "any": [
+          "zone_extract('self', 'BATTLEFIELD', 'count', 'group=Iron Cross;group=Iron Cross') >= 1",
+          "zone_extract('self', 'SCRAPYARD', 'count', 'group=Iron Cross;group=Iron Cross') == zone_extract('self', 'SCRAPYARD', 'count')"
+        ]
+      },
       "run": [
         {
           "action": "destroy",
-          "target": "any_board"
+          "target": {
+            "select": "any_card",
+            "pick_policy": "player",
+            "target_spec": {
+              "scope": {
+                "side": "any",
+                "kinds": [
+                  "card"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            }
+          }
         },
         {
           "if": "context.holding_overgold >= 2",
           "then": [
             {
-              "action": "recover_die",
-              "value": 1,
-              "die_filter": "gold"
-            },
-            {
               "action": "convert_die_gold",
               "value": 1,
-              "to_gold": false,
               "convert_mode": "ally_gold_to_reg",
-              "convertMode": "ally_gold_to_reg"
+              "convertMode": "ally_gold_to_reg",
+              "dice_zone": "used"
+            },
+            {
+              "action": "recover_die",
+              "value": 1,
+              "dice_filter": "regular",
+              "dice_zone": "used",
+              "from_coin_pin": true
             }
           ]
         }
@@ -40,5 +70,44 @@
       "text": "You can only play this card if you have at least 1 allied Iron Cross card, or if all cards in your SY are Iron Cross cards (at least 1). Destroy a card on the battlefield. Overgold(2): Recover 1 die with a gold cost and change it to a regular cost."
     }
   ],
-  "effect": "You can only play this card if you have at least 1 allied Iron Cross card, or if all cards in your SY are Iron Cross cards (at least 1). Destroy a card on the battlefield. Overgold(2): Recover 1 die with a gold cost and change it to a regular cost."
+  "effect": "You can only play this card if you have at least 1 allied Iron Cross card, or if all cards in your SY are Iron Cross cards (at least 1). Destroy a card on the battlefield. Overgold(2): Recover 1 die with a gold cost and change it to a regular cost.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1cqae5w:1082",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"abilityId":"high_explosive_round_play_1","category":"Play","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"action","data":{"actionType":"destroy","target":"any_card","targetSpec":{"scope":{"side":"any","kinds":["card"]},"pick":{"policy":"player","count":1}}}},
+      {"id":"n2","kind":"overgold_hold_check","data":{"amount":2}},
+      {"id":"n3","kind":"action","data":{"actionType":"recover_die","recoverMode":"recover_used","diceFilter":"gold"}},
+      {"id":"n4","kind":"action","data":{"actionType":"convert_die_gold","value":1,"convertMode":"ally_gold_to_reg","diceZone":"used"}},
+      {"id":"n5","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"n6","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"],"filterGroup":"Iron Cross"}},
+      {"id":"n7","kind":"zone_read","data":{"zones":["SCRAPYARD"],"filterGroup":"Iron Cross"}},
+      {"id":"n8","kind":"cond_compare","data":{"op":"=="}},
+      {"id":"n9","kind":"zone_read","data":{"zones":["SCRAPYARD"]}},
+      {"id":"n10","kind":"filter","data":{"filterOp":"group","group":"Iron Cross"}},
+      {"id":"n11","kind":"cond_logic","data":{"logicOp":"any"}},
+      {"id":"n12","kind":"control_if"}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n6","varOut","n5","leftIn"],
+      ["n7","varOut","n8","leftIn"],
+      ["n9","varOut","n8","rightIn"],
+      ["n10","filterOut","n6","filterIn"],
+      ["n10","filterOut","n7","filterIn"],
+      ["n5","boolOut","n11","condIn1"],
+      ["n8","boolOut","n11","condIn2"],
+      ["n11","boolOut","n0","condIn"],
+      ["n4","execOut","n3","execIn",1],
+      ["n4","diceOut","n3","diceIn"],
+      ["n1","execOut","n12","execIn",1],
+      ["n2","boolOut","n12","condIn"],
+      ["n12","thenOut","n4","execIn",1]
+    ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"hand","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Maintenance Center"}},"p":{"hp":20,"g":4,"ug":1,"ur":2,"h":["Imperial Infantry","Battle Line Express","Trainee Warrior"],"rs":["Imperial Infantry","Battle Line Express"],"sy":["Imperial Infantry","Battle Line Express","Frontline Medic"],"d":["Imperial Infantry","Battle Line Express","Frontline Medic","Rear-line Ops Team"]},"e":{"hp":25},"in":{"og":1}}
+  }
 }

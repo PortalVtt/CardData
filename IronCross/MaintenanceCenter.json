@@ -57,5 +57,28 @@
       "text": "You can't play or deploy any card from your hand except an Iron Cross card."
     }
   ],
-  "effect": "Shuffle a card from your SY to your Deck, then draw a card. You can't play or deploy any card from your hand except an Iron Cross card."
+  "effect": "Shuffle a card from your SY to your Deck, then draw a card. You can't play or deploy any card from your hand except an Iron Cross card.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "pf67qp:739",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"abilityId":"maintenance_center_action_1","category":"Action","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_2","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":1,"countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"n2","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"DECK","toSide":"self","costDelta":0}},
+      {"id":"n3","kind":"action","data":{"actionType":"draw","value":1}},
+      {"id":"n4","kind":"event","data":{"abilityId":"maintenance_center_unique_2","category":"Unique","restrictGroup":"Iron Cross","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n5","kind":"aura","data":{"subMode":"hand_play_restriction","target":"self_commander","atk":0,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","exceptGroups":"Iron Cross","value":1}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n1","execOut","n2","execIn",1],
+      ["n1","targetOut","n2","targetIn"],
+      ["n2","execOut","n3","execIn",1],
+      ["n4","execOut","n5","execIn",1]
+    ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Imperial Infantry"}},"p":{"hp":20,"g":4,"h":["Imperial Infantry","Battle Line Express","Trainee Warrior"],"rs":["Imperial Infantry","Battle Line Express"],"sy":["Imperial Infantry","Battle Line Express","Frontline Medic"],"d":["Imperial Infantry","Battle Line Express","Frontline Medic","Rear-line Ops Team"]},"e":{"hp":25},"in":{"og":1,"ps":[0]}}
+  }
 }

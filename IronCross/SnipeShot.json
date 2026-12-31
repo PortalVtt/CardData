@@ -12,8 +12,12 @@
     {
       "id": "snipe_shot_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
-      "require": "board.ally.count_group('Iron Cross') >= 1",
+      "require": {
+        "any": [
+          "zone_extract('self', 'BATTLEFIELD', 'count', 'group=Iron Cross;group=Iron Cross') >= 1",
+          "zone_extract('self', 'SCRAPYARD', 'count', 'group=Iron Cross;group=Iron Cross') == zone_extract('self', 'SCRAPYARD', 'count')"
+        ]
+      },
       "run": [
         {
           "action": "damage",
@@ -21,88 +25,39 @@
           "value": 2
         }
       ],
-      "text": "You can only play this card if you have at least 1 allied Iron Cross card, or if all cards in your SY are Iron Cross cards (at least 1). Deal 2 damage to an enemy card."
+      "text": "You can only play this card if you have at least 1 allied Iron Cross card, or if all cards in your SY are Iron Cross cards (at least 1). Deal 2 damage to an enemy card.",
+      "textDisplayOnly": true
     }
   ],
+  "effect": "You can only play this card if you have at least 1 allied Iron Cross card, or if all cards in your SY are Iron Cross cards (at least 1). Deal 2 damage to an enemy card.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "7o2kz4:356",
+    "abilitiesHash": "1yea2sk:539",
     "nodes": [
-      {
-        "id": "event_mxgsvir6_56804",
-        "kind": "event",
-        "x": 800,
-        "y": 64,
-        "data": {
-          "abilityId": "snipe_shot_play_1",
-          "category": "Play",
-          "text": "You can only play this card if you have at least 1 allied Iron Cross card, or if all cards in your SY are Iron Cross cards (at least 1). Deal 2 damage to an enemy card.",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "cond_compare_mxgsvir6_56805",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 64,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "let_var_mxgsvir6_56807",
-        "kind": "let_var",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "builderMode": "raw",
-          "leftOperand": "source.atk",
-          "mathOp": "none",
-          "rightOperand": "1",
-          "scaleOperand": "2",
-          "formula": "board.ally.count_group('Iron Cross')"
-        }
-      },
-      {
-        "id": "action_mxgsvir6_56809",
-        "kind": "action",
-        "x": 1184,
-        "y": 32,
-        "data": {
-          "actionType": "damage",
-          "target": "any_enemy",
-          "value": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"snipe_shot_play_1","category":"Play","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"action","data":{"actionType":"damage","target":"any_enemy","value":2,"count":2}},
+      {"id":"n2","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"n3","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"],"filterGroup":"Iron Cross"}},
+      {"id":"n4","kind":"zone_read","data":{"zones":["SCRAPYARD"],"filterGroup":"Iron Cross"}},
+      {"id":"n5","kind":"cond_compare","data":{"op":"=="}},
+      {"id":"n6","kind":"zone_read","data":{"zones":["SCRAPYARD"]}},
+      {"id":"n7","kind":"filter","data":{"filterOp":"group","group":"Iron Cross"}},
+      {"id":"n8","kind":"cond_logic","data":{"logicOp":"any"}}
     ],
     "edges": [
-      {
-        "from": "cond_compare_mxgsvir6_56805",
-        "fp": "boolOut",
-        "to": "event_mxgsvir6_56804",
-        "tp": "condIn"
-      },
-      {
-        "from": "let_var_mxgsvir6_56807",
-        "fp": "varOut",
-        "to": "cond_compare_mxgsvir6_56805",
-        "tp": "leftIn"
-      },
-      {
-        "from": "event_mxgsvir6_56804",
-        "fp": "execOut",
-        "to": "action_mxgsvir6_56809",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n3","varOut","n2","leftIn"],
+      ["n4","varOut","n5","leftIn"],
+      ["n6","varOut","n5","rightIn"],
+      ["n7","filterOut","n3","filterIn"],
+      ["n7","filterOut","n4","filterIn"],
+      ["n2","boolOut","n8","condIn1"],
+      ["n5","boolOut","n8","condIn2"],
+      ["n8","boolOut","n0","condIn"]
     ]
   },
-  "effect": "You can only play this card if you have at least 1 allied Iron Cross card, or if all cards in your SY are Iron Cross cards (at least 1). Deal 2 damage to an enemy card."
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"hand","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Maintenance Center"}},"p":{"hp":20,"g":4,"h":["Imperial Infantry","Battle Line Express","Trainee Warrior"],"rs":["Imperial Infantry","Battle Line Express"],"sy":["Imperial Infantry","Battle Line Express","Frontline Medic"],"d":["Imperial Infantry","Battle Line Express","Frontline Medic","Rear-line Ops Team"]},"e":{"hp":25},"in":{"og":1}}
+  }
 }

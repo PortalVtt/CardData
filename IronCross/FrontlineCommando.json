@@ -29,14 +29,23 @@
       "text": "Gain +1/+0 (Demise) During the battle phase, Cost(1): soft deploy this card not in the same lane as this card was destroyed during this phase and perform a strike without using an attack."
     },
     {
-      "id": "frontline_commando_demise_2",
+      "id": "frontline-commando_demise_2",
       "type": "Demise",
-      "textDisplayOnly": true,
       "pay": {
         "cost": 1,
         "optional": true
       },
       "require": "board.phase == 'BATTLE'",
+      "ui_steps": [
+        {
+          "id": "sec_myb2n6nh_0_z3t",
+          "mode": "pay",
+          "canSkip": true,
+          "optional": true,
+          "costType": "X",
+          "amountExpr": 1
+        }
+      ],
       "run": [
         {
           "action": "deploy",
@@ -52,10 +61,12 @@
         {
           "action": "config_strike",
           "target": "self",
-          "strike_op": "immediate_strike"
+          "strike_op": "immediate_strike",
+          "consume_attack": false
         }
       ],
-      "text": "During the battle phase, Cost(1): soft deploy this card not in the same lane as this card was destroyed during this phase and perform a strike without using an attack."
+      "text": "May Pay Cost(1): If it is the Battle Phase, soft deploy this card to the battlefield (lane: not destroyed in this phase). This card strikes any enemy card immediately without using an Attack.",
+      "textDisplayOnly": true
     },
     {
       "id": "frontline_commando_unique_3",
@@ -76,5 +87,30 @@
       "text": "You can't play or deploy any card from your hand except an Iron Cross card."
     }
   ],
-  "effect": "Gain +1/+0 (Demise) During the battle phase, Cost(1): soft deploy this card not in the same lane as this card was destroyed during this phase and perform a strike without using an attack. You can't play or deploy any card from your hand except an Iron Cross card."
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "jpj6zz:1408",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"frontline_commando_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"buff","atk":1,"hp":0}},
+      {"id":"n2","kind":"cond_check","data":{"checkKind":"board_phase","param1":"BATTLE","op":"==","count":1}},
+      {"id":"n3","kind":"action","data":{"actionType":"deploy","deploySource":"self","toZone":"BATTLEFIELD","softDeploy":true,"soft":true}},
+      {"id":"n4","kind":"lane_filter","data":{"laneUiMode":"rule","laneFilterKind":"not_destroyed_this_phase"}},
+      {"id":"n6","kind":"action","data":{"actionType":"config_strike","strikeOp":"immediate_strike","value":1}},
+      {"id":"n5","kind":"event","data":{"category":"Unique","abilityId":"frontline_commando_unique_3","restrictGroup":"Iron Cross","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n7","kind":"aura","data":{"subMode":"hand_play_restriction","target":"self_commander","atk":0,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","exceptGroups":"Iron Cross","value":1}},
+      {"id":"n8","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":"1","id":"sec_myb2n6nh_0_z3t","mode":"pay"}],"canSkip":true}},
+      {"id":"n9","kind":"event","data":{"category":"Demise","text":"You can't play or deploy any card from your hand except an Iron Cross card.","useRequirePin":true}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n4","laneOut","n3","laneIn"],
+      ["n3","execOut","n6","execIn",1],
+      ["n5","execOut","n7","execIn",1],
+      ["n8","execOut","n3","execIn",1],
+      ["n3","targetOut","n6","targetIn"],
+      ["n2","boolOut","n9","condIn"],
+      ["n9","execOut","n8","execIn",1]
+    ]
+  }
 }

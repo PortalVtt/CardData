@@ -12,15 +12,15 @@
     {
       "id": "sky_reinforcement_play_1",
       "type": "Play",
-      "require": "target_count('json:{\"select\":\"all_ally_hand\",\"group\":\"Iron Cross\",\"exclude_self\":true}') >= 1",
+      "require": "zone_extract('self', 'HAND', 'count', 'group=Iron Cross;pool=__POOL_URL:%7B%22exclude_self%22%3Atrue%7D') >= 1",
       "run": [
         {
           "action": "reveal",
-          "target": {
-            "select": "any_ally_hand",
-            "group": "Iron Cross",
-            "exclude_self": true,
-            "pick_policy": "player"
+          "reveal_source": "hand",
+          "pick_mode": "choose",
+          "exclude_self": true,
+          "search_pool": {
+            "group": "Iron Cross"
           }
         },
         {
@@ -29,46 +29,97 @@
           "value": 1
         },
         {
-          "action": "choice",
-          "prompt": "Cost(1): Add an Iron Cross card from Deck?",
-          "pick_count": 1,
-          "options": [
+          "action": "open_ui_modal",
+          "modalId": "ui_modal_myb3tli3_1557",
+          "uiSteps": [
             {
-              "label": "Cost(1): Add Iron Cross card from Deck",
-              "run": [
-                {
-                  "action": "pay_cost",
-                  "cost_type": "regular",
-                  "value": 1
-                },
-                {
-                  "if": "context.pay_passed == 1",
-                  "then": [
-                    {
-                      "action": "search",
-                      "from_zone": "DECK",
-                      "to_zone": "HAND",
-                      "value": 1,
-                      "search_pool": {
-                        "group": "Iron Cross",
-                        "exclude_names": [
-                          "Sky Reinforcement"
-                        ]
-                      }
-                    }
-                  ]
+              "id": "sec_myb3tn64_0_mie",
+              "mode": "pay",
+              "canSkip": true,
+              "optional": true,
+              "costType": "X",
+              "amountExpr": 1
+            }
+          ],
+          "midChain": true
+        },
+        {
+          "action": "pay_cost",
+          "cost_type": "cost",
+          "value": 1,
+          "optional": true,
+          "fromUiModal": true
+        },
+        {
+          "if": "context.pay_passed >= 1",
+          "then": [
+            {
+              "action": "search",
+              "step_id": "sec_myb3tyty_0_yjg",
+              "from_zone": "WIRED",
+              "target": {
+                "select": "zone_pool",
+                "from_owner": "self",
+                "from_zones": [
+                  "DECK"
+                ],
+                "search_pool": {
+                  "group": "Iron Cross",
+                  "expr": "!contains(target.name, 'Sky Reinforcement')"
                 }
-              ]
+              },
+              "to_zone": "NONE",
+              "value": 1
             },
             {
-              "label": "Skip",
-              "run": []
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
             }
-          ]
+          ],
+          "fromUiModalGate": true
         }
       ],
       "text": "Reveal another Iron Cross card in your hand, then draw a card, and Cost(1): Add an Iron Cross card that isn't Sky Reinforcement from your Deck to your hand."
     }
   ],
-  "effect": "Reveal another Iron Cross card in your hand, then draw a card, and Cost(1): Add an Iron Cross card that isn't Sky Reinforcement from your Deck to your hand."
+  "effect": "Reveal another Iron Cross card in your hand, then draw a card, and Cost(1): Add an Iron Cross card that isn't Sky Reinforcement from your Deck to your hand.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1w9iwiw:1182",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"sky_reinforcement_play_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"action","data":{"actionType":"reveal","revealSource":"hand","pickMode":"choose","excludeSelf":true}},
+      {"id":"n2","kind":"filter","data":{"filterOp":"group","group":"Iron Cross"}},
+      {"id":"n3","kind":"filter","data":{"filterOp":"exclude","excludeTarget":"self"}},
+      {"id":"n4","kind":"action","data":{"actionType":"draw","value":1}},
+      {"id":"n5","kind":"zone_read","data":{"zone":"HAND","zones":["HAND"],"filterNameMode":"name_contains","filterGroup":"Iron Cross"}},
+      {"id":"n6","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"ui_modal_myb3tli3_1557","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":"1","id":"sec_myb3tn64_0_mie","mode":"pay"}],"canSkip":true}},
+      {"id":"n7","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"id":"sec_myb3tyty_0_yjg","mode":"search"}]}},
+      {"id":"n8","kind":"search_pool"},
+      {"id":"n9","kind":"filter","data":{"filterOp":"name","nameMode":"name_not_contains","nameText":"Sky Reinforcement"}},
+      {"id":"n10","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n2","targetOut","n3","targetIn"],
+      ["n2","filterOut","n1","filterIn"],
+      ["n1","execOut","n4","execIn",1],
+      ["n3","filterOut","n5","filterIn"],
+      ["n5","varOut","n6","leftIn"],
+      ["n6","boolOut","n0","condIn"],
+      ["n4","execOut","ui_modal_myb3tli3_1557","execIn",1],
+      ["ui_modal_myb3tli3_1557","execOut","n7","execIn",1],
+      ["n8","targetOut","n7","targetIn"],
+      ["n2","filterOut","n9","filterIn"],
+      ["n9","filterOut","n8","filterIn"],
+      ["n7","execOut","n10","execIn",1],
+      ["n7","targetOut","n10","targetIn"]
+    ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"hand","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Maintenance Center"}},"p":{"hp":20,"g":4,"h":["Imperial Infantry","Battle Line Express","Trainee Warrior"],"rs":["Imperial Infantry","Battle Line Express"],"sy":["Imperial Infantry","Battle Line Express","Frontline Medic"],"d":["Imperial Infantry","Battle Line Express","Frontline Medic","Rear-line Ops Team"]},"e":{"hp":25},"in":{"og":1,"ps":[0],"ep":1}}
+  }
 }
