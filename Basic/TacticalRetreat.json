@@ -20,17 +20,70 @@
       "run": [
         {
           "action": "move_zone",
-          "target": "any_ally",
+          "target": "target",
           "to_zone": "HAND",
           "to_side": "self"
         },
         {
           "action": "recover_die",
-          "value": "floor((target_stat('self', 'cost', 'sum')) / 2)"
+          "value": "floor_div(target_stat('transferred_cards', 'cost', 'sum'), 2)"
         }
       ],
-      "text": "Add an allied unit from the battlefield to your hand and recover dice equal to half of its cost. (round down)"
+      "text": "Add an allied unit from the battlefield to your hand and recover dice equal to half of its cost. (round down)",
+      "ui_steps": [
+        {
+          "id": "sec_mybpn1vm_0_69c",
+          "mode": "target",
+          "exactCount": true,
+          "targetSelector": {
+            "select": "any_ally",
+            "where": "target.type == 'UNIT'",
+            "pick_policy": "player",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            }
+          }
+        }
+      ]
     }
   ],
-  "effect": "Add an allied unit from the battlefield to your hand and recover dice equal to half of its cost. (round down)"
+  "effect": "Add an allied unit from the battlefield to your hand and recover dice equal to half of its cost. (round down)",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1feoxi2:696",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"abilityId":"tactical_retreat_play_1","category":"Play","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"move_zone","target":"any_ally","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","toSide":"self","costDelta":0}},
+      {"id":"n2","kind":"action","data":{"actionType":"recover_die","value":"floor((target_stat('self', 'cost', 'sum')) / 2)","recoverMode":"recover_used","count":"floor((target_stat('self', 'cost', 'sum')) / 2)"}},
+      {"id":"n3","kind":"math_expr","data":{"mathOp":"floor_div","valA":"0","valB":"2"}},
+      {"id":"n4","kind":"target_read","data":{"readVariant":"value","sourceMode":"wired","prop":"cost"}},
+      {"id":"n5","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_mybpn1vm_0_69c","mode":"target","target":"any_ally","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"player","count":1}}}]}}
+    ],
+    "edges": [
+      ["n1","execOut","n2","execIn",1],
+      ["n3","varOut","n2","valIn"],
+      ["n4","varOut","n3","valIn1"],
+      ["n0","execOut","n5","execIn",1],
+      ["n5","execOut","n1","execIn",1],
+      ["n5","targetOut","n1","targetIn"],
+      ["n1","targetOut","n4","targetIn"]
+    ]
+  }
 }
