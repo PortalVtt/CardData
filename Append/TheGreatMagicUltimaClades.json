@@ -14,144 +14,67 @@
     {
       "id": "ultima_clades_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
-      "require": "board.ally.acts_this_turn == 0",
+      "require": "board.ally.acts_this_turn >= 0",
       "run": [
         {
           "action": "negate",
-          "target": "enemy_fields",
+          "target": "enemy_cards",
           "duration": "turn"
         },
         {
           "action": "destroy",
-          "target": "enemy_fields"
+          "target": "enemy_cards"
         }
       ],
-      "text": "This card can only be played as your first Act of the turn or as the next Act after it is added to your hand. Negate all effects of all enemy cards, then destroy all enemy cards."
+      "text": "This card can only be played as your first Act of the turn or as the next Act after it is added to your hand. Negate all effects of all enemy cards, then destroy all enemy cards.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "ultima_clades_play_1",
+      "type": "System",
+      "trigger": "ZoneTransfer",
+      "triggerZoneScope": "self",
+      "triggerFromZone": "ANY",
+      "triggerToZone": "HAND",
+      "triggerBatchMode": "per_card",
+      "zone_move": {
+        "from": "Hand"
+      },
+      "run": [
+        {
+          "action": "set_var",
+          "varScope": "self_card",
+          "varName": "addThis",
+          "varOp": "set",
+          "value": 1
+        }
+      ],
+      "hidden": true,
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "n0h0v:415",
+    "abilitiesHash": "1odgnmu:747",
     "nodes": [
-      {
-        "id": "event_mxgsgqvh_21700",
-        "kind": "event",
-        "x": 800,
-        "y": 48,
-        "data": {
-          "category": "Play",
-          "text": "This card can only be played as your first Act of the turn or as the next Act after it is added to your hand.\nNegate all effects of all enemy cards, then destroy all enemy cards.",
-          "abilityId": "ultima_clades_play_1",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "cond_compare_mxgsgqvh_21701",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 48,
-        "data": {
-          "left": "0",
-          "op": "==",
-          "right": "0"
-        }
-      },
-      {
-        "id": "board_data_mxgsgqvh_21703",
-        "kind": "board_data",
-        "x": 32,
-        "y": 64,
-        "data": {
-          "field": "board.ally.acts_this_turn"
-        }
-      },
-      {
-        "id": "action_mxgsgqvh_21705",
-        "kind": "action",
-        "x": 1184,
-        "y": 32,
-        "data": {
-          "actionType": "negate",
-          "target": "enemy_fields",
-          "duration": "turn",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "targetSpec": {
-            "scope": {
-              "side": "enemy",
-              "kinds": [
-                "unit",
-                "building",
-                "field"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "action_mxgsgqvh_21707",
-        "kind": "action",
-        "x": 1568,
-        "y": 32,
-        "data": {
-          "actionType": "destroy",
-          "target": "enemy_fields",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "targetSpec": {
-            "scope": {
-              "side": "enemy",
-              "kinds": [
-                "unit",
-                "building",
-                "field"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"ultima_clades_play_1","category":"Play","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"cond_compare","data":{"left":"0","op":">=","right":"0"}},
+      {"id":"n2","kind":"board_data","data":{"field":"board.ally.acts_this_turn"}},
+      {"id":"n3","kind":"action","data":{"actionType":"negate","target":"enemy_cards","duration":"turn","targetSpec":{"scope":{"side":"enemy","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n4","kind":"action","data":{"actionType":"destroy","target":"enemy_cards","targetSpec":{"scope":{"side":"enemy","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n5","kind":"event","data":{"abilityId":"ultima_clades_play_1","category":"System","trigger":"ZoneTransfer","fromZone":"Hand","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerToZone":"HAND","triggerTransferMethod":"any","triggerTurnOwner":"any","hidden":true}},
+      {"id":"n6","kind":"action","data":{"actionType":"set_var","varName":"addThis"}}
     ],
     "edges": [
-      {
-        "from": "cond_compare_mxgsgqvh_21701",
-        "fp": "boolOut",
-        "to": "event_mxgsgqvh_21700",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_mxgsgqvh_21703",
-        "fp": "varOut",
-        "to": "cond_compare_mxgsgqvh_21701",
-        "tp": "leftIn"
-      },
-      {
-        "from": "event_mxgsgqvh_21700",
-        "fp": "execOut",
-        "to": "action_mxgsgqvh_21705",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsgqvh_21705",
-        "fp": "execOut",
-        "to": "action_mxgsgqvh_21707",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n1","boolOut","n0","condIn"],
+      ["n2","varOut","n1","leftIn"],
+      ["n0","execOut","n3","execIn",1],
+      ["n3","execOut","n4","execIn",1],
+      ["n5","execOut","n6","execIn",1]
     ]
   },
-  "effect": "This card can only be played as your first Act of the turn or as the next Act after it is added to your hand. Negate all effects of all enemy cards, then destroy all enemy cards."
+  "testSuite": {
+    "v": 1,
+    "s": {"l":{"1":{"e":"Berserker","f":"Farm Fields","fd":2},"2":{"p":"Trainee Warrior","e":"Knight"},"3":{"e":"Shield God Brodia"}},"p":{"hp":20,"h":["Trainee Warrior","Knight","Lucky Coin","Quick Sale","Assassinate"],"rs":["Knight"],"sy":["Trainee Warrior","Berserker"],"d":["The Great Magic - Ultima Clades","Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
+  }
 }

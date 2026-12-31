@@ -12,7 +12,6 @@
     {
       "id": "overtime_work_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
       "require": "board.ally.acts_this_turn == 0",
       "run": [
         {
@@ -23,12 +22,12 @@
           "action": "gain_die",
           "tier": 1,
           "value": 1,
-          "zone": "unused",
+          "zone": "used",
           "temporary": false
         },
         {
           "action": "heal",
-          "target": "self_commander",
+          "target": "commander",
           "value": "commander.unused_dice_count"
         },
         {
@@ -36,205 +35,45 @@
           "then": [
             {
               "action": "modify_damage_taken",
-              "target": "self_commander",
-              "delta": -999,
-              "multiplier": 1,
+              "target": "commander",
+              "multiplier": 0,
               "damageKind": "all",
-              "duration": "turn"
+              "duration": "turn",
+              "targetCommander": "self"
             }
           ]
         }
       ],
-      "text": "This card can only be played as your first Act of the turn. Immediately declare PASS, then gain 1 used T1 die, and heal X HP to your commander. Overgold(2): Your commander takes no damage for the rest of this turn X is equal to your unused dice."
+      "text": "This card can only be played as your first Act of the turn. Immediately declare PASS, then gain 1 used T1 die, and heal X HP to your commander. Overgold(2): Your commander takes no damage for the rest of this turn X is equal to your unused dice.",
+      "textDisplayOnly": true
     }
   ],
+  "effect": "This card can only be played as your first Act of the turn. Immediately declare PASS, then gain 1 used T1 die, and heal X HP to your commander. Overgold(2): Your commander takes no damage for the rest of this turn X is equal to your unused dice.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "q74wah:743",
+    "abilitiesHash": "tfbtqk:743",
     "nodes": [
-      {
-        "id": "event_mxgskhkp_33851",
-        "kind": "event",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "category": "Play",
-          "text": "This card can only be played as your first Act of the turn. Immediately declare PASS, then gain 1 used T1 die, and heal X HP to your commander. Overgold(2): Your commander takes no damage for the rest of this turn X is equal to your unused dice.",
-          "abilityId": "overtime_work_play_1",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "cond_compare_mxgskhkp_33852",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 96,
-        "data": {
-          "left": "0",
-          "op": "==",
-          "right": "0"
-        }
-      },
-      {
-        "id": "board_data_mxgskhkp_33854",
-        "kind": "board_data",
-        "x": 32,
-        "y": 112,
-        "data": {
-          "field": "board.ally.acts_this_turn"
-        }
-      },
-      {
-        "id": "action_mxgskhkp_33856",
-        "kind": "action",
-        "x": 1184,
-        "y": 128,
-        "data": {
-          "actionType": "force_pass",
-          "target": "self",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgskhkp_33858",
-        "kind": "action",
-        "x": 1568,
-        "y": 80,
-        "data": {
-          "actionType": "gain_die",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgskhkp_33860",
-        "kind": "action",
-        "x": 1952,
-        "y": 160,
-        "data": {
-          "actionType": "heal",
-          "target": "self_commander",
-          "value": "commander.unused_dice_count",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "board_data_mxgskhkp_33862",
-        "kind": "board_data",
-        "x": 1568,
-        "y": 320,
-        "data": {
-          "field": "commander.unused_dice_count"
-        }
-      },
-      {
-        "id": "control_if_mxgskhkp_33864",
-        "kind": "control_if",
-        "x": 2352,
-        "y": 320,
-        "data": {
-          "condition": "context.holding_overgold >= 2"
-        }
-      },
-      {
-        "id": "overgold_hold_check_mxgskhkp_33866",
-        "kind": "overgold_hold_check",
-        "x": 1952,
-        "y": 448,
-        "data": {
-          "amount": 2
-        }
-      },
-      {
-        "id": "action_mxgskhkp_33868",
-        "kind": "action",
-        "x": 2736,
-        "y": 304,
-        "data": {
-          "actionType": "modify_damage_taken",
-          "target": "self_commander",
-          "delta": "-999",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"overtime_work_play_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"cond_compare","data":{"left":"0","op":"==","right":"0"}},
+      {"id":"n2","kind":"board_data","data":{"field":"board.ally.acts_this_turn"}},
+      {"id":"n3","kind":"action","data":{"actionType":"force_pass","target":"self"}},
+      {"id":"n4","kind":"action","data":{"actionType":"gain_die","value":1,"dieZone":"used"}},
+      {"id":"n5","kind":"action","data":{"actionType":"heal","value":"commander.unused_dice_count","count":"commander.unused_dice_count","targetSpec":{"scope":{"side":"ally","kinds":["commander"]},"pick":{"policy":"all"}}}},
+      {"id":"n6","kind":"board_data","data":{"field":"commander.unused_dice_count"}},
+      {"id":"n7","kind":"control_if","data":{"condition":"context.holding_overgold >= 2"}},
+      {"id":"n8","kind":"overgold_hold_check","data":{"amount":2}},
+      {"id":"n9","kind":"action","data":{"actionType":"modify_damage_taken","target":"commander","delta":"","multiplier":"0","targetCommander":"self","targetSpec":{"scope":{"side":"ally","kinds":["commander"]},"pick":{"policy":"all"}}}}
     ],
     "edges": [
-      {
-        "from": "cond_compare_mxgskhkp_33852",
-        "fp": "boolOut",
-        "to": "event_mxgskhkp_33851",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_mxgskhkp_33854",
-        "fp": "varOut",
-        "to": "cond_compare_mxgskhkp_33852",
-        "tp": "leftIn"
-      },
-      {
-        "from": "event_mxgskhkp_33851",
-        "fp": "execOut",
-        "to": "action_mxgskhkp_33856",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgskhkp_33856",
-        "fp": "execOut",
-        "to": "action_mxgskhkp_33858",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgskhkp_33858",
-        "fp": "execOut",
-        "to": "action_mxgskhkp_33860",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_mxgskhkp_33862",
-        "fp": "varOut",
-        "to": "action_mxgskhkp_33860",
-        "tp": "valIn"
-      },
-      {
-        "from": "action_mxgskhkp_33860",
-        "fp": "execOut",
-        "to": "control_if_mxgskhkp_33864",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "overgold_hold_check_mxgskhkp_33866",
-        "fp": "boolOut",
-        "to": "control_if_mxgskhkp_33864",
-        "tp": "condIn"
-      },
-      {
-        "from": "control_if_mxgskhkp_33864",
-        "fp": "thenOut",
-        "to": "action_mxgskhkp_33868",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n1","boolOut","n0","condIn"],
+      ["n2","varOut","n1","leftIn"],
+      ["n0","execOut","n3","execIn",1],
+      ["n3","execOut","n4","execIn",1],
+      ["n4","execOut","n5","execIn",1],
+      ["n6","varOut","n5","valIn"],
+      ["n5","execOut","n7","execIn",1],
+      ["n8","boolOut","n7","condIn"],
+      ["n7","thenOut","n9","execIn",1]
     ]
-  },
-  "effect": "This card can only be played as your first Act of the turn. Immediately declare PASS, then gain 1 used T1 die, and heal X HP to your commander. Overgold(2): Your commander takes no damage for the rest of this turn X is equal to your unused dice."
+  }
 }

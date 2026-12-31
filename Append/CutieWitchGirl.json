@@ -19,35 +19,69 @@
       "textDisplayOnly": true,
       "run": [
         {
-          "action": "discard",
-          "player": "self",
-          "value": 1,
+          "action": "search",
+          "step_id": "sec_mybg4nsy_0_1gb",
+          "from_zone": "HAND",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "snap_1",
+          "snapshot_mode": "target_stats",
+          "metric": "cost",
+          "target": "search_step:sec_mybg4nsy_0_1gb"
+        },
+        {
+          "action": "move_zone",
+          "target": "search_step:sec_mybg4nsy_0_1gb",
           "to_zone": "SCRAPYARD"
         },
         {
           "action": "search",
+          "step_id": "sec_search_3",
           "from_zone": "DECK",
           "to_zone": "NONE",
           "value": 1,
           "search_pool": {
             "type": "support",
-            "max_cost": "context.discarded_cost"
+            "max_cost": "context.discarded_cost",
+            "rules": [
+              {
+                "kind": "stat",
+                "field": "cost",
+                "op": "<=",
+                "value": "snapshot.snap_1.cost"
+              }
+            ]
           }
         },
         {
           "action": "move_zone",
-          "target": "searched_cards",
+          "target": "search_step:sec_search_3",
           "to_zone": "HAND",
           "to_side": "self"
         }
       ],
-      "text": "Discard 1 card, then add a Support with a cost equal to or less than X from your Deck to your hand. X is equal to the cost of the discarded card."
+      "text": "Discard 1 card, then add a Support with a cost equal to or less than X from your Deck to your hand. X is equal to the cost of the discarded card.",
+      "ui_steps": [
+        {
+          "id": "sec_mybg4nsy_0_1gb",
+          "mode": "search",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "HAND"
+        }
+      ]
     },
     {
       "id": "cutie_witch_girl_reaction_2",
       "type": "Reaction",
-      "trigger": "EffectActivated",
-      "textDisplayOnly": true,
+      "trigger": "CardPlayed",
+      "triggerFilterSide": "ally",
+      "triggerFilter": {
+        "type": "support"
+      },
       "run": [
         {
           "action": "damage",
@@ -55,155 +89,41 @@
           "value": 1
         }
       ],
-      "text": "When you play a support, deal 1 damage to an enemy card in this lane."
+      "no_prompt": true,
+      "text": "When you play a support, deal 1 damage to an enemy card in this lane.",
+      "textDisplayOnly": true
     }
   ],
+  "effect": "Discard 1 card, then add a Support with a cost equal to or less than X from your Deck to your hand. X is equal to the cost of the discarded card. When you play a support, deal 1 damage to an enemy card in this lane.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1srjb8t:796",
+    "abilitiesHash": "18540e5:1329",
     "nodes": [
-      {
-        "id": "event_mxgsgo0d_20500",
-        "kind": "event",
-        "x": 32,
-        "y": 48,
-        "data": {
-          "abilityId": "cutie_witch_girl_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Discard 1 card, then add a Support with a cost equal to or less than X from your Deck to your hand. X is equal to the cost of the discarded card."
-        }
-      },
-      {
-        "id": "action_mxgsgo0d_20501",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "discard",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsgo0e_20503",
-        "kind": "action",
-        "x": 800,
-        "y": 96,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolType": "support",
-          "costFilterMode": "max",
-          "poolMaxCost": "context.discarded_cost",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "board_data_mxgsgo0e_20505",
-        "kind": "board_data",
-        "x": 416,
-        "y": 320,
-        "data": {
-          "field": "context.discarded_cost"
-        }
-      },
-      {
-        "id": "action_mxgsgo0e_20507",
-        "kind": "action",
-        "x": 1184,
-        "y": 112,
-        "data": {
-          "actionType": "move_zone",
-          "target": "searched_cards",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "event_mxgsgo0e_20510",
-        "kind": "event",
-        "x": 32,
-        "y": 640,
-        "data": {
-          "abilityId": "cutie_witch_girl_reaction_2",
-          "category": "Reaction",
-          "trigger": "EffectActivated",
-          "text": "(Reaction) When you play a support, deal 1 damage to an enemy card in this lane.",
-          "minActivationsThisTurn": 2
-        }
-      },
-      {
-        "id": "action_mxgsgo0e_20511",
-        "kind": "action",
-        "x": 416,
-        "y": 608,
-        "data": {
-          "actionType": "damage",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"cutie_witch_girl_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_3","mode":"search","amountExpr":1,"countMode":"exact","exactCount":true,"filterType":"support","costFilterMode":"max","maxCost":"context.discarded_cost"}]}},
+      {"id":"n2","kind":"filter","data":{"filterOp":"type","cardType":"support"}},
+      {"id":"n3","kind":"filter","data":{"filterOp":"stat","statField":"cost","statOp":"<=","statCompareMode":"value"}},
+      {"id":"n4","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","toSide":"self","costDelta":0}},
+      {"id":"n5","kind":"event","data":{"abilityId":"cutie_witch_girl_reaction_2","category":"Reaction","trigger":"CardPlayed","triggerFilterSide":"ally","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerPlayedToZone":"ANY","noPrompt":true}},
+      {"id":"n6","kind":"action","data":{"actionType":"damage","value":1}},
+      {"id":"n7","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_mybg4nsy_0_1gb","mode":"search","fromZone":"HAND","fromZones":["HAND"],"amountExpr":1}]}},
+      {"id":"n8","kind":"snapshot_data","data":{"snapshotMode":"target_stats","metric":"cost"}},
+      {"id":"n9","kind":"action","data":{"actionType":"move_zone","toZone":"SCRAPYARD"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgsgo0d_20500",
-        "fp": "execOut",
-        "to": "action_mxgsgo0d_20501",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsgo0d_20501",
-        "fp": "execOut",
-        "to": "action_mxgsgo0e_20503",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_mxgsgo0e_20505",
-        "fp": "varOut",
-        "to": "action_mxgsgo0e_20503",
-        "tp": "maxCostIn"
-      },
-      {
-        "from": "action_mxgsgo0e_20503",
-        "fp": "execOut",
-        "to": "action_mxgsgo0e_20507",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsgo0e_20503",
-        "fp": "targetOut",
-        "to": "action_mxgsgo0e_20507",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgsgo0e_20510",
-        "fp": "execOut",
-        "to": "action_mxgsgo0e_20511",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n2","filterOut","n3","filterIn"],
+      ["n3","filterOut","n1","filterIn"],
+      ["n1","execOut","n4","execIn",1],
+      ["n1","targetOut","n4","targetIn"],
+      ["n5","execOut","n6","execIn",1],
+      ["n0","execOut","n7","execIn",1],
+      ["n7","execOut","n8","execIn",1],
+      ["n7","targetOut","n8","targetIn"],
+      ["n8","valOut","n3","valIn"],
+      ["n8","execOut","n9","execIn",1],
+      ["n7","targetOut","n9","targetIn"],
+      ["n9","execOut","n1","execIn",1],
+      ["n2","filterOut","n5","filterIn"]
     ]
-  },
-  "effect": "Discard 1 card, then add a Support with a cost equal to or less than X from your Deck to your hand. X is equal to the cost of the discarded card. When you play a support, deal 1 damage to an enemy card in this lane."
+  }
 }

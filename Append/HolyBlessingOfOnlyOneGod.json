@@ -17,8 +17,21 @@
       "run": [
         {
           "action": "buff",
+          "target": "target",
+          "atk": 1,
+          "hp": 0,
+          "permanent": true
+        },
+        {
+          "action": "add_status",
+          "target": "target",
+          "status": "Flash"
+        },
+        {
+          "action": "buff",
           "target": {
-            "select": "any_ally",
+            "select": "all_allies",
+            "where": "target.type == 'UNIT'",
             "target_spec": {
               "scope": {
                 "side": "ally",
@@ -34,202 +47,147 @@
               },
               "filter": {},
               "pick": {
-                "policy": "player",
-                "count": 1
+                "policy": "all"
               },
               "order": {}
             }
           },
           "atk": 1,
-          "hp": 0,
-          "permanent": true
-        },
-        {
-          "action": "add_status",
-          "target": "last_target",
-          "status": "Flash"
-        },
-        {
-          "action": "buff",
-          "target": "all_allies",
-          "atk": 1,
           "hp": 2,
           "permanent": true
+        },
+        {
+          "action": "grant_ability",
+          "target": {
+            "select": "all_allies",
+            "where": "target.type == 'UNIT'",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          },
+          "duration": "turn",
+          "granted_category": "System",
+          "granted_trigger": "Strike(Before)",
+          "granted_ability": {
+            "id": "granted_action-mybhmfwz-889_system_1",
+            "type": "System",
+            "run": [
+              {
+                "action": "apply_active_aura",
+                "target": "self",
+                "duration": "turn",
+                "aura": {
+                  "target": "self",
+                  "atk": 0,
+                  "hp": 0,
+                  "subMode": "damage_mod",
+                  "damageModKind": "reduce_effect",
+                  "damageModValue": 9999
+                }
+              }
+            ],
+            "text": "until the end this turn all allied units and your commander can't take any effect damage.",
+            "textDisplayOnly": true
+          },
+          "granted_text": "until the end this turn all allied units and your commander can't take any effect damage.",
+          "run": [
+            {
+              "action": "apply_active_aura",
+              "target": "self",
+              "duration": "turn",
+              "aura": {
+                "target": "self",
+                "atk": 0,
+                "hp": 0,
+                "subMode": "damage_mod",
+                "damageModKind": "reduce_effect",
+                "damageModValue": 9999
+              }
+            }
+          ]
         },
         {
           "action": "modify_damage_taken",
           "target": "commander",
-          "delta": -999,
+          "multiplier": 0,
           "damageKind": "effect",
-          "duration": "turn"
+          "duration": "turn",
+          "targetCommander": "self"
         }
       ],
-      "text": "Target an allied Divine Saber, give it +1/+0 and Flash, then all allied unit gain +1/+2. And until the end this turn all allied units and your commander can't take any effect damage."
+      "text": "Target an allied Divine Saber, give it +1/+0 and Flash, then all allied unit gain +1/+2. And until the end this turn all allied units and your commander can't take any effect damage.",
+      "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'name_exact=Divine Saber') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_mybhsta6_0_ry6",
+          "mode": "target",
+          "exactCount": true,
+          "targetSelector": {
+            "select": "all_allies",
+            "name": "Divine Saber",
+            "name_mode": "name_exact"
+          }
+        }
+      ]
     }
   ],
+  "effect": "Target an allied Divine Saber, give it +1/+0 and Flash, then all allied unit gain +1/+2. And until the end this turn all allied units and your commander can't take any effect damage.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "4ve8ed:749",
+    "abilitiesHash": "1u5qgeq:2046",
     "nodes": [
-      {
-        "id": "event_mxgsgq4q_21518",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "abilityId": "holy_blessing_play_1",
-          "category": "Play",
-          "text": "Target an allied Divine Saber, give it +1/+0 and Flash, then all allied unit gain +1/+2. And until the end this turn all allied units and your commander can't take any effect damage."
-        }
-      },
-      {
-        "id": "action_mxgsgq4q_21519",
-        "kind": "action",
-        "x": 448,
-        "y": 80,
-        "data": {
-          "actionType": "buff",
-          "target": "any_ally",
-          "atk": 1,
-          "hp": 0,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "target_select_mxgsgq4q_21521",
-        "kind": "target_select",
-        "x": 32,
-        "y": 288,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "player",
-              "count": 1
-            }
-          }
-        }
-      },
-      {
-        "id": "action_mxgsgq4q_21523",
-        "kind": "action",
-        "x": 832,
-        "y": 144,
-        "data": {
-          "actionType": "add_status",
-          "target": "last_target",
-          "value": 1,
-          "status": "Flash",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsgq4q_21525",
-        "kind": "action",
-        "x": 1216,
-        "y": 80,
-        "data": {
-          "actionType": "buff",
-          "target": "all_allies",
-          "atk": 1,
-          "hp": 2,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "action_mxgsgq4q_21527",
-        "kind": "action",
-        "x": 1600,
-        "y": 160,
-        "data": {
-          "actionType": "modify_damage_taken",
-          "target": "commander",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "delta": "-999",
-          "damageKind": "effect",
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit",
-                "commander"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"holy_blessing_play_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"buff","atk":1,"hp":0,"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n2","kind":"action","data":{"actionType":"add_status","status":"Flash","value":1,"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n3","kind":"action","data":{"actionType":"buff","target":"all_allies","atk":1,"hp":2}},
+      {"id":"n4","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n5","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact","nameText":"Divine Saber"}},
+      {"id":"n7","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}},
+      {"id":"action_mybhmfwz_889","kind":"action","data":{"actionType":"grant_ability","grantMode":"grant"}},
+      {"id":"n8","kind":"event","data":{"category":"System","text":"until the end this turn all allied units and your commander can't take any effect damage.","triggerTurnOwner":"any"}},
+      {"id":"n9","kind":"aura","data":{"subMode":"damage_mod","target":"self","targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}},"damageModKind":"reduce_effect","damageModValue":9999,"auraDuration":"turn"}},
+      {"id":"n10","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["commander"]},"pick":{"policy":"all"}}}},
+      {"id":"n11","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_mybhsta6_0_ry6","mode":"target","target":"all_allies","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"ally","kinds":["unit","building"]},"pick":{"policy":"all"}}}]}},
+      {"id":"n12","kind":"action","data":{"actionType":"modify_damage_taken","target":"commander","delta":"","multiplier":"0","damageKind":"effect","targetSpec":{"scope":{"side":"ally","kinds":["commander"]},"pick":{"policy":"all"}},"targetCommander":"self"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgsgq4q_21518",
-        "fp": "execOut",
-        "to": "action_mxgsgq4q_21519",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_mxgsgq4q_21521",
-        "fp": "targetOut",
-        "to": "action_mxgsgq4q_21519",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgsgq4q_21519",
-        "fp": "execOut",
-        "to": "action_mxgsgq4q_21523",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsgq4q_21523",
-        "fp": "execOut",
-        "to": "action_mxgsgq4q_21525",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsgq4q_21525",
-        "fp": "execOut",
-        "to": "action_mxgsgq4q_21527",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n1","execOut","n2","execIn",1],
+      ["n2","execOut","n3","execIn",1],
+      ["n5","varOut","n4","leftIn"],
+      ["n4","boolOut","n0","condIn"],
+      ["n6","filterOut","n5","filterIn"],
+      ["n7","targetOut","n3","targetIn"],
+      ["n3","execOut","action_mybhmfwz_889","execIn",1],
+      ["action_mybhmfwz_889","grantOut","n8","grantIn",1],
+      ["n8","execOut","n9","execIn",1],
+      ["n7","targetOut","action_mybhmfwz_889","targetIn"],
+      ["n0","execOut","n11","execIn",1],
+      ["n6","filterOut","n11","filterIn"],
+      ["n11","execOut","n1","execIn",1],
+      ["n11","targetOut","n1","targetIn"],
+      ["n11","targetOut","n2","targetIn"],
+      ["action_mybhmfwz_889","execOut","n12","execIn",1]
     ]
   },
-  "effect": "Target an allied Divine Saber, give it +1/+0 and Flash, then all allied unit gain +1/+2. And until the end this turn all allied units and your commander can't take any effect damage."
+  "testSuite": {
+    "v": 1,
+    "s": {"l":{"1":{"e":"Berserker","f":"Farm Fields","fd":2},"2":{"p":"Trainee Warrior","e":"Knight"},"3":{"p":"Divine Saber"}},"p":{"hp":20,"h":["Trainee Warrior","Knight","Lucky Coin"],"rs":["Knight"],"sy":["Trainee Warrior","Berserker"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
+  }
 }
