@@ -7,11 +7,12 @@
   "cost": {
     "regular": 1
   },
-  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/9573899557312104594/150BCCFB05C758E0C207111CB4ED0866E4ACE8B9/",
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/12017726582978207530/67755AB7996AFE3E410AC3D50D5C79F1572CFE79/",
   "abilities": [
     {
       "id": "discharge_play_1",
       "type": "Play",
+      "textDisplayOnly": true,
       "require": "target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"unit\",\"building\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"group\":\"Electro Cypher\"}') >= 1",
       "ui_steps": [
         {
@@ -87,198 +88,37 @@
           "value": "target_stat('target', 'counters', 'sum')"
         }
       ],
-      "text": "Target an allied Electro Cypher card with at least 1 counter, Remove all counters on it, then deal X damage to an enemy card in its lane, then add 1 counter to the target. X is equal to removed counters.",
-      "textDisplayOnly": true
+      "text": "Target an allied Electro Cypher card. Deal X damage to an enemy card in its lane. Cost(2): Deal to all enemy cards in its lane and adjacent lane instead. X is equal to its counters."
     }
   ],
+  "effect": "Target an allied Electro Cypher card. Deal X damage to an enemy card in its lane. Cost(2): Deal to all enemy cards in its lane and adjacent lane instead. X is equal to its counters.",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "22k9jb:1309",
     "nodes": [
-      {
-        "id": "event_mxgsopdn_43701",
-        "kind": "event",
-        "data": {
-          "category": "Play",
-          "text": "Target an allied Electro Cypher card with at least 1 counter, Remove all counters on it, then deal X damage to an enemy card in its lane, then add 1 counter to the target. X is equal to removed counters.",
-          "abilityId": "discharge_play_1"
-        }
-      },
-      {
-        "id": "target_read_my698d5w_2159",
-        "kind": "target_read",
-        "data": {
-          "readVariant": "bool",
-          "boolMode": "exists"
-        }
-      },
-      {
-        "id": "target_select_my698j7q_2161",
-        "kind": "target_select",
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit",
-                "building"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "filter_my698q7o_2163",
-        "kind": "filter",
-        "data": {
-          "filterOp": "group",
-          "group": "Electro Cypher"
-        }
-      },
-      {
-        "id": "ui_modal_my6991xf_2165",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "id": "sec_my699eto_0_q5s",
-              "mode": "target",
-              "target": "any_enemy",
-              "minCount": 1,
-              "maxCount": 1,
-              "exactCount": true
-            }
-          ],
-          "useDynamicInputs": true
-        }
-      },
-      {
-        "id": "action_my69a04u_2168",
-        "kind": "action",
-        "data": {
-          "actionType": "damage"
-        }
-      },
-      {
-        "id": "target_read_my69ddal_2502",
-        "kind": "target_read",
-        "data": {
-          "readVariant": "value",
-          "prop": "counters"
-        }
-      },
-      {
-        "id": "action_my69fi8e_2844",
-        "kind": "action",
-        "data": {
-          "actionType": "debug_log"
-        }
-      },
-      {
-        "id": "target_select_my69gkyl_2966",
-        "kind": "target_select",
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "enemy",
-              "kinds": [
-                "unit",
-                "building"
-              ]
-            },
-            "lane": {
-              "kind": "relative_slots",
-              "slots": {
-                "center": true
-              }
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      }
+      {"id":"event_mxgsopdn_43701","kind":"event","data":{"category":"Play","text":"Target an allied Electro Cypher card with at least 1 counter, Remove all counters on it, then deal X damage to an enemy card in its lane, then add 1 counter to the target. X is equal to removed counters.","abilityId":"discharge_play_1"}},
+      {"id":"target_read_my698d5w_2159","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
+      {"id":"target_select_my698j7q_2161","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["unit","building"]},"pick":{"policy":"all"}}}},
+      {"id":"filter_my698q7o_2163","kind":"filter","data":{"filterOp":"group","group":"Electro Cypher"}},
+      {"id":"ui_modal_my6991xf_2165","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my699eto_0_q5s","mode":"target","target":"any_enemy","minCount":1,"maxCount":1,"exactCount":true}],"useDynamicInputs":true}},
+      {"id":"action_my69a04u_2168","kind":"action","data":{"actionType":"damage"}},
+      {"id":"target_read_my69ddal_2502","kind":"target_read","data":{"readVariant":"value","prop":"counters"}},
+      {"id":"action_my69fi8e_2844","kind":"action","data":{"actionType":"debug_log"}},
+      {"id":"target_select_my69gkyl_2966","kind":"target_select","data":{"targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"lane":{"kind":"relative_slots","slots":{"center":true}},"pick":{"policy":"all"}}}}
     ],
     "edges": [
-      {
-        "from": "target_read_my698d5w_2159",
-        "fp": "boolOut",
-        "to": "event_mxgsopdn_43701",
-        "tp": "condIn"
-      },
-      {
-        "from": "target_select_my698j7q_2161",
-        "fp": "targetOut",
-        "to": "target_read_my698d5w_2159",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_my698q7o_2163",
-        "fp": "filterOut",
-        "to": "target_select_my698j7q_2161",
-        "tp": "filterIn"
-      },
-      {
-        "from": "event_mxgsopdn_43701",
-        "fp": "execOut",
-        "to": "ui_modal_my6991xf_2165",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_my698j7q_2161",
-        "fp": "targetOut",
-        "to": "ui_modal_my6991xf_2165",
-        "tp": "targetIn"
-      },
-      {
-        "from": "ui_modal_my6991xf_2165",
-        "fp": "targetOut",
-        "to": "target_read_my69ddal_2502",
-        "tp": "targetIn"
-      },
-      {
-        "from": "target_read_my69ddal_2502",
-        "fp": "varOut",
-        "to": "action_my69a04u_2168",
-        "tp": "valIn"
-      },
-      {
-        "from": "ui_modal_my6991xf_2165",
-        "fp": "execOut",
-        "to": "action_my69fi8e_2844",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_read_my69ddal_2502",
-        "fp": "varOut",
-        "to": "action_my69fi8e_2844",
-        "tp": "valIn"
-      },
-      {
-        "from": "action_my69fi8e_2844",
-        "fp": "execOut",
-        "to": "action_my69a04u_2168",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_my69gkyl_2966",
-        "fp": "targetOut",
-        "to": "action_my69a04u_2168",
-        "tp": "targetIn"
-      },
-      {
-        "from": "ui_modal_my6991xf_2165",
-        "fp": "targetOut",
-        "to": "target_select_my69gkyl_2966",
-        "tp": "anchorIn"
-      }
+      {"from":"target_read_my698d5w_2159","fp":"boolOut","to":"event_mxgsopdn_43701","tp":"condIn"},
+      {"from":"target_select_my698j7q_2161","fp":"targetOut","to":"target_read_my698d5w_2159","tp":"targetIn"},
+      {"from":"filter_my698q7o_2163","fp":"filterOut","to":"target_select_my698j7q_2161","tp":"filterIn"},
+      {"from":"event_mxgsopdn_43701","fp":"execOut","to":"ui_modal_my6991xf_2165","tp":"execIn","exec":1},
+      {"from":"target_select_my698j7q_2161","fp":"targetOut","to":"ui_modal_my6991xf_2165","tp":"targetIn"},
+      {"from":"ui_modal_my6991xf_2165","fp":"targetOut","to":"target_read_my69ddal_2502","tp":"targetIn"},
+      {"from":"target_read_my69ddal_2502","fp":"varOut","to":"action_my69a04u_2168","tp":"valIn"},
+      {"from":"ui_modal_my6991xf_2165","fp":"execOut","to":"action_my69fi8e_2844","tp":"execIn","exec":1},
+      {"from":"target_read_my69ddal_2502","fp":"varOut","to":"action_my69fi8e_2844","tp":"valIn"},
+      {"from":"action_my69fi8e_2844","fp":"execOut","to":"action_my69a04u_2168","tp":"execIn","exec":1},
+      {"from":"target_select_my69gkyl_2966","fp":"targetOut","to":"action_my69a04u_2168","tp":"targetIn"},
+      {"from":"ui_modal_my6991xf_2165","fp":"targetOut","to":"target_select_my69gkyl_2966","tp":"anchorIn"}
     ]
   }
 }

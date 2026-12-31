@@ -21,27 +21,6 @@
         "discard": 1,
         "optional": true
       },
-      "run": [
-        {
-          "action": "search",
-          "from_zone": "DECK",
-          "to_zone": "NONE",
-          "value": 1,
-          "search_pool": {
-            "group": "School Striker",
-            "type": "unit",
-            "exclude_card_name": "Mercury"
-          },
-          "step_id": "sec_myaqjtfp_1_o06",
-          "filter": "!name_contains(target.name, source.name)"
-        },
-        {
-          "action": "move_zone",
-          "target": "searched_cards",
-          "to_zone": "HAND"
-        }
-      ],
-      "text": "Card(1): Add a School Striker unit that isn't Mercury from your Deck to your hand.",
       "ui_steps": [
         {
           "id": "ui_modal_myaqjk2t_837",
@@ -71,7 +50,28 @@
             }
           ]
         }
-      ]
+      ],
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "School Striker",
+            "type": "unit",
+            "exclude_card_name": "Mercury"
+          },
+          "step_id": "sec_myaqjtfp_1_o06",
+          "filter": "!name_contains(target.name, source.name)"
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
+        }
+      ],
+      "text": "Card(1): Add a School Striker unit that isn't Mercury from your Deck to your hand."
     },
     {
       "id": "mercury_action_2",
@@ -89,6 +89,20 @@
           "zone_extract('self', 'BATTLEFIELD', 'count', 'group=School Striker') >= 1"
         ]
       },
+      "ui_steps": [
+        {
+          "id": "sec_search_12",
+          "mode": "search",
+          "title": "Pick Card",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "SCRAPYARD",
+          "searchPool": {
+            "type": "unit",
+            "group": "School Striker"
+          }
+        }
+      ],
       "run": [
         {
           "action": "search",
@@ -120,33 +134,7 @@
           "value": 1
         }
       ],
-      "text": "While you have an allied School Striker. Instant,Scrapyard,Card(1): Shuffle this card into your Deck, then add a School Striker unit from your SY to your hand. For the rest of this turn, negate all (Action) effects of School Striker in your SY.",
-      "guards": {
-        "rules": [
-          {
-            "when": "get_turn_var(\"ScSY\", \"self\") == 0",
-            "text": "Negate by School Striker (Action) effect."
-          },
-          {
-            "when": "zone_extract('self', 'BATTLEFIELD', 'count', 'group=School Striker') >= 1",
-            "text": "Not have an allied School Striker."
-          }
-        ]
-      },
-      "ui_steps": [
-        {
-          "id": "sec_search_12",
-          "mode": "search",
-          "title": "Pick Card",
-          "amountExpr": 1,
-          "exactCount": true,
-          "fromZone": "SCRAPYARD",
-          "searchPool": {
-            "type": "unit",
-            "group": "School Striker"
-          }
-        }
-      ]
+      "text": "While you have an allied School Striker. Instant,Scrapyard,Card(1): Shuffle this card into your Deck, then add a School Striker unit from your SY to your hand. For the rest of this turn, negate all (Action) effects of School Striker in your SY."
     },
     {
       "id": "mercury_demise_3",

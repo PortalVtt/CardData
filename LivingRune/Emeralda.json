@@ -12,7 +12,7 @@
     "atk": 3,
     "hp": 3
   },
-  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13888003095980025244/AE7762C7CE5E432F68EAE785CA17F5CDC160850D/",
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/13619995555416825267/8BBBA5D4144C89985BF01920A93ED7898E308B29/",
   "abilities": [
     {
       "id": "emeralda_arrival_1",
@@ -79,6 +79,34 @@
       "text": "You can place 2 Living Rune units from your Deck to your reserve."
     },
     {
+      "id": "emeralda_passive_2",
+      "type": "Passive",
+      "trigger": "ZoneTransfer",
+      "triggerZoneScope": "self",
+      "triggerFromZone": "ANY",
+      "triggerToZone": "RESERVE",
+      "triggerBatchMode": "per_card",
+      "triggerCausedByMode": "group",
+      "triggerCausedByGroup": "Living Rune",
+      "triggerCausedByType": "unit",
+      "run": [
+        {
+          "action": "buff",
+          "target": "action_source",
+          "atk": 1,
+          "hp": 0,
+          "permanent": true
+        },
+        {
+          "action": "add_status",
+          "target": "action_source",
+          "status": "Haste"
+        }
+      ],
+      "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Passive) Gain +1/+0 and Haste",
+      "textDisplayOnly": true
+    },
+    {
       "id": "emeralda_unique_3",
       "type": "Unique",
       "trigger": "ZoneTransfer",
@@ -113,67 +141,46 @@
       "triggerFromZone": "BATTLEFIELD",
       "triggerToZone": "ANY",
       "triggerBatchMode": "per_batch"
-    },
-    {
-      "id": "emeralda_passive_2",
-      "type": "Passive",
-      "trigger": "ZoneTransfer",
-      "textDisplayOnly": true,
-      "run": [
-        {
-          "action": "buff",
-          "target": "action_source",
-          "atk": 1,
-          "hp": 1,
-          "permanent": true
-        }
-      ],
-      "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Passive) Gain +1/+1 (Unique) When this card leaves the battlefield, you must shuffle all Living Rune units from your reserve that were placed by this card's effect into your Deck.",
-      "triggerZoneScope": "self",
-      "triggerFromZone": "ANY",
-      "triggerToZone": "RESERVE",
-      "triggerBatchMode": "per_card",
-      "triggerCausedByMode": "group",
-      "triggerCausedByGroup": "Living Rune",
-      "triggerCausedByType": "unit"
     }
   ],
-  "effect": "You can place 2 Living Rune units from your Deck to your reserve. When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Passive) Gain +1/+1 (Unique) When this card leaves the battlefield, you must shuffle all Living Rune units from your reserve that were placed by this card's effect into your Deck.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "tnb33:2417",
+    "abilitiesHash": "y7qaom:2333",
     "nodes": [
       {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"emeralda_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
-      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Place up to 2 Living Rune unit(s) into Reserve","sections":[{"title":"Place up to 2 Living Rune unit(s) into Reserve","amountExpr":2,"filterType":"unit","filterGroup":"Living Rune","id":"arr_pick","mode":"search","target":"any_enemy","costFilterMode":"none","minCount":0,"maxCount":2,"countMode":"exact","exactCount":true}]}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Place up to 2 Living Rune unit(s) into Reserve","sections":[{"title":"Place up to 2 Living Rune unit(s) into Reserve","amountExpr":2,"fromZone":"WIRED","fromZones":["WIRED"],"filterType":"unit","filterGroup":"Living Rune","id":"arr_pick","mode":"search","target":"zone_pool","costFilterMode":"none","exactCount":true,"minCount":2,"maxCount":2,"countMode":"exact"}]}},
       {"id":"n2","kind":"filter","data":{"filterOp":"type"}},
       {"id":"n3","kind":"filter","data":{"filterOp":"group","group":"Living Rune"}},
-      {"id":"n4","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"RESERVE","costDelta":0,"value":1,"reserveSlotMode":"ask"}},
-      {"id":"n5","kind":"event","data":{"category":"Unique","trigger":"ZoneTransfer","triggerFromZone":"BATTLEFIELD","triggerToZone":"ANY","abilityId":"emeralda_unique_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerBatchMode":"per_batch","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
-      {"id":"n6","kind":"event","data":{"category":"Passive","trigger":"ZoneTransfer","triggerToZone":"RESERVE","abilityId":"emeralda_passive_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerCausedByMode":"group","triggerCausedByGroup":"Living Rune","triggerCausedByType":"unit"}},
-      {"id":"n7","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"any_unit","toZone":"DECK","costDelta":0,"value":1,"targetSpec":{"scope":{"side":"any","kinds":["unit","building"]},"pick":{"policy":"player","count":1}}}},
-      {"id":"n8","kind":"action","data":{"actionType":"buff","atk":"1","hp":"1"}},
-      {"id":"n9","kind":"filter","data":{"filterOp":"provenance"}},
-      {"id":"n10","kind":"search_pool","data":{"fromZone":"RESERVE","fromZones":["RESERVE"]}},
-      {"id":"n11","kind":"search_pool"},
-      {"id":"n12","kind":"target_read","data":{"readVariant":"value"}},
-      {"id":"n13","kind":"cond_compare","data":{"op":">=","right":"2"}}
+      {"id":"n4","kind":"cond_compare","data":{"left":"0","op":">=","right":"2"}},
+      {"id":"n5","kind":"target_select","data":{"select":"zone_pool"}},
+      {"id":"n6","kind":"target_read","data":{"readVariant":"value","sourceMode":"wired"}},
+      {"id":"n7","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":2,"fromZone":"WIRED","fromZones":["WIRED"],"filterType":"unit","filterGroup":"Living Rune","id":"arr_pick","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none"}],"targetSpec":{"scope":{"side":"any","kinds":["unit","building"]},"pick":{"policy":"player","count":1}},"target":"any_unit"}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"group","group":"Living Rune"}},
+      {"id":"n10","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"RESERVE","costDelta":0,"value":1,"reserveSlotMode":"ask"}},
+      {"id":"n11","kind":"event","data":{"category":"Unique","trigger":"ZoneTransfer","triggerFromZone":"BATTLEFIELD","triggerToZone":"ANY","abilityId":"emeralda_unique_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerBatchMode":"per_batch","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n12","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"any_unit","toZone":"DECK","costDelta":0,"value":1,"targetSpec":{"scope":{"side":"any","kinds":["unit","building"]},"pick":{"policy":"player","count":1}}}},
+      {"id":"n13","kind":"event","data":{"category":"Passive","trigger":"ZoneTransfer","triggerToZone":"RESERVE","abilityId":"emeralda_passive_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerCausedByMode":"group","triggerCausedByGroup":"Living Rune","triggerCausedByType":"unit"}},
+      {"id":"n14","kind":"action","data":{"actionType":"buff","target":"action_source","atk":1,"hp":0}},
+      {"id":"n15","kind":"action","data":{"actionType":"add_status","target":"action_source","status":"Haste","value":1}}
     ],
     "edges": [
       ["n2","filterOut","n3","filterIn"],
+      ["n3","filterOut","n1","filterIn"],
       ["n0","execOut","n1","execIn",1],
-      ["n5","execOut","n7","execIn",1],
-      ["n1","execOut","n4","execIn",1],
-      ["n1","targetOut","n4","targetIn"],
-      ["n6","execOut","n8","execIn",1],
-      ["n6","sourceOut","n8","targetIn"],
-      ["n3","filterOut","n9","filterIn"],
-      ["n10","targetOut","n7","targetIn"],
-      ["n9","filterOut","n10","filterIn"],
-      ["n3","filterOut","n11","filterIn"],
-      ["n11","targetOut","n1","targetIn"],
-      ["n11","targetOut","n12","targetIn"],
-      ["n12","varOut","n13","leftIn"],
-      ["n13","boolOut","n0","condIn"]
+      ["n4","boolOut","n0","condIn"],
+      ["n5","targetOut","n6","targetIn"],
+      ["n6","varOut","n4","leftIn"],
+      ["n1","execOut","n7","execIn",1],
+      ["n8","filterOut","n9","filterIn"],
+      ["n9","filterOut","n7","filterIn"],
+      ["n7","execOut","n10","execIn",1],
+      ["n7","targetOut","n10","targetIn"],
+      ["n11","execOut","n12","execIn",1],
+      ["n13","execOut","n14","execIn",1],
+      ["n13","sourceOut","n14","targetIn"],
+      ["n14","execOut","n15","execIn",1],
+      ["n13","sourceOut","n15","targetIn"]
     ]
   },
   "testSuite": {

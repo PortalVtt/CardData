@@ -17,6 +17,39 @@
     {
       "id": "nomika_arrival_1",
       "type": "Arrival",
+      "ui_steps": [
+        {
+          "id": "ui_modal_mybgcnm2_229",
+          "mode": "composite",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_search_2",
+              "mode": "search",
+              "title": "Cost 1 unit.",
+              "amountExpr": 1,
+              "exactCount": true,
+              "fromZone": "DECK",
+              "searchPool": {
+                "type": "unit",
+                "exactCost": 1
+              }
+            },
+            {
+              "id": "sec_mybgdqhp_1_spa",
+              "mode": "search",
+              "title": "Cost 2 unit.",
+              "amountExpr": 1,
+              "exactCount": true,
+              "fromZone": "DECK",
+              "searchPool": {
+                "type": "unit",
+                "exactCost": 2
+              }
+            }
+          ]
+        }
+      ],
       "run": [
         {
           "action": "search",
@@ -53,40 +86,7 @@
           "soft_deploy": false
         }
       ],
-      "text": "Deploy cost 1 and 2 unit from your Deck.",
-      "ui_steps": [
-        {
-          "id": "ui_modal_mybgcnm2_229",
-          "mode": "composite",
-          "title": "Pick Card",
-          "sections": [
-            {
-              "id": "sec_search_2",
-              "mode": "search",
-              "title": "Cost 1 unit.",
-              "amountExpr": 1,
-              "exactCount": true,
-              "fromZone": "DECK",
-              "searchPool": {
-                "type": "unit",
-                "exactCost": 1
-              }
-            },
-            {
-              "id": "sec_mybgdqhp_1_spa",
-              "mode": "search",
-              "title": "Cost 2 unit.",
-              "amountExpr": 1,
-              "exactCount": true,
-              "fromZone": "DECK",
-              "searchPool": {
-                "type": "unit",
-                "exactCost": 2
-              }
-            }
-          ]
-        }
-      ]
+      "text": "Deploy cost 1 and 2 unit from your Deck."
     },
     {
       "id": "nomika_passive_2",
@@ -112,24 +112,23 @@
     "version": 2,
     "abilitiesHash": "1qr89nf:1186",
     "nodes": [
-      {"id":"n0","kind":"event","data":{"abilityId":"nomika_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
-      {"id":"ui_modal_mybgcnm2_229","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_2","mode":"search","amountExpr":1,"countMode":"exact","exactCount":true,"filterType":"unit","costFilterMode":"none","title":"Cost 1 unit."},{"id":"sec_mybgdqhp_1_spa","mode":"search","title":"Cost 2 unit.","amountExpr":1,"filterType":"unit"}]}},
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"nomika_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"ui_modal_mybgcnm2_229","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"title":"Cost 1 unit.","amountExpr":1,"filterType":"unit","id":"sec_search_2","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none"},{"title":"Cost 2 unit.","amountExpr":1,"filterType":"unit","id":"sec_mybgdqhp_1_spa","mode":"search"}]}},
       {"id":"n1","kind":"filter","data":{"filterOp":"cost","costMode":"exact","costValue":1}},
       {"id":"n2","kind":"filter","data":{"filterOp":"cost","costMode":"exact","costValue":2}},
-      {"id":"n3","kind":"action","data":{"actionType":"deploy","target":"searched_cards","toZone":"BATTLEFIELD","batchArrival":"exclude_batch"}},
-      {"id":"n4","kind":"event","data":{"abilityId":"nomika_passive_2","category":"Passive","trigger":"Strike(Before)","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
-      {"id":"n5","kind":"action","data":{"actionType":"buff","target":"all_allies","atk":1,"hp":1,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}},
-      {"id":"n6","kind":"wire_combine","data":{"wireVariant":"target"}},
-      {"id":"n7","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD"}}
+      {"id":"n3","kind":"event","data":{"category":"Passive","trigger":"Strike(Before)","abilityId":"nomika_passive_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n4","kind":"action","data":{"actionType":"buff","target":"all_allies","atk":1,"hp":1,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}},
+      {"id":"n5","kind":"wire_combine","data":{"wireVariant":"target"}},
+      {"id":"n6","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD"}}
     ],
     "edges": [
       ["n0","execOut","ui_modal_mybgcnm2_229","execIn",1],
-      ["n4","execOut","n5","execIn",1],
+      ["n3","execOut","n4","execIn",1],
       ["n2","filterOut","ui_modal_mybgcnm2_229","secFilterIn_1"],
-      ["ui_modal_mybgcnm2_229","secRes_0_targetOut","n6","targetIn1"],
-      ["ui_modal_mybgcnm2_229","secRes_1_targetOut","n6","targetIn2"],
-      ["ui_modal_mybgcnm2_229","execOut","n7","execIn",1],
-      ["n6","targetOut","n7","targetIn"],
+      ["ui_modal_mybgcnm2_229","secRes_0_targetOut","n5","targetIn1"],
+      ["ui_modal_mybgcnm2_229","secRes_1_targetOut","n5","targetIn2"],
+      ["ui_modal_mybgcnm2_229","execOut","n6","execIn",1],
+      ["n5","targetOut","n6","targetIn"],
       ["n1","filterOut","ui_modal_mybgcnm2_229","secFilterIn_0"]
     ]
   }

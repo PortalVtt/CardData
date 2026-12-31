@@ -16,6 +16,30 @@
       "id": "midway_arrival_1",
       "type": "Arrival",
       "textDisplayOnly": true,
+      "ui_steps": [
+        {
+          "id": "sec_mybqhd8g_0_7bm",
+          "mode": "search",
+          "amountExpr": "min(zone_extract('self', 'HAND', 'count', 'type=unit;max_atk=2;distinct_by=name'), 7 - (zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit')))",
+          "minCount": 0,
+          "maxCount": "min(zone_extract('self', 'HAND', 'count', 'type=unit;max_atk=2;distinct_by=name'), 7 - (zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit')))",
+          "countMode": "up_to",
+          "upTo": true,
+          "fromZone": "HAND",
+          "searchPool": {
+            "type": "unit",
+            "distinctBy": "name",
+            "rules": [
+              {
+                "kind": "stat",
+                "field": "atk",
+                "op": "<=",
+                "value": 2
+              }
+            ]
+          }
+        }
+      ],
       "run": [
         {
           "action": "search",
@@ -72,40 +96,14 @@
           "to_zone": "HAND"
         }
       ],
-      "text": "Soft deploy any unit with cost 2 or less and different names from your hand, then add allied units from the battlefield to your hand equal to the number of soft-deployed.",
-      "ui_steps": [
-        {
-          "id": "sec_mybqhd8g_0_7bm",
-          "mode": "search",
-          "amountExpr": "min(zone_extract('self', 'HAND', 'count', 'type=unit;max_atk=2;distinct_by=name'), 7 - (zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit')))",
-          "minCount": 0,
-          "maxCount": "min(zone_extract('self', 'HAND', 'count', 'type=unit;max_atk=2;distinct_by=name'), 7 - (zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit')))",
-          "countMode": "up_to",
-          "upTo": true,
-          "fromZone": "HAND",
-          "searchPool": {
-            "type": "unit",
-            "distinctBy": "name",
-            "rules": [
-              {
-                "kind": "stat",
-                "field": "atk",
-                "op": "<=",
-                "value": 2
-              }
-            ]
-          }
-        }
-      ]
+      "text": "Soft deploy any unit with cost 2 or less and different names from your hand, then add allied units from the battlefield to your hand equal to the number of soft-deployed."
     },
     {
       "id": "midway_reaction_2",
       "type": "Reaction",
       "trigger": "ZoneTransfer",
-      "triggerZoneScope": "any",
-      "triggerFromZone": "BATTLEFIELD",
-      "triggerToZone": "HAND",
-      "triggerBatchMode": "per_batch",
+      "no_prompt": true,
+      "textDisplayOnly": true,
       "can_skip": false,
       "run": [
         {
@@ -113,9 +111,11 @@
           "value": 1
         }
       ],
-      "no_prompt": true,
       "text": "Whenever unit(s) are added from the battlefield to your hand, recover 1 die.",
-      "textDisplayOnly": true
+      "triggerZoneScope": "any",
+      "triggerFromZone": "BATTLEFIELD",
+      "triggerToZone": "HAND",
+      "triggerBatchMode": "per_batch"
     },
     {
       "id": "sky_carrier_midway_unique_3",

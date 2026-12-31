@@ -19,6 +19,7 @@
     {
       "id": "kinetic_charger_arrival_1",
       "type": "Arrival",
+      "textDisplayOnly": true,
       "run": [
         {
           "action": "counter",
@@ -26,13 +27,13 @@
           "value": "context.holding_overgold + 1"
         }
       ],
-      "text": "(Arrival) Add 1 counter to this card. Overgold(X): add X more counters.",
-      "textDisplayOnly": true
+      "text": "Add 1 counter to this card. Overgold(X): add X more counters."
     },
     {
       "id": "kinetic_deflector_reaction_2",
       "type": "Passive",
       "trigger": "BeforeDamage",
+      "textDisplayOnly": true,
       "require": "target_stat('json:{\"select\":\"self\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'counters', 'sum') >= 1",
       "ui_steps": [
         {
@@ -56,13 +57,13 @@
           "value": "neg(context.chosen_number)"
         }
       ],
-      "text": "Whenever this card receives damage, you can remove any counters on this card, subtract the damage equal to counters removed.",
-      "textDisplayOnly": true
+      "text": "Whenever this card receives damage, you can remove any counters on this card, subtract the damage equal to counters removed."
     },
     {
       "id": "kinetic_deflector_passive_5",
       "type": "Passive",
       "trigger": "EndOfTurn",
+      "textDisplayOnly": true,
       "run": [
         {
           "if": "target_stat('json:{\"select\":\"self\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'damage_taken', 'sum') <= 0",
@@ -75,320 +76,52 @@
           ]
         }
       ],
-      "text": "At the end of the turn, if this card has no damage, add 2 counters to this card.",
-      "textDisplayOnly": true
+      "text": "At the end of the turn, if this card has no damage, add 2 counters to this card."
     }
   ],
+  "effect": "Add 1 counter to this card. Overgold(X): add X more counters. Whenever this card receives damage, you can remove any counters on this card, subtract the damage equal to counters removed. At the end of the turn, if this card has no damage, add 2 counters to this card.",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "yq8kpw:1945",
     "nodes": [
-      {
-        "id": "event_my5s3zww_531",
-        "kind": "event",
-        "data": {
-          "category": "Passive",
-          "trigger": "BeforeDamage",
-          "text": "Whenever this card receives damage, you can remove any counters on this card, subtract the damage equal to counters removed.",
-          "abilityId": "kinetic_deflector_reaction_2",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "cond_compare_my5s3zww_532",
-        "kind": "cond_compare",
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "action_my5s3zww_536",
-        "kind": "action",
-        "data": {
-          "actionType": "counter",
-          "value": -1,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "count": -1
-        }
-      },
-      {
-        "id": "event_my5s3zwx_548",
-        "kind": "event",
-        "data": {
-          "category": "Passive",
-          "trigger": "EndOfTurn",
-          "text": "At the end of the turn, if this card has no damage, add 2 counters to this card.",
-          "abilityId": "kinetic_deflector_passive_5",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "target_select_my5s4bpb_549",
-        "kind": "target_select",
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "self",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "target_read_my5s4bpb_550",
-        "kind": "target_read",
-        "data": {
-          "readVariant": "value",
-          "prop": "counters"
-        }
-      },
-      {
-        "id": "event_my5s4hd6_552",
-        "kind": "event",
-        "data": {
-          "category": "Arrival",
-          "text": "(Arrival) Add 1 counter to this card. Overgold(X): add X more counters.",
-          "abilityId": "kinetic_charger_arrival_1"
-        }
-      },
-      {
-        "id": "action_my5s4hd6_553",
-        "kind": "action",
-        "data": {
-          "actionType": "counter",
-          "value": "1",
-          "batchArrival": "per_card"
-        }
-      },
-      {
-        "id": "overgold_hold_check_my5s4hd6_554",
-        "kind": "overgold_hold_check"
-      },
-      {
-        "id": "math_expr_my5s4hd6_555",
-        "kind": "math_expr",
-        "data": {
-          "valB": "1"
-        }
-      },
-      {
-        "id": "ui_modal_my5s5unp_562",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "title": "Remove any counters for subtract the damage.",
-          "sections": [
-            {
-              "id": "sec_my5s5z0g_0_4y3",
-              "mode": "number_input",
-              "minAmount": 0,
-              "maxAmount": 10,
-              "step": 1,
-              "defaultAmount": "0"
-            }
-          ]
-        }
-      },
-      {
-        "id": "target_select_my5sah5e_915",
-        "kind": "target_select",
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "self",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "target_read_my5salz0_916",
-        "kind": "target_read",
-        "data": {
-          "readVariant": "value",
-          "prop": "damage_taken"
-        }
-      },
-      {
-        "id": "cond_compare_my5saw50_920",
-        "kind": "cond_compare",
-        "data": {
-          "right": "0"
-        }
-      },
-      {
-        "id": "control_if_my5sb5iw_922",
-        "kind": "control_if"
-      },
-      {
-        "id": "action_my5sbh8v_259",
-        "kind": "action",
-        "data": {
-          "actionType": "counter",
-          "value": "2",
-          "batchArrival": "per_card"
-        }
-      },
-      {
-        "id": "action_my5sifdn_1333",
-        "kind": "action",
-        "data": {
-          "actionType": "reduce_pending_damage"
-        }
-      },
-      {
-        "id": "math_expr_my5skgfa_1987",
-        "kind": "math_expr",
-        "data": {
-          "mathOp": "negate"
-        }
-      }
+      {"id":"event_my5s3zww_531","kind":"event","data":{"category":"Passive","trigger":"BeforeDamage","text":"Whenever this card receives damage, you can remove any counters on this card, subtract the damage equal to counters removed.","abilityId":"kinetic_deflector_reaction_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","useRequirePin":true}},
+      {"id":"cond_compare_my5s3zww_532","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"action_my5s3zww_536","kind":"action","data":{"actionType":"counter","value":-1,"destinationLane":"same_lane","batchArrival":"per_card","count":-1}},
+      {"id":"event_my5s3zwx_548","kind":"event","data":{"category":"Passive","trigger":"EndOfTurn","text":"At the end of the turn, if this card has no damage, add 2 counters to this card.","abilityId":"kinetic_deflector_passive_5","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any"}},
+      {"id":"target_select_my5s4bpb_549","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["unit"]},"pick":{"policy":"all"}}}},
+      {"id":"target_read_my5s4bpb_550","kind":"target_read","data":{"readVariant":"value","prop":"counters"}},
+      {"id":"event_my5s4hd6_552","kind":"event","data":{"category":"Arrival","text":"(Arrival) Add 1 counter to this card. Overgold(X): add X more counters.","abilityId":"kinetic_charger_arrival_1"}},
+      {"id":"action_my5s4hd6_553","kind":"action","data":{"actionType":"counter","value":"1","batchArrival":"per_card"}},
+      {"id":"overgold_hold_check_my5s4hd6_554","kind":"overgold_hold_check"},
+      {"id":"math_expr_my5s4hd6_555","kind":"math_expr","data":{"valB":"1"}},
+      {"id":"ui_modal_my5s5unp_562","kind":"ui_modal","data":{"modalAction":"open","title":"Remove any counters for subtract the damage.","sections":[{"id":"sec_my5s5z0g_0_4y3","mode":"number_input","minAmount":0,"maxAmount":10,"step":1,"defaultAmount":"0"}]}},
+      {"id":"target_select_my5sah5e_915","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["unit"]},"pick":{"policy":"all"}}}},
+      {"id":"target_read_my5salz0_916","kind":"target_read","data":{"readVariant":"value","prop":"damage_taken"}},
+      {"id":"cond_compare_my5saw50_920","kind":"cond_compare","data":{"right":"0"}},
+      {"id":"control_if_my5sb5iw_922","kind":"control_if"},
+      {"id":"action_my5sbh8v_259","kind":"action","data":{"actionType":"counter","value":"2","batchArrival":"per_card"}},
+      {"id":"action_my5sifdn_1333","kind":"action","data":{"actionType":"reduce_pending_damage"}},
+      {"id":"math_expr_my5skgfa_1987","kind":"math_expr","data":{"mathOp":"negate"}}
     ],
     "edges": [
-      {
-        "from": "cond_compare_my5s3zww_532",
-        "fp": "boolOut",
-        "to": "event_my5s3zww_531",
-        "tp": "condIn"
-      },
-      {
-        "from": "target_select_my5s4bpb_549",
-        "fp": "targetOut",
-        "to": "target_read_my5s4bpb_550",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_my5s4hd6_552",
-        "fp": "execOut",
-        "to": "action_my5s4hd6_553",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "overgold_hold_check_my5s4hd6_554",
-        "fp": "varOut",
-        "to": "math_expr_my5s4hd6_555",
-        "tp": "valIn1"
-      },
-      {
-        "from": "math_expr_my5s4hd6_555",
-        "fp": "varOut",
-        "to": "action_my5s4hd6_553",
-        "tp": "valIn"
-      },
-      {
-        "from": "target_read_my5s4bpb_550",
-        "fp": "varOut",
-        "to": "cond_compare_my5s3zww_532",
-        "tp": "leftIn"
-      },
-      {
-        "from": "event_my5s3zww_531",
-        "fp": "execOut",
-        "to": "ui_modal_my5s5unp_562",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_my5sah5e_915",
-        "fp": "targetOut",
-        "to": "target_read_my5salz0_916",
-        "tp": "targetIn"
-      },
-      {
-        "from": "target_read_my5salz0_916",
-        "fp": "varOut",
-        "to": "cond_compare_my5saw50_920",
-        "tp": "leftIn"
-      },
-      {
-        "from": "event_my5s3zwx_548",
-        "fp": "execOut",
-        "to": "control_if_my5sb5iw_922",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_my5saw50_920",
-        "fp": "boolOut",
-        "to": "control_if_my5sb5iw_922",
-        "tp": "condIn"
-      },
-      {
-        "from": "control_if_my5sb5iw_922",
-        "fp": "thenOut",
-        "to": "action_my5sbh8v_259",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my5s5unp_562",
-        "fp": "varOut",
-        "to": "math_expr_my5skgfa_1987",
-        "tp": "valIn1"
-      },
-      {
-        "from": "math_expr_my5skgfa_1987",
-        "fp": "varOut",
-        "to": "action_my5s3zww_536",
-        "tp": "valIn"
-      },
-      {
-        "from": "ui_modal_my5s5unp_562",
-        "fp": "varOut",
-        "to": "action_my5sifdn_1333",
-        "tp": "valIn"
-      },
-      {
-        "from": "target_read_my5s4bpb_550",
-        "fp": "varOut",
-        "to": "ui_modal_my5s5unp_562",
-        "tp": "maxCountIn"
-      },
-      {
-        "from": "ui_modal_my5s5unp_562",
-        "fp": "execOut",
-        "to": "action_my5sifdn_1333",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my5sifdn_1333",
-        "fp": "execOut",
-        "to": "action_my5s3zww_536",
-        "tp": "execIn",
-        "exec": 1
-      }
+      {"from":"cond_compare_my5s3zww_532","fp":"boolOut","to":"event_my5s3zww_531","tp":"condIn"},
+      {"from":"target_select_my5s4bpb_549","fp":"targetOut","to":"target_read_my5s4bpb_550","tp":"targetIn"},
+      {"from":"event_my5s4hd6_552","fp":"execOut","to":"action_my5s4hd6_553","tp":"execIn","exec":1},
+      {"from":"overgold_hold_check_my5s4hd6_554","fp":"varOut","to":"math_expr_my5s4hd6_555","tp":"valIn1"},
+      {"from":"math_expr_my5s4hd6_555","fp":"varOut","to":"action_my5s4hd6_553","tp":"valIn"},
+      {"from":"target_read_my5s4bpb_550","fp":"varOut","to":"cond_compare_my5s3zww_532","tp":"leftIn"},
+      {"from":"event_my5s3zww_531","fp":"execOut","to":"ui_modal_my5s5unp_562","tp":"execIn","exec":1},
+      {"from":"target_select_my5sah5e_915","fp":"targetOut","to":"target_read_my5salz0_916","tp":"targetIn"},
+      {"from":"target_read_my5salz0_916","fp":"varOut","to":"cond_compare_my5saw50_920","tp":"leftIn"},
+      {"from":"event_my5s3zwx_548","fp":"execOut","to":"control_if_my5sb5iw_922","tp":"execIn","exec":1},
+      {"from":"cond_compare_my5saw50_920","fp":"boolOut","to":"control_if_my5sb5iw_922","tp":"condIn"},
+      {"from":"control_if_my5sb5iw_922","fp":"thenOut","to":"action_my5sbh8v_259","tp":"execIn","exec":1},
+      {"from":"ui_modal_my5s5unp_562","fp":"varOut","to":"math_expr_my5skgfa_1987","tp":"valIn1"},
+      {"from":"math_expr_my5skgfa_1987","fp":"varOut","to":"action_my5s3zww_536","tp":"valIn"},
+      {"from":"ui_modal_my5s5unp_562","fp":"varOut","to":"action_my5sifdn_1333","tp":"valIn"},
+      {"from":"target_read_my5s4bpb_550","fp":"varOut","to":"ui_modal_my5s5unp_562","tp":"maxCountIn"},
+      {"from":"ui_modal_my5s5unp_562","fp":"execOut","to":"action_my5sifdn_1333","tp":"execIn","exec":1},
+      {"from":"action_my5sifdn_1333","fp":"execOut","to":"action_my5s3zww_536","tp":"execIn","exec":1}
     ]
   }
 }

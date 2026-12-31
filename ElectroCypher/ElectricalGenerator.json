@@ -15,9 +15,7 @@
     {
       "id": "electrical_generator_arrival_1",
       "type": "Arrival",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
+      "textDisplayOnly": true,
       "run": [
         {
           "action": "counter",
@@ -26,14 +24,14 @@
         }
       ],
       "text": "Add 2 counters to this card.",
-      "textDisplayOnly": true
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self"
     },
     {
       "id": "electrical_generator_action_2",
       "type": "Action",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
+      "textDisplayOnly": true,
       "require": "target_stat('json:{\"select\":\"self\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'counters', 'sum') <= 4",
       "run": [
         {
@@ -47,15 +45,15 @@
         }
       ],
       "text": "Remove 4 counter on this card, then recover 1 dice.",
-      "textDisplayOnly": true
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self"
     },
     {
       "id": "electrical_generator_reaction_3",
       "type": "Passive",
       "trigger": "StartOfTurn",
-      "triggerHealScope": "self",
-      "triggerTransformScope": "self",
-      "triggerDiscardScope": "self",
+      "textDisplayOnly": true,
       "run": [
         {
           "action": "counter",
@@ -64,192 +62,35 @@
         }
       ],
       "text": "At the start of the turn, add 2 counters to this card.",
-      "textDisplayOnly": true
+      "triggerHealScope": "self",
+      "triggerTransformScope": "self",
+      "triggerDiscardScope": "self"
     }
   ],
+  "effect": "Add 2 counters to this card. Remove 4 counter on this card, then recover 1 dice. At the start of the turn, add 2 counters to this card.",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "199cj1h:1186",
     "nodes": [
-      {
-        "id": "event_my68nedq_1362",
-        "kind": "event",
-        "data": {
-          "abilityId": "electrical_generator_arrival_1",
-          "category": "Arrival",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Add 2 counters to this card."
-        }
-      },
-      {
-        "id": "action_my68nedq_1363",
-        "kind": "action",
-        "data": {
-          "actionType": "counter",
-          "value": 2,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "count": 2
-        }
-      },
-      {
-        "id": "event_my68nedq_1365",
-        "kind": "event",
-        "data": {
-          "abilityId": "electrical_generator_action_2",
-          "category": "Action",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "Remove 4 counter on this card, then recover 1 dice.",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "cond_compare_my68nedq_1366",
-        "kind": "cond_compare",
-        "data": {
-          "left": "0",
-          "right": "4"
-        }
-      },
-      {
-        "id": "action_my68nedq_1370",
-        "kind": "action",
-        "data": {
-          "actionType": "counter",
-          "value": -4,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "count": -4
-        }
-      },
-      {
-        "id": "action_my68nedr_1372",
-        "kind": "action",
-        "data": {
-          "actionType": "recover_die",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card"
-        }
-      },
-      {
-        "id": "event_my68nedr_1374",
-        "kind": "event",
-        "data": {
-          "abilityId": "electrical_generator_reaction_3",
-          "category": "Passive",
-          "trigger": "StartOfTurn",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "text": "At the start of the turn, add 2 counters to this card."
-        }
-      },
-      {
-        "id": "action_my68nedr_1375",
-        "kind": "action",
-        "data": {
-          "actionType": "counter",
-          "value": 2,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "count": 2
-        }
-      },
-      {
-        "id": "target_select_my68nx09_1378",
-        "kind": "target_select",
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "self",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "target_read_my68nx09_1379",
-        "kind": "target_read",
-        "data": {
-          "readVariant": "value",
-          "prop": "counters"
-        }
-      }
+      {"id":"event_my68nedq_1362","kind":"event","data":{"abilityId":"electrical_generator_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"Add 2 counters to this card."}},
+      {"id":"action_my68nedq_1363","kind":"action","data":{"actionType":"counter","value":2,"destinationLane":"same_lane","batchArrival":"per_card","count":2}},
+      {"id":"event_my68nedq_1365","kind":"event","data":{"abilityId":"electrical_generator_action_2","category":"Action","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"Remove 4 counter on this card, then recover 1 dice.","useRequirePin":true}},
+      {"id":"cond_compare_my68nedq_1366","kind":"cond_compare","data":{"left":"0","right":"4"}},
+      {"id":"action_my68nedq_1370","kind":"action","data":{"actionType":"counter","value":-4,"destinationLane":"same_lane","batchArrival":"per_card","count":-4}},
+      {"id":"action_my68nedr_1372","kind":"action","data":{"actionType":"recover_die","destinationLane":"same_lane","batchArrival":"per_card"}},
+      {"id":"event_my68nedr_1374","kind":"event","data":{"abilityId":"electrical_generator_reaction_3","category":"Passive","trigger":"StartOfTurn","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"At the start of the turn, add 2 counters to this card."}},
+      {"id":"action_my68nedr_1375","kind":"action","data":{"actionType":"counter","value":2,"destinationLane":"same_lane","batchArrival":"per_card","count":2}},
+      {"id":"target_select_my68nx09_1378","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["unit"]},"pick":{"policy":"all"}}}},
+      {"id":"target_read_my68nx09_1379","kind":"target_read","data":{"readVariant":"value","prop":"counters"}}
     ],
     "edges": [
-      {
-        "from": "event_my68nedq_1362",
-        "fp": "execOut",
-        "to": "action_my68nedq_1363",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_my68nedq_1366",
-        "fp": "boolOut",
-        "to": "event_my68nedq_1365",
-        "tp": "condIn"
-      },
-      {
-        "from": "event_my68nedq_1365",
-        "fp": "execOut",
-        "to": "action_my68nedq_1370",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my68nedq_1370",
-        "fp": "execOut",
-        "to": "action_my68nedr_1372",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_my68nedr_1374",
-        "fp": "execOut",
-        "to": "action_my68nedr_1375",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_my68nx09_1378",
-        "fp": "targetOut",
-        "to": "target_read_my68nx09_1379",
-        "tp": "targetIn"
-      },
-      {
-        "from": "target_read_my68nx09_1379",
-        "fp": "varOut",
-        "to": "cond_compare_my68nedq_1366",
-        "tp": "leftIn"
-      }
+      {"from":"event_my68nedq_1362","fp":"execOut","to":"action_my68nedq_1363","tp":"execIn","exec":1},
+      {"from":"cond_compare_my68nedq_1366","fp":"boolOut","to":"event_my68nedq_1365","tp":"condIn"},
+      {"from":"event_my68nedq_1365","fp":"execOut","to":"action_my68nedq_1370","tp":"execIn","exec":1},
+      {"from":"action_my68nedq_1370","fp":"execOut","to":"action_my68nedr_1372","tp":"execIn","exec":1},
+      {"from":"event_my68nedr_1374","fp":"execOut","to":"action_my68nedr_1375","tp":"execIn","exec":1},
+      {"from":"target_select_my68nx09_1378","fp":"targetOut","to":"target_read_my68nx09_1379","tp":"targetIn"},
+      {"from":"target_read_my68nx09_1379","fp":"varOut","to":"cond_compare_my68nedq_1366","tp":"leftIn"}
     ]
   }
 }

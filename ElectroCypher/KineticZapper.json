@@ -20,6 +20,7 @@
         "Innate",
         "Repeat"
       ],
+      "textDisplayOnly": true,
       "require": "target_stat('json:{\"select\":\"self\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'counters', 'sum') >= 3",
       "run": [
         {
@@ -33,8 +34,7 @@
           "value": 2
         }
       ],
-      "text": "Innate,Repeat: Remove 3 counters on this card, deal 2 damage to an enemy card in this lane and adjacent lane of this card.",
-      "textDisplayOnly": true
+      "text": "Innate,Repeat: Remove 3 counters on this card, deal 2 damage to an enemy card in this lane and adjacent lane of this card."
     },
     {
       "id": "kinetic_zapper_action_3",
@@ -43,6 +43,7 @@
         "Innate",
         "Repeat"
       ],
+      "textDisplayOnly": true,
       "require": {
         "all": [
           "target_stat('json:{\"select\":\"self\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'counters', 'sum') >= 3",
@@ -61,15 +62,14 @@
           "value": 2
         }
       ],
-      "text": "Innate,Repeat: If this lane has no enemy card, remove 3 counters on this card, deal 2 damage to an enemy commander.",
-      "textDisplayOnly": true
+      "text": "Innate,Repeat: If this lane has no enemy card, remove 3 counters on this card, deal 2 damage to an enemy commander."
     },
     {
       "id": "kinetic_zapper_reaction_4",
       "type": "Reaction",
       "trigger": "CardDamaged",
-      "triggerDamageScope": "enemy",
-      "triggerDamageTargetType": "unit",
+      "no_prompt": true,
+      "textDisplayOnly": true,
       "run": [
         {
           "action": "counter",
@@ -77,13 +77,14 @@
           "value": 1
         }
       ],
-      "no_prompt": true,
       "text": "If an enemy unit takes effect damage, add 1 counter to this card.",
-      "textDisplayOnly": true
+      "triggerDamageScope": "enemy",
+      "triggerDamageTargetType": "unit"
     },
     {
       "id": "kinetic_charger_arrival_1",
       "type": "Arrival",
+      "textDisplayOnly": true,
       "run": [
         {
           "action": "counter",
@@ -91,365 +92,53 @@
           "value": "context.holding_overgold + 2"
         }
       ],
-      "text": "(Arrival) Add 2 counter to this card. Overgold(X): add X more counters.",
-      "textDisplayOnly": true
+      "text": "Add 2 counters to this card. Overgold(X): add X more counters."
     }
   ],
+  "effect": "Add 2 counters to this card. Overgold(X): add X more counters. Innate,Repeat: Remove 3 counters on this card, deal 2 damage to an enemy card in this lane and adjacent lane of this card. Innate,Repeat: If this lane has no enemy card, remove 3 counters on this card, deal 2 damage to an enemy commander. If an enemy unit takes effect damage, add 1 counter to this card.",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "1r6tpr6:2183",
     "nodes": [
-      {
-        "id": "event_my621t41_2872",
-        "kind": "event",
-        "data": {
-          "category": "Action",
-          "flags": [
-            "Innate",
-            "Repeat"
-          ],
-          "text": "Innate,Repeat: Remove 3 counters on this card, deal 2 damage to an enemy card in this lane and adjacent lane of this card.",
-          "abilityId": "kinetic_zapper_action_2",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "cond_compare_my621t41_2873",
-        "kind": "cond_compare",
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "3"
-        }
-      },
-      {
-        "id": "action_my621t41_2877",
-        "kind": "action",
-        "data": {
-          "actionType": "counter",
-          "value": -3,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "count": -3
-        }
-      },
-      {
-        "id": "action_my621t41_2879",
-        "kind": "action",
-        "data": {
-          "actionType": "damage",
-          "target": "enemy_in_lane_and_adjacent",
-          "value": 2,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "count": 2
-        }
-      },
-      {
-        "id": "event_my621t41_2881",
-        "kind": "event",
-        "data": {
-          "category": "Action",
-          "flags": [
-            "Innate",
-            "Repeat"
-          ],
-          "text": "Innate,Repeat: If this lane has no enemy card, remove 3 counters on this card, deal 2 damage to an enemy commander.",
-          "abilityId": "kinetic_zapper_action_3",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "cond_compare_my621t41_2884",
-        "kind": "cond_compare",
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "3"
-        }
-      },
-      {
-        "id": "action_my621t42_2892",
-        "kind": "action",
-        "data": {
-          "actionType": "counter",
-          "value": -3,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "count": -3
-        }
-      },
-      {
-        "id": "action_my621t42_2894",
-        "kind": "action",
-        "data": {
-          "actionType": "damage",
-          "target": "enemy_commander",
-          "value": 2,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "count": 2
-        }
-      },
-      {
-        "id": "event_my621t42_2896",
-        "kind": "event",
-        "data": {
-          "category": "Reaction",
-          "trigger": "CardDamaged",
-          "triggerDamageScope": "enemy",
-          "triggerDamageTargetType": "unit",
-          "text": "If an enemy unit takes effect damage, add 1 counter to this card.",
-          "abilityId": "kinetic_zapper_reaction_4",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "noPrompt": true
-        }
-      },
-      {
-        "id": "action_my621t42_2897",
-        "kind": "action",
-        "data": {
-          "actionType": "counter",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card"
-        }
-      },
-      {
-        "id": "event_my67pgfe_165",
-        "kind": "event",
-        "data": {
-          "category": "Arrival",
-          "text": "(Arrival) Add 2 counter to this card. Overgold(X): add X more counters.",
-          "abilityId": "kinetic_charger_arrival_1"
-        }
-      },
-      {
-        "id": "action_my67pgfe_166",
-        "kind": "action",
-        "data": {
-          "actionType": "counter",
-          "value": "1",
-          "batchArrival": "per_card"
-        }
-      },
-      {
-        "id": "overgold_hold_check_my67pgfe_167",
-        "kind": "overgold_hold_check"
-      },
-      {
-        "id": "math_expr_my67pgfe_168",
-        "kind": "math_expr",
-        "data": {
-          "valB": "2"
-        }
-      },
-      {
-        "id": "target_select_my67rr0i_240",
-        "kind": "target_select",
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "self",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "target_read_my67rr0i_241",
-        "kind": "target_read",
-        "data": {
-          "readVariant": "value",
-          "prop": "counters"
-        }
-      },
-      {
-        "id": "cond_logic_my67t0ss_246",
-        "kind": "cond_logic",
-        "data": {
-          "logicOp": "all"
-        }
-      },
-      {
-        "id": "cond_compare_my67texl_249",
-        "kind": "cond_compare",
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "target_read_my67tlhm_251",
-        "kind": "target_read",
-        "data": {
-          "readVariant": "value"
-        }
-      },
-      {
-        "id": "target_select_my67tpxh_253",
-        "kind": "target_select",
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "enemy",
-              "kinds": [
-                "unit",
-                "building"
-              ]
-            },
-            "lane": {
-              "kind": "relative_slots",
-              "slots": {
-                "center": true
-              }
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      }
+      {"id":"event_my621t41_2872","kind":"event","data":{"category":"Action","flags":["Innate","Repeat"],"text":"Innate,Repeat: Remove 3 counters on this card, deal 2 damage to an enemy card in this lane and adjacent lane of this card.","abilityId":"kinetic_zapper_action_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","useRequirePin":true}},
+      {"id":"cond_compare_my621t41_2873","kind":"cond_compare","data":{"left":"0","op":">=","right":"3"}},
+      {"id":"action_my621t41_2877","kind":"action","data":{"actionType":"counter","value":-3,"destinationLane":"same_lane","batchArrival":"per_card","count":-3}},
+      {"id":"action_my621t41_2879","kind":"action","data":{"actionType":"damage","target":"enemy_in_lane_and_adjacent","value":2,"destinationLane":"same_lane","batchArrival":"per_card","count":2}},
+      {"id":"event_my621t41_2881","kind":"event","data":{"category":"Action","flags":["Innate","Repeat"],"text":"Innate,Repeat: If this lane has no enemy card, remove 3 counters on this card, deal 2 damage to an enemy commander.","abilityId":"kinetic_zapper_action_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","useRequirePin":true}},
+      {"id":"cond_compare_my621t41_2884","kind":"cond_compare","data":{"left":"0","op":">=","right":"3"}},
+      {"id":"action_my621t42_2892","kind":"action","data":{"actionType":"counter","value":-3,"destinationLane":"same_lane","batchArrival":"per_card","count":-3}},
+      {"id":"action_my621t42_2894","kind":"action","data":{"actionType":"damage","target":"enemy_commander","value":2,"destinationLane":"same_lane","batchArrival":"per_card","count":2}},
+      {"id":"event_my621t42_2896","kind":"event","data":{"category":"Reaction","trigger":"CardDamaged","triggerDamageScope":"enemy","triggerDamageTargetType":"unit","text":"If an enemy unit takes effect damage, add 1 counter to this card.","abilityId":"kinetic_zapper_reaction_4","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","noPrompt":true}},
+      {"id":"action_my621t42_2897","kind":"action","data":{"actionType":"counter","destinationLane":"same_lane","batchArrival":"per_card"}},
+      {"id":"event_my67pgfe_165","kind":"event","data":{"category":"Arrival","text":"(Arrival) Add 2 counter to this card. Overgold(X): add X more counters.","abilityId":"kinetic_charger_arrival_1"}},
+      {"id":"action_my67pgfe_166","kind":"action","data":{"actionType":"counter","value":"1","batchArrival":"per_card"}},
+      {"id":"overgold_hold_check_my67pgfe_167","kind":"overgold_hold_check"},
+      {"id":"math_expr_my67pgfe_168","kind":"math_expr","data":{"valB":"2"}},
+      {"id":"target_select_my67rr0i_240","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["unit"]},"pick":{"policy":"all"}}}},
+      {"id":"target_read_my67rr0i_241","kind":"target_read","data":{"readVariant":"value","prop":"counters"}},
+      {"id":"cond_logic_my67t0ss_246","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"cond_compare_my67texl_249","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"target_read_my67tlhm_251","kind":"target_read","data":{"readVariant":"value"}},
+      {"id":"target_select_my67tpxh_253","kind":"target_select","data":{"targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"lane":{"kind":"relative_slots","slots":{"center":true}},"pick":{"policy":"all"}}}}
     ],
     "edges": [
-      {
-        "from": "cond_compare_my621t41_2873",
-        "fp": "boolOut",
-        "to": "event_my621t41_2872",
-        "tp": "condIn"
-      },
-      {
-        "from": "event_my621t41_2872",
-        "fp": "execOut",
-        "to": "action_my621t41_2877",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my621t41_2877",
-        "fp": "execOut",
-        "to": "action_my621t41_2879",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_my621t41_2881",
-        "fp": "execOut",
-        "to": "action_my621t42_2892",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my621t42_2892",
-        "fp": "execOut",
-        "to": "action_my621t42_2894",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_my621t42_2896",
-        "fp": "execOut",
-        "to": "action_my621t42_2897",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_my67pgfe_165",
-        "fp": "execOut",
-        "to": "action_my67pgfe_166",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "overgold_hold_check_my67pgfe_167",
-        "fp": "varOut",
-        "to": "math_expr_my67pgfe_168",
-        "tp": "valIn1"
-      },
-      {
-        "from": "math_expr_my67pgfe_168",
-        "fp": "varOut",
-        "to": "action_my67pgfe_166",
-        "tp": "valIn"
-      },
-      {
-        "from": "target_select_my67rr0i_240",
-        "fp": "targetOut",
-        "to": "target_read_my67rr0i_241",
-        "tp": "targetIn"
-      },
-      {
-        "from": "target_read_my67rr0i_241",
-        "fp": "varOut",
-        "to": "cond_compare_my621t41_2873",
-        "tp": "leftIn"
-      },
-      {
-        "from": "target_read_my67rr0i_241",
-        "fp": "varOut",
-        "to": "cond_compare_my621t41_2884",
-        "tp": "leftIn"
-      },
-      {
-        "from": "cond_logic_my67t0ss_246",
-        "fp": "boolOut",
-        "to": "event_my621t41_2881",
-        "tp": "condIn"
-      },
-      {
-        "from": "cond_compare_my621t41_2884",
-        "fp": "boolOut",
-        "to": "cond_logic_my67t0ss_246",
-        "tp": "condIn1"
-      },
-      {
-        "from": "cond_compare_my67texl_249",
-        "fp": "boolOut",
-        "to": "cond_logic_my67t0ss_246",
-        "tp": "condIn2"
-      },
-      {
-        "from": "target_read_my67tlhm_251",
-        "fp": "varOut",
-        "to": "cond_compare_my67texl_249",
-        "tp": "leftIn"
-      },
-      {
-        "from": "target_select_my67tpxh_253",
-        "fp": "targetOut",
-        "to": "target_read_my67tlhm_251",
-        "tp": "targetIn"
-      }
+      {"from":"cond_compare_my621t41_2873","fp":"boolOut","to":"event_my621t41_2872","tp":"condIn"},
+      {"from":"event_my621t41_2872","fp":"execOut","to":"action_my621t41_2877","tp":"execIn","exec":1},
+      {"from":"action_my621t41_2877","fp":"execOut","to":"action_my621t41_2879","tp":"execIn","exec":1},
+      {"from":"event_my621t41_2881","fp":"execOut","to":"action_my621t42_2892","tp":"execIn","exec":1},
+      {"from":"action_my621t42_2892","fp":"execOut","to":"action_my621t42_2894","tp":"execIn","exec":1},
+      {"from":"event_my621t42_2896","fp":"execOut","to":"action_my621t42_2897","tp":"execIn","exec":1},
+      {"from":"event_my67pgfe_165","fp":"execOut","to":"action_my67pgfe_166","tp":"execIn","exec":1},
+      {"from":"overgold_hold_check_my67pgfe_167","fp":"varOut","to":"math_expr_my67pgfe_168","tp":"valIn1"},
+      {"from":"math_expr_my67pgfe_168","fp":"varOut","to":"action_my67pgfe_166","tp":"valIn"},
+      {"from":"target_select_my67rr0i_240","fp":"targetOut","to":"target_read_my67rr0i_241","tp":"targetIn"},
+      {"from":"target_read_my67rr0i_241","fp":"varOut","to":"cond_compare_my621t41_2873","tp":"leftIn"},
+      {"from":"target_read_my67rr0i_241","fp":"varOut","to":"cond_compare_my621t41_2884","tp":"leftIn"},
+      {"from":"cond_logic_my67t0ss_246","fp":"boolOut","to":"event_my621t41_2881","tp":"condIn"},
+      {"from":"cond_compare_my621t41_2884","fp":"boolOut","to":"cond_logic_my67t0ss_246","tp":"condIn1"},
+      {"from":"cond_compare_my67texl_249","fp":"boolOut","to":"cond_logic_my67t0ss_246","tp":"condIn2"},
+      {"from":"target_read_my67tlhm_251","fp":"varOut","to":"cond_compare_my67texl_249","tp":"leftIn"},
+      {"from":"target_select_my67tpxh_253","fp":"targetOut","to":"target_read_my67tlhm_251","tp":"targetIn"}
     ]
   }
 }

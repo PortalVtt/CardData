@@ -17,6 +17,7 @@
       "id": "esty_arrival_1",
       "type": "Arrival",
       "textDisplayOnly": true,
+      "require": "zone_extract('self', 'SCRAPYARD', 'count') >= 3",
       "run": [
         {
           "action": "search",
@@ -43,13 +44,49 @@
           "to_zone": "SCRAPYARD"
         }
       ],
-      "text": "Shuffle 3 cards from your SY into your Deck, then draw 3 cards, then discard 3 cards.",
-      "require": "zone_extract('self', 'SCRAPYARD', 'count') >= 3"
+      "text": "Shuffle 3 cards from your SY into your Deck, then draw 3 cards, then discard 3 cards."
     },
     {
       "id": "esty_action_2",
       "type": "Action",
       "textDisplayOnly": true,
+      "require": "zone_extract('self', 'SCRAPYARD', 'count', 'group=School Striker;type=unit') >= 2",
+      "ui_steps": [
+        {
+          "id": "ui_modal_myaqx8w1_1418",
+          "mode": "composite",
+          "title": "Pick Card",
+          "sections": [
+            {
+              "id": "sec_search_7",
+              "mode": "search",
+              "amountExpr": 2,
+              "minCount": 2,
+              "maxCount": 2,
+              "exactCount": true,
+              "fromZone": "SCRAPYARD"
+            },
+            {
+              "id": "sec_myar2z1e_1_f9u",
+              "mode": "search",
+              "amountExpr": 1,
+              "exactCount": true,
+              "fromZone": "SCRAPYARD",
+              "searchPool": {
+                "type": "unit",
+                "rules": [
+                  {
+                    "kind": "stat",
+                    "field": "cost",
+                    "op": "<=",
+                    "value": 2
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "run": [
         {
           "action": "search",
@@ -90,44 +127,7 @@
           "soft_deploy": false
         }
       ],
-      "text": "Shuffle 2 School Striker units from your SY into your Deck, then deploy a unit that costs 2 or less from your SY.",
-      "ui_steps": [
-        {
-          "id": "ui_modal_myaqx8w1_1418",
-          "mode": "composite",
-          "title": "Pick Card",
-          "sections": [
-            {
-              "id": "sec_search_7",
-              "mode": "search",
-              "amountExpr": 2,
-              "minCount": 2,
-              "maxCount": 2,
-              "exactCount": true,
-              "fromZone": "SCRAPYARD"
-            },
-            {
-              "id": "sec_myar2z1e_1_f9u",
-              "mode": "search",
-              "amountExpr": 1,
-              "exactCount": true,
-              "fromZone": "SCRAPYARD",
-              "searchPool": {
-                "type": "unit",
-                "rules": [
-                  {
-                    "kind": "stat",
-                    "field": "cost",
-                    "op": "<=",
-                    "value": 2
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ],
-      "require": "zone_extract('self', 'SCRAPYARD', 'count', 'group=School Striker;type=unit') >= 2"
+      "text": "Shuffle 2 School Striker units from your SY into your Deck, then deploy a unit that costs 2 or less from your SY."
     },
     {
       "id": "esty_action_3",
@@ -137,33 +137,7 @@
         "discard": 2,
         "forced": true
       },
-      "run": [
-        {
-          "action": "search",
-          "from_zone": "HAND",
-          "to_zone": "NONE",
-          "value": 1,
-          "search_pool": {
-            "type": "unit",
-            "rules": [
-              {
-                "kind": "stat",
-                "field": "cost",
-                "op": "<=",
-                "value": 2
-              }
-            ]
-          },
-          "step_id": "sec_myar1y4n_1_4qs"
-        },
-        {
-          "action": "deploy",
-          "target": "searched_cards",
-          "to_zone": "BATTLEFIELD",
-          "soft_deploy": false
-        }
-      ],
-      "text": "Card(2): Deploy a unit that costs 2 or less from your hand.",
+      "require": "zone_extract('self', 'HAND', 'count') >= 3",
       "ui_steps": [
         {
           "id": "ui_modal_myar0y54_1458",
@@ -197,7 +171,33 @@
           ]
         }
       ],
-      "require": "zone_extract('self', 'HAND', 'count') >= 3"
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "HAND",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "type": "unit",
+            "rules": [
+              {
+                "kind": "stat",
+                "field": "cost",
+                "op": "<=",
+                "value": 2
+              }
+            ]
+          },
+          "step_id": "sec_myar1y4n_1_4qs"
+        },
+        {
+          "action": "deploy",
+          "target": "searched_cards",
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
+        }
+      ],
+      "text": "Card(2): Deploy a unit that costs 2 or less from your hand."
     }
   ],
   "effect": "Shuffle 3 cards from your SY into your Deck, then draw 3 cards, then discard 3 cards. Shuffle 2 School Striker units from your SY into your Deck, then deploy a unit that costs 2 or less from your SY. Card(2): Deploy a unit that costs 2 or less from your hand.",

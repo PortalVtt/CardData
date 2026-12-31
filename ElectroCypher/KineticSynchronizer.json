@@ -20,6 +20,7 @@
         "Innate",
         "Repeat"
       ],
+      "textDisplayOnly": true,
       "require": "target_stat('json:{\"select\":\"self\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'counters', 'sum') >= 3",
       "run": [
         {
@@ -43,8 +44,7 @@
           "to_zone": "HAND"
         }
       ],
-      "text": "Innate,Repeat: Remove 3 counters on this card, add an Electro Cypher card from your Deck to your hand.",
-      "textDisplayOnly": true
+      "text": "Innate,Repeat: Remove 3 counters on this card, add an Electro Cypher card from your Deck to your hand."
     },
     {
       "id": "kinetic_synchronizer_action_3",
@@ -53,6 +53,7 @@
         "Innate",
         "Repeat"
       ],
+      "textDisplayOnly": true,
       "require": "target_stat('json:{\"select\":\"self\",\"where\":\"target.type == __sq__UNIT__sq__\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"unit\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}}}', 'counters', 'sum') >= 2",
       "run": [
         {
@@ -66,17 +67,13 @@
           "value": 1
         }
       ],
-      "text": "Innate,Repeat: Remove 2 counters on this card, draw a card.",
-      "textDisplayOnly": true
+      "text": "Innate,Repeat: Remove 2 counters on this card, draw a card."
     },
     {
       "id": "kinetic_synchronizer_reaction_4",
       "type": "Reaction",
       "trigger": "CounterEvent",
-      "triggerCounterDirection": "added",
-      "triggerFilter": {
-        "exclude_self": true
-      },
+      "textDisplayOnly": true,
       "run": [
         {
           "action": "counter",
@@ -113,11 +110,15 @@
         }
       ],
       "text": "If an allied Electro Cypher unit adds counters, add 1 counter to another allied Electro Cypher unit.",
-      "textDisplayOnly": true
+      "triggerCounterDirection": "added",
+      "triggerFilter": {
+        "exclude_self": true
+      }
     },
     {
       "id": "kinetic_charger_arrival_1",
       "type": "Arrival",
+      "textDisplayOnly": true,
       "run": [
         {
           "action": "counter",
@@ -125,428 +126,59 @@
           "value": "context.holding_overgold + 1"
         }
       ],
-      "text": "(Arrival) Add 1 counter to this card. Overgold(X): add X more counters.",
-      "textDisplayOnly": true
+      "text": "Add 1 counter to this card. Overgold(X): add X more counters."
     }
   ],
+  "effect": "Add 1 counter to this card. Overgold(X): add X more counters. Innate,Repeat: Remove 3 counters on this card, add an Electro Cypher card from your Deck to your hand. Innate,Repeat: Remove 2 counters on this card, draw a card. If an allied Electro Cypher unit adds counters, add 1 counter to another allied Electro Cypher unit.",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "1mnoxpb:2225",
     "nodes": [
-      {
-        "id": "event_my5ryjey_14",
-        "kind": "event",
-        "data": {
-          "category": "Action",
-          "flags": [
-            "Innate",
-            "Repeat"
-          ],
-          "text": "Innate,Repeat: Remove 3 counters on this card, add an Electro Cypher card from your Deck to your hand.",
-          "abilityId": "kinetic_synchronizer_action_2",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "cond_compare_my5ryjf0_15",
-        "kind": "cond_compare",
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "3"
-        }
-      },
-      {
-        "id": "action_my5ryjf0_19",
-        "kind": "action",
-        "data": {
-          "actionType": "counter",
-          "value": -3,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "count": -3
-        }
-      },
-      {
-        "id": "ui_modal_my5ryjf0_21",
-        "kind": "ui_modal",
-        "data": {
-          "modalAction": "open",
-          "title": "Pick Card",
-          "sections": [
-            {
-              "amountExpr": 1,
-              "filterGroup": "Electro Cypher",
-              "id": "sec_search_9",
-              "mode": "search",
-              "countMode": "exact",
-              "exactCount": true,
-              "costFilterMode": "none"
-            }
-          ]
-        }
-      },
-      {
-        "id": "filter_my5ryjf0_23",
-        "kind": "filter",
-        "data": {
-          "filterOp": "group",
-          "group": "Electro Cypher"
-        }
-      },
-      {
-        "id": "action_my5ryjf0_25",
-        "kind": "action",
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
-          "target": "searched_cards",
-          "toZone": "HAND",
-          "costDelta": 0,
-          "value": 1,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card"
-        }
-      },
-      {
-        "id": "event_my5ryjf1_28",
-        "kind": "event",
-        "data": {
-          "category": "Action",
-          "flags": [
-            "Innate",
-            "Repeat"
-          ],
-          "text": "Innate,Repeat: Remove 2 counters on this card, draw a card.",
-          "abilityId": "kinetic_synchronizer_action_3",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "cond_compare_my5ryjf1_29",
-        "kind": "cond_compare",
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "2"
-        }
-      },
-      {
-        "id": "action_my5ryjf1_33",
-        "kind": "action",
-        "data": {
-          "actionType": "counter",
-          "value": -2,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "count": -2
-        }
-      },
-      {
-        "id": "action_my5ryjf1_35",
-        "kind": "action",
-        "data": {
-          "actionType": "draw",
-          "value": 1,
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card"
-        }
-      },
-      {
-        "id": "event_my5ryjf1_37",
-        "kind": "event",
-        "data": {
-          "category": "Reaction",
-          "trigger": "CounterEvent",
-          "text": "If an allied Electro Cypher unit adds counters, add 1 counter to another allied Electro Cypher unit.",
-          "abilityId": "kinetic_synchronizer_reaction_4",
-          "triggerIgniteMode": "while_ignited",
-          "triggerIgniteScope": "any",
-          "triggerMinCount": 0,
-          "triggerOwnerScope": "ally",
-          "triggerTransferMethod": "any",
-          "triggerTurnOwner": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "triggerCounterDirection": "added",
-          "triggerMinAmount": 1
-        }
-      },
-      {
-        "id": "action_my5ryjf1_38",
-        "kind": "action",
-        "data": {
-          "actionType": "counter",
-          "target": "any_ally",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card"
-        }
-      },
-      {
-        "id": "target_select_my5ryjf1_40",
-        "kind": "target_select",
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "player",
-              "count": 1
-            },
-            "filter": {
-              "exclude": {
-                "self": true
-              }
-            }
-          }
-        }
-      },
-      {
-        "id": "filter_my5ryjf1_41",
-        "kind": "filter",
-        "data": {
-          "filterOp": "exclude",
-          "excludeTarget": "self"
-        }
-      },
-      {
-        "id": "filter_my5rz33z_44",
-        "kind": "filter",
-        "data": {
-          "filterOp": "exclude"
-        }
-      },
-      {
-        "id": "event_my5rzg4u_46",
-        "kind": "event",
-        "data": {
-          "category": "Arrival",
-          "text": "(Arrival) Add 1 counter to this card. Overgold(X): add X more counters.",
-          "abilityId": "kinetic_charger_arrival_1"
-        }
-      },
-      {
-        "id": "action_my5rzg4u_47",
-        "kind": "action",
-        "data": {
-          "actionType": "counter",
-          "value": "1",
-          "batchArrival": "per_card"
-        }
-      },
-      {
-        "id": "overgold_hold_check_my5rzg4u_48",
-        "kind": "overgold_hold_check"
-      },
-      {
-        "id": "math_expr_my5rzg4u_49",
-        "kind": "math_expr",
-        "data": {
-          "valB": "1"
-        }
-      },
-      {
-        "id": "target_select_my5rzqca_56",
-        "kind": "target_select",
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "self",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "target_read_my5rzqca_57",
-        "kind": "target_read",
-        "data": {
-          "readVariant": "value",
-          "prop": "counters"
-        }
-      },
-      {
-        "id": "target_select_my5rzwc0_60",
-        "kind": "target_select",
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "self",
-              "kinds": [
-                "unit"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "target_read_my5rzwc0_61",
-        "kind": "target_read",
-        "data": {
-          "readVariant": "value",
-          "prop": "counters"
-        }
-      }
+      {"id":"event_my5ryjey_14","kind":"event","data":{"category":"Action","flags":["Innate","Repeat"],"text":"Innate,Repeat: Remove 3 counters on this card, add an Electro Cypher card from your Deck to your hand.","abilityId":"kinetic_synchronizer_action_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","useRequirePin":true}},
+      {"id":"cond_compare_my5ryjf0_15","kind":"cond_compare","data":{"left":"0","op":">=","right":"3"}},
+      {"id":"action_my5ryjf0_19","kind":"action","data":{"actionType":"counter","value":-3,"destinationLane":"same_lane","batchArrival":"per_card","count":-3}},
+      {"id":"ui_modal_my5ryjf0_21","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"filterGroup":"Electro Cypher","id":"sec_search_9","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"filter_my5ryjf0_23","kind":"filter","data":{"filterOp":"group","group":"Electro Cypher"}},
+      {"id":"action_my5ryjf0_25","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"HAND","costDelta":0,"value":1,"destinationLane":"same_lane","batchArrival":"per_card"}},
+      {"id":"event_my5ryjf1_28","kind":"event","data":{"category":"Action","flags":["Innate","Repeat"],"text":"Innate,Repeat: Remove 2 counters on this card, draw a card.","abilityId":"kinetic_synchronizer_action_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","useRequirePin":true}},
+      {"id":"cond_compare_my5ryjf1_29","kind":"cond_compare","data":{"left":"0","op":">=","right":"2"}},
+      {"id":"action_my5ryjf1_33","kind":"action","data":{"actionType":"counter","value":-2,"destinationLane":"same_lane","batchArrival":"per_card","count":-2}},
+      {"id":"action_my5ryjf1_35","kind":"action","data":{"actionType":"draw","value":1,"destinationLane":"same_lane","batchArrival":"per_card"}},
+      {"id":"event_my5ryjf1_37","kind":"event","data":{"category":"Reaction","trigger":"CounterEvent","text":"If an allied Electro Cypher unit adds counters, add 1 counter to another allied Electro Cypher unit.","abilityId":"kinetic_synchronizer_reaction_4","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","triggerCounterDirection":"added","triggerMinAmount":1}},
+      {"id":"action_my5ryjf1_38","kind":"action","data":{"actionType":"counter","target":"any_ally","destinationLane":"same_lane","batchArrival":"per_card"}},
+      {"id":"target_select_my5ryjf1_40","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"player","count":1},"filter":{"exclude":{"self":true}}}}},
+      {"id":"filter_my5ryjf1_41","kind":"filter","data":{"filterOp":"exclude","excludeTarget":"self"}},
+      {"id":"filter_my5rz33z_44","kind":"filter","data":{"filterOp":"exclude"}},
+      {"id":"event_my5rzg4u_46","kind":"event","data":{"category":"Arrival","text":"(Arrival) Add 1 counter to this card. Overgold(X): add X more counters.","abilityId":"kinetic_charger_arrival_1"}},
+      {"id":"action_my5rzg4u_47","kind":"action","data":{"actionType":"counter","value":"1","batchArrival":"per_card"}},
+      {"id":"overgold_hold_check_my5rzg4u_48","kind":"overgold_hold_check"},
+      {"id":"math_expr_my5rzg4u_49","kind":"math_expr","data":{"valB":"1"}},
+      {"id":"target_select_my5rzqca_56","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["unit"]},"pick":{"policy":"all"}}}},
+      {"id":"target_read_my5rzqca_57","kind":"target_read","data":{"readVariant":"value","prop":"counters"}},
+      {"id":"target_select_my5rzwc0_60","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["unit"]},"pick":{"policy":"all"}}}},
+      {"id":"target_read_my5rzwc0_61","kind":"target_read","data":{"readVariant":"value","prop":"counters"}}
     ],
     "edges": [
-      {
-        "from": "cond_compare_my5ryjf0_15",
-        "fp": "boolOut",
-        "to": "event_my5ryjey_14",
-        "tp": "condIn"
-      },
-      {
-        "from": "event_my5ryjey_14",
-        "fp": "execOut",
-        "to": "action_my5ryjf0_19",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my5ryjf0_19",
-        "fp": "execOut",
-        "to": "ui_modal_my5ryjf0_21",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_my5ryjf0_23",
-        "fp": "filterOut",
-        "to": "ui_modal_my5ryjf0_21",
-        "tp": "filterIn"
-      },
-      {
-        "from": "ui_modal_my5ryjf0_21",
-        "fp": "execOut",
-        "to": "action_my5ryjf0_25",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_my5ryjf0_21",
-        "fp": "targetOut",
-        "to": "action_my5ryjf0_25",
-        "tp": "targetIn"
-      },
-      {
-        "from": "cond_compare_my5ryjf1_29",
-        "fp": "boolOut",
-        "to": "event_my5ryjf1_28",
-        "tp": "condIn"
-      },
-      {
-        "from": "event_my5ryjf1_28",
-        "fp": "execOut",
-        "to": "action_my5ryjf1_33",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_my5ryjf1_33",
-        "fp": "execOut",
-        "to": "action_my5ryjf1_35",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_my5ryjf1_37",
-        "fp": "execOut",
-        "to": "action_my5ryjf1_38",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_my5ryjf1_40",
-        "fp": "targetOut",
-        "to": "filter_my5ryjf1_41",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_my5ryjf1_41",
-        "fp": "targetOut",
-        "to": "action_my5ryjf1_38",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_my5rz33z_44",
-        "fp": "filterOut",
-        "to": "event_my5ryjf1_37",
-        "tp": "filterIn"
-      },
-      {
-        "from": "event_my5rzg4u_46",
-        "fp": "execOut",
-        "to": "action_my5rzg4u_47",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "overgold_hold_check_my5rzg4u_48",
-        "fp": "varOut",
-        "to": "math_expr_my5rzg4u_49",
-        "tp": "valIn1"
-      },
-      {
-        "from": "math_expr_my5rzg4u_49",
-        "fp": "varOut",
-        "to": "action_my5rzg4u_47",
-        "tp": "valIn"
-      },
-      {
-        "from": "target_select_my5rzqca_56",
-        "fp": "targetOut",
-        "to": "target_read_my5rzqca_57",
-        "tp": "targetIn"
-      },
-      {
-        "from": "target_read_my5rzqca_57",
-        "fp": "varOut",
-        "to": "cond_compare_my5ryjf0_15",
-        "tp": "leftIn"
-      },
-      {
-        "from": "target_select_my5rzwc0_60",
-        "fp": "targetOut",
-        "to": "target_read_my5rzwc0_61",
-        "tp": "targetIn"
-      },
-      {
-        "from": "target_read_my5rzwc0_61",
-        "fp": "varOut",
-        "to": "cond_compare_my5ryjf1_29",
-        "tp": "leftIn"
-      }
+      {"from":"cond_compare_my5ryjf0_15","fp":"boolOut","to":"event_my5ryjey_14","tp":"condIn"},
+      {"from":"event_my5ryjey_14","fp":"execOut","to":"action_my5ryjf0_19","tp":"execIn","exec":1},
+      {"from":"action_my5ryjf0_19","fp":"execOut","to":"ui_modal_my5ryjf0_21","tp":"execIn","exec":1},
+      {"from":"filter_my5ryjf0_23","fp":"filterOut","to":"ui_modal_my5ryjf0_21","tp":"filterIn"},
+      {"from":"ui_modal_my5ryjf0_21","fp":"execOut","to":"action_my5ryjf0_25","tp":"execIn","exec":1},
+      {"from":"ui_modal_my5ryjf0_21","fp":"targetOut","to":"action_my5ryjf0_25","tp":"targetIn"},
+      {"from":"cond_compare_my5ryjf1_29","fp":"boolOut","to":"event_my5ryjf1_28","tp":"condIn"},
+      {"from":"event_my5ryjf1_28","fp":"execOut","to":"action_my5ryjf1_33","tp":"execIn","exec":1},
+      {"from":"action_my5ryjf1_33","fp":"execOut","to":"action_my5ryjf1_35","tp":"execIn","exec":1},
+      {"from":"event_my5ryjf1_37","fp":"execOut","to":"action_my5ryjf1_38","tp":"execIn","exec":1},
+      {"from":"target_select_my5ryjf1_40","fp":"targetOut","to":"filter_my5ryjf1_41","tp":"targetIn"},
+      {"from":"filter_my5ryjf1_41","fp":"targetOut","to":"action_my5ryjf1_38","tp":"targetIn"},
+      {"from":"filter_my5rz33z_44","fp":"filterOut","to":"event_my5ryjf1_37","tp":"filterIn"},
+      {"from":"event_my5rzg4u_46","fp":"execOut","to":"action_my5rzg4u_47","tp":"execIn","exec":1},
+      {"from":"overgold_hold_check_my5rzg4u_48","fp":"varOut","to":"math_expr_my5rzg4u_49","tp":"valIn1"},
+      {"from":"math_expr_my5rzg4u_49","fp":"varOut","to":"action_my5rzg4u_47","tp":"valIn"},
+      {"from":"target_select_my5rzqca_56","fp":"targetOut","to":"target_read_my5rzqca_57","tp":"targetIn"},
+      {"from":"target_read_my5rzqca_57","fp":"varOut","to":"cond_compare_my5ryjf0_15","tp":"leftIn"},
+      {"from":"target_select_my5rzwc0_60","fp":"targetOut","to":"target_read_my5rzwc0_61","tp":"targetIn"},
+      {"from":"target_read_my5rzwc0_61","fp":"varOut","to":"cond_compare_my5ryjf1_29","tp":"leftIn"}
     ]
   }
 }

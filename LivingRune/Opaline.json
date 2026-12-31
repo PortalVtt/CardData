@@ -11,7 +11,7 @@
     "atk": 3,
     "hp": 3
   },
-  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/10693458181970184097/FFFA0E75CEB37DB96564E52551C99014B7847662/",
+  "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11325776452486360180/6C7F464E5DB096195B15799887FF9DAA91113E82/",
   "abilities": [
     {
       "id": "opaline_arrival_1",
@@ -91,9 +91,17 @@
         {
           "action": "recover_die",
           "value": 1
+        },
+        {
+          "action": "convert_die_gold",
+          "value": 1,
+          "convert_mode": "ally_reg_to_gold",
+          "convertMode": "ally_reg_to_gold",
+          "dice_zone": "unused",
+          "from_coin_pin": true
         }
       ],
-      "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Passive) Immediately recover 1 die, then remove this effect.",
+      "text": "When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Passive) Immediately recover 1 die and change it to gold cost, then remove this effect.",
       "triggerZoneScope": "self",
       "triggerFromZone": "ANY",
       "triggerToZone": "RESERVE",
@@ -139,43 +147,45 @@
       "triggerBatchMode": "per_batch"
     }
   ],
-  "effect": "You can place 2 Living Rune units from your hand to your reserve then draw 2 cards. When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Passive) Immediately recover 1 die, then remove this effect. When this card leaves the battlefield, you must shuffle all Living Rune units from your reserve that were placed by this card's effect into your Deck.",
+  "effect": "You can place 2 Living Rune units from your hand to your reserve then draw 2 cards. When this card is placed in your reserve by a Living Rune unit effect, Reserve: that unit gains the following effects until this card leaves the reserve. - (Passive) Immediately recover 1 die and change it to gold cost, then remove this effect. When this card leaves the battlefield, you must shuffle all Living Rune units from your reserve that were placed by this card's effect into your Deck.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "gioidw:2322",
+    "abilitiesHash": "m2l1ow:2498",
     "nodes": [
-      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"opaline_arrival_1","useRequirePin":true}},
-      {"id":"arr_pick","kind":"ui_modal","data":{"modalAction":"open","title":"Place 2 Living Rune units into Reserve","sections":[{"title":"Place 2 Living Rune units into Reserve","amountExpr":"2","fromZone":"HAND","fromZones":["HAND"],"filterType":"unit","filterGroup":"Living Rune","id":"arr_pick_sec_0","mode":"search","countMode":"exact","minCount":2,"maxCount":2,"exactCount":true}],"useDynamicInputs":true}},
-      {"id":"n1","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","toZone":"RESERVE","reserveSlotMode":"ask"}},
-      {"id":"n2","kind":"action","data":{"actionType":"draw","value":2}},
-      {"id":"n3","kind":"event","data":{"category":"Passive","trigger":"ZoneTransfer","triggerToZone":"RESERVE","triggerCausedByMode":"group","abilityId":"opaline_passive_2","triggerCausedByGroup":"Living Rune","triggerCausedByType":"unit"}},
-      {"id":"n4","kind":"action","data":{"actionType":"recover_die","recoverMode":"recover_used"}},
-      {"id":"n5","kind":"event","data":{"category":"Unique","trigger":"ZoneTransfer","triggerFromZone":"BATTLEFIELD","triggerToZone":"ANY","abilityId":"opaline_unique_3"}},
-      {"id":"n6","kind":"filter","data":{"filterOp":"provenance"}},
-      {"id":"n7","kind":"filter","data":{"filterOp":"group","group":"Living Rune"}},
+      {"id":"n0","kind":"event","data":{"abilityId":"opaline_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Place 2 Living Rune units into Reserve","sections":[{"id":"arr_pick_sec_0","mode":"search","title":"Place 2 Living Rune units into Reserve","amountExpr":2,"target":"zone_pool","fromZone":"WIRED","fromZones":["WIRED"],"filterType":"unit","filterGroup":"Living Rune","costFilterMode":"none","exactCount":true,"minCount":2,"maxCount":2,"countMode":"exact"}]}},
+      {"id":"n2","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n3","kind":"filter","data":{"filterOp":"group","group":"Living Rune"}},
+      {"id":"n4","kind":"cond_compare","data":{"left":"0","op":">=","right":"2"}},
+      {"id":"n5","kind":"target_select","data":{"select":"zone_pool"}},
+      {"id":"n6","kind":"target_read","data":{"readVariant":"value","sourceMode":"wired"}},
+      {"id":"n7","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"arr_pick_sec_0","mode":"search","fromZone":"WIRED","fromZones":["WIRED"],"amountExpr":2,"countMode":"exact","exactCount":true,"filterType":"unit","filterGroup":"Living Rune","costFilterMode":"none"}],"targetSpec":{"scope":{"side":"any","kinds":["unit","building"]},"pick":{"policy":"player","count":1}},"target":"any_unit"}},
       {"id":"n8","kind":"filter","data":{"filterOp":"type"}},
-      {"id":"n9","kind":"search_pool","data":{"fromZone":"RESERVE","fromZones":["RESERVE"]}},
-      {"id":"n10","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}},
-      {"id":"n11","kind":"cond_compare","data":{"left":"target_count('transferred_cards')","op":">=","right":"2"}},
-      {"id":"n12","kind":"search_pool","data":{"fromZone":"HAND","fromZones":["HAND"]}},
-      {"id":"n13","kind":"target_read","data":{"readVariant":"value"}}
+      {"id":"n9","kind":"filter","data":{"filterOp":"group","group":"Living Rune"}},
+      {"id":"n10","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"RESERVE","reserveSlotMode":"ask","costDelta":0}},
+      {"id":"n11","kind":"action","data":{"actionType":"draw","value":2,"count":2}},
+      {"id":"n12","kind":"event","data":{"abilityId":"opaline_passive_2","category":"Passive","trigger":"ZoneTransfer","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerToZone":"RESERVE","triggerBatchMode":"per_batch","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerCausedByMode":"group","triggerCausedByGroup":"Living Rune","triggerCausedByType":"unit"}},
+      {"id":"n13","kind":"action","data":{"actionType":"recover_die","recoverMode":"recover_used"}},
+      {"id":"n14","kind":"action","data":{"actionType":"convert_die_gold","value":1,"diceZone":"unused"}},
+      {"id":"n15","kind":"event","data":{"abilityId":"opaline_unique_3","category":"Unique","trigger":"ZoneTransfer","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerFromZone":"BATTLEFIELD","triggerToZone":"ANY","triggerBatchMode":"per_batch","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n16","kind":"action","data":{"actionType":"move_zone","target":"any_unit","value":1,"fromZone":"SCRAPYARD","toZone":"DECK","costDelta":0,"targetSpec":{"scope":{"side":"any","kinds":["unit","building"]},"pick":{"policy":"player","count":1}}}}
     ],
     "edges": [
-      ["n0","execOut","arr_pick","execIn",1],
-      ["arr_pick","execOut","n1","execIn",1],
-      ["arr_pick","targetOut","n1","targetIn"],
-      ["n7","filterOut","n8","filterIn"],
-      ["n5","execOut","n10","execIn",1],
-      ["n9","targetOut","n10","targetIn"],
-      ["n1","execOut","n2","execIn",1],
-      ["n12","targetOut","arr_pick","targetIn"],
-      ["n8","filterOut","n6","filterIn"],
-      ["n6","filterOut","n9","filterIn"],
-      ["n8","filterOut","n12","filterIn"],
-      ["n12","targetOut","n13","targetIn"],
-      ["n13","varOut","n11","leftIn"],
-      ["n11","boolOut","n0","condIn"],
-      ["n3","execOut","n4","execIn",1]
+      ["n2","filterOut","n3","filterIn"],
+      ["n3","filterOut","n1","filterIn"],
+      ["n0","execOut","n1","execIn",1],
+      ["n4","boolOut","n0","condIn"],
+      ["n5","targetOut","n6","targetIn"],
+      ["n6","varOut","n4","leftIn"],
+      ["n1","execOut","n7","execIn",1],
+      ["n8","filterOut","n9","filterIn"],
+      ["n9","filterOut","n7","filterIn"],
+      ["n7","execOut","n10","execIn",1],
+      ["n7","targetOut","n10","targetIn"],
+      ["n10","execOut","n11","execIn",1],
+      ["n12","execOut","n13","execIn",1],
+      ["n13","execOut","n14","execIn",1],
+      ["n15","execOut","n16","execIn",1]
     ]
   },
   "testSuite": {

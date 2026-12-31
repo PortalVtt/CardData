@@ -17,6 +17,15 @@
       "id": "cutie_witch_girl_arrival_1",
       "type": "Arrival",
       "textDisplayOnly": true,
+      "ui_steps": [
+        {
+          "id": "sec_mybg4nsy_0_1gb",
+          "mode": "search",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "HAND"
+        }
+      ],
       "run": [
         {
           "action": "search",
@@ -63,25 +72,14 @@
           "to_side": "self"
         }
       ],
-      "text": "Discard 1 card, then add a Support with a cost equal to or less than X from your Deck to your hand. X is equal to the cost of the discarded card.",
-      "ui_steps": [
-        {
-          "id": "sec_mybg4nsy_0_1gb",
-          "mode": "search",
-          "amountExpr": 1,
-          "exactCount": true,
-          "fromZone": "HAND"
-        }
-      ]
+      "text": "Discard 1 card, then add a Support with a cost equal to or less than X from your Deck to your hand. X is equal to the cost of the discarded card."
     },
     {
       "id": "cutie_witch_girl_reaction_2",
       "type": "Reaction",
       "trigger": "CardPlayed",
-      "triggerFilterSide": "ally",
-      "triggerFilter": {
-        "type": "support"
-      },
+      "no_prompt": true,
+      "textDisplayOnly": true,
       "run": [
         {
           "action": "damage",
@@ -89,9 +87,11 @@
           "value": 1
         }
       ],
-      "no_prompt": true,
       "text": "When you play a support, deal 1 damage to an enemy card in this lane.",
-      "textDisplayOnly": true
+      "triggerFilterSide": "ally",
+      "triggerFilter": {
+        "type": "support"
+      }
     }
   ],
   "effect": "Discard 1 card, then add a Support with a cost equal to or less than X from your Deck to your hand. X is equal to the cost of the discarded card. When you play a support, deal 1 damage to an enemy card in this lane.",
@@ -99,14 +99,14 @@
     "version": 2,
     "abilitiesHash": "18540e5:1329",
     "nodes": [
-      {"id":"n0","kind":"event","data":{"abilityId":"cutie_witch_girl_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
-      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_3","mode":"search","amountExpr":1,"countMode":"exact","exactCount":true,"filterType":"support","costFilterMode":"max","maxCost":"context.discarded_cost"}]}},
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"cutie_witch_girl_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"filterType":"support","maxCost":"context.discarded_cost","id":"sec_search_3","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"max"}]}},
       {"id":"n2","kind":"filter","data":{"filterOp":"type","cardType":"support"}},
       {"id":"n3","kind":"filter","data":{"filterOp":"stat","statField":"cost","statOp":"<=","statCompareMode":"value"}},
-      {"id":"n4","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","toSide":"self","costDelta":0}},
-      {"id":"n5","kind":"event","data":{"abilityId":"cutie_witch_girl_reaction_2","category":"Reaction","trigger":"CardPlayed","triggerFilterSide":"ally","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerPlayedToZone":"ANY","noPrompt":true}},
+      {"id":"n4","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"HAND","toSide":"self","costDelta":0,"value":1}},
+      {"id":"n5","kind":"event","data":{"category":"Reaction","trigger":"CardPlayed","abilityId":"cutie_witch_girl_reaction_2","triggerFilterSide":"ally","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerPlayedToZone":"ANY","noPrompt":true}},
       {"id":"n6","kind":"action","data":{"actionType":"damage","value":1}},
-      {"id":"n7","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_mybg4nsy_0_1gb","mode":"search","fromZone":"HAND","fromZones":["HAND"],"amountExpr":1}]}},
+      {"id":"n7","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"fromZone":"HAND","fromZones":["HAND"],"id":"sec_mybg4nsy_0_1gb","mode":"search"}]}},
       {"id":"n8","kind":"snapshot_data","data":{"snapshotMode":"target_stats","metric":"cost"}},
       {"id":"n9","kind":"action","data":{"actionType":"move_zone","toZone":"SCRAPYARD"}}
     ],
