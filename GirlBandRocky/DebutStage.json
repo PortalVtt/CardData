@@ -31,22 +31,23 @@
           }
         },
         {
-          "action": "deploy",
+          "action": "negate",
           "target": "searched_cards",
-          "to_zone": "BATTLEFIELD",
-          "soft_deploy": false
+          "duration": "perm"
         },
         {
           "action": "set_stat",
           "target": "searched_cards",
           "atk": 1,
           "hp": 1,
-          "costValue": 1
+          "costValue": 1,
+          "set_as_base": true
         },
         {
-          "action": "negate",
+          "action": "deploy",
           "target": "searched_cards",
-          "duration": "perm"
+          "to_zone": "BATTLEFIELD",
+          "soft_deploy": false
         }
       ],
       "text": "Place this card to your reserve, then deploy a Girl Band Rocky unit from your Deck, but status become cost 1 1/1 and negate the effects until leave the battlefield."
@@ -54,216 +55,81 @@
     {
       "id": "debut_stage_reaction_2",
       "type": "Reaction",
-      "trigger": "CardDestroyed",
-      "textDisplayOnly": true,
+      "trigger": "ZoneTransfer",
+      "triggerZoneScope": "any",
+      "triggerFromZone": "BATTLEFIELD",
+      "triggerToZone": "ANY",
+      "triggerBatchMode": "per_batch",
+      "triggerFilter": {
+        "type": "unit",
+        "group": "Girl Band Rocky",
+        "rules": [
+          {
+            "kind": "stat",
+            "field": "base_atk",
+            "op": "==",
+            "value": 1
+          },
+          {
+            "kind": "stat",
+            "field": "base_hp",
+            "op": "==",
+            "value": 1
+          }
+        ]
+      },
       "zone_move": {
-        "from": "Reserve",
-        "to": "Scrapyard"
+        "from": "Reserve"
       },
       "run": [
         {
           "action": "move_zone",
-          "target": "last_target",
+          "target": "batch_zone_cards",
           "to_zone": "HAND",
           "to_side": "self"
         }
       ],
       "text": "When a allied 1/1 Girl Band Rocky unit leaves the battlefield. Reserve(Scrapyard): Add it to your hand instead.",
-      "triggerDestroyScope": "self",
-      "triggerDestroyCause": "any"
+      "textDisplayOnly": true
     }
   ],
+  "effect": "Place this card to your reserve, then deploy a Girl Band Rocky unit from your Deck, but status become cost 1 1/1 and negate the effects until leave the battlefield. When a allied 1/1 Girl Band Rocky unit leaves the battlefield. Reserve(Scrapyard): Add it to your hand instead.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "s5ocho:1101",
+    "abilitiesHash": "1d9z2ri:1326",
     "nodes": [
-      {
-        "id": "event_mxgst6rz_49747",
-        "kind": "event",
-        "x": 32,
-        "y": 128,
-        "data": {
-          "abilityId": "debut_stage_play_1",
-          "category": "Play",
-          "text": "Place this card to your reserve, then deploy a Girl Band Rocky unit from your Deck, but status become cost 1 1/1 and negate the effects until leave the battlefield."
-        }
-      },
-      {
-        "id": "action_mxgst6s0_49748",
-        "kind": "action",
-        "x": 416,
-        "y": 80,
-        "data": {
-          "actionType": "move_zone",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "RESERVE",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "action_mxgst6s0_49750",
-        "kind": "action",
-        "x": 800,
-        "y": 64,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Girl Band Rocky",
-          "poolType": "unit",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgst6s0_49752",
-        "kind": "action",
-        "x": 1184,
-        "y": 96,
-        "data": {
-          "actionType": "deploy"
-        }
-      },
-      {
-        "id": "action_mxgst6s0_49755",
-        "kind": "action",
-        "x": 1568,
-        "y": 32,
-        "data": {
-          "actionType": "set_stat",
-          "target": "searched_cards",
-          "atk": 1,
-          "hp": 1,
-          "cost": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgst6s0_49758",
-        "kind": "action",
-        "x": 1952,
-        "y": 96,
-        "data": {
-          "actionType": "negate",
-          "target": "searched_cards",
-          "duration": "permanent",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgst6s0_49761",
-        "kind": "event",
-        "x": 32,
-        "y": 560,
-        "data": {
-          "abilityId": "debut_stage_reaction_2",
-          "category": "Reaction",
-          "trigger": "CardDestroyed",
-          "fromZone": "Reserve",
-          "toZone": "Scrapyard",
-          "triggerDestroyScope": "self",
-          "text": "(Reaction) When a allied 1/1 Girl Band Rocky unit leaves the battlefield. Reserve(Scrapyard): Add it to your hand instead."
-        }
-      },
-      {
-        "id": "action_mxgst6s0_49762",
-        "kind": "action",
-        "x": 416,
-        "y": 512,
-        "data": {
-          "actionType": "move_zone",
-          "target": "last_target",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"debut_stage_play_1","category":"Play","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"move_zone","value":1,"fromZone":"SCRAPYARD","toZone":"RESERVE","toSide":"self","costDelta":0}},
+      {"id":"n2","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_3","mode":"search","amountExpr":1,"countMode":"exact","exactCount":true,"filterType":"unit","filterGroup":"Girl Band Rocky","costFilterMode":"none"}]}},
+      {"id":"n3","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n4","kind":"filter","data":{"filterOp":"group","group":"Girl Band Rocky"}},
+      {"id":"n5","kind":"action","data":{"actionType":"deploy","target":"searched_cards","toZone":"BATTLEFIELD"}},
+      {"id":"n6","kind":"action","data":{"actionType":"set_stat","target":"searched_cards","atk":1,"hp":1,"cost":1,"setAsBase":true}},
+      {"id":"n7","kind":"action","data":{"actionType":"negate","target":"searched_cards"}},
+      {"id":"n8","kind":"event","data":{"abilityId":"debut_stage_reaction_2","category":"Reaction","trigger":"ZoneTransfer","fromZone":"Reserve","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerZoneScope":"any","triggerFromZone":"BATTLEFIELD","triggerToZone":"ANY","triggerBatchMode":"per_batch","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerDestroyScope":"any"}},
+      {"id":"n9","kind":"action","data":{"actionType":"move_zone","target":"last_target","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","toSide":"self","costDelta":0}},
+      {"id":"n10","kind":"filter","data":{"filterOp":"stat","statField":"base_atk","statOp":"==","statValue":"1"}},
+      {"id":"n11","kind":"filter","data":{"filterOp":"stat","statField":"base_hp","statOp":"==","statValue":"1"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgst6rz_49747",
-        "fp": "execOut",
-        "to": "action_mxgst6s0_49748",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgst6s0_49748",
-        "fp": "execOut",
-        "to": "action_mxgst6s0_49750",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgst6s0_49750",
-        "fp": "execOut",
-        "to": "action_mxgst6s0_49752",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgst6s0_49750",
-        "fp": "targetOut",
-        "to": "action_mxgst6s0_49752",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgst6s0_49752",
-        "fp": "execOut",
-        "to": "action_mxgst6s0_49755",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgst6s0_49750",
-        "fp": "targetOut",
-        "to": "action_mxgst6s0_49755",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgst6s0_49755",
-        "fp": "execOut",
-        "to": "action_mxgst6s0_49758",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgst6s0_49750",
-        "fp": "targetOut",
-        "to": "action_mxgst6s0_49758",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgst6s0_49761",
-        "fp": "execOut",
-        "to": "action_mxgst6s0_49762",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n1","execOut","n2","execIn",1],
+      ["n3","filterOut","n4","filterIn"],
+      ["n4","filterOut","n2","filterIn"],
+      ["n2","targetOut","n5","targetIn"],
+      ["n2","targetOut","n6","targetIn"],
+      ["n8","execOut","n9","execIn",1],
+      ["n2","execOut","n7","execIn",1],
+      ["n7","execOut","n6","execIn",1],
+      ["n6","execOut","n5","execIn",1],
+      ["n4","filterOut","n10","filterIn"],
+      ["n10","filterOut","n11","filterIn"],
+      ["n11","filterOut","n8","filterIn"],
+      ["n8","targetOut","n9","targetIn"]
     ]
   },
-  "effect": "Place this card to your reserve, then deploy a Girl Band Rocky unit from your Deck, but status become cost 1 1/1 and negate the effects until leave the battlefield. When a allied 1/1 Girl Band Rocky unit leaves the battlefield. Reserve(Scrapyard): Add it to your hand instead."
+  "testSuite": {
+    "v": 1,
+    "s": {"l":{"1":{"e":"Berserker","f":"Farm Fields","fd":2},"2":{"p":"Trainee Warrior","e":"Knight"}},"p":{"hp":20,"h":["Trainee Warrior","Knight","Lucky Coin"],"rs":["Knight"],"sy":["Trainee Warrior","Berserker"],"d":["Paladin","Healer","Knight","Novice Keyboard","Lovely Bass","Stampede Drum","Lightning Guitar","Orchid Vocalist"]},"e":{"hp":25},"in":{"og":1}}
+  }
 }

@@ -21,270 +21,69 @@
         {
           "action": "damage",
           "target": "enemy_in_lane",
-          "value": "floor(self.atk / 2)"
+          "value": "floor_div(source.atk, 2)"
         }
       ],
       "text": "Deal X damage an enemy card in this lane. X equals half of this card's ATK. (rounded down) (Passive) This card's ATK is equal to its base ATK plus the number of other Girl Band Rocky allied units with a different name."
     },
     {
-      "id": "lightning_guitar_passive_2",
+      "id": "band1",
       "type": "Passive",
-      "textDisplayOnly": true,
-      "run": [
-        {
-          "action": "buff",
-          "target": "self",
-          "atk": "X",
-          "hp": 0,
-          "duration": "turn"
-        }
-      ],
       "aura": {
         "target": "self",
-        "atk": "max(0, (board.ally.count_group('Girl Band Rocky')) - 1)",
-        "hp": 0
+        "atk": "zone_extract('self', 'BATTLEFIELD', 'count', 'pool=__POOL_URL:%7B%22type%22%3A%22unit%22%2C%22group%22%3A%22Girl%20Band%20Rocky%22%2C%22distinct_by%22%3A%22name%22%2C%22rules%22%3A%5B%7B%22kind%22%3A%22property%22%2C%22prop%22%3A%22name%22%2C%22op%22%3A%22not_contains%22%2C%22value%22%3A%22%24expr%3Asource.name%22%7D%5D%7D')",
+        "hp": ""
       },
-      "text": "The strike damage of this card is halved. (rounded down)"
+      "text": "This card's ATK is equal to its base ATK plus the number of other Girl Band Rocky allied units with a different name.",
+      "textDisplayOnly": true
     },
     {
-      "id": "lightning_guitar_passive_3",
+      "id": "band2",
       "type": "Passive",
-      "textDisplayOnly": true,
       "aura": {
         "target": "self",
         "atk": 0,
         "hp": 0,
-        "subMode": "damage_mod",
-        "damageModKind": "multiply_all",
-        "damageModValue": 0.5
+        "subMode": "strike_rule",
+        "strike": {
+          "multiply": 0.5
+        }
       },
-      "text": "The strike damage of this card is halved. (rounded down)"
+      "text": "The strike damage of this card is halved. (rounded down)",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1v03w7a:923",
+    "abilitiesHash": "nt8fq4:1154",
     "nodes": [
-      {
-        "id": "event_mxgst5vm_49467",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "abilityId": "lightning_guitar_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Deal X damage an enemy card in this lane. X equals half of this card's ATK. (rounded down)"
-        }
-      },
-      {
-        "id": "action_mxgst5vm_49468",
-        "kind": "action",
-        "x": 800,
-        "y": 128,
-        "data": {
-          "actionType": "damage",
-          "value": "floor(self.atk / 2)",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "math_expr_mxgst5vm_49470",
-        "kind": "math_expr",
-        "x": 416,
-        "y": 272,
-        "data": {
-          "mathOp": "floor_div",
-          "valA": "0",
-          "valB": "2"
-        }
-      },
-      {
-        "id": "board_data_mxgst5vm_49472",
-        "kind": "board_data",
-        "x": 32,
-        "y": 288,
-        "data": {
-          "field": "self.atk"
-        }
-      },
-      {
-        "id": "event_mxgst5vm_49474",
-        "kind": "event",
-        "x": 32,
-        "y": 576,
-        "data": {
-          "abilityId": "lightning_guitar_passive_2",
-          "category": "Passive",
-          "text": "(Passive) This card's ATK is equal to its base ATK plus the number of other Girl Band Rocky allied units with a different name."
-        }
-      },
-      {
-        "id": "aura_mxgst5vm_49475",
-        "kind": "aura",
-        "x": 1184,
-        "y": 640,
-        "data": {
-          "subMode": "stat_keyword",
-          "target": "self",
-          "atk": "max(0, board.ally.count_group('Girl Band Rocky') - 1)",
-          "hp": 0
-        }
-      },
-      {
-        "id": "math_expr_mxgst5vm_49477",
-        "kind": "math_expr",
-        "x": 800,
-        "y": 816,
-        "data": {
-          "mathOp": "max",
-          "valA": "0",
-          "valB": "0"
-        }
-      },
-      {
-        "id": "math_expr_mxgst5vm_49479",
-        "kind": "math_expr",
-        "x": 416,
-        "y": 816,
-        "data": {
-          "mathOp": "sub",
-          "valA": "0",
-          "valB": "1"
-        }
-      },
-      {
-        "id": "let_var_mxgst5vm_49481",
-        "kind": "let_var",
-        "x": 32,
-        "y": 832,
-        "data": {
-          "builderMode": "raw",
-          "leftOperand": "source.atk",
-          "mathOp": "none",
-          "rightOperand": "1",
-          "scaleOperand": "2",
-          "formula": "board.ally.count_group('Girl Band Rocky')"
-        }
-      },
-      {
-        "id": "action_mxgst5vm_49483",
-        "kind": "action",
-        "x": 1568,
-        "y": 752,
-        "data": {
-          "actionType": "buff",
-          "atk": "X",
-          "hp": 0,
-          "duration": "turn",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "board_data_mxgst5vm_49485",
-        "kind": "board_data",
-        "x": 1184,
-        "y": 1008,
-        "data": {
-          "field": "X"
-        }
-      },
-      {
-        "id": "event_mxgst5vm_49487",
-        "kind": "event",
-        "x": 32,
-        "y": 1344,
-        "data": {
-          "abilityId": "lightning_guitar_passive_3",
-          "category": "Passive",
-          "text": "(Passive) The strike damage of this card is halved. (rounded down)"
-        }
-      },
-      {
-        "id": "aura_mxgst5vm_49488",
-        "kind": "aura",
-        "x": 416,
-        "y": 1296,
-        "data": {
-          "subMode": "damage_mod",
-          "damageModKind": "multiply_all",
-          "damageModValue": 0.5
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"lightning_guitar_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"damage","value":"floor(self.atk / 2)","count":"floor(self.atk / 2)"}},
+      {"id":"n2","kind":"math_expr","data":{"mathOp":"floor_div","valA":"0","valB":"2"}},
+      {"id":"n3","kind":"board_data","data":{"field":"source.atk"}},
+      {"id":"n4","kind":"event","data":{"category":"Passive","abilityId":"band1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":3,"triggerOwnerScope":"any","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n5","kind":"event","data":{"category":"Passive","abilityId":"band2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":3,"triggerOwnerScope":"any","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n6","kind":"aura","data":{"subMode":"strike_rule","target":"self","atk":0,"hp":0,"damageModKind":"deal_more_strike","damageModValue":-2,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":1,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","value":1,"strikeMultiply":"0.5"}},
+      {"id":"n7","kind":"aura","data":{"subMode":"stat_keyword","target":"self","statGainSource":"hp","statGainOp":"add_bonus","damageModKind":"reduce_all","exactStatMode":"strike_damage_max_hp","costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","restrictSide":"self","restrictAction":"play_or_deploy","restrictionRule":"unaffectedByField","restrictions":{"unaffectedByField":true},"negateScope":"category","negateCategory":"Unique","contextEffectFilter":"buff","contextAbilityCategory":"all","contextModOp":"add","replaceEvent":"send_to_sy","replaceOutcome":"to_hand","duration":"perm","targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n8","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"name","nameMode":"name_not_contains"}},
+      {"id":"n10","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n11","kind":"filter","data":{"filterOp":"group","group":"Girl Band Rocky"}},
+      {"id":"n12","kind":"filter","data":{"filterOp":"distinct"}},
+      {"id":"n13","kind":"board_data","data":{"field":"source.name"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgst5vm_49467",
-        "fp": "execOut",
-        "to": "action_mxgst5vm_49468",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "math_expr_mxgst5vm_49470",
-        "fp": "varOut",
-        "to": "action_mxgst5vm_49468",
-        "tp": "valIn"
-      },
-      {
-        "from": "board_data_mxgst5vm_49472",
-        "fp": "varOut",
-        "to": "math_expr_mxgst5vm_49470",
-        "tp": "valIn1"
-      },
-      {
-        "from": "event_mxgst5vm_49474",
-        "fp": "execOut",
-        "to": "aura_mxgst5vm_49475",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "math_expr_mxgst5vm_49477",
-        "fp": "varOut",
-        "to": "aura_mxgst5vm_49475",
-        "tp": "atkIn"
-      },
-      {
-        "from": "math_expr_mxgst5vm_49479",
-        "fp": "varOut",
-        "to": "math_expr_mxgst5vm_49477",
-        "tp": "valIn2"
-      },
-      {
-        "from": "let_var_mxgst5vm_49481",
-        "fp": "varOut",
-        "to": "math_expr_mxgst5vm_49479",
-        "tp": "valIn1"
-      },
-      {
-        "from": "aura_mxgst5vm_49475",
-        "fp": "execOut",
-        "to": "action_mxgst5vm_49483",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_mxgst5vm_49485",
-        "fp": "varOut",
-        "to": "action_mxgst5vm_49483",
-        "tp": "atkIn"
-      },
-      {
-        "from": "event_mxgst5vm_49487",
-        "fp": "execOut",
-        "to": "aura_mxgst5vm_49488",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n2","varOut","n1","valIn"],
+      ["n3","varOut","n2","valIn1"],
+      ["n5","execOut","n6","execIn",1],
+      ["n4","execOut","n7","execIn",1],
+      ["n8","varOut","n7","atkIn"],
+      ["n10","filterOut","n9","filterIn"],
+      ["n11","filterOut","n10","filterIn"],
+      ["n9","filterOut","n12","filterIn"],
+      ["n12","filterOut","n8","filterIn"],
+      ["n13","varOut","n9","valIn"]
     ]
-  },
-  "effect": "Deal X damage an enemy card in this lane. X equals half of this card's ATK. (rounded down) (Passive) This card's ATK is equal to its base ATK plus the number of other Girl Band Rocky allied units with a different name. The strike damage of this card is halved. (rounded down)"
+  }
 }

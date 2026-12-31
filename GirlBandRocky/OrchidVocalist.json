@@ -20,35 +20,94 @@
       "trigger": "Strike(Clash)",
       "run": [
         {
-          "action": "damage",
-          "target": "enemy_commander",
-          "value": "max(0, floor(self.atk * 0.5) - enemy_in_lane.hp)"
+          "action": "snapshot_data",
+          "snapshot_key": "snap_1",
+          "snapshot_mode": "target_stats",
+          "metric": "atk",
+          "target": "self"
+        },
+        {
+          "if": "(floor_div(snapshot.snap_1.atk, 2)) - (target_stat('triggered_card', 'hp', 'sum')) >= 1",
+          "then": [
+            {
+              "action": "damage",
+              "target": "enemy_commander",
+              "value": "(floor_div(snapshot.snap_1.atk, 2)) - (target_stat('triggered_card', 'hp', 'sum'))"
+            }
+          ]
         }
       ],
       "text": "Strike(Clash): If the strike damages more than the enemy's HP, deal damage to the enemy commander equal to the difference."
     },
     {
-      "id": "orchid_vocalist_passive_2",
+      "id": "band1",
       "type": "Passive",
       "aura": {
         "target": "self",
-        "atk": "target_count('json:{\"select\":\"all_allies\",\"type\":\"unit\",\"group\":\"Girl Band Rocky\",\"distinct_by\":\"name\"}')",
-        "hp": 0
+        "atk": "zone_extract('self', 'BATTLEFIELD', 'count', 'pool=__POOL_URL:%7B%22type%22%3A%22unit%22%2C%22group%22%3A%22Girl%20Band%20Rocky%22%2C%22distinct_by%22%3A%22name%22%2C%22rules%22%3A%5B%7B%22kind%22%3A%22property%22%2C%22prop%22%3A%22name%22%2C%22op%22%3A%22not_contains%22%2C%22value%22%3A%22%24expr%3Asource.name%22%7D%5D%7D')",
+        "hp": ""
       },
-      "text": "The ATK of this card equals the base ATK plus the number of different allied Girl Band Rocky units on the battlefield."
+      "text": "This card's ATK is equal to its base ATK plus the number of other Girl Band Rocky allied units with a different name.",
+      "textDisplayOnly": true
     },
     {
-      "id": "orchid_vocalist_passive_3",
+      "id": "band2",
       "type": "Passive",
       "aura": {
         "target": "self",
+        "atk": 0,
+        "hp": 0,
         "subMode": "strike_rule",
         "strike": {
           "multiply": 0.5
         }
       },
-      "text": "The strike damage of this card is halved. (rounded down)"
+      "text": "The strike damage of this card is halved. (rounded down)",
+      "textDisplayOnly": true
     }
   ],
-  "effect": "Strike(Clash): If the strike damages more than the enemy's HP, deal damage to the enemy commander equal to the difference. The ATK of this card equals the base ATK plus the number of different allied Girl Band Rocky units on the battlefield. The strike damage of this card is halved. (rounded down)"
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "6sv4ce:1339",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Passive","trigger":"Strike(Clash)","abilityId":"orchid_vocalist_passive_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerDamageScope":"enemy","triggerDamageSource":"combat"}},
+      {"id":"n1","kind":"event","data":{"category":"Passive","abilityId":"band1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":3,"triggerOwnerScope":"any","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n2","kind":"event","data":{"category":"Passive","abilityId":"band2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":3,"triggerOwnerScope":"any","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n3","kind":"aura","data":{"subMode":"strike_rule","target":"self","atk":0,"hp":0,"damageModKind":"deal_more_strike","damageModValue":-2,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":1,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","value":1,"strikeMultiply":"0.5"}},
+      {"id":"n4","kind":"aura","data":{"subMode":"stat_keyword","target":"self","statGainSource":"hp","statGainOp":"add_bonus","damageModKind":"reduce_all","exactStatMode":"strike_damage_max_hp","costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","restrictSide":"self","restrictAction":"play_or_deploy","restrictionRule":"unaffectedByField","restrictions":{"unaffectedByField":true},"negateScope":"category","negateCategory":"Unique","contextEffectFilter":"buff","contextAbilityCategory":"all","contextModOp":"add","replaceEvent":"send_to_sy","replaceOutcome":"to_hand","duration":"perm","targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
+      {"id":"n5","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"name","nameMode":"name_not_contains"}},
+      {"id":"n7","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"group","group":"Girl Band Rocky"}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"distinct"}},
+      {"id":"n10","kind":"board_data","data":{"field":"source.name"}},
+      {"id":"n11","kind":"snapshot_data","data":{"snapshotMode":"target_stats","metric":"atk"}},
+      {"id":"n12","kind":"let_var","data":{"mathOp":"-","formula":"snapshot.snap_1.atk - (target_stat('triggered_card', 'hp', 'sum'))"}},
+      {"id":"n13","kind":"target_read","data":{"readVariant":"value","prop":"hp"}},
+      {"id":"n14","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n15","kind":"control_if"},
+      {"id":"n16","kind":"action","data":{"actionType":"damage","target":"enemy_commander","targetSpec":{"scope":{"side":"enemy","kinds":["commander"]},"pick":{"policy":"all"}}}},
+      {"id":"n17","kind":"math_expr","data":{"mathOp":"floor_div","valB":"2"}}
+    ],
+    "edges": [
+      ["n2","execOut","n3","execIn",1],
+      ["n1","execOut","n4","execIn",1],
+      ["n5","varOut","n4","atkIn"],
+      ["n7","filterOut","n6","filterIn"],
+      ["n8","filterOut","n7","filterIn"],
+      ["n6","filterOut","n9","filterIn"],
+      ["n9","filterOut","n5","filterIn"],
+      ["n10","varOut","n6","valIn"],
+      ["n13","varOut","n12","inB"],
+      ["n12","varOut","n14","leftIn"],
+      ["n14","boolOut","n15","condIn"],
+      ["n11","execOut","n15","execIn",1],
+      ["n15","thenOut","n16","execIn",1],
+      ["n12","varOut","n16","valIn"],
+      ["n0","execOut","n11","execIn",1],
+      ["n11","valOut","n17","valIn1"],
+      ["n17","varOut","n12","inA"],
+      ["n0","targetOut","n13","targetIn"]
+    ]
+  }
 }
