@@ -18,7 +18,10 @@
       "id": "amberlyn_unique_3",
       "type": "Unique",
       "trigger": "ZoneTransfer",
-      "textDisplayOnly": true,
+      "triggerZoneScope": "self",
+      "triggerFromZone": "BATTLEFIELD",
+      "triggerToZone": "ANY",
+      "triggerBatchMode": "per_batch",
       "ui_steps": [
         {
           "id": "sec_my9sueww_0_xzw",
@@ -82,16 +85,31 @@
         },
         {
           "action": "move_zone",
-          "target": "unpicked_search_cards",
+          "target": {
+            "select": "zone_pool",
+            "from_owner": "self",
+            "from_zones": [
+              "RESERVE"
+            ],
+            "search_pool": {
+              "type": "unit",
+              "group": "Living Rune",
+              "rules": [
+                {
+                  "kind": "provenance",
+                  "field": "placed_by",
+                  "mode": "this_card"
+                }
+              ],
+              "expr": "!contains(target.name, 'Amberlyn')"
+            }
+          },
           "to_zone": "DECK",
           "deck_position": "shuffle"
         }
       ],
       "text": "When this card leaves the battlefield, you must deploy 1 of your Living Rune units that isn't Amberlyn from your reserve that was placed by this card's effect, and shuffle the rest into your Deck.",
-      "triggerZoneScope": "self",
-      "triggerFromZone": "BATTLEFIELD",
-      "triggerToZone": "ANY",
-      "triggerBatchMode": "per_batch"
+      "textDisplayOnly": true
     },
     {
       "id": "amberlyn_arrival_1",
@@ -208,7 +226,7 @@
   "effect": "You can place 3 Living Rune units from your Deck to your reserve. When this card is placed in your reserve by a Living Rune unit effect, Reserve,Cost(3): that unit gains the following effects until this card leaves the reserve. - (Passive) Immediately destroy an enemy card in this lane, then remove this effect. When this card leaves the battlefield, you must deploy 1 of your Living Rune units that isn't Amberlyn from your reserve that was placed by this card's effect, and shuffle the rest into your Deck.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "trq90i:3335",
+    "abilitiesHash": "i1kk3p:3546",
     "nodes": [
       {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"amberlyn_arrival_1","useRequirePin":true}},
       {"id":"n1","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","toZone":"RESERVE","reserveSlotMode":"ask"}},
@@ -221,43 +239,43 @@
       {"id":"n8","kind":"filter","data":{"filterOp":"name","nameMode":"name_not_contains","nameText":"Amberlyn"}},
       {"id":"n9","kind":"search_pool","data":{"fromZone":"RESERVE","fromZones":["RESERVE"]}},
       {"id":"n10","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD"}},
-      {"id":"n11","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}},
-      {"id":"n12","kind":"search_pool"},
-      {"id":"n13","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":"3","id":"sec_my9srfxk_0_pm8","mode":"search","maxCount":"3"}]}},
-      {"id":"n14","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"id":"sec_my9sueww_0_xzw","mode":"search"}]}},
-      {"id":"n15","kind":"target_read","data":{"readVariant":"derive","deriveTarget":"same_lane_enemy"}},
-      {"id":"n16","kind":"control_if"},
-      {"id":"n17","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
+      {"id":"n11","kind":"search_pool"},
+      {"id":"n12","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":"3","id":"sec_my9srfxk_0_pm8","mode":"search","maxCount":"3"}]}},
+      {"id":"n13","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"id":"sec_my9sueww_0_xzw","mode":"search"}]}},
+      {"id":"n14","kind":"target_read","data":{"readVariant":"derive","deriveTarget":"same_lane_enemy"}},
+      {"id":"n15","kind":"control_if"},
+      {"id":"n16","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
       {"id":"ui_modal_my9t41bf_494","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":"3","id":"sec_my9t43mc_0_9lg","mode":"pay"}],"canSkip":true}},
-      {"id":"n18","kind":"target_read","data":{"readVariant":"value"}},
-      {"id":"n19","kind":"cond_compare","data":{"op":">=","right":"3"}}
+      {"id":"n17","kind":"target_read","data":{"readVariant":"value"}},
+      {"id":"n18","kind":"cond_compare","data":{"op":">=","right":"3"}},
+      {"id":"n19","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}}
     ],
     "edges": [
       ["n6","filterOut","n7","filterIn"],
       ["n8","filterOut","n9","filterIn"],
-      ["n10","execOut","n11","execIn",1],
       ["n7","filterOut","n5","filterIn"],
-      ["n7","filterOut","n12","filterIn"],
-      ["n12","targetOut","n13","targetIn"],
-      ["n0","execOut","n13","execIn",1],
-      ["n13","execOut","n1","execIn",1],
-      ["n13","targetOut","n1","targetIn"],
+      ["n7","filterOut","n11","filterIn"],
+      ["n11","targetOut","n12","targetIn"],
+      ["n0","execOut","n12","execIn",1],
+      ["n12","execOut","n1","execIn",1],
+      ["n12","targetOut","n1","targetIn"],
       ["n5","filterOut","n8","filterIn"],
-      ["n9","targetOut","n14","targetIn"],
-      ["n14","targetOut","n10","targetIn"],
-      ["n14","restOut","n11","targetIn"],
-      ["n14","execOut","n10","execIn",1],
-      ["n4","execOut","n14","execIn",1],
-      ["n2","sourceOut","n15","targetIn"],
-      ["n15","targetOut","n17","targetIn"],
-      ["n16","thenOut","ui_modal_my9t41bf_494","execIn",1],
-      ["n15","targetOut","n3","targetIn"],
+      ["n9","targetOut","n13","targetIn"],
+      ["n13","targetOut","n10","targetIn"],
+      ["n13","execOut","n10","execIn",1],
+      ["n4","execOut","n13","execIn",1],
+      ["n2","sourceOut","n14","targetIn"],
+      ["n14","targetOut","n16","targetIn"],
+      ["n15","thenOut","ui_modal_my9t41bf_494","execIn",1],
+      ["n14","targetOut","n3","targetIn"],
       ["ui_modal_my9t41bf_494","execOut","n3","execIn",1],
-      ["n2","execOut","n16","execIn",1],
-      ["n12","targetOut","n18","targetIn"],
-      ["n18","varOut","n19","leftIn"],
-      ["n19","boolOut","n0","condIn"],
-      ["n17","boolOut","n16","condIn"]
+      ["n2","execOut","n15","execIn",1],
+      ["n11","targetOut","n17","targetIn"],
+      ["n17","varOut","n18","leftIn"],
+      ["n18","boolOut","n0","condIn"],
+      ["n16","boolOut","n15","condIn"],
+      ["n10","execOut","n19","execIn",1],
+      ["n9","targetOut","n19","targetIn"]
     ]
   },
   "testSuite": {
