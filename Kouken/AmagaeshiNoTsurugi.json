@@ -12,24 +12,55 @@
     {
       "id": "amagaeshi_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "require": {
+        "all": [
+          "zone_extract('self', 'SCRAPYARD', 'count', 'group=Kouken;type=support;name_not_contains=Amagaeshi no Tsurugi') >= 1",
+          "zone_extract('self', 'BATTLEFIELD', 'count', 'type=UNIT') >= 1"
+        ]
+      },
       "run": [
         {
           "action": "buff",
-          "target": "any_ally",
+          "target": {
+            "select": "any_ally",
+            "where": "target.type == 'UNIT'",
+            "pick_policy": "player",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            }
+          },
           "atk": 0,
           "hp": 1,
           "permanent": true
         },
         {
           "action": "search",
+          "step_id": "sec_search_3",
           "from_zone": "SCRAPYARD",
           "to_zone": "NONE",
           "value": 1,
           "search_pool": {
-            "group": "Kouken",
-            "type": "support"
-          }
+            "type": "support",
+            "group": "Kouken"
+          },
+          "filter": "!contains(target.name, 'Amagaeshi no Tsurugi')"
         },
         {
           "action": "move_zone",
@@ -37,99 +68,46 @@
           "to_zone": "HAND"
         }
       ],
-      "text": "Target an allied unit. It's gain +0/+1, then add a Kouken support that isn't \"Amagaeshi no Tsurugi\" from your SY to your hand."
+      "text": "Target an allied unit. It's gain +0/+1, then add a Kouken support that isn't \"Amagaeshi no Tsurugi\" from your SY to your hand.",
+      "textDisplayOnly": true
     }
   ],
+  "effect": "Target an allied unit. It's gain +0/+1, then add a Kouken support that isn't \"Amagaeshi no Tsurugi\" from your SY to your hand.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1j4ebtn:467",
+    "abilitiesHash": "1rcdgxi:976",
     "nodes": [
-      {
-        "id": "event_mxgsvqzz_57850",
-        "kind": "event",
-        "x": 32,
-        "y": 128,
-        "data": {
-          "abilityId": "amagaeshi_play_1",
-          "category": "Play",
-          "text": "Target an allied unit. It's gain +0/+1, then add a Kouken support that isn't \"Amagaeshi no Tsurugi\" from your SY to your hand."
-        }
-      },
-      {
-        "id": "action_mxgsvqzz_57851",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "buff",
-          "target": "any_ally",
-          "atk": 0,
-          "hp": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsvqzz_57853",
-        "kind": "action",
-        "x": 800,
-        "y": 64,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Kouken",
-          "poolType": "support",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsvqzz_57855",
-        "kind": "action",
-        "x": 1184,
-        "y": 64,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "SCRAPYARD"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"amagaeshi_play_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"buff","target":"any_ally","atk":0,"hp":1,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"player","count":1}}}},
+      {"id":"n2","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"filterType":"support","filterGroup":"Kouken","id":"sec_search_3","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none","filter":"!contains(target.name, 'Amagaeshi no Tsurugi')"}]}},
+      {"id":"n3","kind":"filter","data":{"filterOp":"type","cardType":"support"}},
+      {"id":"n4","kind":"filter","data":{"filterOp":"group","group":"Kouken"}},
+      {"id":"n5","kind":"filter","data":{"filterOp":"name","nameMode":"name_not_contains","nameText":"Amagaeshi no Tsurugi"}},
+      {"id":"n6","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"HAND","costDelta":0,"value":1}},
+      {"id":"n7","kind":"zone_read"},
+      {"id":"n8","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"],"filterType":"UNIT"}},
+      {"id":"n9","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n10","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n11","kind":"cond_logic","data":{"logicOp":"all"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgsvqzz_57850",
-        "fp": "execOut",
-        "to": "action_mxgsvqzz_57851",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsvqzz_57851",
-        "fp": "execOut",
-        "to": "action_mxgsvqzz_57853",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsvqzz_57853",
-        "fp": "execOut",
-        "to": "action_mxgsvqzz_57855",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsvqzz_57853",
-        "fp": "targetOut",
-        "to": "action_mxgsvqzz_57855",
-        "tp": "targetIn"
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n1","execOut","n2","execIn",1],
+      ["n3","filterOut","n4","filterIn"],
+      ["n4","filterOut","n5","filterIn"],
+      ["n5","filterOut","n2","filterIn"],
+      ["n2","execOut","n6","execIn",1],
+      ["n2","targetOut","n6","targetIn"],
+      ["n5","filterOut","n7","filterIn"],
+      ["n8","varOut","n9","leftIn"],
+      ["n7","varOut","n10","leftIn"],
+      ["n10","boolOut","n11","condIn1"],
+      ["n9","boolOut","n11","condIn2"],
+      ["n11","boolOut","n0","condIn"]
     ]
   },
-  "effect": "Target an allied unit. It's gain +0/+1, then add a Kouken support that isn't \"Amagaeshi no Tsurugi\" from your SY to your hand."
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"hand","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"}},"p":{"hp":20,"g":4,"h":["Ameno Ikazuchi no Tsurugi","Shin'en no Tsurugi","Trainee Warrior"],"rs":["Knight"],"sy":["Ameno Ikazuchi no Tsurugi","Shin'en no Tsurugi","Yomigaeri no Tsurugi"],"d":["Ameno Ikazuchi no Tsurugi","Shin'en no Tsurugi","Yomigaeri no Tsurugi","Seirei no Tsurugi"]},"e":{"hp":25},"in":{"og":1,"ps":[0]}}
+  }
 }

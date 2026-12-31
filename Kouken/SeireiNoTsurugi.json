@@ -12,46 +12,109 @@
     {
       "id": "seirei_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
-      "run": [
+      "require": {
+        "any": [
+          "zone_extract('self', 'BATTLEFIELD', 'count', 'type=UNIT') >= 1",
+          "zone_extract('self', 'DECK', 'count', 'group=Kouken;type=unit;exact_cost=1') >= 1"
+        ]
+      },
+      "ui_steps": [
         {
-          "action": "choice",
-          "prompt": "Activate 1 of the following effects:",
-          "pick_count": 1,
+          "id": "seirei_choice",
+          "mode": "choice",
           "options": [
             {
-              "label": "Add cost 1 Kouken unit from Deck to hand",
-              "run": [
-                {
-                  "action": "search",
-                  "from_zone": "DECK",
-                  "to_zone": "HAND",
-                  "value": 1,
-                  "search_pool": {
-                    "group": "Kouken",
-                    "type": "unit",
-                    "min_cost": 1,
-                    "max_cost": 1
-                  }
-                }
-              ]
+              "index": 0,
+              "label": "Add a Kouken unit that costs 1 from your Deck to your hand.",
+              "condition": "zone_extract('self', 'DECK', 'count', 'group=Kouken;type=unit;exact_cost=1') >= 1"
             },
             {
-              "label": "Allied unit gains +0/+1 (if Kouken, draw 1)",
-              "run": [
+              "index": 1,
+              "label": "An allied unit gains +0/+1. If it's a Kouken unit, draw a card.",
+              "condition": "zone_extract('self', 'BATTLEFIELD', 'count', 'type=UNIT') >= 1"
+            }
+          ]
+        }
+      ],
+      "run": [
+        {
+          "if": "context.choice_index == 0",
+          "then": [
+            {
+              "action": "search",
+              "step_id": "sec_mybhulpm_0_64v",
+              "from_zone": "DECK",
+              "to_zone": "NONE",
+              "value": 1,
+              "search_pool": {
+                "type": "unit",
+                "group": "Kouken",
+                "rules": [
+                  {
+                    "kind": "stat",
+                    "field": "cost",
+                    "op": "==",
+                    "value": 1
+                  }
+                ]
+              }
+            },
+            {
+              "action": "move_zone",
+              "target": "searched_cards",
+              "to_zone": "HAND"
+            }
+          ],
+          "else": [
+            {
+              "if": "context.choice_index == 1",
+              "then": [
+                {
+                  "action": "open_ui_modal",
+                  "modalId": "ui_modal_mybhvl6v_2397",
+                  "uiSteps": [
+                    {
+                      "id": "sec_mybhvno7_0_u37",
+                      "mode": "target",
+                      "exactCount": true,
+                      "targetSelector": {
+                        "select": "any_ally",
+                        "where": "target.type == 'UNIT'",
+                        "pick_policy": "player",
+                        "target_spec": {
+                          "scope": {
+                            "side": "ally",
+                            "kinds": [
+                              "unit"
+                            ],
+                            "zones": [
+                              "board"
+                            ]
+                          },
+                          "lane": {
+                            "kind": "any"
+                          },
+                          "filter": {},
+                          "pick": {
+                            "policy": "player",
+                            "count": 1
+                          },
+                          "order": {}
+                        }
+                      }
+                    }
+                  ],
+                  "midChain": true
+                },
                 {
                   "action": "buff",
-                  "target": {
-                    "select": "any_ally",
-                    "type": "unit",
-                    "pick_policy": "player"
-                  },
+                  "target": "target",
                   "atk": 0,
                   "hp": 1,
                   "permanent": true
                 },
                 {
-                  "if": "target_count('json:{\"select\":\"last_target\",\"group\":\"Kouken\"}') >= 1",
+                  "if": "target_text('target', 'group') == 'Kouken'",
                   "then": [
                     {
                       "action": "draw",
@@ -65,8 +128,58 @@
           ]
         }
       ],
-      "text": "Activate 1 of the following effects. - Add a Kouken unit that cost 1 from your Deck to your hand. - Target an allied unit, it gains +0/+1. If it's Kouken unit, draw a card."
+      "text": "Activate 1 of the following effects. - Add a Kouken unit that cost 1 from your Deck to your hand. - Target an allied unit, it gains +0/+1. If it's Kouken unit, draw a card.",
+      "textDisplayOnly": true
     }
   ],
-  "effect": "Activate 1 of the following effects. - Add a Kouken unit that cost 1 from your Deck to your hand. - Target an allied unit, it gains +0/+1. If it's Kouken unit, draw a card."
+  "effect": "Activate 1 of the following effects. - Add a Kouken unit that cost 1 from your Deck to your hand. - Target an allied unit, it gains +0/+1. If it's Kouken unit, draw a card.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "yzyf6d:1769",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"seirei_play_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","sections":[{"optionLabels":["Add a Kouken unit that costs 1 from your Deck to your hand.","An allied unit gains +0/+1. If it's a Kouken unit, draw a card."],"id":"seirei_choice","mode":"choice","target":"any_enemy","costFilterMode":"none"}]}},
+      {"id":"n2","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"n3","kind":"zone_read","data":{"zone":"DECK"}},
+      {"id":"n4","kind":"filter","data":{"filterOp":"stat","statField":"cost","statOp":"==","statCompareMode":"value","statValue":1}},
+      {"id":"n5","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"group","group":"Kouken"}},
+      {"id":"n7","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"],"filterType":"UNIT"}},
+      {"id":"n8","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"n9","kind":"cond_logic","data":{"logicOp":"any"}},
+      {"id":"n10","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_mybhulpm_0_64v","mode":"search","amountExpr":1}]}},
+      {"id":"n11","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}},
+      {"id":"ui_modal_mybhvl6v_2397","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_mybhvno7_0_u37","mode":"target","target":"any_ally","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"player","count":1}}}]}},
+      {"id":"n12","kind":"action","data":{"actionType":"buff","hp":"1"}},
+      {"id":"n13","kind":"control_if"},
+      {"id":"n14","kind":"target_read","data":{"readVariant":"value","prop":"group"}},
+      {"id":"n15","kind":"cond_compare","data":{"compareMode":"text","op":"==","right":"Kouken"}},
+      {"id":"n16","kind":"action","data":{"actionType":"draw","value":"1"}}
+    ],
+    "edges": [
+      ["n2","boolOut","n1","optCondIn1"],
+      ["n4","filterOut","n5","filterIn"],
+      ["n5","filterOut","n6","filterIn"],
+      ["n6","filterOut","n3","filterIn"],
+      ["n3","varOut","n2","leftIn"],
+      ["n0","execOut","n1","execIn",1],
+      ["n7","varOut","n8","leftIn"],
+      ["n8","boolOut","n1","optCondIn2"],
+      ["n8","boolOut","n9","condIn1"],
+      ["n2","boolOut","n9","condIn2"],
+      ["n9","boolOut","n0","condIn"],
+      ["n1","optOut1","n10","execIn",1],
+      ["n6","filterOut","n10","filterIn"],
+      ["n10","execOut","n11","execIn",1],
+      ["n10","targetOut","n11","targetIn"],
+      ["n1","optOut2","ui_modal_mybhvl6v_2397","execIn",1],
+      ["ui_modal_mybhvl6v_2397","execOut","n12","execIn",1],
+      ["ui_modal_mybhvl6v_2397","targetOut","n12","targetIn"],
+      ["n12","execOut","n13","execIn",1],
+      ["ui_modal_mybhvl6v_2397","targetOut","n14","targetIn"],
+      ["n14","varOut","n15","leftIn"],
+      ["n15","boolOut","n13","condIn"],
+      ["n13","thenOut","n16","execIn",1]
+    ]
+  }
 }

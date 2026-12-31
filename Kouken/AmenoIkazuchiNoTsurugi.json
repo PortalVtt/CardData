@@ -12,91 +12,180 @@
     {
       "id": "ameno_ikazuchi_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
+      "ui_steps": [
+        {
+          "id": "sec_mybgocwj_0_iqr",
+          "mode": "target",
+          "exactCount": true,
+          "targetSelector": {
+            "select": "any_ally",
+            "where": "target.type == 'UNIT'",
+            "pick_policy": "player",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "player",
+                "count": 1
+              },
+              "order": {}
+            }
+          }
+        }
+      ],
       "run": [
         {
           "action": "buff",
-          "target": "any_ally",
+          "target": "target",
           "atk": 1,
           "hp": 0,
           "permanent": true
         },
         {
           "action": "grant_ability",
-          "target": "last_target",
+          "target": "target",
           "duration": "turn",
-          "granted_category": "Demise",
+          "granted_category": "Reaction",
           "granted_trigger": "Strike(Before)",
-          "run": []
+          "granted_text": "Innate,Strike(Before): Deal 2 damage to enemy cards in this lane and adjacent lane of this card.",
+          "granted_ability": {
+            "id": "granted_action-myb7vnsl-182_reaction_1",
+            "type": "Reaction",
+            "no_prompt": true,
+            "trigger": "Strike(Before)",
+            "flags": [
+              "Innate"
+            ],
+            "run": [
+              {
+                "action": "damage",
+                "target": {
+                  "select": "enemy_in_lane_and_adjacent",
+                  "lane_filter": [
+                    {
+                      "kind": "distance",
+                      "distanceOp": "<=",
+                      "value": 1
+                    }
+                  ],
+                  "target_spec": {
+                    "scope": {
+                      "side": "enemy",
+                      "kinds": [
+                        "unit",
+                        "building"
+                      ],
+                      "zones": [
+                        "board"
+                      ]
+                    },
+                    "lane": {
+                      "kind": "relative_slots",
+                      "slots": {
+                        "left": true,
+                        "center": true,
+                        "right": true
+                      }
+                    },
+                    "filter": {},
+                    "pick": {
+                      "policy": "all"
+                    },
+                    "order": {}
+                  }
+                },
+                "value": 2
+              }
+            ],
+            "text": "Innate,Strike(Before): Deal 2 damage to enemy cards in this lane and adjacent lane of this card.",
+            "textDisplayOnly": true
+          },
+          "run": [
+            {
+              "action": "damage",
+              "target": {
+                "select": "enemy_in_lane_and_adjacent",
+                "lane_filter": [
+                  {
+                    "kind": "distance",
+                    "distanceOp": "<=",
+                    "value": 1
+                  }
+                ],
+                "target_spec": {
+                  "scope": {
+                    "side": "enemy",
+                    "kinds": [
+                      "unit",
+                      "building"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "relative_slots",
+                    "slots": {
+                      "left": true,
+                      "center": true,
+                      "right": true
+                    }
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "all"
+                  },
+                  "order": {}
+                }
+              },
+              "value": 2
+            }
+          ]
         }
       ],
-      "text": "Target an allied unit. It's gain +1/+0. It's gain the following effect until the end of this turn. - (Reaction) Innate,Strike(Before): Deal 2 damage to enemy cards in this lane and adjacent lane of this card."
+      "text": "Target an allied unit. It's gain +1/+0. It's gain the following effect until the end of this turn. - (Reaction) Innate,Strike(Before): Deal 2 damage to enemy cards in this lane and adjacent lane of this card.",
+      "textDisplayOnly": true
     }
   ],
+  "effect": "Target an allied unit. It's gain +1/+0. It's gain the following effect until the end of this turn. - (Reaction) Innate,Strike(Before): Deal 2 damage to enemy cards in this lane and adjacent lane of this card.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1iohsum:505",
+    "abilitiesHash": "mmer61:1941",
     "nodes": [
-      {
-        "id": "event_mxgsvoxz_57713",
-        "kind": "event",
-        "x": 32,
-        "y": 128,
-        "data": {
-          "abilityId": "ameno_ikazuchi_play_1",
-          "category": "Play",
-          "text": "Target an allied unit. It's gain +1/+0. It's gain the following effect until the end of this turn. - (Reaction) Innate,Strike(Before): Deal 2 damage to enemy cards in this lane and adjacent lane of this card."
-        }
-      },
-      {
-        "id": "action_mxgsvoxz_57714",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "buff",
-          "target": "any_ally",
-          "atk": 1,
-          "hp": 0,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgsvoxz_57716",
-        "kind": "action",
-        "x": 800,
-        "y": 64,
-        "data": {
-          "actionType": "grant_ability",
-          "target": "last_target",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"ameno_ikazuchi_play_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"buff","target":"any_ally","atk":1,"hp":0,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"player","count":1}}}},
+      {"id":"action_myb7vnsl_182","kind":"action","data":{"actionType":"grant_ability","grantMode":"grant","target":"last_target","grantedCategory":"Reaction","grantedText":"Innate,Strike(Before): Deal 2 damage to enemy cards in this lane and adjacent lane of this card.","abilityCategory":"Arrival"}},
+      {"id":"n2","kind":"event","data":{"category":"Reaction","trigger":"Strike(Before)","flags":["Innate"],"text":"Innate,Strike(Before): Deal 2 damage to enemy cards in this lane and adjacent lane of this card.","noPrompt":true}},
+      {"id":"n3","kind":"action","data":{"actionType":"damage","target":"enemy_in_lane_and_adjacent","value":2,"count":2,"targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"pick":{"policy":"all"},"lane":{"kind":"relative_slots","slots":{"left":true,"center":true,"right":true}}}}},
+      {"id":"n4","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"player","count":1}}}},
+      {"id":"n5","kind":"target_select","data":{"targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"lane":{"kind":"relative_slots","slots":{"left":true,"center":true,"right":true}},"pick":{"policy":"all"}}}},
+      {"id":"n6","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_mybgocwj_0_iqr","mode":"target","target":"any_enemy","minCount":1,"maxCount":1,"exactCount":true}],"useDynamicInputs":true}}
     ],
     "edges": [
-      {
-        "from": "event_mxgsvoxz_57713",
-        "fp": "execOut",
-        "to": "action_mxgsvoxz_57714",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgsvoxz_57714",
-        "fp": "execOut",
-        "to": "action_mxgsvoxz_57716",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n1","execOut","action_myb7vnsl_182","execIn",1],
+      ["action_myb7vnsl_182","grantOut","n2","grantIn",1],
+      ["n2","execOut","n3","execIn",1],
+      ["n5","targetOut","n3","targetIn"],
+      ["n0","execOut","n6","execIn",1],
+      ["n4","targetOut","n6","targetIn"],
+      ["n6","targetOut","n1","targetIn"],
+      ["n6","execOut","n1","execIn",1],
+      ["n6","targetOut","action_myb7vnsl_182","targetIn"]
     ]
   },
-  "effect": "Target an allied unit. It's gain +1/+0. It's gain the following effect until the end of this turn. - (Reaction) Innate,Strike(Before): Deal 2 damage to enemy cards in this lane and adjacent lane of this card."
+  "testSuite": {
+    "v": 1,
+    "s": {"l":{"1":{"e":"Berserker","f":"Farm Fields","fd":2},"2":{"p":"Trainee Warrior","e":"Berserker"}},"p":{"hp":20,"h":["Trainee Warrior","Knight","Lucky Coin"],"rs":["Knight"],"sy":["Trainee Warrior","Berserker"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
+  }
 }

@@ -12,56 +12,59 @@
     {
       "id": "reckless_battlefield_passive_1",
       "type": "Passive",
-      "textDisplayOnly": true,
       "aura": {
-        "target": "all_in_lane",
+        "target": {
+          "select": "all_units",
+          "lane_filter": [
+            {
+              "kind": "same_lane"
+            }
+          ],
+          "target_spec": {
+            "scope": {
+              "side": "any",
+              "kinds": [
+                "unit",
+                "building"
+              ],
+              "zones": [
+                "board"
+              ]
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "center": true
+              }
+            },
+            "filter": {},
+            "pick": {
+              "policy": "all"
+            },
+            "order": {}
+          }
+        },
         "atk": 0,
         "hp": 0,
-        "subMode": "stat_gain_mod",
-        "statGainSource": "both",
-        "statGainOp": "add_bonus",
-        "value": 1
+        "subMode": "buff_bonus",
+        "bonus": {
+          "atk": 1,
+          "hp": 1
+        }
       },
-      "text": "When a card in this lane gains ATK or HP, it gains 1 additional. If the gains disappear (ex. until the end turn), the additional will also disappear."
+      "text": "When a card in this lane gains ATK or HP, it gains 1 additional. If the gains disappear (ex. until the end turn), the additional will also disappear.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "v566di:382",
+    "abilitiesHash": "zned10:570",
     "nodes": [
-      {
-        "id": "event_mxgsvrgz_57904",
-        "kind": "event",
-        "x": 32,
-        "y": 48,
-        "data": {
-          "category": "Passive",
-          "text": "(Passive) When a card in this lane gains ATK or HP, it gains 1 additional. If the gains disappear (ex. until the end turn), the additional will also disappear.",
-          "abilityId": "reckless_battlefield_passive_1"
-        }
-      },
-      {
-        "id": "aura_mxgsvrgz_57905",
-        "kind": "aura",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "subMode": "stat_gain_mod",
-          "target": "all_in_lane",
-          "statGainSource": "both",
-          "value": 1
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Passive","abilityId":"reckless_battlefield_passive_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"aura","data":{"subMode":"buff_bonus","target":"all_units","damageModKind":"reduce_all","damageModValue":1,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","value":1,"targetSpec":{"scope":{"side":"any","kinds":["unit","building"]},"pick":{"policy":"all"},"lane":{"kind":"relative_slots","slots":{"center":true}}}}}
     ],
     "edges": [
-      {
-        "from": "event_mxgsvrgz_57904",
-        "fp": "execOut",
-        "to": "aura_mxgsvrgz_57905",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n0","execOut","n1","execIn",1]
     ]
-  },
-  "effect": "When a card in this lane gains ATK or HP, it gains 1 additional. If the gains disappear (ex. until the end turn), the additional will also disappear."
+  }
 }
