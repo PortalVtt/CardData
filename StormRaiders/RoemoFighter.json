@@ -33,10 +33,44 @@
       "id": "roemo_reaction_2",
       "type": "Reaction",
       "trigger": "ZoneTransfer",
-      "textDisplayOnly": true,
+      "triggerZoneScope": "self",
+      "triggerFromZone": "BATTLEFIELD",
+      "triggerToZone": "HAND",
+      "triggerBatchMode": "per_batch",
       "zone_move": {
         "from": "Hand"
       },
+      "ui_steps": [
+        {
+          "id": "sec_mybqp49b_0_g6d",
+          "mode": "target",
+          "title": "Target a allied unit, its gain +1/+1.",
+          "exactCount": true,
+          "targetSelector": {
+            "select": "all_allies",
+            "where": "target.type == 'UNIT'",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          }
+        }
+      ],
       "run": [
         {
           "action": "buff",
@@ -46,26 +80,26 @@
           "permanent": true
         }
       ],
+      "no_prompt": true,
       "text": "When this card is added to the hand from the battlefield, Hand: Target a allied unit, its gain +1/+1.",
-      "triggerZoneScope": "self",
-      "triggerFromZone": "BATTLEFIELD",
-      "triggerToZone": "HAND",
-      "triggerBatchMode": "per_batch"
+      "textDisplayOnly": true
     }
   ],
   "effect": "Gain +1/+1. When this card is added to the hand from the battlefield, Hand: Target a allied unit, its gain +1/+1.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "fi601i:582",
+    "abilitiesHash": "1tx9rwz:939",
     "nodes": [
       {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"roemo_arrival_1"}},
       {"id":"n1","kind":"action","data":{"actionType":"buff","atk":1,"hp":1}},
-      {"id":"n2","kind":"event","data":{"category":"Reaction","trigger":"ZoneTransfer","fromZone":"Hand","abilityId":"roemo_reaction_2","triggerFromZone":"BATTLEFIELD","triggerToZone":"HAND","triggerBatchMode":"per_batch","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
-      {"id":"n3","kind":"action","data":{"actionType":"buff","target":"any_ally","atk":1,"hp":1}}
+      {"id":"n2","kind":"event","data":{"category":"Reaction","trigger":"ZoneTransfer","triggerFromZone":"BATTLEFIELD","triggerToZone":"HAND","fromZone":"Hand","abilityId":"roemo_reaction_2","triggerBatchMode":"per_batch","triggerTransferMethod":"any","triggerTurnOwner":"any","noPrompt":true}},
+      {"id":"n3","kind":"action","data":{"actionType":"buff","target":"any_ally","atk":1,"hp":1}},
+      {"id":"n4","kind":"ui_modal","data":{"modalAction":"open","title":"Target a allied unit, its gain +1/+1.","sections":[{"id":"sec_mybqp49b_0_g6d","mode":"target","target":"all_allies","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}]}}
     ],
     "edges": [
       ["n0","execOut","n1","execIn",1],
-      ["n2","execOut","n3","execIn",1]
+      ["n2","execOut","n4","execIn",1],
+      ["n4","execOut","n3","execIn",1]
     ]
   }
 }

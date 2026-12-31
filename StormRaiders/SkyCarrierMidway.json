@@ -19,14 +19,31 @@
       "run": [
         {
           "action": "search",
+          "step_id": "sec_mybqhd8g_0_7bm",
           "from_zone": "HAND",
           "to_zone": "NONE",
-          "value": 7,
+          "value": "min(zone_extract('self', 'HAND', 'count', 'type=unit;max_atk=2;distinct_by=name'), 7 - (zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit')))",
+          "count_mode": "up_to",
+          "up_to": true,
           "search_pool": {
             "type": "unit",
-            "max_cost": 2,
-            "distinct_by": "name"
+            "distinct_by": "name",
+            "rules": [
+              {
+                "kind": "stat",
+                "field": "atk",
+                "op": "<=",
+                "value": 2
+              }
+            ]
           }
+        },
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "snap_1",
+          "snapshot_mode": "target_stats",
+          "metric": "count",
+          "target": "searched_cards"
         },
         {
           "action": "deploy",
@@ -41,9 +58,10 @@
             {
               "id": "sec_my042hyf_0_z25",
               "mode": "target",
-              "minCount": 2,
-              "maxCount": "target_count('searched_cards')",
-              "targetSelector": "all_allies"
+              "minCount": "snapshot.snap_1.count",
+              "maxCount": "snapshot.snap_1.count",
+              "targetSelector": "all_allies",
+              "exactCount": true
             }
           ],
           "midChain": true
@@ -54,24 +72,50 @@
           "to_zone": "HAND"
         }
       ],
-      "text": "Soft deploy any unit with cost 2 or less and different names from your hand, then add allied units from the battlefield to your hand equal to the number of soft-deployed."
+      "text": "Soft deploy any unit with cost 2 or less and different names from your hand, then add allied units from the battlefield to your hand equal to the number of soft-deployed.",
+      "ui_steps": [
+        {
+          "id": "sec_mybqhd8g_0_7bm",
+          "mode": "search",
+          "amountExpr": "min(zone_extract('self', 'HAND', 'count', 'type=unit;max_atk=2;distinct_by=name'), 7 - (zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit')))",
+          "minCount": 0,
+          "maxCount": "min(zone_extract('self', 'HAND', 'count', 'type=unit;max_atk=2;distinct_by=name'), 7 - (zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit')))",
+          "countMode": "up_to",
+          "upTo": true,
+          "fromZone": "HAND",
+          "searchPool": {
+            "type": "unit",
+            "distinctBy": "name",
+            "rules": [
+              {
+                "kind": "stat",
+                "field": "atk",
+                "op": "<=",
+                "value": 2
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "midway_reaction_2",
       "type": "Reaction",
       "trigger": "ZoneTransfer",
-      "textDisplayOnly": true,
+      "triggerZoneScope": "any",
+      "triggerFromZone": "BATTLEFIELD",
+      "triggerToZone": "HAND",
+      "triggerBatchMode": "per_batch",
+      "can_skip": false,
       "run": [
         {
           "action": "recover_die",
           "value": 1
         }
       ],
+      "no_prompt": true,
       "text": "Whenever unit(s) are added from the battlefield to your hand, recover 1 die.",
-      "triggerZoneScope": "any",
-      "triggerFromZone": "BATTLEFIELD",
-      "triggerToZone": "HAND",
-      "triggerBatchMode": "per_batch"
+      "textDisplayOnly": true
     },
     {
       "id": "sky_carrier_midway_unique_3",
@@ -94,36 +138,57 @@
   "effect": "Soft deploy any unit with cost 2 or less and different names from your hand, then add allied units from the battlefield to your hand equal to the number of soft-deployed. Whenever unit(s) are added from the battlefield to your hand, recover 1 die. This card can't be deployed if you have an allied Sky Carrier Midway.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "xu5krs:1554",
+    "abilitiesHash": "1ej5q3r:2557",
     "nodes": [
       {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"midway_arrival_1"}},
-      {"id":"n1","kind":"action","data":{"actionType":"search","fromZone":"HAND","costFilterMode":"max","value":"7","poolType":"unit","poolMaxCost":"2","fromZones":["HAND"],"count":7}},
-      {"id":"n2","kind":"event","data":{"category":"Reaction","trigger":"ZoneTransfer","abilityId":"midway_reaction_2","triggerZoneScope":"any","triggerFromZone":"BATTLEFIELD","triggerToZone":"HAND","triggerBatchMode":"per_batch","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
-      {"id":"n3","kind":"action","data":{"actionType":"recover_die","recoverMode":"recover_used"}},
-      {"id":"n4","kind":"event","data":{"category":"Unique","abilityId":"sky_carrier_midway_unique_3"}},
-      {"id":"n5","kind":"aura","data":{"subMode":"restriction_immunity","restrictionRule":"cannotDeploy","restrictions":{"cannotDeploy":true}}},
-      {"id":"n6","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"],"filterName":"Sky Carrier Midway"}},
-      {"id":"n7","kind":"cond_compare","data":{"op":">=","right":"1"}},
-      {"id":"n8","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","softDeploy":true}},
-      {"id":"n9","kind":"target_read","data":{"readVariant":"value"}},
-      {"id":"ui_modal_my042ey9_5699","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my042hyf_0_z25","mode":"multi_target","target":"all_allies","minCount":2,"maxCount":2,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}],"useDynamicInputs":true}},
-      {"id":"n10","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}},
-      {"id":"n11","kind":"filter","data":{"filterOp":"distinct"}}
+      {"id":"n1","kind":"event","data":{"category":"Reaction","trigger":"ZoneTransfer","triggerZoneScope":"any","triggerFromZone":"BATTLEFIELD","triggerToZone":"HAND","abilityId":"midway_reaction_2","triggerBatchMode":"per_batch","triggerTransferMethod":"any","triggerTurnOwner":"any","canSkip":false,"noPrompt":true}},
+      {"id":"n2","kind":"action","data":{"actionType":"recover_die","recoverMode":"recover_used"}},
+      {"id":"n3","kind":"event","data":{"category":"Unique","abilityId":"sky_carrier_midway_unique_3"}},
+      {"id":"n4","kind":"aura","data":{"subMode":"restriction_immunity","restrictionRule":"cannotDeploy","restrictions":{"cannotDeploy":true}}},
+      {"id":"n5","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"],"filterName":"Sky Carrier Midway"}},
+      {"id":"n6","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n7","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","softDeploy":true}},
+      {"id":"ui_modal_my042ey9_5699","kind":"ui_modal","data":{"modalAction":"open","sections":[{"promptMode":"multi_target","id":"sec_my042hyf_0_z25","mode":"target","target":"all_allies","minCount":2,"maxCount":2,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}},"exactCount":true}],"useDynamicInputs":true}},
+      {"id":"n8","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"distinct"}},
+      {"id":"n10","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_mybqhd8g_0_7bm","mode":"search","fromZone":"HAND","fromZones":["HAND"],"amountExpr":1,"countMode":"up_to","upTo":true}]}},
+      {"id":"n11","kind":"filter","data":{"filterOp":"stat","statField":"base_cost","statOp":"<=","statValue":"2"}},
+      {"id":"n12","kind":"math_expr","data":{"mathOp":"min"}},
+      {"id":"n13","kind":"filter","data":{"filterOp":"stat","statValue":"2","statOp":"<="}},
+      {"id":"n14","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n15","kind":"zone_read","data":{"zone":"HAND","zones":["HAND"]}},
+      {"id":"n16","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"n17","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n18","kind":"filter","data":{"filterOp":"type","cardType":"building"}},
+      {"id":"n19","kind":"snapshot_data","data":{"snapshotMode":"target_stats","metric":"count"}},
+      {"id":"n20","kind":"math_expr","data":{"mathOp":"sub","valA":"7"}},
+      {"id":"n21","kind":"filter","data":{"filterOp":"distinct"}}
     ],
     "edges": [
-      ["n2","execOut","n3","execIn",1],
-      ["n4","execOut","n5","execIn",1],
-      ["n6","varOut","n7","leftIn"],
-      ["n7","boolOut","n5","condIn"],
-      ["n1","execOut","n8","execIn",1],
-      ["n0","execOut","n1","execIn",1],
-      ["n1","targetOut","n8","targetIn"],
-      ["n8","execOut","ui_modal_my042ey9_5699","execIn",1],
-      ["ui_modal_my042ey9_5699","execOut","n10","execIn",1],
-      ["ui_modal_my042ey9_5699","targetOut","n10","targetIn"],
-      ["n9","varOut","ui_modal_my042ey9_5699","maxCountIn"],
-      ["n1","targetOut","n9","targetIn"],
-      ["n11","filterOut","n1","filterIn"]
+      ["n1","execOut","n2","execIn",1],
+      ["n3","execOut","n4","execIn",1],
+      ["n5","varOut","n6","leftIn"],
+      ["n6","boolOut","n4","condIn"],
+      ["n7","execOut","ui_modal_my042ey9_5699","execIn",1],
+      ["ui_modal_my042ey9_5699","execOut","n8","execIn",1],
+      ["ui_modal_my042ey9_5699","targetOut","n8","targetIn"],
+      ["n0","execOut","n10","execIn",1],
+      ["n11","filterOut","n9","filterIn"],
+      ["n12","varOut","n10","countIn"],
+      ["n13","filterOut","n14","filterIn"],
+      ["n15","varOut","n12","valIn1"],
+      ["n17","filterOut","n16","filterIn"],
+      ["n18","filterOut","n17","filterIn"],
+      ["n10","execOut","n19","execIn",1],
+      ["n10","targetOut","n19","targetIn"],
+      ["n19","execOut","n7","execIn",1],
+      ["n19","valOut","ui_modal_my042ey9_5699","maxCountIn"],
+      ["n16","varOut","n20","valIn2"],
+      ["n20","varOut","n12","valIn2"],
+      ["n14","filterOut","n21","filterIn"],
+      ["n21","filterOut","n15","filterIn"],
+      ["n21","filterOut","n10","filterIn"],
+      ["n10","targetOut","n7","targetIn"]
     ]
   }
 }
