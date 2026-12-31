@@ -83,5 +83,34 @@
       "triggerMinCount": 3
     }
   ],
-  "effect": "When the enemy declares PASS, add a card with an effect related to \"Declare PASS\" that isn't Captor Somniorum from your Deck to your hand, then shuffle a card from your hand into your Deck. When at least 3 (Reaction) effects are active at the same time, add a Dream Catcher card that isn't Captor Somniorum from your SY to your hand."
+  "effect": "When the enemy declares PASS, add a card with an effect related to \"Declare PASS\" that isn't Captor Somniorum from your Deck to your hand, then shuffle a card from your hand into your Deck. When at least 3 (Reaction) effects are active at the same time, add a Dream Catcher card that isn't Captor Somniorum from your SY to your hand.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1xwyorf:1262",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"abilityId":"captor_somniorum_reaction_1","category":"Reaction","trigger":"EnemyPass","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_2","mode":"search","amountExpr":1,"countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"n2","kind":"filter","data":{"filterOp":"keyword","propKind":"effect_text","effectTextOp":"contains","effectTextVal":"PASS"}},
+      {"id":"n3","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","costDelta":0}},
+      {"id":"n4","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_5","mode":"search","fromZone":"HAND","fromZones":["HAND"],"amountExpr":1,"countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"n5","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"DECK","toSide":"self","costDelta":0}},
+      {"id":"n6","kind":"event","data":{"abilityId":"captor_somniorum_reaction_2","category":"Passive","trigger":"SimultaneousReactions","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":3,"triggerOwnerScope":"any","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n7","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_8","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":1,"countMode":"exact","exactCount":true,"filterGroup":"Dream Catcher","costFilterMode":"none"}]}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"group","group":"Dream Catcher"}},
+      {"id":"n9","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","costDelta":0}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n2","filterOut","n1","filterIn"],
+      ["n1","execOut","n3","execIn",1],
+      ["n1","targetOut","n3","targetIn"],
+      ["n3","execOut","n4","execIn",1],
+      ["n4","execOut","n5","execIn",1],
+      ["n4","targetOut","n5","targetIn"],
+      ["n6","execOut","n7","execIn",1],
+      ["n8","filterOut","n7","filterIn"],
+      ["n7","execOut","n9","execIn",1],
+      ["n7","targetOut","n9","targetIn"]
+    ]
+  }
 }
