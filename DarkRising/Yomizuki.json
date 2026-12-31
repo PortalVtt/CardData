@@ -16,8 +16,7 @@
     {
       "id": "yomizuki_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
-      "require": "self.deployed_from == 'SCRAPYARD'",
+      "require": "target_count('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"provenance\",\"field\":\"deployed_from\",\"mode\":\"zone\",\"value\":\"scrapyard\"}]}') >= 1",
       "run": [
         {
           "action": "buff",
@@ -27,99 +26,26 @@
           "permanent": true
         }
       ],
-      "text": "If this card is deployed from SY, gain +1/+0"
+      "text": "If this card is deployed from SY, gain +1/+0",
+      "textDisplayOnly": true
     }
   ],
+  "effect": "If this card is deployed from SY, gain +1/+0",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1lww1o5:253",
+    "abilitiesHash": "1097lbh:541",
     "nodes": [
-      {
-        "id": "event_mxgso3tr_37875",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "abilityId": "yomizuki_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) If this card is deployed from SY, gain +1/+0"
-        }
-      },
-      {
-        "id": "control_if_mxgso3ts_37876",
-        "kind": "control_if",
-        "x": 800,
-        "y": 144,
-        "data": {
-          "condition": "self.deployed_from == 'SCRAPYARD'",
-          "isRequireGate": true
-        }
-      },
-      {
-        "id": "cond_compare_mxgso3ts_37878",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 272,
-        "data": {
-          "left": "0",
-          "op": "==",
-          "right": "SCRAPYARD"
-        }
-      },
-      {
-        "id": "board_data_mxgso3ts_37880",
-        "kind": "board_data",
-        "x": 32,
-        "y": 288,
-        "data": {
-          "field": "self.deployed_from"
-        }
-      },
-      {
-        "id": "action_mxgso3ts_37882",
-        "kind": "action",
-        "x": 1184,
-        "y": 64,
-        "data": {
-          "actionType": "buff",
-          "atk": 1,
-          "hp": 0,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"yomizuki_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"action","data":{"actionType":"buff","atk":1,"hp":0}},
+      {"id":"n2","kind":"filter","data":{"filterOp":"provenance","provField":"deployed_from","provMode":"zone","provValue":"scrapyard"}},
+      {"id":"n3","kind":"target_read","data":{"readVariant":"bool"}},
+      {"id":"n4","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}}
     ],
     "edges": [
-      {
-        "from": "event_mxgso3tr_37875",
-        "fp": "execOut",
-        "to": "control_if_mxgso3ts_37876",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_compare_mxgso3ts_37878",
-        "fp": "boolOut",
-        "to": "control_if_mxgso3ts_37876",
-        "tp": "condIn"
-      },
-      {
-        "from": "board_data_mxgso3ts_37880",
-        "fp": "varOut",
-        "to": "cond_compare_mxgso3ts_37878",
-        "tp": "leftIn"
-      },
-      {
-        "from": "control_if_mxgso3ts_37876",
-        "fp": "thenOut",
-        "to": "action_mxgso3ts_37882",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n2","targetOut","n3","targetIn"],
+      ["n4","targetOut","n2","targetIn"],
+      ["n3","boolOut","n0","condIn"]
     ]
-  },
-  "effect": "If this card is deployed from SY, gain +1/+0"
+  }
 }

@@ -60,7 +60,45 @@
           "else": [
             {
               "action": "move_zone",
-              "target": "any_enemy_field",
+              "target": {
+                "select": "all_enemies",
+                "lane_filter": [
+                  {
+                    "kind": "same_lane"
+                  }
+                ],
+                "target_spec": {
+                  "scope": {
+                    "side": "enemy",
+                    "kinds": [
+                      "unit",
+                      "building"
+                    ],
+                    "zones": [
+                      "board"
+                    ]
+                  },
+                  "lane": {
+                    "kind": "relative_slots",
+                    "slots": {
+                      "center": true
+                    }
+                  },
+                  "filter": {},
+                  "pick": {
+                    "policy": "all"
+                  },
+                  "order": {}
+                },
+                "rules": [
+                  {
+                    "kind": "stat",
+                    "field": "cost",
+                    "op": "<=",
+                    "value": 3
+                  }
+                ]
+              },
               "to_zone": "HAND",
               "to_side": "enemy"
             }
@@ -74,13 +112,13 @@
   "effect": "Send an enemy card with a cost of 3 or less from this lane to the enemy hand. Overgold(1): Send a card with any cost instead.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "dix1mt:682",
+    "abilitiesHash": "1jfbf19:978",
     "nodes": [
-      {"id":"n0","kind":"event","data":{"abilityId":"wind_priestesses_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"wind_priestesses_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
       {"id":"n1","kind":"control_if","data":{"condition":"context.holding_overgold >= 1"}},
       {"id":"n2","kind":"overgold_hold_check"},
-      {"id":"n3","kind":"action","data":{"actionType":"move_zone","target":"enemy_in_lane","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","toSide":"enemy","costDelta":0}},
-      {"id":"n4","kind":"action","data":{"actionType":"move_zone","target":"any_enemy_field","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","toSide":"enemy","costDelta":0}},
+      {"id":"n3","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"enemy_in_lane","toZone":"HAND","toSide":"enemy","costDelta":0,"value":1}},
+      {"id":"n4","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"any_enemy_field","toZone":"HAND","toSide":"enemy","costDelta":0,"value":1}},
       {"id":"n5","kind":"target_select","data":{"targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"lane":{"kind":"relative_slots","slots":{"center":true}},"pick":{"policy":"all"}}}},
       {"id":"n6","kind":"target_select","data":{"targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"lane":{"kind":"relative_slots","slots":{"center":true}},"pick":{"policy":"all"}}}},
       {"id":"n7","kind":"filter","data":{"filterOp":"stat","statOp":"<=","statField":"cost","statValue":"3"}}
@@ -90,8 +128,9 @@
       ["n2","boolOut","n1","condIn"],
       ["n1","thenOut","n3","execIn",1],
       ["n1","elseOut","n4","execIn",1],
+      ["n7","filterOut","n6","filterIn"],
       ["n5","targetOut","n3","targetIn"],
-      ["n7","filterOut","n6","filterIn"]
+      ["n6","targetOut","n4","targetIn"]
     ]
   }
 }
