@@ -73,35 +73,23 @@
     {
       "id": "bianca_action_2",
       "type": "Action",
-      "textDisplayOnly": true,
       "require": "target_count('json:{\"select\":\"ally_fields\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"field\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"name\":\"Grand Nature\",\"name_mode\":\"name_exact\"}') >= 1",
-      "run": [
+      "ui_steps": [
         {
-          "action": "destroy",
-          "target": {
+          "id": "sec_myd1mirl_0_kkw",
+          "mode": "target",
+          "exactCount": true,
+          "targetSelector": {
             "select": "ally_fields",
-            "target_spec": {
-              "scope": {
-                "side": "ally",
-                "kinds": [
-                  "field"
-                ],
-                "zones": [
-                  "board"
-                ]
-              },
-              "lane": {
-                "kind": "any"
-              },
-              "filter": {},
-              "pick": {
-                "policy": "all"
-              },
-              "order": {}
-            },
             "name": "Grand Nature",
             "name_mode": "name_exact"
           }
+        }
+      ],
+      "run": [
+        {
+          "action": "destroy",
+          "target": "target"
         },
         {
           "action": "create_token",
@@ -116,401 +104,65 @@
           "to_side": "self"
         }
       ],
-      "text": "Destroy an allied Grand Nature, create a Grand Nature. Add it to your hand."
+      "text": "Destroy an allied Grand Nature, create a Grand Nature. Add it to your hand.",
+      "textDisplayOnly": true
     }
   ],
+  "effect": "Create a Grand Nature. Add it to your hand, then if you have an allied Grand Nature, draw a card. Overgold(1): Add an Anitopia unit from your Deck to your hand instead. Destroy an allied Grand Nature, create a Grand Nature. Add it to your hand.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "mw9rip:2260",
+    "abilitiesHash": "gylphq:1836",
     "nodes": [
-      {
-        "id": "event_mxvdm7ax_2",
-        "kind": "event",
-        "x": 32,
-        "y": 48,
-        "data": {
-          "category": "Arrival",
-          "text": "Create a Grand Nature. Add it to your hand, then if you have an allied Grand Nature, draw a card. Overgold(1): Add an Anitopia unit from your Deck to your hand instead.",
-          "abilityId": "bianca_arrival_1",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "action_mxvdm7az_3",
-        "kind": "action",
-        "x": 480,
-        "y": 32,
-        "data": {
-          "actionType": "create_token",
-          "cardId": "grand-nature",
-          "value": 1,
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxvdm7b0_5",
-        "kind": "action",
-        "x": 864,
-        "y": 48,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
-          "target": "created_cards",
-          "toZone": "HAND",
-          "toSide": "self",
-          "costDelta": 0,
-          "value": 1,
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "control_if_mxvdm7b1_8",
-        "kind": "control_if",
-        "x": 1248,
-        "y": 272,
-        "data": {
-          "condition": "target_count('json:{\"select\":\"all_allies\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"field\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{\"name\":\"Grand Nature\",\"nameMode\":\"name_exact\"},\"pick\":{\"policy\":\"all\"},\"order\":{}}}') >= 1"
-        }
-      },
-      {
-        "id": "target_select_mxvdm7b2_11",
-        "kind": "target_select",
-        "x": 32,
-        "y": 368,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "field"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "control_if_mxvdm7b2_14",
-        "kind": "control_if",
-        "x": 1664,
-        "y": 208,
-        "data": {
-          "condition": "context.holding_overgold >= 1"
-        }
-      },
-      {
-        "id": "overgold_hold_check_mxvdm7b2_16",
-        "kind": "overgold_hold_check",
-        "x": 1248,
-        "y": 512
-      },
-      {
-        "id": "action_mxvdm7b2_18",
-        "kind": "action",
-        "x": 2096,
-        "y": 208,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "poolGroup": "Anitopia",
-          "poolType": "unit",
-          "stealMode": "deck_top",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxvdm7b2_20",
-        "kind": "action",
-        "x": 2432,
-        "y": 352,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
-          "target": "searched_cards",
-          "toZone": "HAND",
-          "toSide": "self",
-          "costDelta": 0,
-          "value": 1,
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxvdm7b2_23",
-        "kind": "action",
-        "x": 2064,
-        "y": 704,
-        "data": {
-          "actionType": "draw",
-          "value": 1,
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxvdm7b2_25",
-        "kind": "event",
-        "x": 1664,
-        "y": 624,
-        "data": {
-          "category": "Action",
-          "text": "Destroy an allied Grand Nature, create a Grand Nature. Add it to your hand.",
-          "abilityId": "bianca_action_2",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "guard_config_mxvdm7b2_26",
-        "kind": "guard_config",
-        "x": 1248,
-        "y": 736,
-        "data": {
-          "rules": [
-            {
-              "text": "Requires an allied Grand Nature on the battlefield."
-            }
-          ]
-        }
-      },
-      {
-        "id": "target_read_mxvdm7b2_28",
-        "kind": "target_read",
-        "x": 864,
-        "y": 480,
-        "data": {
-          "readVariant": "bool",
-          "boolMode": "exists"
-        }
-      },
-      {
-        "id": "action_mxvdm7b2_32",
-        "kind": "action",
-        "x": 2048,
-        "y": 928,
-        "data": {
-          "actionType": "destroy",
-          "target": "any_ally_field",
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxvdm7b3_38",
-        "kind": "action",
-        "x": 2432,
-        "y": 848,
-        "data": {
-          "actionType": "create_token",
-          "cardId": "grand-nature",
-          "value": 1,
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxvdm7b3_40",
-        "kind": "action",
-        "x": 2816,
-        "y": 880,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
-          "target": "created_cards",
-          "toZone": "HAND",
-          "toSide": "self",
-          "costDelta": 0,
-          "value": 1,
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "filter_mxvjgzcy_3",
-        "kind": "filter",
-        "x": 480,
-        "y": 464,
-        "data": {
-          "filterOp": "name",
-          "nameMode": "name_exact",
-          "nameText": "Grand Nature"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"bianca_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"create_token","value":1,"cardId":"grand-nature","intoMode":"card","poolSize":""}},
+      {"id":"n2","kind":"action","data":{"actionType":"move_zone","target":"created_cards","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","toSide":"self","costDelta":0}},
+      {"id":"n3","kind":"control_if","data":{"condition":"target_count('json:{\"select\":\"ally_fields\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"field\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"name\":\"Grand Nature\",\"name_mode\":\"name_exact\"}') >= 1"}},
+      {"id":"n4","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
+      {"id":"n5","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["field"]},"pick":{"policy":"all"}}}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact","nameText":"Grand Nature"}},
+      {"id":"n7","kind":"control_if","data":{"condition":"context.holding_overgold >= 1"}},
+      {"id":"n8","kind":"overgold_hold_check"},
+      {"id":"n9","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_10","mode":"search","amountExpr":1,"countMode":"exact","exactCount":true,"filterType":"unit","filterGroup":"Anitopia","costFilterMode":"none"}]}},
+      {"id":"n10","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n11","kind":"filter","data":{"filterOp":"group","group":"Anitopia"}},
+      {"id":"n12","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","toSide":"self","costDelta":0}},
+      {"id":"n13","kind":"action","data":{"actionType":"draw","value":1}},
+      {"id":"n14","kind":"event","data":{"abilityId":"bianca_action_2","category":"Action","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n15","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
+      {"id":"n16","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact","nameText":"Grand Nature"}},
+      {"id":"n17","kind":"action","data":{"actionType":"destroy","target":"ally_fields"}},
+      {"id":"n18","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact","nameText":"Grand Nature"}},
+      {"id":"n19","kind":"action","data":{"actionType":"create_token","value":1,"cardId":"grand-nature","intoMode":"card","poolSize":""}},
+      {"id":"n20","kind":"action","data":{"actionType":"move_zone","target":"created_cards","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","toSide":"self","costDelta":0}},
+      {"id":"n21","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myd1mirl_0_kkw","mode":"target","target":"ally_fields","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"ally","kinds":["field"]},"pick":{"policy":"all"}}}]}}
     ],
     "edges": [
-      {
-        "from": "event_mxvdm7ax_2",
-        "fp": "execOut",
-        "to": "action_mxvdm7az_3",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxvdm7az_3",
-        "fp": "execOut",
-        "to": "action_mxvdm7b0_5",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxvdm7az_3",
-        "fp": "targetOut",
-        "to": "action_mxvdm7b0_5",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxvdm7b0_5",
-        "fp": "execOut",
-        "to": "control_if_mxvdm7b1_8",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "control_if_mxvdm7b1_8",
-        "fp": "thenOut",
-        "to": "control_if_mxvdm7b2_14",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "overgold_hold_check_mxvdm7b2_16",
-        "fp": "boolOut",
-        "to": "control_if_mxvdm7b2_14",
-        "tp": "condIn"
-      },
-      {
-        "from": "control_if_mxvdm7b2_14",
-        "fp": "thenOut",
-        "to": "action_mxvdm7b2_18",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxvdm7b2_18",
-        "fp": "execOut",
-        "to": "action_mxvdm7b2_20",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxvdm7b2_18",
-        "fp": "targetOut",
-        "to": "action_mxvdm7b2_20",
-        "tp": "targetIn"
-      },
-      {
-        "from": "control_if_mxvdm7b2_14",
-        "fp": "elseOut",
-        "to": "action_mxvdm7b2_23",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "guard_config_mxvdm7b2_26",
-        "fp": "boolOut",
-        "to": "event_mxvdm7b2_25",
-        "tp": "condIn"
-      },
-      {
-        "from": "target_read_mxvdm7b2_28",
-        "fp": "boolOut",
-        "to": "guard_config_mxvdm7b2_26",
-        "tp": "condIn1"
-      },
-      {
-        "from": "event_mxvdm7b2_25",
-        "fp": "execOut",
-        "to": "action_mxvdm7b2_32",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxvdm7b2_32",
-        "fp": "execOut",
-        "to": "action_mxvdm7b3_38",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxvdm7b3_38",
-        "fp": "execOut",
-        "to": "action_mxvdm7b3_40",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxvdm7b3_38",
-        "fp": "targetOut",
-        "to": "action_mxvdm7b3_40",
-        "tp": "targetIn"
-      },
-      {
-        "from": "target_read_mxvdm7b2_28",
-        "fp": "boolOut",
-        "to": "control_if_mxvdm7b1_8",
-        "tp": "condIn"
-      },
-      {
-        "from": "target_select_mxvdm7b2_11",
-        "fp": "targetOut",
-        "to": "filter_mxvjgzcy_3",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_mxvjgzcy_3",
-        "fp": "targetOut",
-        "to": "target_read_mxvdm7b2_28",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_mxvjgzcy_3",
-        "fp": "targetOut",
-        "to": "action_mxvdm7b2_32",
-        "tp": "targetIn"
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n1","execOut","n2","execIn",1],
+      ["n1","targetOut","n2","targetIn"],
+      ["n2","execOut","n3","execIn",1],
+      ["n5","targetOut","n6","targetIn"],
+      ["n6","targetOut","n4","targetIn"],
+      ["n4","boolOut","n3","condIn"],
+      ["n3","thenOut","n7","execIn",1],
+      ["n8","boolOut","n7","condIn"],
+      ["n7","thenOut","n9","execIn",1],
+      ["n10","filterOut","n11","filterIn"],
+      ["n11","filterOut","n9","filterIn"],
+      ["n9","execOut","n12","execIn",1],
+      ["n9","targetOut","n12","targetIn"],
+      ["n7","elseOut","n13","execIn",1],
+      ["n5","targetOut","n16","targetIn"],
+      ["n16","targetOut","n15","targetIn"],
+      ["n15","boolOut","n14","condIn"],
+      ["n5","targetOut","n18","targetIn"],
+      ["n17","execOut","n19","execIn",1],
+      ["n19","execOut","n20","execIn",1],
+      ["n19","targetOut","n20","targetIn"],
+      ["n14","execOut","n21","execIn",1],
+      ["n6","filterOut","n21","filterIn"],
+      ["n21","execOut","n17","execIn",1],
+      ["n21","targetOut","n17","targetIn"]
     ]
-  },
-  "effect": "Create a Grand Nature. Add it to your hand, then if you have an allied Grand Nature, draw a card. Overgold(1): Add an Anitopia unit from your Deck to your hand instead. Destroy an allied Grand Nature, create a Grand Nature. Add it to your hand."
+  }
 }
