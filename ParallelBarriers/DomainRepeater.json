@@ -15,29 +15,98 @@
     {
       "id": "domain_repeater_passive_1",
       "type": "Passive",
-      "textDisplayOnly": true,
       "aura": {
         "target": {
           "select": "ally_fields",
-          "name": "Expanded Domain",
           "lane_filter": [
             {
-              "kind": "same_or_adjacent"
+              "kind": "distance",
+              "distanceOp": "<=",
+              "value": 1
             }
-          ]
+          ],
+          "target_spec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "field"
+              ],
+              "zones": [
+                "board"
+              ]
+            },
+            "lane": {
+              "kind": "relative_slots",
+              "slots": {
+                "left": true,
+                "center": true,
+                "right": true
+              }
+            },
+            "filter": {},
+            "pick": {
+              "policy": "all"
+            },
+            "order": {}
+          },
+          "name": "Expanded Domain"
         },
+        "atk": 0,
+        "hp": 0,
         "subMode": "grant_ability",
         "grantMode": "copy",
-        "grantedCategory": "Passive",
-        "copyUnwrapGranted": true,
+        "grantedCategory": "All",
         "copySourceTarget": {
           "select": "all_allies",
-          "type": "unit",
+          "where": "target.type == 'UNIT'",
+          "target_spec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ],
+              "zones": [
+                "board"
+              ]
+            },
+            "lane": {
+              "kind": "any"
+            },
+            "filter": {},
+            "pick": {
+              "policy": "all"
+            },
+            "order": {}
+          },
           "group": "Parallel Barriers"
-        }
+        },
+        "copyScope": "given_effects"
       },
-      "text": "All allied Expanded Domain in this lane and adjacent lane of this card, gains the following effects in the (Passive) effect of all allied Parallel Barriers units."
+      "text": "All allied Expanded Domain in this lane and adjacent lane of this card, gains the following effects in the (Passive) effect of all allied Parallel Barriers units.",
+      "textDisplayOnly": true
     }
   ],
-  "effect": "All allied Expanded Domain in this lane and adjacent lane of this card, gains the following effects in the (Passive) effect of all allied Parallel Barriers units."
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "18dpero:944",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Passive","abilityId":"domain_repeater_passive_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"aura","data":{"subMode":"grant_ability","target":"ally_fields","atk":0,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","grantMode":"copy","grantedCategory":"All","copySourceTarget":"all_allies","value":1,"copyScope":"given_effects"}},
+      {"id":"n2","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["field"]},"lane":{"kind":"relative_slots","slots":{"left":true,"center":true,"right":true}},"pick":{"policy":"all"}}}},
+      {"id":"n3","kind":"filter","data":{"filterOp":"name","nameMode":"name_contains","nameText":"Expanded Domain"}},
+      {"id":"n4","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}},
+      {"id":"n5","kind":"filter","data":{"filterOp":"group","group":"Parallel Barriers"}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n2","targetOut","n3","targetIn"],
+      ["n4","targetOut","n5","targetIn"],
+      ["n3","targetOut","n1","targetIn"],
+      ["n5","targetOut","n1","copyTargetIn"]
+    ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"battlefield","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Boundary Novice"}},"p":{"hp":20,"g":4,"h":["Boundary Novice","Boundary Analyzer","Trainee Warrior"],"rs":["Knight"],"sy":["Boundary Novice","Boundary Analyzer","Boundary Connector"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1,"ep":1}}
+  }
 }

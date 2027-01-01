@@ -12,7 +12,6 @@
     {
       "id": "domain_core_passive_1",
       "type": "Passive",
-      "textDisplayOnly": true,
       "aura": {
         "target": {
           "select": "ally_fields",
@@ -41,16 +40,19 @@
         "hp": 0,
         "subMode": "restriction_immunity",
         "restrictions": {
-          "immuneToSelfVoid": true
+          "cannotBeVoided": true,
+          "cannotBeVoidedScope": "own_effect"
         }
       },
-      "text": "All allied Expanded Domains can't be voided by their own (Unique) effect."
+      "text": "All allied Expanded Domains can't be voided by their own (Unique) effect.",
+      "textDisplayOnly": true
     },
     {
       "id": "domain_core_unique_2",
       "type": "Unique",
       "trigger": "Deploy",
-      "textDisplayOnly": true,
+      "triggerFilterName": "Domain Core",
+      "triggerFilterNameMode": "name_exact",
       "run": [
         {
           "action": "move_zone",
@@ -79,236 +81,35 @@
               },
               "order": {}
             },
-            "name": "Domain Core"
+            "name": "Expanded Domain"
           },
           "to_zone": "VOID",
           "to_side": "self"
         }
       ],
-      "text": "When this card is placed on your side the battlefield, void all other allied Domain Core."
-    },
-    {
-      "id": "domain_core_unique_3",
-      "type": "Unique",
-      "textDisplayOnly": true,
-      "aura": {
-        "target": "self",
-        "atk": 0,
-        "hp": 0,
-        "overrideName": "Expanded Domain"
-      },
-      "text": "This card alway name \"Expanded Domain \" while it is on the battlefield."
+      "text": "When this card is placed on your side the battlefield, void all other allied Domain Core.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "fl8o6e:1185",
+    "abilitiesHash": "1bdv99:1040",
     "nodes": [
-      {
-        "id": "event_mxgue914_1732",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "abilityId": "domain_core_passive_1",
-          "category": "Passive",
-          "text": "(Passive) All allied Expanded Domains can't be voided by their own (Unique) effect."
-        }
-      },
-      {
-        "id": "aura_mxgue914_1733",
-        "kind": "aura",
-        "x": 832,
-        "y": 128,
-        "data": {
-          "subMode": "restriction_immunity",
-          "target": "ally_fields",
-          "restrictionRule": "immuneToSelfVoid",
-          "restrictions": {
-            "immuneToSelfVoid": true
-          }
-        }
-      },
-      {
-        "id": "target_select_mxgue914_1735",
-        "kind": "target_select",
-        "x": 32,
-        "y": 288,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "field"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "filter_mxgue914_1736",
-        "kind": "filter",
-        "x": 448,
-        "y": 288,
-        "data": {
-          "filterOp": "name"
-        }
-      },
-      {
-        "id": "event_mxgue914_1739",
-        "kind": "event",
-        "x": 32,
-        "y": 624,
-        "data": {
-          "abilityId": "domain_core_unique_2",
-          "category": "Unique",
-          "trigger": "Deploy",
-          "text": "(Unique) When this card is placed on your side the battlefield, void all other allied Domain Core."
-        }
-      },
-      {
-        "id": "action_mxgue914_1740",
-        "kind": "action",
-        "x": 1216,
-        "y": 816,
-        "data": {
-          "actionType": "move_zone",
-          "target": "ally_fields",
-          "value": 1,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "toZone": "VOID",
-          "toSide": "self",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "costDelta": 0
-        }
-      },
-      {
-        "id": "target_select_mxgue914_1742",
-        "kind": "target_select",
-        "x": 32,
-        "y": 1024,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "field"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            },
-            "filter": {
-              "exclude": {
-                "self": true
-              }
-            }
-          }
-        }
-      },
-      {
-        "id": "filter_mxgue914_1743",
-        "kind": "filter",
-        "x": 448,
-        "y": 1008,
-        "data": {
-          "filterOp": "name"
-        }
-      },
-      {
-        "id": "filter_mxgue914_1745",
-        "kind": "filter",
-        "x": 832,
-        "y": 1008,
-        "data": {
-          "filterOp": "exclude"
-        }
-      },
-      {
-        "id": "event_mxgue914_1748",
-        "kind": "event",
-        "x": 32,
-        "y": 1408,
-        "data": {
-          "abilityId": "domain_core_unique_3",
-          "category": "Unique",
-          "text": "(Unique) This card alway name \"Expanded Domain \" while it is on the battlefield."
-        }
-      },
-      {
-        "id": "aura_mxgue914_1749",
-        "kind": "aura",
-        "x": 416,
-        "y": 1360,
-        "data": {
-          "subMode": "stat_keyword",
-          "target": "self",
-          "atk": 0,
-          "hp": 0,
-          "overrideName": "Expanded Domain"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Passive","abilityId":"domain_core_passive_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"aura","data":{"subMode":"restriction_immunity","target":"ally_fields","atk":0,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"restrictionRule":"cannotBeVoided","restrictions":{"cannotBeVoided":true,"cannotBeVoidedScope":"own_effect"},"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","value":1,"cannotBeVoidedScope":"own_effect"}},
+      {"id":"n2","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["field"]},"pick":{"policy":"all"}}}},
+      {"id":"n3","kind":"event","data":{"category":"Unique","trigger":"Deploy","triggerFilterName":"Domain Core","abilityId":"domain_core_unique_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerFilterNameMode":"name_exact"}},
+      {"id":"n4","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"ally_fields","toZone":"VOID","toSide":"self","costDelta":0,"value":1}},
+      {"id":"n5","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["field"]},"pick":{"policy":"all"},"filter":{"exclude":{"self":true}}}}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"name","nameMode":"name_contains","nameText":"Expanded Domain"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgue914_1732",
-        "fp": "execOut",
-        "to": "aura_mxgue914_1733",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_mxgue914_1735",
-        "fp": "targetOut",
-        "to": "filter_mxgue914_1736",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_mxgue914_1736",
-        "fp": "targetOut",
-        "to": "aura_mxgue914_1733",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgue914_1739",
-        "fp": "execOut",
-        "to": "action_mxgue914_1740",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_mxgue914_1742",
-        "fp": "targetOut",
-        "to": "filter_mxgue914_1743",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_mxgue914_1743",
-        "fp": "targetOut",
-        "to": "filter_mxgue914_1745",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_mxgue914_1745",
-        "fp": "targetOut",
-        "to": "action_mxgue914_1740",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgue914_1748",
-        "fp": "execOut",
-        "to": "aura_mxgue914_1749",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n2","targetOut","n1","targetIn"],
+      ["n6","filterOut","n2","filterIn"],
+      ["n6","filterOut","n5","filterIn"],
+      ["n5","targetOut","n4","targetIn"],
+      ["n3","execOut","n4","execIn",1]
     ]
-  },
-  "effect": "All allied Expanded Domains can't be voided by their own (Unique) effect. When this card is placed on your side the battlefield, void all other allied Domain Core. This card alway name \"Expanded Domain \" while it is on the battlefield."
+  }
 }
