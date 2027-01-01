@@ -34,14 +34,47 @@
       "text": "Create a Subject F. Deploy it."
     },
     {
-      "id": "dr_franken_reaction_2",
+      "id": "negate_zom",
       "type": "Reaction",
       "trigger": "EndOfMainPhase",
-      "textDisplayOnly": true,
+      "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'group=Necro Biologic;name_contains=Subject') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_myctrefs_0_3ks",
+          "mode": "target",
+          "exactCount": true,
+          "targetSelector": {
+            "select": "all_allies",
+            "where": "target.type == 'UNIT'",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "group": "Necro Biologic",
+            "name": "Subject"
+          }
+        }
+      ],
       "run": [
         {
           "action": "negate",
-          "target": "any_ally",
+          "target": "target",
+          "ability_category": "Reaction",
           "duration": "turn"
         }
       ],
@@ -50,102 +83,31 @@
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "vu59v2:631",
+    "abilitiesHash": "12cuv0i:1046",
     "nodes": [
-      {
-        "id": "event_mxgt6jpz_75861",
-        "kind": "event",
-        "x": 32,
-        "y": 80,
-        "data": {
-          "abilityId": "dr_franken_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Create a Subject F. Deploy it."
-        }
-      },
-      {
-        "id": "action_mxgt6jpz_75862",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "create_token",
-          "value": 1,
-          "cardId": "Subject F",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt6jpz_75864",
-        "kind": "action",
-        "x": 800,
-        "y": 48,
-        "data": {
-          "actionType": "deploy"
-        }
-      },
-      {
-        "id": "event_mxgt6jpz_75867",
-        "kind": "event",
-        "x": 32,
-        "y": 432,
-        "data": {
-          "abilityId": "dr_franken_reaction_2",
-          "category": "Reaction",
-          "trigger": "EndOfMainPhase",
-          "text": "(Reaction) At the end of the main phase, you can negate the (Reaction) effect of an allied Necro Biologic \"Subject\" on the battlefield until the end of the turn."
-        }
-      },
-      {
-        "id": "action_mxgt6jpz_75868",
-        "kind": "action",
-        "x": 416,
-        "y": 416,
-        "data": {
-          "actionType": "negate",
-          "target": "any_ally",
-          "duration": "turn",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"dr_franken_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"create_token","cardId":"Subject F","poolSize":"","value":1,"intoMode":"card"}},
+      {"id":"n2","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","target":"created_cards"}},
+      {"id":"n3","kind":"event","data":{"category":"Reaction","trigger":"EndOfMainPhase","abilityId":"negate_zom","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n4","kind":"action","data":{"actionType":"negate","target":"any_ally","duration":"turn"}},
+      {"id":"n5","kind":"filter","data":{"filterOp":"group","group":"Necro Biologic"}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"name","nameMode":"name_contains","nameText":"Subject"}},
+      {"id":"n7","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myctrefs_0_3ks","mode":"target","target":"all_allies","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}]}},
+      {"id":"n8","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n9","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}}
     ],
     "edges": [
-      {
-        "from": "event_mxgt6jpz_75861",
-        "fp": "execOut",
-        "to": "action_mxgt6jpz_75862",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt6jpz_75862",
-        "fp": "execOut",
-        "to": "action_mxgt6jpz_75864",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt6jpz_75862",
-        "fp": "targetOut",
-        "to": "action_mxgt6jpz_75864",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgt6jpz_75867",
-        "fp": "execOut",
-        "to": "action_mxgt6jpz_75868",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n1","execOut","n2","execIn",1],
+      ["n1","targetOut","n2","targetIn"],
+      ["n3","execOut","n7","execIn",1],
+      ["n9","varOut","n8","leftIn"],
+      ["n8","boolOut","n3","condIn"],
+      ["n6","filterOut","n9","filterIn"],
+      ["n7","execOut","n4","execIn",1],
+      ["n7","targetOut","n4","targetIn"],
+      ["n5","filterOut","n6","filterIn"],
+      ["n6","filterOut","n7","filterIn"]
     ]
-  },
-  "effect": "Create a Subject F. Deploy it. At the end of the main phase, you can negate the (Reaction) effect of an allied Necro Biologic \"Subject\" on the battlefield until the end of the turn."
+  }
 }

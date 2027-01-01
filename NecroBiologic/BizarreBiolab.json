@@ -24,7 +24,8 @@
           "value": 1,
           "search_pool": {
             "group": "Necro Biologic"
-          }
+          },
+          "filter": "!name_contains(target.name, source.name)"
         },
         {
           "action": "move_zone",
@@ -32,7 +33,21 @@
           "to_zone": "HAND"
         }
       ],
-      "text": "Add a Necro Biologic card that isn't Bizarre Biolab from your Deck to your hand."
+      "text": "Add a Necro Biologic card that isn't Bizarre Biolab from your Deck to your hand.",
+      "ui_steps": [
+        {
+          "id": "sec_search_2",
+          "mode": "search",
+          "title": "Pick Card",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "DECK",
+          "searchPool": {
+            "group": "Necro Biologic",
+            "expr": "!name_contains(target.name, source.name)"
+          }
+        }
+      ]
     },
     {
       "id": "bizarre_biolab_reaction_2",
@@ -54,174 +69,96 @@
         }
       ],
       "text": "When an enemy unit tranforms to Necro Biologic \"Subject\", you can create a copy of it. Deploy it.",
-      "triggerFilterSide": "enemy"
+      "triggerFilterSide": "enemy",
+      "triggerTransformScope": "any",
+      "can_skip": false,
+      "require": "target_count('json:{\"select\":\"triggered_card\",\"group\":\"Necro Biologic\",\"name\":\"Subject\"}') >= 1"
     },
     {
       "id": "bizarre_biolab_passive_3",
       "type": "Passive",
-      "textDisplayOnly": true,
       "aura": {
-        "target": "all_allies",
+        "target": {
+          "select": "all_allies",
+          "where": "target.type == 'UNIT'",
+          "target_spec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ],
+              "zones": [
+                "board"
+              ]
+            },
+            "lane": {
+              "kind": "any"
+            },
+            "filter": {},
+            "pick": {
+              "policy": "all"
+            },
+            "order": {}
+          }
+        },
         "atk": 0,
         "hp": 0,
         "subMode": "negate_ability",
         "negateScope": "category",
-        "negateCategory": "Reaction"
+        "negateCategory": "Reaction",
+        "cardFilter": {
+          "group": "Necro Biologic",
+          "name": "Subject"
+        }
       },
-      "text": "Negate the (Reaction) effect of all allied Necro Biologic \"Subject\" on the battlefield."
+      "text": "Negate the (Reaction) effect of all allied Necro Biologic \"Subject\" on the battlefield.",
+      "textDisplayOnly": true
     }
   ],
+  "effect": "Add a Necro Biologic card that isn't Bizarre Biolab from your Deck to your hand. When an enemy unit tranforms to Necro Biologic \"Subject\", you can create a copy of it. Deploy it. Negate the (Reaction) effect of all allied Necro Biologic \"Subject\" on the battlefield.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "u6rxuo:1098",
+    "abilitiesHash": "udnbfy:1742",
     "nodes": [
-      {
-        "id": "event_mxgt6kzp_76105",
-        "kind": "event",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "abilityId": "bizarre_biolab_arrival_1",
-          "category": "Arrival",
-          "text": "(Arrival) Add a Necro Biologic card that isn't Bizarre Biolab from your Deck to your hand."
-        }
-      },
-      {
-        "id": "action_mxgt6kzp_76106",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 1,
-          "stealMode": "deck_top",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Necro Biologic",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt6kzp_76108",
-        "kind": "action",
-        "x": 800,
-        "y": 32,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "DECK"
-        }
-      },
-      {
-        "id": "event_mxgt6kzp_76111",
-        "kind": "event",
-        "x": 32,
-        "y": 496,
-        "data": {
-          "abilityId": "bizarre_biolab_reaction_2",
-          "category": "Reaction",
-          "trigger": "CardTransformed",
-          "text": "(Reaction) When an enemy unit tranforms to Necro Biologic \"Subject\", you can create a copy of it. Deploy it."
-        }
-      },
-      {
-        "id": "action_mxgt6kzp_76112",
-        "kind": "action",
-        "x": 416,
-        "y": 448,
-        "data": {
-          "actionType": "create_token",
-          "value": 1,
-          "createMode": "copy_target",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "copyTarget": "triggered_card"
-        }
-      },
-      {
-        "id": "action_mxgt6kzp_76114",
-        "kind": "action",
-        "x": 800,
-        "y": 464,
-        "data": {
-          "actionType": "deploy"
-        }
-      },
-      {
-        "id": "event_mxgt6kzp_76117",
-        "kind": "event",
-        "x": 32,
-        "y": 880,
-        "data": {
-          "abilityId": "bizarre_biolab_passive_3",
-          "category": "Passive",
-          "text": "(Passive) Negate the (Reaction) effect of all allied Necro Biologic \"Subject\" on the battlefield."
-        }
-      },
-      {
-        "id": "aura_mxgt6kzp_76118",
-        "kind": "aura",
-        "x": 416,
-        "y": 832,
-        "data": {
-          "subMode": "negate_ability",
-          "target": "all_allies",
-          "negateCategory": "Reaction"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"bizarre_biolab_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_2","mode":"search","amountExpr":1,"countMode":"exact","exactCount":true,"filterGroup":"Necro Biologic","costFilterMode":"none"}]}},
+      {"id":"n2","kind":"filter","data":{"filterOp":"group","group":"Necro Biologic"}},
+      {"id":"n3","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","costDelta":0}},
+      {"id":"n4","kind":"event","data":{"abilityId":"bizarre_biolab_reaction_2","category":"Reaction","trigger":"CardTransformed","canSkip":false,"triggerFilterSide":"enemy","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransformScope":"any","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n5","kind":"action","data":{"actionType":"create_token","value":1,"createMode":"copy_target","intoMode":"card","poolSize":"","copyTarget":"triggered_card"}},
+      {"id":"n6","kind":"action","data":{"actionType":"deploy","target":"created_cards","toZone":"BATTLEFIELD"}},
+      {"id":"n7","kind":"event","data":{"abilityId":"bizarre_biolab_passive_3","category":"Passive","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n8","kind":"aura","data":{"subMode":"negate_ability","atk":0,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","negateScope":"category","negateCategory":"Reaction","value":1,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"name","nameMode":"name_not_contains"}},
+      {"id":"n10","kind":"board_data","data":{"field":"source.name"}},
+      {"id":"n11","kind":"target_read","data":{"readVariant":"bool"}},
+      {"id":"n12","kind":"filter","data":{"filterOp":"name","nameText":"Subject"}},
+      {"id":"n13","kind":"filter","data":{"filterOp":"group","nameText":"Subject","group":"Necro Biologic"}},
+      {"id":"n14","kind":"filter","data":{"filterOp":"name","nameText":"Subject"}},
+      {"id":"n15","kind":"filter","data":{"filterOp":"group","nameText":"Subject","group":"Necro Biologic"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgt6kzp_76105",
-        "fp": "execOut",
-        "to": "action_mxgt6kzp_76106",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt6kzp_76106",
-        "fp": "execOut",
-        "to": "action_mxgt6kzp_76108",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt6kzp_76106",
-        "fp": "targetOut",
-        "to": "action_mxgt6kzp_76108",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgt6kzp_76111",
-        "fp": "execOut",
-        "to": "action_mxgt6kzp_76112",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt6kzp_76112",
-        "fp": "execOut",
-        "to": "action_mxgt6kzp_76114",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt6kzp_76112",
-        "fp": "targetOut",
-        "to": "action_mxgt6kzp_76114",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxgt6kzp_76117",
-        "fp": "execOut",
-        "to": "aura_mxgt6kzp_76118",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n2","filterOut","n1","filterIn"],
+      ["n1","execOut","n3","execIn",1],
+      ["n1","targetOut","n3","targetIn"],
+      ["n5","execOut","n6","execIn",1],
+      ["n5","targetOut","n6","targetIn"],
+      ["n7","execOut","n8","execIn",1],
+      ["n10","varOut","n9","valIn"],
+      ["n9","filterOut","n2","filterIn"],
+      ["n4","targetOut","n5","targetIn"],
+      ["n13","targetOut","n12","targetIn"],
+      ["n12","targetOut","n11","targetIn"],
+      ["n15","filterOut","n14","filterIn"],
+      ["n14","filterOut","n8","filterIn"],
+      ["n4","execOut","n5","execIn",1],
+      ["n4","targetOut","n13","targetIn"],
+      ["n11","boolOut","n4","condIn"]
     ]
   },
-  "effect": "Add a Necro Biologic card that isn't Bizarre Biolab from your Deck to your hand. When an enemy unit tranforms to Necro Biologic \"Subject\", you can create a copy of it. Deploy it. Negate the (Reaction) effect of all allied Necro Biologic \"Subject\" on the battlefield."
+  "testSuite": {
+    "v": 1,
+    "s": {"l":{"1":{"e":"Berserker","f":"Farm Fields","fd":2},"2":{"p":"Trainee Warrior","e":"Knight"},"4":{"p":"Dr. Diego"}},"p":{"hp":20,"h":["Trainee Warrior","Knight","Lucky Coin"],"rs":["Knight"],"sy":["Trainee Warrior","Berserker"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
+  }
 }

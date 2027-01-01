@@ -16,12 +16,43 @@
     {
       "id": "dr_diego_action_1",
       "type": "Action",
-      "textDisplayOnly": true,
+      "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'pool=__POOL_URL:%7B%22type%22%3A%22unit%22%2C%22exclude_self%22%3Atrue%7D') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_myd3wuwo_0_qhg",
+          "mode": "target",
+          "exactCount": true,
+          "targetSelector": {
+            "select": "all_allies",
+            "where": "target.type == 'UNIT' and target.instanceId != source.instanceId",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "type": "unit"
+          }
+        }
+      ],
       "run": [
         {
           "action": "transform",
-          "target": "any_ally",
-          "into_card_id": "Subject D"
+          "target": "target",
+          "into_card_id": "subject-d"
         },
         {
           "action": "draw",
@@ -29,121 +60,96 @@
           "value": 1
         }
       ],
-      "text": "Transform an allied unit on the battlefield to Subject D, then draw a card."
+      "text": "Transform an allied unit on the battlefield to Subject D, then draw a card.",
+      "textDisplayOnly": true
     },
     {
-      "id": "dr_diego_reaction_2",
+      "id": "negate_zom",
       "type": "Reaction",
       "trigger": "EndOfMainPhase",
-      "textDisplayOnly": true,
+      "require": "zone_extract('self', 'BATTLEFIELD', 'count', 'group=Necro Biologic;name_contains=Subject') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_myctrefs_0_3ks",
+          "mode": "target",
+          "exactCount": true,
+          "targetSelector": {
+            "select": "all_allies",
+            "where": "target.type == 'UNIT'",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "group": "Necro Biologic",
+            "name": "Subject"
+          }
+        }
+      ],
       "run": [
         {
           "action": "negate",
-          "target": "any_ally",
+          "target": "target",
+          "ability_category": "Reaction",
           "duration": "turn"
         }
       ],
       "text": "At the end of the main phase, you can negate the (Reaction) effect of an allied Necro Biologic \"Subject\" on the battlefield until the end of the turn."
     }
   ],
+  "effect": "Transform an allied unit on the battlefield to Subject D, then draw a card. At the end of the main phase, you can negate the (Reaction) effect of an allied Necro Biologic \"Subject\" on the battlefield until the end of the turn.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1cna930:619",
+    "abilitiesHash": "1k058fd:1523",
     "nodes": [
-      {
-        "id": "event_mxgt6k7t_75939",
-        "kind": "event",
-        "x": 32,
-        "y": 48,
-        "data": {
-          "abilityId": "dr_diego_action_1",
-          "category": "Action",
-          "text": "(Action) Transform an allied unit on the battlefield to Subject D, then draw a card."
-        }
-      },
-      {
-        "id": "action_mxgt6k7u_75940",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "transform",
-          "target": "any_ally",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoCardId": "Subject D",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt6k7u_75942",
-        "kind": "action",
-        "x": 800,
-        "y": 48,
-        "data": {
-          "actionType": "draw",
-          "value": 1,
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxgt6k7u_75944",
-        "kind": "event",
-        "x": 32,
-        "y": 400,
-        "data": {
-          "abilityId": "dr_diego_reaction_2",
-          "category": "Reaction",
-          "trigger": "EndOfMainPhase",
-          "text": "(Reaction) At the end of the main phase, you can negate the (Reaction) effect of an allied Necro Biologic \"Subject\" on the battlefield until the end of the turn."
-        }
-      },
-      {
-        "id": "action_mxgt6k7u_75945",
-        "kind": "action",
-        "x": 416,
-        "y": 384,
-        "data": {
-          "actionType": "negate",
-          "target": "any_ally",
-          "duration": "turn",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"dr_diego_action_1","category":"Action","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"transform","target":"any_ally","intoCardId":"subject-d"}},
+      {"id":"n2","kind":"action","data":{"actionType":"draw","value":1}},
+      {"id":"n3","kind":"event","data":{"category":"Reaction","trigger":"EndOfMainPhase","abilityId":"negate_zom","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n4","kind":"action","data":{"actionType":"negate","target":"any_ally","duration":"turn"}},
+      {"id":"n5","kind":"filter","data":{"filterOp":"group","group":"Necro Biologic"}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"name","nameMode":"name_contains","nameText":"Subject"}},
+      {"id":"n7","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myctrefs_0_3ks","mode":"target","target":"all_allies","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}]}},
+      {"id":"n8","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n9","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"n10","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n11","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"n12","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n13","kind":"filter","data":{"filterOp":"exclude","nameMode":"name_not_contains"}},
+      {"id":"n14","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myd3wuwo_0_qhg","mode":"target","target":"all_allies","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"all"}}}]}}
     ],
     "edges": [
-      {
-        "from": "event_mxgt6k7t_75939",
-        "fp": "execOut",
-        "to": "action_mxgt6k7u_75940",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt6k7u_75940",
-        "fp": "execOut",
-        "to": "action_mxgt6k7u_75942",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxgt6k7u_75944",
-        "fp": "execOut",
-        "to": "action_mxgt6k7u_75945",
-        "tp": "execIn",
-        "exec": 1
-      }
+      ["n1","execOut","n2","execIn",1],
+      ["n3","execOut","n7","execIn",1],
+      ["n9","varOut","n8","leftIn"],
+      ["n8","boolOut","n3","condIn"],
+      ["n6","filterOut","n9","filterIn"],
+      ["n7","execOut","n4","execIn",1],
+      ["n7","targetOut","n4","targetIn"],
+      ["n5","filterOut","n6","filterIn"],
+      ["n6","filterOut","n7","filterIn"],
+      ["n11","varOut","n10","leftIn"],
+      ["n10","boolOut","n0","condIn"],
+      ["n12","filterOut","n11","filterIn"],
+      ["n13","filterOut","n12","filterIn"],
+      ["n0","execOut","n14","execIn",1],
+      ["n14","targetOut","n1","targetIn"],
+      ["n14","execOut","n1","execIn",1],
+      ["n12","filterOut","n14","filterIn"]
     ]
-  },
-  "effect": "Transform an allied unit on the battlefield to Subject D, then draw a card. At the end of the main phase, you can negate the (Reaction) effect of an allied Necro Biologic \"Subject\" on the battlefield until the end of the turn."
+  }
 }

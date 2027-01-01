@@ -16,12 +16,23 @@
       "run": [
         {
           "action": "search",
+          "step_id": "sec_search_2",
           "from_zone": "SCRAPYARD",
           "to_zone": "NONE",
-          "value": 7,
+          "value": "7 - (zone_extract('self', 'BATTLEFIELD', 'count', 'pool=__POOL_URL:%7B%22rules%22%3A%5B%7B%22kind%22%3A%22logic%22%2C%22op%22%3A%22or%22%2C%22rules%22%3A%5B%7B%22kind%22%3A%22property%22%2C%22prop%22%3A%22type%22%2C%22op%22%3A%22eq%22%2C%22value%22%3A%22unit%22%7D%2C%7B%22kind%22%3A%22property%22%2C%22prop%22%3A%22type%22%2C%22op%22%3A%22eq%22%2C%22value%22%3A%22building%22%7D%5D%7D%5D%7D'))",
+          "count_mode": "up_to",
+          "up_to": true,
           "search_pool": {
-            "group": "Necro Biologic"
+            "group": "Necro Biologic",
+            "name": "Subject"
           }
+        },
+        {
+          "action": "snapshot_data",
+          "snapshot_key": "snap_1",
+          "snapshot_mode": "target_stats",
+          "metric": "count",
+          "target": "searched_cards"
         },
         {
           "action": "deploy",
@@ -37,7 +48,7 @@
             "group": "Necro Biologic"
           },
           "to_zone": "NONE",
-          "value": 1
+          "value": "snapshot.snap_1.count"
         },
         {
           "action": "deploy",
@@ -47,119 +58,73 @@
           "soft_deploy": false
         }
       ],
-      "text": "Deploy any number of Necro Biologic \"Subject\" from your SY, then create random Necro Biologic \"Subject\" up to the number of allied units deployed, and the enemy deploys them as possible."
+      "text": "Deploy any number of Necro Biologic \"Subject\" from your SY, then create random Necro Biologic \"Subject\" up to the number of allied units deployed, and the enemy deploys them as possible.",
+      "ui_steps": [
+        {
+          "id": "sec_search_2",
+          "mode": "search",
+          "title": "Pick Card",
+          "amountExpr": "7 - (zone_extract('self', 'BATTLEFIELD', 'count', 'pool=__POOL_URL:%7B%22rules%22%3A%5B%7B%22kind%22%3A%22logic%22%2C%22op%22%3A%22or%22%2C%22rules%22%3A%5B%7B%22kind%22%3A%22property%22%2C%22prop%22%3A%22type%22%2C%22op%22%3A%22eq%22%2C%22value%22%3A%22unit%22%7D%2C%7B%22kind%22%3A%22property%22%2C%22prop%22%3A%22type%22%2C%22op%22%3A%22eq%22%2C%22value%22%3A%22building%22%7D%5D%7D%5D%7D'))",
+          "minCount": 0,
+          "maxCount": "7 - (zone_extract('self', 'BATTLEFIELD', 'count', 'pool=__POOL_URL:%7B%22rules%22%3A%5B%7B%22kind%22%3A%22logic%22%2C%22op%22%3A%22or%22%2C%22rules%22%3A%5B%7B%22kind%22%3A%22property%22%2C%22prop%22%3A%22type%22%2C%22op%22%3A%22eq%22%2C%22value%22%3A%22unit%22%7D%2C%7B%22kind%22%3A%22property%22%2C%22prop%22%3A%22type%22%2C%22op%22%3A%22eq%22%2C%22value%22%3A%22building%22%7D%5D%7D%5D%7D'))",
+          "countMode": "up_to",
+          "upTo": true,
+          "fromZone": "SCRAPYARD",
+          "searchPool": {
+            "group": "Necro Biologic",
+            "name": "Subject"
+          }
+        }
+      ],
+      "require": "zone_extract('self', 'SCRAPYARD', 'count', 'group=Necro Biologic;name_contains=Subject') >= 1"
     }
   ],
+  "effect": "Deploy any number of Necro Biologic \"Subject\" from your SY, then create random Necro Biologic \"Subject\" up to the number of allied units deployed, and the enemy deploys them as possible.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "nou747:722",
+    "abilitiesHash": "1cxxt8o:2460",
     "nodes": [
-      {
-        "id": "event_mxgt6let_76232",
-        "kind": "event",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "abilityId": "zombie_invasion_play_1",
-          "category": "Play",
-          "text": "Deploy any number of Necro Biologic \"Subject\" from your SY, then create random Necro Biologic \"Subject\" up to the number of allied units deployed, and the enemy deploys them as possible."
-        }
-      },
-      {
-        "id": "action_mxgt6let_76233",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "value": 7,
-          "fromZone": "SCRAPYARD",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolGroup": "Necro Biologic",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt6let_76235",
-        "kind": "action",
-        "x": 800,
-        "y": 64,
-        "data": {
-          "actionType": "deploy"
-        }
-      },
-      {
-        "id": "action_mxgt6let_76238",
-        "kind": "action",
-        "x": 1184,
-        "y": 48,
-        "data": {
-          "actionType": "create_token",
-          "value": 1,
-          "createMode": "pool",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxgt6let_76240",
-        "kind": "action",
-        "x": 1568,
-        "y": 64,
-        "data": {
-          "actionType": "deploy",
-          "toSide": "enemy"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"zombie_invasion_play_1","category":"Play","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_2","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":7,"countMode":"up_to","costFilterMode":"none","upTo":true}]}},
+      {"id":"n2","kind":"filter","data":{"filterOp":"group","group":"Necro Biologic"}},
+      {"id":"n3","kind":"action","data":{"actionType":"deploy","target":"searched_cards","toZone":"BATTLEFIELD"}},
+      {"id":"n4","kind":"action","data":{"actionType":"create_token","value":1,"createMode":"pool","intoMode":"card","poolGroup":"Necro Biologic","poolSize":""}},
+      {"id":"n5","kind":"action","data":{"actionType":"deploy","target":"created_cards","toZone":"BATTLEFIELD","toSide":"enemy"}},
+      {"id":"n6","kind":"snapshot_data","data":{"snapshotMode":"target_stats","metric":"count"}},
+      {"id":"n7","kind":"filter","data":{"filterOp":"name","group":"Necro Biologic","nameText":"Subject"}},
+      {"id":"n8","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n9","kind":"zone_read","data":{"zones":["SCRAPYARD"]}},
+      {"id":"n10","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"n11","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n12","kind":"filter","data":{"filterOp":"type","cardType":"building"}},
+      {"id":"n13","kind":"math_expr","data":{"mathOp":"sub","valA":"7"}},
+      {"id":"n14","kind":"filter","data":{"filterOp":"logic"}}
     ],
     "edges": [
-      {
-        "from": "event_mxgt6let_76232",
-        "fp": "execOut",
-        "to": "action_mxgt6let_76233",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt6let_76233",
-        "fp": "execOut",
-        "to": "action_mxgt6let_76235",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt6let_76233",
-        "fp": "targetOut",
-        "to": "action_mxgt6let_76235",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxgt6let_76235",
-        "fp": "execOut",
-        "to": "action_mxgt6let_76238",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt6let_76238",
-        "fp": "execOut",
-        "to": "action_mxgt6let_76240",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgt6let_76238",
-        "fp": "targetOut",
-        "to": "action_mxgt6let_76240",
-        "tp": "targetIn"
-      }
+      ["n0","execOut","n1","execIn",1],
+      ["n3","execOut","n4","execIn",1],
+      ["n4","execOut","n5","execIn",1],
+      ["n4","targetOut","n5","targetIn"],
+      ["n1","execOut","n6","execIn",1],
+      ["n1","targetOut","n6","targetIn"],
+      ["n6","execOut","n3","execIn",1],
+      ["n6","valOut","n4","valIn"],
+      ["n1","targetOut","n3","targetIn"],
+      ["n2","filterOut","n7","filterIn"],
+      ["n7","filterOut","n1","filterIn"],
+      ["n9","varOut","n8","leftIn"],
+      ["n8","boolOut","n0","condIn"],
+      ["n7","filterOut","n9","filterIn"],
+      ["n10","varOut","n13","valIn2"],
+      ["n13","varOut","n1","countIn"],
+      ["n11","filterOut","n14","filterIn"],
+      ["n11","filterOut","n14","filterInA"],
+      ["n12","filterOut","n14","filterInB"],
+      ["n14","filterOut","n10","filterIn"]
     ]
   },
-  "effect": "Deploy any number of Necro Biologic \"Subject\" from your SY, then create random Necro Biologic \"Subject\" up to the number of allied units deployed, and the enemy deploys them as possible."
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"hand","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Bizarre Biolab"}},"p":{"hp":20,"g":4,"h":["Dr. Henry","Dr. Franken","Trainee Warrior"],"rs":["Dr. Henry","Dr. Franken"],"sy":["Dr. Henry","Dr. Franken","Dr. Diego","Subject H","Subject H","Subject F","Subject F","Subject D","Subject D","Subject F","Subject F"],"d":["Dr. Henry","Dr. Franken","Dr. Diego","Doctors Assistant"]},"e":{"hp":25},"in":{"og":1,"ps":[0]}}
+  }
 }
