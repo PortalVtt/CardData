@@ -30,38 +30,46 @@
       },
       "ui_steps": [
         {
-          "id": "sec_0",
-          "mode": "pay",
-          "costType": "X",
-          "amountExpr": "X"
-        },
-        {
-          "id": "ui_modal_mxxejzjp_1562_sec_0",
-          "mode": "target",
-          "targetSelector": {
-            "select": "any_enemy",
-            "rules": [
-              {
-                "kind": "stat",
-                "field": "cost",
-                "op": "<=",
-                "value": "X"
-              },
-              {
-                "kind": "stat",
-                "field": "cost",
-                "op": "<=",
-                "value": 5
+          "id": "ui_modal_mxxax7zr_150",
+          "mode": "composite",
+          "title": "Configure Choice",
+          "sections": [
+            {
+              "id": "sec_0",
+              "mode": "pay",
+              "costType": "X",
+              "amountExpr": "X"
+            },
+            {
+              "id": "sec_mycqr4yl_1_hmo",
+              "mode": "target",
+              "exactCount": true,
+              "targetSelector": {
+                "select": "any_enemy",
+                "rules": [
+                  {
+                    "kind": "stat",
+                    "field": "cost",
+                    "op": "<=",
+                    "value": "X"
+                  },
+                  {
+                    "kind": "stat",
+                    "field": "cost",
+                    "op": "<=",
+                    "value": 5
+                  }
+                ]
               }
-            ]
-          }
+            }
+          ]
         }
       ],
       "run": [
         {
           "action": "take_control",
-          "target": "target",
-          "destination_lane": "any_open",
+          "target": "any_enemy",
+          "destination_lane": "player_pick",
           "duration": "until_source_leaves"
         }
       ],
@@ -109,245 +117,27 @@
       "text": "Whenever you have more than 3 units, you must send your units to SY until you have 3."
     }
   ],
+  "effect": "Cost(X): Take control of an enemy that costs equal to or less than X and no more than 5, until this card leaves the battlefield. Whenever you have more than 3 units, you must send your units to SY until you have 3.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1ww99ph:1169",
+    "abilitiesHash": "1qd726b:1273",
     "nodes": [
-      {
-        "id": "event_mxxax7zr_149",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "category": "Action",
-          "text": "Cost(X): Take control of an enemy that costs equal to or less than X and no more than 5, until this card leaves the battlefield.",
-          "abilityId": "miasma_demon_liliana_action_1",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "ui_modal_mxxax7zr_150",
-        "kind": "ui_modal",
-        "x": 416,
-        "y": 96,
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "responder": "self",
-              "title": "",
-              "prompt": "",
-              "optional": false,
-              "costType": "X",
-              "amountExpr": "X",
-              "cardType": "",
-              "group": "",
-              "fromOwner": "self",
-              "fromZone": "DECK",
-              "fromZones": [
-                "DECK"
-              ],
-              "filterType": "",
-              "filterGroup": "",
-              "filterName": "",
-              "maxCost": "",
-              "exactCost": "",
-              "optionLabels": [
-                "Mode A",
-                "Mode B"
-              ],
-              "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "pay",
-              "id": "sec_0",
-              "mode": "pay",
-              "target": "any_enemy"
-            }
-          ]
-        }
-      },
-      {
-        "id": "action_mxxax7zr_158",
-        "kind": "action",
-        "x": 32,
-        "y": 2032,
-        "data": {
-          "actionType": "take_control",
-          "target": "any_enemy",
-          "duration": "until_source_leaves",
-          "stealMode": "hand_random",
-          "destinationLane": "any_open",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxxax7zr_162",
-        "kind": "event",
-        "x": 32,
-        "y": 816,
-        "data": {
-          "category": "Unique",
-          "text": "Whenever you have more than 3 units, you must send your units to SY until you have 3.",
-          "abilityId": "miasma_demon_liliana_unique_2",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "aura_mxxax7zr_163",
-        "kind": "aura",
-        "x": 512,
-        "y": 880,
-        "data": {
-          "subMode": "restriction_immunity",
-          "target": "any_ally",
-          "restrictionRule": "maxUnitsOnBoard",
-          "restrictions": {
-            "maxUnitsOnBoard": true,
-            "maxUnits": 3,
-            "excessDestination": "scrapyard"
-          },
-          "maxUnits": 3,
-          "excessDestination": "scrapyard",
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "unit",
-                "building"
-              ]
-            },
-            "pick": {
-              "policy": "player",
-              "count": 1
-            }
-          }
-        }
-      },
-      {
-        "id": "action_mxxcox3b_133",
-        "kind": "action",
-        "x": 1664,
-        "y": 240,
-        "data": {
-          "actionType": "take_control",
-          "target": "any_enemy",
-          "duration": "until_source_leaves",
-          "stealMode": "hand_random",
-          "destinationLane": "any_open",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "ui_modal_mxxejzjp_1562",
-        "kind": "ui_modal",
-        "x": 1232,
-        "y": 240,
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "id": "",
-              "mode": "target",
-              "title": "",
-              "prompt": "",
-              "target": "any_enemy",
-              "cardType": "",
-              "group": ""
-            }
-          ],
-          "useDynamicInputs": true
-        }
-      },
-      {
-        "id": "filter_mxxekvhm_1955",
-        "kind": "filter",
-        "x": 944,
-        "y": 400,
-        "data": {
-          "filterOp": "stat",
-          "statField": "cost",
-          "statOp": "<=",
-          "statValue": "5"
-        }
-      },
-      {
-        "id": "filter_mxxeoj3i_2460",
-        "kind": "filter",
-        "x": 640,
-        "y": 416,
-        "data": {
-          "filterOp": "stat",
-          "statField": "cost",
-          "statOp": "<="
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Action","abilityId":"miasma_demon_liliana_action_1"}},
+      {"id":"ui_modal_mxxax7zr_150","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_0","mode":"pay","target":"any_enemy"},{"id":"sec_mycqr4yl_1_hmo","mode":"target","target":"any_enemy","minCount":1,"maxCount":1,"exactCount":true}]}},
+      {"id":"n1","kind":"action","data":{"actionType":"take_control","target":"any_enemy","duration":"until_source_leaves","destinationLane":"any_open"}},
+      {"id":"n2","kind":"event","data":{"category":"Unique","abilityId":"miasma_demon_liliana_unique_2"}},
+      {"id":"n3","kind":"aura","data":{"subMode":"restriction_immunity","target":"any_ally","restrictionRule":"maxUnitsOnBoard","restrictions":{"maxUnitsOnBoard":true,"maxUnits":3,"excessDestination":"scrapyard"},"maxUnits":3,"excessDestination":"scrapyard","targetSpec":{"scope":{"side":"ally","kinds":["unit","building"]},"pick":{"policy":"player","count":1}}}},
+      {"id":"n4","kind":"action","data":{"actionType":"take_control","target":"any_enemy","duration":"until_source_leaves","destinationLane":"player_pick"}},
+      {"id":"n5","kind":"filter","data":{"filterOp":"stat","statField":"cost","statOp":"<=","statCompareMode":"value","statRhsField":"base_cost"}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"stat","statField":"cost","statOp":"<=","statValue":"5","statCompareMode":"value","statRhsField":"base_cost"}}
     ],
     "edges": [
-      {
-        "from": "event_mxxax7zr_149",
-        "fp": "execOut",
-        "to": "ui_modal_mxxax7zr_150",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxxax7zr_162",
-        "fp": "execOut",
-        "to": "aura_mxxax7zr_163",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_mxxejzjp_1562",
-        "fp": "targetOut",
-        "to": "action_mxxcox3b_133",
-        "tp": "targetIn"
-      },
-      {
-        "from": "ui_modal_mxxax7zr_150",
-        "fp": "execOut",
-        "to": "ui_modal_mxxejzjp_1562",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_mxxejzjp_1562",
-        "fp": "execOut",
-        "to": "action_mxxcox3b_133",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_mxxekvhm_1955",
-        "fp": "filterOut",
-        "to": "ui_modal_mxxejzjp_1562",
-        "tp": "filterIn"
-      },
-      {
-        "from": "filter_mxxeoj3i_2460",
-        "fp": "filterOut",
-        "to": "filter_mxxekvhm_1955",
-        "tp": "filterIn"
-      },
-      {
-        "from": "ui_modal_mxxax7zr_150",
-        "fp": "varOut",
-        "to": "filter_mxxeoj3i_2460",
-        "tp": "valIn"
-      }
+      ["n0","execOut","ui_modal_mxxax7zr_150","execIn",1],
+      ["n2","execOut","n3","execIn",1],
+      ["ui_modal_mxxax7zr_150","execOut","n4","execIn",1],
+      ["ui_modal_mxxax7zr_150","secRes_0_varOut","n5","valIn"],
+      ["n5","filterOut","n6","filterIn"],
+      ["n6","filterOut","ui_modal_mxxax7zr_150","secFilterIn_1"]
     ]
-  },
-  "effect": "Cost(X): Take control of an enemy that costs equal to or less than X and no more than 5, until this card leaves the battlefield. Whenever you have more than 3 units, you must send your units to SY until you have 3."
+  }
 }

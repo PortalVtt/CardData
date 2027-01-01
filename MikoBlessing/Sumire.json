@@ -20,25 +20,7 @@
         "discard": 1,
         "forced": true
       },
-      "run": [
-        {
-          "action": "search",
-          "step_id": "sec_myc1sbnt_1_689",
-          "from_zone": "SCRAPYARD",
-          "to_zone": "NONE",
-          "value": 1,
-          "search_pool": {
-            "group": "Miko Blessing"
-          },
-          "filter": "!name_contains(target.name, source.name)"
-        },
-        {
-          "action": "move_zone",
-          "target": "self",
-          "to_zone": "HAND"
-        }
-      ],
-      "text": "Card(1): Add a Miko Blessing card isn't Sumire from your SY to your hand.",
+      "require": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22group%22%3A%22Miko%20Blessing%22%2C%22rules%22%3A%5B%7B%22kind%22%3A%22property%22%2C%22prop%22%3A%22name%22%2C%22op%22%3A%22not_contains%22%2C%22value%22%3A%22%24expr%3Asource.name%22%7D%5D%7D') >= 1",
       "ui_steps": [
         {
           "id": "ui_modal_myc1rrsk_2550",
@@ -65,12 +47,31 @@
           ]
         }
       ],
-      "require": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22group%22%3A%22Miko%20Blessing%22%2C%22rules%22%3A%5B%7B%22kind%22%3A%22property%22%2C%22prop%22%3A%22name%22%2C%22op%22%3A%22not_contains%22%2C%22value%22%3A%22%24expr%3Asource.name%22%7D%5D%7D') >= 1"
+      "run": [
+        {
+          "action": "search",
+          "step_id": "sec_myc1sbnt_1_689",
+          "from_zone": "SCRAPYARD",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Miko Blessing"
+          },
+          "filter": "!name_contains(target.name, source.name)"
+        },
+        {
+          "action": "move_zone",
+          "target": "self",
+          "to_zone": "HAND"
+        }
+      ],
+      "text": "Card(1): Add a Miko Blessing card isn't Sumire from your SY to your hand."
     },
     {
       "id": "sumire_reaction_2",
       "type": "Reaction",
       "trigger": "Deploy",
+      "no_prompt": true,
       "run": [
         {
           "action": "draw",
@@ -90,8 +91,7 @@
           }
         ]
       },
-      "triggerExcludeSelf": true,
-      "no_prompt": true
+      "triggerExcludeSelf": true
     },
     {
       "id": "miko_negate",

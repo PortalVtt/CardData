@@ -20,10 +20,30 @@
       "require": "zone_extract('self', 'SCRAPYARD', 'count', 'group=Magic Library;name_contains=Book') >= 2",
       "ui_steps": [
         {
-          "id": "sec_my7802b5_0_lzi",
-          "mode": "pay",
-          "costType": "X",
-          "amountExpr": "X"
+          "id": "ui_modal_my781ckp_899",
+          "mode": "composite",
+          "title": "Configure Choice",
+          "sections": [
+            {
+              "id": "sec_my781ksy_0_9vt",
+              "mode": "search",
+              "amountExpr": "X + 2",
+              "minCount": "X + 2",
+              "maxCount": "X + 2",
+              "exactCount": true,
+              "fromZone": "SCRAPYARD",
+              "searchPool": {
+                "group": "Magic Library",
+                "name": "Book"
+              }
+            },
+            {
+              "id": "sec_mycr3nq4_1_xub",
+              "mode": "pay",
+              "costType": "X",
+              "amountExpr": "X"
+            }
+          ]
         }
       ],
       "run": [
@@ -84,40 +104,42 @@
   "effect": "Cost(X): Send 2 plus X Magic Library \"Book\" cards from your SY to the void. Then Create random Magic Library \"Book\" equal to its sent. Add them to your hand.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1qdyvd7:1292",
+    "abilitiesHash": "rbv1d1:1579",
     "nodes": [
-      {"id":"event_my77xtfo_616","kind":"event","data":{"abilityId":"library_restock_play_1","category":"Play","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"Cost(X): Send 2 plus X Magic Library \"Book\" cards from your SY to the void. Then Create random Magic Library \"Book\" equal to its sent. Add them to your hand."}},
-      {"id":"cond_compare_my77ygo3_639","kind":"cond_compare","data":{"op":">=","right":"2"}},
-      {"id":"zone_read_my77ymgz_641","kind":"zone_read"},
-      {"id":"filter_my77yufc_643","kind":"filter","data":{"filterOp":"name","nameText":"Book"}},
-      {"id":"filter_my77z50i_645","kind":"filter","data":{"filterOp":"group","group":"Magic Library"}},
-      {"id":"ui_modal_my7800cm_647","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my7802b5_0_lzi","mode":"pay"}]}},
-      {"id":"ui_modal_my781ckp_899","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my781ksy_0_9vt","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":1,"countMode":"exact","exactCount":true}]}},
-      {"id":"action_my782ht8_903","kind":"action","data":{"actionType":"move_zone","toZone":"VOID"}},
-      {"id":"math_expr_my7837a2_1061","kind":"math_expr","data":{"valB":"2"}},
-      {"id":"snapshot_data_my783yhe_1221","kind":"snapshot_data","data":{"snapshotMode":"target_stats","metric":"count"}},
-      {"id":"action_my7853x3_1417","kind":"action","data":{"actionType":"create_token","createMode":"pool"}},
-      {"id":"action_my785za9_1618","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}}
+      {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"library_restock_play_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"cond_compare","data":{"op":">=","right":"2"}},
+      {"id":"n2","kind":"zone_read"},
+      {"id":"n3","kind":"filter","data":{"filterOp":"name","nameText":"Book"}},
+      {"id":"n4","kind":"filter","data":{"filterOp":"group","group":"Magic Library"}},
+      {"id":"ui_modal_my781ckp_899","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"id":"sec_my781ksy_0_9vt","mode":"search","countMode":"exact","exactCount":true},{"id":"sec_mycr3nq4_1_xub","mode":"pay"}]}},
+      {"id":"n5","kind":"action","data":{"actionType":"move_zone","toZone":"VOID"}},
+      {"id":"n6","kind":"math_expr","data":{"valB":"2"}},
+      {"id":"n7","kind":"snapshot_data","data":{"snapshotMode":"target_stats","metric":"count"}},
+      {"id":"n8","kind":"action","data":{"actionType":"create_token","createMode":"pool"}},
+      {"id":"n9","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}}
     ],
     "edges": [
-      {"from":"cond_compare_my77ygo3_639","fp":"boolOut","to":"event_my77xtfo_616","tp":"condIn"},
-      {"from":"zone_read_my77ymgz_641","fp":"varOut","to":"cond_compare_my77ygo3_639","tp":"leftIn"},
-      {"from":"filter_my77yufc_643","fp":"filterOut","to":"zone_read_my77ymgz_641","tp":"filterIn"},
-      {"from":"filter_my77z50i_645","fp":"filterOut","to":"filter_my77yufc_643","tp":"filterIn"},
-      {"from":"event_my77xtfo_616","fp":"execOut","to":"ui_modal_my7800cm_647","tp":"execIn","exec":1},
-      {"from":"ui_modal_my7800cm_647","fp":"execOut","to":"ui_modal_my781ckp_899","tp":"execIn","exec":1},
-      {"from":"filter_my77yufc_643","fp":"filterOut","to":"ui_modal_my781ckp_899","tp":"filterIn"},
-      {"from":"ui_modal_my7800cm_647","fp":"varOut","to":"math_expr_my7837a2_1061","tp":"valIn1"},
-      {"from":"math_expr_my7837a2_1061","fp":"varOut","to":"ui_modal_my781ckp_899","tp":"countIn"},
-      {"from":"ui_modal_my781ckp_899","fp":"execOut","to":"snapshot_data_my783yhe_1221","tp":"execIn","exec":1},
-      {"from":"ui_modal_my781ckp_899","fp":"targetOut","to":"snapshot_data_my783yhe_1221","tp":"targetIn"},
-      {"from":"snapshot_data_my783yhe_1221","fp":"execOut","to":"action_my782ht8_903","tp":"execIn","exec":1},
-      {"from":"action_my782ht8_903","fp":"execOut","to":"action_my7853x3_1417","tp":"execIn","exec":1},
-      {"from":"snapshot_data_my783yhe_1221","fp":"valOut","to":"action_my7853x3_1417","tp":"valIn"},
-      {"from":"filter_my77yufc_643","fp":"filterOut","to":"action_my7853x3_1417","tp":"filterIn"},
-      {"from":"action_my7853x3_1417","fp":"execOut","to":"action_my785za9_1618","tp":"execIn","exec":1},
-      {"from":"action_my7853x3_1417","fp":"targetOut","to":"action_my785za9_1618","tp":"targetIn"},
-      {"from":"ui_modal_my781ckp_899","fp":"targetOut","to":"action_my782ht8_903","tp":"targetIn"}
+      ["n1","boolOut","n0","condIn"],
+      ["n2","varOut","n1","leftIn"],
+      ["n3","filterOut","n2","filterIn"],
+      ["n4","filterOut","n3","filterIn"],
+      ["ui_modal_my781ckp_899","execOut","n7","execIn",1],
+      ["n7","execOut","n5","execIn",1],
+      ["n5","execOut","n8","execIn",1],
+      ["n7","valOut","n8","valIn"],
+      ["n3","filterOut","n8","filterIn"],
+      ["n8","execOut","n9","execIn",1],
+      ["n8","targetOut","n9","targetIn"],
+      ["ui_modal_my781ckp_899","secRes_1_varOut","n6","valIn1"],
+      ["n6","varOut","ui_modal_my781ckp_899","secCountIn_0"],
+      ["n3","filterOut","ui_modal_my781ckp_899","secFilterIn_0"],
+      ["n0","execOut","ui_modal_my781ckp_899","execIn",1],
+      ["ui_modal_my781ckp_899","secRes_0_targetOut","n7","targetIn"],
+      ["ui_modal_my781ckp_899","secRes_0_targetOut","n5","targetIn"]
     ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"hand","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Grand Magic Library"}},"p":{"hp":20,"g":4,"r":null,"h":["Librarian Helper","Librarian Sorter","Trainee Warrior"],"rs":["Knight"],"sy":["Librarian Helper","Librarian Sorter","Librarian Manager","Book of Book","Book of Book","Book of Energy","Book of Library","Book of Destruction"],"v":["Librarian Helper","Librarian Sorter"],"d":["Librarian Helper","Librarian Sorter","Librarian Manager","Librarian Patroller"]},"e":{"hp":25},"in":{"og":1,"ps":[0]}}
   }
 }

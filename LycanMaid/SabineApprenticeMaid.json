@@ -22,6 +22,7 @@
         {
           "id": "sec_search_2",
           "mode": "search",
+          "canSkip": true,
           "title": "Pick Card",
           "amountExpr": 1,
           "exactCount": true,
@@ -82,37 +83,17 @@
       "type": "Unique",
       "textDisplayOnly": true,
       "aura": {
-        "target": {
-          "select": "self",
-          "target_spec": {
-            "scope": {
-              "side": "self",
-              "kinds": [
-                "card"
-              ],
-              "zones": [
-                "board"
-              ]
-            },
-            "lane": {
-              "kind": "any"
-            },
-            "filter": {},
-            "pick": {
-              "policy": "all"
-            },
-            "order": {}
-          }
-        },
+        "target": "self",
         "atk": 0,
         "hp": 0,
         "subMode": "cost_tax",
+        "costTaxTargetMode": "zone",
+        "costTaxMode": "exact",
         "costTaxSide": "self",
         "costTaxZone": "battlefield",
-        "costTaxType": "unit",
+        "costTaxName": "Sabine Apprentice Maid",
         "costTaxArrivalFilter": "any",
-        "costTaxRegDelta": 2,
-        "costTaxGoldDelta": ""
+        "costTaxExactReg": 3
       },
       "text": "This card becomes a cost-3 card while it is on the battlefield.",
       "triggerHealScope": "self",
@@ -123,34 +104,32 @@
   "effect": "You can shuffle Lycan Maid unit with a cost of 5 or higher from your hand to the Deck, then draw a card. This card becomes a cost-3 card while it is on the battlefield.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "lvwk4t:1704",
+    "abilitiesHash": "1tkzjx:1609",
     "nodes": [
-      {"id":"event_my7lbakd_10042","kind":"event","data":{"abilityId":"sabine_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"You can shuffle Lycan Maid unit with a cost of 5 or higher from your hand to the Deck, then draw a card.","useRequirePin":true}},
-      {"id":"ui_modal_my7lbakd_10043","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_2","mode":"search","fromZone":"HAND","fromZones":["HAND"],"amountExpr":1,"countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
-      {"id":"action_my7lbake_10050","kind":"action","data":{"actionType":"draw","value":1,"destinationLane":"same_lane","batchArrival":"per_card"}},
-      {"id":"event_my7lbake_10052","kind":"event","data":{"abilityId":"sabine_unique_2","category":"Unique","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerMoveScope":"any","triggerMoveDirection":"any","triggerMoveSource":"any","text":"This card becomes a cost-3 card while it is on the battlefield."}},
-      {"id":"cond_compare_my7lch5i_10057","kind":"cond_compare","data":{"op":">=","right":"1"}},
-      {"id":"zone_read_my7lch5i_10058","kind":"zone_read","data":{"zone":"HAND","zones":["HAND"]}},
-      {"id":"filter_my7lch5i_10059","kind":"filter","data":{"filterOp":"stat","statValue":"5","statField":"base_cost"}},
-      {"id":"filter_my7lcp12_554","kind":"filter","data":{"filterOp":"type"}},
-      {"id":"filter_my7ldiff_10064","kind":"filter","data":{"filterOp":"group","group":"Lycan Maid"}},
-      {"id":"action_my7letnk_10067","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}},
-      {"id":"aura_my7ljvxm_10511","kind":"aura","data":{"subMode":"cost_tax","costTaxSide":"self","costTaxZone":"battlefield","costTaxType":"unit","costTaxArrivalFilter":"any","costTaxRegDelta":2}},
-      {"id":"target_select_my7lkb2b_10513","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}}
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"sabine_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"fromZone":"HAND","fromZones":["HAND"],"id":"sec_search_2","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none"}],"canSkip":true}},
+      {"id":"n2","kind":"action","data":{"actionType":"draw","value":1}},
+      {"id":"n3","kind":"event","data":{"category":"Unique","abilityId":"sabine_unique_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n4","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n5","kind":"zone_read","data":{"zone":"HAND","zones":["HAND"]}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"stat","statValue":"5","statField":"base_cost"}},
+      {"id":"n7","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"group","group":"Lycan Maid"}},
+      {"id":"n9","kind":"action","data":{"actionType":"move_zone","toZone":"DECK"}},
+      {"id":"n10","kind":"aura","data":{"subMode":"cost_tax","target":"self","costTaxTargetMode":"zone","costTaxMode":"exact","costTaxSide":"self","costTaxZone":"battlefield","costTaxName":"Sabine Apprentice Maid","costTaxArrivalFilter":"any","costTaxExactReg":3,"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}}
     ],
     "edges": [
-      {"from":"event_my7lbakd_10042","fp":"execOut","to":"ui_modal_my7lbakd_10043","tp":"execIn","exec":1},
-      {"from":"zone_read_my7lch5i_10058","fp":"varOut","to":"cond_compare_my7lch5i_10057","tp":"leftIn"},
-      {"from":"filter_my7lch5i_10059","fp":"filterOut","to":"zone_read_my7lch5i_10058","tp":"filterIn"},
-      {"from":"cond_compare_my7lch5i_10057","fp":"boolOut","to":"event_my7lbakd_10042","tp":"condIn"},
-      {"from":"filter_my7lcp12_554","fp":"filterOut","to":"filter_my7lch5i_10059","tp":"filterIn"},
-      {"from":"filter_my7ldiff_10064","fp":"filterOut","to":"filter_my7lcp12_554","tp":"filterIn"},
-      {"from":"filter_my7lch5i_10059","fp":"filterOut","to":"ui_modal_my7lbakd_10043","tp":"filterIn"},
-      {"from":"ui_modal_my7lbakd_10043","fp":"execOut","to":"action_my7letnk_10067","tp":"execIn","exec":1},
-      {"from":"ui_modal_my7lbakd_10043","fp":"targetOut","to":"action_my7letnk_10067","tp":"targetIn"},
-      {"from":"action_my7letnk_10067","fp":"execOut","to":"action_my7lbake_10050","tp":"execIn","exec":1},
-      {"from":"event_my7lbake_10052","fp":"execOut","to":"aura_my7ljvxm_10511","tp":"execIn","exec":1},
-      {"from":"target_select_my7lkb2b_10513","fp":"targetOut","to":"aura_my7ljvxm_10511","tp":"targetIn"}
+      ["n0","execOut","n1","execIn",1],
+      ["n5","varOut","n4","leftIn"],
+      ["n6","filterOut","n5","filterIn"],
+      ["n4","boolOut","n0","condIn"],
+      ["n7","filterOut","n6","filterIn"],
+      ["n8","filterOut","n7","filterIn"],
+      ["n6","filterOut","n1","filterIn"],
+      ["n1","execOut","n9","execIn",1],
+      ["n1","targetOut","n9","targetIn"],
+      ["n9","execOut","n2","execIn",1],
+      ["n3","execOut","n10","execIn",1]
     ]
   }
 }

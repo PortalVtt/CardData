@@ -47,5 +47,27 @@
       "text": "Cost(X): Move X enemy unused dice to the used dice zone. If the enemy has no unused dice, the enemy must declare PASS if possible."
     }
   ],
-  "effect": "Cost(X): Move X enemy unused dice to the used dice zone. If the enemy has no unused dice, the enemy must declare PASS if possible."
+  "effect": "Cost(X): Move X enemy unused dice to the used dice zone. If the enemy has no unused dice, the enemy must declare PASS if possible.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "rom186:559",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"instant_sleep_play_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sleep_x","mode":"pay","target":"any_enemy","costFilterMode":"none"}]}},
+      {"id":"n2","kind":"action","data":{"actionType":"recover_die","recoverMode":"spend_unused","value":"","player":"enemy","count":"X"}},
+      {"id":"n3","kind":"control_if","data":{"condition":"enemy_commander.unused_dice_count == 0"}},
+      {"id":"n4","kind":"cond_compare","data":{"left":"0","op":"==","right":"0"}},
+      {"id":"n5","kind":"board_data","data":{"field":"enemy_commander.unused_dice_count"}},
+      {"id":"n6","kind":"action","data":{"actionType":"force_pass"}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n1","execOut","n2","execIn",1],
+      ["n2","execOut","n3","execIn",1],
+      ["n4","boolOut","n3","condIn"],
+      ["n3","thenOut","n6","execIn",1],
+      ["n1","varOut","n2","valIn"],
+      ["n5","varOut","n4","leftIn"]
+    ]
+  }
 }

@@ -42,6 +42,7 @@
     {
       "id": "sukuna_arrival_2",
       "type": "Arrival",
+      "textDisplayOnly": true,
       "require": "target_count('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"provenance\",\"field\":\"deployed_from\",\"mode\":\"zone\",\"value\":\"scrapyard\"}]}') >= 1",
       "run": [
         {
@@ -49,27 +50,17 @@
           "target": "enemy_in_lane"
         }
       ],
-      "text": "If this card is deployed from SY, destroy an enemy card in this lane.",
-      "textDisplayOnly": true
+      "text": "If this card is deployed from SY, destroy an enemy card in this lane."
     },
     {
       "id": "sukuna_reaction_3",
       "type": "Reaction",
       "trigger": "Deploy",
-      "triggerFilterType": "unit",
-      "triggerFilter": {
-        "rules": [
-          {
-            "kind": "provenance",
-            "field": "deployed_from",
-            "mode": "zone",
-            "value": "scrapyard"
-          }
-        ]
-      },
       "flags": [
         "Repeat"
       ],
+      "no_prompt": true,
+      "textDisplayOnly": true,
       "run": [
         {
           "if": "target_count('json:{\"select\":\"all_enemies\",\"lane_filter\":[{\"kind\":\"same_lane\"}]}') >= 1",
@@ -89,9 +80,18 @@
           ]
         }
       ],
-      "no_prompt": true,
       "text": "Repeat: If another unit is deployed from SY, deal 2 damage to an enemy card in this lane. If this lane has no enemy cards, deal to an enemy commander instead.",
-      "textDisplayOnly": true
+      "triggerFilterType": "unit",
+      "triggerFilter": {
+        "rules": [
+          {
+            "kind": "provenance",
+            "field": "deployed_from",
+            "mode": "zone",
+            "value": "scrapyard"
+          }
+        ]
+      }
     }
   ],
   "effect": "If this card isn't deployed from SY, deploy a Dark Rising unit from your SY. If this card is deployed from SY, destroy an enemy card in this lane. Repeat: If another unit is deployed from SY, deal 2 damage to an enemy card in this lane. If this lane has no enemy cards, deal to an enemy commander instead.",

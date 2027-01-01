@@ -23,25 +23,6 @@
           "target_count('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"provenance\",\"field\":\"deployed_from\",\"mode\":\"zone\",\"value\":\"scrapyard\",\"negate\":true}]}') >= 1"
         ]
       },
-      "run": [
-        {
-          "action": "search",
-          "from_zone": "DECK",
-          "to_zone": "NONE",
-          "value": 1,
-          "search_pool": {
-            "group": "Dark Rising",
-            "type": "unit"
-          },
-          "filter": "!name_contains(target.name, source.name)"
-        },
-        {
-          "action": "move_zone",
-          "target": "searched_cards",
-          "to_zone": "HAND"
-        }
-      ],
-      "text": "If this card isn't deployed from SY, Overgold(1): add a Dark Rising unit that isn't Homurako from your Deck to your hand.",
       "ui_steps": [
         {
           "id": "sec_search_6",
@@ -56,17 +37,7 @@
             "expr": "!name_contains(target.name, source.name)"
           }
         }
-      ]
-    },
-    {
-      "id": "homurako_arrival_2",
-      "type": "Arrival",
-      "textDisplayOnly": true,
-      "pay": {
-        "cost": 1,
-        "forced": true
-      },
-      "require": "target_count('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"provenance\",\"field\":\"deployed_from\",\"mode\":\"zone\",\"value\":\"scrapyard\"}]}') >= 1",
+      ],
       "run": [
         {
           "action": "search",
@@ -77,7 +48,6 @@
             "group": "Dark Rising",
             "type": "unit"
           },
-          "step_id": "sec_myc3x2r7_1_ign",
           "filter": "!name_contains(target.name, source.name)"
         },
         {
@@ -86,7 +56,17 @@
           "to_zone": "HAND"
         }
       ],
-      "text": "If this card is deployed from SY, Cost(1): add a Dark Rising unit that isn't Homurako from your Deck to your hand.",
+      "text": "If this card isn't deployed from SY, Overgold(1): add a Dark Rising unit that isn't Homurako from your Deck to your hand."
+    },
+    {
+      "id": "homurako_arrival_2",
+      "type": "Arrival",
+      "textDisplayOnly": true,
+      "pay": {
+        "cost": 1,
+        "forced": true
+      },
+      "require": "target_count('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"provenance\",\"field\":\"deployed_from\",\"mode\":\"zone\",\"value\":\"scrapyard\"}]}') >= 1",
       "ui_steps": [
         {
           "id": "ui_modal_myc3wtme_5251",
@@ -113,12 +93,43 @@
             }
           ]
         }
-      ]
+      ],
+      "run": [
+        {
+          "action": "search",
+          "from_zone": "DECK",
+          "to_zone": "NONE",
+          "value": 1,
+          "search_pool": {
+            "group": "Dark Rising",
+            "type": "unit"
+          },
+          "step_id": "sec_myc3x2r7_1_ign",
+          "filter": "!name_contains(target.name, source.name)"
+        },
+        {
+          "action": "move_zone",
+          "target": "searched_cards",
+          "to_zone": "HAND"
+        }
+      ],
+      "text": "If this card is deployed from SY, Cost(1): add a Dark Rising unit that isn't Homurako from your Deck to your hand."
     },
     {
       "id": "homurako_reaction_3",
       "type": "Reaction",
       "trigger": "Deploy",
+      "no_prompt": true,
+      "textDisplayOnly": true,
+      "can_skip": false,
+      "run": [
+        {
+          "action": "draw",
+          "player": "self",
+          "value": 1
+        }
+      ],
+      "text": "If another unit is deployed from SY, draw a card.",
       "triggerFilterType": "unit",
       "triggerFilter": {
         "rules": [
@@ -129,18 +140,7 @@
             "value": "scrapyard"
           }
         ]
-      },
-      "can_skip": false,
-      "run": [
-        {
-          "action": "draw",
-          "player": "self",
-          "value": 1
-        }
-      ],
-      "no_prompt": true,
-      "text": "If another unit is deployed from SY, draw a card.",
-      "textDisplayOnly": true
+      }
     }
   ],
   "effect": "If this card isn't deployed from SY, Overgold(1): add a Dark Rising unit that isn't Homurako from your Deck to your hand. If this card is deployed from SY, Cost(1): add a Dark Rising unit that isn't Homurako from your Deck to your hand. If another unit is deployed from SY, draw a card.",

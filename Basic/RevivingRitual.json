@@ -16,11 +16,12 @@
     {
       "id": "reviving_ritual_play_1",
       "type": "Play",
+      "textDisplayOnly": true,
       "pay": {
         "cost": "X",
         "forced": true
       },
-      "require": "zone_extract('self', 'SCRAPYARD', 'count', 'type=unit') >= 1",
+      "require": "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22type%22%3A%22unit%22%2C%22rules%22%3A%5B%7B%22kind%22%3A%22stat%22%2C%22field%22%3A%22atk%22%2C%22op%22%3A%22%3C%3D%22%2C%22value%22%3A%22commander.unused_dice_count%20-%201%22%7D%5D%7D') >= 1",
       "ui_steps": [
         {
           "id": "ui_modal_myc4s059_7043",
@@ -67,21 +68,23 @@
           "on_full": "void"
         }
       ],
-      "text": "Cost(X): Deploy a unit that costs X from your SY.",
-      "textDisplayOnly": true
+      "text": "Cost(X): Deploy a unit that costs X from your SY."
     }
   ],
   "effect": "Cost(X): Deploy a unit that costs X from your SY.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "4nlqfh:817",
+    "abilitiesHash": "q0onrd:1015",
     "nodes": [
       {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"reviving_ritual_play_1","useRequirePin":true}},
       {"id":"n1","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
       {"id":"n2","kind":"zone_read"},
       {"id":"n3","kind":"action","data":{"actionType":"deploy","toZone":"BATTLEFIELD","onFull":"void","target":"searched_cards"}},
       {"id":"n4","kind":"filter","data":{"filterOp":"type"}},
-      {"id":"ui_modal_myc4s059_7043","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myc4s3wj_0_7bi","mode":"pay"},{"amountExpr":1,"fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"filterType":"unit","maxCost":"X","id":"sec_myc4s63a_1_0gv","mode":"search","costFilterMode":"max"}]}}
+      {"id":"ui_modal_myc4s059_7043","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myc4s3wj_0_7bi","mode":"pay"},{"amountExpr":1,"fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"filterType":"unit","maxCost":"X","id":"sec_myc4s63a_1_0gv","mode":"search","costFilterMode":"max"}]}},
+      {"id":"n5","kind":"board_data","data":{"field":"commander.unused_dice_count"}},
+      {"id":"n6","kind":"filter","data":{"filterOp":"stat","statOp":"<="}},
+      {"id":"n7","kind":"math_expr","data":{"mathOp":"sub","valB":"1"}}
     ],
     "edges": [
       ["n1","boolOut","n0","condIn"],
@@ -89,7 +92,10 @@
       ["n4","filterOut","n2","filterIn"],
       ["n0","execOut","ui_modal_myc4s059_7043","execIn",1],
       ["ui_modal_myc4s059_7043","execOut","n3","execIn",1],
-      ["ui_modal_myc4s059_7043","secRes_1_targetOut","n3","targetIn"]
+      ["ui_modal_myc4s059_7043","secRes_1_targetOut","n3","targetIn"],
+      ["n5","varOut","n7","valIn1"],
+      ["n7","varOut","n6","valIn"],
+      ["n6","filterOut","n4","filterIn"]
     ]
   },
   "testSuite": {

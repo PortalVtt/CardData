@@ -16,6 +16,7 @@
     {
       "id": "kurono_arrival_1",
       "type": "Arrival",
+      "textDisplayOnly": true,
       "require": "target_count('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"provenance\",\"field\":\"deployed_from\",\"mode\":\"zone\",\"value\":\"scrapyard\",\"negate\":true}]}') >= 1",
       "run": [
         {
@@ -24,12 +25,12 @@
           "status": "Sentry"
         }
       ],
-      "text": "If this card isn't deployed from SY, gain Sentry",
-      "textDisplayOnly": true
+      "text": "If this card isn't deployed from SY, gain Sentry (Arrival) If this card is deployed from SY, Card(1): add a Dark Rising card from your SY to your hand."
     },
     {
       "id": "kurono_arrival_2",
       "type": "Arrival",
+      "textDisplayOnly": true,
       "pay": {
         "discard": 1,
         "forced": true
@@ -77,13 +78,26 @@
           "to_zone": "HAND"
         }
       ],
-      "text": "If this card is deployed from SY, Card(1): add a Dark Rising card from your SY to your hand.",
-      "textDisplayOnly": true
+      "text": "If this card is deployed from SY, Card(1): add a Dark Rising card from your SY to your hand."
     },
     {
       "id": "kurono_demise_3",
       "type": "Demise",
       "textDisplayOnly": true,
+      "ui_steps": [
+        {
+          "id": "sec_search_13",
+          "mode": "search",
+          "title": "Pick Card",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "SCRAPYARD",
+          "searchPool": {
+            "type": "unit",
+            "maxCost": 2
+          }
+        }
+      ],
       "run": [
         {
           "action": "search",
@@ -102,23 +116,10 @@
           "soft_deploy": false
         }
       ],
-      "text": "Deploy a unit that costs 2 or less from your SY.",
-      "ui_steps": [
-        {
-          "id": "sec_search_13",
-          "mode": "search",
-          "title": "Pick Card",
-          "amountExpr": 1,
-          "exactCount": true,
-          "fromZone": "SCRAPYARD",
-          "searchPool": {
-            "type": "unit",
-            "maxCost": 2
-          }
-        }
-      ]
+      "text": "Deploy a unit that costs 2 or less from your SY."
     }
   ],
+  "effect": "If this card isn't deployed from SY, gain Sentry (Arrival) If this card is deployed from SY, Card(1): add a Dark Rising card from your SY to your hand. Deploy a unit that costs 2 or less from your SY.",
   "builderGraph": {
     "version": 2,
     "abilitiesHash": "ksyzqq:2113",

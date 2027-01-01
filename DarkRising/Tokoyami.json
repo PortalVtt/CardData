@@ -18,6 +18,27 @@
       "type": "Arrival",
       "textDisplayOnly": true,
       "require": "target_count('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"provenance\",\"field\":\"deployed_from\",\"mode\":\"zone\",\"value\":\"scrapyard\",\"negate\":true}]}') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_search_4",
+          "mode": "search",
+          "title": "Pick Card",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "DECK",
+          "searchPool": {
+            "group": "Dark Rising",
+            "rules": [
+              {
+                "kind": "stat",
+                "field": "cost",
+                "op": "<=",
+                "value": 3
+              }
+            ]
+          }
+        }
+      ],
       "run": [
         {
           "action": "search",
@@ -48,32 +69,12 @@
           "soft_deploy": false
         }
       ],
-      "text": "If this card isn't deployed from SY, send a Dark Rising with a cost of 3 or less from your Deck to your SY, then deploy it.",
-      "ui_steps": [
-        {
-          "id": "sec_search_4",
-          "mode": "search",
-          "title": "Pick Card",
-          "amountExpr": 1,
-          "exactCount": true,
-          "fromZone": "DECK",
-          "searchPool": {
-            "group": "Dark Rising",
-            "rules": [
-              {
-                "kind": "stat",
-                "field": "cost",
-                "op": "<=",
-                "value": 3
-              }
-            ]
-          }
-        }
-      ]
+      "text": "If this card isn't deployed from SY, send a Dark Rising with a cost of 3 or less from your Deck to your SY, then deploy it."
     },
     {
       "id": "tokoyami_arrival_2",
       "type": "Arrival",
+      "textDisplayOnly": true,
       "require": "target_count('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"provenance\",\"field\":\"deployed_from\",\"mode\":\"zone\",\"value\":\"scrapyard\"}]}') >= 1",
       "run": [
         {
@@ -84,25 +85,14 @@
           "permanent": true
         }
       ],
-      "text": "If this card is deployed from SY, gain +3/+2 (Reaction) If another allied unit is deployed from SY, give it +0/+1 and Sentry",
-      "textDisplayOnly": true
+      "text": "If this card is deployed from SY, gain +3/+2 (Reaction) If another allied unit is deployed from SY, give it +0/+1 and Sentry"
     },
     {
       "id": "tokoyami_reaction_3",
       "type": "Reaction",
       "trigger": "Deploy",
-      "triggerFilterType": "unit",
-      "triggerFilterSide": "ally",
-      "triggerFilter": {
-        "rules": [
-          {
-            "kind": "provenance",
-            "field": "deployed_from",
-            "mode": "zone",
-            "value": "scrapyard"
-          }
-        ]
-      },
+      "no_prompt": true,
+      "textDisplayOnly": true,
       "can_skip": false,
       "run": [
         {
@@ -118,9 +108,19 @@
           "status": "Sentry"
         }
       ],
-      "no_prompt": true,
       "text": "If another allied unit is deployed from SY, give it +0/+1 and Sentry",
-      "textDisplayOnly": true
+      "triggerFilterType": "unit",
+      "triggerFilterSide": "ally",
+      "triggerFilter": {
+        "rules": [
+          {
+            "kind": "provenance",
+            "field": "deployed_from",
+            "mode": "zone",
+            "value": "scrapyard"
+          }
+        ]
+      }
     }
   ],
   "effect": "If this card isn't deployed from SY, send a Dark Rising with a cost of 3 or less from your Deck to your SY, then deploy it. If this card is deployed from SY, gain +3/+2 (Reaction) If another allied unit is deployed from SY, give it +0/+1 and Sentry",

@@ -41,6 +41,7 @@
     {
       "id": "mei_arrival_2",
       "type": "Arrival",
+      "textDisplayOnly": true,
       "require": "target_count('json:{\"select\":\"self\",\"target_spec\":{\"scope\":{\"side\":\"self\",\"kinds\":[\"card\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"rules\":[{\"kind\":\"provenance\",\"field\":\"deployed_from\",\"mode\":\"zone\",\"value\":\"scrapyard\"}]}') >= 1",
       "run": [
         {
@@ -49,12 +50,12 @@
           "value": 2
         }
       ],
-      "text": "If this card is deployed from SY, deal 2 damage to an enemy card in this lane.",
-      "textDisplayOnly": true
+      "text": "If this card is deployed from SY, deal 2 damage to an enemy card in this lane."
     },
     {
       "id": "mei_action_3",
       "type": "Action",
+      "textDisplayOnly": true,
       "pay": {
         "cost": "X",
         "forced": true,
@@ -63,7 +64,8 @@
       "require": {
         "all": [
           "commander.unused_dice_count >= 2",
-          "commander.unused_gold_count >= 1"
+          "commander.unused_gold_count >= 1",
+          "zone_extract('self', 'SCRAPYARD', 'count', 'pool=__POOL_URL:%7B%22rules%22%3A%5B%7B%22kind%22%3A%22stat%22%2C%22field%22%3A%22regular_cost%22%2C%22op%22%3A%22%3C%3D%22%2C%22value%22%3A%22commander.unused_dice_count%20-%201%22%7D%5D%7D') >= 1"
         ]
       },
       "ui_steps": [
@@ -117,14 +119,13 @@
           "soft_deploy": false
         }
       ],
-      "text": "Cost(X),Gold(1): Deploy a unit that costs X from your SY.",
-      "textDisplayOnly": true
+      "text": "Cost(X),Gold(1): Deploy a unit that costs X from your SY."
     }
   ],
   "effect": "If this card isn't deployed from SY, deploy a unit that costs 1 from your SY. If this card is deployed from SY, deal 2 damage to an enemy card in this lane. Cost(X),Gold(1): Deploy a unit that costs X from your SY.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1u5d88:2169",
+    "abilitiesHash": "zrnobj:2413",
     "nodes": [
       {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"mei_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
       {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"exactCost":"1","id":"sec_search_4","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"exact"}]}},
@@ -147,7 +148,11 @@
       {"id":"n17","kind":"board_data","data":{"field":"commander.unused_dice_count"}},
       {"id":"n18","kind":"cond_compare","data":{"op":">=","right":"1"}},
       {"id":"n19","kind":"board_data","data":{"field":"commander.unused_gold_count"}},
-      {"id":"n20","kind":"cond_logic","data":{"logicOp":"all"}}
+      {"id":"n20","kind":"cond_logic","data":{"logicOp":"all","pinCount":3}},
+      {"id":"n21","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n22","kind":"zone_read","data":{"zones":["SCRAPYARD"]}},
+      {"id":"n23","kind":"filter","data":{"filterOp":"stat","statField":"regular_cost","statOp":"<="}},
+      {"id":"n24","kind":"math_expr","data":{"mathOp":"sub","valB":"1"}}
     ],
     "edges": [
       ["n0","execOut","n1","execIn",1],
@@ -169,7 +174,12 @@
       ["n19","varOut","n18","leftIn"],
       ["n16","boolOut","n20","condIn1"],
       ["n18","boolOut","n20","condIn2"],
-      ["n20","boolOut","n7","condIn"]
+      ["n20","boolOut","n7","condIn"],
+      ["n22","varOut","n21","leftIn"],
+      ["n21","boolOut","n20","condIn3"],
+      ["n23","filterOut","n22","filterIn"],
+      ["n17","varOut","n24","valIn1"],
+      ["n24","varOut","n23","valIn"]
     ]
   },
   "testSuite": {

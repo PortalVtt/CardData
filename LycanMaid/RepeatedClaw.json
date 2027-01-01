@@ -15,7 +15,7 @@
       "textDisplayOnly": true,
       "require": {
         "all": [
-          "get_card_var(\"flag\") == 0",
+          "get_card_var(\"used\") == 0",
           "zone_extract('self', 'BATTLEFIELD', 'count', 'type=unit') >= 1"
         ]
       },
@@ -103,7 +103,7 @@
             {
               "action": "set_var",
               "varScope": "self_card",
-              "varName": "flag",
+              "varName": "used",
               "varOp": "set",
               "value": 1
             }
@@ -114,8 +114,9 @@
     },
     {
       "id": "repeated_claw_play_1",
-      "type": "Unique",
+      "type": "System",
       "trigger": "EndOfTurn",
+      "hidden": true,
       "textDisplayOnly": true,
       "zone_move": {
         "from": "Hand"
@@ -124,59 +125,62 @@
         {
           "action": "set_var",
           "varScope": "self_card",
-          "varName": "flag",
+          "varName": "used",
           "varOp": "set",
           "value": 0
         }
-      ],
-      "text": "Hand: At the end of your turn, set_var this card."
+      ]
     }
   ],
   "effect": "Target an allied unit, deal damage to an enemy card in the same lane equal to the target's cost. If the target is cost-3 card, you can add this card to your hand instead of sending it to SY, but you can't use this card again for the rest of this turn.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "10sz1s5:1673",
+    "abilitiesHash": "lf1uq4:1628",
     "nodes": [
-      {"id":"event_mxgt0npa_65826","kind":"event","data":{"category":"Play","text":"Target an allied unit, deal damage to an enemy card in the same lane equal to the target's cost. If the target is cost-3 card, you can add this card to your hand instead of sending it to SY, but you can't use this card again for the rest of this turn.","abilityId":"repeated_claw_play_1"}},
-      {"id":"snapshot_data_mxgt0npa_65827","kind":"snapshot_data","data":{"snapshotKey":"rc_cost","snapshotMode":"target_stats","metric":"cost"}},
-      {"id":"action_mxgt0npa_65829","kind":"action","data":{"actionType":"damage","target":"any_enemy","batchArrival":"per_card","targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"lane":{"kind":"relative_slots"},"pick":{"policy":"player","count":1}}}},
-      {"id":"cond_compare_my7kutuc_9434","kind":"cond_compare","data":{"op":">=","right":"1"}},
-      {"id":"zone_read_my7kutuc_9435","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
-      {"id":"filter_my7kutuc_9436","kind":"filter","data":{"filterOp":"type"}},
-      {"id":"ui_modal_my7kv6r3_9440","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my7kv9mm_0_dcb","mode":"target","target":"any_ally","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"player","count":1}}}]}},
-      {"id":"target_select_my7kwkv5_9446","kind":"target_select","data":{"targetSpec":{"scope":{"side":"enemy","kinds":["unit"]},"pick":{"policy":"all"}}}},
-      {"id":"lane_filter_my7kws65_9448","kind":"lane_filter","data":{"laneUiMode":"relative"}},
-      {"id":"control_if_my7kxz67_9509","kind":"control_if"},
-      {"id":"cond_compare_my7ky3cf_9511","kind":"cond_compare","data":{"op":"==","right":"3"}},
-      {"id":"action_my7kyf75_9514","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}},
-      {"id":"action_my7l86te_9950","kind":"action","data":{"actionType":"set_var"}},
-      {"id":"var_read_my7l8sfv_9952","kind":"var_read","data":{"varScope":"self_card"}},
-      {"id":"cond_compare_my7l908d_9953","kind":"cond_compare","data":{"op":"==","right":"0"}},
-      {"id":"cond_logic_my7l98r7_9955","kind":"cond_logic","data":{"logicOp":"all"}},
-      {"id":"event_my7la8ox_230","kind":"event","data":{"category":"Unique","trigger":"EndOfTurn","fromZone":"Hand","abilityId":"repeated_claw_play_1","triggerTurnOwner":"any"}},
-      {"id":"action_my7lar6b_9963","kind":"action","data":{"actionType":"set_var","value":"0"}}
+      {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"repeated_claw_play_1"}},
+      {"id":"n1","kind":"snapshot_data","data":{"snapshotKey":"rc_cost","snapshotMode":"target_stats","metric":"cost"}},
+      {"id":"n2","kind":"action","data":{"actionType":"damage","target":"any_enemy","targetSpec":{"scope":{"side":"enemy","kinds":["unit","building"]},"lane":{"kind":"relative_slots"},"pick":{"policy":"player","count":1}}}},
+      {"id":"n3","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n4","kind":"zone_read","data":{"zone":"BATTLEFIELD","zones":["BATTLEFIELD"]}},
+      {"id":"n5","kind":"filter","data":{"filterOp":"type"}},
+      {"id":"n6","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_my7kv9mm_0_dcb","mode":"target","target":"any_ally","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"ally","kinds":["unit"]},"pick":{"policy":"player","count":1}}}]}},
+      {"id":"n7","kind":"target_select","data":{"targetSpec":{"scope":{"side":"enemy","kinds":["unit"]},"pick":{"policy":"all"}}}},
+      {"id":"n8","kind":"lane_filter","data":{"laneUiMode":"relative"}},
+      {"id":"n9","kind":"control_if"},
+      {"id":"n10","kind":"cond_compare","data":{"op":"==","right":"3"}},
+      {"id":"n11","kind":"action","data":{"actionType":"move_zone","toZone":"HAND"}},
+      {"id":"n12","kind":"action","data":{"actionType":"set_var","varName":"used"}},
+      {"id":"n13","kind":"var_read","data":{"varScope":"self_card","varName":"used"}},
+      {"id":"n14","kind":"cond_compare","data":{"op":"==","right":"0"}},
+      {"id":"n15","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"n16","kind":"event","data":{"category":"System","trigger":"EndOfTurn","fromZone":"Hand","text":"Hand: At the end of your turn, set_var this card.","abilityId":"repeated_claw_play_1","triggerTurnOwner":"any","hidden":true}},
+      {"id":"n17","kind":"action","data":{"actionType":"set_var","varName":"used","value":"0"}}
     ],
     "edges": [
-      {"from":"snapshot_data_mxgt0npa_65827","fp":"execOut","to":"action_mxgt0npa_65829","tp":"execIn","exec":1},
-      {"from":"zone_read_my7kutuc_9435","fp":"varOut","to":"cond_compare_my7kutuc_9434","tp":"leftIn"},
-      {"from":"filter_my7kutuc_9436","fp":"filterOut","to":"zone_read_my7kutuc_9435","tp":"filterIn"},
-      {"from":"ui_modal_my7kv6r3_9440","fp":"targetOut","to":"snapshot_data_mxgt0npa_65827","tp":"targetIn"},
-      {"from":"ui_modal_my7kv6r3_9440","fp":"execOut","to":"snapshot_data_mxgt0npa_65827","tp":"execIn","exec":1},
-      {"from":"snapshot_data_mxgt0npa_65827","fp":"valOut","to":"action_mxgt0npa_65829","tp":"valIn"},
-      {"from":"target_select_my7kwkv5_9446","fp":"targetOut","to":"action_mxgt0npa_65829","tp":"targetIn"},
-      {"from":"lane_filter_my7kws65_9448","fp":"laneOut","to":"target_select_my7kwkv5_9446","tp":"laneIn"},
-      {"from":"ui_modal_my7kv6r3_9440","fp":"targetOut","to":"lane_filter_my7kws65_9448","tp":"anchorIn"},
-      {"from":"action_mxgt0npa_65829","fp":"execOut","to":"control_if_my7kxz67_9509","tp":"execIn","exec":1},
-      {"from":"cond_compare_my7ky3cf_9511","fp":"boolOut","to":"control_if_my7kxz67_9509","tp":"condIn"},
-      {"from":"snapshot_data_mxgt0npa_65827","fp":"valOut","to":"cond_compare_my7ky3cf_9511","tp":"leftIn"},
-      {"from":"control_if_my7kxz67_9509","fp":"thenOut","to":"action_my7kyf75_9514","tp":"execIn","exec":1},
-      {"from":"action_my7kyf75_9514","fp":"execOut","to":"action_my7l86te_9950","tp":"execIn","exec":1},
-      {"from":"var_read_my7l8sfv_9952","fp":"varOut","to":"cond_compare_my7l908d_9953","tp":"leftIn"},
-      {"from":"cond_compare_my7l908d_9953","fp":"boolOut","to":"cond_logic_my7l98r7_9955","tp":"condIn1"},
-      {"from":"cond_compare_my7kutuc_9434","fp":"boolOut","to":"cond_logic_my7l98r7_9955","tp":"condIn2"},
-      {"from":"cond_logic_my7l98r7_9955","fp":"boolOut","to":"event_mxgt0npa_65826","tp":"condIn"},
-      {"from":"event_mxgt0npa_65826","fp":"execOut","to":"ui_modal_my7kv6r3_9440","tp":"execIn","exec":1},
-      {"from":"event_my7la8ox_230","fp":"execOut","to":"action_my7lar6b_9963","tp":"execIn","exec":1}
+      ["n1","execOut","n2","execIn",1],
+      ["n4","varOut","n3","leftIn"],
+      ["n5","filterOut","n4","filterIn"],
+      ["n6","targetOut","n1","targetIn"],
+      ["n6","execOut","n1","execIn",1],
+      ["n1","valOut","n2","valIn"],
+      ["n7","targetOut","n2","targetIn"],
+      ["n8","laneOut","n7","laneIn"],
+      ["n6","targetOut","n8","anchorIn"],
+      ["n2","execOut","n9","execIn",1],
+      ["n10","boolOut","n9","condIn"],
+      ["n1","valOut","n10","leftIn"],
+      ["n9","thenOut","n11","execIn",1],
+      ["n11","execOut","n12","execIn",1],
+      ["n13","varOut","n14","leftIn"],
+      ["n14","boolOut","n15","condIn1"],
+      ["n3","boolOut","n15","condIn2"],
+      ["n15","boolOut","n0","condIn"],
+      ["n0","execOut","n6","execIn",1],
+      ["n16","execOut","n17","execIn",1]
     ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"hand","l":{"1":{"p":"History Eater","e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Sabine Apprentice Maid"}},"p":{"hp":20,"g":4,"h":["Sabine Apprentice Maid","Amanda Chef Maid","Trainee Warrior"],"rs":["Knight"],"sy":["Trainee Warrior","Berserker"],"d":["Sabine Apprentice Maid","Amanda Chef Maid","Agnes Keeper Maid","Isolde Head Maid"]},"e":{"hp":25},"in":{"og":1}}
   }
 }
