@@ -19,22 +19,43 @@
     {
       "id": "plg_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "action": "buff",
-          "target": "all_allies",
+          "target": {
+            "select": "all_allies",
+            "where": "target.type == 'UNIT' and target.instanceId != source.instanceId",
+            "target_spec": {
+              "scope": {
+                "side": "ally",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
+              },
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            }
+          },
           "atk": 0,
           "hp": 1,
           "permanent": true
         }
       ],
-      "text": "All other allied units gain +0/+1 (Passive) Whenever this card is moved by Sentry effect, gain 1 attack."
+      "text": "All other allied units gain +0/+1 (Passive) Whenever this card is moved by Sentry effect, gain 1 attack.",
+      "textDisplayOnly": true
     },
     {
       "id": "plg_passive_2",
       "type": "Passive",
-      "textDisplayOnly": true,
       "aura": {
         "target": "self",
         "atk": 0,
@@ -43,160 +64,324 @@
         "damageModKind": "reduce_strike",
         "damageModValue": 2
       },
-      "text": "Take 2 less damage from strikes."
+      "text": "Take 2 less damage from strikes.",
+      "textDisplayOnly": true
     },
     {
-      "id": "plg_demise_3",
-      "type": "Demise",
-      "textDisplayOnly": true,
+      "id": "plg_passive_2",
+      "type": "Passive",
+      "trigger": "LaneMoved",
+      "triggerMoveScope": "self",
+      "triggerMoveSource": "sentry",
       "run": [
         {
-          "action": "search",
-          "from_zone": "VOID",
-          "to_zone": "NONE",
-          "value": 1,
-          "search_pool": {
-            "name": "Knight"
-          }
-        },
-        {
-          "action": "move_zone",
-          "target": "searched_cards",
-          "to_zone": "HAND"
+          "action": "modify_attacks",
+          "target": "triggered_card",
+          "attack_op": "add",
+          "value": 1
         }
       ],
-      "text": "Add a Knight from your Void to your hand."
+      "text": "Whenever this card is moved by Sentry effect, gain 1 attack.",
+      "textDisplayOnly": true
+    },
+    {
+      "id": "pbg_demise_4",
+      "type": "Demise",
+      "require": "zone_extract('self', 'VOID', 'count', 'name_exact=Knight') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_my4q4bgp_0_in5",
+          "mode": "search",
+          "amountExpr": 1,
+          "exactCount": true,
+          "fromZone": "VOID",
+          "searchPool": {
+            "cardNames": [
+              "Knight"
+            ]
+          }
+        }
+      ],
+      "text": "Add a Knight from your Void to your hand.",
+      "textDisplayOnly": true
     }
   ],
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "10a4r5r:719",
+    "abilitiesHash": "1l0q0ae:1341",
     "nodes": [
       {
-        "id": "event_mxgtebv5_2107",
+        "id": "event_my4v0c0i_1831",
         "kind": "event",
-        "x": 32,
-        "y": 128,
         "data": {
-          "abilityId": "plg_arrival_1",
           "category": "Arrival",
-          "text": "(Arrival) All other allied units gain +0/+1"
+          "text": "All other allied units gain +0/+1 (Passive) Whenever this card is moved by Sentry effect, gain 1 attack.",
+          "abilityId": "plg_arrival_1",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any"
         }
       },
       {
-        "id": "action_mxgtebv6_2108",
+        "id": "action_my4v0c0i_1832",
         "kind": "action",
-        "x": 416,
-        "y": 32,
         "data": {
           "actionType": "buff",
           "target": "all_allies",
           "atk": 0,
           "hp": 1,
-          "stealMode": "hand_random",
+          "destinationLane": "same_lane",
           "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
         }
       },
       {
-        "id": "event_mxgtebv6_2110",
+        "id": "event_my4v0c0i_1834",
         "kind": "event",
-        "x": 32,
-        "y": 560,
         "data": {
-          "abilityId": "plg_passive_2",
           "category": "Passive",
-          "text": "(Passive) Take 2 less damage from strikes."
+          "text": "Take 2 less damage from strikes.",
+          "abilityId": "plg_passive_2",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "self",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "effect"
         }
       },
       {
-        "id": "aura_mxgtebv6_2111",
+        "id": "aura_my4v0c0i_1835",
         "kind": "aura",
-        "x": 416,
-        "y": 512,
         "data": {
           "subMode": "damage_mod",
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
           "damageModKind": "reduce_strike",
-          "damageModValue": 2
+          "damageModValue": 2,
+          "exactStatMode": "always_atk",
+          "lockedAtk": 0,
+          "statGainSource": "atk",
+          "statGainOp": "add_bonus",
+          "contextEffectFilter": "all",
+          "contextAbilityCategory": "all",
+          "contextModOp": "add",
+          "contextModValue": 1,
+          "costTaxSide": "enemy",
+          "costTaxZone": "hand",
+          "costTaxArrivalFilter": "any",
+          "costTaxRegDelta": 1,
+          "costTaxGoldDelta": 0,
+          "replaceEvent": "send_to_sy",
+          "replaceOutcome": "to_hand",
+          "restrictSide": "self",
+          "restrictAction": "play_or_deploy",
+          "value": 1
         }
       },
       {
-        "id": "event_mxgtebv6_2113",
+        "id": "target_select_my4v2z3z_1855",
+        "kind": "target_select",
+        "data": {
+          "targetSpec": {
+            "scope": {
+              "side": "ally",
+              "kinds": [
+                "unit"
+              ]
+            },
+            "pick": {
+              "policy": "all"
+            }
+          }
+        }
+      },
+      {
+        "id": "filter_my4v55ue_1859",
+        "kind": "filter",
+        "data": {
+          "filterOp": "exclude"
+        }
+      },
+      {
+        "id": "event_my4v7j2x_5",
         "kind": "event",
-        "x": 32,
-        "y": 960,
         "data": {
-          "abilityId": "plg_demise_3",
+          "category": "Passive",
+          "trigger": "LaneMoved",
+          "text": "Whenever this card is moved by Sentry effect, gain 1 attack.",
+          "abilityId": "plg_passive_2",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "self",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "sentry"
+        }
+      },
+      {
+        "id": "action_my4v8e4h_1864",
+        "kind": "action",
+        "data": {
+          "actionType": "modify_attacks",
+          "value": "1"
+        }
+      },
+      {
+        "id": "event_my4v9q2y_1881",
+        "kind": "event",
+        "data": {
           "category": "Demise",
-          "text": "(Demise) Add a Knight from your Void to your hand."
+          "text": "Add a Knight from your Void to your hand.",
+          "abilityId": "pbg_demise_4",
+          "triggerIgniteMode": "while_ignited",
+          "triggerIgniteScope": "any",
+          "triggerMinCount": 3,
+          "triggerOwnerScope": "any",
+          "triggerDestroyLaneScope": "any",
+          "triggerMoveScope": "any",
+          "triggerMoveDirection": "any",
+          "triggerMoveSource": "any",
+          "useRequirePin": true
         }
       },
       {
-        "id": "action_mxgtebv6_2114",
-        "kind": "action",
-        "x": 416,
-        "y": 896,
+        "id": "cond_compare_my4v9q2z_1882",
+        "kind": "cond_compare",
         "data": {
-          "actionType": "search",
-          "value": 1,
-          "fromZone": "VOID",
-          "stealMode": "hand_random",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "poolNameContains": "Knight",
-          "recoverMode": "recover_used"
+          "op": ">=",
+          "right": "1"
         }
       },
       {
-        "id": "action_mxgtebv6_2116",
-        "kind": "action",
-        "x": 800,
-        "y": 896,
+        "id": "zone_read_my4v9q2z_1883",
+        "kind": "zone_read",
         "data": {
-          "actionType": "move_zone",
-          "fromZone": "VOID"
+          "zone": "VOID",
+          "zones": [
+            "VOID"
+          ]
+        }
+      },
+      {
+        "id": "filter_my4v9q2z_1884",
+        "kind": "filter",
+        "data": {
+          "filterOp": "name",
+          "nameMode": "name_exact",
+          "nameText": "Knight"
+        }
+      },
+      {
+        "id": "ui_modal_my4v9q2z_1885",
+        "kind": "ui_modal",
+        "data": {
+          "modalAction": "open",
+          "sections": [
+            {
+              "amountExpr": 1,
+              "fromZone": "VOID",
+              "fromZones": [
+                "VOID"
+              ],
+              "id": "sec_my4q4bgp_0_in5",
+              "mode": "search"
+            }
+          ]
         }
       }
     ],
     "edges": [
       {
-        "from": "event_mxgtebv5_2107",
+        "from": "event_my4v0c0i_1831",
         "fp": "execOut",
-        "to": "action_mxgtebv6_2108",
+        "to": "action_my4v0c0i_1832",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgtebv6_2110",
+        "from": "event_my4v0c0i_1834",
         "fp": "execOut",
-        "to": "aura_mxgtebv6_2111",
+        "to": "aura_my4v0c0i_1835",
         "tp": "execIn",
         "exec": 1
       },
       {
-        "from": "event_mxgtebv6_2113",
-        "fp": "execOut",
-        "to": "action_mxgtebv6_2114",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtebv6_2114",
-        "fp": "execOut",
-        "to": "action_mxgtebv6_2116",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxgtebv6_2114",
+        "from": "target_select_my4v2z3z_1855",
         "fp": "targetOut",
-        "to": "action_mxgtebv6_2116",
+        "to": "filter_my4v55ue_1859",
+        "tp": "targetIn"
+      },
+      {
+        "from": "filter_my4v55ue_1859",
+        "fp": "targetOut",
+        "to": "action_my4v0c0i_1832",
+        "tp": "targetIn"
+      },
+      {
+        "from": "event_my4v7j2x_5",
+        "fp": "execOut",
+        "to": "action_my4v8e4h_1864",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "cond_compare_my4v9q2z_1882",
+        "fp": "boolOut",
+        "to": "event_my4v9q2y_1881",
+        "tp": "condIn"
+      },
+      {
+        "from": "zone_read_my4v9q2z_1883",
+        "fp": "varOut",
+        "to": "cond_compare_my4v9q2z_1882",
+        "tp": "leftIn"
+      },
+      {
+        "from": "filter_my4v9q2z_1884",
+        "fp": "filterOut",
+        "to": "zone_read_my4v9q2z_1883",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_my4v9q2y_1881",
+        "fp": "execOut",
+        "to": "ui_modal_my4v9q2z_1885",
+        "tp": "execIn",
+        "exec": 1
+      },
+      {
+        "from": "filter_my4v9q2z_1884",
+        "fp": "filterOut",
+        "to": "ui_modal_my4v9q2z_1885",
+        "tp": "filterIn"
+      },
+      {
+        "from": "event_my4v7j2x_5",
+        "fp": "targetOut",
+        "to": "action_my4v8e4h_1864",
         "tp": "targetIn"
       }
     ]
-  },
-  "effect": "All other allied units gain +0/+1 (Passive) Whenever this card is moved by Sentry effect, gain 1 attack. Take 2 less damage from strikes. Add a Knight from your Void to your hand."
+  }
 }
