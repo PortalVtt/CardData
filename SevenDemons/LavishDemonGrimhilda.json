@@ -21,10 +21,22 @@
     {
       "id": "lavish_demon_grimhilda_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
+      "ui_steps": [
+        {
+          "id": "sec_myd1xll5_0_u6i",
+          "mode": "search",
+          "title": "Pick Card",
+          "amountExpr": 3,
+          "minCount": 3,
+          "maxCount": 3,
+          "exactCount": true,
+          "fromZone": "SCRAPYARD"
+        }
+      ],
       "run": [
         {
           "action": "search",
+          "step_id": "sec_myd1xll5_0_u6i",
           "from_zone": "SCRAPYARD",
           "to_zone": "NONE",
           "value": 3
@@ -41,7 +53,8 @@
           "value": 2
         }
       ],
-      "text": "Shuffle up to 3 cards from your SY into your Deck, then draw 2 cards."
+      "text": "Shuffle up to 3 cards from your SY into your Deck, then draw 2 cards.",
+      "textDisplayOnly": true
     },
     {
       "id": "lavish_demon_grimhilda_action_2",
@@ -122,503 +135,61 @@
       "text": "At the start of the battle phase, gain -1/-0 for every 4 cards in your SY until the end of the battle phase."
     }
   ],
+  "effect": "Shuffle up to 3 cards from your SY into your Deck, then draw 2 cards. Gold(X): Shuffle X cards from your SY into your Deck then draw X card. At the start of the battle phase, gain +1/+0 for every 2 cards on your hand until the end of the battle phase. At the start of the battle phase, gain -1/-0 for every 4 cards in your SY until the end of the battle phase.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1bdq85v:1650",
+    "abilitiesHash": "15n52o5:1840",
     "nodes": [
-      {
-        "id": "event_mxxax7zm_103",
-        "kind": "event",
-        "x": 32,
-        "y": 96,
-        "data": {
-          "category": "Arrival",
-          "text": "Shuffle up to 3 cards from your SY into your Deck, then draw 2 cards.",
-          "abilityId": "lavish_demon_grimhilda_arrival_1",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "action_mxxax7zm_104",
-        "kind": "action",
-        "x": 416,
-        "y": 32,
-        "data": {
-          "actionType": "search",
-          "fromZone": "SCRAPYARD",
-          "value": 3,
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "count": 3
-        }
-      },
-      {
-        "id": "action_mxxax7zm_106",
-        "kind": "action",
-        "x": 800,
-        "y": 112,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
-          "toZone": "DECK"
-        }
-      },
-      {
-        "id": "action_mxxax7zm_109",
-        "kind": "action",
-        "x": 1184,
-        "y": 160,
-        "data": {
-          "actionType": "draw",
-          "value": 2,
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "count": 2
-        }
-      },
-      {
-        "id": "event_mxxax7zm_111",
-        "kind": "event",
-        "x": 32,
-        "y": 512,
-        "data": {
-          "category": "Action",
-          "text": "Gold(X): Shuffle X cards from your SY into your Deck then draw X card.",
-          "abilityId": "lavish_demon_grimhilda_action_2",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "ui_modal_mxxax7zm_112",
-        "kind": "ui_modal",
-        "x": 416,
-        "y": 576,
-        "data": {
-          "modalAction": "open",
-          "sections": [
-            {
-              "responder": "self",
-              "title": "",
-              "prompt": "",
-              "optional": false,
-              "costType": "gold",
-              "amountExpr": "X",
-              "cardType": "",
-              "group": "",
-              "fromOwner": "self",
-              "fromZone": "DECK",
-              "fromZones": [
-                "DECK"
-              ],
-              "filterType": "",
-              "filterGroup": "",
-              "filterName": "",
-              "maxCost": "",
-              "exactCost": "",
-              "optionLabels": [
-                "Mode A",
-                "Mode B"
-              ],
-              "pickCount": 1,
-              "predictProperty": "type",
-              "promptMode": "pay",
-              "id": "sec_0",
-              "mode": "pay",
-              "target": "any_enemy"
-            }
-          ]
-        }
-      },
-      {
-        "id": "control_if_mxxax7zm_114",
-        "kind": "control_if",
-        "x": 1216,
-        "y": 832,
-        "data": {
-          "condition": "context.pay_passed >= 1 && context.paid_gold >= 1"
-        }
-      },
-      {
-        "id": "cond_logic_mxxax7zm_116",
-        "kind": "cond_logic",
-        "x": 832,
-        "y": 1056,
-        "data": {
-          "logicOp": "all"
-        }
-      },
-      {
-        "id": "cond_compare_mxxax7zm_118",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 1168,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "board_data_mxxax7zm_120",
-        "kind": "board_data",
-        "x": 32,
-        "y": 1152,
-        "data": {
-          "field": "context.pay_passed"
-        }
-      },
-      {
-        "id": "cond_compare_mxxax7zm_122",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 944,
-        "data": {
-          "left": "0",
-          "op": ">=",
-          "right": "1"
-        }
-      },
-      {
-        "id": "action_mxxax7zm_126",
-        "kind": "action",
-        "x": 1600,
-        "y": 784,
-        "data": {
-          "actionType": "search",
-          "fromZone": "SCRAPYARD",
-          "value": "context.paid_gold",
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "board_data_mxxax7zm_128",
-        "kind": "board_data",
-        "x": 32,
-        "y": 960,
-        "data": {
-          "field": "context.paid_gold"
-        }
-      },
-      {
-        "id": "action_mxxax7zm_130",
-        "kind": "action",
-        "x": 1984,
-        "y": 864,
-        "data": {
-          "actionType": "move_zone",
-          "fromZone": "SCRAPYARD",
-          "toZone": "DECK"
-        }
-      },
-      {
-        "id": "action_mxxax7zm_133",
-        "kind": "action",
-        "x": 2368,
-        "y": 928,
-        "data": {
-          "actionType": "draw",
-          "value": "context.paid_gold",
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxxax7zn_137",
-        "kind": "event",
-        "x": 32,
-        "y": 1424,
-        "data": {
-          "category": "Passive",
-          "trigger": "StartOfBattlePhase",
-          "text": "At the start of the battle phase, gain +1/+0 for every 2 cards on your hand until the end of the battle phase.",
-          "abilityId": "lavish_demon_grimhilda_passive_3",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "action_mxxax7zn_138",
-        "kind": "action",
-        "x": 800,
-        "y": 1536,
-        "data": {
-          "actionType": "buff",
-          "atk": "floor(commander.hand_count / 2)",
-          "hp": 0,
-          "duration": "turn",
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "math_expr_mxxax7zn_140",
-        "kind": "math_expr",
-        "x": 416,
-        "y": 1744,
-        "data": {
-          "mathOp": "floor_div",
-          "valA": "0",
-          "valB": "2"
-        }
-      },
-      {
-        "id": "board_data_mxxax7zn_142",
-        "kind": "board_data",
-        "x": 32,
-        "y": 1760,
-        "data": {
-          "field": "commander.hand_count"
-        }
-      },
-      {
-        "id": "event_mxxax7zn_144",
-        "kind": "event",
-        "x": -176,
-        "y": 1952,
-        "data": {
-          "category": "Unique",
-          "trigger": "StartOfBattlePhase",
-          "text": "At the start of the battle phase, gain -1/-0 for every 4 cards in your SY until the end of the battle phase.",
-          "abilityId": "lavish_demon_grimhilda_unique_4",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "action_mxxax7zn_145",
-        "kind": "action",
-        "x": 512,
-        "y": 2016,
-        "data": {
-          "actionType": "buff",
-          "hp": 0,
-          "duration": "turn",
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "math_expr_mxxbugnl_5846",
-        "kind": "math_expr",
-        "x": -128,
-        "y": 2608,
-        "data": {
-          "mathOp": "floor_div",
-          "valA": "0",
-          "valB": "4"
-        }
-      },
-      {
-        "id": "board_data_mxxbugnl_5847",
-        "kind": "board_data",
-        "x": -128,
-        "y": 2448,
-        "data": {
-          "field": "commander.scrapyard_count"
-        }
-      },
-      {
-        "id": "math_expr_mxxbvcrx_5849",
-        "kind": "math_expr",
-        "x": 192,
-        "y": 2496,
-        "data": {
-          "mathOp": "mul",
-          "valB": "-1"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"lavish_demon_grimhilda_arrival_1"}},
+      {"id":"n1","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","toZone":"DECK"}},
+      {"id":"n2","kind":"action","data":{"actionType":"draw","value":2,"count":2}},
+      {"id":"n3","kind":"event","data":{"category":"Action","abilityId":"lavish_demon_grimhilda_action_2"}},
+      {"id":"n4","kind":"ui_modal","data":{"modalAction":"open","sections":[{"costType":"gold","id":"sec_0","mode":"pay","target":"any_enemy"}]}},
+      {"id":"n5","kind":"control_if","data":{"condition":"context.pay_passed >= 1 && context.paid_gold >= 1"}},
+      {"id":"n6","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"n7","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"n8","kind":"board_data","data":{"field":"context.pay_passed"}},
+      {"id":"n9","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"n10","kind":"action","data":{"actionType":"search","fromZone":"SCRAPYARD","value":"context.paid_gold"}},
+      {"id":"n11","kind":"board_data","data":{"field":"context.paid_gold"}},
+      {"id":"n12","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","toZone":"DECK"}},
+      {"id":"n13","kind":"action","data":{"actionType":"draw","value":"context.paid_gold"}},
+      {"id":"n14","kind":"event","data":{"category":"Passive","trigger":"StartOfBattlePhase","abilityId":"lavish_demon_grimhilda_passive_3"}},
+      {"id":"n15","kind":"action","data":{"actionType":"buff","atk":"floor(commander.hand_count / 2)","hp":0,"duration":"turn"}},
+      {"id":"n16","kind":"math_expr","data":{"mathOp":"floor_div","valA":"0","valB":"2"}},
+      {"id":"n17","kind":"board_data","data":{"field":"commander.hand_count"}},
+      {"id":"n18","kind":"event","data":{"category":"Unique","trigger":"StartOfBattlePhase","abilityId":"lavish_demon_grimhilda_unique_4"}},
+      {"id":"n19","kind":"action","data":{"actionType":"buff","hp":0,"duration":"turn"}},
+      {"id":"n20","kind":"math_expr","data":{"mathOp":"floor_div","valA":"0","valB":"4"}},
+      {"id":"n21","kind":"board_data","data":{"field":"commander.scrapyard_count"}},
+      {"id":"n22","kind":"math_expr","data":{"mathOp":"mul","valB":"-1"}},
+      {"id":"n23","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_myd1xll5_0_u6i","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":3,"countMode":"exact","exactCount":true,"costFilterMode":"none"}]}}
     ],
     "edges": [
-      {
-        "from": "event_mxxax7zm_103",
-        "fp": "execOut",
-        "to": "action_mxxax7zm_104",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxxax7zm_104",
-        "fp": "execOut",
-        "to": "action_mxxax7zm_106",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxxax7zm_104",
-        "fp": "targetOut",
-        "to": "action_mxxax7zm_106",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxxax7zm_106",
-        "fp": "execOut",
-        "to": "action_mxxax7zm_109",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxxax7zm_111",
-        "fp": "execOut",
-        "to": "ui_modal_mxxax7zm_112",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "ui_modal_mxxax7zm_112",
-        "fp": "execOut",
-        "to": "control_if_mxxax7zm_114",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "cond_logic_mxxax7zm_116",
-        "fp": "boolOut",
-        "to": "control_if_mxxax7zm_114",
-        "tp": "condIn"
-      },
-      {
-        "from": "cond_compare_mxxax7zm_118",
-        "fp": "boolOut",
-        "to": "cond_logic_mxxax7zm_116",
-        "tp": "condIn1"
-      },
-      {
-        "from": "board_data_mxxax7zm_120",
-        "fp": "varOut",
-        "to": "cond_compare_mxxax7zm_118",
-        "tp": "leftIn"
-      },
-      {
-        "from": "cond_compare_mxxax7zm_122",
-        "fp": "boolOut",
-        "to": "cond_logic_mxxax7zm_116",
-        "tp": "condIn2"
-      },
-      {
-        "from": "control_if_mxxax7zm_114",
-        "fp": "thenOut",
-        "to": "action_mxxax7zm_126",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_mxxax7zm_128",
-        "fp": "varOut",
-        "to": "action_mxxax7zm_126",
-        "tp": "valIn"
-      },
-      {
-        "from": "action_mxxax7zm_126",
-        "fp": "execOut",
-        "to": "action_mxxax7zm_130",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxxax7zm_126",
-        "fp": "targetOut",
-        "to": "action_mxxax7zm_130",
-        "tp": "targetIn"
-      },
-      {
-        "from": "action_mxxax7zm_130",
-        "fp": "execOut",
-        "to": "action_mxxax7zm_133",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "event_mxxax7zn_137",
-        "fp": "execOut",
-        "to": "action_mxxax7zn_138",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "math_expr_mxxax7zn_140",
-        "fp": "varOut",
-        "to": "action_mxxax7zn_138",
-        "tp": "atkIn"
-      },
-      {
-        "from": "board_data_mxxax7zn_142",
-        "fp": "varOut",
-        "to": "math_expr_mxxax7zn_140",
-        "tp": "valIn1"
-      },
-      {
-        "from": "event_mxxax7zn_144",
-        "fp": "execOut",
-        "to": "action_mxxax7zn_145",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "board_data_mxxax7zm_128",
-        "fp": "varOut",
-        "to": "action_mxxax7zm_133",
-        "tp": "valIn"
-      },
-      {
-        "from": "board_data_mxxax7zm_128",
-        "fp": "varOut",
-        "to": "cond_compare_mxxax7zm_122",
-        "tp": "leftIn"
-      },
-      {
-        "from": "board_data_mxxbugnl_5847",
-        "fp": "varOut",
-        "to": "math_expr_mxxbugnl_5846",
-        "tp": "valIn1"
-      },
-      {
-        "from": "math_expr_mxxbugnl_5846",
-        "fp": "varOut",
-        "to": "math_expr_mxxbvcrx_5849",
-        "tp": "valIn1"
-      },
-      {
-        "from": "math_expr_mxxbvcrx_5849",
-        "fp": "varOut",
-        "to": "action_mxxax7zn_145",
-        "tp": "atkIn"
-      }
+      ["n0","execOut","n23","execIn",1],
+      ["n23","execOut","n1","execIn",1],
+      ["n23","targetOut","n1","targetIn"],
+      ["n1","execOut","n2","execIn",1],
+      ["n3","execOut","n4","execIn",1],
+      ["n4","execOut","n5","execIn",1],
+      ["n6","boolOut","n5","condIn"],
+      ["n7","boolOut","n6","condIn1"],
+      ["n8","varOut","n7","leftIn"],
+      ["n9","boolOut","n6","condIn2"],
+      ["n5","thenOut","n10","execIn",1],
+      ["n11","varOut","n10","valIn"],
+      ["n10","execOut","n12","execIn",1],
+      ["n10","targetOut","n12","targetIn"],
+      ["n12","execOut","n13","execIn",1],
+      ["n14","execOut","n15","execIn",1],
+      ["n16","varOut","n15","atkIn"],
+      ["n17","varOut","n16","valIn1"],
+      ["n18","execOut","n19","execIn",1],
+      ["n11","varOut","n13","valIn"],
+      ["n11","varOut","n9","leftIn"],
+      ["n21","varOut","n20","valIn1"],
+      ["n20","varOut","n22","valIn1"],
+      ["n22","varOut","n19","atkIn"]
     ]
-  },
-  "effect": "Shuffle up to 3 cards from your SY into your Deck, then draw 2 cards. Gold(X): Shuffle X cards from your SY into your Deck then draw X card. At the start of the battle phase, gain +1/+0 for every 2 cards on your hand until the end of the battle phase. At the start of the battle phase, gain -1/-0 for every 4 cards in your SY until the end of the battle phase."
+  }
 }

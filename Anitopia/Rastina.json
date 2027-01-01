@@ -44,34 +44,22 @@
     {
       "id": "rastina_action_2",
       "type": "Action",
-      "textDisplayOnly": true,
       "require": "target_count('json:{\"select\":\"ally_fields\",\"target_spec\":{\"scope\":{\"side\":\"ally\",\"kinds\":[\"field\"],\"zones\":[\"board\"]},\"lane\":{\"kind\":\"any\"},\"filter\":{},\"pick\":{\"policy\":\"all\"},\"order\":{}},\"name\":\"Grand Nature\"}') >= 1",
+      "ui_steps": [
+        {
+          "id": "sec_myd1vfsb_0_ip2",
+          "mode": "target",
+          "exactCount": true,
+          "targetSelector": {
+            "select": "ally_fields",
+            "name": "Grand Nature"
+          }
+        }
+      ],
       "run": [
         {
           "action": "destroy",
-          "target": {
-            "select": "ally_fields",
-            "target_spec": {
-              "scope": {
-                "side": "ally",
-                "kinds": [
-                  "field"
-                ],
-                "zones": [
-                  "board"
-                ]
-              },
-              "lane": {
-                "kind": "any"
-              },
-              "filter": {},
-              "pick": {
-                "policy": "all"
-              },
-              "order": {}
-            },
-            "name": "Grand Nature"
-          }
+          "target": "target"
         },
         {
           "action": "negate",
@@ -79,7 +67,8 @@
           "duration": "turn"
         }
       ],
-      "text": "Destroy an allied Grand Nature, negate the next enemy card's activated effect, until the end of the turn."
+      "text": "Destroy an allied Grand Nature, negate the next enemy card's activated effect, until the end of the turn.",
+      "textDisplayOnly": true
     },
     {
       "id": "rastina_demise_3",
@@ -87,282 +76,45 @@
       "text": "Create a Grand Nature. Add it to your hand."
     }
   ],
+  "effect": "You can soft deploy a Grand Nature from your hand Immediately. Destroy an allied Grand Nature, negate the next enemy card's activated effect, until the end of the turn. Create a Grand Nature. Add it to your hand.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1n4qnye:1526",
+    "abilitiesHash": "a25khk:1231",
     "nodes": [
-      {
-        "id": "event_mxvdm7bo_155",
-        "kind": "event",
-        "x": 32,
-        "y": 32,
-        "data": {
-          "category": "Arrival",
-          "text": "You can deploy a Grand Nature from your hand Immediately.",
-          "abilityId": "rastina_arrival_1",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any"
-        }
-      },
-      {
-        "id": "action_mxvdm7bo_156",
-        "kind": "action",
-        "x": 1184,
-        "y": 112,
-        "data": {
-          "actionType": "search",
-          "fromZone": "HAND",
-          "value": 1,
-          "poolType": "field",
-          "poolNameContains": "Grand Nature",
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "optional": true,
-          "optionalSelect": true
-        }
-      },
-      {
-        "id": "action_mxvdm7bo_158",
-        "kind": "action",
-        "x": 1568,
-        "y": 144,
-        "data": {
-          "actionType": "deploy",
-          "toZone": "BATTLEFIELD",
-          "softDeploy": true,
-          "target": "searched_cards",
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "event_mxvdm7bo_161",
-        "kind": "event",
-        "x": 1664,
-        "y": 672,
-        "data": {
-          "category": "Action",
-          "text": "Destroy an allied Grand Nature, negate the next enemy card's activated effect, until the end of the turn.",
-          "abilityId": "rastina_action_2",
-          "triggerDestroyLaneScope": "any",
-          "triggerMoveScope": "any",
-          "triggerMoveDirection": "any",
-          "triggerMoveSource": "any",
-          "useRequirePin": true
-        }
-      },
-      {
-        "id": "guard_config_mxvdm7bo_162",
-        "kind": "guard_config",
-        "x": 1248,
-        "y": 784,
-        "data": {
-          "rules": [
-            {
-              "text": "Requires an allied Grand Nature on the battlefield."
-            }
-          ]
-        }
-      },
-      {
-        "id": "target_read_mxvdm7bo_164",
-        "kind": "target_read",
-        "x": 864,
-        "y": 768,
-        "data": {
-          "readVariant": "bool",
-          "boolMode": "exists"
-        }
-      },
-      {
-        "id": "target_select_mxvdm7bo_165",
-        "kind": "target_select",
-        "x": 32,
-        "y": 656,
-        "data": {
-          "targetSpec": {
-            "scope": {
-              "side": "ally",
-              "kinds": [
-                "field"
-              ]
-            },
-            "pick": {
-              "policy": "all"
-            }
-          }
-        }
-      },
-      {
-        "id": "action_mxvdm7bo_168",
-        "kind": "action",
-        "x": 2048,
-        "y": 768,
-        "data": {
-          "actionType": "destroy",
-          "target": "any_ally_field",
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used"
-        }
-      },
-      {
-        "id": "action_mxvdm7bo_174",
-        "kind": "action",
-        "x": 2432,
-        "y": 816,
-        "data": {
-          "actionType": "negate",
-          "target": "enemy_effect",
-          "duration": "turn",
-          "stealMode": "hand_random",
-          "destinationLane": "same_lane",
-          "batchArrival": "per_card",
-          "intoMode": "card",
-          "grantMode": "grant",
-          "recoverMode": "recover_used",
-          "negateEnemyEffect": true
-        }
-      },
-      {
-        "id": "filter_mxvxaz3d_14465",
-        "kind": "filter",
-        "x": 480,
-        "y": 768,
-        "data": {
-          "filterOp": "name",
-          "nameText": "Grand Nature"
-        }
-      },
-      {
-        "id": "control_if_mxvxbqud_14468",
-        "kind": "control_if",
-        "x": 800,
-        "y": 224,
-        "data": {
-          "isRequireGate": true
-        }
-      },
-      {
-        "id": "zone_read_mxvxfxil_15081",
-        "kind": "zone_read",
-        "x": 32,
-        "y": 352,
-        "data": {
-          "zone": "HAND",
-          "filterName": "Grand Nature",
-          "filterNameMode": "name_exact"
-        }
-      },
-      {
-        "id": "cond_compare_mxvxgbce_15082",
-        "kind": "cond_compare",
-        "x": 416,
-        "y": 368,
-        "data": {
-          "op": ">=",
-          "right": "1"
-        }
-      }
+      {"id":"n0","kind":"event","data":{"abilityId":"rastina_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n1","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"n2","kind":"zone_read","data":{"zone":"HAND","filterNameMode":"name_exact","filterName":"Grand Nature"}},
+      {"id":"n3","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_4","mode":"search","fromZone":"HAND","fromZones":["HAND"],"amountExpr":1,"countMode":"exact","exactCount":true,"filterType":"field","filterName":"Grand Nature","costFilterMode":"none"}]}},
+      {"id":"n4","kind":"filter","data":{"filterOp":"type","cardType":"field"}},
+      {"id":"n5","kind":"filter","data":{"filterOp":"name","nameMode":"name_contains","nameText":"Grand Nature"}},
+      {"id":"n6","kind":"action","data":{"actionType":"deploy","target":"searched_cards","toZone":"BATTLEFIELD","softDeploy":true,"soft":true}},
+      {"id":"n7","kind":"event","data":{"abilityId":"rastina_action_2","category":"Action","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true}},
+      {"id":"n8","kind":"target_read","data":{"readVariant":"bool","boolMode":"exists"}},
+      {"id":"n9","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["field"]},"pick":{"policy":"all"}}}},
+      {"id":"n10","kind":"filter","data":{"filterOp":"name","nameMode":"name_contains","nameText":"Grand Nature"}},
+      {"id":"n11","kind":"action","data":{"actionType":"destroy","target":"ally_fields"}},
+      {"id":"n12","kind":"filter","data":{"filterOp":"name","nameMode":"name_contains","nameText":"Grand Nature"}},
+      {"id":"n13","kind":"action","data":{"actionType":"negate","target":"enemy_effect","duration":"turn","negateEnemyEffect":true}},
+      {"id":"n14","kind":"event","data":{"abilityId":"rastina_demise_3","category":"Demise","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n15","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_myd1vfsb_0_ip2","mode":"target","target":"ally_fields","minCount":1,"maxCount":1,"exactCount":true,"targetSpec":{"scope":{"side":"ally","kinds":["field"]},"pick":{"policy":"all"}}}]}}
     ],
     "edges": [
-      {
-        "from": "action_mxvdm7bo_156",
-        "fp": "execOut",
-        "to": "action_mxvdm7bo_158",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxvdm7bo_156",
-        "fp": "targetOut",
-        "to": "action_mxvdm7bo_158",
-        "tp": "targetIn"
-      },
-      {
-        "from": "guard_config_mxvdm7bo_162",
-        "fp": "boolOut",
-        "to": "event_mxvdm7bo_161",
-        "tp": "condIn"
-      },
-      {
-        "from": "target_read_mxvdm7bo_164",
-        "fp": "boolOut",
-        "to": "guard_config_mxvdm7bo_162",
-        "tp": "condIn1"
-      },
-      {
-        "from": "event_mxvdm7bo_161",
-        "fp": "execOut",
-        "to": "action_mxvdm7bo_168",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "action_mxvdm7bo_168",
-        "fp": "execOut",
-        "to": "action_mxvdm7bo_174",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "target_select_mxvdm7bo_165",
-        "fp": "targetOut",
-        "to": "filter_mxvxaz3d_14465",
-        "tp": "targetIn"
-      },
-      {
-        "from": "filter_mxvxaz3d_14465",
-        "fp": "targetOut",
-        "to": "target_read_mxvdm7bo_164",
-        "tp": "targetIn"
-      },
-      {
-        "from": "event_mxvdm7bo_155",
-        "fp": "execOut",
-        "to": "control_if_mxvxbqud_14468",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "control_if_mxvxbqud_14468",
-        "fp": "thenOut",
-        "to": "action_mxvdm7bo_156",
-        "tp": "execIn",
-        "exec": 1
-      },
-      {
-        "from": "filter_mxvxaz3d_14465",
-        "fp": "targetOut",
-        "to": "action_mxvdm7bo_168",
-        "tp": "targetIn"
-      },
-      {
-        "from": "cond_compare_mxvxgbce_15082",
-        "fp": "boolOut",
-        "to": "control_if_mxvxbqud_14468",
-        "tp": "condIn"
-      },
-      {
-        "from": "zone_read_mxvxfxil_15081",
-        "fp": "varOut",
-        "to": "cond_compare_mxvxgbce_15082",
-        "tp": "leftIn"
-      }
+      ["n1","boolOut","n0","condIn"],
+      ["n2","varOut","n1","leftIn"],
+      ["n0","execOut","n3","execIn",1],
+      ["n4","filterOut","n5","filterIn"],
+      ["n5","filterOut","n3","filterIn"],
+      ["n3","execOut","n6","execIn",1],
+      ["n3","targetOut","n6","targetIn"],
+      ["n9","targetOut","n10","targetIn"],
+      ["n10","targetOut","n8","targetIn"],
+      ["n8","boolOut","n7","condIn"],
+      ["n9","targetOut","n12","targetIn"],
+      ["n11","execOut","n13","execIn",1],
+      ["n7","execOut","n15","execIn",1],
+      ["n15","execOut","n11","execIn",1],
+      ["n10","filterOut","n15","filterIn"],
+      ["n15","targetOut","n11","targetIn"]
     ]
-  },
-  "effect": "You can soft deploy a Grand Nature from your hand Immediately. Destroy an allied Grand Nature, negate the next enemy card's activated effect, until the end of the turn. Create a Grand Nature. Add it to your hand."
+  }
 }
