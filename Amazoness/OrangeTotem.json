@@ -11,20 +11,19 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/15426429844969232818/8EA180F42FE64C50D070B848A8EB8ABDAC5CE53C/",
   "abilities": [
     {
-      "id": "orange_totem_passive_1",
+      "id": "orange-totem_passive_1",
       "type": "Passive",
       "aura": {
-        "target": "ally_in_lane",
-        "atk": 2,
-        "hp": 0,
-        "activeIf": "target_count('json:{\"select\":\"ally_fields\",\"group\":\"Amazoness\",\"name\":\"Totem\"}') >= 3"
+        "subMode": "script",
+        "script": "while_you_have_z1ocsk2z3j0"
       },
-      "text": "Whenever you have at least 3 allied Amazoness \"Totem\", an allied unit in this lane gain +2/+0 until leave the lane."
+      "text": "Whenever you have at least 3 allied Amazoness \"Totem\", an allied unit in this lane gain +2/+0 until leave the lane.",
+      "textDisplayOnly": true
     },
     {
-      "id": "orange_totem_demise_2",
+      "id": "orange-totem_demise_2",
       "type": "Demise",
-      "require": "context.destroy_cause == 'replace' and contains(context.replaced_by_group, 'Amazoness') and contains(context.replaced_by_name, 'Totem')",
+      "require": "script_value('when_replaced_1oyw7gl1wrj10z')",
       "run": [
         {
           "action": "buff",
@@ -34,25 +33,53 @@
           "permanent": true
         }
       ],
-      "text": "If this card is replaced by an Amazoness \"Totem\", an allied unit in this lane gain +0/+1"
+      "text": "If this card is replaced by an Amazoness \"Totem\", an allied unit in this lane gain +0/+1",
+      "textDisplayOnly": true
     },
     {
-      "id": "orange_totem_unique_3",
+      "id": "orange-totem_unique_3",
       "type": "Unique",
-      "aura": {
-        "target": "self",
-        "subMode": "entry_rule",
-        "entry": {
-          "rule": "may_replace",
-          "zone": "battlefield",
-          "pool": {
-            "group": "Amazoness",
-            "name": "Totem"
+      "aura": [
+        {
+          "subMode": "script",
+          "script": "only_replace_1o9kd9th8wie5"
+        },
+        {
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
+          "subMode": "entry_rule",
+          "entry": {
+            "rule": "may_replace",
+            "zone": "battlefield",
+            "pool": {
+              "group": "Amazoness",
+              "name": "Totem"
+            }
           }
         }
-      },
-      "text": "Another field card can't be replaced with this card except Amazoness \"Totem\"."
+      ],
+      "text": "Another field card can't be replaced with this card except Amazoness \"Totem\".",
+      "textDisplayOnly": true
     }
   ],
-  "effect": "Whenever you have at least 3 allied Amazoness \"Totem\", an allied unit in this lane gain +2/+0 until leave the lane. If this card is replaced by an Amazoness \"Totem\", an allied unit in this lane gain +0/+1 Another field card can't be replaced with this card except Amazoness \"Totem\"."
+  "effect": "Whenever you have at least 3 allied Amazoness \"Totem\", an allied unit in this lane gain +2/+0 until leave the lane. If this card is replaced by an Amazoness \"Totem\", an allied unit in this lane gain +0/+1 Another field card can't be replaced with this card except Amazoness \"Totem\".",
+  "scripts": {
+    "only_replace_1o9kd9th8wie5": {"program":{"calls":[{"args":[],"exits":[],"fixed":{},"later":{},"line":14,"node":"only_replace","parts":{"filter":{"rule":{"all":[{"field":"group","op":"==","value":"Amazoness"},{"field":"name","op":"has","value":"Totem"}]}}},"pure":false,"reads":[]}],"functions":[{"code":[{"node":0},"pop",{"put":null},"return"],"name":"Only Replace","slots":2}],"inputs":[],"name":"Only Replace","outputs":[],"version":4},"calls":[{"aura":[{"target":"self","atk":0,"hp":0,"subMode":"entry_rule","entry":{"rule":"may_replace","zone":"battlefield","pool":{"group":"Amazoness","name":"Totem"}}}]}]},
+    "when_replaced_1oyw7gl1wrj10z": {"program":{"calls":[],"functions":[{"code":[{"object":"event"},{"prop":"cause"},{"put":"replace"},{"bin":"eq"},{"keep_if_false":14},{"put":"Amazoness"},{"put":""},{"bin":"eq"},{"keep_if_true":14},{"object":"event"},{"prop":"replaced_by"},{"prop":"group"},{"put":"Amazoness"},{"bin":"eq"},{"keep_if_false":24},{"put":"Totem"},{"put":""},{"bin":"eq"},{"keep_if_true":24},{"object":"event"},{"prop":"replaced_by"},{"prop":"name"},{"put":"Totem"},{"bin":"has"},"truth","return"],"name":"When Replaced","slots":2}],"inputs":[],"name":"When Replaced","outputs":[],"version":4},"calls":[]},
+    "while_you_have_z1ocsk2z3j0": {"program":{"calls":[{"args":["target"],"exits":[],"fixed":{"atk":2,"hp":0},"later":{},"line":38,"node":"aura","parts":{},"pure":false,"reads":[]}],"functions":[{"code":[{"call":[1,0]},{"prop":"count"},{"put":3},{"bin":"ge"},{"unless":22},{"put":"ally here"},{"put":"enemy here"},{"bin":"eq"},{"unless":11},{"pool":"front"},{"jump":18},{"put":"ally here"},{"put":"ally here"},{"bin":"eq"},{"unless":17},{"pool":"ally_here"},{"jump":18},{"pool":"self"},{"set":9},{"get":9},{"node":0},"pop",{"put":null},"return"],"name":"While You Have","slots":10},{"code":[{"put":"fields"},{"put":"fields"},{"bin":"eq"},{"unless":6},{"pool":"ally_fields"},{"jump":7},{"pool":"allies"},{"set":0},{"get":0},{"put":0},{"set":2},{"list":0},{"set":4},{"set":1},{"next":{"at":2,"end":36,"item":3,"list":1}},{"put":"Amazoness"},{"put":""},{"bin":"eq"},{"keep_if_true":23},{"get":3},{"prop":"group"},{"put":"Amazoness"},{"bin":"eq"},{"keep_if_false":32},{"put":"Totem"},{"put":""},{"bin":"eq"},{"keep_if_true":32},{"get":3},{"prop":"name"},{"put":"Totem"},{"bin":"has"},{"unless":14},{"get":3},{"push":4},{"jump":14},{"get":4},"return",{"put":null},"return"],"name":"mine","slots":5}],"inputs":[],"name":"While You Have","outputs":[],"version":1},"calls":[{"aura":[{"target":"card_list:s_target","atk":2,"hp":0}]}]}
+  },
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "zsk49r:954",
+    "nodes": [
+      {"id":"n0","kind":"custom_node","data":{"source":"// ทำงานตลอดเมื่อฝั่งเรามีการ์ดที่ตรงเงื่อนไขครบจำนวน ให้ ATK/HP หรือห้ามโจมตี ห้ามย้าย\npassive \"While You Have\" {\n  setting count_needed: number = 3 (min: 1, max: 14)\n  setting look_at: choice(\"fields\", \"units\") = \"fields\"\n  setting group_is: text = \"\"\n  setting name_has: text = \"\"\n  setting who: choice(\"enemy here\", \"ally here\", \"this card\") = \"enemy here\"\n  setting atk: number = 0\n  setting hp: number = 0\n  setting no_strike: bool = false\n  setting no_move: bool = false\n\n  ui {\n    color \"green\"\n    icon \"shield\"\n    field count_needed \"ต้องมีอย่างน้อย\"\n    field look_at as buttons \"ดูที่\"\n    field group_is \"กลุ่ม (ว่าง = ทุกกลุ่ม)\"\n    field name_has \"ชื่อมีคำว่า (ว่าง = ทุกชื่อ)\"\n    field who as list \"ให้ใคร\"\n    row {\n      field atk \"ATK\"\n      field hp \"HP\"\n    }\n    row {\n      field no_strike as switch \"ห้ามโจมตี\"\n      field no_move as switch \"ห้ามย้าย\"\n    }\n  }\n\n  text \"Whenever you have at least {count_needed} allied {group_is == '' ? '' : group_is + ' '}{name_has == '' ? 'cards' : '\\\"' + name_has + '\\\"'}, {who == 'enemy here' ? 'an enemy card in this lane' : who == 'ally here' ? 'an allied card in this lane' : 'this card'} {atk != 0 or hp != 0 ? 'gains ' + (atk < 0 ? '' : '+') + atk + '/' + (hp < 0 or (hp == 0 and atk < 0) ? '-' : '+') + abs(hp) : ''}{(atk != 0 or hp != 0) and (no_strike or no_move) ? ' and ' : ''}{no_strike ? 'can not strike' : ''}{no_strike and no_move ? ' and ' : ''}{no_move ? 'can not move' : ''}.\"\n  function mine() {\n    const all = look_at == \"fields\" ? ally_fields : allies\n    return all.filter(c => (group_is == \"\" or c.group == group_is) and (name_has == \"\" or c.name has name_has))\n  }\n  if mine().count >= count_needed {\n    const target = who == \"enemy here\" ? front : who == \"ally here\" ? ally_here : self\n    if atk != 0 or hp != 0 { give(target, atk: atk, hp: hp) }\n    if no_strike { give(target, sub_mode: \"restriction_immunity\", restrictions: { cannotStrike: true }) }\n    if no_move { give(target, sub_mode: \"restriction_immunity\", restrictions: { cannotMove: true }) }\n  }\n}","values":{"group_is":"Amazoness","name_has":"Totem","count_needed":3,"who":"ally here","atk":2},"defId":"ready_while_you_have","name":"While You Have","text":"Whenever you have at least 3 allied Amazoness \"Totem\", an allied unit in this lane gain +2/+0 until leave the lane."}},
+      {"id":"replaced","kind":"custom_node","data":{"source":"// เริ่มทำเมื่อ Field ใบนี้ถูก Field ที่ตรงกลุ่มและชื่อวางทับ ต่อรางวัลไว้ข้างหลัง\ntrigger \"When Replaced\" {\n  setting group_is: text = \"\"\n  setting name_has: text = \"\"\n\n  ui {\n    color \"purple\"\n    icon \"bell\"\n    field group_is \"กลุ่มของใบที่มาทับ (ว่าง = ทุกกลุ่ม)\"\n    field name_has \"ชื่อมีคำว่า (ว่าง = ทุกชื่อ)\"\n  }\n\n  text \"this card is replaced by {group_is == '' ? '' : group_is + ' '}{name_has == '' ? 'Field card' : '\\\"' + name_has + '\\\"'}\"\n  category \"Demise\"\n  on demise\n  when event.cause == \"replace\"\n  when group_is == \"\" or event.replaced_by.group == group_is\n  when name_has == \"\" or event.replaced_by.name has name_has\n}","values":{"group_is":"Amazoness","name_has":"Totem"},"defId":"ready_when_replaced","name":"When Replaced","text":"If this card is replaced by an Amazoness \"Totem\", an allied unit in this lane gain +0/+1"}},
+      {"id":"n1","kind":"action","data":{"actionType":"buff","target":"ally_in_lane","atk":"0","hp":"1"}},
+      {"id":"unique","kind":"custom_node","data":{"source":"// Field ใบนี้วางทับได้เฉพาะ Field ที่ตรงกลุ่มและชื่อ เลนว่างวางได้ปกติ ไม่ต้องต่อสาย\npassive \"Only Replace\" {\n  setting group_is: text = \"\"\n  setting name_has: text = \"\"\n\n  ui {\n    color \"purple\"\n    icon \"lock\"\n    field group_is \"กลุ่ม (ว่าง = ทุกกลุ่ม)\"\n    field name_has \"ชื่อมีคำว่า (ว่าง = ทุกชื่อ)\"\n  }\n\n  category \"Unique\"\n  only_replace((group_is == \"\" or group == group_is) and (name_has == \"\" or name has name_has))\n}","values":{"group_is":"Amazoness","name_has":"Totem"},"defId":"ready_only_replace","name":"Only Replace"}}
+    ],
+    "edges": [
+      ["replaced","execOut","n1","execIn",1]
+    ]
+  }
 }

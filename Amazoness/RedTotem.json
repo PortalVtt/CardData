@@ -11,9 +11,12 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11654956948063450278/606011E3AAF60B7389AA54AEB60599EE9E902CE5/",
   "abilities": [
     {
-      "id": "red_totem_action_1",
+      "id": "red-totem_action_1",
       "type": "Action",
-      "require": "target_count('json:{\"select\":\"ally_fields\",\"group\":\"Amazoness\",\"name\":\"Totem\"}') >= 3",
+      "flags": [
+        "Instant"
+      ],
+      "require": "script_value('group_action_ehcywb1wl2hmf')",
       "run": [
         {
           "action": "damage",
@@ -21,12 +24,13 @@
           "value": 2
         }
       ],
-      "text": "Instant: If you have at least 3 allied Amazoness \"Totem\", deal 2 damage to an enemy card in this lane."
+      "text": "Instant: If you have at least 3 allied Amazoness \"Totem\", deal 2 damage to an enemy card in this lane.",
+      "textDisplayOnly": true
     },
     {
-      "id": "red_totem_demise_2",
+      "id": "red-totem_demise_2",
       "type": "Demise",
-      "require": "context.destroy_cause == 'replace' and contains(context.replaced_by_group, 'Amazoness') and contains(context.replaced_by_name, 'Totem')",
+      "require": "script_value('when_replaced_1oyw7gl1wrj10z')",
       "run": [
         {
           "action": "damage",
@@ -34,25 +38,55 @@
           "value": 1
         }
       ],
-      "text": "If this card is replaced by an Amazoness \"Totem\", deal 1 damage to an enemy card in this lane."
+      "text": "If this card is replaced by an Amazoness \"Totem\", deal 1 damage to an enemy card in this lane.",
+      "textDisplayOnly": true
     },
     {
-      "id": "red_totem_unique_3",
+      "id": "red-totem_unique_3",
       "type": "Unique",
-      "aura": {
-        "target": "self",
-        "subMode": "entry_rule",
-        "entry": {
-          "rule": "may_replace",
-          "zone": "battlefield",
-          "pool": {
-            "group": "Amazoness",
-            "name": "Totem"
+      "aura": [
+        {
+          "subMode": "script",
+          "script": "only_replace_1o9kd9th8wie5"
+        },
+        {
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
+          "subMode": "entry_rule",
+          "entry": {
+            "rule": "may_replace",
+            "zone": "battlefield",
+            "pool": {
+              "group": "Amazoness",
+              "name": "Totem"
+            }
           }
         }
-      },
-      "text": "Another field card can't be replaced with this card except Amazoness \"Totem\"."
+      ],
+      "text": "Another field card can't be replaced with this card except Amazoness \"Totem\".",
+      "textDisplayOnly": true
     }
   ],
-  "effect": "Instant: If you have at least 3 allied Amazoness \"Totem\", deal 2 damage to an enemy card in this lane. If this card is replaced by an Amazoness \"Totem\", deal 1 damage to an enemy card in this lane. Another field card can't be replaced with this card except Amazoness \"Totem\"."
+  "effect": "Instant: If you have at least 3 allied Amazoness \"Totem\", deal 2 damage to an enemy card in this lane. If this card is replaced by an Amazoness \"Totem\", deal 1 damage to an enemy card in this lane. Another field card can't be replaced with this card except Amazoness \"Totem\".",
+  "scripts": {
+    "group_action_ehcywb1wl2hmf": {"program":{"calls":[],"functions":[{"code":[{"call":[1,0]},{"put":0},{"set":7},{"list":0},{"set":9},{"set":6},{"next":{"at":7,"end":17,"item":8,"list":6}},{"put":false},"not",{"keep_if_true":13},{"get":8},{"pool":"self"},{"bin":"ne"},{"unless":6},{"get":8},{"push":9},{"jump":6},{"get":9},{"std":["len",1]},{"put":3},{"bin":"ge"},"truth","return"],"name":"Group Action","slots":10},{"code":[{"put":"fields"},{"put":"fields"},{"bin":"eq"},{"unless":6},{"pool":"ally_fields"},{"jump":7},{"pool":"allies"},{"set":0},{"get":0},{"put":0},{"set":2},{"list":0},{"set":4},{"set":1},{"next":{"at":2,"end":36,"item":3,"list":1}},{"put":"Amazoness"},{"put":""},{"bin":"eq"},{"keep_if_true":23},{"get":3},{"prop":"group"},{"put":"Amazoness"},{"bin":"eq"},{"keep_if_false":32},{"put":"Totem"},{"put":""},{"bin":"eq"},{"keep_if_true":32},{"get":3},{"prop":"name"},{"put":"Totem"},{"bin":"has"},{"unless":14},{"get":3},{"push":4},{"jump":14},{"get":4},"return",{"put":null},"return"],"name":"mine","slots":5}],"inputs":[],"name":"Group Action","outputs":[],"version":1},"calls":[]},
+    "only_replace_1o9kd9th8wie5": {"program":{"calls":[{"args":[],"exits":[],"fixed":{},"later":{},"line":14,"node":"only_replace","parts":{"filter":{"rule":{"all":[{"field":"group","op":"==","value":"Amazoness"},{"field":"name","op":"has","value":"Totem"}]}}},"pure":false,"reads":[]}],"functions":[{"code":[{"node":0},"pop",{"put":null},"return"],"name":"Only Replace","slots":2}],"inputs":[],"name":"Only Replace","outputs":[],"version":4},"calls":[{"aura":[{"target":"self","atk":0,"hp":0,"subMode":"entry_rule","entry":{"rule":"may_replace","zone":"battlefield","pool":{"group":"Amazoness","name":"Totem"}}}]}]},
+    "when_replaced_1oyw7gl1wrj10z": {"program":{"calls":[],"functions":[{"code":[{"object":"event"},{"prop":"cause"},{"put":"replace"},{"bin":"eq"},{"keep_if_false":14},{"put":"Amazoness"},{"put":""},{"bin":"eq"},{"keep_if_true":14},{"object":"event"},{"prop":"replaced_by"},{"prop":"group"},{"put":"Amazoness"},{"bin":"eq"},{"keep_if_false":24},{"put":"Totem"},{"put":""},{"bin":"eq"},{"keep_if_true":24},{"object":"event"},{"prop":"replaced_by"},{"prop":"name"},{"put":"Totem"},{"bin":"has"},"truth","return"],"name":"When Replaced","slots":2}],"inputs":[],"name":"When Replaced","outputs":[],"version":4},"calls":[]}
+  },
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1kmqio8:989",
+    "nodes": [
+      {"id":"n0","kind":"custom_node","data":{"source":"// Action ที่กดได้เมื่อฝั่งเรามีการ์ดที่ตรงเงื่อนไขครบจำนวน\ntrigger \"Group Action\" {\n  setting count_needed: number = 1 (min: 1, max: 14)\n  setting look_at: choice(\"fields\", \"units\") = \"fields\"\n  setting group_is: text = \"\"\n  setting name_has: text = \"\"\n  setting others_only: bool = true\n  setting instant: bool = true\n\n  ui {\n    color \"gold\"\n    icon \"star\"\n    field count_needed \"ต้องมีอย่างน้อย\"\n    field look_at as buttons \"ดูที่\"\n    field group_is \"กลุ่ม (ว่าง = ทุกกลุ่ม)\"\n    field name_has \"ชื่อมีคำว่า (ว่าง = ทุกชื่อ)\"\n    row {\n      field others_only as switch \"ไม่นับใบนี้\"\n      field instant as switch \"Instant\"\n    }\n  }\n\n  text \"you have at least {count_needed} {others_only ? 'other ' : ''}allied {group_is == '' ? '' : group_is + ' '}{name_has == '' ? 'cards' : '\\\"' + name_has + '\\\"'}\"\n  function mine() {\n    const all = look_at == \"fields\" ? ally_fields : allies\n    return all.filter(c => (group_is == \"\" or c.group == group_is) and (name_has == \"\" or c.name has name_has))\n  }\n  category \"Action\"\n  on action(flags: instant ? \"Instant\" : \"\")\n  when mine().count(c => not others_only or c != self) >= count_needed\n}","values":{"group_is":"Amazoness","name_has":"Totem","count_needed":3,"others_only":false},"defId":"ready_group_action","name":"Group Action","text":"Instant: If you have at least 3 allied Amazoness \"Totem\", deal 2 damage to an enemy card in this lane."}},
+      {"id":"n1","kind":"action","data":{"actionType":"damage","value":"2"}},
+      {"id":"replaced","kind":"custom_node","data":{"source":"// เริ่มทำเมื่อ Field ใบนี้ถูก Field ที่ตรงกลุ่มและชื่อวางทับ ต่อรางวัลไว้ข้างหลัง\ntrigger \"When Replaced\" {\n  setting group_is: text = \"\"\n  setting name_has: text = \"\"\n\n  ui {\n    color \"purple\"\n    icon \"bell\"\n    field group_is \"กลุ่มของใบที่มาทับ (ว่าง = ทุกกลุ่ม)\"\n    field name_has \"ชื่อมีคำว่า (ว่าง = ทุกชื่อ)\"\n  }\n\n  text \"this card is replaced by {group_is == '' ? '' : group_is + ' '}{name_has == '' ? 'Field card' : '\\\"' + name_has + '\\\"'}\"\n  category \"Demise\"\n  on demise\n  when event.cause == \"replace\"\n  when group_is == \"\" or event.replaced_by.group == group_is\n  when name_has == \"\" or event.replaced_by.name has name_has\n}","values":{"group_is":"Amazoness","name_has":"Totem"},"defId":"ready_when_replaced","name":"When Replaced","text":"If this card is replaced by an Amazoness \"Totem\", deal 1 damage to an enemy card in this lane."}},
+      {"id":"n2","kind":"action","data":{"actionType":"damage","value":"1"}},
+      {"id":"unique","kind":"custom_node","data":{"source":"// Field ใบนี้วางทับได้เฉพาะ Field ที่ตรงกลุ่มและชื่อ เลนว่างวางได้ปกติ ไม่ต้องต่อสาย\npassive \"Only Replace\" {\n  setting group_is: text = \"\"\n  setting name_has: text = \"\"\n\n  ui {\n    color \"purple\"\n    icon \"lock\"\n    field group_is \"กลุ่ม (ว่าง = ทุกกลุ่ม)\"\n    field name_has \"ชื่อมีคำว่า (ว่าง = ทุกชื่อ)\"\n  }\n\n  category \"Unique\"\n  only_replace((group_is == \"\" or group == group_is) and (name_has == \"\" or name has name_has))\n}","values":{"group_is":"Amazoness","name_has":"Totem"},"defId":"ready_only_replace","name":"Only Replace"}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["replaced","execOut","n2","execIn",1]
+    ]
+  }
 }

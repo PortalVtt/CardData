@@ -11,28 +11,25 @@
   "imageUrl": "https://steamusercontent-a.akamaihd.net/ugc/11679859621298055323/E0FD43959A41770568B1E13C7DE5B29DD86CE1DF/",
   "abilities": [
     {
-      "id": "yellow_totem_action_1",
+      "id": "yellow-totem_action_1",
       "type": "Action",
-      "require": "target_count('json:{\"select\":\"ally_fields\",\"group\":\"Amazoness\",\"name\":\"Totem\",\"exclude_self\":true}') >= 1",
+      "require": "script_value('group_action_faqx7spfffda')",
       "run": [
         {
-          "action": "destroy",
-          "target": {
-            "select": "any_ally_field",
-            "group": "Amazoness",
-            "name": "Totem",
-            "exclude_self": true,
-            "pick_policy": "player"
+          "action": "run_script",
+          "script": "sacrifice_group_7abhma1fpg69q",
+          "card_text": "Destroy 1 other allied Amazoness \"Totem\" and this card.",
+          "inputs": {
+            "amount": 1
+          },
+          "outputs": {
+            "destroyed_cards": "out_destroyed_cards_do1"
           }
         },
         {
-          "action": "destroy",
-          "target": "self"
-        },
-        {
           "action": "void_die",
-          "ask": true,
-          "value": 1
+          "value": 1,
+          "ask": true
         },
         {
           "action": "gain_die",
@@ -42,43 +39,75 @@
           "temporary": false
         }
       ],
-      "text": "Destroy another allied Amazoness \"Totem\" and this card, then Dice(1): gain a used T2 dice."
+      "text": "Destroy another allied Amazoness \"Totem\" and this card, then Dice(1): gain a used T2 dice.",
+      "textDisplayOnly": true
     },
     {
-      "id": "yellow_totem_demise_2",
+      "id": "yellow-totem_demise_2",
       "type": "Demise",
-      "require": "context.destroy_cause == 'replace' and contains(context.replaced_by_group, 'Amazoness') and contains(context.replaced_by_name, 'Totem')",
+      "require": "script_value('when_replaced_1oyw7gl1wrj10z')",
       "run": [
         {
           "action": "convert_die_gold",
           "value": 2,
-          "to_gold": true
+          "convert_mode": "ally_reg_to_gold",
+          "convertMode": "ally_reg_to_gold"
         }
       ],
-      "text": "If this card is replaced by an Amazoness \"Totem\", change up to 2 dice with a regular cost to a gold cost."
+      "text": "If this card is replaced by an Amazoness \"Totem\", change up to 2 dice with a regular cost to a gold cost.",
+      "textDisplayOnly": true
     },
     {
-      "id": "yellow_totem_unique_3",
+      "id": "yellow-totem_unique_3",
       "type": "Unique",
-      "aura": {
-        "target": "self",
-        "subMode": "entry_rule",
-        "entry": {
-          "rule": "may_replace",
-          "zone": "battlefield",
-          "pool": {
-            "group": "Amazoness",
-            "name": "Totem"
+      "aura": [
+        {
+          "subMode": "script",
+          "script": "only_replace_1o9kd9th8wie5"
+        },
+        {
+          "target": "self",
+          "atk": 0,
+          "hp": 0,
+          "subMode": "entry_rule",
+          "entry": {
+            "rule": "may_replace",
+            "zone": "battlefield",
+            "pool": {
+              "group": "Amazoness",
+              "name": "Totem"
+            }
           }
         }
-      },
-      "text": "Another field card can't be replaced with this card except Amazoness \"Totem\"."
-    },
-    {
-      "id": "yellow_totem_passive_4",
-      "type": "Passive",
-      "text": "Destroy another allied Amazoness \"Totem\" and this card, then Dice(1): gain a used T2 dice."
+      ],
+      "text": "Another field card can't be replaced with this card except Amazoness \"Totem\".",
+      "textDisplayOnly": true
     }
   ],
-  "effect": "Destroy another allied Amazoness \"Totem\" and this card, then Dice(1): gain a used T2 dice. If this card is replaced by an Amazoness \"Totem\", change up to 2 dice with a regular cost to a gold cost. Another field card can't be replaced with this card except Amazoness \"Totem\"."
+  "effect": "Destroy another allied Amazoness \"Totem\" and this card, then Dice(1): gain a used T2 dice. If this card is replaced by an Amazoness \"Totem\", change up to 2 dice with a regular cost to a gold cost. Another field card can't be replaced with this card except Amazoness \"Totem\".",
+  "scripts": {
+    "group_action_faqx7spfffda": {"program":{"calls":[],"functions":[{"code":[{"call":[1,0]},{"put":0},{"set":7},{"list":0},{"set":9},{"set":6},{"next":{"at":7,"end":17,"item":8,"list":6}},{"put":true},"not",{"keep_if_true":13},{"get":8},{"pool":"self"},{"bin":"ne"},{"unless":6},{"get":8},{"push":9},{"jump":6},{"get":9},{"std":["len",1]},{"put":1},{"bin":"ge"},"truth","return"],"name":"Group Action","slots":10},{"code":[{"put":"fields"},{"put":"fields"},{"bin":"eq"},{"unless":6},{"pool":"ally_fields"},{"jump":7},{"pool":"allies"},{"set":0},{"get":0},{"put":0},{"set":2},{"list":0},{"set":4},{"set":1},{"next":{"at":2,"end":36,"item":3,"list":1}},{"put":"Amazoness"},{"put":""},{"bin":"eq"},{"keep_if_true":23},{"get":3},{"prop":"group"},{"put":"Amazoness"},{"bin":"eq"},{"keep_if_false":32},{"put":"Totem"},{"put":""},{"bin":"eq"},{"keep_if_true":32},{"get":3},{"prop":"name"},{"put":"Totem"},{"bin":"has"},{"unless":14},{"get":3},{"push":4},{"jump":14},{"get":4},"return",{"put":null},"return"],"name":"mine","slots":5}],"inputs":[],"name":"Group Action","outputs":[],"version":1},"calls":[]},
+    "only_replace_1o9kd9th8wie5": {"program":{"calls":[{"args":[],"exits":[],"fixed":{},"later":{},"line":14,"node":"only_replace","parts":{"filter":{"rule":{"all":[{"field":"group","op":"==","value":"Amazoness"},{"field":"name","op":"has","value":"Totem"}]}}},"pure":false,"reads":[]}],"functions":[{"code":[{"node":0},"pop",{"put":null},"return"],"name":"Only Replace","slots":2}],"inputs":[],"name":"Only Replace","outputs":[],"version":4},"calls":[{"aura":[{"target":"self","atk":0,"hp":0,"subMode":"entry_rule","entry":{"rule":"may_replace","zone":"battlefield","pool":{"group":"Amazoness","name":"Totem"}}}]}]},
+    "sacrifice_group_7abhma1fpg69q": {"program":{"calls":[{"args":["target"],"exits":[],"fixed":{},"later":{},"line":29,"node":"destroy","parts":{},"pure":false,"reads":[]},{"args":["target"],"exits":[],"fixed":{},"later":{},"line":30,"node":"destroy","parts":{},"pure":false,"reads":[]}],"functions":[{"code":[{"get":0},{"keep_if_some":3},{"put":1},{"set":0},{"put":[]},{"set":5},{"call":[1,0]},{"put":0},{"set":9},{"list":0},{"set":11},{"set":8},{"next":{"at":9,"end":20,"item":10,"list":8}},{"get":10},{"pool":"self"},{"bin":"ne"},{"unless":12},{"get":10},{"push":11},{"jump":12},{"get":11},{"set":6},{"get":6},{"prop":"count"},{"home":0},{"bin":"lt"},{"unless":28},"stop",{"put":"ask"},{"put":""},{"put":"choose"},{"get":6},{"home":0},{"rec":["t","name","kind","from","count"]},{"list":1},"popup",{"set":7},{"get":7},{"set_home":5},{"get":7},{"node":0},"pop",{"pool":"self"},{"node":1},"pop",{"get":5},{"get":5},{"rec":["","destroyed_cards"]},"return"],"name":"Sacrifice Group","slots":12},{"code":[{"put":"fields"},{"put":"fields"},{"bin":"eq"},{"unless":6},{"pool":"ally_fields"},{"jump":7},{"pool":"allies"},{"set":0},{"get":0},{"put":0},{"set":2},{"list":0},{"set":4},{"set":1},{"next":{"at":2,"end":36,"item":3,"list":1}},{"put":"Amazoness"},{"put":""},{"bin":"eq"},{"keep_if_true":23},{"get":3},{"prop":"group"},{"put":"Amazoness"},{"bin":"eq"},{"keep_if_false":32},{"put":"Totem"},{"put":""},{"bin":"eq"},{"keep_if_true":32},{"get":3},{"prop":"name"},{"put":"Totem"},{"bin":"has"},{"unless":14},{"get":3},{"push":4},{"jump":14},{"get":4},"return",{"put":null},"return"],"name":"mine","slots":5},{"code":[{"get":0},{"put":0},{"set":2},{"list":0},{"set":4},{"set":1},{"next":{"at":2,"end":14,"item":3,"list":1}},{"get":3},{"prop":"is_self"},"not",{"unless":6},{"get":3},{"push":4},{"jump":6},{"get":4},"return",{"put":null},"return"],"name":"others","slots":5}],"inputs":[["amount",0]],"name":"Sacrifice Group","outputs":[["destroyed_cards",5]],"version":1},"calls":[{"steps":[{"action":"list_op","list":"s__exits","list_op":"clear"},{"action":"destroy","target":"card_list:s_target"}],"results":{"":{"cards":"card_list:s_target"}}},{"steps":[{"action":"list_op","list":"s__exits","list_op":"clear"},{"action":"destroy","target":"card_list:s_target"}],"results":{"":{"cards":"card_list:s_target"}}}]},
+    "when_replaced_1oyw7gl1wrj10z": {"program":{"calls":[],"functions":[{"code":[{"object":"event"},{"prop":"cause"},{"put":"replace"},{"bin":"eq"},{"keep_if_false":14},{"put":"Amazoness"},{"put":""},{"bin":"eq"},{"keep_if_true":14},{"object":"event"},{"prop":"replaced_by"},{"prop":"group"},{"put":"Amazoness"},{"bin":"eq"},{"keep_if_false":24},{"put":"Totem"},{"put":""},{"bin":"eq"},{"keep_if_true":24},{"object":"event"},{"prop":"replaced_by"},{"prop":"name"},{"put":"Totem"},{"bin":"has"},"truth","return"],"name":"When Replaced","slots":2}],"inputs":[],"name":"When Replaced","outputs":[],"version":4},"calls":[]}
+  },
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1mp7j10:1304",
+    "nodes": [
+      {"id":"n0","kind":"custom_node","data":{"source":"// Action ที่กดได้เมื่อฝั่งเรามีการ์ดที่ตรงเงื่อนไขครบจำนวน\ntrigger \"Group Action\" {\n  setting count_needed: number = 1 (min: 1, max: 14)\n  setting look_at: choice(\"fields\", \"units\") = \"fields\"\n  setting group_is: text = \"\"\n  setting name_has: text = \"\"\n  setting others_only: bool = true\n  setting instant: bool = true\n\n  ui {\n    color \"gold\"\n    icon \"star\"\n    field count_needed \"ต้องมีอย่างน้อย\"\n    field look_at as buttons \"ดูที่\"\n    field group_is \"กลุ่ม (ว่าง = ทุกกลุ่ม)\"\n    field name_has \"ชื่อมีคำว่า (ว่าง = ทุกชื่อ)\"\n    row {\n      field others_only as switch \"ไม่นับใบนี้\"\n      field instant as switch \"Instant\"\n    }\n  }\n\n  text \"you have at least {count_needed} {others_only ? 'other ' : ''}allied {group_is == '' ? '' : group_is + ' '}{name_has == '' ? 'cards' : '\\\"' + name_has + '\\\"'}\"\n  function mine() {\n    const all = look_at == \"fields\" ? ally_fields : allies\n    return all.filter(c => (group_is == \"\" or c.group == group_is) and (name_has == \"\" or c.name has name_has))\n  }\n  category \"Action\"\n  on action(flags: instant ? \"Instant\" : \"\")\n  when mine().count(c => not others_only or c != self) >= count_needed\n}","values":{"group_is":"Amazoness","name_has":"Totem","count_needed":1,"instant":false},"defId":"ready_group_action","name":"Group Action","text":"Destroy another allied Amazoness \"Totem\" and this card, then Dice(1): gain a used T2 dice."}},
+      {"id":"do1","kind":"custom_node","data":{"source":"// เลือกทำลายการ์ดอื่นของเราที่ตรงเงื่อนไขตามจำนวน พร้อมใบนี้ แล้วทำ node ถัดไป\nnode \"Sacrifice Group\" {\n  input amount: number = 1\n  setting look_at: choice(\"fields\", \"units\") = \"fields\"\n  setting group_is: text = \"\"\n  setting name_has: text = \"\"\n  setting this_too: bool = true\n  output destroyed_cards: target\n\n  ui {\n    color \"red\"\n    icon \"skull\"\n    field amount \"จำนวนใบ\"\n    field look_at as buttons \"ดูที่\"\n    field group_is \"กลุ่ม (ว่าง = ทุกกลุ่ม)\"\n    field name_has \"ชื่อมีคำว่า (ว่าง = ทุกชื่อ)\"\n    field this_too as switch \"ทำลายใบนี้ด้วย\"\n  }\n\n  text \"Destroy {amount} other allied {group_is == '' ? '' : group_is + ' '}{name_has == '' ? 'cards' : '\\\"' + name_has + '\\\"'}{this_too ? ' and this card' : ''}.\"\n  function mine() {\n    const all = look_at == \"fields\" ? ally_fields : allies\n    return all.filter(c => (group_is == \"\" or c.group == group_is) and (name_has == \"\" or c.name has name_has))\n  }\n  const others = mine().filter(c => c != self)\n  if others.count < amount { stop }\n  const chosen = choose(others, count: amount)\n  destroyed_cards = chosen\n  destroy(chosen)\n  if this_too { destroy(self) }\n}","values":{"group_is":"Amazoness","name_has":"Totem","amount":1},"defId":"ready_sacrifice_group","name":"Sacrifice Group"}},
+      {"id":"n1","kind":"action","data":{"actionType":"void_die","value":"1","ask":true}},
+      {"id":"n2","kind":"action","data":{"actionType":"gain_die","tier":2,"value":"1","dieZone":"used"}},
+      {"id":"replaced","kind":"custom_node","data":{"source":"// เริ่มทำเมื่อ Field ใบนี้ถูก Field ที่ตรงกลุ่มและชื่อวางทับ ต่อรางวัลไว้ข้างหลัง\ntrigger \"When Replaced\" {\n  setting group_is: text = \"\"\n  setting name_has: text = \"\"\n\n  ui {\n    color \"purple\"\n    icon \"bell\"\n    field group_is \"กลุ่มของใบที่มาทับ (ว่าง = ทุกกลุ่ม)\"\n    field name_has \"ชื่อมีคำว่า (ว่าง = ทุกชื่อ)\"\n  }\n\n  text \"this card is replaced by {group_is == '' ? '' : group_is + ' '}{name_has == '' ? 'Field card' : '\\\"' + name_has + '\\\"'}\"\n  category \"Demise\"\n  on demise\n  when event.cause == \"replace\"\n  when group_is == \"\" or event.replaced_by.group == group_is\n  when name_has == \"\" or event.replaced_by.name has name_has\n}","values":{"group_is":"Amazoness","name_has":"Totem"},"defId":"ready_when_replaced","name":"When Replaced","text":"If this card is replaced by an Amazoness \"Totem\", change up to 2 dice with a regular cost to a gold cost."}},
+      {"id":"n3","kind":"action","data":{"actionType":"convert_die_gold","value":"2"}},
+      {"id":"unique","kind":"custom_node","data":{"source":"// Field ใบนี้วางทับได้เฉพาะ Field ที่ตรงกลุ่มและชื่อ เลนว่างวางได้ปกติ ไม่ต้องต่อสาย\npassive \"Only Replace\" {\n  setting group_is: text = \"\"\n  setting name_has: text = \"\"\n\n  ui {\n    color \"purple\"\n    icon \"lock\"\n    field group_is \"กลุ่ม (ว่าง = ทุกกลุ่ม)\"\n    field name_has \"ชื่อมีคำว่า (ว่าง = ทุกชื่อ)\"\n  }\n\n  category \"Unique\"\n  only_replace((group_is == \"\" or group == group_is) and (name_has == \"\" or name has name_has))\n}","values":{"group_is":"Amazoness","name_has":"Totem"},"defId":"ready_only_replace","name":"Only Replace"}}
+    ],
+    "edges": [
+      ["n0","execOut","do1","execIn",1],
+      ["do1","execOut","n1","execIn",1],
+      ["n1","execOut","n2","execIn",1],
+      ["replaced","execOut","n3","execIn",1]
+    ]
+  }
 }
