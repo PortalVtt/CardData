@@ -1,0 +1,40 @@
+# Runs on every push and pull request. A red cross means that the game can't read a card.
+name: Check cards
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read every card
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re, sys
+          bad = 0
+          names = {}
+          cards = [p for p in pathlib.Path('.').glob('*/*.json') if not p.parts[0].startswith('.') and p.name != 'index.json' and not p.name.startswith('.')]
+          for p in sorted(cards):
+              text = p.read_text(encoding='utf-8-sig', errors='replace')
+              mark = re.search(r'^(<<<<<<<|>>>>>>>) ', text, re.M)
+              why, line = '', 1
+              if mark:
+                  line = text.count('\n', 0, mark.start()) + 1
+                  why = 'two versions of this card were mixed. Open it, keep one version, and delete the lines <<<<<<< ======= >>>>>>>'
+              else:
+                  try:
+                      card = json.loads(text)
+                      if not isinstance(card, dict): why = 'this is not a card'
+                      elif not str(card.get('name', p.stem)).strip(): why = 'the card has no name'
+                      else:
+                          first = names.setdefault(card.get('name', p.stem), p)
+                          if first != p: why = f'this card is also in {first}. Delete one of the two files'
+                  except json.JSONDecodeError as e:
+                      why, line = e.msg, e.lineno
+              if why:
+                  bad += 1
+                  print(f'::error file={p},line={line}::{p}: {why}')
+          print(f'{len(cards)} cards read, {bad} broken')
+          sys.exit(1 if bad or not cards else 0)
+          PY
