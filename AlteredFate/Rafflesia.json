@@ -19,14 +19,28 @@
       "aura": {
         "target": {
           "select": "all_units",
-          "rules": [
-            {
-              "kind": "property",
-              "field": "name",
-              "op": "!=",
-              "value": "Rafflesia"
-            }
-          ]
+          "where": "target.type == 'UNIT'",
+          "target_spec": {
+            "scope": {
+              "side": "any",
+              "kinds": [
+                "unit"
+              ],
+              "zones": [
+                "board"
+              ]
+            },
+            "lane": {
+              "kind": "any"
+            },
+            "filter": {},
+            "pick": {
+              "policy": "all"
+            },
+            "order": {}
+          },
+          "name": "Rafflesia",
+          "name_mode": "name_not_contains"
         },
         "atk": -1,
         "hp": 0
@@ -36,17 +50,39 @@
     {
       "id": "rafflesia_reaction_2",
       "type": "Reaction",
-      "trigger": "DeckToScrapyard",
+      "trigger": "ZoneTransfer",
       "run": [
         {
+          "action": "search",
+          "step_id": "sec_mydd0rjk_0_mnt",
+          "from_zone": "WIRED",
+          "target": "batch_zone_cards",
+          "to_zone": "NONE",
+          "value": 1
+        },
+        {
           "action": "move_zone",
-          "target": "triggered_card",
+          "target": "searched_cards",
           "to_zone": "HAND",
           "to_side": "self"
         }
       ],
       "text": "At the end of the turn, if a unit's ATK is lower than its Max HP, deal X damage to it. except \"Rafflesia\". X is equal to the different of its Max HP and ATK.",
-      "triggerFilterSide": "ally"
+      "triggerFilterSide": "ally",
+      "triggerZoneScope": "any",
+      "triggerFromZone": "DECK",
+      "triggerToZone": "SCRAPYARD",
+      "triggerBatchMode": "per_card",
+      "ui_steps": [
+        {
+          "id": "sec_mydd0rjk_0_mnt",
+          "mode": "search",
+          "amountExpr": 1,
+          "exactCount": true,
+          "targetSelector": "batch_zone_cards",
+          "fromZone": "WIRED"
+        }
+      ]
     },
     {
       "id": "rafflesia_reaction_3",
@@ -54,29 +90,98 @@
       "trigger": "EndOfTurn",
       "run": [
         {
-          "action": "damage",
-          "target": {
+          "for_each": {
             "select": "all_units",
-            "rules": [
-              {
-                "kind": "property",
-                "field": "name",
-                "op": "!=",
-                "value": "Rafflesia"
+            "where": "target.type == 'UNIT'",
+            "target_spec": {
+              "scope": {
+                "side": "any",
+                "kinds": [
+                  "unit"
+                ],
+                "zones": [
+                  "board"
+                ]
               },
-              {
-                "kind": "stat",
-                "field": "atk",
-                "op": "<",
-                "rhs_field": "max_hp"
-              }
-            ]
+              "lane": {
+                "kind": "any"
+              },
+              "filter": {},
+              "pick": {
+                "policy": "all"
+              },
+              "order": {}
+            },
+            "name": "Rafflesia",
+            "name_mode": "name_not_contains"
           },
-          "value": "target.max_hp - target.atk"
+          "run": [
+            {
+              "if": "target_check('json:{\"select\":\"target\",\"rules\":[{\"kind\":\"stat\",\"field\":\"atk\",\"op\":\"<\",\"value\":\"target_stat(__sq__target__sq__, __sq__max_hp__sq__, __sq__sum__sq__)\"}]}', 'has_arrival') >= 1",
+              "then": [
+                {
+                  "action": "damage",
+                  "target": "target",
+                  "value": "abs((target_stat('target', 'max_hp', 'sum')) - (target_stat('target', 'atk', 'sum')))"
+                }
+              ]
+            }
+          ]
         }
       ],
-      "text": "At the end of the turn, if a unit's ATK is lower than its Max HP, deal X damage to it. except \"Rafflesia\". X is equal to the different of its Max HP and ATK."
+      "text": "At the end of the turn, if a unit's ATK is lower than its Max HP, deal X damage to it. except \"Rafflesia\". X is equal to the different of its Max HP and ATK.",
+      "can_skip": false,
+      "no_prompt": true
     }
   ],
-  "effect": "Whenever this card is on the battlefield, all units except \"Rafflesia\" in the battlefield gain -1/-0 (Reaction) When a card(s) is sent to SY from your Deck, you can add one of them to your hand. At the end of the turn, if a unit's ATK is lower than its Max HP, deal X damage to it. except \"Rafflesia\". X is equal to the different of its Max HP and ATK."
+  "effect": "Whenever this card is on the battlefield, all units except \"Rafflesia\" in the battlefield gain -1/-0 (Reaction) When a card(s) is sent to SY from your Deck, you can add one of them to your hand. At the end of the turn, if a unit's ATK is lower than its Max HP, deal X damage to it. except \"Rafflesia\". X is equal to the different of its Max HP and ATK.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1skvvm5:2189",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Passive","abilityId":"rafflesia_passive_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"aura","data":{"subMode":"stat_keyword","target":"all_units","atk":-1,"hp":0,"damageModKind":"reduce_all","damageModValue":1,"exactStatMode":"always_atk","lockedAtk":0,"statGainSource":"atk","statGainOp":"add_bonus","contextEffectFilter":"all","contextAbilityCategory":"all","contextModOp":"add","contextModValue":1,"costTaxTargetMode":"target","costTaxMode":"delta","costTaxSide":"enemy","costTaxZone":"hand","costTaxArrivalFilter":"any","costTaxRegDelta":0,"costTaxGoldDelta":0,"replaceEvent":"send_to_sy","replaceOutcome":"to_hand","restrictSide":"self","restrictAction":"play_or_deploy","value":1}},
+      {"id":"n2","kind":"target_select","data":{"targetSpec":{"scope":{"side":"any","kinds":["unit"]},"pick":{"policy":"all"}}}},
+      {"id":"n3","kind":"event","data":{"category":"Reaction","trigger":"ZoneTransfer","triggerZoneScope":"any","triggerFromZone":"DECK","triggerFilterSide":"ally","abilityId":"rafflesia_reaction_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerBatchMode":"per_batch"}},
+      {"id":"n4","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"triggered_card","toZone":"HAND","toSide":"self","costDelta":0,"value":1}},
+      {"id":"n5","kind":"event","data":{"category":"Reaction","trigger":"EndOfTurn","abilityId":"rafflesia_reaction_3","canSkip":false,"triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","noPrompt":true}},
+      {"id":"n6","kind":"action","data":{"actionType":"damage","target":"all_units","count":"target.max_hp - target.atk"}},
+      {"id":"n7","kind":"filter","data":{"filterOp":"stat","statField":"atk","statOp":"<","statCompareMode":"value"}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"name","nameMode":"name_not_contains","nameText":"Rafflesia"}},
+      {"id":"n9","kind":"ui_modal","data":{"modalAction":"open","sections":[{"amountExpr":1,"id":"sec_mydd0rjk_0_mnt","mode":"search"}]}},
+      {"id":"n10","kind":"control_loop","data":{"loopType":"for_each"}},
+      {"id":"n11","kind":"target_read","data":{"readVariant":"bool"}},
+      {"id":"n12","kind":"control_if"},
+      {"id":"n13","kind":"math_expr","data":{"mathOp":"abs_diff"}},
+      {"id":"n14","kind":"target_read","data":{"readVariant":"value","prop":"atk"}},
+      {"id":"n15","kind":"target_read","data":{"readVariant":"value","prop":"max_hp"}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n2","targetOut","n1","targetIn"],
+      ["n8","filterOut","n2","filterIn"],
+      ["n3","execOut","n9","execIn",1],
+      ["n3","targetOut","n9","targetIn"],
+      ["n9","execOut","n4","execIn",1],
+      ["n9","targetOut","n4","targetIn"],
+      ["n5","execOut","n10","execIn",1],
+      ["n2","targetOut","n10","targetIn"],
+      ["n10","targetOut","n7","targetIn"],
+      ["n7","targetOut","n11","targetIn"],
+      ["n10","targetOut","n6","targetIn"],
+      ["n11","boolOut","n12","condIn"],
+      ["n12","thenOut","n6","execIn",1],
+      ["n13","varOut","n6","valIn"],
+      ["n10","bodyOut","n12","execIn",1],
+      ["n10","targetOut","n14","targetIn"],
+      ["n10","targetOut","n15","targetIn"],
+      ["n15","varOut","n7","valIn"],
+      ["n15","varOut","n13","valIn1"],
+      ["n14","varOut","n13","valIn2"]
+    ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"l":{"1":{"e":"Berserker","f":"Farm Fields","fd":2},"2":{"p":"Trainee Warrior","e":"Knight"},"3":{"e":"Infantry"},"4":{"e":"Shopkeeper"},"5":{"e":"Farmer"}},"p":{"hp":20,"h":["Trainee Warrior","Knight","Lucky Coin"],"rs":["Knight"],"sy":["Trainee Warrior","Berserker"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
+  }
 }

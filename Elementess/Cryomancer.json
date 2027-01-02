@@ -16,7 +16,6 @@
     {
       "id": "cryomancer_arrival_1",
       "type": "Arrival",
-      "textDisplayOnly": true,
       "run": [
         {
           "if": "zone_extract('self', 'RESERVE', 'count', 'group=Elementess;name_contains=Orb') >= 3",
@@ -29,7 +28,7 @@
                 "token_mode": "tokens_only",
                 "random": false
               },
-              "pool_size": 6,
+              "pool_size": 2,
               "select_count": 1,
               "pool_filter": {
                 "rules": [
@@ -56,8 +55,8 @@
                           {
                             "kind": "property",
                             "prop": "name",
-                            "op": "eq",
-                            "value": "Elemental Burst Spell"
+                            "op": "contains",
+                            "value": "Glacies Spell"
                           }
                         ]
                       },
@@ -67,21 +66,45 @@
                         "rules": [
                           {
                             "kind": "property",
-                            "prop": "type",
-                            "op": "eq",
-                            "value": "support"
-                          },
-                          {
-                            "kind": "property",
-                            "prop": "group",
-                            "op": "eq",
-                            "value": "Elementess"
-                          },
-                          {
-                            "kind": "property",
-                            "prop": "effect_text",
+                            "prop": "name",
                             "op": "contains",
-                            "value": "Ice Orb"
+                            "value": "$expr:script_value('get_spell_14pi0y3bfqtqv', zone_extract('self', 'RESERVE', 'count', 'group=Elementess;type=support;name_exact=Fire Orb'), zone_extract('self', 'RESERVE', 'count', 'group=Elementess;type=support;name_exact=Ice Orb'), zone_extract('self', 'RESERVE', 'count', 'group=Elementess;type=support;name_exact=Bolt Orb'))"
+                          },
+                          {
+                            "kind": "logic",
+                            "op": "or",
+                            "rules": [
+                              {
+                                "kind": "logic",
+                                "op": "and",
+                                "rules": [
+                                  {
+                                    "kind": "property",
+                                    "prop": "type",
+                                    "op": "eq",
+                                    "value": "support"
+                                  },
+                                  {
+                                    "kind": "property",
+                                    "prop": "group",
+                                    "op": "eq",
+                                    "value": "Elementess"
+                                  },
+                                  {
+                                    "kind": "property",
+                                    "prop": "effect_text",
+                                    "op": "contains",
+                                    "value": "Ice Orb"
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "property",
+                                "prop": "name",
+                                "op": "eq",
+                                "value": "Elemental Burst Spell"
+                              }
+                            ]
                           }
                         ]
                       }
@@ -131,52 +154,81 @@
           ]
         }
       ],
-      "text": "Create an Elementess \"Spell\" support with \"Ice Orb\" in effect. Play it immediately."
+      "text": "Create an Elementess \"Spell\" support with \"Ice Orb\" in effect. Play it immediately.",
+      "textDisplayOnly": true
     }
   ],
   "effect": "Create an Elementess \"Spell\" support with \"Ice Orb\" in effect. Play it immediately.",
+  "scripts": {
+    "get_spell_14pi0y3bfqtqv": {"program":{"calls":[],"functions":[{"code":[{"get":0},{"keep_if_some":3},{"put":0},{"set":0},{"get":1},{"keep_if_some":7},{"put":0},{"set":1},{"get":2},{"keep_if_some":11},{"put":0},{"set":2},{"put":"Unknown Spell"},{"set":3},{"home":0},{"put":3},{"bin":"eq"},{"keep_if_false":21},{"home":1},{"put":0},{"bin":"eq"},{"keep_if_false":25},{"home":2},{"put":0},{"bin":"eq"},{"unless":29},{"put":"Ignis Spell"},{"set":3},{"jump":163},{"home":0},{"put":2},{"bin":"eq"},{"keep_if_false":36},{"home":1},{"put":1},{"bin":"eq"},{"keep_if_false":40},{"home":2},{"put":0},{"bin":"eq"},{"unless":44},{"put":"Star Rain Spell"},{"set":3},{"jump":163},{"home":0},{"put":1},{"bin":"eq"},{"keep_if_false":51},{"home":1},{"put":2},{"bin":"eq"},{"keep_if_false":55},{"home":2},{"put":0},{"bin":"eq"},{"unless":59},{"put":"Ice Barrier Spell"},{"set":3},{"jump":163},{"home":0},{"put":2},{"bin":"eq"},{"keep_if_false":66},{"home":1},{"put":0},{"bin":"eq"},{"keep_if_false":70},{"home":2},{"put":1},{"bin":"eq"},{"unless":74},{"put":"Lava Fall Spell"},{"set":3},{"jump":163},{"home":0},{"put":1},{"bin":"eq"},{"keep_if_false":81},{"home":1},{"put":0},{"bin":"eq"},{"keep_if_false":85},{"home":2},{"put":2},{"bin":"eq"},{"unless":89},{"put":"Static Charge Spell"},{"set":3},{"jump":163},{"home":0},{"put":1},{"bin":"eq"},{"keep_if_false":96},{"home":1},{"put":1},{"bin":"eq"},{"keep_if_false":100},{"home":2},{"put":1},{"bin":"eq"},{"unless":104},{"put":"Elemental Burst Spell"},{"set":3},{"jump":163},{"home":0},{"put":0},{"bin":"eq"},{"keep_if_false":111},{"home":1},{"put":3},{"bin":"eq"},{"keep_if_false":115},{"home":2},{"put":0},{"bin":"eq"},{"unless":119},{"put":"Glacies Spell"},{"set":3},{"jump":163},{"home":0},{"put":0},{"bin":"eq"},{"keep_if_false":126},{"home":1},{"put":2},{"bin":"eq"},{"keep_if_false":130},{"home":2},{"put":1},{"bin":"eq"},{"unless":134},{"put":"Wind Blast Spell"},{"set":3},{"jump":163},{"home":0},{"put":0},{"bin":"eq"},{"keep_if_false":141},{"home":1},{"put":1},{"bin":"eq"},{"keep_if_false":145},{"home":2},{"put":2},{"bin":"eq"},{"unless":149},{"put":"Lightning Dash Spell"},{"set":3},{"jump":163},{"home":0},{"put":0},{"bin":"eq"},{"keep_if_false":156},{"home":1},{"put":0},{"bin":"eq"},{"keep_if_false":160},{"home":2},{"put":3},{"bin":"eq"},{"unless":163},{"put":"Blitz Spell"},{"set":3},{"get":3},"return",{"put":null},"return"],"name":"Get Spell","slots":4}],"inputs":[["fire",0],["ice",1],["bolt",2]],"name":"Get Spell","outputs":[],"version":1},"calls":[]}
+  },
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "6zsbsy:1582",
+    "abilitiesHash": "i59kvr:2121",
     "nodes": [
-      {"id":"n0","kind":"event","data":{"abilityId":"cryomancer_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"cryomancer_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
       {"id":"n1","kind":"control_if"},
       {"id":"n2","kind":"cond_compare","data":{"op":">=","right":"3"}},
       {"id":"n3","kind":"zone_read","data":{"zone":"RESERVE","zones":["RESERVE"]}},
       {"id":"n4","kind":"filter","data":{"filterOp":"name","nameText":"Orb"}},
       {"id":"n5","kind":"filter","data":{"filterOp":"group","group":"Elementess"}},
-      {"id":"n6","kind":"filter","data":{"filterOp":"type","cardType":"support"}},
-      {"id":"n7","kind":"filter","data":{"filterOp":"group","group":"Elementess"}},
-      {"id":"n8","kind":"action","data":{"actionType":"create_token","createMode":"pool","selectionMode":"choose","poolSize":"1","value":"1"}},
-      {"id":"n9","kind":"filter","data":{"filterOp":"name","nameText":"Glacies Spell"}},
-      {"id":"n10","kind":"action","data":{"actionType":"play_card"}},
-      {"id":"n11","kind":"filter","data":{"filterOp":"keyword","propKind":"effect_text","effectTextVal":"Ice Orb"}},
-      {"id":"n12","kind":"action","data":{"actionType":"create_token","createMode":"pool","selectionMode":"choose","poolSize":"6","value":"1"}},
-      {"id":"n13","kind":"action","data":{"actionType":"play_card"}},
-      {"id":"n14","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact","nameText":"Elemental Burst Spell"}},
-      {"id":"n15","kind":"filter","data":{"filterOp":"logic"}}
+      {"id":"n6","kind":"action","data":{"actionType":"create_token","createMode":"pool","selectionMode":"choose","poolSize":"1","value":"1"}},
+      {"id":"n7","kind":"action","data":{"actionType":"play_card"}},
+      {"id":"n8","kind":"action","data":{"actionType":"create_token","createMode":"pool","selectionMode":"choose","poolSize":"2","value":"1"}},
+      {"id":"n9","kind":"action","data":{"actionType":"play_card"}},
+      {"id":"n10","kind":"custom_node","data":{"source":"value \"Get Spell\" {\n  input fire: number = 0\n  input ice: number = 0\n  input bolt: number = 0\n  let spell = \"Unknown Spell\"\n\n  if fire == 3 && ice == 0 && bolt == 0 {\n    spell = \"Ignis Spell\"             // FFF\n  } else if fire == 2 && ice == 1 && bolt == 0 {\n    spell = \"Star Rain Spell\"         // FFI\n  } else if fire == 1 && ice == 2 && bolt == 0 {\n    spell = \"Ice Barrier Spell\"       // FII\n  } else if fire == 2 && ice == 0 && bolt == 1 {\n    spell = \"Lava Fall Spell\"         // FFB\n  } else if fire == 1 && ice == 0 && bolt == 2 {\n    spell = \"Static Charge Spell\"     // FBB\n  } else if fire == 1 && ice == 1 && bolt == 1 {\n    spell = \"Elemental Burst Spell\"   // FIB\n  } else if fire == 0 && ice == 3 && bolt == 0 {\n    spell = \"Glacies Spell\"           // III\n  } else if fire == 0 && ice == 2 && bolt == 1 {\n    spell = \"Wind Blast Spell\"        // IIB\n  } else if fire == 0 && ice == 1 && bolt == 2 {\n    spell = \"Lightning Dash Spell\"    // IBB\n  } else if fire == 0 && ice == 0 && bolt == 3 {\n    spell = \"Blitz Spell\"             // BBB\n  }\n\n  return spell\n}","defId":"mn_myd7z0bc3rjot","name":"Get Spell"}},
+      {"id":"n11","kind":"filter","data":{"filterOp":"name","nameText":"Ignis Spell"}},
+      {"id":"n12","kind":"filter","data":{"filterOp":"type","cardType":"support"}},
+      {"id":"n13","kind":"filter","data":{"filterOp":"group","group":"Elementess"}},
+      {"id":"n14","kind":"filter","data":{"filterOp":"name","nameText":"Glacies Spell"}},
+      {"id":"n15","kind":"filter","data":{"filterOp":"logic"}},
+      {"id":"n16","kind":"zone_read","data":{"zone":"RESERVE","zones":["RESERVE"]}},
+      {"id":"n17","kind":"zone_read","data":{"zone":"RESERVE","zones":["RESERVE"]}},
+      {"id":"n18","kind":"zone_read","data":{"zone":"RESERVE","zones":["RESERVE"]}},
+      {"id":"n19","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact","nameText":"Fire Orb"}},
+      {"id":"n20","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact","nameText":"Ice Orb"}},
+      {"id":"n21","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact","nameText":"Bolt Orb"}},
+      {"id":"n22","kind":"filter","data":{"filterOp":"keyword","propKind":"effect_text","effectTextVal":"Ice Orb"}},
+      {"id":"n23","kind":"filter","data":{"filterOp":"logic"}},
+      {"id":"n24","kind":"filter","data":{"filterOp":"name","nameMode":"name_exact","nameText":"Elemental Burst Spell"}}
     ],
     "edges": [
       ["n3","varOut","n2","leftIn"],
       ["n4","filterOut","n3","filterIn"],
       ["n5","filterOut","n4","filterIn"],
       ["n2","boolOut","n1","condIn"],
-      ["n7","filterOut","n6","filterIn"],
-      ["n1","elseOut","n8","execIn",1],
-      ["n8","execOut","n10","execIn",1],
-      ["n8","targetOut","n10","targetIn"],
-      ["n12","execOut","n13","execIn",1],
-      ["n12","targetOut","n13","targetIn"],
-      ["n6","filterOut","n11","filterIn"],
-      ["n6","filterOut","n9","filterIn"],
-      ["n9","filterOut","n8","filterIn"],
-      ["n1","thenOut","n12","execIn",1],
+      ["n1","elseOut","n6","execIn",1],
+      ["n6","execOut","n7","execIn",1],
+      ["n6","targetOut","n7","targetIn"],
+      ["n8","execOut","n9","execIn",1],
+      ["n8","targetOut","n9","targetIn"],
+      ["n1","thenOut","n8","execIn",1],
+      ["n13","filterOut","n12","filterIn"],
       ["n14","filterOut","n15","filterIn"],
-      ["n11","filterOut","n15","filterInB"],
       ["n14","filterOut","n15","filterInA"],
-      ["n15","filterOut","n12","filterIn"],
-      ["n6","filterOut","n14","filterIn"],
-      ["n0","execOut","n1","execIn",1]
+      ["n12","filterOut","n14","filterIn"],
+      ["n14","filterOut","n6","filterIn"],
+      ["n10","out_result","n11","valIn"],
+      ["n12","filterOut","n19","filterIn"],
+      ["n12","filterOut","n20","filterIn"],
+      ["n12","filterOut","n21","filterIn"],
+      ["n17","varOut","n10","in_fire"],
+      ["n16","varOut","n10","in_ice"],
+      ["n18","varOut","n10","in_bolt"],
+      ["n19","filterOut","n17","filterIn"],
+      ["n20","filterOut","n16","filterIn"],
+      ["n21","filterOut","n18","filterIn"],
+      ["n0","execOut","n1","execIn",1],
+      ["n12","filterOut","n22","filterIn"],
+      ["n22","filterOut","n23","filterInA"],
+      ["n24","filterOut","n23","filterInB"],
+      ["n23","filterOut","n11","filterIn"],
+      ["n11","filterOut","n15","filterInB"],
+      ["n15","filterOut","n8","filterIn"]
     ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"l":{"1":{"e":"Berserker","f":"Farm Fields","fd":2},"2":{"p":"Trainee Warrior","e":"Knight"}},"p":{"hp":20,"h":["Trainee Warrior","Knight","Lucky Coin"],"rs":["Knight","Bolt Orb","Fire Orb","Fire Orb"],"sy":["Trainee Warrior","Berserker"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
   }
 }

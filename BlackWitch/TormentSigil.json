@@ -109,7 +109,7 @@
               "action": "reveal",
               "reveal_source": "hand",
               "pick_mode": "first",
-              "value": 1
+              "value": "commander.hand_count"
             },
             {
               "action": "draw",
@@ -122,5 +122,53 @@
       "text": "If this card is discarded from your hand, you must discard a card that isn't a Black Witch \"Sigil\" card. Otherwise, reveal your hand, then the enemy draws a card."
     }
   ],
-  "effect": "Destroy this card, then draw a card. If this card is discarded from your hand, you must discard a card that isn't a Black Witch \"Sigil\" card. Otherwise, reveal your hand, then the enemy draws a card."
+  "effect": "Destroy this card, then draw a card. If this card is discarded from your hand, you must discard a card that isn't a Black Witch \"Sigil\" card. Otherwise, reveal your hand, then the enemy draws a card.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "120zms3:1373",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Arrival","abilityId":"torment_sigil_arrival_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"action","data":{"actionType":"draw","value":1}},
+      {"id":"n2","kind":"action","data":{"actionType":"destroy","target":"self"}},
+      {"id":"n3","kind":"event","data":{"category":"Unique","trigger":"CardDiscarded","abilityId":"torment_sigil_reaction_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n4","kind":"control_if","data":{"condition":"(zone_extract('self', 'HAND', 'count')) - (zone_extract('self', 'HAND', 'count', 'group=Black Witch;name_contains=Sigil')) >= 1"}},
+      {"id":"n5","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"n6","kind":"math_expr","data":{"mathOp":"sub","valA":"0","valB":"0"}},
+      {"id":"n7","kind":"zone_read","data":{"zone":"HAND"}},
+      {"id":"n8","kind":"zone_read","data":{"zone":"HAND","filterGroup":"Black Witch","filterNameMode":"name_contains","filterName":"Sigil"}},
+      {"id":"n9","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"fromZone":"WIRED","fromZones":["WIRED"],"id":"sec_my7pp8y4_0_h5o","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"n10","kind":"wire_combine","data":{"wireVariant":"target","combineOp":"exclude","outCount":2}},
+      {"id":"n11","kind":"target_select","data":{"targetSpec":{"scope":{"side":"ally","kinds":["card"],"zones":["hand"]},"pick":{"policy":"all"}}}},
+      {"id":"n12","kind":"filter","data":{"filterOp":"group","group":"Black Witch"}},
+      {"id":"n13","kind":"filter","data":{"filterOp":"name","nameMode":"name_contains","nameText":"Sigil"}},
+      {"id":"n14","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"SCRAPYARD","costDelta":0,"value":1}},
+      {"id":"n15","kind":"action","data":{"actionType":"reveal","revealSource":"hand"}},
+      {"id":"n16","kind":"action","data":{"actionType":"draw","player":"enemy","value":1}},
+      {"id":"n17","kind":"board_data","data":{"field":"commander.hand_count"}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n1","execOut","n2","execIn",1],
+      ["n3","execOut","n4","execIn",1],
+      ["n5","boolOut","n4","condIn"],
+      ["n6","varOut","n5","leftIn"],
+      ["n7","varOut","n6","valIn1"],
+      ["n8","varOut","n6","valIn2"],
+      ["n4","thenOut","n9","execIn",1],
+      ["n10","targetOut","n9","targetIn"],
+      ["n11","targetOut","n10","targetIn1"],
+      ["n11","targetOut","n12","targetIn"],
+      ["n12","targetOut","n13","targetIn"],
+      ["n13","targetOut","n10","targetIn2"],
+      ["n9","execOut","n14","execIn",1],
+      ["n9","targetOut","n14","targetIn"],
+      ["n4","elseOut","n15","execIn",1],
+      ["n15","execOut","n16","execIn",1],
+      ["n17","varOut","n15","valIn"]
+    ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"l":{"1":{"e":"Berserker","f":"Farm Fields","fd":2},"2":{"p":"Trainee Warrior","e":"Knight"}},"p":{"hp":20,"h":["Merchant"],"rs":["Knight"],"sy":["Trainee Warrior","Berserker"],"d":["Paladin","Healer","Knight"]},"e":{"hp":25},"in":{"og":1}}
+  }
 }

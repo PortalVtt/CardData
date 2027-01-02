@@ -26,8 +26,8 @@
     },
     {
       "id": "prep_great_magic_reaction_2",
-      "type": "Passive",
-      "trigger": "CounterEvent",
+      "type": "Reaction",
+      "trigger": "Signal",
       "zone_move": {
         "from": "Reserve"
       },
@@ -45,7 +45,10 @@
           "to_side": "self"
         }
       ],
-      "text": "Reserve: At the start of the turn, add 2 counters to this card."
+      "text": "Reserve: At the start of the turn, add 2 counters to this card.",
+      "triggerSignalName": "tn",
+      "can_skip": false,
+      "no_prompt": true
     },
     {
       "id": "prep_great_magic_passive_3",
@@ -59,6 +62,11 @@
           "action": "counter",
           "target": "self",
           "value": 2
+        },
+        {
+          "action": "send_signal",
+          "signal": "tn",
+          "value": 1
         }
       ],
       "text": "Reserve: Whenever the player plays a card by paying at least 1 dice, add 1 counter to this card."
@@ -76,50 +84,52 @@
           "action": "counter",
           "target": "self",
           "value": 1
+        },
+        {
+          "action": "send_signal",
+          "signal": "tn",
+          "value": 1
         }
       ],
       "text": "Reserve: Whenever the player plays a card by paying at least 1 dice, add 1 counter to this card.",
-      "triggerFilterSide": "ally",
       "triggerExcludeSelf": true
-    },
-    {
-      "id": "preparation_of_the_great_magic_reaction_5",
-      "type": "Reaction",
-      "text": "When counters of this card reach 10, Reserve: transform this card into \"Great Magic - Ultima Clades\", then add it to your hand."
     }
   ],
-  "effect": "Place this card to your reserve. When counters of this card reach 10, Reserve: transform this card into \"Great Magic - Ultima Clades\", then add it to your hand. Reserve: At the start of the turn, add 2 counters to this card. Reserve: Whenever the player plays a card by paying at least 1 dice, add 1 counter to this card.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1qk1slv:1475",
+    "abilitiesHash": "19mzehh:1567",
     "nodes": [
       {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"prep_great_magic_play_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
       {"id":"n1","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","toZone":"RESERVE","toSide":"self","costDelta":0,"value":1}},
-      {"id":"n2","kind":"event","data":{"category":"Passive","trigger":"CounterEvent","fromZone":"Reserve","abilityId":"prep_great_magic_reaction_2","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true,"triggerCounterDirection":"any","triggerMinAmount":1}},
-      {"id":"n3","kind":"cond_compare","data":{"left":"0","op":">=","right":"10"}},
-      {"id":"n4","kind":"action","data":{"actionType":"transform","intoCardId":"The Great Magic - Ultima Clades"}},
-      {"id":"n5","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","toZone":"HAND","toSide":"self","costDelta":0,"value":1}},
-      {"id":"n6","kind":"event","data":{"category":"Passive","trigger":"StartOfTurn","fromZone":"Reserve","abilityId":"prep_great_magic_passive_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
-      {"id":"n7","kind":"action","data":{"actionType":"counter","value":2,"count":2}},
-      {"id":"n8","kind":"event","data":{"category":"Passive","trigger":"CardPlayed","fromZone":"Reserve","abilityId":"prep_great_magic_passive_4","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","useRequirePin":true,"triggerFilterSide":"ally","triggerExcludeSelf":true}},
-      {"id":"n9","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
-      {"id":"n10","kind":"board_data","data":{"field":"context.paid_dice"}},
-      {"id":"n11","kind":"action","data":{"actionType":"counter"}},
-      {"id":"n12","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}},
-      {"id":"n13","kind":"target_read","data":{"readVariant":"value","prop":"counters"}}
+      {"id":"n2","kind":"event","data":{"category":"Reaction","trigger":"Signal","triggerSignalName":"tn","fromZone":"Reserve","abilityId":"prep_great_magic_reaction_2","canSkip":false,"triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any","triggerCounterDirection":"any","triggerMinAmount":10,"useRequirePin":true,"triggerPlayedToZone":"ANY","noPrompt":true}},
+      {"id":"n3","kind":"action","data":{"actionType":"transform","intoCardId":"The Great Magic - Ultima Clades"}},
+      {"id":"n4","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"transformed_cards","toZone":"HAND","toSide":"self","costDelta":0,"value":1}},
+      {"id":"n5","kind":"event","data":{"category":"Passive","trigger":"StartOfTurn","fromZone":"Reserve","abilityId":"prep_great_magic_passive_3","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n6","kind":"action","data":{"actionType":"counter","value":2,"count":2}},
+      {"id":"n7","kind":"event","data":{"category":"Passive","trigger":"CardPlayed","fromZone":"Reserve","abilityId":"prep_great_magic_passive_4","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerExcludeSelf":true,"triggerTransferMethod":"any","triggerTurnOwner":"any","triggerPlayedToZone":"ANY","useRequirePin":true}},
+      {"id":"n8","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"n9","kind":"board_data","data":{"field":"context.paid_dice"}},
+      {"id":"n10","kind":"action","data":{"actionType":"counter"}},
+      {"id":"n11","kind":"action","data":{"actionType":"send_signal","signal":"tn"}},
+      {"id":"n12","kind":"action","data":{"actionType":"send_signal","signal":"tn"}},
+      {"id":"n13","kind":"cond_compare","data":{"op":">=","right":"10"}},
+      {"id":"n14","kind":"target_read","data":{"readVariant":"value","prop":"counters"}},
+      {"id":"n15","kind":"target_select","data":{"targetSpec":{"scope":{"side":"self","kinds":["card"]},"pick":{"policy":"all"}}}}
     ],
     "edges": [
       ["n0","execOut","n1","execIn",1],
-      ["n3","boolOut","n2","condIn"],
-      ["n2","execOut","n4","execIn",1],
-      ["n4","execOut","n5","execIn",1],
-      ["n6","execOut","n7","execIn",1],
-      ["n9","boolOut","n8","condIn"],
-      ["n10","varOut","n9","leftIn"],
-      ["n8","execOut","n11","execIn",1],
-      ["n12","targetOut","n13","targetIn"],
-      ["n13","varOut","n3","leftIn"],
-      ["n4","targetOut","n5","targetIn"]
+      ["n3","execOut","n4","execIn",1],
+      ["n5","execOut","n6","execIn",1],
+      ["n8","boolOut","n7","condIn"],
+      ["n9","varOut","n8","leftIn"],
+      ["n7","execOut","n10","execIn",1],
+      ["n3","targetOut","n4","targetIn"],
+      ["n6","execOut","n11","execIn",1],
+      ["n10","execOut","n12","execIn",1],
+      ["n2","execOut","n3","execIn",1],
+      ["n13","boolOut","n2","condIn"],
+      ["n14","varOut","n13","leftIn"],
+      ["n15","targetOut","n14","targetIn"]
     ]
   },
   "testSuite": {

@@ -12,7 +12,6 @@
     {
       "id": "legacy_smithing_play_1",
       "type": "Play",
-      "textDisplayOnly": true,
       "ui_steps": [
         {
           "id": "smith_choice",
@@ -26,7 +25,12 @@
             {
               "index": 1,
               "label": "Gold(1): Upgrade a Lagr in your reserve to Mior",
-              "condition": "commander.unused_gold_count >= 1 and zone_extract('self', 'RESERVE', 'count', 'group=Legacy Gear;name_contains=Lagr') >= 1"
+              "condition": {
+                "all": [
+                  "commander.unused_gold_count >= 1",
+                  "zone_extract('self', 'RESERVE', 'count', 'group=Legacy Gear;name_contains=Lagr;group=Legacy Gear;type=support') >= 1"
+                ]
+              }
             }
           ]
         }
@@ -37,131 +41,336 @@
           "then": [
             {
               "action": "search",
+              "step_id": "sec_search_11",
               "from_zone": "DECK",
               "to_zone": "NONE",
               "value": 1,
               "search_pool": {
-                "group": "Legacy Gear",
-                "type": "support"
+                "type": "support",
+                "group": "Legacy Gear"
               }
             },
             {
-              "action": "move_zone",
-              "target": "searched_cards",
-              "to_zone": "HAND"
-            },
-            {
-              "if": "context.overgold >= 1",
+              "if": "context.holding_overgold >= 1",
               "then": [
                 {
-                  "action": "search",
-                  "from_zone": "HAND",
-                  "to_zone": "NONE",
-                  "value": 1,
-                  "search_pool": {
-                    "group": "Legacy Gear",
-                    "type": "support",
-                    "name": "Ragna"
-                  }
+                  "action": "open_ui_modal",
+                  "modalId": "ui_modal_mydcb9tl_6484",
+                  "uiSteps": [
+                    {
+                      "id": "sec_mydcbc5o_0_9ab",
+                      "mode": "pay",
+                      "canSkip": true,
+                      "optional": true,
+                      "costType": "X",
+                      "amountExpr": 1
+                    }
+                  ],
+                  "midChain": true
                 },
                 {
+                  "action": "pay_cost",
+                  "cost_type": "cost",
+                  "value": 1,
+                  "optional": true,
+                  "fromUiModal": true
+                },
+                {
+                  "if": "context.pay_passed >= 1",
+                  "then": [
+                    {
+                      "action": "move_zone",
+                      "target": "search_step:sec_search_11",
+                      "to_zone": "HAND"
+                    },
+                    {
+                      "action": "search",
+                      "step_id": "sec_search_16",
+                      "from_zone": "HAND",
+                      "to_zone": "NONE",
+                      "value": 1,
+                      "search_pool": {
+                        "type": "support",
+                        "group": "Legacy Gear",
+                        "name": "Ragna"
+                      }
+                    },
+                    {
+                      "action": "move_zone",
+                      "target": "search_step:sec_search_16",
+                      "to_zone": "RESERVE"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "action": "move_zone",
+                      "target": "search_step:sec_search_11",
+                      "to_zone": "HAND"
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {
                   "action": "move_zone",
-                  "target": "searched_cards",
-                  "to_zone": "RESERVE"
+                  "target": "search_step:sec_search_11",
+                  "to_zone": "HAND"
                 }
               ]
             }
           ],
           "else": [
             {
-              "action": "pay_cost",
-              "cost_type": "gold",
-              "value": 1,
-              "forced": true
-            },
-            {
-              "action": "search",
-              "from_zone": "RESERVE",
-              "to_zone": "NONE",
-              "value": 1,
-              "search_pool": {
-                "group": "Legacy Gear",
-                "type": "support",
-                "name": "Lagr"
-              }
-            },
-            {
-              "action": "snapshot_data",
-              "snapshot_key": "lagr",
-              "snapshot_mode": "target_stats",
-              "metric": "name",
-              "target": "searched_cards"
-            },
-            {
-              "if": "snapshot.lagr.name == 'Ragna Gauntlet Lagr'",
+              "if": "context.choice_index == 1",
               "then": [
                 {
-                  "action": "transform",
-                  "target": "searched_cards",
-                  "into_card_id": "Ragna Gauntlet Mior"
-                }
-              ]
-            },
-            {
-              "if": "snapshot.lagr.name == 'Ragna Pistol Lagr'",
-              "then": [
+                  "action": "open_ui_modal",
+                  "modalId": "ui_modal_mydc3rqv_5519",
+                  "uiSteps": [
+                    {
+                      "id": "ui_modal_mydc3rqv_5519",
+                      "mode": "composite",
+                      "title": "Pick Card",
+                      "sections": [
+                        {
+                          "id": "sec_mydc77ez_1_f8k",
+                          "mode": "pay",
+                          "costType": "gold",
+                          "amountExpr": 1
+                        },
+                        {
+                          "id": "sec_search_22",
+                          "mode": "search",
+                          "amountExpr": 1,
+                          "exactCount": true,
+                          "fromZone": "RESERVE",
+                          "searchPool": {
+                            "type": "support",
+                            "group": "Legacy Gear",
+                            "name": "Lagr"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "midChain": true
+                },
                 {
-                  "action": "transform",
-                  "target": "searched_cards",
-                  "into_card_id": "Ragna Pistol Mior"
-                }
-              ]
-            },
-            {
-              "if": "snapshot.lagr.name == 'Ragna Shield Lagr'",
-              "then": [
+                  "action": "search",
+                  "step_id": "sec_search_22",
+                  "from_zone": "RESERVE",
+                  "to_zone": "NONE",
+                  "value": 1,
+                  "search_pool": {
+                    "type": "support",
+                    "group": "Legacy Gear",
+                    "name": "Lagr"
+                  }
+                },
                 {
-                  "action": "transform",
-                  "target": "searched_cards",
-                  "into_card_id": "Ragna Shield Mior"
-                }
-              ]
-            },
-            {
-              "if": "snapshot.lagr.name == 'Ragna Staff Lagr'",
-              "then": [
+                  "action": "pay_cost",
+                  "cost_type": "gold",
+                  "value": 1,
+                  "forced": true,
+                  "fromUiModal": true
+                },
                 {
-                  "action": "transform",
-                  "target": "searched_cards",
-                  "into_card_id": "Ragna Staff Mior"
-                }
-              ]
-            },
-            {
-              "if": "snapshot.lagr.name == 'Ragna Sword Lagr'",
-              "then": [
-                {
-                  "action": "transform",
-                  "target": "searched_cards",
-                  "into_card_id": "Ragna Sword Mior"
-                }
-              ]
-            },
-            {
-              "if": "snapshot.lagr.name == 'Ragna Tome Lagr'",
-              "then": [
-                {
-                  "action": "transform",
-                  "target": "searched_cards",
-                  "into_card_id": "Ragna Tome Mior"
+                  "if": "context.pay_passed >= 1",
+                  "then": [
+                    {
+                      "action": "snapshot_data",
+                      "snapshot_key": "lagr",
+                      "snapshot_mode": "target_stats",
+                      "metric": "name",
+                      "target": "search_step:sec_search_22"
+                    },
+                    {
+                      "if": "snapshot.lagr.name == 'Ragna Gauntlet Lagr'",
+                      "then": [
+                        {
+                          "action": "transform",
+                          "target": "searched_cards",
+                          "into_card_id": "Ragna Gauntlet Mior"
+                        }
+                      ]
+                    },
+                    {
+                      "if": "snapshot.lagr.name == 'Ragna Pistol Lagr'",
+                      "then": [
+                        {
+                          "action": "transform",
+                          "target": "searched_cards",
+                          "into_card_id": "Ragna Pistol Mior"
+                        }
+                      ]
+                    },
+                    {
+                      "if": "snapshot.lagr.name == 'Ragna Shield Lagr'",
+                      "then": [
+                        {
+                          "action": "transform",
+                          "target": "searched_cards",
+                          "into_card_id": "Ragna Shield Mior"
+                        }
+                      ]
+                    },
+                    {
+                      "if": "snapshot.lagr.name == 'Ragna Staff Lagr'",
+                      "then": [
+                        {
+                          "action": "transform",
+                          "target": "searched_cards",
+                          "into_card_id": "Ragna Staff Mior"
+                        }
+                      ]
+                    },
+                    {
+                      "if": "snapshot.lagr.name == 'Ragna Sword Lagr'",
+                      "then": [
+                        {
+                          "action": "transform",
+                          "target": "searched_cards",
+                          "into_card_id": "Ragna Sword Mior"
+                        }
+                      ]
+                    },
+                    {
+                      "if": "snapshot.lagr.name == 'Ragna Tome Lagr'",
+                      "then": [
+                        {
+                          "action": "transform",
+                          "target": "searched_cards",
+                          "into_card_id": "Ragna Tome Mior"
+                        }
+                      ]
+                    }
+                  ],
+                  "fromUiModalGate": true
                 }
               ]
             }
           ]
         }
       ],
-      "text": "Choose 1 of the following effects. - Add a Legacy Gear support from your Deck to your hand. Cost(1),Overgold(1): Place a Legacy Gear support named \"Ragna\" from your hand to your reserve. - Gold(1): Target a Legacy Gear support that doesn't activate (Action) effect on your reserve named \"Lagr\", then transform it to the card named \"Mior\" with the same middle name as the card before the transformation."
+      "text": "Choose 1 of the following effects. - Add a Legacy Gear support from your Deck to your hand. Cost(1),Overgold(1): Place a Legacy Gear support named \"Ragna\" from your hand to your reserve. - Gold(1): Target a Legacy Gear support that doesn't activate (Action) effect on your reserve named \"Lagr\", then transform it to the card named \"Mior\" with the same middle name as the card before the transformation.",
+      "textDisplayOnly": true
     }
   ],
-  "effect": "Choose 1 of the following effects. - Add a Legacy Gear support from your Deck to your hand. Cost(1),Overgold(1): Place a Legacy Gear support named \"Ragna\" from your hand to your reserve. - Gold(1): Target a Legacy Gear support that doesn't activate (Action) effect on your reserve named \"Lagr\", then transform it to the card named \"Mior\" with the same middle name as the card before the transformation."
+  "effect": "Choose 1 of the following effects. - Add a Legacy Gear support from your Deck to your hand. Cost(1),Overgold(1): Place a Legacy Gear support named \"Ragna\" from your hand to your reserve. - Gold(1): Target a Legacy Gear support that doesn't activate (Action) effect on your reserve named \"Lagr\", then transform it to the card named \"Mior\" with the same middle name as the card before the transformation.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "akv024:3708",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"category":"Play","abilityId":"legacy_smithing_play_1","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"ui_modal","data":{"modalAction":"open","title":"Choose 1","sections":[{"title":"Choose 1","optionLabels":["Add a Legacy Gear support from Deck to hand","Gold(1): Upgrade a Lagr in your reserve to Mior"],"id":"smith_choice","mode":"choice","target":"any_enemy","costFilterMode":"none"}]}},
+      {"id":"n2","kind":"cond_logic","data":{"logicOp":"all"}},
+      {"id":"n3","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"n4","kind":"board_data","data":{"field":"commander.unused_gold_count"}},
+      {"id":"n5","kind":"cond_compare","data":{"left":"0","op":">=","right":"1"}},
+      {"id":"n6","kind":"zone_read","data":{"zone":"RESERVE","filterGroup":"Legacy Gear","filterNameMode":"name_contains","filterName":"Lagr"}},
+      {"id":"n7","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"filterType":"support","filterGroup":"Legacy Gear","id":"sec_search_11","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"type","cardType":"support"}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"group","group":"Legacy Gear"}},
+      {"id":"n10","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"HAND","costDelta":0,"value":1}},
+      {"id":"n11","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"amountExpr":1,"fromZone":"HAND","fromZones":["HAND"],"filterType":"support","filterGroup":"Legacy Gear","filterName":"Ragna","id":"sec_search_16","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"n12","kind":"filter","data":{"filterOp":"type","cardType":"support"}},
+      {"id":"n13","kind":"filter","data":{"filterOp":"group","group":"Legacy Gear"}},
+      {"id":"n14","kind":"filter","data":{"filterOp":"name","nameMode":"name_contains","nameText":"Ragna"}},
+      {"id":"n15","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"RESERVE","costDelta":0,"value":1}},
+      {"id":"ui_modal_mydc3rqv_5519","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"costType":"gold","amountExpr":"1","id":"sec_mydc77ez_1_f8k","mode":"pay"},{"amountExpr":1,"fromZone":"RESERVE","fromZones":["RESERVE"],"filterType":"support","filterGroup":"Legacy Gear","filterName":"Lagr","id":"sec_search_22","mode":"search","countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"n16","kind":"filter","data":{"filterOp":"type","cardType":"support"}},
+      {"id":"n17","kind":"filter","data":{"filterOp":"group","group":"Legacy Gear"}},
+      {"id":"n18","kind":"filter","data":{"filterOp":"name","nameMode":"name_contains","nameText":"Lagr"}},
+      {"id":"n19","kind":"snapshot_data","data":{"snapshotKey":"lagr","snapshotMode":"target_stats","metric":"name","target":"searched_cards"}},
+      {"id":"n20","kind":"control_if","data":{"condition":"snapshot.lagr.name == 'Ragna Gauntlet Lagr'"}},
+      {"id":"n21","kind":"cond_compare","data":{"compareMode":"text","op":"==","right":"Ragna Gauntlet Lagr"}},
+      {"id":"n22","kind":"board_data","data":{"field":"snapshot.lagr.name"}},
+      {"id":"n23","kind":"action","data":{"actionType":"transform","target":"searched_cards","intoCardId":"Ragna Gauntlet Mior"}},
+      {"id":"n24","kind":"control_if","data":{"condition":"snapshot.lagr.name == 'Ragna Pistol Lagr'"}},
+      {"id":"n25","kind":"cond_compare","data":{"compareMode":"text","op":"==","right":"Ragna Pistol Lagr"}},
+      {"id":"n26","kind":"board_data","data":{"field":"snapshot.lagr.name"}},
+      {"id":"n27","kind":"action","data":{"actionType":"transform","target":"searched_cards","intoCardId":"Ragna Pistol Mior"}},
+      {"id":"n28","kind":"control_if","data":{"condition":"snapshot.lagr.name == 'Ragna Shield Lagr'"}},
+      {"id":"n29","kind":"cond_compare","data":{"compareMode":"text","op":"==","right":"Ragna Shield Lagr"}},
+      {"id":"n30","kind":"board_data","data":{"field":"snapshot.lagr.name"}},
+      {"id":"n31","kind":"action","data":{"actionType":"transform","target":"searched_cards","intoCardId":"Ragna Shield Mior"}},
+      {"id":"n32","kind":"control_if","data":{"condition":"snapshot.lagr.name == 'Ragna Staff Lagr'"}},
+      {"id":"n33","kind":"cond_compare","data":{"compareMode":"text","op":"==","right":"Ragna Staff Lagr"}},
+      {"id":"n34","kind":"board_data","data":{"field":"snapshot.lagr.name"}},
+      {"id":"n35","kind":"action","data":{"actionType":"transform","target":"searched_cards","intoCardId":"Ragna Staff Mior"}},
+      {"id":"n36","kind":"control_if","data":{"condition":"snapshot.lagr.name == 'Ragna Sword Lagr'"}},
+      {"id":"n37","kind":"cond_compare","data":{"compareMode":"text","op":"==","right":"Ragna Sword Lagr"}},
+      {"id":"n38","kind":"board_data","data":{"field":"snapshot.lagr.name"}},
+      {"id":"n39","kind":"action","data":{"actionType":"transform","target":"searched_cards","intoCardId":"Ragna Sword Mior"}},
+      {"id":"n40","kind":"control_if","data":{"condition":"snapshot.lagr.name == 'Ragna Tome Lagr'"}},
+      {"id":"n41","kind":"cond_compare","data":{"compareMode":"text","op":"==","right":"Ragna Tome Lagr"}},
+      {"id":"n42","kind":"board_data","data":{"field":"snapshot.lagr.name"}},
+      {"id":"n43","kind":"action","data":{"actionType":"transform","target":"searched_cards","intoCardId":"Ragna Tome Mior"}},
+      {"id":"ui_modal_mydcb9tl_6484","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_mydcbc5o_0_9ab","mode":"pay","amountExpr":"1"}],"canSkip":true}},
+      {"id":"n44","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"HAND","costDelta":0,"value":1}},
+      {"id":"n45","kind":"control_if"},
+      {"id":"n46","kind":"overgold_hold_check"},
+      {"id":"n47","kind":"action","data":{"actionType":"move_zone","fromZone":"SCRAPYARD","target":"searched_cards","toZone":"HAND","costDelta":0,"value":1}}
+    ],
+    "edges": [
+      ["n2","boolOut","n1","optCondIn2"],
+      ["n3","boolOut","n2","condIn1"],
+      ["n4","varOut","n3","leftIn"],
+      ["n5","boolOut","n2","condIn2"],
+      ["n6","varOut","n5","leftIn"],
+      ["n0","execOut","n1","execIn",1],
+      ["n8","filterOut","n9","filterIn"],
+      ["n9","filterOut","n7","filterIn"],
+      ["n7","targetOut","n10","targetIn"],
+      ["n12","filterOut","n13","filterIn"],
+      ["n13","filterOut","n14","filterIn"],
+      ["n14","filterOut","n11","filterIn"],
+      ["n11","execOut","n15","execIn",1],
+      ["n11","targetOut","n15","targetIn"],
+      ["n16","filterOut","n17","filterIn"],
+      ["n17","filterOut","n18","filterIn"],
+      ["ui_modal_mydc3rqv_5519","execOut","n19","execIn",1],
+      ["n19","execOut","n20","execIn",1],
+      ["n21","boolOut","n20","condIn"],
+      ["n22","varOut","n21","leftIn"],
+      ["n20","thenOut","n23","execIn",1],
+      ["n20","nextOut","n24","execIn",1],
+      ["n25","boolOut","n24","condIn"],
+      ["n26","varOut","n25","leftIn"],
+      ["n24","thenOut","n27","execIn",1],
+      ["n24","nextOut","n28","execIn",1],
+      ["n29","boolOut","n28","condIn"],
+      ["n30","varOut","n29","leftIn"],
+      ["n28","thenOut","n31","execIn",1],
+      ["n28","nextOut","n32","execIn",1],
+      ["n33","boolOut","n32","condIn"],
+      ["n34","varOut","n33","leftIn"],
+      ["n32","thenOut","n35","execIn",1],
+      ["n32","nextOut","n36","execIn",1],
+      ["n37","boolOut","n36","condIn"],
+      ["n38","varOut","n37","leftIn"],
+      ["n36","thenOut","n39","execIn",1],
+      ["n36","nextOut","n40","execIn",1],
+      ["n41","boolOut","n40","condIn"],
+      ["n42","varOut","n41","leftIn"],
+      ["n40","thenOut","n43","execIn",1],
+      ["n1","optOut1","n7","execIn",1],
+      ["n9","filterOut","n6","filterIn"],
+      ["n1","optOut2","ui_modal_mydc3rqv_5519","execIn",1],
+      ["ui_modal_mydc3rqv_5519","secRes_1_targetOut","n19","targetIn"],
+      ["n7","targetOut","n44","targetIn"],
+      ["ui_modal_mydcb9tl_6484","execOut","n44","execIn",1],
+      ["n44","execOut","n11","execIn",1],
+      ["n7","execOut","n45","execIn",1],
+      ["n46","boolOut","n45","condIn"],
+      ["n45","thenOut","ui_modal_mydcb9tl_6484","execIn",1],
+      ["n45","elseOut","n10","execIn",1],
+      ["ui_modal_mydcb9tl_6484","skipOut","n47","execIn",1],
+      ["n7","targetOut","n47","targetIn"]
+    ]
+  },
+  "testSuite": {
+    "v": 1,
+    "s": {"pr":"smart_auto","sz":"hand","l":{"1":{"e":"Berserker"},"2":{"e":"Trainee Warrior"},"3":{"p":"Legendary Blacksmith"}},"p":{"hp":20,"g":4,"h":["Ragna Sword Lagr","Ragna Gauntlet Lagr","Trainee Warrior","Legacy Smithing","Legacy Smithing","Legacy Smithing","Legacy Smithing","Legacy Smithing","Legacy Smithing","Legacy Smithing"],"rs":["Ragna Sword Lagr","Ragna Gauntlet Lagr","Ragna Pistol Lagr","Ragna Tome Lagr","Ragna Shield Lagr","Ragna Staff Lagr"],"sy":["Ragna Sword Lagr","Ragna Gauntlet Lagr","Ragna Pistol Lagr"],"d":["Ragna Sword Lagr","Ragna Gauntlet Lagr","Ragna Pistol Lagr","Ragna Staff Lagr"]},"e":{"hp":25},"in":{"og":1,"ch":[0],"ps":[0],"ep":1}}
+  }
 }

@@ -15,7 +15,7 @@
       "textDisplayOnly": true,
       "run": [
         {
-          "if": "context.holding_overgold >= 1",
+          "if": "context.choice_index == 0",
           "then": [
             {
               "action": "search",
@@ -23,60 +23,128 @@
               "to_zone": "NONE",
               "value": 1,
               "search_pool": {
+                "type": "support",
                 "group": "Legacy Gear",
-                "type": "support"
-              }
+                "name": "Lagr"
+              },
+              "step_id": "sec_search_8"
             },
             {
               "action": "move_zone",
-              "target": "searched_cards",
+              "target": "search_step:sec_search_8",
               "to_zone": "RESERVE"
             }
           ],
           "else": [
             {
-              "action": "search",
-              "from_zone": "SCRAPYARD",
-              "to_zone": "NONE",
-              "value": 1,
-              "search_pool": {
-                "group": "Legacy Gear",
-                "type": "support"
-              }
-            },
-            {
-              "action": "move_zone",
-              "target": "searched_cards",
-              "to_zone": "RESERVE"
+              "if": "context.choice_index == 1",
+              "then": [
+                {
+                  "action": "search",
+                  "step_id": "sec_search_4",
+                  "from_zone": "SCRAPYARD",
+                  "to_zone": "NONE",
+                  "value": 1,
+                  "search_pool": {
+                    "type": "support",
+                    "group": "Legacy Gear",
+                    "name": "Mior"
+                  }
+                },
+                {
+                  "action": "move_zone",
+                  "target": "search_step:sec_search_4",
+                  "to_zone": "RESERVE"
+                }
+              ]
             }
           ]
         }
       ],
-      "text": "Choose 1 of the following effects. - Place a Legacy Gear support named \"Lagr\" from your SY on your reserve. - Overgold(1): Place a Legacy Gear support named \"Mior\" from your SY on your reserve."
+      "text": "Choose 1 of the following effects. - Place a Legacy Gear support named \"Lagr\" from your SY on your reserve. - Overgold(1): Place a Legacy Gear support named \"Mior\" from your SY on your reserve.",
+      "require": {
+        "any": [
+          "zone_extract('self', 'SCRAPYARD', 'count', 'group=Legacy Gear;type=support;name_contains=Lagr') >= 1",
+          {
+            "all": [
+              "zone_extract('self', 'SCRAPYARD', 'count', 'group=Legacy Gear;type=support;name_contains=Mior') >= 1",
+              "context.holding_overgold >= 1"
+            ]
+          }
+        ]
+      },
+      "ui_steps": [
+        {
+          "id": "sec_mydchnqh_0_01z",
+          "mode": "choice",
+          "options": [
+            {
+              "index": 0,
+              "label": "Place a Legacy Gear support named \"Lagr\" from your SY on your reserve.",
+              "condition": "zone_extract('self', 'SCRAPYARD', 'count', 'group=Legacy Gear;type=support;name_contains=Lagr') >= 1"
+            },
+            {
+              "index": 1,
+              "label": "Overgold(1): Place a Legacy Gear support named \"Mior\" from your SY on your reserve.",
+              "condition": {
+                "all": [
+                  "zone_extract('self', 'SCRAPYARD', 'count', 'group=Legacy Gear;type=support;name_contains=Mior') >= 1",
+                  "context.holding_overgold >= 1"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "effect": "Choose 1 of the following effects. - Place a Legacy Gear support named \"Lagr\" from your SY on your reserve. - Overgold(1): Place a Legacy Gear support named \"Mior\" from your SY on your reserve.",
   "builderGraph": {
     "version": 2,
-    "abilitiesHash": "1j0bzk3:733",
+    "abilitiesHash": "1drehlh:1683",
     "nodes": [
-      {"id":"event_mxgsvulk_58153","kind":"event","x":32,"y":32,"data":{"abilityId":"legacy_repairing_play_1","category":"Play","text":"Choose 1 of the following effects. - Place a Legacy Gear support named \"Lagr\" from your SY on your reserve. - Overgold(1): Place a Legacy Gear support named \"Mior\" from your SY on your reserve."}},
-      {"id":"control_if_mxgsvulk_58154","kind":"control_if","x":416,"y":144,"data":{"condition":"context.holding_overgold >= 1"}},
-      {"id":"overgold_hold_check_mxgsvulk_58156","kind":"overgold_hold_check","x":32,"y":288},
-      {"id":"action_mxgsvulk_58158","kind":"action","x":800,"y":96,"data":{"actionType":"search","value":1,"fromZone":"SCRAPYARD","stealMode":"hand_random","batchArrival":"per_card","intoMode":"card","grantMode":"grant","poolGroup":"Legacy Gear","poolType":"support","recoverMode":"recover_used"}},
-      {"id":"action_mxgsvulk_58160","kind":"action","x":1184,"y":112,"data":{"actionType":"move_zone","fromZone":"SCRAPYARD","toZone":"RESERVE"}},
-      {"id":"action_mxgsvulk_58163","kind":"action","x":800,"y":480,"data":{"actionType":"search","value":1,"fromZone":"SCRAPYARD","stealMode":"hand_random","batchArrival":"per_card","intoMode":"card","grantMode":"grant","poolGroup":"Legacy Gear","poolType":"support","recoverMode":"recover_used"}},
-      {"id":"action_mxgsvulk_58165","kind":"action","x":1184,"y":480,"data":{"actionType":"move_zone","fromZone":"SCRAPYARD","toZone":"RESERVE"}}
+      {"id":"n0","kind":"event","data":{"abilityId":"legacy_repairing_play_1","category":"Play","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"overgold_hold_check"},
+      {"id":"n2","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_4","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":1,"countMode":"exact","exactCount":true,"filterType":"support","filterGroup":"Legacy Gear","costFilterMode":"none"}]}},
+      {"id":"n3","kind":"filter","data":{"filterOp":"type","cardType":"support"}},
+      {"id":"n4","kind":"filter","data":{"filterOp":"group","group":"Legacy Gear"}},
+      {"id":"n5","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"RESERVE","costDelta":0}},
+      {"id":"n6","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_8","mode":"search","fromZone":"SCRAPYARD","fromZones":["SCRAPYARD"],"amountExpr":1,"countMode":"exact","exactCount":true,"costFilterMode":"none"}]}},
+      {"id":"n7","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"RESERVE","costDelta":0}},
+      {"id":"n8","kind":"filter","data":{"filterOp":"name","nameText":"Lagr"}},
+      {"id":"n9","kind":"filter","data":{"filterOp":"name","nameText":"Mior"}},
+      {"id":"n10","kind":"ui_modal","data":{"modalAction":"open","sections":[{"id":"sec_mydchnqh_0_01z","mode":"choice","optionLabels":["Place a Legacy Gear support named \"Lagr\" from your SY on your reserve.","Overgold(1): Place a Legacy Gear support named \"Mior\" from your SY on your reserve."],"minPick":1,"maxPick":1,"exactCount":true,"resolveOrder":"selection"}]}},
+      {"id":"n11","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n12","kind":"zone_read","data":{"zones":["SCRAPYARD"]}},
+      {"id":"n13","kind":"cond_compare","data":{"op":">=","right":"1"}},
+      {"id":"n14","kind":"zone_read","data":{"zones":["SCRAPYARD"]}},
+      {"id":"n15","kind":"cond_logic","data":{"logicOp":"any"}},
+      {"id":"n16","kind":"cond_logic","data":{"logicOp":"all"}}
     ],
     "edges": [
-      {"from":"event_mxgsvulk_58153","fp":"execOut","to":"control_if_mxgsvulk_58154","tp":"execIn","exec":1},
-      {"from":"overgold_hold_check_mxgsvulk_58156","fp":"boolOut","to":"control_if_mxgsvulk_58154","tp":"condIn"},
-      {"from":"control_if_mxgsvulk_58154","fp":"thenOut","to":"action_mxgsvulk_58158","tp":"execIn","exec":1},
-      {"from":"action_mxgsvulk_58158","fp":"execOut","to":"action_mxgsvulk_58160","tp":"execIn","exec":1},
-      {"from":"action_mxgsvulk_58158","fp":"targetOut","to":"action_mxgsvulk_58160","tp":"targetIn"},
-      {"from":"control_if_mxgsvulk_58154","fp":"elseOut","to":"action_mxgsvulk_58163","tp":"execIn","exec":1},
-      {"from":"action_mxgsvulk_58163","fp":"execOut","to":"action_mxgsvulk_58165","tp":"execIn","exec":1},
-      {"from":"action_mxgsvulk_58163","fp":"targetOut","to":"action_mxgsvulk_58165","tp":"targetIn"}
+      ["n3","filterOut","n4","filterIn"],
+      ["n2","execOut","n5","execIn",1],
+      ["n2","targetOut","n5","targetIn"],
+      ["n6","execOut","n7","execIn",1],
+      ["n6","targetOut","n7","targetIn"],
+      ["n4","filterOut","n8","filterIn"],
+      ["n8","filterOut","n6","filterIn"],
+      ["n4","filterOut","n9","filterIn"],
+      ["n9","filterOut","n2","filterIn"],
+      ["n0","execOut","n10","execIn",1],
+      ["n10","optOut1","n6","execIn",1],
+      ["n10","optOut2","n2","execIn",1],
+      ["n12","varOut","n11","leftIn"],
+      ["n14","varOut","n13","leftIn"],
+      ["n9","filterOut","n14","filterIn"],
+      ["n8","filterOut","n12","filterIn"],
+      ["n11","boolOut","n15","condIn1"],
+      ["n15","boolOut","n0","condIn"],
+      ["n1","boolOut","n16","condIn2"],
+      ["n16","boolOut","n10","optCondIn2"],
+      ["n13","boolOut","n16","condIn1"],
+      ["n11","boolOut","n10","optCondIn1"],
+      ["n16","boolOut","n15","condIn2"]
     ]
   }
 }

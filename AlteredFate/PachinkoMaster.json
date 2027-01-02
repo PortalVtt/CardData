@@ -23,10 +23,22 @@
       },
       "run": [
         {
+          "action": "roll_dice",
+          "value": 1,
+          "roll_mode": "at_least",
+          "rollMode": "at_least",
+          "min_count": 1,
+          "minCount": 1
+        },
+        {
           "action": "search",
+          "step_id": "sec_search_3",
           "from_zone": "DECK",
           "to_zone": "NONE",
-          "value": 1
+          "value": 1,
+          "search_pool": {
+            "exact_cost": "context.roll_gold_count"
+          }
         },
         {
           "action": "move_zone",
@@ -44,7 +56,7 @@
       "run": [
         {
           "action": "reroll_dice",
-          "count": 1,
+          "count": "context.dice_rolled",
           "diceFilter": "any",
           "diceZone": "any",
           "target": "self"
@@ -53,5 +65,26 @@
       "text": "When you activate the Roll(n) effect after the roll you can choose any rolled dice to reroll again."
     }
   ],
-  "effect": "Roll(1+): Add a card with cost equal to gold in the roll result from your Deck to your hand. When you activate the Roll(n) effect after the roll you can choose any rolled dice to reroll again."
+  "effect": "Roll(1+): Add a card with cost equal to gold in the roll result from your Deck to your hand. When you activate the Roll(n) effect after the roll you can choose any rolled dice to reroll again.",
+  "builderGraph": {
+    "version": 2,
+    "abilitiesHash": "1y3pg9n:851",
+    "nodes": [
+      {"id":"n0","kind":"event","data":{"abilityId":"pachinko_master_arrival_1","category":"Arrival","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n1","kind":"pay","data":{"costType":"roll","rollMode":"at_least"}},
+      {"id":"n2","kind":"ui_modal","data":{"modalAction":"open","title":"Pick Card","sections":[{"id":"sec_search_3","mode":"search","amountExpr":1,"countMode":"exact","exactCount":true,"costFilterMode":"exact"}]}},
+      {"id":"n3","kind":"action","data":{"actionType":"move_zone","target":"searched_cards","value":1,"fromZone":"SCRAPYARD","toZone":"HAND","toSide":"self","costDelta":0}},
+      {"id":"n4","kind":"event","data":{"abilityId":"pachinko_master_reaction_2","category":"Reaction","trigger":"RollEvent","triggerIgniteMode":"while_ignited","triggerIgniteScope":"any","triggerMinCount":0,"triggerOwnerScope":"ally","triggerTransferMethod":"any","triggerTurnOwner":"any"}},
+      {"id":"n5","kind":"action","data":{"actionType":"reroll_dice","count":1}}
+    ],
+    "edges": [
+      ["n0","execOut","n1","execIn",1],
+      ["n1","execOut","n2","execIn",1],
+      ["n2","execOut","n3","execIn",1],
+      ["n2","targetOut","n3","targetIn"],
+      ["n4","execOut","n5","execIn",1],
+      ["n1","rollGoldOut","n2","valIn"],
+      ["n4","countOut","n5","valIn"]
+    ]
+  }
 }
